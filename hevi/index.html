@@ -11,9 +11,10 @@
     <script src="/app-icon.js?v=20261126a"></script>
     <link rel="canonical" href="https://qurany-piroz.com/hevi/">
 
-    <!-- «فەرهەنگی ڕیشەناسیی هێڤی» (see HEVI.md): every finished volume of the dictionary, and a search over
-         all of it. The volumes (v1/ … v<n>/) and data/ are written by scripts/build-hevi.py; this page is
-         written by hand and only reads data/. It is in Central Kurdish only, like the dictionary itself. -->
+    <!-- «فەرهەنگی ڕیشەناسیی هێڤی» (see HEVI.md): a search over every finished root of the dictionary, each of
+         which has its own article at /hevi/<root>/. The articles and data/ are written by
+         scripts/build-hevi.py; this page is written by hand and only reads data/. It is in Central Kurdish
+         only, like the dictionary itself. -->
     <style>
       @font-face {
         font-family: Vazirmatn;
@@ -242,29 +243,8 @@
       .more { display: block; margin: 14px auto 0; border: 1px solid var(--border); background: var(--surface); color: var(--brand); font: inherit; font-weight: 700; padding: 8px 22px; border-radius: 12px; cursor: pointer; }
       .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; padding: 22px; text-align: center; color: var(--muted); }
 
-      /* ---------- volumes and the index of roots ---------- */
+      /* ---------- the index of roots ---------- */
       h2 { font-size: 20px; margin: 30px 2px 12px; }
-      .vols { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-      .vol {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 14px 16px;
-        color: var(--text);
-        text-decoration: none;
-        box-shadow: var(--shadow);
-        transition: border-color .15s, transform .15s;
-      }
-      .vol:hover, .vol:focus-visible { border-color: var(--brand); transform: translateY(-1px); outline: 0; }
-      .vol__n { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: var(--brand); }
-      .vol__open { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--brand-soft); border-radius: 999px; padding: 0 8px; }
-      .vol__range { font-size: 22px; font-weight: 800; }
-      .vol__meta { font-size: 13px; color: var(--muted); }
-      .vol__read { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--brand); }
-
       .letter { margin-top: 14px; }
       .letter h3 { margin: 0 2px 6px; font-size: 16px; color: var(--muted); font-weight: 600; }
       .letter h3 b { color: var(--brand); font-size: 22px; }
@@ -335,8 +315,6 @@
       <button class="more" id="more" type="button" hidden>ئەنجامی زیاتر پیشان بدە</button>
 
       <div id="browse">
-        <h2>بەرگەکان</h2>
-        <div class="vols" id="vols"></div>
         <h2>هەموو ڕیشەکان</h2>
         <div id="index"></div>
       </div>
@@ -436,17 +414,16 @@
         return textLoading;
       }
 
-      // ---------- static parts: stats, letters, volumes, index ----------
+      // ---------- static parts: stats, letters, index ----------
       function renderStatic() {
         var m = data.meta;
         var stats = [
-          kd(m.roots) + ' ڕیشە',
-          kd(m.volumes.length) + ' بەرگ',
+          kd(m.roots) + ' ڕیشە، هەر یەکە وتارێک',
           kd(m.letters.length) + ' پیت: ' + m.letters[0] + ' – ' + m.letters[m.letters.length - 1]
         ];
         stats.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; $('stats').appendChild(li); });
         $('progress').textContent = 'فەرهەنگەکە بەردەوامە: ئێستا ' + kd(m.roots) + ' ڕیشەی ' + kd(m.letters.length) +
-          ' پیتی یەکەمی تێدایە و ڕیشەکانی تر لە بەرگەکانی داهاتوودا زیاد دەکرێن. دوایین نوێکردنەوە: ' + kd(m.generated) + '.';
+          ' پیتی یەکەمی تێدایە و ڕیشەکانی تر لە داهاتوودا زیاد دەکرێن. دوایین نوێکردنەوە: ' + kd(m.generated) + '.';
 
         var chips = $('letters');
         [''].concat(m.letters).forEach(function (l) {
@@ -457,19 +434,6 @@
           b.setAttribute('aria-pressed', String(l === state.l));
           if (!l) b.style.fontSize = '14px';
           chips.appendChild(b);
-        });
-
-        m.volumes.forEach(function (v) {
-          var a = document.createElement('a');
-          a.className = 'vol';
-          a.href = '/hevi/v' + v.n + '/';
-          a.innerHTML = '<span class="vol__n"></span><span class="vol__range" lang="ar"></span><span class="vol__meta"></span><span class="vol__read">بیخوێنەوە ←</span>';
-          var head = a.querySelector('.vol__n');
-          head.textContent = 'بەرگی ' + kd(v.n);
-          if (v.open) { var o = document.createElement('span'); o.className = 'vol__open'; o.textContent = 'بەردەوامە'; head.appendChild(o); }
-          a.querySelector('.vol__range').textContent = v.first + ' – ' + v.last;
-          a.querySelector('.vol__meta').textContent = kd(v.roots) + ' ڕیشە (ژمارە ' + kd(v.from) + '–' + kd(v.to) + ') · پیتی ' + v.letters.join('، ');
-          $('vols').appendChild(a);
         });
 
         var byL = {};
@@ -496,7 +460,10 @@
         });
       }
 
-      function rootHref(x) { return '/hevi/v' + x.v + '/#r-' + x.n; }
+      // Each root's article; opened from a search, it is given the query so it can mark the words.
+      function rootHref(x, withQuery) {
+        return '/hevi/' + encodeURIComponent(x.r) + '/' + (withQuery && state.q ? '?q=' + encodeURIComponent(state.q) : '');
+      }
 
       // ---------- query parsing and matching ----------
       function parse(q) {
@@ -607,7 +574,7 @@
         var x = h.r.x;
         var a = document.createElement('a');
         a.className = 'hit';
-        a.href = rootHref(x);
+        a.href = rootHref(x, true);
 
         var head = document.createElement('div');
         head.className = 'hit__head';
@@ -619,7 +586,6 @@
         [
           'ڕیشەی ژمارە ' + kd(x.n),
           'پیتی ' + letterName(x.l),
-          'بەرگی ' + kd(x.v),
           x.q ? 'لە قورئاندا ' + x.q + ' جار' : ''
         ].forEach(function (t) {
           if (!t) return;
@@ -686,6 +652,10 @@
           $('results').textContent = '';
           $('more').hidden = true;
           browse.hidden = false;
+          // with a letter picked and nothing typed, the index shows that letter only
+          document.querySelectorAll('.letter').forEach(function (sec) {
+            sec.hidden = !!state.l && sec.querySelector('b').textContent !== state.l;
+          });
           return;
         }
         browse.hidden = true;
