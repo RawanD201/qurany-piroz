@@ -22,6 +22,8 @@ QPI18n.register('ku', {
   "index.albumNote": "Wêneyên pêxemberan Muhammed, Îsa û Mûsa",
   "index.mosques": "Nimêj Qet Naraweste",
   "index.mosquesNote": "Mizgeftên cîhanê û demên nimêjê bi 3D, di geroka xwe ya webê de",
+  "index.hevi": "Ferhenga Rehnasiyê ya Hêvî",
+  "index.heviNote": "Rehên erebî yên Quranê bi kurdî: hemû cild, bi lêgerîneke temam",
   "sims.title": "3D",
   "sims.accounts": "Çîrokên Quranê",
   "sims.langNote": "Çîrok bi Îngilîzî, Kurdiya Navendî û Erebî hene.",

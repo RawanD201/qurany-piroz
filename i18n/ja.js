@@ -22,6 +22,8 @@ QPI18n.register('ja', {
   "index.albumNote": "預言者ムハンマド、イエス、モーセの絵",
   "index.mosques": "礼拝は止まらない",
   "index.mosquesNote": "世界のモスクと礼拝の時刻を3Dで、Webブラウザから",
+  "index.hevi": "ヘヴィ語源辞典",
+  "index.heviNote": "クルアーンのアラビア語語根をクルド語で解説：全巻を全文検索",
   "sims.title": "3D",
   "sims.accounts": "クルアーンの物語",
   "sims.langNote": "物語は英語、クルド語、アラビア語で利用できます。",

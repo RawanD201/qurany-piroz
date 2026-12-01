@@ -22,6 +22,8 @@ QPI18n.register('fr', {
   "index.albumNote": "Images des prophètes Mohammed, Jésus et Moïse",
   "index.mosques": "La prière ne s’arrête jamais",
   "index.mosquesNote": "Les mosquées du monde et les heures de prière en 3D, dans votre navigateur",
+  "index.hevi": "Dictionnaire étymologique Hevi",
+  "index.heviNote": "Les racines arabes du Coran expliquées en kurde : tous les volumes, entièrement consultables",
   "sims.title": "En 3D",
   "sims.accounts": "Récits du Coran",
   "sims.langNote": "Les récits sont disponibles en anglais, en kurde et en arabe.",

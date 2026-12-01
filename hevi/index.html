@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>فەرهەنگی ڕیشەناسیی هێڤی — قورئانی پیرۆز</title>
+    <meta name="description" content="فەرهەنگی ڕیشەناسیی هێڤی: ڕیشەکانی قورئان لە فەرهەنگە کلاسیکییەکاندا، بە کوردیی ناوەندی. هەموو بەرگە تەواوبووەکان و گەڕانێکی تەواو لە ڕیشە، وشەکانی قورئان، واتا و دەقی وتارەکاندا.">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/app-icon.js?v=20261126a"></script>
+    <link rel="canonical" href="https://qurany-piroz.com/hevi/">
+
+    <!-- «فەرهەنگی ڕیشەناسیی هێڤی» (see HEVI.md): every finished volume of the dictionary, and a search over
+         all of it. The volumes (v1/ … v<n>/) and data/ are written by scripts/build-hevi.py; this page is
+         written by hand and only reads data/. It is in Central Kurdish only, like the dictionary itself. -->
+    <style>
+      @font-face {
+        font-family: Vazirmatn;
+        src: url("/fonts/vazirmatn/Vazirmatn-v33.003-wght.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+
+      :root {
+        --brand: #A97D19;
+        --brand-soft: rgba(169, 125, 25, 0.12);
+        --bg: #F7F7FA;
+        --surface: #FFFFFF;
+        --text: #1D2231;
+        --muted: #5B6272;
+        --border: rgba(29, 34, 49, 0.12);
+        --mark: #FBE7A1;
+        --ink: #232838;
+        --shadow: 0 1px 2px rgba(29, 34, 49, 0.06), 0 8px 24px rgba(29, 34, 49, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand: #E2BD37;
+          --brand-soft: rgba(226, 189, 55, 0.14);
+          --bg: #12141C;
+          --surface: #1D2231;
+          --text: #F4F4F5;
+          --muted: #A9AEBD;
+          --border: rgba(226, 189, 55, 0.16);
+          --mark: rgba(226, 189, 55, 0.38);
+          --ink: #0E1017;
+          --shadow: none;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Vazirmatn, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Roboto, Arial, sans-serif;
+        line-height: 1.8;
+        font-size: 16px;
+      }
+
+      a { color: var(--brand); }
+
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 20px 16px 72px;
+      }
+
+      /* ---------- top ---------- */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .home {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .home img { width: 36px; height: 36px; border-radius: 9px; }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: 28px 24px 24px;
+        background: linear-gradient(160deg, #232838 0%, #14161E 100%);
+        color: #F4F4F5;
+        box-shadow: var(--shadow);
+      }
+      .hero::after {
+        /* the root tree of the book covers, faintly */
+        content: "";
+        position: absolute;
+        inset-inline-end: -40px;
+        top: -30px;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(233, 201, 90, 0.20), transparent 65%);
+        pointer-events: none;
+      }
+      .kicker { margin: 0; color: #E9C95A; font-weight: 600; font-size: 14px; }
+      h1 { margin: 4px 0 6px; font-size: clamp(26px, 5vw, 40px); line-height: 1.35; font-weight: 800; }
+      .lead { margin: 0; color: #C9CCD6; max-width: 640px; }
+      .author { margin: 10px 0 0; color: #E9C95A; font-weight: 700; }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+        padding: 0;
+        list-style: none;
+      }
+      .stats li {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(233, 201, 90, 0.25);
+        font-size: 14px;
+        color: #F6E7A8;
+      }
+
+      /* ---------- search ---------- */
+      .search {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        margin: 18px -16px 0;
+        padding: 12px 16px 10px;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 4px 6px 4px 14px;
+        box-shadow: var(--shadow);
+      }
+      .box:focus-within { border-color: var(--brand); }
+      .box svg { flex: none; width: 22px; height: 22px; color: var(--muted); margin-inline-start: 4px; }
+      #q {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 18px;
+        padding: 10px 0;
+      }
+      #q::placeholder { color: var(--muted); opacity: .8; }
+      #q::-webkit-search-cancel-button { display: none; } /* the «سڕینەوە» button does this */
+      #clear {
+        flex: none;
+        border: 0;
+        background: var(--brand-soft);
+        color: var(--brand);
+        border-radius: 10px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+
+      .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
+      @media (max-width: 719px) { body.has-q .tips { display: none; } }
+      .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+      .seg button, .chips button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+      .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+      .chips button { border: 1px solid var(--border); background: var(--surface); min-width: 38px; font-size: 16px; padding: 2px 10px; }
+      .chips button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+      .tips { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+      .tips code { font-family: inherit; background: var(--brand-soft); color: var(--brand); padding: 0 6px; border-radius: 6px; }
+
+      /* ---------- results ---------- */
+      .status { margin: 14px 2px 8px; color: var(--muted); font-size: 14px; min-height: 1.8em; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+      .status strong { color: var(--text); }
+      .loading::before {
+        content: "";
+        display: inline-block;
+        width: 12px; height: 12px;
+        margin-inline-end: 6px;
+        border: 2px solid var(--brand);
+        border-inline-end-color: transparent;
+        border-radius: 50%;
+        animation: spin .8s linear infinite;
+        vertical-align: -1px;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .results { display: grid; gap: 10px; }
+      .hit {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        color: var(--text);
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        transition: border-color .15s, transform .15s;
+      }
+      .hit:hover, .hit:focus-visible { border-color: var(--brand); transform: translateY(-1px); outline: 0; }
+      .hit__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+      .hit__root { font-size: 30px; font-weight: 800; line-height: 1.3; color: var(--brand); }
+      .badge { font-size: 12.5px; color: var(--muted); background: var(--brand-soft); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+      .hit__gloss { margin: 6px 0 0; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .hit__where { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .where { font-size: 12.5px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; color: var(--muted); }
+      .where b { color: var(--text); font-weight: 600; }
+      .snip { margin: 8px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--brand-soft); color: var(--muted); font-size: 14.5px; }
+      .snip + .snip { margin-top: 4px; }
+      mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2px; }
+      .more { display: block; margin: 14px auto 0; border: 1px solid var(--border); background: var(--surface); color: var(--brand); font: inherit; font-weight: 700; padding: 8px 22px; border-radius: 12px; cursor: pointer; }
+      .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; padding: 22px; text-align: center; color: var(--muted); }
+
+      /* ---------- volumes and the index of roots ---------- */
+      h2 { font-size: 20px; margin: 30px 2px 12px; }
+      .vols { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+      .vol {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        color: var(--text);
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        transition: border-color .15s, transform .15s;
+      }
+      .vol:hover, .vol:focus-visible { border-color: var(--brand); transform: translateY(-1px); outline: 0; }
+      .vol__n { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: var(--brand); }
+      .vol__open { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--brand-soft); border-radius: 999px; padding: 0 8px; }
+      .vol__range { font-size: 22px; font-weight: 800; }
+      .vol__meta { font-size: 13px; color: var(--muted); }
+      .vol__read { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--brand); }
+
+      .letter { margin-top: 14px; }
+      .letter h3 { margin: 0 2px 6px; font-size: 16px; color: var(--muted); font-weight: 600; }
+      .letter h3 b { color: var(--brand); font-size: 22px; }
+      .roots { display: flex; flex-wrap: wrap; gap: 6px; }
+      .roots a {
+        min-width: 44px;
+        text-align: center;
+        padding: 2px 10px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .roots a:hover, .roots a:focus-visible { border-color: var(--brand); color: var(--brand); outline: 0; }
+
+      footer { margin-top: 36px; color: var(--muted); font-size: 13.5px; text-align: center; }
+      footer p { margin: 4px 0; }
+
+      @media (min-width: 720px) {
+        main { padding: 28px 32px 80px; }
+        .search { margin-inline: -32px; padding-inline: 32px; }
+        .hero { padding: 36px 36px 30px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="top">
+        <a class="home" href="/">
+          <img class="app-logo" src="/logo.png" alt="" width="36" height="36">
+          <span>قورئانی پیرۆز</span>
+        </a>
+      </nav>
+
+      <header class="hero">
+        <p class="kicker">ڕیشەکانی قورئان لە فەرهەنگە کلاسیکییەکاندا</p>
+        <h1>فەرهەنگی ڕیشەناسیی هێڤی</h1>
+        <p class="lead">هەر ڕیشەیەکی قورئانی: بنەڕەتی واتاکەی، گەشەکردنی لە زماندا، بەکارهێنانی لە قورئاندا و خزمەکانی لە زمانە سامییەکانی تردا، بە کوردیی ناوەندی و بە سەرچاوەوە.</p>
+        <p class="author">ئەلەند کاوە عەلی</p>
+        <ul class="stats" id="stats" aria-label="ئامار"></ul>
+      </header>
+
+      <section class="search" role="search">
+        <label class="box" for="q">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                 placeholder="ڕیشە، وشەیەکی قورئان، واتا یان هەر دەقێک بنووسە…" aria-label="گەڕان لە فەرهەنگدا">
+          <button id="clear" type="button" hidden>سڕینەوە</button>
+        </label>
+      </section>
+      <!-- Only the box above stays pinned while the results scroll; the filters and tips scroll away. -->
+        <div class="filters">
+          <div class="seg" id="scope" role="group" aria-label="گەڕان لە">
+            <button type="button" data-s="all" aria-pressed="true">هەموو شوێنێک</button>
+            <button type="button" data-s="root" aria-pressed="false">ڕیشە و وشەکانی قورئان</button>
+            <button type="button" data-s="meaning" aria-pressed="false">واتا و سەردێڕەکان</button>
+            <button type="button" data-s="text" aria-pressed="false">دەقی وتارەکان</button>
+          </div>
+          <div class="chips" id="letters" role="group" aria-label="پیت"></div>
+        </div>
+        <p class="tips">بۆ نموونە: <code>كتب</code> · <code>الرحمن</code> · <code>باوک</code> · <code>ئیبن فارس</code> · <code>father</code> · <code>בְּרָכָה</code> — بۆ ڕستەی تەواو لە نێوان <code>"…"</code> بینووسە. بزوێن و هەمزە و جیاوازیی «ی/ي» و «ک/ك» گرنگ نین.</p>
+
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="results" id="results"></div>
+      <button class="more" id="more" type="button" hidden>ئەنجامی زیاتر پیشان بدە</button>
+
+      <div id="browse">
+        <h2>بەرگەکان</h2>
+        <div class="vols" id="vols"></div>
+        <h2>هەموو ڕیشەکان</h2>
+        <div id="index"></div>
+      </div>
+
+      <footer>
+        <p id="progress"></p>
+        <p>سەرچاوەکان: «مقاييس اللغة»ی ئیبن فارس، «مفردات ألفاظ القرآن»ی ڕاغیب، «لسان العرب»، «الصحاح»، «عمدة الحفاظ»، «المعجم الاشتقاقي المؤصل» و «Arabic-English Lexicon»ی لەین، لەگەڵ فەرهەنگەکانی عیبری و ئارامی.</p>
+        <p>© قورئانی پیرۆز — پەڕتووکی خودا</p>
+      </footer>
+    </main>
+
+    <script>
+    (function () {
+      'use strict';
+
+      // ---------- Kurdish digits and text normalization ----------
+      var KD = '٠١٢٣٤٥٦٧٨٩';
+      function kd(n) { return String(n).replace(/\d/g, function (d) { return KD[d]; }); }
+
+      // A search should not care about vowel marks, kashida, hamza seats, or the Kurdish/Arabic letter
+      // pairs (ی/ي، ک/ك، ە/ه/ة) — nor about Hebrew and Syriac pointing. Both the query and the text are
+      // folded the same way; the original text is kept for display.
+      var MARKS = /[ؐ-ًؚ-ٰٟۖ-ۭـ֑-ׇܰ-݊‌-‏̀-ͯ]/g;
+      var FOLD = {
+        'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ؤ': 'و', 'ۆ': 'و', 'ئ': 'ي', 'ى': 'ي', 'ی': 'ي', 'ێ': 'ي', 'ې': 'ي',
+        'ة': 'ه', 'ە': 'ه', 'ھ': 'ه', 'ک': 'ك', 'ڕ': 'ر', 'ڵ': 'ل', 'ڤ': 'ف', 'ء': ''
+      };
+      '٠١٢٣٤٥٦٧٨٩'.split('').forEach(function (d, i) { FOLD[d] = String(i); });
+      '۰۱۲۳۴۵۶۷۸۹'.split('').forEach(function (d, i) { FOLD[d] = String(i); });
+      var FOLD_RE = new RegExp('[' + Object.keys(FOLD).join('') + ']', 'g');
+
+      function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFKD').replace(MARKS, '')
+          .replace(FOLD_RE, function (c) { return FOLD[c]; }).replace(/[«»"“”„()\[\]،؛:.!؟?,;]/g, ' ')
+          .replace(/\s+/g, ' ').trim();
+      }
+
+      // The same folding, the other way round: a pattern that finds a folded term in the original text,
+      // for highlighting and snippets.
+      var LOOSE = {
+        'ا': '[اأإآٱ]', 'و': '[وؤۆ]', 'ي': '[يئىیێې]', 'ه': '[هةەھ]', 'ك': '[كک]', 'ر': '[رڕ]', 'ل': '[لڵ]', 'ف': '[فڤ]'
+      };
+      for (var i = 0; i < 10; i++) LOOSE[String(i)] = '[' + i + KD[i] + '۰۱۲۳۴۵۶۷۸۹'[i] + ']';
+      var GAP = '[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640\\u0591-\\u05C7\\u0730-\\u074A\\u0654\\u0655\\u200C-\\u200F\\u0621]*';
+      function looseTerm(t) {
+        var out = [];
+        for (var c of t) {
+          if (c === ' ') { out.push('[\\s«»"“”()،؛:.!؟?,;]+'); continue; }
+          out.push(LOOSE[c] || c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        }
+        return out.join(GAP);
+      }
+
+      // ---------- state ----------
+      var data = null, roots = [], texts = {}, textLoading = null, textReady = false;
+      var state = { q: '', s: 'all', l: '' };
+      var shown = 30, lastHits = [];
+      var $ = function (id) { return document.getElementById(id); };
+      var qEl = $('q');
+
+      function letterName(l) { return '«' + l + '»'; }
+
+      // ---------- loading ----------
+      fetch('/hevi/data/roots.json').then(function (r) { return r.json(); }).then(function (d) {
+        data = d;
+        roots = d.roots.map(function (x) {
+          var nf = [], of = [];
+          (x.f || []).forEach(function (f) {
+            var w = norm(f);
+            nf.push(w); of.push(f);
+            // the forms as written in the Qur'an carry their prefixes: «فالذين»، «وبالوالدين»…
+            var bare = w.replace(/^(و|ف)?(ب|ل|ك)?(ال|لل)?/, '');
+            if (bare && bare !== w && bare.length > 1) { nf.push(bare); of.push(f); }
+          });
+          return {
+            x: x, nr: norm(x.r), nf: nf, of: of, ng: norm(x.g), nh: (x.h || []).map(norm), nt: null
+          };
+        });
+        renderStatic();
+        restore();
+        run();
+      }).catch(function () {
+        $('status').textContent = 'داتای فەرهەنگەکە بار نەکرا. تکایە دووبارە هەوڵ بدەرەوە.';
+      });
+
+      function loadText() {
+        if (textLoading) return textLoading;
+        var vols = data.meta.volumes.map(function (v) { return v.n; });
+        textLoading = Promise.all(vols.map(function (n) {
+          return fetch('/hevi/data/text-' + n + '.json').then(function (r) { return r.json(); });
+        })).then(function (parts) {
+          parts.forEach(function (p) { for (var k in p) texts[k] = p[k]; });
+          roots.forEach(function (r) { var t = texts[r.x.n] || ''; r.nt = norm(t); });
+          textReady = true;
+          run();
+        }).catch(function () { textLoading = null; });
+        return textLoading;
+      }
+
+      // ---------- static parts: stats, letters, volumes, index ----------
+      function renderStatic() {
+        var m = data.meta;
+        var stats = [
+          kd(m.roots) + ' ڕیشە',
+          kd(m.volumes.length) + ' بەرگ',
+          kd(m.letters.length) + ' پیت: ' + m.letters[0] + ' – ' + m.letters[m.letters.length - 1]
+        ];
+        stats.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; $('stats').appendChild(li); });
+        $('progress').textContent = 'فەرهەنگەکە بەردەوامە: ئێستا ' + kd(m.roots) + ' ڕیشەی ' + kd(m.letters.length) +
+          ' پیتی یەکەمی تێدایە و ڕیشەکانی تر لە بەرگەکانی داهاتوودا زیاد دەکرێن. دوایین نوێکردنەوە: ' + kd(m.generated) + '.';
+
+        var chips = $('letters');
+        [''].concat(m.letters).forEach(function (l) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.l = l;
+          b.textContent = l || 'هەموو پیتەکان';
+          b.setAttribute('aria-pressed', String(l === state.l));
+          if (!l) b.style.fontSize = '14px';
+          chips.appendChild(b);
+        });
+
+        m.volumes.forEach(function (v) {
+          var a = document.createElement('a');
+          a.className = 'vol';
+          a.href = '/hevi/v' + v.n + '/';
+          a.innerHTML = '<span class="vol__n"></span><span class="vol__range" lang="ar"></span><span class="vol__meta"></span><span class="vol__read">بیخوێنەوە ←</span>';
+          var head = a.querySelector('.vol__n');
+          head.textContent = 'بەرگی ' + kd(v.n);
+          if (v.open) { var o = document.createElement('span'); o.className = 'vol__open'; o.textContent = 'بەردەوامە'; head.appendChild(o); }
+          a.querySelector('.vol__range').textContent = v.first + ' – ' + v.last;
+          a.querySelector('.vol__meta').textContent = kd(v.roots) + ' ڕیشە (ژمارە ' + kd(v.from) + '–' + kd(v.to) + ') · پیتی ' + v.letters.join('، ');
+          $('vols').appendChild(a);
+        });
+
+        var byL = {};
+        roots.forEach(function (r) { (byL[r.x.l] = byL[r.x.l] || []).push(r.x); });
+        m.letters.forEach(function (l) {
+          var sec = document.createElement('section');
+          sec.className = 'letter';
+          var h = document.createElement('h3');
+          h.innerHTML = 'پیتی <b></b> <span></span>';
+          h.querySelector('b').textContent = l;
+          h.querySelector('span').textContent = '· ' + kd(byL[l].length) + ' ڕیشە';
+          var box = document.createElement('div');
+          box.className = 'roots';
+          box.lang = 'ar';
+          byL[l].forEach(function (x) {
+            var a = document.createElement('a');
+            a.href = rootHref(x);
+            a.textContent = x.r;
+            a.title = x.g;
+            box.appendChild(a);
+          });
+          sec.append(h, box);
+          $('index').appendChild(sec);
+        });
+      }
+
+      function rootHref(x) { return '/hevi/v' + x.v + '/#r-' + x.n; }
+
+      // ---------- query parsing and matching ----------
+      function parse(q) {
+        var terms = [], m, re = /"([^"]+)"|«([^»]+)»|(\S+)/g;
+        while ((m = re.exec(q))) {
+          var t = norm(m[1] || m[2] || m[3]);
+          if (t) terms.push(t);
+        }
+        return terms;
+      }
+
+      function count(hay, t) {
+        var n = 0, i = hay.indexOf(t);
+        while (i !== -1 && n < 60) { n++; i = hay.indexOf(t, i + t.length); }
+        return n;
+      }
+
+      // One term against one root: which fields it is found in, and a score. The root itself and the
+      // Qur'anic word forms weigh most, then the short meanings, the section headings, and the article text.
+      function matchTerm(r, t, s) {
+        var w = { score: 0, root: false, forms: [], gloss: false, heads: [], text: 0 };
+        var useRoot = s === 'all' || s === 'root', useMeaning = s === 'all' || s === 'meaning', useText = s === 'all' || s === 'text';
+        if (useRoot) {
+          if (r.nr === t || (t.length === 3 && t[1] === t[2] && r.nr === t.slice(0, 2))) { w.root = true; w.score += 1000; }
+          else if (t.length >= 2 && r.nr.indexOf(t) === 0) { w.root = true; w.score += 200; }
+          var exact = false;
+          r.nf.forEach(function (f, i) {
+            if (f === t) exact = true;
+            if (f === t || (t.length >= 3 && f.indexOf(t) !== -1)) {
+              if (w.forms.length < 4 && w.forms.indexOf(r.of[i]) === -1) w.forms.push(r.of[i]);
+            }
+          });
+          if (exact) w.score += 600; else if (w.forms.length) w.score += 120;
+          // prefixes the query itself may carry: «والكتاب» should still find «كتاب»
+          if (!w.root && !w.forms.length && t.length > 3) {
+            var bare = t.replace(/^(و|ف)?(ب|ل|ك)?(ال|لل)?/, '');
+            var bi = r.nf.indexOf(bare);
+            if (bare !== t && bi !== -1) { w.forms.push(r.of[bi]); w.score += 300; }
+          }
+        }
+        if (useMeaning && t.length >= 2) {
+          if (r.ng.indexOf(t) !== -1) { w.gloss = true; w.score += 110; }
+          r.nh.forEach(function (h, i) { if (h.indexOf(t) !== -1 && w.heads.length < 3) { w.heads.push(r.x.h[i]); } });
+          if (w.heads.length) w.score += 70;
+        }
+        if (useText && r.nt && t.length >= 2) {
+          w.text = count(r.nt, t);
+          if (w.text) w.score += Math.min(w.text, 30) * 4;
+        }
+        w.any = w.root || w.forms.length || w.gloss || w.heads.length || w.text;
+        return w;
+      }
+
+      function search() {
+        var terms = parse(state.q);
+        if (!terms.length) return null;
+        var hits = [];
+        roots.forEach(function (r) {
+          if (state.l && r.x.l !== state.l) return;
+          var total = 0, per = [];
+          for (var i = 0; i < terms.length; i++) {
+            var w = matchTerm(r, terms[i], state.s);
+            if (!w.any) return;
+            total += w.score;
+            per.push(w);
+          }
+          hits.push({ r: r, score: total, per: per });
+        });
+        hits.sort(function (a, b) { return b.score - a.score || a.r.x.n - b.r.x.n; });
+        return { terms: terms, hits: hits };
+      }
+
+      // ---------- rendering results ----------
+      function markInto(el, text, re) {
+        el.textContent = '';
+        if (!re) { el.textContent = text; return; }
+        var last = 0, m;
+        re.lastIndex = 0;
+        while ((m = re.exec(text))) {
+          if (!m[0]) { re.lastIndex++; continue; }
+          if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var mk = document.createElement('mark');
+          mk.textContent = m[0];
+          el.appendChild(mk);
+          last = m.index + m[0].length;
+        }
+        if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+      }
+
+      function snippets(text, re, max) {
+        var out = [], m, used = -1;
+        re.lastIndex = 0;
+        while ((m = re.exec(text)) && out.length < max) {
+          if (!m[0]) { re.lastIndex++; continue; }
+          if (m.index < used) continue;
+          var a = Math.max(0, m.index - 90), b = Math.min(text.length, m.index + m[0].length + 110);
+          var nl1 = text.lastIndexOf('\n', m.index); if (nl1 >= a) a = nl1 + 1;
+          var nl2 = text.indexOf('\n', m.index + m[0].length); if (nl2 !== -1 && nl2 < b) b = nl2;
+          if (a > 0) { var sp = text.indexOf(' ', a); if (sp !== -1 && sp < m.index) a = sp + 1; }
+          if (b < text.length) { var sp2 = text.lastIndexOf(' ', b); if (sp2 > m.index + m[0].length) b = sp2; }
+          out.push((a > 0 ? '… ' : '') + text.slice(a, b) + (b < text.length ? ' …' : ''));
+          used = b;
+        }
+        return out;
+      }
+
+      function hitCard(h, re) {
+        var x = h.r.x;
+        var a = document.createElement('a');
+        a.className = 'hit';
+        a.href = rootHref(x);
+
+        var head = document.createElement('div');
+        head.className = 'hit__head';
+        var root = document.createElement('span');
+        root.className = 'hit__root';
+        root.lang = 'ar';
+        root.textContent = x.r;
+        head.appendChild(root);
+        [
+          'ڕیشەی ژمارە ' + kd(x.n),
+          'پیتی ' + letterName(x.l),
+          'بەرگی ' + kd(x.v),
+          x.q ? 'لە قورئاندا ' + x.q + ' جار' : ''
+        ].forEach(function (t) {
+          if (!t) return;
+          var b = document.createElement('span'); b.className = 'badge'; b.textContent = t; head.appendChild(b);
+        });
+        a.appendChild(head);
+
+        var gloss = document.createElement('p');
+        gloss.className = 'hit__gloss';
+        markInto(gloss, x.g, re);
+        a.appendChild(gloss);
+
+        // where each term was found
+        var where = document.createElement('div');
+        where.className = 'hit__where';
+        var forms = [], heads = [], text = 0, rootHit = false, glossHit = false;
+        h.per.forEach(function (w) {
+          if (w.root) rootHit = true;
+          if (w.gloss) glossHit = true;
+          w.forms.forEach(function (f) { if (forms.indexOf(f) === -1) forms.push(f); });
+          w.heads.forEach(function (f) { if (heads.indexOf(f) === -1) heads.push(f); });
+          text = Math.max(text, w.text);
+        });
+        function tag(label, value) {
+          var s = document.createElement('span'); s.className = 'where';
+          s.appendChild(document.createTextNode(label));
+          if (value) { var b = document.createElement('b'); b.textContent = value; b.lang = 'ar'; s.appendChild(document.createTextNode(': ')); s.appendChild(b); }
+          where.appendChild(s);
+        }
+        if (rootHit) tag('ڕیشە');
+        if (forms.length) tag('وشەی قورئانی', forms.slice(0, 4).join('، '));
+        if (glossHit) tag('واتا');
+        if (heads.length) tag('سەردێڕ', heads[0]);
+        if (text) tag('لە دەقی وتارەکەدا', kd(text >= 60 ? '٦٠+' : text) + ' جار');
+        if (where.childNodes.length) a.appendChild(where);
+
+        if (text && re && texts[x.n]) {
+          snippets(texts[x.n], re, 2).forEach(function (s) {
+            var p = document.createElement('p'); p.className = 'snip'; p.dir = 'auto';
+            markInto(p, s, re);
+            a.appendChild(p);
+          });
+        }
+        return a;
+      }
+
+      function renderHits() {
+        var box = $('results');
+        box.textContent = '';
+        var re = lastRe;
+        lastHits.slice(0, shown).forEach(function (h) { box.appendChild(hitCard(h, re)); });
+        $('more').hidden = lastHits.length <= shown;
+      }
+
+      var lastRe = null;
+      function run() {
+        if (!data) return;
+        var res = search();
+        var status = $('status');
+        status.textContent = '';
+        var browse = $('browse');
+        if (!res) {
+          lastHits = [];
+          $('results').textContent = '';
+          $('more').hidden = true;
+          browse.hidden = false;
+          return;
+        }
+        browse.hidden = true;
+        var needText = state.s === 'all' || state.s === 'text';
+        if (needText && !textReady) loadText();
+
+        lastHits = res.hits;
+        lastRe = new RegExp(res.terms.map(looseTerm).join('|'), 'gi');
+        shown = 30;
+
+        var n = document.createElement('span');
+        if (lastHits.length) {
+          n.innerHTML = '<strong></strong> ڕیشە دۆزرانەوە';
+          n.querySelector('strong').textContent = kd(lastHits.length);
+        } else {
+          n.textContent = needText && !textReady ? 'هێشتا هیچ نەدۆزرایەوە…' : 'هیچ ڕیشەیەک نەدۆزرایەوە.';
+        }
+        status.appendChild(n);
+        if (needText && !textReady) {
+          var l = document.createElement('span');
+          l.className = 'loading';
+          l.textContent = 'دەقی تەواوی وتارەکان باردەکرێت…';
+          status.appendChild(l);
+        }
+        renderHits();
+        if (!lastHits.length && (!needText || textReady)) {
+          var e = document.createElement('div');
+          e.className = 'empty';
+          e.textContent = 'شێوەیەکی تری وشەکە تاقی بکەرەوە، یان گەڕان لە «هەموو شوێنێک» و «هەموو پیتەکان» هەڵبژێرە.';
+          $('results').appendChild(e);
+        }
+      }
+
+      // ---------- the URL keeps the search, so a result can be shared and the back button works ----------
+      function save() {
+        var p = new URLSearchParams();
+        if (state.q) p.set('q', state.q);
+        if (state.s !== 'all') p.set('s', state.s);
+        if (state.l) p.set('l', state.l);
+        var qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+        try { sessionStorage.setItem('hevi-search', qs); } catch (e) {}
+      }
+
+      function restore() {
+        var qs = location.search.slice(1);
+        if (!qs) { try { qs = sessionStorage.getItem('hevi-search') || ''; } catch (e) {} }
+        var p = new URLSearchParams(qs);
+        state.q = p.get('q') || '';
+        state.s = ['all', 'root', 'meaning', 'text'].indexOf(p.get('s')) !== -1 ? p.get('s') : 'all';
+        state.l = data.meta.letters.indexOf(p.get('l')) !== -1 ? p.get('l') : '';
+        qEl.value = state.q;
+        syncControls();
+        if (qs) save();
+      }
+
+      function syncControls() {
+        $('clear').hidden = !state.q;
+        document.body.classList.toggle('has-q', !!state.q);
+        document.querySelectorAll('#scope button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === state.s)); });
+        document.querySelectorAll('#letters button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === state.l)); });
+      }
+
+      // ---------- events ----------
+      var timer = null;
+      qEl.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { state.q = qEl.value; syncControls(); save(); run(); }, 160);
+      });
+      $('clear').addEventListener('click', function () { qEl.value = ''; state.q = ''; syncControls(); save(); run(); qEl.focus(); });
+      $('scope').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        state.s = b.dataset.s; syncControls(); save(); run();
+      });
+      $('letters').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        state.l = b.dataset.l; syncControls(); save();
+        if (!state.q && state.l) {
+          var sec = [].find.call(document.querySelectorAll('.letter'), function (s) { return s.querySelector('b').textContent === state.l; });
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        run();
+      });
+      $('more').addEventListener('click', function () { shown += 30; renderHits(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); qEl.select(); }
+        else if (e.key === 'Escape' && document.activeElement === qEl && qEl.value) { $('clear').click(); }
+      });
+    })();
+    </script>
+  </body>
+</html>
