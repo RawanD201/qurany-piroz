@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261205a"></script>
+    <script src="/i18n.js?v=20261206a"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -461,8 +461,8 @@
         }
 
         .explore .haram-link { max-width: none; margin: 0; }
-        /* The last card, AllMosques, takes the full row under the pairs. */
-        #mosques-link { grid-column: 1 / -1; }
+        /* Six cards, three pairs. (With an odd number, give the last card the full row:
+           grid-column: 1 / -1.) */
         .donations-link { grid-column: 1 / -1; justify-self: center; margin-top: 18px; }
 
         .sims-sheet { width: min(720px, calc(100% - 48px)); }
@@ -575,6 +575,40 @@
           <span class="haram-link__text">
             <span class="haram-link__title" data-i18n="index.hevi">فەرهەنگی ڕیشەناسیی هێڤی</span>
             <span class="haram-link__note" data-i18n="index.heviNote">ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو</span>
+          </span>
+          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- «ناکۆکییە قورئانییەکان» (/disputes/, see DISPUTES.md): six long explainers that weigh the
+             evidence on hard questions about the Qur'an. In Central Kurdish only, like Hevi. -->
+        <a class="haram-link" id="disputes-link" href="/disputes/">
+          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="disputes-tile" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9C95A"/>
+                <stop offset="1" stop-color="#B8891F"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="12" fill="url(#disputes-tile)"/>
+            <!-- A balance: a book of evidence in one pan, a weight in the other. -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M12 15.5l-3.6 9M12 15.5l3.6 9M32 15.5l-3.6 9M32 15.5l3.6 9" stroke="#3A4052" stroke-width="1.2"/>
+              <path d="M11 15.5h22" stroke="#232838" stroke-width="2.2"/>
+              <path d="M22 13v19" stroke="#14161E" stroke-width="2.4"/>
+            </g>
+            <rect x="15.5" y="31.5" width="13" height="3.2" rx="1.6" fill="#14161E"/>
+            <path d="M7.4 24.5h9.2a4.6 4.6 0 0 1-9.2 0z" fill="#232838"/>
+            <path d="M27.4 24.5h9.2a4.6 4.6 0 0 1-9.2 0z" fill="#232838"/>
+            <rect x="9.4" y="20.6" width="5.2" height="3.6" rx=".8" fill="#F6E7A8"/>
+            <circle cx="32" cy="22.3" r="2" fill="#E9CF6E"/>
+            <circle cx="22" cy="11.5" r="3" fill="#14161E"/>
+            <circle cx="22" cy="11.5" r="1.5" fill="#F6E7A8"/>
+          </svg>
+          <span class="haram-link__text">
+            <span class="haram-link__title" data-i18n="index.disputes">ناکۆکییە قورئانییەکان</span>
+            <span class="haram-link__note" data-i18n="index.disputesNote">شەش پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک</span>
           </span>
           <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>

@@ -26,6 +26,8 @@ QPI18n.register('ms', {
   "index.lineageNote": "Generasi demi generasi dari Adam, seperti yang dicatat oleh Ibn Ishaq, dengan sumber setiap nama",
   "index.hevi": "Kamus Etimologi Hevi",
   "index.heviNote": "Akar kata Arab al-Quran dihuraikan dalam bahasa Kurdi: semua jilid, boleh dicari sepenuhnya",
+  "index.disputes": "Pertikaian tentang al-Quran",
+  "index.disputesNote": "Enam soalan sukar tentang al-Quran, ditimbang secara saksama dalam bahasa Kurdi, dengan sumber setiap dakwaan",
   "sims.title": "Dalam 3D",
   "sims.accounts": "Kisah-kisah al-Quran",
   "sims.langNote": "Kisah-kisah ini tersedia dalam bahasa Inggeris, Kurdi dan Arab.",

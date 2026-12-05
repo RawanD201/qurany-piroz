@@ -26,6 +26,8 @@ QPI18n.register('ku', {
   "index.lineageNote": "Nifş bi nifş ji Adem ve, wek ku Ibn Ishaq tomar kiriye, bi çavkaniya her navî",
   "index.hevi": "Ferhenga Rehnasiyê ya Hêvî",
   "index.heviNote": "Rehên erebî yên Quranê bi kurdî: hemû cild, bi lêgerîneke temam",
+  "index.disputes": "Nakokiyên Quranê",
+  "index.disputesNote": "Şeş pirsên dijwar li ser Quranê, bi bêalî û bi çavkaniya her îdîayê",
   "sims.title": "3D",
   "sims.accounts": "Çîrokên Quranê",
   "sims.langNote": "Çîrok bi Îngilîzî, Kurdiya Navendî û Erebî hene.",

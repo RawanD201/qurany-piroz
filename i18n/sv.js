@@ -26,6 +26,8 @@ QPI18n.register('sv', {
   "index.lineageNote": "Generation för generation från Adam, så som Ibn Ishaq återgav den, med källan till varje namn",
   "index.hevi": "Hevis etymologiska ordbok",
   "index.heviNote": "Koranens arabiska rötter förklarade på kurdiska: alla band, helt sökbara",
+  "index.disputes": "Tvistefrågor om Koranen",
+  "index.disputesNote": "Sex svåra frågor om Koranen, opartiskt prövade på kurdiska, med källan till varje påstående",
   "sims.title": "I 3D",
   "sims.accounts": "Berättelser ur Koranen",
   "sims.langNote": "Berättelserna finns på engelska, kurdiska och arabiska.",

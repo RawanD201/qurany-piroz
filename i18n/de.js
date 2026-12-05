@@ -26,6 +26,8 @@ QPI18n.register('de', {
   "index.lineageNote": "Generation für Generation von Adam an, wie Ibn Ishaq sie überliefert, mit der Quelle zu jedem Namen",
   "index.hevi": "Hevi – Etymologisches Wörterbuch",
   "index.heviNote": "Die arabischen Wurzeln des Korans, auf Kurdisch erklärt: alle Bände, vollständig durchsuchbar",
+  "index.disputes": "Streitfragen zum Koran",
+  "index.disputesNote": "Sechs schwierige Fragen zum Koran, unparteiisch auf Kurdisch abgewogen, mit der Quelle jeder Behauptung",
   "sims.title": "In 3D",
   "sims.accounts": "Erzählungen aus dem Koran",
   "sims.langNote": "Die Erzählungen gibt es auf Englisch, Kurdisch und Arabisch.",

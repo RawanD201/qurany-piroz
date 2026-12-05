@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261205a';
+  var VERSION = '20261206a';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -340,6 +340,8 @@
     'index.lineageNote': 'نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک',
     'index.hevi': 'فەرهەنگی ڕیشەناسیی هێڤی',
     'index.heviNote': 'ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو',
+    'index.disputes': 'ناکۆکییە قورئانییەکان',
+    'index.disputesNote': 'شەش پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک',
     'sims.title': 'سێ-ڕەهەندییەکان',
     'sims.accounts': 'گێڕانەوەکانی قورئان',
     'sims.langNote': 'گێڕانەوەکان بە کوردی، عەرەبی و ئینگلیزی بەردەستن.',
@@ -439,6 +441,8 @@
     'index.lineageNote': 'Generation by generation from Adam, as Ibn Ishaq recorded it, with the source of every name',
     'index.hevi': 'Hevi Etymological Dictionary',
     'index.heviNote': 'The Qur’an’s Arabic roots, explained in Kurdish: every volume, fully searchable',
+    'index.disputes': 'Qur’anic Disputes',
+    'index.disputesNote': 'Six hard questions about the Qur’an, weighed impartially in Kurdish, with the source of every claim',
     'sims.title': 'In 3D',
     'sims.accounts': 'Accounts from the Quran',
     'sims.langNote': 'The accounts are available in English, Kurdish and Arabic.',
@@ -539,6 +543,8 @@
     'index.lineageNote': 'آدم سے نسل در نسل، جیسا کہ ابن اسحاق نے درج کیا، ہر نام کے ماخذ کے ساتھ',
     'index.hevi': 'ہیوی اشتقاقی لغت',
     'index.heviNote': 'قرآن کے عربی مادّے کردی زبان میں: تمام جلدیں، مکمل تلاش کے ساتھ',
+    'index.disputes': 'قرآنی تنازعات',
+    'index.disputesNote': 'قرآن کے بارے میں چھ مشکل سوالات، کردی زبان میں غیر جانبداری سے، ہر دعوے کے ماخذ کے ساتھ',
     'sims.title': '3D',
     'sims.accounts': 'قرآن کے واقعات',
     'sims.langNote': 'یہ واقعات انگریزی، کردی اور عربی میں دستیاب ہیں۔',
@@ -638,6 +644,8 @@
     'index.lineageNote': 'جيلًا بعد جيل من آدم، كما رواه ابن إسحاق، مع مصدر كل اسم',
     'index.hevi': 'معجم هيڤي الاشتقاقي',
     'index.heviNote': 'جذور القرآن العربية مشروحةً بالكردية: جميع المجلدات مع بحث شامل',
+    'index.disputes': 'مسائل قرآنية خلافية',
+    'index.disputesNote': 'ستة أسئلة صعبة عن القرآن، تُوزن بحياد وبالكردية، مع مصدر كل دعوى',
     'sims.title': 'ثلاثي الأبعاد',
     'sims.accounts': 'قصص من القرآن',
     'sims.langNote': 'القصص متاحة بالعربية والكردية والإنجليزية.',
@@ -737,6 +745,8 @@
     'index.lineageNote': 'نسل به نسل از آدم، چنان‌که ابن اسحاق ثبت کرده، با منبع هر نام',
     'index.hevi': 'فرهنگ ریشه‌شناسی هیوی',
     'index.heviNote': 'ریشه‌های عربی قرآن به زبان کردی: همهٔ جلدها با جست‌وجوی کامل',
+    'index.disputes': 'مسائل بحث‌برانگیز قرآنی',
+    'index.disputesNote': 'شش پرسش دشوار دربارهٔ قرآن، بی‌طرفانه و به زبان کردی، با منبع هر ادعا',
     'sims.title': 'سه‌بعدی',
     'sims.accounts': 'داستان‌های قرآن',
     'sims.langNote': 'داستان‌ها به انگلیسی، کردی و عربی در دسترس‌اند.',
@@ -836,6 +846,8 @@
     'index.lineageNote': 'Âdem’den nesil nesil, İbn İshak’ın kaydettiği gibi, her ismin kaynağıyla',
     'index.hevi': 'Hevi Köken Sözlüğü',
     'index.heviNote': 'Kur’an’ın Arapça kökleri Kürtçe açıklamalarıyla: tüm ciltler, tam arama ile',
+    'index.disputes': 'Kur’an Tartışmaları',
+    'index.disputesNote': 'Kur’an hakkında altı zor soru, Kürtçe ve tarafsızca, her iddianın kaynağıyla',
     'sims.title': '3D',
     'sims.accounts': 'Kur’an’dan kıssalar',
     'sims.langNote': 'Kıssalar İngilizce, Kürtçe ve Arapça olarak sunulur.',

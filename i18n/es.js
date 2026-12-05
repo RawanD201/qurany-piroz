@@ -26,6 +26,8 @@ QPI18n.register('es', {
   "index.lineageNote": "Generación tras generación desde Adán, tal como la recogió Ibn Ishaq, con la fuente de cada nombre",
   "index.hevi": "Diccionario etimológico Hevi",
   "index.heviNote": "Las raíces árabes del Corán explicadas en kurdo: todos los volúmenes, con búsqueda completa",
+  "index.disputes": "Controversias coránicas",
+  "index.disputesNote": "Seis preguntas difíciles sobre el Corán, sopesadas con imparcialidad en kurdo, con la fuente de cada afirmación",
   "sims.title": "En 3D",
   "sims.accounts": "Relatos del Corán",
   "sims.langNote": "Los relatos están disponibles en inglés, kurdo y árabe.",
