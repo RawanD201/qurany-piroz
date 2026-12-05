@@ -28,6 +28,8 @@ QPI18n.register('zh-Hans', {
   "index.heviNote": "以库尔德语解释《古兰经》的阿拉伯语词根：全部卷册，可全文搜索",
   "index.disputes": "古兰经争议问题",
   "index.disputesNote": "关于《古兰经》的六个难题，以库尔德语公正权衡，每项论断均附出处",
+  "index.sections": "本站内容",
+  "index.sectionsNote": "词典、文章、照片与 3D，直接在网页浏览器中",
   "sims.title": "3D 体验",
   "sims.accounts": "《古兰经》中的故事",
   "sims.langNote": "这些故事提供英语、库尔德语和阿拉伯语版本。",

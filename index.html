@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261206a"></script>
+    <script src="/i18n.js?v=20261206b"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -248,6 +248,16 @@
       /* The photo album's card sits just before the 3D one, as a pair. */
       .haram-link + .haram-link { margin-top: 12px; }
 
+      /* The site's sections (Hevi, the disputes, the album, the lineage, 3D, AllMosques) are folded
+         under one card, closed until it is opened. The card is the <summary> of a <details>, so it
+         works without JavaScript and tells screen readers whether it is open. */
+      .sections > summary { list-style: none; cursor: pointer; }
+      .sections > summary::-webkit-details-marker { display: none; }
+      .sections[open] > summary { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
+      .sections__chev { width: 18px; height: 18px; flex: none; color: var(--brand); transition: transform 0.2s ease; }
+      .sections[open] .sections__chev { transform: rotate(180deg); }
+      .sections__grid .haram-link { margin: 12px auto 0; }
+
       /* The sheet of 3D experiences opened by the card above: a bottom sheet on phones, a
          centred panel on wider screens. */
       .sims-sheet {
@@ -454,8 +464,8 @@
         .description { max-width: 600px; font-size: 17.5px; line-height: 1.85; margin-bottom: 36px; }
 
         .explore {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          display: flex;
+          flex-direction: column;
           gap: 14px;
           margin-top: 36px;
         }
@@ -463,7 +473,13 @@
         .explore .haram-link { max-width: none; margin: 0; }
         /* Six cards, three pairs. (With an odd number, give the last card the full row:
            grid-column: 1 / -1.) */
-        .donations-link { grid-column: 1 / -1; justify-self: center; margin-top: 18px; }
+        .sections__grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+          margin-top: 14px;
+        }
+        .donations-link { align-self: center; margin-top: 18px; }
 
         .sims-sheet { width: min(720px, calc(100% - 48px)); }
       }
@@ -505,12 +521,13 @@
         .play-badge-link { margin-inline: 0; }
         .note { max-width: 520px; margin-inline: 0; }
 
-        .explore { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 0; }
+        .explore { gap: 16px; margin-top: 0; }
+        .sections__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
         .explore .haram-link { gap: 18px; padding: 20px 22px; border-radius: 20px; }
         .haram-link__icon { width: 56px; height: 56px; }
         .haram-link__title { font-size: 18px; }
         .haram-link__note { font-size: 14px; }
-        .donations-link { justify-self: start; margin-top: 8px; }
+        .donations-link { align-self: flex-start; margin-top: 8px; }
 
         .sims-sheet { width: min(900px, calc(100% - 64px)); }
       }
@@ -550,183 +567,210 @@
       </div>
 
       <div class="explore">
-        <!-- «فەرهەنگی ڕیشەناسیی هێڤی» (/hevi/, see HEVI.md): the finished volumes of the Qur'anic root
-             dictionary and a search over all of them. The dictionary is in Central Kurdish only. -->
-        <a class="haram-link" id="hevi-link" href="/hevi/">
-          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-            <defs>
-              <linearGradient id="hevi-tile" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9C95A"/>
-                <stop offset="1" stop-color="#B8891F"/>
-              </linearGradient>
-            </defs>
-            <rect width="44" height="44" rx="12" fill="url(#hevi-tile)"/>
-            <!-- A book with the root tree of the dictionary's covers on it. -->
-            <rect x="10" y="7" width="24" height="30" rx="3" fill="#232838"/>
-            <rect x="10" y="7" width="4.5" height="30" rx="2" fill="#14161E"/>
-            <g fill="none" stroke="#E9CF6E" stroke-width="1.6" stroke-linecap="round">
-              <path d="M24.5 29.5v-8.5M24.5 21l-4.5-4M24.5 21l4.5-4M24.5 21v-5"/>
-              <path d="M19.5 31.5l5-2.4 5 2.4"/>
-            </g>
-            <circle cx="20" cy="16.5" r="2.3" fill="#F6E7A8"/>
-            <circle cx="24.5" cy="14.4" r="2.6" fill="#F6E7A8"/>
-            <circle cx="29" cy="16.5" r="2.3" fill="#F6E7A8"/>
-          </svg>
-          <span class="haram-link__text">
-            <span class="haram-link__title" data-i18n="index.hevi">فەرهەنگی ڕیشەناسیی هێڤی</span>
-            <span class="haram-link__note" data-i18n="index.heviNote">ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو</span>
-          </span>
-          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <details class="sections" id="sections">
+          <summary class="haram-link">
+            <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+              <defs>
+                <linearGradient id="sections-tile" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E9C95A"/>
+                  <stop offset="1" stop-color="#B8891F"/>
+                </linearGradient>
+              </defs>
+              <rect width="44" height="44" rx="12" fill="url(#sections-tile)"/>
+              <!-- The sections as four tiles, one of them lit. -->
+              <rect x="10" y="10" width="10.5" height="10.5" rx="2.6" fill="#232838"/>
+              <rect x="23.5" y="10" width="10.5" height="10.5" rx="2.6" fill="#F6E7A8"/>
+              <rect x="10" y="23.5" width="10.5" height="10.5" rx="2.6" fill="#3A4052"/>
+              <rect x="23.5" y="23.5" width="10.5" height="10.5" rx="2.6" fill="#14161E"/>
+            </svg>
+            <span class="haram-link__text">
+              <span class="haram-link__title" data-i18n="index.sections">بەشەکانی ماڵپەڕەکە</span>
+              <span class="haram-link__note" data-i18n="index.sectionsNote">فەرهەنگ، وتار، وێنە و سێ-ڕەهەندی، ڕاستەوخۆ لە وێبگەڕەکەتدا</span>
+            </span>
+            <svg class="sections__chev" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+          <div class="sections__grid">
+            <!-- «فەرهەنگی ڕیشەناسیی هێڤی» (/hevi/, see HEVI.md): the finished volumes of the Qur'anic root
+                 dictionary and a search over all of them. The dictionary is in Central Kurdish only. -->
+            <a class="haram-link" id="hevi-link" href="/hevi/">
+              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hevi-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#hevi-tile)"/>
+                <!-- A book with the root tree of the dictionary's covers on it. -->
+                <rect x="10" y="7" width="24" height="30" rx="3" fill="#232838"/>
+                <rect x="10" y="7" width="4.5" height="30" rx="2" fill="#14161E"/>
+                <g fill="none" stroke="#E9CF6E" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M24.5 29.5v-8.5M24.5 21l-4.5-4M24.5 21l4.5-4M24.5 21v-5"/>
+                  <path d="M19.5 31.5l5-2.4 5 2.4"/>
+                </g>
+                <circle cx="20" cy="16.5" r="2.3" fill="#F6E7A8"/>
+                <circle cx="24.5" cy="14.4" r="2.6" fill="#F6E7A8"/>
+                <circle cx="29" cy="16.5" r="2.3" fill="#F6E7A8"/>
+              </svg>
+              <span class="haram-link__text">
+                <span class="haram-link__title" data-i18n="index.hevi">فەرهەنگی ڕیشەناسیی هێڤی</span>
+                <span class="haram-link__note" data-i18n="index.heviNote">ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو</span>
+              </span>
+              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
 
-        <!-- «ناکۆکییە قورئانییەکان» (/disputes/, see DISPUTES.md): six long explainers that weigh the
-             evidence on hard questions about the Qur'an. In Central Kurdish only, like Hevi. -->
-        <a class="haram-link" id="disputes-link" href="/disputes/">
-          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-            <defs>
-              <linearGradient id="disputes-tile" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9C95A"/>
-                <stop offset="1" stop-color="#B8891F"/>
-              </linearGradient>
-            </defs>
-            <rect width="44" height="44" rx="12" fill="url(#disputes-tile)"/>
-            <!-- A balance: a book of evidence in one pan, a weight in the other. -->
-            <g fill="none" stroke-linecap="round">
-              <path d="M12 15.5l-3.6 9M12 15.5l3.6 9M32 15.5l-3.6 9M32 15.5l3.6 9" stroke="#3A4052" stroke-width="1.2"/>
-              <path d="M11 15.5h22" stroke="#232838" stroke-width="2.2"/>
-              <path d="M22 13v19" stroke="#14161E" stroke-width="2.4"/>
-            </g>
-            <rect x="15.5" y="31.5" width="13" height="3.2" rx="1.6" fill="#14161E"/>
-            <path d="M7.4 24.5h9.2a4.6 4.6 0 0 1-9.2 0z" fill="#232838"/>
-            <path d="M27.4 24.5h9.2a4.6 4.6 0 0 1-9.2 0z" fill="#232838"/>
-            <rect x="9.4" y="20.6" width="5.2" height="3.6" rx=".8" fill="#F6E7A8"/>
-            <circle cx="32" cy="22.3" r="2" fill="#E9CF6E"/>
-            <circle cx="22" cy="11.5" r="3" fill="#14161E"/>
-            <circle cx="22" cy="11.5" r="1.5" fill="#F6E7A8"/>
-          </svg>
-          <span class="haram-link__text">
-            <span class="haram-link__title" data-i18n="index.disputes">ناکۆکییە قورئانییەکان</span>
-            <span class="haram-link__note" data-i18n="index.disputesNote">شەش پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک</span>
-          </span>
-          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+            <!-- «ناکۆکییە قورئانییەکان» (/disputes/, see DISPUTES.md): six long explainers that weigh the
+                 evidence on hard questions about the Qur'an. In Central Kurdish only, like Hevi. -->
+            <a class="haram-link" id="disputes-link" href="/disputes/">
+              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="disputes-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#disputes-tile)"/>
+                <!-- A balance: a book of evidence in one pan, a weight in the other. -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M12 15.5l-3.6 9M12 15.5l3.6 9M32 15.5l-3.6 9M32 15.5l3.6 9" stroke="#3A4052" stroke-width="1.2"/>
+                  <path d="M11 15.5h22" stroke="#232838" stroke-width="2.2"/>
+                  <path d="M22 13v19" stroke="#14161E" stroke-width="2.4"/>
+                </g>
+                <rect x="15.5" y="31.5" width="13" height="3.2" rx="1.6" fill="#14161E"/>
+                <path d="M7.4 24.5h9.2a4.6 4.6 0 0 1-9.2 0z" fill="#232838"/>
+                <path d="M27.4 24.5h9.2a4.6 4.6 0 0 1-9.2 0z" fill="#232838"/>
+                <rect x="9.4" y="20.6" width="5.2" height="3.6" rx=".8" fill="#F6E7A8"/>
+                <circle cx="32" cy="22.3" r="2" fill="#E9CF6E"/>
+                <circle cx="22" cy="11.5" r="3" fill="#14161E"/>
+                <circle cx="22" cy="11.5" r="1.5" fill="#F6E7A8"/>
+              </svg>
+              <span class="haram-link__text">
+                <span class="haram-link__title" data-i18n="index.disputes">ناکۆکییە قورئانییەکان</span>
+                <span class="haram-link__note" data-i18n="index.disputesNote">شەش پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک</span>
+              </span>
+              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
 
-        <!-- The photo album (/album/, see ALBUM.md). The script below adds this page's language to
-             the link. -->
-        <a class="haram-link" id="album-link" href="/album/">
-          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-            <defs>
-              <linearGradient id="album-tile" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9C95A"/>
-                <stop offset="1" stop-color="#B8891F"/>
-              </linearGradient>
-            </defs>
-            <rect width="44" height="44" rx="12" fill="url(#album-tile)"/>
-            <rect x="14" y="8" width="22" height="18" rx="3" fill="#3A4052" transform="rotate(10 25 17)"/>
-            <rect x="8" y="14" width="25" height="21" rx="3" fill="#F6E7A8"/>
-            <rect x="10.5" y="16.5" width="20" height="16" rx="1.5" fill="#232838"/>
-            <path d="M10.5 32.5l6-7.5 4.5 4.5 3-3 6.5 6z" fill="#E9CF6E"/>
-            <circle cx="25.5" cy="21" r="2.2" fill="#F6E7A8"/>
-          </svg>
-          <span class="haram-link__text">
-            <span class="haram-link__title" data-i18n="index.album">ئەلبومی وێنەکان</span>
-            <span class="haram-link__note" data-i18n="index.albumNote">وێنەکانی پێغەمبەران موحەممەد (د.خ)، عیسا (د.خ) و مووسا (د.خ)</span>
-          </span>
-          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+            <!-- The photo album (/album/, see ALBUM.md). The script below adds this page's language to
+                 the link. -->
+            <a class="haram-link" id="album-link" href="/album/">
+              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="album-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#album-tile)"/>
+                <rect x="14" y="8" width="22" height="18" rx="3" fill="#3A4052" transform="rotate(10 25 17)"/>
+                <rect x="8" y="14" width="25" height="21" rx="3" fill="#F6E7A8"/>
+                <rect x="10.5" y="16.5" width="20" height="16" rx="1.5" fill="#232838"/>
+                <path d="M10.5 32.5l6-7.5 4.5 4.5 3-3 6.5 6z" fill="#E9CF6E"/>
+                <circle cx="25.5" cy="21" r="2.2" fill="#F6E7A8"/>
+              </svg>
+              <span class="haram-link__text">
+                <span class="haram-link__title" data-i18n="index.album">ئەلبومی وێنەکان</span>
+                <span class="haram-link__note" data-i18n="index.albumNote">وێنەکانی پێغەمبەران موحەممەد (د.خ)، عیسا (د.خ) و مووسا (د.خ)</span>
+              </span>
+              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
 
-        <!-- The line of Muhammad ﷺ (/lineage/, see LINEAGE.md): the lineage drawn generation by
-             generation, with the source of every name. The script below adds this page's
-             language to the link. -->
-        <a class="haram-link" id="lineage-link" href="/lineage/">
-          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-            <defs>
-              <linearGradient id="lineage-tile" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9C95A"/>
-                <stop offset="1" stop-color="#B8891F"/>
-              </linearGradient>
-            </defs>
-            <rect width="44" height="44" rx="12" fill="url(#lineage-tile)"/>
-            <!-- One line of generations rising to a bright node, with brothers branching off. -->
-            <g fill="none" stroke-linecap="round">
-              <path d="M22 31.5c-3.2-1.6-6.6-3.6-9-8" stroke="#3A4052" stroke-width="1.7"/>
-              <path d="M22 24.5c3.2-1.4 6.4-3.4 8.6-7.6" stroke="#3A4052" stroke-width="1.7"/>
-              <path d="M22 37.5V12" stroke="#14161E" stroke-width="2.6"/>
-            </g>
-            <circle cx="13" cy="23.5" r="1.9" fill="#3A4052"/>
-            <circle cx="30.6" cy="16.9" r="1.9" fill="#3A4052"/>
-            <circle cx="22" cy="31.5" r="2.5" fill="#232838"/>
-            <circle cx="22" cy="24.5" r="2.5" fill="#232838"/>
-            <circle cx="22" cy="17.8" r="2.5" fill="#232838"/>
-            <circle cx="22" cy="10.5" r="4.6" fill="#14161E"/>
-            <circle cx="22" cy="10.5" r="2.7" fill="#F6E7A8"/>
-          </svg>
-          <span class="haram-link__text">
-            <span class="haram-link__title" data-i18n="index.lineage">ڕەچەڵەکی موحەممەد (د.خ)</span>
-            <span class="haram-link__note" data-i18n="index.lineageNote">نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک</span>
-          </span>
-          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+            <!-- The line of Muhammad ﷺ (/lineage/, see LINEAGE.md): the lineage drawn generation by
+                 generation, with the source of every name. The script below adds this page's
+                 language to the link. -->
+            <a class="haram-link" id="lineage-link" href="/lineage/">
+              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lineage-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#lineage-tile)"/>
+                <!-- One line of generations rising to a bright node, with brothers branching off. -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M22 31.5c-3.2-1.6-6.6-3.6-9-8" stroke="#3A4052" stroke-width="1.7"/>
+                  <path d="M22 24.5c3.2-1.4 6.4-3.4 8.6-7.6" stroke="#3A4052" stroke-width="1.7"/>
+                  <path d="M22 37.5V12" stroke="#14161E" stroke-width="2.6"/>
+                </g>
+                <circle cx="13" cy="23.5" r="1.9" fill="#3A4052"/>
+                <circle cx="30.6" cy="16.9" r="1.9" fill="#3A4052"/>
+                <circle cx="22" cy="31.5" r="2.5" fill="#232838"/>
+                <circle cx="22" cy="24.5" r="2.5" fill="#232838"/>
+                <circle cx="22" cy="17.8" r="2.5" fill="#232838"/>
+                <circle cx="22" cy="10.5" r="4.6" fill="#14161E"/>
+                <circle cx="22" cy="10.5" r="2.7" fill="#F6E7A8"/>
+              </svg>
+              <span class="haram-link__text">
+                <span class="haram-link__title" data-i18n="index.lineage">ڕەچەڵەکی موحەممەد (د.خ)</span>
+                <span class="haram-link__note" data-i18n="index.lineageNote">نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک</span>
+              </span>
+              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
 
-        <!-- Opens the sheet of 3D experiences below: the Haram and the Quranic simulations in /3d/.
-             Without JavaScript it is still a plain link to the Haram. -->
-        <a class="haram-link" id="explore-3d" href="/haram/" aria-haspopup="dialog" aria-controls="sims-sheet">
-          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-            <defs>
-              <linearGradient id="haram-tile" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9C95A"/>
-                <stop offset="1" stop-color="#B8891F"/>
-              </linearGradient>
-            </defs>
-            <rect width="44" height="44" rx="12" fill="url(#haram-tile)"/>
-            <path d="M8 16l14-5 14 5-14 5z" fill="#3A4052"/>
-            <path d="M8 16l14 5v14L8 30z" fill="#14161E"/>
-            <path d="M22 21l14-5v14l-14 5z" fill="#232838"/>
-            <path d="M8 19.2l14 5v2.2l-14-5z" fill="#F6E7A8"/>
-            <path d="M22 24.2l14-5v2.2l-14 5z" fill="#E9CF6E"/>
-          </svg>
-          <span class="haram-link__text">
-            <span class="haram-link__title" data-i18n="index.explore3d">بگەڕە سێ-ڕەهەندییەکان</span>
-            <span class="haram-link__note" data-i18n="index.explore3dNote">حەرەم و گێڕانەوەکانی قورئان بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
-          </span>
-          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+            <!-- Opens the sheet of 3D experiences below: the Haram and the Quranic simulations in /3d/.
+                 Without JavaScript it is still a plain link to the Haram. -->
+            <a class="haram-link" id="explore-3d" href="/haram/" aria-haspopup="dialog" aria-controls="sims-sheet">
+              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="haram-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#haram-tile)"/>
+                <path d="M8 16l14-5 14 5-14 5z" fill="#3A4052"/>
+                <path d="M8 16l14 5v14L8 30z" fill="#14161E"/>
+                <path d="M22 21l14-5v14l-14 5z" fill="#232838"/>
+                <path d="M8 19.2l14 5v2.2l-14-5z" fill="#F6E7A8"/>
+                <path d="M22 24.2l14-5v2.2l-14 5z" fill="#E9CF6E"/>
+              </svg>
+              <span class="haram-link__text">
+                <span class="haram-link__title" data-i18n="index.explore3d">بگەڕە سێ-ڕەهەندییەکان</span>
+                <span class="haram-link__note" data-i18n="index.explore3dNote">حەرەم و گێڕانەوەکانی قورئان بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
+              </span>
+              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
 
-        <!-- AllMosques (/mosques/, see SIMULATIONS.md): the 3D Earth showing that prayer never
-             stops. The script below hands it this page's language. -->
-        <a class="haram-link" id="mosques-link" href="/mosques/">
-          <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-            <rect width="44" height="44" rx="12" fill="url(#haram-tile)"/>
-            <!-- A globe, its sunlit half lighter, with mosque pins on it. -->
-            <circle cx="22" cy="22" r="13" fill="#14161E"/>
-            <path d="M22 9a13 13 0 0 1 0 26z" fill="#3A4052"/>
-            <g fill="none" stroke="#F6E7A8" stroke-opacity="0.55" stroke-width="1.2">
-              <ellipse cx="22" cy="22" rx="6" ry="13"/>
-              <path d="M9 22h26M10.6 15.5h22.8M10.6 28.5h22.8M22 9v26"/>
-            </g>
-            <circle cx="22" cy="22" r="13" fill="none" stroke="#F6E7A8" stroke-width="1.6"/>
-            <circle cx="16" cy="18.5" r="2" fill="#E9CF6E"/>
-            <circle cx="27.5" cy="25.5" r="2" fill="#E9CF6E"/>
-            <circle cx="25" cy="15.5" r="2" fill="#E9CF6E"/>
-          </svg>
-          <span class="haram-link__text">
-            <span class="haram-link__title" data-i18n="index.mosques">نوێژ هەرگیز ناوەستێت</span>
-            <span class="haram-link__note" data-i18n="index.mosquesNote">مزگەوتەکانی جیهان و کاتەکانی نوێژ بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
-          </span>
-          <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+            <!-- AllMosques (/mosques/, see SIMULATIONS.md): the 3D Earth showing that prayer never
+                 stops. The script below hands it this page's language. -->
+            <a class="haram-link" id="mosques-link" href="/mosques/">
+              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="12" fill="url(#haram-tile)"/>
+                <!-- A globe, its sunlit half lighter, with mosque pins on it. -->
+                <circle cx="22" cy="22" r="13" fill="#14161E"/>
+                <path d="M22 9a13 13 0 0 1 0 26z" fill="#3A4052"/>
+                <g fill="none" stroke="#F6E7A8" stroke-opacity="0.55" stroke-width="1.2">
+                  <ellipse cx="22" cy="22" rx="6" ry="13"/>
+                  <path d="M9 22h26M10.6 15.5h22.8M10.6 28.5h22.8M22 9v26"/>
+                </g>
+                <circle cx="22" cy="22" r="13" fill="none" stroke="#F6E7A8" stroke-width="1.6"/>
+                <circle cx="16" cy="18.5" r="2" fill="#E9CF6E"/>
+                <circle cx="27.5" cy="25.5" r="2" fill="#E9CF6E"/>
+                <circle cx="25" cy="15.5" r="2" fill="#E9CF6E"/>
+              </svg>
+              <span class="haram-link__text">
+                <span class="haram-link__title" data-i18n="index.mosques">نوێژ هەرگیز ناوەستێت</span>
+                <span class="haram-link__note" data-i18n="index.mosquesNote">مزگەوتەکانی جیهان و کاتەکانی نوێژ بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
+              </span>
+              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </details>
 
         <a class="donations-link" href="donations">
           <span data-i18n="index.donations">🤍 بەخشین</span>

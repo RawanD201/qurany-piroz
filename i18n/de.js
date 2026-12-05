@@ -28,6 +28,8 @@ QPI18n.register('de', {
   "index.heviNote": "Die arabischen Wurzeln des Korans, auf Kurdisch erklärt: alle Bände, vollständig durchsuchbar",
   "index.disputes": "Streitfragen zum Koran",
   "index.disputesNote": "Sechs schwierige Fragen zum Koran, unparteiisch auf Kurdisch abgewogen, mit der Quelle jeder Behauptung",
+  "index.sections": "Auf dieser Website",
+  "index.sectionsNote": "Wörterbuch, Artikel, Fotos und 3D, direkt im Webbrowser",
   "sims.title": "In 3D",
   "sims.accounts": "Erzählungen aus dem Koran",
   "sims.langNote": "Die Erzählungen gibt es auf Englisch, Kurdisch und Arabisch.",

@@ -1,6 +1,6 @@
 # The Quranic Disputes (/disputes/)
 
-The home page's "ناکۆکییە قورئانییەکان" card, after Hevi's, opens a series of long explainers in Central
+The home page's "ناکۆکییە قورئانییەکان" card, after Hevi's in the folded "بەشەکانی ماڵپەڕەکە" section, opens a series of long explainers in Central
 Kurdish. Each one takes a hard question about the Qur'an and weighs it with an adversarial, neutral method.
 The strongest case of every side is set out next to the others, the weak arguments of every side are named,
 and every claim has a folded note with links to its sources.

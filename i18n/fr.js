@@ -28,6 +28,8 @@ QPI18n.register('fr', {
   "index.heviNote": "Les racines arabes du Coran expliquées en kurde : tous les volumes, entièrement consultables",
   "index.disputes": "Controverses coraniques",
   "index.disputesNote": "Six questions difficiles sur le Coran, pesées avec impartialité en kurde, avec la source de chaque affirmation",
+  "index.sections": "Sur ce site",
+  "index.sectionsNote": "Dictionnaire, articles, photos et 3D, directement dans votre navigateur",
   "sims.title": "En 3D",
   "sims.accounts": "Récits du Coran",
   "sims.langNote": "Les récits sont disponibles en anglais, en kurde et en arabe.",

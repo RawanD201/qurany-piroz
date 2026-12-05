@@ -28,6 +28,8 @@ QPI18n.register('ms', {
   "index.heviNote": "Akar kata Arab al-Quran dihuraikan dalam bahasa Kurdi: semua jilid, boleh dicari sepenuhnya",
   "index.disputes": "Pertikaian tentang al-Quran",
   "index.disputesNote": "Enam soalan sukar tentang al-Quran, ditimbang secara saksama dalam bahasa Kurdi, dengan sumber setiap dakwaan",
+  "index.sections": "Di laman web ini",
+  "index.sectionsNote": "Kamus, artikel, foto dan 3D, terus dalam pelayar web anda",
   "sims.title": "Dalam 3D",
   "sims.accounts": "Kisah-kisah al-Quran",
   "sims.langNote": "Kisah-kisah ini tersedia dalam bahasa Inggeris, Kurdi dan Arab.",

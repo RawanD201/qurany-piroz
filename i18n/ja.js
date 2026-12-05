@@ -28,6 +28,8 @@ QPI18n.register('ja', {
   "index.heviNote": "クルアーンのアラビア語語根をクルド語で解説：全巻を全文検索",
   "index.disputes": "クルアーンをめぐる論争",
   "index.disputesNote": "クルアーンをめぐる六つの難問をクルド語で公平に検証：すべての主張に出典付き",
+  "index.sections": "このサイトでできること",
+  "index.sectionsNote": "辞典、記事、写真、3D を Web ブラウザでそのまま",
   "sims.title": "3D",
   "sims.accounts": "クルアーンの物語",
   "sims.langNote": "物語は英語、クルド語、アラビア語で利用できます。",

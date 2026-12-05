@@ -28,6 +28,8 @@ QPI18n.register('sv', {
   "index.heviNote": "Koranens arabiska rötter förklarade på kurdiska: alla band, helt sökbara",
   "index.disputes": "Tvistefrågor om Koranen",
   "index.disputesNote": "Sex svåra frågor om Koranen, opartiskt prövade på kurdiska, med källan till varje påstående",
+  "index.sections": "På den här webbplatsen",
+  "index.sectionsNote": "Ordbok, artiklar, foton och 3D, direkt i din webbläsare",
   "sims.title": "I 3D",
   "sims.accounts": "Berättelser ur Koranen",
   "sims.langNote": "Berättelserna finns på engelska, kurdiska och arabiska.",

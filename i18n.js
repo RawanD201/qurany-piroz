@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261206a';
+  var VERSION = '20261206b';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -342,6 +342,8 @@
     'index.heviNote': 'ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو',
     'index.disputes': 'ناکۆکییە قورئانییەکان',
     'index.disputesNote': 'شەش پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک',
+    'index.sections': 'بەشەکانی ماڵپەڕەکە',
+    'index.sectionsNote': 'فەرهەنگ، وتار، وێنە و سێ-ڕەهەندی، ڕاستەوخۆ لە وێبگەڕەکەتدا',
     'sims.title': 'سێ-ڕەهەندییەکان',
     'sims.accounts': 'گێڕانەوەکانی قورئان',
     'sims.langNote': 'گێڕانەوەکان بە کوردی، عەرەبی و ئینگلیزی بەردەستن.',
@@ -443,6 +445,8 @@
     'index.heviNote': 'The Qur’an’s Arabic roots, explained in Kurdish: every volume, fully searchable',
     'index.disputes': 'Qur’anic Disputes',
     'index.disputesNote': 'Six hard questions about the Qur’an, weighed impartially in Kurdish, with the source of every claim',
+    'index.sections': 'On this website',
+    'index.sectionsNote': 'A dictionary, articles, photos and 3D, right in your web browser',
     'sims.title': 'In 3D',
     'sims.accounts': 'Accounts from the Quran',
     'sims.langNote': 'The accounts are available in English, Kurdish and Arabic.',
@@ -545,6 +549,8 @@
     'index.heviNote': 'قرآن کے عربی مادّے کردی زبان میں: تمام جلدیں، مکمل تلاش کے ساتھ',
     'index.disputes': 'قرآنی تنازعات',
     'index.disputesNote': 'قرآن کے بارے میں چھ مشکل سوالات، کردی زبان میں غیر جانبداری سے، ہر دعوے کے ماخذ کے ساتھ',
+    'index.sections': 'اس ویب سائٹ پر',
+    'index.sectionsNote': 'لغت، مضامین، تصاویر اور 3D، براہِ راست آپ کے ویب براؤزر میں',
     'sims.title': '3D',
     'sims.accounts': 'قرآن کے واقعات',
     'sims.langNote': 'یہ واقعات انگریزی، کردی اور عربی میں دستیاب ہیں۔',
@@ -646,6 +652,8 @@
     'index.heviNote': 'جذور القرآن العربية مشروحةً بالكردية: جميع المجلدات مع بحث شامل',
     'index.disputes': 'مسائل قرآنية خلافية',
     'index.disputesNote': 'ستة أسئلة صعبة عن القرآن، تُوزن بحياد وبالكردية، مع مصدر كل دعوى',
+    'index.sections': 'في هذا الموقع',
+    'index.sectionsNote': 'معجم ومقالات وصور وعروض ثلاثية الأبعاد، في متصفحك مباشرةً',
     'sims.title': 'ثلاثي الأبعاد',
     'sims.accounts': 'قصص من القرآن',
     'sims.langNote': 'القصص متاحة بالعربية والكردية والإنجليزية.',
@@ -747,6 +755,8 @@
     'index.heviNote': 'ریشه‌های عربی قرآن به زبان کردی: همهٔ جلدها با جست‌وجوی کامل',
     'index.disputes': 'مسائل بحث‌برانگیز قرآنی',
     'index.disputesNote': 'شش پرسش دشوار دربارهٔ قرآن، بی‌طرفانه و به زبان کردی، با منبع هر ادعا',
+    'index.sections': 'در این وب‌سایت',
+    'index.sectionsNote': 'فرهنگ لغت، مقاله، عکس و سه‌بعدی، مستقیم در مرورگر شما',
     'sims.title': 'سه‌بعدی',
     'sims.accounts': 'داستان‌های قرآن',
     'sims.langNote': 'داستان‌ها به انگلیسی، کردی و عربی در دسترس‌اند.',
@@ -848,6 +858,8 @@
     'index.heviNote': 'Kur’an’ın Arapça kökleri Kürtçe açıklamalarıyla: tüm ciltler, tam arama ile',
     'index.disputes': 'Kur’an Tartışmaları',
     'index.disputesNote': 'Kur’an hakkında altı zor soru, Kürtçe ve tarafsızca, her iddianın kaynağıyla',
+    'index.sections': 'Bu sitede',
+    'index.sectionsNote': 'Sözlük, makaleler, fotoğraflar ve 3D, doğrudan web tarayıcınızda',
     'sims.title': '3D',
     'sims.accounts': 'Kur’an’dan kıssalar',
     'sims.langNote': 'Kıssalar İngilizce, Kürtçe ve Arapça olarak sunulur.',

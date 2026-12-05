@@ -28,6 +28,8 @@ QPI18n.register('ku', {
   "index.heviNote": "Rehên erebî yên Quranê bi kurdî: hemû cild, bi lêgerîneke temam",
   "index.disputes": "Nakokiyên Quranê",
   "index.disputesNote": "Şeş pirsên dijwar li ser Quranê, bi bêalî û bi çavkaniya her îdîayê",
+  "index.sections": "Li vê malperê",
+  "index.sectionsNote": "Ferheng, gotar, wêne û 3D, rasterast di geroka xwe ya webê de",
   "sims.title": "3D",
   "sims.accounts": "Çîrokên Quranê",
   "sims.langNote": "Çîrok bi Îngilîzî, Kurdiya Navendî û Erebî hene.",
