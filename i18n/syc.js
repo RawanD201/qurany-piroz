@@ -22,6 +22,8 @@ QPI18n.register('syc', {
   "index.albumNote": "ܨܘܪ̈ܬܐ ܕܢܒܝ̈ܐ ܡܘܚܡܕ، ܝܫܘܥ ܘܡܘܫܐ",
   "index.mosques": "ܨܠܘܬܐ ܠܐ ܦܣܩܐ",
   "index.mosquesNote": "ܡܣܓܕ̈ܐ ܕܥܠܡܐ ܘܥܕܢ̈ܐ ܕܨܠܘܬܐ ܒ 3D، ܒܡܦܠܚܢܘܬܐ ܕܐܢܛܪܢܝܛ ܕܝܠܟ",
+  "index.lineage": "ܫܪܒܬܐ ܕܡܘܚܡܕ",
+  "index.lineageNote": "ܕܪܐ ܒܬܪ ܕܪܐ ܡܢ ܐܕܡ، ܐܝܟ ܕܟܬܒ ܐܒܢ ܐܝܣܚܩ، ܥܡ ܡܒܘܥܐ ܕܟܠ ܫܡܐ",
   "sims.title": "3D",
   "sims.accounts": "ܫܪ̈ܥܐ ܡܢ ܩܘܪܐܢ",
   "sims.langNote": "ܫܪ̈ܥܐ ܐܝܬܝܗܘܢ ܒܐܢܓܠܝܙܝܐ ܘܟܘܪܕܝܐ ܘܥܪܒܝܐ.",

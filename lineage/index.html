@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ڕەچەڵەکی محەممەد ﷺ — قورئانی پیرۆز</title>
+    <meta name="description" content="ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#0B0C11">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- The line of Muhammad ﷺ (see LINEAGE.md): the lineage drawn generation by generation, to
+         play, pause, scrub and tap for the sources. In Central Kurdish, Arabic and English, like the
+         album: ?lang= from the home page, else the language last picked on the site, else Kurdish.
+         ?from=abraham starts the line at Abraham; #12 opens on generation 12. -->
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("/fonts/vazirmatn/Vazirmatn-v33.003-wght.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFC, U+200C-200D;
+      }
+
+      /* ﷺ, which Vazirmatn does not have, from Amiri Quran; for that one character only. */
+      @font-face {
+        font-family: "QPSalawat";
+        src: url("/fonts/amiri-quran/AmiriQuran-arabic-400-fontsource-5.3.0.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+        unicode-range: U+FDFA;
+      }
+
+      /* Always dark: the line is drawn on black. */
+      :root {
+        --brand: #E2BD37;
+        --on-brand: #1A1405;
+        --bg: #0B0C11;
+        --surface: #151925;
+        --surface-2: #1D2231;
+        --text: #F4F4F5;
+        --muted: #A9AEBD;
+        --faint: #6F7586;
+        --border: rgba(226, 189, 55, 0.16);
+        --line: rgba(255, 255, 255, 0.08);
+        --canvas: #060609;
+        --top-h: 64px;
+        color-scheme: dark;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { -webkit-text-size-adjust: 100%; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Vazirmatn, QPSalawat, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      [hidden] { display: none !important; }
+
+      button { font: inherit; color: inherit; }
+      a { color: var(--brand); }
+
+      .wrap { max-width: 1600px; margin: 0 auto; padding: 0 16px; }
+      @media (min-width: 720px) { .wrap { padding: 0 24px; } }
+
+      /* ---------- header: the way back, and where the line starts ---------- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        -webkit-backdrop-filter: saturate(1.2) blur(12px);
+        backdrop-filter: saturate(1.2) blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        min-height: 64px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        min-width: 0;
+      }
+
+      .back img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border); flex: none; }
+      .back svg { width: 18px; height: 18px; flex: none; color: var(--brand); }
+      [dir="rtl"] .back svg { transform: scaleX(-1); }
+      .back:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        max-width: 100%;
+      }
+
+      .tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .tab:hover { color: var(--text); }
+      .tab[aria-selected="true"] { background: var(--brand); color: var(--on-brand); }
+      .tab .n { font-size: 12px; font-weight: 500; opacity: 0.8; font-variant-numeric: tabular-nums; }
+
+      @media (max-width: 520px) {
+        .back span { display: none; }
+        .top .wrap { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; min-height: 56px; }
+        .tabs { min-width: 0; }
+        .tab { padding: 6px 11px; font-size: 13px; gap: 6px; }
+      }
+
+      @media (max-width: 400px) { .tab .n { display: none; } }
+      @media (max-width: 340px) { .back img { display: none; } }
+
+      :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+      /* ---------- the stage: the picture and its controls ---------- */
+      .app { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+      .stage {
+        display: flex;
+        flex-direction: column;
+        height: calc(100svh - var(--top-h));
+        min-height: 480px;
+        background: var(--canvas);
+        scroll-margin-top: var(--top-h);
+      }
+
+      .box {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .frame { position: relative; flex: none; }
+
+      canvas {
+        display: block;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 14px;
+        background: var(--canvas);
+      }
+
+      .spinner {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid rgba(226, 189, 55, 0.2);
+        border-top-color: var(--brand);
+        animation: spin 0.9s linear infinite;
+      }
+
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      /* The big button over the picture, before the first play and at the end. */
+      .poster {
+        position: absolute;
+        inset-inline: 0;
+        top: 54%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        pointer-events: none;
+        padding: 0 20px;
+        text-align: center;
+      }
+
+      .big-play {
+        pointer-events: auto;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--brand);
+        color: var(--on-brand);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 0 0 10px rgba(226, 189, 55, 0.14), 0 10px 40px rgba(0, 0, 0, 0.5);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .big-play:hover { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(226, 189, 55, 0.18), 0 10px 40px rgba(0, 0, 0, 0.5); }
+      .big-play svg { width: 38px; height: 38px; }
+      .big-play .i-play { margin-inline-start: 4px; }
+      [dir="rtl"] .big-play .i-play { margin-inline-start: 0; margin-inline-end: 4px; }
+
+      .poster__hint {
+        margin: 0;
+        padding: 4px 12px;
+        border-radius: 10px;
+        background: rgba(6, 6, 9, 0.78);
+        font-size: 13px;
+        color: rgba(244, 244, 245, 0.75);
+        max-width: 340px;
+      }
+
+      /* The card for the person picked on the line. */
+      .card {
+        position: absolute;
+        inset-inline: 10px;
+        bottom: 10px;
+        max-height: min(62%, 460px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 16px 18px 14px;
+        border-radius: 16px;
+        background: rgba(21, 25, 37, 0.94);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 3px solid var(--era, var(--brand));
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+        font-size: 14px;
+        animation: card-in 0.18s ease-out;
+      }
+
+      @keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+
+      .card__close {
+        position: absolute;
+        top: 8px;
+        inset-inline-end: 8px;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+
+      .card__close:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+      .card__close svg { width: 16px; height: 16px; }
+
+      .card__gen { margin: 0 0 2px; font-size: 12px; color: var(--era, var(--brand)); font-weight: 600; }
+      [dir="ltr"] .card__gen { letter-spacing: 0.06em; text-transform: uppercase; }
+
+      .card__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding-inline-end: 34px; }
+      .card__name { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700; }
+      .card__alt { font-size: 17px; color: var(--muted); font-family: Vazirmatn, QPSalawat, sans-serif; }
+      .card__rel { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+      .card__notes { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .card__notes li { padding-inline-start: 12px; border-inline-start: 2px solid rgba(255, 255, 255, 0.12); }
+
+      .card__src { margin: 10px 0 0; font-size: 12px; color: var(--faint); }
+      .card__src b { font-weight: 600; color: var(--muted); }
+
+      .refs { color: var(--faint); font-size: 12px; }
+      .refs a { color: var(--brand); text-decoration: none; }
+      .refs a:hover { text-decoration: underline; text-underline-offset: 2px; }
+      .note-refs { display: block; margin-top: 1px; }
+
+      /* ---------- controls ---------- */
+      .controls {
+        flex: none;
+        padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
+        background: linear-gradient(to top, #0B0C11, rgba(11, 12, 17, 0.6));
+        border-top: 1px solid var(--line);
+      }
+
+      .scrub {
+        position: relative;
+        height: 26px;
+        cursor: pointer;
+        touch-action: none;
+        border-radius: 6px;
+      }
+
+      .scrub__rail {
+        position: absolute;
+        inset-inline: 0;
+        top: 11px;
+        height: 4px;
+        border-radius: 2px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.06);
+        transition: height 0.12s ease, top 0.12s ease;
+      }
+
+      .scrub:hover .scrub__rail, .scrub.is-drag .scrub__rail { top: 10px; height: 6px; }
+
+      .scrub__segs { position: absolute; inset: 0; }
+      .scrub__segs--dim { opacity: 0.28; }
+      .seg { position: absolute; top: 0; bottom: 0; }
+
+      .scrub__ticks { position: absolute; inset-inline: 0; top: 5px; height: 4px; pointer-events: none; }
+      .tick { position: absolute; top: 0; width: 1px; height: 4px; background: rgba(255, 255, 255, 0.22); }
+
+      .scrub__thumb {
+        position: absolute;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        margin-inline-start: -8px;
+        border-radius: 50%;
+        background: #FFF;
+        box-shadow: 0 0 0 4px rgba(226, 189, 55, 0.25), 0 2px 8px rgba(0, 0, 0, 0.6);
+        pointer-events: none;
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 2px;
+      }
+
+      .ctl {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        color: var(--text);
+        flex: none;
+      }
+
+      .ctl:hover { background: rgba(255, 255, 255, 0.08); }
+      .ctl svg { width: 22px; height: 22px; }
+      .ctl--play { width: 46px; height: 46px; background: rgba(226, 189, 55, 0.14); color: var(--brand); }
+      .ctl--play:hover { background: rgba(226, 189, 55, 0.24); }
+      .ctl--text { width: auto; min-width: 46px; padding: 0 8px; border-radius: 999px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .ctl[aria-pressed="false"] { color: var(--faint); }
+      [dir="rtl"] .flip { transform: scaleX(-1); }
+
+      .now {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 0 8px;
+        line-height: 1.3;
+      }
+
+      .now__gen { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      [dir="ltr"] .now__gen { letter-spacing: 0.08em; text-transform: uppercase; }
+      .now__name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      @media (max-width: 440px) {
+        .bar { gap: 2px; }
+        .ctl { width: 36px; height: 36px; }
+        .ctl svg { width: 20px; height: 20px; }
+        .ctl--play { width: 42px; height: 42px; }
+        .ctl--text { min-width: 36px; padding: 0 4px; }
+        .now { padding: 0 4px; }
+        [dir="ltr"] .now__gen { letter-spacing: 0.02em; }
+      }
+
+      /* ---------- the list beside the line ---------- */
+      .panel { position: relative; background: var(--bg); scroll-margin-top: var(--top-h); }
+      .panel__in { padding: 24px 16px 8px; max-width: 760px; margin: 0 auto; }
+
+      .panel h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.35; }
+      .lead { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+      .legend {
+        margin: 0 0 22px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+
+      .legend h2 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+      .legend ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+      .legend li { display: flex; align-items: center; gap: 10px; }
+      .legend svg { width: 34px; height: 10px; flex: none; }
+
+      .part { margin: 0 0 18px; }
+      .part__title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+      .part__note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+
+      .gens { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+
+      .gen { border-radius: 12px; transition: background-color 0.2s ease; }
+      .gen.is-now { background: var(--surface-2); }
+
+      .gen__btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 8px;
+        border-radius: 12px;
+        cursor: pointer;
+        text-align: start;
+      }
+
+      .gen__btn:hover { background: rgba(255, 255, 255, 0.04); }
+
+      .gen__n {
+        flex: none;
+        min-width: 38px;
+        height: 28px;
+        padding: 0 6px;
+        border-radius: 999px;
+        border: 1.5px solid var(--era);
+        color: var(--era);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .gen--disputed .gen__n { border-style: dashed; }
+      .gen.is-now .gen__n { background: var(--era); color: #0B0C11; }
+
+      .gen__body { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; min-width: 0; }
+      .gen__name { font-weight: 600; font-size: 15px; }
+      .gen__ar { color: var(--muted); font-size: 14px; font-family: Vazirmatn, QPSalawat, sans-serif; }
+
+      .gen__notes {
+        list-style: none;
+        margin: -2px 0 0;
+        padding: 0 8px 8px;
+        padding-inline-start: 58px;
+        display: grid;
+        gap: 4px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .edition { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+
+      footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 0 28px; text-align: center; }
+      footer a { color: inherit; }
+
+      /* Side by side on a wide screen: the list scrolls on its own beside the picture. */
+      @media (min-width: 960px) {
+        .app { grid-template-columns: minmax(0, 1fr) 400px; height: calc(100svh - var(--top-h)); min-height: 560px; }
+        .stage { height: auto; min-height: 0; }
+        .panel { overflow-y: auto; border-inline-start: 1px solid var(--border); overscroll-behavior: contain; }
+        .panel__in { padding: 22px 18px 10px; }
+        .list-btn { display: none; }
+        .card { inset-inline: 14px; bottom: 14px; }
+      }
+
+      @media (min-width: 1280px) {
+        .app { grid-template-columns: minmax(0, 1fr) 460px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card { animation: none; }
+        .spinner { animation-duration: 2.4s; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top" id="top">
+      <div class="wrap">
+        <a class="back" href="/" id="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <img src="/logo.png" alt="" width="32" height="32">
+          <span id="back-text">گەڕانەوە بۆ ماڵپەڕە سەرەکییەکە</span>
+        </a>
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" id="tab-adam" data-from="adam" aria-selected="true"><span id="tab-adam-text">لە ئادەمەوە</span><span class="n" id="tab-adam-n">٥٠</span></button>
+          <button class="tab" role="tab" id="tab-abraham" data-from="abraham" aria-selected="false"><span id="tab-abraham-text">لە ئیبراهیمەوە</span><span class="n" id="tab-abraham-n">٣١</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app">
+      <section class="stage" id="stage">
+        <div class="box" id="box">
+          <div class="frame" id="frame">
+            <canvas id="cv" role="img"></canvas>
+
+            <div class="poster" id="poster" hidden>
+              <button class="big-play" id="big-play" type="button">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+                <svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M12 4.5V1.8L7.2 5.6 12 9.4V6.6a6.4 6.4 0 1 1-6.4 6.4H3.5A8.5 8.5 0 1 0 12 4.5z" fill="currentColor"/></svg>
+              </button>
+              <p class="poster__hint" id="poster-hint"></p>
+            </div>
+
+            <div class="card" id="card" hidden aria-live="polite">
+              <button class="card__close" id="card-close" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <p class="card__gen" id="card-gen"></p>
+              <div class="card__head">
+                <h2 class="card__name" id="card-name"></h2>
+                <span class="card__alt" id="card-alt" lang="ar" dir="rtl"></span>
+              </div>
+              <p class="card__rel" id="card-rel"></p>
+              <ul class="card__notes" id="card-notes"></ul>
+              <p class="card__src" id="card-src"><b id="card-src-label"></b> <span class="refs" id="card-refs"></span></p>
+            </div>
+          </div>
+
+          <div class="loading" id="loading"><div class="spinner"></div><span id="loading-text">…</span></div>
+        </div>
+
+        <div class="controls">
+          <div class="scrub" id="scrub" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="50" aria-valuenow="1">
+            <div class="scrub__rail" id="rail">
+              <div class="scrub__segs scrub__segs--dim" id="segs-dim"></div>
+              <div class="scrub__segs" id="segs-lit"></div>
+            </div>
+            <div class="scrub__ticks" id="ticks"></div>
+            <div class="scrub__thumb" id="thumb"></div>
+          </div>
+          <div class="bar">
+            <button class="ctl" id="prev" type="button"><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5h2.2v13H6zM9.6 12l9.4 6.5v-13z" fill="currentColor"/></svg></button>
+            <button class="ctl ctl--play" id="play" type="button">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11.5-7z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+            </button>
+            <button class="ctl" id="next" type="button"><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 5.5H18v13h-2.2zM5 18.5l9.4-6.5L5 5.5z" fill="currentColor"/></svg></button>
+            <div class="now" id="now"><span class="now__gen" id="now-gen"></span><span class="now__name" id="now-name"></span></div>
+            <button class="ctl ctl--text" id="speed" type="button">1×</button>
+            <button class="ctl" id="sound" type="button" aria-pressed="true">
+              <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8l4.9 4V5.2l-4.9 4z" fill="currentColor"/><path d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M3.5 9.2v5.6h3.8l4.9 4V5.2l-4.9 4z" fill="currentColor"/><path d="M15.8 9.6l4.8 4.8M20.6 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button class="ctl list-btn" id="list-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" id="panel">
+        <div class="panel__in">
+          <h1 id="title"></h1>
+          <p class="lead" id="lead"></p>
+          <section class="legend">
+            <h2 id="legend-title"></h2>
+            <ul id="legend"></ul>
+          </section>
+          <div id="parts"></div>
+          <p class="edition" id="edition"></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="wrap">© <span id="year"></span> <a href="/" id="site-name">قورئانی پیرۆز — پەڕتووکی خودا</a></div>
+    </footer>
+
+    <noscript><p style="text-align:center;padding:16px">JavaScript is needed to draw the line.</p></noscript>
+
+    <script src="/lineage/data.js?v=20261205a"></script>
+    <script src="/lineage/engine.js?v=20261205a"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        // ---------- the page's words ----------
+        var UI = {
+          ckb: {
+            pageTitle: 'ڕەچەڵەکی محەممەد ﷺ — قورئانی پیرۆز',
+            description: 'ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.',
+            back: 'گەڕانەوە بۆ ماڵپەڕە سەرەکییەکە',
+            site: 'قورئانی پیرۆز — پەڕتووکی خودا',
+            fromAdam: 'لە ئادەمەوە', fromAbraham: 'لە ئیبراهیمەوە', variants: 'سەرەتای زنجیرەکە',
+            title: 'ڕەچەڵەکی محەممەد ﷺ',
+            leadAdam: 'نەوە بە نەوە، لە ئادەمەوە تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
+            leadAbraham: 'نەوە بە نەوە، لە ئیبراهیمەوە تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
+            hint: 'ناوێک لەسەر هێڵەکە هەڵبژێرە بۆ ئەوەی بزانیت کێیە و سەرچاوەکانی ببینیت',
+            play: 'لێدان', pause: 'ڕاگرتن', replay: 'دووبارە لێدانەوە',
+            prev: 'نەوەی پێشوو', next: 'نەوەی دواتر', speed: 'خێرایی', sound: 'دەنگ',
+            list: 'هەموو نەوەکان', timeline: 'نەوەکان', close: 'داخستن', loading: 'بارکردن…',
+            canvas: 'ڕەچەڵەکی محەممەد ﷺ، نەوە بە نەوە کێشراوە',
+            gen: 'نەوەی {n}', genApprox: 'نەوەی نزیکەی {n}',
+            sonOf: 'کوڕی {p}', daughterOf: 'کچی {p}', oneOfSons: 'یەکێک لە کوڕەکانی {p}',
+            sources: 'سەرچاوە:',
+            legendTitle: 'چۆن هێڵەکە بخوێنیتەوە',
+            lgMain: 'ڕەچەڵەکی محەممەد ﷺ', lgDisputed: 'ناوی جێی ناکۆکی', lgAlt: 'بە ڕێگەی قەیزەردا، وەک زۆربەی لیستەکانی تر',
+            lgMaternal: 'ڕەچەڵەکی ئامینەی دایکی', lgOthers: 'براکان و منداڵەکانی تر',
+            partEarly: 'لە ئادەمەوە تا ئیسماعیل', partEarlyAbraham: 'ئیبراهیم و ئیسماعیل',
+            partDisputed: 'لە ئیسماعیلەوە تا عەدنان', partAgreed: 'لە عەدنانەوە تا محەممەد ﷺ',
+            noteEarly: 'ئەم ناوانە بە شێوەی عەرەبی لە پەیدابوون ٥ و ١١ یشدا هاتوون.',
+            noteEarlyAbraham: 'ئیبراهیم و ئیسماعیلی کوڕی، کە هەردووکیان لە قورئاندا ناویان هاتووە؛ بۆیە ئەم دوو ژمارەیە وردن.',
+            noteDisputed: 'لەسەر ناوەکانی ئێرە ناکۆکی هەیە: ئیبن ئیسحاق حەوت ناو دەهێنێت و لیستەکانی تر نزیکەی چل، و زۆربەیان بە قەیزەردا دەڕۆن نەک بە نابیتدا. بۆیە ژمارەی نەوەکان لێرەوە نزیکەیین.',
+            noteAgreed: 'لە عەدنانەوە تا محەممەد ﷺ، ڕەچەڵەکناسان کۆکن.',
+            edition: 'ژمارەی لاپەڕەکان: سیرەی ئیبن هیشام، لێکۆڵینەوەی سەقا و ئەبیاری و شەلەبی، بەرگی یەکەم؛ تاریخی تەبەری، چاپی دار المعارف (بەرگ/لاپەڕە) و چاپی لایدن. ژمارەی فەرموودەکان بەپێی ژمارەکردنی محەممەد فوئاد عەبدولباقی (بوخاری و موسلیم) و مۆئەسەسەی ڕیسالە (ئەحمەد). سەرچاوەکان هیچ ساڵێک نادەن: درێژیی هەر هێڵێک تەنیا بۆ نمایشەکەیە.'
+          },
+          ar: {
+            pageTitle: 'نسب محمد ﷺ — قرآني بيروز',
+            description: 'نسب محمد ﷺ جيلًا بعد جيل من آدم، كما رواه ابن إسحاق، مع مصدر كل اسم.',
+            back: 'العودة إلى الموقع الرئيسي',
+            site: 'قرآني بيروز — كتاب الله',
+            fromAdam: 'من آدم', fromAbraham: 'من إبراهيم', variants: 'بداية السلسلة',
+            title: 'نسب محمد ﷺ',
+            leadAdam: 'جيلًا بعد جيل، من آدم إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
+            leadAbraham: 'جيلًا بعد جيل، من إبراهيم إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
+            hint: 'اختر اسمًا على الخط لتعرف صاحبه ومصادره',
+            play: 'تشغيل', pause: 'إيقاف مؤقت', replay: 'إعادة التشغيل',
+            prev: 'الجيل السابق', next: 'الجيل التالي', speed: 'السرعة', sound: 'الصوت',
+            list: 'كل الأجيال', timeline: 'الأجيال', close: 'إغلاق', loading: 'جارٍ التحميل…',
+            canvas: 'نسب محمد ﷺ مرسومًا جيلًا بعد جيل',
+            gen: 'الجيل {n}', genApprox: 'الجيل: نحو {n}',
+            sonOf: 'ابن {p}', daughterOf: 'بنت {p}', oneOfSons: 'أحد أبناء {p}',
+            sources: 'المصادر:',
+            legendTitle: 'كيف تقرأ الخط',
+            lgMain: 'نسب محمد ﷺ', lgDisputed: 'أسماء مختلَف فيها', lgAlt: 'من طريق قيذر، كما في أكثر القوائم الأخرى',
+            lgMaternal: 'نسب أمّه آمنة', lgOthers: 'الإخوة وسائر الأبناء',
+            partEarly: 'من آدم إلى إسماعيل', partEarlyAbraham: 'إبراهيم وإسماعيل',
+            partDisputed: 'من إسماعيل إلى عدنان', partAgreed: 'من عدنان إلى محمد ﷺ',
+            noteEarly: 'هذه الأسماء بصيغتها العربية تقابل ما في سفر التكوين ٥ و١١.',
+            noteEarlyAbraham: 'إبراهيم وابنه إسماعيل، وكلاهما مذكور في القرآن؛ فهذان الرقمان دقيقان.',
+            noteDisputed: 'الأسماء هنا مختلَف فيها: يذكر ابن إسحاق سبعة، وقوائم أخرى نحو أربعين، وأكثرها من ولد قيذر لا نابت؛ ولذلك فأرقام الأجيال من هنا تقريبية.',
+            noteAgreed: 'من عدنان إلى محمد ﷺ نسبٌ متّفقٌ عليه عند النسّابين.',
+            edition: 'أرقام الصفحات: سيرة ابن هشام بتحقيق السقا والأبياري وشلبي، الجزء الأول؛ وتاريخ الطبري، ط. دار المعارف (الجزء/الصفحة) وط. ليدن. وأرقام الأحاديث بترقيم محمد فؤاد عبد الباقي (البخاري ومسلم) ومؤسسة الرسالة (أحمد). ولا تذكر المصادر سنين: طول كل خطّ للعرض فقط.'
+          },
+          en: {
+            pageTitle: 'The Line of Muhammad ﷺ — Qurany Piroz',
+            description: 'The line of Muhammad ﷺ, generation by generation from Adam, as Ibn Ishaq recorded it, with the source of every name.',
+            back: 'Return to the website',
+            site: 'Qurany Piroz — The Book of God',
+            fromAdam: 'From Adam', fromAbraham: 'From Abraham', variants: 'Where the line starts',
+            title: 'The Line of Muhammad ﷺ',
+            leadAdam: 'Generation by generation, from Adam to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
+            leadAbraham: 'Generation by generation, from Abraham to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
+            hint: 'Select a name on the line to see who it is and its sources',
+            play: 'Play', pause: 'Pause', replay: 'Play again',
+            prev: 'Previous generation', next: 'Next generation', speed: 'Speed', sound: 'Sound',
+            list: 'All generations', timeline: 'Generations', close: 'Close', loading: 'Loading…',
+            canvas: 'The line of Muhammad ﷺ, drawn generation by generation',
+            gen: 'Generation {n}', genApprox: 'Generation ~{n}',
+            sonOf: 'Son of {p}', daughterOf: 'Daughter of {p}', oneOfSons: 'One of the sons of {p}',
+            sources: 'Sources:',
+            legendTitle: 'How to read the line',
+            lgMain: 'The line of Muhammad ﷺ', lgDisputed: 'Names that are disputed', lgAlt: 'Through Kedar, as most other lists have it',
+            lgMaternal: 'The line of his mother, Aminah', lgOthers: 'Brothers and other children',
+            partEarly: 'Adam to Ishmael', partEarlyAbraham: 'Abraham and Ishmael',
+            partDisputed: 'Ishmael to Adnan', partAgreed: 'Adnan to Muhammad ﷺ',
+            noteEarly: 'These names match Genesis 5 and 11, in Arabic form.',
+            noteEarlyAbraham: 'Abraham and his son Ishmael, both named in the Quran: these two numbers are exact.',
+            noteDisputed: 'The names here are disputed: Ibn Ishaq gives seven, other lists nearly forty, and most go through Kedar, not Nebaioth. So the numbers from here on are approximate (~).',
+            noteAgreed: 'From Adnan to Muhammad ﷺ, the genealogists agree.',
+            edition: 'Page numbers: Ibn Hisham, al-Sira al-Nabawiyya, ed. al-Saqqa, al-Abyari and Shalabi, vol. 1; al-Tabari, Tarikh, Dar al-Ma‘arif edition (vol:page) and Leiden edition (I, page). Hadith numbers: Fu’ad Abd al-Baqi (Bukhari, Muslim) and al-Risala (Ahmad). The sources give no years: the length of each line is only for the drawing.'
+          }
+        };
+
+        // ?lang= from the home page first; then the language last picked on the site (qp-lang),
+        // the other Kurdish dialects reading Central Kurdish and every other language English.
+        function pickLang() {
+          var asked = new URLSearchParams(location.search).get('lang');
+          var stored = null;
+          try { stored = localStorage.getItem('qp-lang'); } catch (e) {}
+          var l = asked || stored || 'ckb';
+          if (UI[l]) return l;
+          if (l === 'kmr' || l === 'sdh') return 'ckb';
+          return 'en';
+        }
+
+        var lang = pickLang();
+        var S = UI[lang];
+        var rtl = lang !== 'en';
+        var Data = window.QPLineageData, Engine = window.QPLineageEngine;
+        var AD = '٠١٢٣٤٥٦٧٨٩';
+        var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+        var num = function (n) { var s = String(n); return rtl ? s.replace(/[0-9]/g, function (d) { return AD[+d]; }).replace('.', '٫') : s; };
+        var fill = function (tpl, v) { return tpl.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
+        var rgb = function (c) { return 'rgb(' + c.join(',') + ')'; };
+        var $ = function (id) { return document.getElementById(id); };
+        // .hidden is not there on <svg> elements: the attribute works on both.
+        function shown(e, on) { if (on) e.removeAttribute('hidden'); else e.setAttribute('hidden', ''); }
+        function el(tag, cls, text) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text !== undefined) e.textContent = text;
+          return e;
+        }
+
+        // ---------- static text ----------
+        var root = document.documentElement;
+        root.lang = lang;
+        root.dir = rtl ? 'rtl' : 'ltr';
+        document.title = S.pageTitle;
+        document.querySelector('meta[name="description"]').setAttribute('content', S.description);
+        $('back-text').textContent = S.back;
+        if (lang !== 'ckb') $('back').href = '/?lang=' + lang;
+        $('site-name').textContent = S.site;
+        $('year').textContent = num(new Date().getFullYear());
+        $('tab-adam-text').textContent = S.fromAdam;
+        $('tab-abraham-text').textContent = S.fromAbraham;
+        $('tab-adam-n').textContent = num(50);
+        $('tab-abraham-n').textContent = num(31);
+        $('tabs').setAttribute('aria-label', S.variants);
+        $('title').textContent = S.title;
+        $('legend-title').textContent = S.legendTitle;
+        $('edition').textContent = S.edition;
+        $('poster-hint').textContent = S.hint;
+        $('loading-text').textContent = S.loading;
+        $('cv').setAttribute('aria-label', S.canvas);
+        $('prev').setAttribute('aria-label', S.prev);
+        $('next').setAttribute('aria-label', S.next);
+        $('card-close').setAttribute('aria-label', S.close);
+        $('list-btn').setAttribute('aria-label', S.list);
+        $('sound').setAttribute('aria-label', S.sound);
+        $('scrub').setAttribute('aria-label', S.timeline);
+        $('card-src-label').textContent = S.sources;
+
+        // The key: one short stroke for each kind of line drawn.
+        (function legend() {
+          var rows = [
+            [S.lgMain, '<path d="M2 5h30" stroke="rgba(246,206,124,0.3)" stroke-width="6" stroke-linecap="round"/><path d="M2 5h30" stroke="#FFF1D6" stroke-width="2.4" stroke-linecap="round"/>'],
+            [S.lgDisputed, '<path d="M2 5h30" stroke="#E4BA70" stroke-width="2.4" stroke-dasharray="7 5"/>'],
+            [S.lgAlt, '<path d="M3 5h29" stroke="#E4BA70" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 6"/>'],
+            [S.lgMaternal, '<path d="M2 5h30" stroke="#F0A8BC" stroke-width="2.4" stroke-linecap="round"/>'],
+            [S.lgOthers, '<path d="M2 5h30" stroke="rgba(170,170,200,0.55)" stroke-width="1.4" stroke-linecap="round"/>']
+          ];
+          var ul = $('legend');
+          rows.forEach(function (r) {
+            var li = el('li');
+            li.innerHTML = '<svg viewBox="0 0 34 10" aria-hidden="true" fill="none">' + r[1] + '</svg>';
+            li.appendChild(el('span', null, r[0]));
+            ul.appendChild(li);
+          });
+        })();
+
+        // ---------- state ----------
+        var canvas = $('cv'), frameEl = $('frame'), box = $('box'), card = $('card'), scrub = $('scrub'), rail = $('rail');
+        var panel = $('panel'), stage = $('stage');
+        var qs = new URLSearchParams(location.search);
+        var from = qs.get('from') === 'abraham' ? 'abraham' : 'adam';
+        var D = null, E = null;
+        var t = 0, playing = false, started = false, sel = null, lastNow = 0, curGen = -1, dragging = false, wasPlaying = false;
+        var SPEEDS = [1, 1.5, 2, 0.5], speedIx = 0;
+        var POSTER = 1.0;
+        var genEls = [];
+        var sound = true;
+        try { sound = localStorage.getItem('qp-lineage-sound') !== 'off'; } catch (e) {}
+        var wide = window.matchMedia('(min-width: 960px)');
+
+        function dispName(o) { return lang === 'en' ? Data.titleCase(o.en) : o[lang]; }
+        function genLabel(i) { return fill(i >= D.APPROX_FROM ? S.genApprox : S.gen, { n: num(i + 1) }); }
+        function mainName(i) { var g = D.GEN[i]; return { en: g[0], ar: g[1], ckb: g[2] }; }
+        // Where to stop when a generation is picked: just after the birth, with its caption showing.
+        function genTime(i) { var T = E.T; return T[i] + Math.min(0.9, 0.6 * (T[i + 1] - T[i])); }
+
+        function appendRefs(parent, refs, cls) {
+          if (!refs || !refs.length) return;
+          var span = el('span', 'refs' + (cls ? ' ' + cls : ''));
+          refs.forEach(function (r, j) {
+            if (j) span.appendChild(document.createTextNode(' · '));
+            var c = Data.cite(r, lang);
+            var node;
+            if (c.href) { node = el('a', null, c.text); node.href = c.href; node.target = '_blank'; node.rel = 'noopener'; }
+            else node = el('span', null, c.text);
+            span.appendChild(node);
+          });
+          parent.appendChild(span);
+        }
+
+        // ---------- the card ----------
+        function personInfo(p) {
+          var info = { name: '', alt: '', rel: '', gen: '', notes: [], refs: [], color: p.color };
+          if (p.src && p.src.main !== undefined) {
+            var i = p.src.main, mi = Data.mainInfo(D, i);
+            info.name = dispName(p.name);
+            info.gen = genLabel(i);
+            if (i > 0) info.rel = fill(S.sonOf, { p: dispName(E.MAIN[i - 1].name) });
+            info.notes = mi.notes.map(function (n) { return { text: n.t[lang], refs: n.r }; });
+            info.refs = mi.refs;
+            if (i === E.N - 1) info.color = [255, 214, 140];
+          } else {
+            var e = p.src || {};
+            var par = p.parent && p.parent.name ? dispName(p.parent.name) : '';
+            if (p.name) {
+              info.name = dispName(p.name);
+              if (par) info.rel = fill(e.f ? S.daughterOf : S.sonOf, { p: par });
+            } else info.name = fill(S.oneOfSons, { p: par });
+            if (e.d) info.notes = [{ text: e.d[lang], refs: [] }];
+            info.refs = e.r || [];
+          }
+          if (p.name && lang !== 'ar' && p.name.ar !== info.name) info.alt = p.name.ar;
+          return info;
+        }
+
+        function showCard(p) {
+          var info = personInfo(p);
+          $('card-gen').textContent = info.gen; $('card-gen').hidden = !info.gen;
+          $('card-name').textContent = info.name;
+          $('card-alt').textContent = info.alt; $('card-alt').hidden = !info.alt;
+          $('card-rel').textContent = info.rel; $('card-rel').hidden = !info.rel;
+          var ul = $('card-notes'); ul.textContent = '';
+          info.notes.forEach(function (n) { var li = el('li', null, n.text); appendRefs(li, n.refs, 'note-refs'); ul.appendChild(li); });
+          ul.hidden = !info.notes.length;
+          var refs = $('card-refs'); refs.textContent = '';
+          var tmp = el('span'); appendRefs(tmp, info.refs);
+          if (tmp.firstChild) refs.appendChild(tmp.firstChild);
+          $('card-src').hidden = !info.refs.length;
+          card.style.setProperty('--era', rgb(info.color || [226, 189, 55]));
+          card.hidden = false;
+          card.scrollTop = 0;
+        }
+
+        function hideCard() { card.hidden = true; }
+
+        // ---------- the list ----------
+        var PART_NOTES = {
+          early: { adam: [S.noteEarly, [['IH', '1:2–3'], ['GEN', '5:1–32'], ['GEN', '11:10–26']]],
+                   abraham: [S.noteEarlyAbraham, [['Q', 2, '127']]] },
+          disputed: [S.noteDisputed, [['IH', '1:1–2'], ['TL', '1114–23'], ['IS', '1:48']]],
+          agreed: [S.noteAgreed, [['ZAD', '1:53'], ['ISTIAB', '1:25–26'], ['BIDAYA', '3:360']]]
+        };
+
+        function buildPanel() {
+          $('lead').textContent = from === 'abraham' ? S.leadAbraham : S.leadAdam;
+          var parts = $('parts');
+          parts.textContent = '';
+          genEls = [];
+          D.PARTS.forEach(function (part) {
+            var key = part[2];
+            var sec = el('section', 'part');
+            var title = key === 'early' ? (from === 'abraham' ? S.partEarlyAbraham : S.partEarly) : (key === 'disputed' ? S.partDisputed : S.partAgreed);
+            sec.appendChild(el('h2', 'part__title', title));
+            var pn = key === 'early' ? PART_NOTES.early[from] : PART_NOTES[key];
+            var p = el('p', 'part__note', pn[0] + ' ');
+            appendRefs(p, pn[1]);
+            sec.appendChild(p);
+            var ol = el('ol', 'gens');
+            for (var i = part[0]; i <= part[1]; i++) ol.appendChild(genItem(i));
+            sec.appendChild(ol);
+            parts.appendChild(sec);
+          });
+        }
+
+        function genItem(i) {
+          var g = D.GEN[i];
+          var li = el('li', 'gen' + ((g[5] || {}).disputed ? ' gen--disputed' : ''));
+          li.style.setProperty('--era', rgb(i === D.GEN.length - 1 ? [255, 214, 140] : D.ERAS[g[4]].c));
+          var b = el('button', 'gen__btn');
+          b.type = 'button';
+          var name = dispName(mainName(i));
+          b.setAttribute('aria-label', genLabel(i) + (rtl ? '، ' : ', ') + name);
+          b.appendChild(el('span', 'gen__n', (i >= D.APPROX_FROM ? '~' : '') + num(i + 1)));
+          var body = el('span', 'gen__body');
+          body.appendChild(el('span', 'gen__name', name));
+          if (lang !== 'ar') { var ar = el('span', 'gen__ar', g[1]); ar.lang = 'ar'; ar.dir = 'rtl'; body.appendChild(ar); }
+          b.appendChild(body);
+          b.addEventListener('click', function () {
+            seekGen(i, true);
+            if (!wide.matches) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          li.appendChild(b);
+          var notes = Data.mainInfo(D, i).notes;
+          if (notes.length) {
+            var ul = el('ul', 'gen__notes');
+            notes.forEach(function (n) { var x = el('li', null, n.t[lang] + ' '); appendRefs(x, n.r); ul.appendChild(x); });
+            li.appendChild(ul);
+          }
+          genEls[i] = li;
+          return li;
+        }
+
+        // ---------- the scrubber ----------
+        function buildScrub() {
+          var dim = $('segs-dim'), lit = $('segs-lit'), ticks = $('ticks');
+          dim.textContent = ''; lit.textContent = ''; ticks.textContent = '';
+          var T = E.T, DUR = E.DURATION, N = E.N;
+          function seg(a, b, bg) {
+            [dim, lit].forEach(function (c) {
+              var s = el('div', 'seg');
+              s.style.setProperty('inset-inline-start', (a / DUR * 100) + '%');
+              s.style.width = ((b - a) / DUR * 100) + '%';
+              s.style.background = bg;
+              c.appendChild(s);
+            });
+          }
+          seg(0, T[0], 'rgba(244,214,150,0.55)');
+          var i = 0;
+          while (i < N) {
+            var g = D.GEN[i], key = g[4] + ((g[5] || {}).disputed ? '-d' : ''), j = i;
+            while (j + 1 < N && (D.GEN[j + 1][4] + ((D.GEN[j + 1][5] || {}).disputed ? '-d' : '')) === key && j + 1 < N - 1) j++;
+            var c = i === N - 1 ? 'rgb(255,214,140)' : rgb(D.ERAS[g[4]].c);
+            var bg = (g[5] || {}).disputed ? 'repeating-linear-gradient(90deg,' + c + ' 0 5px,transparent 5px 8px)' : c;
+            seg(T[i], T[j + 1], bg);
+            i = j + 1;
+          }
+          seg(T[N], DUR, 'rgb(255,214,140)');
+          for (i = 1; i < N; i++) {
+            var tk = el('div', 'tick');
+            tk.style.setProperty('inset-inline-start', (T[i] / DUR * 100) + '%');
+            ticks.appendChild(tk);
+          }
+          scrub.setAttribute('aria-valuemax', String(N));
+        }
+
+        function scrubTo(ev) {
+          var r = rail.getBoundingClientRect();
+          var f = clamp((ev.clientX - r.left) / r.width, 0, 1);
+          if (rtl) f = 1 - f;
+          t = f * E.DURATION;
+          requestDraw();
+        }
+
+        scrub.addEventListener('pointerdown', function (ev) {
+          if (!E || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+          ev.preventDefault();
+          try { scrub.setPointerCapture(ev.pointerId); } catch (e) {}
+          dragging = true; wasPlaying = playing; playing = false; started = true;
+          sel = null; hideCard();
+          scrub.classList.add('is-drag');
+          scrubTo(ev);
+        });
+        scrub.addEventListener('pointermove', function (ev) { if (dragging) scrubTo(ev); });
+        function endDrag() {
+          if (!dragging) return;
+          dragging = false;
+          scrub.classList.remove('is-drag');
+          if (wasPlaying && t < E.DURATION) { playing = true; lastNow = performance.now(); }
+          requestDraw();
+        }
+        scrub.addEventListener('pointerup', endDrag);
+        scrub.addEventListener('pointercancel', endDrag);
+        scrub.addEventListener('lostpointercapture', endDrag);
+
+        scrub.addEventListener('keydown', function (ev) {
+          if (!E) return;
+          var cur = E.focusIndex(t), i;
+          switch (ev.key) {
+            case 'ArrowRight': i = cur + (rtl ? -1 : 1); break;
+            case 'ArrowLeft': i = cur + (rtl ? 1 : -1); break;
+            case 'ArrowUp': i = cur + 1; break;
+            case 'ArrowDown': i = cur - 1; break;
+            case 'PageUp': i = cur + 5; break;
+            case 'PageDown': i = cur - 5; break;
+            case 'Home': i = 0; break;
+            case 'End': i = E.N - 1; break;
+            case ' ': case 'Enter': ev.preventDefault(); togglePlay(); return;
+            default: return;
+          }
+          ev.preventDefault();
+          seekGen(clamp(i, 0, E.N - 1), !card.hidden);
+        });
+
+        // ---------- sound: a glassy tick for each birth, made here (nothing is downloaded) ----------
+        var actx = null, master = null;
+        function ensureAudio() {
+          if (!sound) return;
+          if (!actx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            try { actx = new AC(); } catch (e) { return; }
+            master = actx.createGain();
+            master.gain.value = 0.5;
+            master.connect(actx.destination);
+          }
+          if (actx.state === 'suspended') actx.resume();
+        }
+        function tone(f, amp, tau, at) {
+          var o = actx.createOscillator(), g = actx.createGain();
+          o.type = 'sine';
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0, at);
+          g.gain.linearRampToValueAtTime(amp, at + 0.003);
+          g.gain.setTargetAtTime(0, at + 0.003, tau);
+          o.connect(g); g.connect(master);
+          o.start(at); o.stop(at + 0.01 + tau * 7);
+        }
+        var BASE = 4264, DEG = [0, 2, 4, 7, 9];
+        function ping(i) {
+          if (!sound || !actx || actx.state !== 'running') return;
+          var at = actx.currentTime + 0.01;
+          if (i === E.N - 1) {
+            var F = BASE * Math.pow(2, 7 / 12);
+            tone(BASE, 0.17, 0.32, at); tone(BASE * 2.53, 0.14, 0.12, at);
+            tone(F, 0.09, 0.28, at); tone(F * 2.53, 0.07, 0.10, at);
+          } else {
+            var f0 = BASE * Math.pow(2, DEG[i % 5] / 12);
+            tone(f0, 0.16, 0.13, at); tone(f0 * 2.53, 0.14, 0.06, at);
+          }
+        }
+        function ticksBetween(a, b) {
+          var hit = -1;
+          for (var i = 0; i < E.N; i++) if (E.T[i] > a && E.T[i] <= b) hit = i;
+          if (hit >= 0) ping(hit);
+        }
+
+        // ---------- playing ----------
+        var drawQueued = false;
+        function requestDraw() { if (!drawQueued) { drawQueued = true; requestAnimationFrame(frame); } }
+
+        function frame(now) {
+          drawQueued = false;
+          if (!E) return;
+          if (playing) {
+            var dt = clamp((now - lastNow) / 1000, 0, 0.1);
+            lastNow = now;
+            var nt = Math.min(E.DURATION, t + dt * SPEEDS[speedIx]);
+            ticksBetween(t, nt);
+            t = nt;
+            if (t >= E.DURATION) playing = false;
+            else requestDraw();
+          }
+          E.render(t, sel);
+          updateUI();
+        }
+
+        function play() {
+          if (!E) return;
+          if (!started || t >= E.DURATION - 0.05) t = 0;
+          started = true; playing = true; sel = null;
+          hideCard(); setHash(null);
+          ensureAudio();
+          lastNow = performance.now();
+          requestDraw();
+        }
+
+        function pause() { playing = false; requestDraw(); }
+        function togglePlay() { if (playing) pause(); else play(); }
+
+        function seekGen(i, select) {
+          if (!E) return;
+          i = clamp(i, 0, E.N - 1);
+          playing = false; started = true;
+          t = genTime(i);
+          if (select) { sel = E.MAIN[i]; showCard(sel); setHash(i + 1); }
+          else { sel = null; hideCard(); }
+          requestDraw();
+        }
+
+        function step(d) {
+          if (!E) return;
+          var cur = t < E.INTRO ? (d > 0 ? -1 : 0) : E.focusIndex(t);
+          var i = clamp(cur + d, 0, E.N - 1);
+          if (playing) { t = E.T[i] + 0.02; started = true; requestDraw(); }
+          else seekGen(i, !card.hidden && sel && sel.kind === 'main');
+        }
+
+        function select(p) {
+          playing = false; started = true;
+          sel = p;
+          showCard(p);
+          setHash(p.src && p.src.main !== undefined ? p.src.main + 1 : null);
+          requestDraw();
+        }
+
+        function closeCard() { sel = null; hideCard(); setHash(null); requestDraw(); }
+
+        function setHash(n) {
+          var url = location.pathname + location.search + (n ? '#' + n : '');
+          if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+        }
+
+        // ---------- what the controls show ----------
+        var lastPanelScroll = 0;
+        panel.addEventListener('wheel', function () { lastPanelScroll = Date.now(); }, { passive: true });
+        panel.addEventListener('touchmove', function () { lastPanelScroll = Date.now(); }, { passive: true });
+
+        function updateUI() {
+          var f = clamp(t / E.DURATION, 0, 1), rest = ((1 - f) * 100).toFixed(3) + '%';
+          $('segs-lit').style.clipPath = rtl ? 'inset(0 0 0 ' + rest + ')' : 'inset(0 ' + rest + ' 0 0)';
+          $('thumb').style.setProperty('inset-inline-start', (f * 100).toFixed(3) + '%');
+
+          var ended = t >= E.DURATION - 0.001;
+          var showPoster = !playing && !dragging && (!started || ended);
+          $('poster').hidden = !showPoster;
+          $('big-play').setAttribute('aria-label', ended ? S.replay : S.play);
+          shown($('big-play').querySelector('.i-play'), !ended);
+          shown($('big-play').querySelector('.i-replay'), ended);
+          $('poster-hint').hidden = ended;
+          $('play').setAttribute('aria-label', playing ? S.pause : (ended ? S.replay : S.play));
+          shown($('play').querySelector('.i-play'), !playing);
+          shown($('play').querySelector('.i-pause'), playing);
+
+          var cur = E.focusIndex(t);
+          if (cur !== curGen) {
+            if (curGen >= 0 && genEls[curGen]) genEls[curGen].classList.remove('is-now');
+            curGen = cur;
+            var name = dispName(mainName(cur));
+            $('now-gen').textContent = genLabel(cur);
+            $('now-name').textContent = name;
+            scrub.setAttribute('aria-valuenow', String(cur + 1));
+            scrub.setAttribute('aria-valuetext', genLabel(cur) + (rtl ? '، ' : ', ') + name);
+            var li = genEls[cur];
+            if (li) {
+              li.classList.add('is-now');
+              // keep the generation in view in the list beside the line, unless the reader is scrolling it
+              if (started && wide.matches && Date.now() - lastPanelScroll > 2500) {
+                var top = li.offsetTop - panel.clientHeight / 2 + li.offsetHeight / 2;
+                panel.scrollTo({ top: Math.max(0, top), behavior: playing ? 'smooth' : 'auto' });
+              }
+            }
+          }
+        }
+
+        // ---------- the picture's size ----------
+        function layout() {
+          if (!E) return;
+          var w = box.clientWidth, h = box.clientHeight;
+          if (w < 50 || h < 50) return;
+          var res = E.setSize(w, h, Math.min(2, window.devicePixelRatio || 1));
+          frameEl.style.width = Math.round(res.w) + 'px';
+          frameEl.style.height = Math.round(res.h) + 'px';
+          requestDraw();
+        }
+
+        var top = $('top');
+        function topHeight() { root.style.setProperty('--top-h', top.offsetHeight + 'px'); }
+        topHeight();
+        if (window.ResizeObserver) {
+          new ResizeObserver(topHeight).observe(top);
+          new ResizeObserver(function () { layout(); }).observe(box);
+        } else window.addEventListener('resize', function () { topHeight(); layout(); });
+
+        // ---------- pointing at the picture ----------
+        function toPicture(ev) {
+          var r = canvas.getBoundingClientRect();
+          return { x: (ev.clientX - r.left) / r.width * 1080, y: (ev.clientY - r.top) / r.height * E.H };
+        }
+
+        canvas.addEventListener('click', function (ev) {
+          if (!E) return;
+          var p = toPicture(ev), who = E.hitTest(p.x, p.y);
+          if (who) { select(who); return; }
+          if (!card.hidden) { closeCard(); return; }
+          togglePlay();
+        });
+
+        canvas.addEventListener('pointermove', function (ev) {
+          if (!E || ev.pointerType !== 'mouse') return;
+          var p = toPicture(ev);
+          canvas.style.cursor = E.hitTest(p.x, p.y) ? 'pointer' : 'default';
+        });
+
+        // ---------- buttons and keys ----------
+        $('big-play').addEventListener('click', play);
+        $('play').addEventListener('click', togglePlay);
+        $('prev').addEventListener('click', function () { step(-1); });
+        $('next').addEventListener('click', function () { step(1); });
+        $('card-close').addEventListener('click', closeCard);
+        $('list-btn').addEventListener('click', function () { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+        function showSpeed() {
+          var v = SPEEDS[speedIx];
+          $('speed').textContent = num(v) + '×';
+          $('speed').setAttribute('aria-label', S.speed + ' ' + num(v) + '×');
+        }
+        $('speed').addEventListener('click', function () { speedIx = (speedIx + 1) % SPEEDS.length; showSpeed(); });
+
+        function showSound() {
+          $('sound').setAttribute('aria-pressed', sound ? 'true' : 'false');
+          shown($('sound').querySelector('.i-on'), sound);
+          shown($('sound').querySelector('.i-off'), !sound);
+        }
+        $('sound').addEventListener('click', function () {
+          sound = !sound;
+          try { localStorage.setItem('qp-lineage-sound', sound ? 'on' : 'off'); } catch (e) {}
+          if (sound) ensureAudio();
+          showSound();
+        });
+
+        document.addEventListener('keydown', function (ev) {
+          if (!E || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          var tg = ev.target, tag = tg && tg.tagName;
+          if (ev.key === 'Escape' && !card.hidden) { closeCard(); return; }
+          if (tg === scrub || tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || (tg && tg.isContentEditable)) return;
+          if (ev.key === ' ' || ev.key === 'k') { ev.preventDefault(); togglePlay(); }
+          else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            step((ev.key === 'ArrowRight') !== rtl ? 1 : -1);
+          }
+        });
+
+        // ---------- the two versions ----------
+        var tabs = [$('tab-adam'), $('tab-abraham')];
+        function markTabs() { tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-from') === from ? 'true' : 'false'); }); }
+        tabs.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var f = b.getAttribute('data-from');
+            if (f === from) return;
+            from = f;
+            var q = new URLSearchParams(location.search);
+            if (from === 'abraham') q.set('from', 'abraham'); else q.delete('from');
+            var s = q.toString();
+            history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+            markTabs();
+            start(null);
+          });
+        });
+
+        // Builds the line for the version picked (the work is done once, here) and shows its first
+        // picture, or generation n of the link.
+        function start(n) {
+          playing = false; started = false; sel = null; curGen = -1;
+          hideCard();
+          $('loading').hidden = false;
+          $('poster').hidden = true;
+          setTimeout(function () {
+            D = Data.build(from);
+            E = Engine.create(canvas, D, lang, { lite: Math.min(window.innerWidth, window.innerHeight) < 600 });
+            buildScrub();
+            buildPanel();
+            layout();
+            $('loading').hidden = true;
+            if (n && n >= 1 && n <= E.N) seekGen(n - 1, true);
+            else { t = POSTER; requestDraw(); }
+          }, 30);
+        }
+
+        function fontsReady() {
+          if (!document.fonts || !document.fonts.load) return Promise.resolve();
+          var loads = Promise.all([
+            document.fonts.load('400 30px Vazirmatn', 'آدم ئادەم'),
+            document.fonts.load('400 30px QPSalawat', 'ﷺ')
+          ]).catch(function () {});
+          return Promise.race([loads, new Promise(function (r) { setTimeout(r, 4000); })]);
+        }
+
+        markTabs();
+        showSpeed();
+        showSound();
+        fontsReady().then(function () { start(parseInt(location.hash.slice(1), 10)); });
+      })();
+    </script>
+  </body>
+</html>

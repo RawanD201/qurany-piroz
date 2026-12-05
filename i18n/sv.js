@@ -22,6 +22,8 @@ QPI18n.register('sv', {
   "index.albumNote": "Bilder av profeterna Muhammed, Jesus och Mose",
   "index.mosques": "Bönen upphör aldrig",
   "index.mosquesNote": "Världens moskéer och bönetiderna i 3D, i din webbläsare",
+  "index.lineage": "Muhammeds släktlinje",
+  "index.lineageNote": "Generation för generation från Adam, så som Ibn Ishaq återgav den, med källan till varje namn",
   "index.hevi": "Hevis etymologiska ordbok",
   "index.heviNote": "Koranens arabiska rötter förklarade på kurdiska: alla band, helt sökbara",
   "sims.title": "I 3D",

@@ -22,6 +22,8 @@ QPI18n.register('ms', {
   "index.albumNote": "Gambar para nabi Muhammad, Isa dan Musa",
   "index.mosques": "Solat Tidak Pernah Berhenti",
   "index.mosquesNote": "Masjid-masjid dunia dan waktu solat dalam 3D, terus dalam pelayar web anda",
+  "index.lineage": "Salasilah Muhammad",
+  "index.lineageNote": "Generasi demi generasi dari Adam, seperti yang dicatat oleh Ibn Ishaq, dengan sumber setiap nama",
   "index.hevi": "Kamus Etimologi Hevi",
   "index.heviNote": "Akar kata Arab al-Quran dihuraikan dalam bahasa Kurdi: semua jilid, boleh dicari sepenuhnya",
   "sims.title": "Dalam 3D",

@@ -22,6 +22,8 @@ QPI18n.register('es', {
   "index.albumNote": "Imágenes de los profetas Muhammad, Jesús y Moisés",
   "index.mosques": "La oración nunca se detiene",
   "index.mosquesNote": "Las mezquitas del mundo y los horarios de oración en 3D, en tu navegador",
+  "index.lineage": "El linaje de Muhammad",
+  "index.lineageNote": "Generación tras generación desde Adán, tal como la recogió Ibn Ishaq, con la fuente de cada nombre",
   "index.hevi": "Diccionario etimológico Hevi",
   "index.heviNote": "Las raíces árabes del Corán explicadas en kurdo: todos los volúmenes, con búsqueda completa",
   "sims.title": "En 3D",

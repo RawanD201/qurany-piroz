@@ -22,6 +22,8 @@ QPI18n.register('zh-Hans', {
   "index.albumNote": "先知穆罕默德、耶稣和摩西的图片",
   "index.mosques": "礼拜从不停止",
   "index.mosquesNote": "以 3D 查看世界各地的清真寺与礼拜时间，直接在网页浏览器中",
+  "index.lineage": "穆罕默德的世系",
+  "index.lineageNote": "从阿丹起一代接一代，依伊本·伊斯哈格的记载，每个名字都附出处",
   "index.hevi": "Hevi 词源词典",
   "index.heviNote": "以库尔德语解释《古兰经》的阿拉伯语词根：全部卷册，可全文搜索",
   "sims.title": "3D 体验",
