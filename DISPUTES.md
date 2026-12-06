@@ -33,6 +33,7 @@ and every claim has a folded note with links to its sources.
 | 24 | `/disputes/divine-names/` | The history of YHWH, Elohim, ʾElāhā and «Allāh» |
 | 25 | `/disputes/christian-sects/` | Christian groups from the Ebionites to today |
 | 26 | `/disputes/christmas/` | Christmas: history, benefits and harms, Christian and Muslim views |
+| 27 | `/disputes/adam-eve/` | Adam and Eve: what the nakedness and the forbidden tree signify, and the lessons of the story of Adam and Iblīs |
 
 ## Source and build
 
@@ -96,9 +97,9 @@ and every claim has a folded note with links to its sources.
   to `disputes/img/` and stops if a page names a photo that is not there. Each photo figure has Kurdish
   alt text, `width`/`height`, `loading="lazy"`, and a credit line (`span.credit`: creator, licence,
   link to the Commons page). Portrait pages carry `class="tall"` so they stay narrow.
-  The 25 photos below were downloaded from Wikimedia Commons in December 2026, with the site owner's
-  approval. A 26th pick (an inheritance-arithmetic manuscript) was dropped because the file shows only
-  the book's cover.
+  The 29 photos below were downloaded from Wikimedia Commons in December 2026, with the site owner's
+  approval: one for each of pages 1–11 and 13–26, and four for page 27. A pick for page 12 (an
+  inheritance-arithmetic manuscript) was dropped because the file shows only the book's cover.
 
 | # | File | Commons file | Creator | Licence | Changes |
 |---|------|--------------|---------|---------|---------|
@@ -127,6 +128,10 @@ and every claim has a folded note with links to its sources.
 | 24 | `24-mesha-stele-yhwh.jpg` | [Mesha stele (Louvre, AO 5066) - details with the word JHWH.jpg](https://commons.wikimedia.org/wiki/File:Mesha_stele_(Louvre,_AO_5066)_-_details_with_the_word_JHWH.jpg) | Tangopaso | Public domain | Scaled to 1000 × 750, JPEG quality 82 |
 | 25 | `25-nag-hammadi-codex-ii.jpg` | [Nag Hammadi Codex II.jpg](https://commons.wikimedia.org/wiki/File:Nag_Hammadi_Codex_II.jpg) | Unknown scribe (4th century) | Public domain | Scaled to 760 × 1335, JPEG quality 82 |
 | 26 | `26-chronography-354-december.png` | [Chronography of 354 Mensis December.png](https://commons.wikimedia.org/wiki/File:Chronography_of_354_Mensis_December.png) | After Furius Dionysius Filocalus (copy, Barberini MS) | Public domain | Scaled to 474 × 629 |
+| 27 | `27-fig-leaf.jpg` | [Ficus carica leaf 01 by Line1.jpg](https://commons.wikimedia.org/wiki/File:Ficus_carica_leaf_01_by_Line1.jpg) | Liné1 | CC BY-SA 3.0 | Scaled to 760 × 894 |
+| 27 | `27-leningrad-genesis-2-3.jpg` | [Leningrad Codex Folio 002b.jpg](https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_002b.jpg) | Shmuel ben Ya'akov (scribe, 1008/9 CE) | Public domain | Scaled to 760 × 826 |
+| 27 | `27-gilgamesh-tablet-xi.jpg` | [British Museum Flood Tablet.jpg](https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet.jpg) | Unknown Assyrian scribe (7th century BC); British Museum | CC0 | Scaled to 760 × 860 |
+| 27 | `27-adams-peak.jpg` | [Sri Pada -Adam's Peak.jpg](https://commons.wikimedia.org/wiki/File:Sri_Pada_-Adam%27s_Peak.jpg) | Nisal Senanayaka | CC BY-SA 4.0 | Cropped to a wide strip and scaled to 1101 × 448; the credit line says "cropped" |
 
 
 ## Style
