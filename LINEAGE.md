@@ -71,5 +71,5 @@ on the line uses Helvetica Neue/Arial, with Georgia for the captions. See ASSETS
 ## Headers
 
 `vercel.json` gives `/lineage/` the same security headers as `/album/` and `/hevi/`. The scripts
-are loaded with `?v=` (currently `20261205a`). Bump it in `lineage/index.html` whenever `data.js`
+are loaded with `?v=` (currently `20261206a`). Bump it in `lineage/index.html` whenever `data.js`
 or `engine.js` changes.
