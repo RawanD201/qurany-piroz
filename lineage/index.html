@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>ڕەچەڵەکی محەممەد ﷺ — قورئانی پیرۆز</title>
-    <meta name="description" content="ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.">
+    <meta name="description" content="ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە (د.خ)، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.">
     <meta name="format-detection" content="telephone=no">
     <meta name="theme-color" content="#0B0C11">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -150,6 +150,15 @@
 
       @media (max-width: 400px) { .tab .n { display: none; } }
       @media (max-width: 340px) { .back img { display: none; } }
+      /* The English tab labels are the longest ("From Abraham (pbuh)"): on a phone they give up the
+         numbers, the logo and some padding, so that both tabs still fit. */
+      @media (max-width: 480px) { html[lang="en"] .tab .n { display: none; } }
+      @media (max-width: 400px) {
+        html[lang="en"] .tabs { gap: 2px; padding: 3px; }
+        html[lang="en"] .tab { padding: 6px 9px; gap: 4px; }
+        html[lang="en"] .back img { display: none; }
+      }
+      @media (max-width: 340px) { html[lang="en"] .tab { font-size: 12px; padding: 6px 7px; } }
 
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
@@ -478,6 +487,8 @@
 
       .gen__body { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; min-width: 0; }
       .gen__name { font-weight: 600; font-size: 15px; }
+      /* a prophet's honorific beside his name, as on the line: smaller than the name */
+      .hon { font-size: 0.7em; font-weight: 500; }
       .gen__ar { color: var(--muted); font-size: 14px; font-family: Vazirmatn, QPSalawat, sans-serif; }
 
       .gen__notes {
@@ -525,8 +536,8 @@
           <span id="back-text">گەڕانەوە بۆ ماڵپەڕە سەرەکییەکە</span>
         </a>
         <div class="tabs" role="tablist" id="tabs">
-          <button class="tab" role="tab" id="tab-adam" data-from="adam" aria-selected="true"><span id="tab-adam-text">لە ئادەمەوە</span><span class="n" id="tab-adam-n">٥٠</span></button>
-          <button class="tab" role="tab" id="tab-abraham" data-from="abraham" aria-selected="false"><span id="tab-abraham-text">لە ئیبراهیمەوە</span><span class="n" id="tab-abraham-n">٣١</span></button>
+          <button class="tab" role="tab" id="tab-adam" data-from="adam" aria-selected="true"><span id="tab-adam-text">لە ئادەمەوە <span class="hon">(د.خ)</span></span><span class="n" id="tab-adam-n">٥٠</span></button>
+          <button class="tab" role="tab" id="tab-abraham" data-from="abraham" aria-selected="false"><span id="tab-abraham-text">لە ئیبراهیمەوە <span class="hon">(د.خ)</span></span><span class="n" id="tab-abraham-n">٣١</span></button>
         </div>
       </div>
     </header>
@@ -610,8 +621,8 @@
 
     <noscript><p style="text-align:center;padding:16px">JavaScript is needed to draw the line.</p></noscript>
 
-    <script src="/lineage/data.js?v=20261206a"></script>
-    <script src="/lineage/engine.js?v=20261206a"></script>
+    <script src="/lineage/data.js?v=20261206b"></script>
+    <script src="/lineage/engine.js?v=20261206b"></script>
     <script>
       (function () {
         'use strict';
@@ -620,13 +631,13 @@
         var UI = {
           ckb: {
             pageTitle: 'ڕەچەڵەکی محەممەد ﷺ — قورئانی پیرۆز',
-            description: 'ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.',
+            description: 'ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە (د.خ)، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.',
             back: 'گەڕانەوە بۆ ماڵپەڕە سەرەکییەکە',
             site: 'قورئانی پیرۆز — پەڕتووکی خودا',
-            fromAdam: 'لە ئادەمەوە', fromAbraham: 'لە ئیبراهیمەوە', variants: 'سەرەتای زنجیرەکە',
+            fromAdam: 'لە ئادەمەوە \u0001(د.خ)\u0002', fromAbraham: 'لە ئیبراهیمەوە \u0001(د.خ)\u0002', variants: 'سەرەتای زنجیرەکە',
             title: 'ڕەچەڵەکی محەممەد ﷺ',
-            leadAdam: 'نەوە بە نەوە، لە ئادەمەوە تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
-            leadAbraham: 'نەوە بە نەوە، لە ئیبراهیمەوە تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
+            leadAdam: 'نەوە بە نەوە، لە ئادەمەوە (د.خ) تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
+            leadAbraham: 'نەوە بە نەوە، لە ئیبراهیمەوە (د.خ) تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
             hint: 'ناوێک لەسەر هێڵەکە هەڵبژێرە بۆ ئەوەی بزانیت کێیە و سەرچاوەکانی ببینیت',
             play: 'لێدان', pause: 'ڕاگرتن', replay: 'دووبارە لێدانەوە',
             prev: 'نەوەی پێشوو', next: 'نەوەی دواتر', speed: 'خێرایی', sound: 'دەنگ',
@@ -638,23 +649,23 @@
             legendTitle: 'چۆن هێڵەکە بخوێنیتەوە',
             lgMain: 'ڕەچەڵەکی محەممەد ﷺ', lgDisputed: 'ناوی جێی ناکۆکی', lgAlt: 'بە ڕێگەی قەیزەردا، وەک زۆربەی لیستەکانی تر',
             lgMaternal: 'ڕەچەڵەکی ئامینەی دایکی', lgOthers: 'براکان و منداڵەکانی تر',
-            partEarly: 'لە ئادەمەوە تا ئیسماعیل', partEarlyAbraham: 'ئیبراهیم و ئیسماعیل',
-            partDisputed: 'لە ئیسماعیلەوە تا عەدنان', partAgreed: 'لە عەدنانەوە تا محەممەد ﷺ',
+            partEarly: 'لە ئادەمەوە \u0001(د.خ)\u0002 تا ئیسماعیل \u0001(د.خ)\u0002', partEarlyAbraham: 'ئیبراهیم \u0001(د.خ)\u0002 و ئیسماعیل \u0001(د.خ)\u0002',
+            partDisputed: 'لە ئیسماعیلەوە \u0001(د.خ)\u0002 تا عەدنان', partAgreed: 'لە عەدنانەوە تا محەممەد ﷺ',
             noteEarly: 'ئەم ناوانە بە شێوەی عەرەبی لە پەیدابوون ٥ و ١١ یشدا هاتوون.',
-            noteEarlyAbraham: 'ئیبراهیم و ئیسماعیلی کوڕی، کە هەردووکیان لە قورئاندا ناویان هاتووە؛ بۆیە ئەم دوو ژمارەیە وردن.',
+            noteEarlyAbraham: 'ئیبراهیم (د.خ) و ئیسماعیلی کوڕی (د.خ)، کە هەردووکیان لە قورئاندا ناویان هاتووە؛ بۆیە ئەم دوو ژمارەیە وردن.',
             noteDisputed: 'لەسەر ناوەکانی ئێرە ناکۆکی هەیە: ئیبن ئیسحاق حەوت ناو دەهێنێت و لیستەکانی تر نزیکەی چل، و زۆربەیان بە قەیزەردا دەڕۆن نەک بە نابیتدا. بۆیە ژمارەی نەوەکان لێرەوە نزیکەیین.',
             noteAgreed: 'لە عەدنانەوە تا محەممەد ﷺ، ڕەچەڵەکناسان کۆکن.',
             edition: 'ژمارەی لاپەڕەکان: سیرەی ئیبن هیشام، لێکۆڵینەوەی سەقا و ئەبیاری و شەلەبی، بەرگی یەکەم؛ تاریخی تەبەری، چاپی دار المعارف (بەرگ/لاپەڕە) و چاپی لایدن. ژمارەی فەرموودەکان بەپێی ژمارەکردنی محەممەد فوئاد عەبدولباقی (بوخاری و موسلیم) و مۆئەسەسەی ڕیسالە (ئەحمەد). سەرچاوەکان هیچ ساڵێک نادەن: درێژیی هەر هێڵێک تەنیا بۆ نمایشەکەیە.'
           },
           ar: {
             pageTitle: 'نسب محمد ﷺ — قرآني بيروز',
-            description: 'نسب محمد ﷺ جيلًا بعد جيل من آدم، كما رواه ابن إسحاق، مع مصدر كل اسم.',
+            description: 'نسب محمد ﷺ جيلًا بعد جيل من آدم (عليه السلام)، كما رواه ابن إسحاق، مع مصدر كل اسم.',
             back: 'العودة إلى الموقع الرئيسي',
             site: 'قرآني بيروز — كتاب الله',
-            fromAdam: 'من آدم', fromAbraham: 'من إبراهيم', variants: 'بداية السلسلة',
+            fromAdam: 'من آدم \u0001(عليه السلام)\u0002', fromAbraham: 'من إبراهيم \u0001(عليه السلام)\u0002', variants: 'بداية السلسلة',
             title: 'نسب محمد ﷺ',
-            leadAdam: 'جيلًا بعد جيل، من آدم إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
-            leadAbraham: 'جيلًا بعد جيل، من إبراهيم إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
+            leadAdam: 'جيلًا بعد جيل، من آدم (عليه السلام) إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
+            leadAbraham: 'جيلًا بعد جيل، من إبراهيم (عليه السلام) إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
             hint: 'اختر اسمًا على الخط لتعرف صاحبه ومصادره',
             play: 'تشغيل', pause: 'إيقاف مؤقت', replay: 'إعادة التشغيل',
             prev: 'الجيل السابق', next: 'الجيل التالي', speed: 'السرعة', sound: 'الصوت',
@@ -666,23 +677,23 @@
             legendTitle: 'كيف تقرأ الخط',
             lgMain: 'نسب محمد ﷺ', lgDisputed: 'أسماء مختلَف فيها', lgAlt: 'من طريق قيذر، كما في أكثر القوائم الأخرى',
             lgMaternal: 'نسب أمّه آمنة', lgOthers: 'الإخوة وسائر الأبناء',
-            partEarly: 'من آدم إلى إسماعيل', partEarlyAbraham: 'إبراهيم وإسماعيل',
-            partDisputed: 'من إسماعيل إلى عدنان', partAgreed: 'من عدنان إلى محمد ﷺ',
+            partEarly: 'من آدم إلى إسماعيل \u0001(عليهما السلام)\u0002', partEarlyAbraham: 'إبراهيم وإسماعيل \u0001(عليهما السلام)\u0002',
+            partDisputed: 'من إسماعيل \u0001(عليه السلام)\u0002 إلى عدنان', partAgreed: 'من عدنان إلى محمد ﷺ',
             noteEarly: 'هذه الأسماء بصيغتها العربية تقابل ما في سفر التكوين ٥ و١١.',
-            noteEarlyAbraham: 'إبراهيم وابنه إسماعيل، وكلاهما مذكور في القرآن؛ فهذان الرقمان دقيقان.',
+            noteEarlyAbraham: 'إبراهيم وابنه إسماعيل (عليهما السلام)، وكلاهما مذكور في القرآن؛ فهذان الرقمان دقيقان.',
             noteDisputed: 'الأسماء هنا مختلَف فيها: يذكر ابن إسحاق سبعة، وقوائم أخرى نحو أربعين، وأكثرها من ولد قيذر لا نابت؛ ولذلك فأرقام الأجيال من هنا تقريبية.',
             noteAgreed: 'من عدنان إلى محمد ﷺ نسبٌ متّفقٌ عليه عند النسّابين.',
             edition: 'أرقام الصفحات: سيرة ابن هشام بتحقيق السقا والأبياري وشلبي، الجزء الأول؛ وتاريخ الطبري، ط. دار المعارف (الجزء/الصفحة) وط. ليدن. وأرقام الأحاديث بترقيم محمد فؤاد عبد الباقي (البخاري ومسلم) ومؤسسة الرسالة (أحمد). ولا تذكر المصادر سنين: طول كل خطّ للعرض فقط.'
           },
           en: {
             pageTitle: 'The Line of Muhammad ﷺ — Qurany Piroz',
-            description: 'The line of Muhammad ﷺ, generation by generation from Adam, as Ibn Ishaq recorded it, with the source of every name.',
+            description: 'The line of Muhammad ﷺ, generation by generation from Adam (pbuh), as Ibn Ishaq recorded it, with the source of every name.',
             back: 'Return to the website',
             site: 'Qurany Piroz — The Book of God',
-            fromAdam: 'From Adam', fromAbraham: 'From Abraham', variants: 'Where the line starts',
+            fromAdam: 'From Adam \u0001(pbuh)\u0002', fromAbraham: 'From Abraham \u0001(pbuh)\u0002', variants: 'Where the line starts',
             title: 'The Line of Muhammad ﷺ',
-            leadAdam: 'Generation by generation, from Adam to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
-            leadAbraham: 'Generation by generation, from Abraham to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
+            leadAdam: 'Generation by generation, from Adam (pbuh) to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
+            leadAbraham: 'Generation by generation, from Abraham (pbuh) to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
             hint: 'Select a name on the line to see who it is and its sources',
             play: 'Play', pause: 'Pause', replay: 'Play again',
             prev: 'Previous generation', next: 'Next generation', speed: 'Speed', sound: 'Sound',
@@ -694,10 +705,10 @@
             legendTitle: 'How to read the line',
             lgMain: 'The line of Muhammad ﷺ', lgDisputed: 'Names that are disputed', lgAlt: 'Through Kedar, as most other lists have it',
             lgMaternal: 'The line of his mother, Aminah', lgOthers: 'Brothers and other children',
-            partEarly: 'Adam to Ishmael', partEarlyAbraham: 'Abraham and Ishmael',
-            partDisputed: 'Ishmael to Adnan', partAgreed: 'Adnan to Muhammad ﷺ',
+            partEarly: 'Adam \u0001(pbuh)\u0002 to Ishmael \u0001(pbuh)\u0002', partEarlyAbraham: 'Abraham \u0001(pbuh)\u0002 and Ishmael \u0001(pbuh)\u0002',
+            partDisputed: 'Ishmael \u0001(pbuh)\u0002 to Adnan', partAgreed: 'Adnan to Muhammad ﷺ',
             noteEarly: 'These names match Genesis 5 and 11, in Arabic form.',
-            noteEarlyAbraham: 'Abraham and his son Ishmael, both named in the Quran: these two numbers are exact.',
+            noteEarlyAbraham: 'Abraham (pbuh) and his son Ishmael (pbuh), both named in the Quran: these two numbers are exact.',
             noteDisputed: 'The names here are disputed: Ibn Ishaq gives seven, other lists nearly forty, and most go through Kedar, not Nebaioth. So the numbers from here on are approximate (~).',
             noteAgreed: 'From Adnan to Muhammad ﷺ, the genealogists agree.',
             edition: 'Page numbers: Ibn Hisham, al-Sira al-Nabawiyya, ed. al-Saqqa, al-Abyari and Shalabi, vol. 1; al-Tabari, Tarikh, Dar al-Ma‘arif edition (vol:page) and Leiden edition (I, page). Hadith numbers: Fu’ad Abd al-Baqi (Bukhari, Muslim) and al-Risala (Ahmad). The sources give no years: the length of each line is only for the drawing.'
@@ -728,6 +739,18 @@
         var $ = function (id) { return document.getElementById(id); };
         // .hidden is not there on <svg> elements: the attribute works on both.
         function shown(e, on) { if (on) e.removeAttribute('hidden'); else e.setAttribute('hidden', ''); }
+        // Text with a prophet's honorific marked \u0001…\u0002: rich() writes it into an element with the
+        // honorific in a smaller span; plain() is the same text without the marks, for labels.
+        function plain(s) { return s.replace(/[\u0001\u0002]/g, ''); }
+        function rich(e, s) {
+          e.textContent = '';
+          s.split(/(\u0001[^\u0002]*\u0002)/).forEach(function (part) {
+            if (!part) return;
+            if (part.charAt(0) === '\u0001') e.appendChild(el('span', 'hon', part.slice(1, -1)));
+            else e.appendChild(document.createTextNode(part));
+          });
+          return e;
+        }
         function el(tag, cls, text) {
           var e = document.createElement(tag);
           if (cls) e.className = cls;
@@ -745,8 +768,8 @@
         if (lang !== 'ckb') $('back').href = '/?lang=' + lang;
         $('site-name').textContent = S.site;
         $('year').textContent = num(new Date().getFullYear());
-        $('tab-adam-text').textContent = S.fromAdam;
-        $('tab-abraham-text').textContent = S.fromAbraham;
+        rich($('tab-adam-text'), S.fromAdam);
+        rich($('tab-abraham-text'), S.fromAbraham);
         $('tab-adam-n').textContent = num(50);
         $('tab-abraham-n').textContent = num(31);
         $('tabs').setAttribute('aria-label', S.variants);
@@ -796,7 +819,9 @@
         try { sound = localStorage.getItem('qp-lineage-sound') !== 'off'; } catch (e) {}
         var wide = window.matchMedia('(min-width: 960px)');
 
-        function dispName(o) { return lang === 'en' ? Data.titleCase(o.en) : o[lang]; }
+        function baseName(o) { return lang === 'en' ? Data.titleCase(o.en) : o[lang]; }
+        // A prophet's name with its honorific, marked for rich().
+        function dispName(o) { return baseName(o) + (Data.PROPHETS.indexOf(o.en) >= 0 ? ' \u0001' + Data.HON[lang] + '\u0002' : ''); }
         function genLabel(i) { return fill(i >= D.APPROX_FROM ? S.genApprox : S.gen, { n: num(i + 1) }); }
         function mainName(i) { var g = D.GEN[i]; return { en: g[0], ar: g[1], ckb: g[2] }; }
         // Where to stop when a generation is picked: just after the birth, with its caption showing.
@@ -837,16 +862,16 @@
             if (e.d) info.notes = [{ text: e.d[lang], refs: [] }];
             info.refs = e.r || [];
           }
-          if (p.name && lang !== 'ar' && p.name.ar !== info.name) info.alt = p.name.ar;
+          if (p.name && lang !== 'ar' && p.name.ar !== baseName(p.name)) info.alt = p.name.ar;
           return info;
         }
 
         function showCard(p) {
           var info = personInfo(p);
           $('card-gen').textContent = info.gen; $('card-gen').hidden = !info.gen;
-          $('card-name').textContent = info.name;
+          rich($('card-name'), info.name);
           $('card-alt').textContent = info.alt; $('card-alt').hidden = !info.alt;
-          $('card-rel').textContent = info.rel; $('card-rel').hidden = !info.rel;
+          rich($('card-rel'), info.rel); $('card-rel').hidden = !info.rel;
           var ul = $('card-notes'); ul.textContent = '';
           info.notes.forEach(function (n) { var li = el('li', null, n.text); appendRefs(li, n.refs, 'note-refs'); ul.appendChild(li); });
           ul.hidden = !info.notes.length;
@@ -878,7 +903,7 @@
             var key = part[2];
             var sec = el('section', 'part');
             var title = key === 'early' ? (from === 'abraham' ? S.partEarlyAbraham : S.partEarly) : (key === 'disputed' ? S.partDisputed : S.partAgreed);
-            sec.appendChild(el('h2', 'part__title', title));
+            sec.appendChild(rich(el('h2', 'part__title'), title));
             var pn = key === 'early' ? PART_NOTES.early[from] : PART_NOTES[key];
             var p = el('p', 'part__note', pn[0] + ' ');
             appendRefs(p, pn[1]);
@@ -897,10 +922,10 @@
           var b = el('button', 'gen__btn');
           b.type = 'button';
           var name = dispName(mainName(i));
-          b.setAttribute('aria-label', genLabel(i) + (rtl ? '، ' : ', ') + name);
+          b.setAttribute('aria-label', genLabel(i) + (rtl ? '، ' : ', ') + plain(name));
           b.appendChild(el('span', 'gen__n', (i >= D.APPROX_FROM ? '~' : '') + num(i + 1)));
           var body = el('span', 'gen__body');
-          body.appendChild(el('span', 'gen__name', name));
+          body.appendChild(rich(el('span', 'gen__name'), name));
           if (lang !== 'ar') { var ar = el('span', 'gen__ar', g[1]); ar.lang = 'ar'; ar.dir = 'rtl'; body.appendChild(ar); }
           b.appendChild(body);
           b.addEventListener('click', function () {
@@ -1135,9 +1160,9 @@
             curGen = cur;
             var name = dispName(mainName(cur));
             $('now-gen').textContent = genLabel(cur);
-            $('now-name').textContent = name;
+            rich($('now-name'), name);
             scrub.setAttribute('aria-valuenow', String(cur + 1));
-            scrub.setAttribute('aria-valuetext', genLabel(cur) + (rtl ? '، ' : ', ') + name);
+            scrub.setAttribute('aria-valuetext', genLabel(cur) + (rtl ? '، ' : ', ') + plain(name));
             var li = genEls[cur];
             if (li) {
               li.classList.add('is-now');

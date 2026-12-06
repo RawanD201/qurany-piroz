@@ -52,7 +52,9 @@
       };
     }
     var R = rng(20261205);
-    var nameOf = function (o) { return o[LANG]; };
+    // A prophet's name carries its honorific, drawn smaller than the name (see QPLineageData.PROPHETS).
+    var HON = { en: '(PBUH)', ar: '(عليه السلام)', ckb: '(د.خ)' }[LANG], PROPHETS = D.PROPHETS || [];
+    var nameOf = function (o) { return o[LANG] + (PROPHETS.indexOf(o.en) >= 0 ? ' \u0001' + HON + '\u0002' : ''); };
 
     // ---------- timeline ----------
     var INTRO = 2.1, OUTRO = 9.6;
@@ -164,7 +166,17 @@
     var LBL_FONT = RTL ? '600 23px ' + F.ui : '500 21px ' + F.ui;
     var FOC_FONT = RTL ? '700 31px ' + F.ui : '700 29px ' + F.ui;
     var SEC_FONT = '700 26px ' + (F.sec || F.ui);
-    function measure(font, txt, ls) { ctx.font = font; ctx.letterSpacing = ls || '0px'; var w = ctx.measureText(txt).width; ctx.letterSpacing = '0px'; return w; }
+    // Text between \u0001 and \u0002 (an honorific) is drawn at 70% of the size: [text, small] runs.
+    function honRuns(txt) {
+      if (txt.indexOf('\u0001') < 0) return null;
+      return txt.split(/\u0001|\u0002/).map(function (r, i) { return [r, i % 2 === 1]; }).filter(function (r) { return r[0]; });
+    }
+    function smallFont(font) { return font.replace(/(\d+(?:\.\d+)?)px/, function (m, n) { return Math.round(n * 0.7) + 'px'; }); }
+    function measure(font, txt, ls) {
+      var R = honRuns(txt);
+      if (R) return R.reduce(function (w, r) { return w + measure(r[1] ? smallFont(font) : font, r[0], ls); }, 0);
+      ctx.font = font; ctx.letterSpacing = ls || '0px'; var w = ctx.measureText(txt).width; ctx.letterSpacing = '0px'; return w;
+    }
     P.forEach(function (p) { if (p.label) p.lw = measure(LBL_FONT, nameOf(p.name), RTL ? '0px' : '1px'); });
     MAIN.forEach(function (p) {
       p.sec = p.name.ar.replace(' ﷺ', '');
@@ -283,12 +295,25 @@
     }
     var anchorDash = function (kTop, g) { ctx.lineDashOffset = -(kTop * DS * g) % 1000; };
     function textC(txt, x, y, font, color, ls, align) {
+      var R = honRuns(txt);
+      if (R) { // the runs one after another, in reading order
+        var ws = R.map(function (r) { return measure(r[1] ? smallFont(font) : font, r[0], ls); });
+        var tot = ws.reduce(function (a, b) { return a + b; }, 0), al = align || 'center';
+        var pos = (al === 'left' ? x : al === 'right' ? x - tot : x - tot / 2) + (RTL ? tot : 0);
+        R.forEach(function (r, i) {
+          textC(r[0], pos, y, r[1] ? smallFont(font) : font, color, ls, RTL ? 'right' : 'left');
+          pos += RTL ? -ws[i] : ws[i];
+        });
+        return;
+      }
       ctx.font = font; ctx.fillStyle = color; ctx.letterSpacing = ls || '0px';
       ctx.textAlign = align || 'center'; ctx.direction = RTL ? 'rtl' : 'ltr';
       ctx.fillText(txt, x, y); ctx.letterSpacing = '0px';
     }
     function wrap(txt, font, maxW) {
       ctx.font = font; var lines = [], cur = '';
+      // an honorific never starts a line: join it to the name before it
+      txt = txt.replace(/ \((pbuh|د\.خ|عليه السلام|عليهما السلام)\)/g, function (m) { return '\u00A0' + m.slice(1).replace(' ', '\u00A0'); });
       // keep ﷺ with the name before it
       var words = txt.split(' ').reduce(function (acc, w) { if (acc.length && w.indexOf('ﷺ') === 0) acc[acc.length - 1] += ' ' + w; else acc.push(w); return acc; }, []);
       if (ctx.measureText(txt).width > maxW && words.length > 2) {

@@ -43,6 +43,20 @@ live in the browser so it can be played, paused, scrubbed and tapped.
   the site, or Kurdish.
 - **No dates:** the sources give no years. The length of each line only sets the drawing's pace.
   The one time reference is "~1400 years ago", at Muhammad ﷺ.
+- **Honorifics:** as in the videos, each prophet's name carries an honorific: (PBUH) in English,
+  (عليه السلام) in Arabic, or (عليهما السلام) for two named together, and (د.خ) in Kurdish.
+  Muhammad keeps ﷺ.
+  - **Who:** `PROPHETS` in `data.js` lists them: Adam, Noah, Abraham, Ishmael, Isaac and Jacob.
+  - **Where:** their names get it wherever they are shown: on the line, in the card, in the list and
+    in the tabs.
+  - **Small form:** in strings, `\u0001…\u0002` marks an honorific drawn smaller than the name. The
+    engine draws it on the canvas, and `rich()` writes it into the page.
+  - **Inline form:** notes and captions carry it inline at full size.
+  - **Not inside quotations:** none is added inside a Quran or hadith quotation, or in a caption that
+    renders one.
+  - **Enoch:** not marked, because Ibn Ishaq only says "so they claim" that he is Idris.
+  - **Phones:** the English tab labels are the longest, so on a phone they drop their numbers and the
+    logo to fit.
 
 ## Sources
 
@@ -71,5 +85,5 @@ on the line uses Helvetica Neue/Arial, with Georgia for the captions. See ASSETS
 ## Headers
 
 `vercel.json` gives `/lineage/` the same security headers as `/album/` and `/hevi/`. The scripts
-are loaded with `?v=` (currently `20261206a`). Bump it in `lineage/index.html` whenever `data.js`
+are loaded with `?v=` (currently `20261206b`). Bump it in `lineage/index.html` whenever `data.js`
 or `engine.js` changes.
