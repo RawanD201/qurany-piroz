@@ -41,6 +41,25 @@
   --verdict-bg: #1D2231;
   --verdict-ink: #F1F1F3;
   --verdict-head: #F6E7A8;
+
+  /* the reader's text size, from the control in the top bar (font-size.js); 1 = the design's own sizes */
+  --fs: 1;
+
+  /* the colours of the figures (figures.css, shared with the sources' own build) */
+  --fg-ink: var(--text);
+  --fg-muted: var(--muted);
+  --fg-line: var(--border);
+  --fg-surface: var(--surface);
+  --fg-bg: var(--bg);
+  --fg-acc: var(--brand);
+  --fg-acc-soft: var(--brand-soft);
+  --fg-a: var(--a);
+  --fg-b: var(--b);
+  --fg-ok: var(--ok);
+  --fg-no: var(--no);
+  --fg-open: var(--open);
+  --fg-maybe: var(--maybe);
+  --fg-neutral: var(--weak);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -76,7 +95,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Vazirmatn, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Roboto, Arial, sans-serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs));
   line-height: 2;
 }
 a { color: var(--brand); text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -102,9 +121,45 @@ strong { font-weight: 700; }
 .bar__sec { color: var(--brand); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
 @media (max-width: 560px) { .bar__home span { display: none; } }
 
+/* the text-size control: shown by font-size.js, and kept at one size itself so the bar never breaks */
+.fs {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.fs[hidden] { display: none; }
+.fs button {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.fs button:hover:not(:disabled), .fs button:focus-visible { background: var(--brand-soft); color: var(--brand); }
+.fs button:disabled { opacity: 0.35; cursor: default; }
+.fs__a { font-weight: 800; }
+.fs__a--s { font-size: 13px; }
+.fs__a--l { font-size: 19px; }
+.fs .fs__val { min-width: 50px; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
 /* ---------- page ---------- */
 main { max-width: 820px; margin: 0 auto; padding: 18px 16px 80px; }
-.crumbs { font-size: 14px; color: var(--muted); margin: 4px 2px 12px; }
+.crumbs { font-size: calc(14px * var(--fs)); color: var(--muted); margin: 4px 2px 12px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--brand); }
 .crumbs span[aria-hidden] { margin: 0 6px; opacity: .6; }
@@ -116,17 +171,17 @@ main { max-width: 820px; margin: 0 auto; padding: 18px 16px 80px; }
   padding: 22px 22px 18px;
   box-shadow: var(--shadow);
 }
-.eyebrow { margin: 0 0 6px; color: var(--brand); font-weight: 800; font-size: 14.5px; line-height: 1.8; }
-h1 { margin: 0; font-size: clamp(26px, 5.4vw, 36px); line-height: 1.55; font-weight: 800; color: var(--text); }
-.lede { margin: 12px 0 0; font-size: 17.5px; line-height: 2.05; color: var(--muted); text-align: justify; }
+.eyebrow { margin: 0 0 6px; color: var(--brand); font-weight: 800; font-size: calc(14.5px * var(--fs)); line-height: 1.8; }
+h1 { margin: 0; font-size: calc(clamp(26px, 5.4vw, 36px) * var(--fs)); line-height: 1.55; font-weight: 800; color: var(--text); }
+.lede { margin: 12px 0 0; font-size: calc(17.5px * var(--fs)); line-height: 2.05; color: var(--muted); text-align: justify; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.meta li { font-size: 13.5px; color: var(--muted); background: var(--brand-soft); border-radius: 999px; padding: 1px 12px; }
+.meta li { font-size: calc(13.5px * var(--fs)); color: var(--muted); background: var(--brand-soft); border-radius: 999px; padding: 1px 12px; }
 
 /* table of contents: the Hevi chips, numbered */
 .toc { margin: 18px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
 .toc a {
   display: inline-block;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs));
   line-height: 1.9;
   text-decoration: none;
   color: var(--text);
@@ -142,11 +197,11 @@ h1 { margin: 0; font-size: clamp(26px, 5.4vw, 36px); line-height: 1.55; font-wei
 .body h2 {
   margin: 40px 0 10px;
   padding-bottom: 6px;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs));
   line-height: 1.6;
   border-bottom: 2px solid var(--brand-soft);
 }
-.body h3 { margin: 26px 0 6px; font-size: 18.5px; line-height: 1.7; }
+.body h3 { margin: 26px 0 6px; font-size: calc(18.5px * var(--fs)); line-height: 1.7; }
 .body p { margin: 10px 0; text-align: justify; }
 .body ul, .body ol { margin: 10px 0; padding-inline-start: 26px; }
 .body li { margin: 6px 0; }
@@ -164,7 +219,7 @@ h1 { margin: 0; font-size: clamp(26px, 5.4vw, 36px); line-height: 1.55; font-wei
   border-inline-start: 4px solid var(--brand);
   box-shadow: var(--shadow);
 }
-.tldr h3 { margin: 0 0 4px; color: var(--brand); font-size: 17px; }
+.tldr h3 { margin: 0 0 4px; color: var(--brand); font-size: calc(17px * var(--fs)); }
 .tldr ul { list-style: none; padding: 0; }
 .tldr li { margin: 8px 0; }
 
@@ -182,7 +237,7 @@ blockquote.bible { border-inline-start-color: var(--bible); }
 blockquote .ar {
   margin: 0;
   font-family: "Amiri Quran", Amiri, "Noto Naskh Arabic", serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs));
   line-height: 2.1;
   color: var(--verse);
   text-align: start;
@@ -191,12 +246,12 @@ blockquote .tr {
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px dashed var(--border);
-  font-size: 16px;
+  font-size: calc(16px * var(--fs));
   line-height: 2;
   text-align: start;
 }
 blockquote.bible p { margin: 0; text-align: start; }
-blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); }
+blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--muted); }
 
 /* the voices of a debate, the objections and answers, and the weak arguments */
 .card {
@@ -208,7 +263,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
   border-inline-start: 4px solid var(--c, var(--brand));
   box-shadow: var(--shadow);
 }
-.card .label { font-weight: 800; font-size: 15px; line-height: 1.8; color: var(--c, var(--brand)); }
+.card .label { font-weight: 800; font-size: calc(15px * var(--fs)); line-height: 1.8; color: var(--c, var(--brand)); }
 .card.a { --c: var(--a); }
 .card.b { --c: var(--b); }
 .card.eval { --c: var(--eval); background: color-mix(in srgb, var(--surface) 92%, var(--text)); }
@@ -222,7 +277,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
   margin-inline-end: 4px;
   padding: 0 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs));
   font-weight: 800;
   line-height: 1.9;
   white-space: nowrap;
@@ -237,7 +292,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 
 /* tables (wrapped by the builder so that a wide one scrolls on a phone) */
 .tbl { margin: 16px 0 20px; overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
-table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.85; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--fs)); line-height: 1.85; }
 table.cmp th, table.cmp td { padding: 8px 12px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--border); }
 table.cmp th + th, table.cmp td + td { border-inline-start: 1px solid var(--border); }
 table.cmp tr:last-child td { border-bottom: 0; }
@@ -287,12 +342,12 @@ ol.lessons > li::before {
   background: linear-gradient(#E9C95A, #B8891F);
   color: #1D2231;
   font-weight: 800;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs));
   line-height: 1;
 }
 
 /* ---------- footnotes: a number in the text opens its note below ---------- */
-sup.ref { font-size: 12px; line-height: 0; margin-inline-start: 1px; }
+sup.ref { font-size: calc(12px * var(--fs)); line-height: 0; margin-inline-start: 1px; }
 sup.ref a {
   text-decoration: none;
   font-weight: 800;
@@ -306,11 +361,11 @@ sup.ref a:hover, sup.ref a:focus-visible { outline: 2px solid var(--brand); outl
 
 .notes { margin-top: 44px; padding-top: 6px; border-top: 2px solid var(--border); }
 .notes__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-.notes h2 { font-size: 19px; margin: 12px 0 4px; }
-.notes__hint { margin: 4px 0 12px; font-size: 14px; line-height: 1.9; color: var(--muted); }
+.notes h2 { font-size: calc(19px * var(--fs)); margin: 12px 0 4px; }
+.notes__hint { margin: 4px 0 12px; font-size: calc(14px * var(--fs)); line-height: 1.9; color: var(--muted); }
 button.tgl {
   font: inherit;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs));
   cursor: pointer;
   color: var(--text);
   background: var(--surface);
@@ -331,7 +386,7 @@ details.fn summary {
   align-items: baseline;
   gap: 10px;
   padding: 7px 12px;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--fs));
   line-height: 1.9;
   cursor: pointer;
   list-style: none;
@@ -340,12 +395,12 @@ details.fn summary::-webkit-details-marker { display: none; }
 details.fn summary .n { flex: none; min-width: 1.9em; text-align: center; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 8px; }
 details.fn summary .chev { margin-inline-start: auto; color: var(--muted); transition: transform .2s; }
 details.fn[open] summary .chev { transform: rotate(-90deg); }
-details.fn .note { padding: 2px 14px 8px; border-top: 1px dashed var(--border); font-size: 14.5px; line-height: 1.95; color: var(--muted); }
+details.fn .note { padding: 2px 14px 8px; border-top: 1px dashed var(--border); font-size: calc(14.5px * var(--fs)); line-height: 1.95; color: var(--muted); }
 details.fn .note p { margin: 8px 0; }
 details.fn .note ul { margin: 6px 0; padding-inline-start: 22px; }
 details.fn .note a { word-break: break-word; }
 details.fn.flash { background: var(--flash); }
-button.back { font: inherit; font-size: 13px; cursor: pointer; background: none; border: 0; color: var(--brand); padding: 2px 0; }
+button.back { font: inherit; font-size: calc(13px * var(--fs)); cursor: pointer; background: none; border: 0; color: var(--brand); padding: 2px 0; }
 
 /* ---------- previous / next article ---------- */
 .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 30px; }
@@ -362,8 +417,8 @@ button.back { font: inherit; font-size: 13px; cursor: pointer; background: none;
   box-shadow: var(--shadow);
 }
 .pn a:hover { border-color: var(--brand); }
-.pn small { color: var(--muted); font-size: 13px; }
-.pn b { font-size: 16px; line-height: 1.7; color: var(--brand); }
+.pn small { color: var(--muted); font-size: calc(13px * var(--fs)); }
+.pn b { font-size: calc(16px * var(--fs)); line-height: 1.7; color: var(--brand); }
 .pn .next { text-align: left; grid-column: 2; }
 
 /* ---------- the index: one card per article, like the cards of the home page ---------- */
@@ -393,14 +448,14 @@ button.back { font: inherit; font-size: 13px; cursor: pointer; background: none;
   background: linear-gradient(#E9C95A, #B8891F);
   color: #1D2231;
   font-weight: 800;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs));
   line-height: 1;
 }
 .item__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.item__eyebrow { font-size: 13px; font-weight: 700; color: var(--brand); line-height: 1.8; }
-.item__title { font-size: 17.5px; font-weight: 800; line-height: 1.7; }
-.item__lede { font-size: 14.5px; line-height: 1.95; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.item__meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.item__eyebrow { font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--brand); line-height: 1.8; }
+.item__title { font-size: calc(17.5px * var(--fs)); font-weight: 800; line-height: 1.7; }
+.item__lede { font-size: calc(14.5px * var(--fs)); line-height: 1.95; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.item__meta { font-size: calc(12.5px * var(--fs)); color: var(--muted); margin-top: 4px; }
 .item__arrow { width: 18px; height: 18px; flex: none; align-self: center; color: var(--brand); transform: scaleX(-1); }
 
 .method {
@@ -409,20 +464,20 @@ button.back { font: inherit; font-size: 13px; cursor: pointer; background: none;
   border-radius: 18px;
   background: var(--brand-soft);
   border: 1px solid var(--border);
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--fs));
 }
-.method h2 { margin: 0 0 4px; font-size: 17px; color: var(--brand); }
+.method h2 { margin: 0 0 4px; font-size: calc(17px * var(--fs)); color: var(--brand); }
 .method p { margin: 6px 0; text-align: justify; }
 .method ul { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
 
-footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: calc(13px * var(--fs)); }
 
 @media (max-width: 560px) {
-  body { font-size: 16.5px; }
+  body { font-size: calc(16.5px * var(--fs)); }
   .head { padding: 18px 16px 16px; border-radius: 18px; }
-  .lede { font-size: 16.5px; }
+  .lede { font-size: calc(16.5px * var(--fs)); }
   .lede, .body p, .method p { text-align: start; }
-  blockquote .ar { font-size: 20px; }
+  blockquote .ar { font-size: calc(20px * var(--fs)); }
   .card, blockquote.ayah, blockquote.bible { padding-inline: 14px; }
   ol.lessons > li { padding-inline-start: 52px; }
   .item { padding: 14px; gap: 12px; }
@@ -430,6 +485,7 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
 
 @media print {
   .bar, .toc, .pn, button.tgl, button.back { display: none; }
+  :root { --fs: 1; }
   body { background: #fff; }
   .head, .card, .tbl, blockquote, .tldr, ol.lessons > li { box-shadow: none; }
 }

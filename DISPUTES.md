@@ -13,6 +13,26 @@ and every claim has a folded note with links to its sources.
 | 4 | `/disputes/tuwa/` | What does «Ṭuwā» mean, and why is it named? |
 | 5 | `/disputes/shirk-jesus/` | Why is the Qur'an so severe on shirk and on the worship of Jesus? |
 | 6 | `/disputes/tahrif/` | How were the Torah and the Gospel "corrupted", as the Qur'an says? |
+| 7 | `/disputes/kitab-quran-furqan/` | Are kitāb, qurʾān and furqān three names for one thing? |
+| 8 | `/disputes/mumin/` | What does «muʾmin» mean in the Qur'an? |
+| 9 | `/disputes/kafir/` | What does «kāfir» mean, from "farmer" (57:20) to "unbeliever"? |
+| 10 | `/disputes/solomon-sheba/` | Solomon and the Queen of Sheba: what is history and what is story? |
+| 11 | `/disputes/gog-magog/` | Who are Gog and Magog, and where is the wall? |
+| 12 | `/disputes/inheritance/` | Women and inheritance: why is a daughter's share half a son's? |
+| 13 | `/disputes/baqara-cow/` | The cow of al-Baqara and the heifer of Deuteronomy 21 |
+| 14 | `/disputes/houris/` | Ḥūr and the women of paradise |
+| 15 | `/disputes/polygyny/` | Polygyny: what the Qur'an allows, limits and leaves open |
+| 16 | `/disputes/shared-points/` | Points shared by the Torah, Gospel, Qur'an, hadith, Mishnah and Talmud |
+| 17 | `/disputes/attributes/` | God's hand, face, foot, fingers, throne and footstool |
+| 18 | `/disputes/kaaba-mecca/` | The ancient Kaaba and Mecca: archaeology and Arab history |
+| 19 | `/disputes/stern-god/` | Why does God sound sterner in the Qur'an? |
+| 20 | `/disputes/lot/` | The crimes of the people of Lot |
+| 21 | `/disputes/shuara-128/` | Q 26:128–130: the buildings of ʿĀd |
+| 22 | `/disputes/kurdish-names/` | «خوا», «محەمەد» and «سلێمان» in Kurdish |
+| 23 | `/disputes/umrah-rites/` | The wisdom of the ʿumra rites: haircut, ṭawāf and saʿy |
+| 24 | `/disputes/divine-names/` | The history of YHWH, Elohim, ʾElāhā and «Allāh» |
+| 25 | `/disputes/christian-sects/` | Christian groups from the Ebionites to today |
+| 26 | `/disputes/christmas/` | Christmas: history, benefits and harms, Christian and Muslim views |
 
 ## Source and build
 
@@ -55,9 +75,59 @@ and every claim has a folded note with links to its sources.
     - the comparison tables;
     - the verdict, in the site's navy and gold;
     - the numbered lessons.
+  - `disputes/assets/font-size.js` is the reader's text-size control in the top bar. It sets `--fs` on
+    `<html>`, which every font size in `article.css` and `figures.css` is multiplied by, and keeps the
+    choice in localStorage for the whole section.
   - The script opens a note when its number in the text is clicked. «گەڕانەوە» returns to the place in the
     text, and one button opens or closes every note. Notes open for printing. Without JavaScript the numbers
     are still plain links to the notes.
+
+## Figures and photos
+
+- **Diagrams** are plain HTML inside `<figure class="fig">`, styled by `figures.css` in the sources' folder. Both
+  builds use the same file: `build.py` inlines it, and `scripts/build-disputes.py` copies it to
+  `disputes/assets/figures.css` with a content hash in its URL. The kinds are listed at the top of that
+  file: timelines (`ol.tl`), steps (`ol.flow`), bars, split bars, side-by-side boxes (`div.cols`), big
+  figures (`div.stats`), wide tables and legends. The colours mean the same thing on every page:
+  `a` and `b` for the two sides of a question, `n` for neutral or context, `ok` for confirmed and `no`
+  for refuted. A figure never mixes `a` with the "unprovable" badge colour, or `b` with "possible".
+  Every figure ends with a caption that cites its notes.
+- **Photos** live in the sources' `img/` folder and are written `src="img/NAME"`. The site build copies them
+  to `disputes/img/` and stops if a page names a photo that is not there. Each photo figure has Kurdish
+  alt text, `width`/`height`, `loading="lazy"`, and a credit line (`span.credit`: creator, licence,
+  link to the Commons page). Portrait pages carry `class="tall"` so they stay narrow.
+  The 25 photos below were downloaded from Wikimedia Commons in December 2026, with the site owner's
+  approval. A 26th pick (an inheritance-arithmetic manuscript) was dropped because the file shows only
+  the book's cover.
+
+| # | File | Commons file | Creator | Licence | Changes |
+|---|------|--------------|---------|---------|---------|
+| 1 | `01-uncial-060.jpg` | [Uncial 060 (GA).jpg](https://commons.wikimedia.org/wiki/File:Uncial_060_(GA).jpg) | Unknown scribe (6th century) | Public domain | Scaled to 756 × 792, JPEG quality 82 |
+| 2 | `02-hegra-qasr-al-farid.jpg` | [Madain Saleh 2017 02.jpg](https://commons.wikimedia.org/wiki/File:Madain_Saleh_2017_02.jpg) | Ahmad AlHasanat | CC BY-SA 4.0 | Scaled to 1000 × 667, JPEG quality 82 |
+| 3 | `03-cudi-dagi.jpg` | [Cudi-dagh-tr-1829.jpg](https://commons.wikimedia.org/wiki/File:Cudi-dagh-tr-1829.jpg) | Timo Roller | CC BY 3.0 | Scaled to 1000 × 591, JPEG quality 82 |
+| 4 | `04-st-catherine-sinai.jpg` | [Katharinenkloster Sinai BW 2.jpg](https://commons.wikimedia.org/wiki/File:Katharinenkloster_Sinai_BW_2.jpg) | Berthold Werner | CC BY-SA 3.0 | Scaled to 1000 × 670, JPEG quality 82 |
+| 5 | `05-dome-of-the-rock-arcade.jpg` | [Inside the Dome of the Rock - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Inside_the_Dome_of_the_Rock_-_panoramio.jpg) | Eassa | CC BY-SA 3.0 | Scaled to 1000 × 750, JPEG quality 82 |
+| 6 | `06-great-isaiah-scroll.jpg` | [Great Isaiah Scroll Ch53.jpg](https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll_Ch53.jpg) | Unknown scribe; photograph by Ardon Bar-Hama | Public domain | Scaled to 760 × 864, JPEG quality 82 |
+| 7 | `07-codex-parisino-petropolitanus.jpg` | [Codex Parisino-petropolitanus, first leaf recto.jpg](https://commons.wikimedia.org/wiki/File:Codex_Parisino-petropolitanus,_first_leaf_recto.jpg) | Unknown scribe (c. 700); Bibliothèque nationale de France | Public domain | Scaled to 760 × 920, JPEG quality 82 |
+| 8 | `08-yaqut-al-muminun.jpg` | [Page from a Qur'an manuscript copied by Yaqut al-Musta'simi (Islamic Museum, ms. 4277).jpg](https://commons.wikimedia.org/wiki/File:Page_from_a_Qur'an_manuscript_copied_by_Yaqut_al-Musta'simi_(Islamic_Museum,_ms._4277).jpg) | Yaqut al-Musta'simi | Public domain | Scaled to 760 × 1005, JPEG quality 82 |
+| 9 | `09-sowing-near-rama.jpg` | [Agriculture, etc. Sowing a field near Rama showing a cow and donkey yoked to the plow LOC matpc.15637.jpg](https://commons.wikimedia.org/wiki/File:Agriculture,_etc._Sowing_a_field_near_Rama_showing_a_cow_and_donkey_yoked_to_the_plow_LOC_matpc.15637.jpg) | American Colony Photo Department / Matson Collection, Library of Congress | Public domain | Scaled to 760 × 990, JPEG quality 82 |
+| 10 | `10-awwam-temple-1986.jpg` | [Bar'an temple 1986-1.jpg](https://commons.wikimedia.org/wiki/File:Bar'an_temple_1986-1.jpg) | Bernard Gagnon | CC BY-SA 3.0 | Scaled to 1000 × 612, JPEG quality 82 |
+| 11 | `11-wetzstein-kahf.jpg` | [Berlin, Wetzstein II 1913 fol 116r Gog and Magog cropped.jpg](https://commons.wikimedia.org/wiki/File:Berlin,_Wetzstein_II_1913_fol_116r_Gog_and_Magog_cropped.jpg) | Unknown scribe (c. 660–710); Staatsbibliothek zu Berlin | Public domain | Scaled to 1000 × 802, JPEG quality 82 |
+| 13 | `13-leningrad-codex-deut21.jpg` | [Leningrad Codex Folio 111b.jpg](https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_111b.jpg) | Shmuel ben Ya'akov (scribe, 1008/9 CE) | Public domain | Scaled to 760 × 827, JPEG quality 82 |
+| 14 | `14-kufic-al-rahman.jpg` | [Q 55.jpg](https://commons.wikimedia.org/wiki/File:Q_55.jpg) | Unknown calligrapher (10th century); Aga Khan Museum | Public domain | Scaled to 1000 × 750, JPEG quality 82 |
+| 15 | `15-polygamy-legality-map.png` | [Legality of polygamy.svg](https://commons.wikimedia.org/wiki/File:Legality_of_polygamy.svg) | Canuckguy, 92slim, Maproom, Svenskbygderna, LaundryPizza03 | CC BY-SA 4.0 | Scaled to 1000 × 514 |
+| 16 | `16-berakhot-2a.jpg` | [Berakhot2a.jpg](https://commons.wikimedia.org/wiki/File:Berakhot2a.jpg) | Widow and Brothers Romm, Vilna | Public domain | Scaled to 760 × 1233, JPEG quality 82 |
+| 17 | `17-ayat-al-kursi-frieze.jpg` | [Frieze epigraphy Louvre HI6.jpg](https://commons.wikimedia.org/wiki/File:Frieze_epigraphy_Louvre_HI6.jpg) | Unknown Fatimid carver; photograph by Jastrow | Public domain | Scaled to 1000 × 193, JPEG quality 82 |
+| 18 | `18-kaaba-1880.jpg` | [Khalili Collection Hajj and Arts of Pilgrimage arc.pp 0211.04.jpg](https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_arc.pp_0211.04.jpg) | Muhammad Sadiq Bey (1880); Khalili Collections | Public domain | Scaled to 1000 × 728, JPEG quality 82 |
+| 19 | `19-mamluk-al-rahman.jpg` | [Page of the Juz' 27 of the Mamluk Qur'an (CBL Is 1476, f.24r).jpg](https://commons.wikimedia.org/wiki/File:Page_of_the_Juz'_27_of_the_Mamluk_Qur'an_(CBL_Is_1476,_f.24r).jpg) | Attributed to Ahmad ibn Kamal ibn Yahya al-Ansari al-Mutatabbib; Chester Beatty Library | Public domain | Scaled to 760 × 1079, JPEG quality 82 |
+| 20 | `20-bab-edh-dhra.jpg` | [Bab edh-Dhra gate overlooking south end dead sea 2014.jpg](https://commons.wikimedia.org/wiki/File:Bab_edh-Dhra_gate_overlooking_south_end_dead_sea_2014.jpg) | Deg777 | CC BY-SA 4.0 | Scaled to 1000 × 750, JPEG quality 82 |
+| 21 | `21-shibam.jpg` | [Shibam Wadi Hadhramaut Yemen.jpg](https://commons.wikimedia.org/wiki/File:Shibam_Wadi_Hadhramaut_Yemen.jpg) | Jialiang Gao | CC BY-SA 3.0 | Scaled to 1000 × 660, JPEG quality 82 |
+| 22 | `22-khani-nubihar.jpg` | [Kurdish manuscript in the British Library – start of the Nûbihara Biçûkan by Ahmad Khani (Ehmed Xani), the earliest Kurdish–Arabic dictionary in verse, 18th century (Or. 5932, f. 9r).jpg](https://commons.wikimedia.org/wiki/File:Kurdish_manuscript_in_the_British_Library_%E2%80%93_start_of_the_N%C3%BBbihara_Bi%C3%A7%C3%BBkan_by_Ahmad_Khani_(Ehmed_Xani),_the_earliest_Kurdish%E2%80%93Arabic_dictionary_in_verse,_18th_century_(Or._5932,_f._9r).jpg) | Ahmad Khani (text); British Library | CC0 | Scaled to 760 × 1035, JPEG quality 82 |
+| 23 | `23-kaaba-1907.jpg` | [T E Lawrence and the Arab Revolt 1916 - 1918 Q59896.jpg](https://commons.wikimedia.org/wiki/File:T_E_Lawrence_and_the_Arab_Revolt_1916_-_1918_Q59896.jpg) | Mirza H. A. & Sons, Delhi (attributed); Imperial War Museum Q 59896 | Public domain | Scaled to 800 × 598, JPEG quality 82 |
+| 24 | `24-mesha-stele-yhwh.jpg` | [Mesha stele (Louvre, AO 5066) - details with the word JHWH.jpg](https://commons.wikimedia.org/wiki/File:Mesha_stele_(Louvre,_AO_5066)_-_details_with_the_word_JHWH.jpg) | Tangopaso | Public domain | Scaled to 1000 × 750, JPEG quality 82 |
+| 25 | `25-nag-hammadi-codex-ii.jpg` | [Nag Hammadi Codex II.jpg](https://commons.wikimedia.org/wiki/File:Nag_Hammadi_Codex_II.jpg) | Unknown scribe (4th century) | Public domain | Scaled to 760 × 1335, JPEG quality 82 |
+| 26 | `26-chronography-354-december.png` | [Chronography of 354 Mensis December.png](https://commons.wikimedia.org/wiki/File:Chronography_of_354_Mensis_December.png) | After Furius Dionysius Filocalus (copy, Barberini MS) | Public domain | Scaled to 474 × 629 |
+
 
 ## Style
 
@@ -65,7 +135,13 @@ The house style of the explainers is enforced at build time, on the sources and 
 adds around them:
 - «لەبارە», never «دەربارە»;
 - «تەنیا», never «تەنها»;
-- no punctuation mark directly before the standalone «و».
+- no punctuation mark directly before the standalone «و»;
+- «خوا» for God, never «خودا» or «ئەڵڵا»; «محەمەد», never «موحەممەد» or «محەممەد»; «سلێمان», never «سولەیمان».
+  Arabic quotations keep their Arabic spelling (الله، محمد، سليمان), which the check does not touch.
+  Where an old spelling has to be named as a word (page 22 discusses them), it is wrapped in
+  `<span class="mention">`, and the check skips it.
+  An article's `title` is the reader's question word for word, so neither build checks it (page 22's title
+  names the old spellings).
 
 ## Other details
 

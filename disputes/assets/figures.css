@@ -1,0 +1,270 @@
+/* Figures in the explainers: diagrams written as HTML (so they wrap on a phone, follow the reader's text
+   size and read right to left), inline SVG for shapes, and photos. One file for both builds: build.py
+   inlines it into the standalone pages, and the site's scripts/build-disputes.py copies it next to
+   article.css. Each build maps its own colours onto the --fg-* tokens; --fs is the site's text-size
+   control (1 when absent).
+
+   <figure class="fig"> … <figcaption>…</figcaption></figure>, holding one of:
+     ol.tl          timeline: li > span.tl__when, b, span   (li.key = a highlighted step)
+     ol.flow        steps one under another, joined by arrows: li > b, span
+     ul.tree        a family tree of nested lists: li > span.node (+ ul)
+     div.bars       one-series bar chart: div.bars__row (style="--v:NN%") > span.bars__l, span.bars__t > i, span.bars__v
+     div.seg        one whole split into parts: span (style="--v:NN%", class a|b|ok|no|open|maybe|n) + ul.legend
+     div.cols       boxes side by side: div.col (class a|b|ok|no|open|maybe) > b, ul|p
+     div.stats      big figures: div > b, span
+     svg.dg         a drawn diagram; colour hooks below
+     img            a photo, with span.credit in the caption (img.tall: portrait pages, kept narrow) */
+
+.fig {
+  margin: 22px 0 26px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--fg-line);
+  border-radius: 16px;
+  background: var(--fg-surface);
+}
+.fig__title {
+  margin: 0 0 12px;
+  font-weight: 800;
+  font-size: calc(16px * var(--fs, 1));
+  line-height: 1.8;
+  color: var(--fg-acc);
+}
+.fig figcaption {
+  margin-top: 12px;
+  font-size: calc(13.5px * var(--fs, 1));
+  line-height: 1.9;
+  color: var(--fg-muted);
+}
+.fig figcaption .credit {
+  display: block;
+  margin-top: 2px;
+  font-size: calc(12px * var(--fs, 1));
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+.fig figcaption .credit a { color: inherit; }
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: var(--fg-bg);
+}
+.fig img.tall { width: auto; max-width: min(100%, 440px); margin-inline: auto; }
+.fig .wide { overflow-x: auto; }
+
+/* colour classes shared by the HTML figures */
+.fig .a { --c: var(--fg-a); }
+.fig .b { --c: var(--fg-b); }
+.fig .ok { --c: var(--fg-ok); }
+.fig .no { --c: var(--fg-no); }
+.fig .open { --c: var(--fg-open); }
+.fig .maybe { --c: var(--fg-maybe); }
+.fig .n { --c: var(--fg-neutral); }
+
+/* ---------- timeline ---------- */
+ol.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+ol.tl::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--fg-line);
+}
+ol.tl > li {
+  position: relative;
+  padding-inline-start: 30px;
+  padding-bottom: 14px;
+  font-size: calc(15px * var(--fs, 1));
+  line-height: 1.9;
+}
+ol.tl > li:last-child { padding-bottom: 0; }
+ol.tl > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c, var(--fg-acc));
+  box-shadow: 0 0 0 3px var(--fg-surface);
+}
+ol.tl > li.key::before { width: 16px; height: 16px; inset-inline-start: 0; top: 7px; }
+ol.tl .tl__when {
+  display: block;
+  font-size: calc(13px * var(--fs, 1));
+  font-weight: 800;
+  color: var(--c, var(--fg-acc));
+}
+ol.tl b { display: block; }
+ol.tl li > span:not(.tl__when) { display: block; color: var(--fg-muted); }
+
+/* ---------- flow ---------- */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; counter-reset: flow; }
+ol.flow > li {
+  position: relative;
+  padding: 10px 14px;
+  border: 1px solid var(--fg-line);
+  border-inline-start: 4px solid var(--c, var(--fg-acc));
+  border-radius: 12px;
+  background: var(--fg-bg);
+  font-size: calc(15px * var(--fs, 1));
+  line-height: 1.85;
+}
+ol.flow > li + li::before {
+  content: "↓";
+  position: absolute;
+  top: -25px;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  font-size: calc(18px * var(--fs, 1));
+  line-height: 24px;
+  color: var(--fg-muted);
+}
+ol.flow b { display: block; }
+ol.flow li > span { display: block; color: var(--fg-muted); }
+
+/* ---------- tree ---------- */
+ul.tree, ul.tree ul { list-style: none; margin: 0; padding: 0; }
+ul.tree ul { margin-inline-start: 14px; padding-inline-start: 16px; border-inline-start: 2px solid var(--fg-line); }
+ul.tree li { position: relative; padding: 4px 0; font-size: calc(15px * var(--fs, 1)); line-height: 1.8; }
+ul.tree ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -16px;
+  top: 21px;
+  width: 12px;
+  height: 2px;
+  background: var(--fg-line);
+}
+ul.tree .node {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--fg-line);
+  border-inline-start: 4px solid var(--c, var(--fg-acc));
+  background: var(--fg-bg);
+}
+ul.tree .node small { color: var(--fg-muted); font-size: calc(13px * var(--fs, 1)); }
+
+/* ---------- bars (one series; the value sits at the bar's end) ---------- */
+.bars { display: grid; gap: 10px; }
+.bars__row {
+  display: grid;
+  grid-template-columns: minmax(84px, 34%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(14.5px * var(--fs, 1));
+  line-height: 1.6;
+}
+.bars__l { color: var(--fg-ink); }
+.bars__t { position: relative; height: 18px; }
+.bars__t::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0;
+  background: var(--fg-line);
+  border-radius: 1px;
+}
+.bars__t > i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--v);
+  min-width: 2px;
+  background: var(--c, var(--fg-acc));
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+.bars__v { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--fg-ink); white-space: nowrap; }
+
+/* ---------- one whole split into parts ---------- */
+.seg { display: flex; gap: 2px; height: 26px; }
+.seg > span {
+  flex: 0 0 var(--v);
+  background: var(--c, var(--fg-acc));
+  min-width: 2px;
+}
+.seg > span:first-child { border-start-start-radius: 6px; border-end-start-radius: 6px; }
+.seg > span:last-child { border-start-end-radius: 6px; border-end-end-radius: 6px; }
+.fig + .fig .seg, .seg + .seg { margin-top: 10px; }
+ul.legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+ul.legend li { display: inline-flex; align-items: center; gap: 6px; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.8; }
+ul.legend li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c, var(--fg-acc)); flex: none; }
+ul.legend li.edge::before { box-shadow: 0 0 0 1px var(--fg-muted); }
+.seg__label { margin: 14px 0 6px; font-weight: 700; font-size: calc(14.5px * var(--fs, 1)); line-height: 1.7; }
+.seg__label:first-child { margin-top: 0; }
+
+/* ---------- boxes side by side ---------- */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.col {
+  padding: 10px 14px;
+  border: 1px solid var(--fg-line);
+  border-top: 4px solid var(--c, var(--fg-acc));
+  border-radius: 12px;
+  background: var(--fg-bg);
+  font-size: calc(14.5px * var(--fs, 1));
+  line-height: 1.85;
+}
+.col > b { display: block; margin-bottom: 4px; color: var(--fg-ink); }
+.col ul { margin: 0; padding-inline-start: 18px; }
+.col p { margin: 0; }
+.col.span { grid-column: 1 / -1; }
+
+/* ---------- big figures ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.stats > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fg-bg);
+  border: 1px solid var(--fg-line);
+  text-align: center;
+}
+.stats b { display: block; font-size: calc(26px * var(--fs, 1)); line-height: 1.4; color: var(--c, var(--fg-acc)); font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.7; color: var(--fg-muted); }
+
+/* ---------- drawn diagrams (inline SVG) ---------- */
+svg.dg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; overflow: visible; }
+svg.dg text { fill: var(--fg-ink); font-family: inherit; }
+svg.dg .t-muted { fill: var(--fg-muted); }
+svg.dg .t-acc { fill: var(--fg-acc); }
+svg.dg .t-bold { font-weight: 800; }
+svg.dg .f-surface { fill: var(--fg-surface); }
+svg.dg .f-bg { fill: var(--fg-bg); }
+svg.dg .f-soft { fill: var(--fg-acc-soft); }
+svg.dg .f-acc { fill: var(--fg-acc); }
+svg.dg .f-a { fill: var(--fg-a); }
+svg.dg .f-b { fill: var(--fg-b); }
+svg.dg .f-ok { fill: var(--fg-ok); }
+svg.dg .f-no { fill: var(--fg-no); }
+svg.dg .f-n { fill: var(--fg-neutral); }
+svg.dg .f-none { fill: none; }
+svg.dg .s-line { stroke: var(--fg-line); }
+svg.dg .s-ink { stroke: var(--fg-ink); }
+svg.dg .s-muted { stroke: var(--fg-muted); }
+svg.dg .s-acc { stroke: var(--fg-acc); }
+svg.dg .s-a { stroke: var(--fg-a); }
+svg.dg .s-b { stroke: var(--fg-b); }
+svg.dg .s-ok { stroke: var(--fg-ok); }
+svg.dg .s-no { stroke: var(--fg-no); }
+svg.dg .s-surface { stroke: var(--fg-surface); }
+svg.dg .w1 { stroke-width: 1; }
+svg.dg .w2 { stroke-width: 2; }
+svg.dg .w3 { stroke-width: 3; }
+svg.dg .dash { stroke-dasharray: 6 6; }
+svg.dg .soft { opacity: 0.14; }
+
+@media (max-width: 560px) {
+  .fig { padding: 12px 12px 10px; margin-inline: -4px; }
+  .bars__row { grid-template-columns: minmax(70px, 38%) 1fr auto; gap: 8px; }
+}
+@media print {
+  .fig { break-inside: avoid; }
+}
+.col .ar { font-size: calc(19px * var(--fs, 1)); line-height: 2; margin: 2px 0 4px; }

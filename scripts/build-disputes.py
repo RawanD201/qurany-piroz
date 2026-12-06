@@ -13,11 +13,13 @@ check, and writes them in the site's design instead (see DISPUTES.md):
                                  the head, the sections (with a table of contents), and the notes folded
                                  under the text, each number in the text opening its note
     disputes/index.html          the list of the articles
+    disputes/img/                the photos of the articles (from the sources' img/ folder)
+    disputes/assets/figures.css  the figures' stylesheet, copied from the sources (it is shared with build.py)
 
-disputes/assets/ (the style and the note script) is written by hand and is not touched. Pages this script
+The rest of disputes/assets/ (the style and the scripts) is written by hand and is not touched. Pages this script
 wrote before for articles that are gone are removed (it only removes pages that carry its generator mark).
 """
-import argparse, html, importlib.util, os, pathlib, re, shutil, sys
+import argparse, hashlib, html, importlib.util, os, pathlib, re, shutil, sys
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(SITE, 'disputes')
@@ -25,9 +27,11 @@ SOURCES = os.path.expanduser('~/Documents/Quranic Disputes/_source')
 GENERATOR = 'scripts/build-disputes.py'
 ORIGIN = 'https://qurany-piroz.com'
 SECTION = 'ناکۆکییە قورئانییەکان'
-ASSETS_V = '20261206'      # bump with every change to disputes/assets/
+ASSETS_V = '20261206d'     # bump with every change to disputes/assets/
 APP_ICON_V = '20261126a'   # as on the rest of the site
 WORDS_PER_MINUTE = 200
+IMG_SRC = ''               # set by main(): the sources' img/ folder
+FIG_V = ''                 # set by main(): a hash of figures.css, so a changed file is fetched again
 
 ARROW = ('<svg class="item__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" '
          'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -88,17 +92,24 @@ def head(title, description, canonical, og_type):
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script src="/app-icon.js?v={APP_ICON_V}"></script>
+    <script src="/disputes/assets/font-size.js?v={ASSETS_V}"></script>
     <link rel="stylesheet" href="/disputes/assets/article.css?v={ASSETS_V}">
+    <link rel="stylesheet" href="/disputes/assets/figures.css?v={FIG_V}">
   </head>
   <body>
     <header class="bar">
       <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="32" height="32"><span>قورئانی پیرۆز</span></a>
       <a class="bar__sec" href="/disputes/">{SECTION}</a>
+      <div class="fs" role="group" aria-label="قەبارەی نووسین" hidden>
+        <button type="button" data-step="-1" aria-label="نووسینی بچووکتر" title="نووسینی بچووکتر"><span class="fs__a fs__a--s" aria-hidden="true">ئا</span><span aria-hidden="true">−</span></button>
+        <button type="button" class="fs__val" data-step="0" aria-label="قەبارەی بنەڕەتیی نووسین" title="گەڕانەوە بۆ قەبارەی بنەڕەتی">١٠٠٪</button>
+        <button type="button" data-step="1" aria-label="نووسینی گەورەتر" title="نووسینی گەورەتر"><span class="fs__a fs__a--l" aria-hidden="true">ئا</span><span aria-hidden="true">+</span></button>
+      </div>
     </header>
 '''
 
 
-FOOT = f'''    <footer>© قورئانی پیرۆز — پەڕتووکی خودا</footer>
+FOOT = f'''    <footer>© قورئانی پیرۆز — پەڕتووکی خوا</footer>
     <script src="/disputes/assets/article.js?v={ASSETS_V}"></script>
   </body>
 </html>
@@ -142,6 +153,41 @@ def site_links(s, files, where):
     return s
 
 
+def images(s, where):
+    """Photos are written src="img/NAME" in the sources and served from /disputes/img/NAME."""
+    def fix(m):
+        name = m.group(1)
+        if not os.path.isfile(os.path.join(IMG_SRC, name)):
+            sys.exit(f'{where}: image img/{name} is not in the sources\' img/ folder')
+        return f'src="/disputes/img/{name}"'
+    s = re.sub(r'src="img/([^"/]+)"', fix, s)
+    bad = re.findall(r'<img\b[^>]*\bsrc="(?!/disputes/img/)[^"]*"', s)
+    if bad:
+        sys.exit(f'{where}: images must come from the img/ folder: {bad}')
+    return s
+
+
+def copy_assets(sources):
+    """figures.css next to article.css, and the photos to disputes/img/ (stale ones removed)."""
+    global FIG_V
+    css = pathlib.Path(sources, 'figures.css').read_text(encoding='utf-8')
+    FIG_V = hashlib.sha256(css.encode()).hexdigest()[:10]
+    dst = os.path.join(OUT, 'assets', 'figures.css')
+    if not os.path.isfile(dst) or open(dst, encoding='utf-8').read() != css:
+        write(dst, css)
+    out = os.path.join(OUT, 'img')
+    names = sorted(n for n in os.listdir(IMG_SRC) if not n.startswith('.')) if os.path.isdir(IMG_SRC) else []
+    if names:
+        os.makedirs(out, exist_ok=True)
+    for n in names:
+        shutil.copy2(os.path.join(IMG_SRC, n), os.path.join(out, n))
+    if os.path.isdir(out):
+        for n in os.listdir(out):
+            if n not in names:
+                os.remove(os.path.join(out, n))
+    return len(names)
+
+
 def render(b, a, series, idx, files):
     numbering, missing = {}, []
 
@@ -170,6 +216,7 @@ def render(b, a, series, idx, files):
     body = re.sub(r'<h2([^>]*)>(.*?)</h2>', h2, body, flags=re.S)
     body = re.sub(r'(<table\b[^>]*>.*?</table>)', r'<div class="tbl">\1</div>', body, flags=re.S)
     body = body.replace('<p class="ar">', '<p class="ar" lang="ar">')
+    body = images(body, a.src)
     body = b.externalize(site_links(body.strip(), files, a.src))
     words = len(plain(body).split())
 
@@ -234,7 +281,7 @@ def render_index(b, series):
             'هیچ لایەنێک نەگیراوە: نە موسڵمان، نە مەسیحی، نە قورئان و نە ئینجیل. بەڵگە لاوازەکانی هەموو لایەک ڕاشکاوانە ناو دەبرێن '
             'و هەر بانگەشەیەک پەراوێزێکی داخراوی هەیە کە بەستەری سەرچاوەکەی تێدایە.')
     title = f'{SECTION} — قورئانی پیرۆز'
-    page = head(title, 'شەش پرسیاری قورس لەبارەی قورئانەوە، بە ڕێبازی دژبەرانە و بێلایەن و بە کوردیی ناوەندی، لەگەڵ سەرچاوەی هەر بانگەشەیەک.',
+    page = head(title, f'{b.ku(len(series))} پرسیاری قورس لەبارەی قورئانەوە، بە ڕێبازی دژبەرانە و بێلایەن و بە کوردیی ناوەندی، لەگەڵ سەرچاوەی هەر بانگەشەیەک.',
                 ORIGIN + '/disputes/', 'website')
     page += f'''    <main>
       <nav class="crumbs" aria-label="شوێن"><a href="/">قورئانی پیرۆز</a><span aria-hidden="true">‹</span><span>{SECTION}</span></nav>
@@ -263,10 +310,15 @@ def render_index(b, series):
     return page
 
 
-def check_style(b, name, page):
-    """The house style applies to what this script adds around the text, too."""
+def check_style(b, name, page, titles=()):
+    """The house style applies to what this script adds around the text, too. An article's title is the
+    reader's question word for word (page 22's names the old spellings), so, as in build.py, it is not checked;
+    nor is the h1 where an attribute repeats it as plain text, without its mention marks."""
     chrome = re.sub(r'<article class="body">.*?</article>|<section class="notes".*?</section>', '', page, flags=re.S)
     chrome = re.sub(r'<(script|style)\b.*?</\1>', '', chrome, flags=re.S)
+    chrome = re.sub(r'<span class="mention">.*?</span>', 'X', chrome, flags=re.S)  # a word quoted as a word, as in build.py
+    for t in titles:
+        chrome = chrome.replace(html.escape(t), '').replace(html.escape(t, quote=False), '').replace(t, '')
     b.lint(name, plain(chrome))
 
 
@@ -275,6 +327,9 @@ def main():
     ap.add_argument('--sources', default=SOURCES, help='the folder of NN-*.src.html files and build.py')
     args = ap.parse_args()
     b = load_builder(args.sources)
+    global IMG_SRC
+    IMG_SRC = os.path.join(args.sources, 'img')
+    pictures = copy_assets(args.sources)
     series = read_series(b, args.sources)
     files = {a.meta['file']: a.slug for a in series}
     if len(set(files.values())) != len(series):
@@ -282,15 +337,15 @@ def main():
 
     for i, a in enumerate(series):
         page = render(b, a, series, i, files)
-        check_style(b, a.src, page)
+        check_style(b, a.src, page, [a.meta['title'], plain(a.meta['h1'])])
         write(os.path.join(OUT, a.slug, 'index.html'), page)
         print(f'  /disputes/{a.slug}/: {a.note_count} notes, {a.section_count} sections, {a.words} words')
     page = render_index(b, series)
-    check_style(b, 'index', page)
+    check_style(b, 'index', page, [t for a in series for t in (a.meta['title'], plain(a.meta['h1']))])
     write(os.path.join(OUT, 'index.html'), page)
-    print(f'  /disputes/: {len(series)} articles')
+    print(f'  /disputes/: {len(series)} articles, {pictures} images')
 
-    keep = {a.slug for a in series} | {'assets'}
+    keep = {a.slug for a in series} | {'assets', 'img'}
     for d in sorted(os.listdir(OUT)):
         p = os.path.join(OUT, d, 'index.html')
         if d in keep or not os.path.isfile(p):

@@ -15,12 +15,19 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script src="/app-icon.js?v=20261126a"></script>
-    <link rel="stylesheet" href="/disputes/assets/article.css?v=20261206">
+    <script src="/disputes/assets/font-size.js?v=20261206d"></script>
+    <link rel="stylesheet" href="/disputes/assets/article.css?v=20261206d">
+    <link rel="stylesheet" href="/disputes/assets/figures.css?v=983c89c3c0">
   </head>
   <body>
     <header class="bar">
       <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="32" height="32"><span>قورئانی پیرۆز</span></a>
       <a class="bar__sec" href="/disputes/">ناکۆکییە قورئانییەکان</a>
+      <div class="fs" role="group" aria-label="قەبارەی نووسین" hidden>
+        <button type="button" data-step="-1" aria-label="نووسینی بچووکتر" title="نووسینی بچووکتر"><span class="fs__a fs__a--s" aria-hidden="true">ئا</span><span aria-hidden="true">−</span></button>
+        <button type="button" class="fs__val" data-step="0" aria-label="قەبارەی بنەڕەتیی نووسین" title="گەڕانەوە بۆ قەبارەی بنەڕەتی">١٠٠٪</button>
+        <button type="button" data-step="1" aria-label="نووسینی گەورەتر" title="نووسینی گەورەتر"><span class="fs__a fs__a--l" aria-hidden="true">ئا</span><span aria-hidden="true">+</span></button>
+      </div>
     </header>
     <main>
       <nav class="crumbs" aria-label="شوێن"><a href="/disputes/">ناکۆکییە قورئانییەکان</a><span aria-hidden="true">‹</span><span>شوێنی کەشتیی نووح</span></nav>
@@ -28,7 +35,7 @@
         <p class="eyebrow">بابەتی سێیەم · جوگرافیای چیرۆکێکی کۆن</p>
         <h1>کەشتیی نووح بە ڕاستی لە کوێ وەستاوە؟</h1>
         <p class="lede">قورئان دەڵێت کەشتییەکە «لە سەر جوودی» وەستا. تەورات دەڵێت «لە سەر چیاکانی ئارارات». ئەمڕۆ دوو چیای جیاواز بانگەشەی ئەم ناونیشانە دەکەن و دەیان «دۆزینەوە» ڕاگەیەنراون. لێرەدا هەموو بەڵگە دەقی و مێژوویی و زانستییەکان دادەنێین و وەڵامێکی ڕاستگۆیانە دەدەینەوە، جا بە دڵی هەر لایەنێک بێت یان نا.</p>
-        <ul class="meta"><li>بابەتی ٣ لە ٦</li><li>ڕێبازی دژبەرانە و بێلایەن</li><li>٢٦ پەراوێزی بەڵگەدار</li><li>نزیکەی ١٣ خولەک خوێندنەوە</li></ul>
+        <ul class="meta"><li>بابەتی ٣ لە ٢٦</li><li>ڕێبازی دژبەرانە و بێلایەن</li><li>٢٦ پەراوێزی بەڵگەدار</li><li>نزیکەی ١٥ خولەک خوێندنەوە</li></ul>
       </header>
       <nav class="toc" aria-label="ناوەڕۆک"><a href="#s1">یەکەم: دەقەکان چی دەڵێن و چی ناڵێن</a><a href="#s2">دووەم: «ئارارات» ناوی وڵاتە، نەک چیا</a><a href="#s3">سێیەم: مێژووی نەریتەکان: کێ، کەی، لە کوێ؟</a><a href="#s4">چوارەم: بۆچی هەموو نەریتەکان ڕوو لە چیاکانی کوردستان دەکەن؟</a><a href="#s5">پێنجەم: «دۆزینەوە» مۆدێرنەکان لە سەر تەرازوو</a><a href="#s6">شەشەم: پرسیارە گەورەکە: لافاوەکە جیهانی بوو یان ناوچەیی؟</a><a href="#s7">حەوتەم: «تركناها آية»: ئایا کەشتییەکە وەک نیشانە ماوەتەوە؟</a><a href="#s8">هەشتەم: ئەنجامی کۆتایی</a><a href="#s9">نۆیەم: ئەم چیرۆکە چۆن کار لە ژیانمان دەکات؟</a></nav>
       <article class="body">
@@ -65,6 +72,17 @@
 <h2 id="s2">دووەم: «ئارارات» ناوی وڵاتە، نەک چیا</h2>
 <p>لە دەقی عیبریدا «هاری ئارارات» هاتووە، واتە «چیاکانی ئارارات» بە کۆ. «ئارارات» شێوەی عیبریی «ئۆرارتوو»یە، کە ئاشوورییەکان ناویان لە شانشینێک نابوو لە نێوان دەریاچەکانی وان و ورمێ و سێڤاندا، لە سەدەی نۆیەم تا شەشەمی پێش زایین.<sup class="ref"><a class="fnref" href="#fn-urartu" title="ئۆرارتوو و ناوی «ئارارات»">٣</a></sup></p>
 <p>تەورات خۆی لە شوێنی تردا «ئارارات» وەک وڵات بەکار دەهێنێت، نەک وەک چیا: کوڕەکانی سەنحاریبی شاهی ئاشوور دوای کوشتنی باوکیان «هەڵاتن بۆ خاکی ئارارات» و یەرمیا باسی «شانشینەکانی ئارارات» دەکات.<sup class="ref"><a class="fnref" href="#fn-kings1937" title="«ئارارات» وەک وڵات لە تەوراتدا">١١</a></sup> تەنانەت جێرۆم لە وەرگێڕانی لاتینیی ئینجیلدا (ڤولگاتا) نووسیویەتی «چیاکانی ئەرمینیا».<sup class="ref"><a class="fnref" href="#fn-ararat11" title="چیای ئاگری و نەریتی سەدەی یازدەهەم">٧</a></sup></p>
+<figure class="fig">
+<div class="fig__title">لە ناوی وڵاتێکەوە بۆ ناوی چیایەک</div>
+<ol class="flow">
+<li class="n"><b>«ئۆرارتوو»، سەدەی نۆیەم تا شەشەمی پێش زایین</b><span>ئاشوورییەکان ئەم ناوەیان لە شانشینێک نابوو لە نێوان دەریاچەکانی وان و ورمێ و سێڤاندا.</span></li>
+<li class="n"><b>تەورات: «چیاکانی ئارارات»</b><span>بە کۆ. لە شوێنی تریشدا «خاکی ئارارات» و «شانشینەکانی ئارارات» دەڵێت، واتە وڵات.</span></li>
+<li class="n"><b>ڤولگاتای جێرۆم: «چیاکانی ئەرمینیا»</b><span>هێشتا ناوی ناوچەیەکە، نەک لووتکەیەک.</span></li>
+<li class="b"><b>لە سەدەی یازدەهەمەوە: چیای ماسیس (ئاگری)</b><span>ئەرمەنەکان وەک شوێنی کەشتییەکە دەیناسن. ئەوروپییەکان دواتر ناوی دەنێن «چیای ئارارات».</span></li>
+</ol>
+<ul class="legend"><li class="n">ناوی وڵات یان ناوچە</li><li class="b">ناوی یەک لووتکە</li></ul>
+<figcaption>هەتا سەدەی یازدەهەم هیچ سەرچاوەیەک «ئارارات»ی بە یەک لووتکە دانەنابوو. سەرچاوەکان: ویکیپیدیا (ئۆرارتوو، چیای ئارارات)؛ پەیدابوون ٨:٤؛ پاشایانی دووەم ١٩:٣٧؛ یەرمیا ٥١:٢٧.<sup class="ref"><a class="fnref" href="#fn-urartu" title="ئۆرارتوو و ناوی «ئارارات»">٣</a>،<a class="fnref" href="#fn-gen84" title="پەیدابوون ٨:٤، ٦:١٥ و ٧:١٩–٢٠">٢</a>،<a class="fnref" href="#fn-kings1937" title="«ئارارات» وەک وڵات لە تەوراتدا">١١</a>،<a class="fnref" href="#fn-ararat11" title="چیای ئاگری و نەریتی سەدەی یازدەهەم">٧</a></sup></figcaption>
+</figure>
 <div class="card eval"><div class="label">ئەنجامی ئەم بەشە</div>
 <p>کەسێک کە دەڵێت «تەورات دەڵێت کەشتییەکە لە سەر چیای ئاگری وەستا»، شتێک دەخاتە ناو دەقەکەوە کە تێیدا نییە. تەورات تەنیا دەڵێت کەشتییەکە لە ناوچەیەکی شاخاویی گەورەدا وەستا کە باکووری ئاشوور و دەوروبەری دەریاچەی وان دەگرێتەوە. ئەم ناوچەیە بەشێکی زۆری چیاکانی کوردستانی ئەمڕۆی تێدایە. کەواتە <strong>تەورات و قورئان لەم خاڵەدا ناکۆک نین</strong>: جوودی دەکەوێتە باشووری ئەو ناوچە گەورەیەوە یان لە سنوورەکەیدایە.</p></div>
 
@@ -93,16 +111,52 @@
 <li><strong>نەریتی چیای ئاگری نوێیە.</strong> ئەرمەنەکان خۆیان تا سەدەی یازدەهەم کەشتییەکەیان بە ناوچەی کۆردوخەوە دەبەستەوە، نەک بە ماسیس. وتراوە کە دوای ئەوەی دێرێکی مەسیحی لە سەر جوودی بە هەورەتریشقە لە ساڵی ٧٧٦ دا وێران بوو، نەریتی جوودی لاواز بوو و نەریتی ماسیس جێی گرتەوە.<sup class="ref"><a class="fnref" href="#fn-judi" title="چیای جوودی: شوێن، ناو و مێژوو">٦</a>،<a class="fnref" href="#fn-ararat11" title="چیای ئاگری و نەریتی سەدەی یازدەهەم">٧</a></sup></li>
 <li><strong>شوێنی «پاشماوە»کان زۆرن.</strong> لە هەمان کاتدا خەڵک پاشماوەی کەشتییەکەیان لە چەند شوێنی جیاوازدا پیشان دەدا: لای کوردییەکان، لای ئەرمەنەکان لە «شوێنی دابەزین» و لە چیای باریس. ئەمە نیشانی دەدات کە «پیشاندانی پاشماوە» نەریتێکی ناوچەیی و زیارەتی بووە، نەک بەڵگەی بوونی کەشتییەک.</li>
 </ol>
+<figure class="fig">
+<div class="fig__title">شوێنی وەستانی کەشتییەکە بە ڕیزی کات</div>
+<ol class="tl">
+<li class="n"><span class="tl__when">هەزارەی دووەمی پێش زایین</span><b>داستانی گلگامێش</b><span>چیای «نیموش». ناسینەوەی بە پیرەمەگروون دڵنیا نییە.</span></li>
+<li class="a"><span class="tl__when">نزیکەی ٢٩٠ی پێش زایین</span><b>بێرۆسۆسی کلدانی</b><span>«چیای کوردییەکان». خەڵک پارچە قیرەکەیان وەک نوشتە دەبرد.</span></li>
+<li class="n"><span class="tl__when">سەدەی دووەمی پێش زایین</span><b>کتێبی یوبیلات</b><span>چیایەک بە ناوی «لوبار».</span></li>
+<li class="b"><span class="tl__when">سەدەی یەکەمی پێش زایین</span><b>نیکۆلاوسی دیمەشقی</b><span>چیای «باریس» لە ئەرمینیا.</span></li>
+<li class="a"><span class="tl__when">سەدەکانی سەرەتای زایینی</span><b>تەرگوومی ئۆنکێلۆس و پێشیتا</b><span>«چیاکانی قەردوو» لە جیاتی «چیاکانی ئارارات».</span></li>
+<li class="a"><span class="tl__when">سەدەی حەوتەم</span><b>قورئان</b><span>«الجودي».</span></li>
+<li class="a"><span class="tl__when">سەدەی یەکەم و دووەمی کۆچی</span><b>موجاهید و قەتادە</b><span>«چیایەک لە جزیرە»، «باقەردا».</span></li>
+<li class="b"><span class="tl__when">لە سەدەی یازدەهەمەوە</span><b>نەریتی ئەرمەنیی دواتر</b><span>چیای ماسیس (ئاگری).</span></li>
+<li class="a"><span class="tl__when">سەدەی دوازدەهەم</span><b>بنیامینی تودیلی</b><span>نزیک جزیرەی ئیبن عومەر.</span></li>
+<li class="b"><span class="tl__when">سەدەی بیستەم</span><b>گەڕانە مۆدێرنەکان</b><span>چیای ئاگری و دوروپینار.</span></li>
+</ol>
+<ul class="legend"><li class="a">ناوچەی قەردوو و جوودی</li><li class="b">ئەرمینیا و چیای ئاگری</li><li class="n">شوێنی تر</li></ul>
+<figcaption>کورتەی خشتەکەی سەرەوە. نەریتی قەردوو و جوودی لە سەدەی سێیەمی پێش زایینەوە تا سەدەی دوازدەهەم بەردەوامە. نەریتی چیای ئاگری لە سەدەی یازدەهەمەوە دەست پێ دەکات. سەرچاوەکان: ویکیپیدیا (لافاوی گلگامێش، چیای جوودی، چیای ئارارات، گەڕان بە دوای کەشتیی نووحدا)؛ یوسیفۆس؛ تەرگوومی ئۆنکێلۆس؛ تەفسیری تەبەری.<sup class="ref"><a class="fnref" href="#fn-nimush" title="چیای نیموش لە داستانی گلگامێشدا">١٢</a>،<a class="fnref" href="#fn-berossus" title="یوسیفۆس: «کۆنە مێژووی جوولەکە» ١:٣:٥–٦">٤</a>،<a class="fnref" href="#fn-searches" title="مێژووی گەڕان بە دوای کەشتیی نووحدا">٨</a>،<a class="fnref" href="#fn-onkelos" title="تەرگوومی ئۆنکێلۆس، پەیدابوون ٨:٤">٥</a>،<a class="fnref" href="#fn-q1144" title="چیرۆکی نووح و ئایەتی جوودی (هود ٢٥–٤٩)">١</a>،<a class="fnref" href="#fn-tabari1144" title="تەفسیری تەبەری، هود ٤٤">١٣</a>،<a class="fnref" href="#fn-tabari5415" title="تەفسیری تەبەری، القمر ١٥">١٤</a>،<a class="fnref" href="#fn-ararat11" title="چیای ئاگری و نەریتی سەدەی یازدەهەم">٧</a>،<a class="fnref" href="#fn-judi" title="چیای جوودی: شوێن، ناو و مێژوو">٦</a></sup></figcaption>
+</figure>
 
 <h2 id="s4">چوارەم: بۆچی هەموو نەریتەکان ڕوو لە چیاکانی کوردستان دەکەن؟</h2>
 <p>ئەگەر سەیری نەخشە بکەین، ڕوونکردنەوەیەکی سادە هەیە: چیرۆکی لافاو لە دەشتەکانی میزۆپۆتامیادا لەدایک بووە و کەسێک لە سومەر یان بابل ئەگەر بیەوێت بڵێت کەشتییەک لە سەر چیایەک وەستا، نزیکترین چیا بەرزەکان چیاکانی باکوور و باکووری ڕۆژهەڵاتن: زنجیرە چیاکانی تۆرۆس و زاگرۆس، واتە چیاکانی کوردستان. ئەمە ئەوە ڕوون دەکاتەوە کە بۆچی نیموشی گلگامێش و قەردووی سریانی و جوودیی قورئان هەموویان لەم ناوچەیەدان.</p>
+<figure class="fig">
+<div class="fig__title">یەک ناوچە، چەند ناو</div>
+<div class="tbl"><table class="cmp">
+<tr><th>سەرچاوە</th><th>زمان و سەردەم</th><th>ناوی ناوچەکە</th></tr>
+<tr><td>بێرۆسۆس، لە ڕێگەی یوسیفۆسەوە</td><td>یۆنانی، نزیکەی ٢٩٠ی پێش زایین</td><td>«چیای کوردییەکان»</td></tr>
+<tr><td>تەرگوومی ئۆنکێلۆس و پێشیتا</td><td>ئارامی و سریانی</td><td>«قەردوو»</td></tr>
+<tr><td>سەرچاوە یۆنانی و ڕۆمانییەکان</td><td>یۆنانی و لاتینی</td><td>«گۆردیێنی»</td></tr>
+<tr><td>سەرچاوە ئەرمەنییەکان</td><td>ئەرمەنی</td><td>«کۆردوخ»</td></tr>
+<tr><td>قورئان</td><td>عەرەبی، سەدەی حەوتەم</td><td>«الجودي»</td></tr>
+<tr><td>قەتادە</td><td>عەرەبی، سەدەی یەکەمی کۆچی</td><td>«باقەردا»، واتە «بێت قەردوو»</td></tr>
+<tr><td>ئەمڕۆ</td><td>تورکی</td><td>«جودی داغ» لە پارێزگای شڕناخ، ٢١٤٤ مەتر</td></tr>
+</table></div>
+<figcaption>هەموو ئەم ناوانە ئاماژەن بۆ هەمان ناوچەی چیایی لە نزیک جزیرە. گریمانەی ئەوەی «جوودی» خۆی شێوەیەکی گۆڕاوی «قەردوو» بێت نەسەلمێنراوە. سەرچاوەکان: یوسیفۆس؛ تەرگوومی ئۆنکێلۆس؛ ویکیپیدیا (چیای جوودی)؛ تەفسیری تەبەری.<sup class="ref"><a class="fnref" href="#fn-berossus" title="یوسیفۆس: «کۆنە مێژووی جوولەکە» ١:٣:٥–٦">٤</a>،<a class="fnref" href="#fn-onkelos" title="تەرگوومی ئۆنکێلۆس، پەیدابوون ٨:٤">٥</a>،<a class="fnref" href="#fn-judi" title="چیای جوودی: شوێن، ناو و مێژوو">٦</a>،<a class="fnref" href="#fn-q1144" title="چیرۆکی نووح و ئایەتی جوودی (هود ٢٥–٤٩)">١</a>،<a class="fnref" href="#fn-tabari5415" title="تەفسیری تەبەری، القمر ١٥">١٤</a></sup></figcaption>
+</figure>
+<figure class="fig">
+<div class="fig__title">زنجیرە چیای جوودی لە شڕناخەوە</div>
+<img src="/disputes/img/03-cudi-dagi.jpg" alt="زنجیرە چیایەکی بەرز و ڕووت لە پشت دەشتێکی زەرد و گردی سەوزەوە" width="1000" height="591" loading="lazy" decoding="async">
+<figcaption>زنجیرە چیای جوودی (جودی داغ) لە پارێزگای شڕناخ، لە ساڵی ٢٠١٣دا. ئەمە ئەو چیایەیە کە کۆنترین نەریتە سریانی و ئیسلامییەکان کەشتییەکەی لەسەر دادەنێن.<span class="credit">Timo Roller, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Cudi-dagh-tr-1829.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption>
+</figure>
 <div class="card a"><div class="label">بۆچوونی موسڵمانان</div>
 <p>قورئان ناوی «جوودی»ی هێنا لە کاتێکدا کە دواتر جیهانی مەسیحی بە گشتی چیای ئاگری وەرگرت. قورئان لەگەڵ کۆنترین و ڕەسەنترین نەریتدا گونجاو دەرچوو، نەک لەگەڵ نەریتێکی دواتر و هەڵە.</p></div>
 <div class="card b"><div class="label">بۆچوونی ڕەخنەگران</div>
 <p>قورئان ئەو نەریتەی وەرگرتووە کە لە سەدەی حەوتەمدا لە ناو مەسیحییە سریانییەکان و جوولەکەکانی میزۆپۆتامیادا باو بوو. هەندێک توێژەر، وەک گابرییێل ڕەینۆڵدز، پێیان وایە «جوودی» خۆی شێوەیەکی گۆڕاوی «قەردوو» یان «گوردی»یە.<sup class="ref"><a class="fnref" href="#fn-judi" title="چیای جوودی: شوێن، ناو و مێژوو">٦</a></sup></p></div>
 <div class="card eval"><div class="label">هەڵسەنگاندن</div>
 <p><strong>بەڵگەی موسڵمانان لاوازە</strong>، چونکە لە سەدەی حەوتەمدا هێشتا کەس نەیدەوت کەشتییەکە لە سەر چیای ئاگری وەستاوە. ئەو نەریتە چوار سەدە دواتر سەری هەڵدا. کەواتە قورئان هیچ نەریتێکی هەڵەی «ڕاست نەکردووەتەوە». ئەوەی ڕوویداوە ئەوەیە کە قورئان هەمان شتی وتووە کە نەریتی باوی ناوچەکە دەیوت.</p>
-<p><strong>بەڵگەی ڕەخنەگرانیش تەواو نییە.</strong> گونجان لەگەڵ نەریتی ناوچەیی، نە ئەوە دەسەلمێنێت کە قورئان لە مرۆڤەوە هاتووە، نە ئەوە کە لە خوداوە هاتووە. گریمانەی «جوودی = قەردوو» گریمانەیەکی زمانەوانیی ئەگەرییە و نەسەلمێنراوە.</p>
+<p><strong>بەڵگەی ڕەخنەگرانیش تەواو نییە.</strong> گونجان لەگەڵ نەریتی ناوچەیی، نە ئەوە دەسەلمێنێت کە قورئان لە مرۆڤەوە هاتووە، نە ئەوە کە لە خواوە هاتووە. گریمانەی «جوودی = قەردوو» گریمانەیەکی زمانەوانیی ئەگەرییە و نەسەلمێنراوە.</p>
 <p><strong>ئەوەی دەتوانین بە دڵنیاییەوە بیڵێین:</strong> «جوودی»ی قورئان، «قەردوو»ی تەرگووم و پێشیتا و «چیای کوردییەکان»ی بێرۆسۆس، هەموویان ئاماژەن بۆ هەمان ناوچە و ئەم نەریتە بە لایەنی کەمەوە دەگەڕێتەوە بۆ سەدەی سێیەمی پێش زایین.</p></div>
 
 <h2 id="s5">پێنجەم: «دۆزینەوە» مۆدێرنەکان لە سەر تەرازوو</h2>
@@ -116,6 +170,18 @@
 <tr><td>هەموو گەڕانەکان پێکەوە</td><td>لە ساڵی ٢٠٢٠ دا «پەیمانگای توێژینەوەی داهێنان» (ICR)، کە خۆی باوەڕی بە لافاوی جیهانی هەیە، دانی بەوەدا نا کە سەرەڕای گەشتە زۆرەکان کەشتییەکە نەدۆزراوەتەوە و ئەگەری دۆزینەوەشی کەمە.</td><td><span class="badge no">هیچ</span><sup class="ref"><a class="fnref" href="#fn-searches" title="مێژووی گەڕان بە دوای کەشتیی نووحدا">٨</a></sup></td></tr>
 </table></div>
 <p>تێبینی بکە کە هیچ کام لەم گەڕانە گەورانە لە سەر چیای جوودی نەبوون. هۆکارەکەی ئەوەیە کە بزووتنەوەی «کەشتیناسی» نەریتی ئەرمەنی و ئەوروپیی دواتری وەرگرتبوو، نەک نەریتە کۆنەکە.</p>
+<figure class="fig">
+<div class="fig__title">بەرزیی ئەو شوێنانەی بانگەشەیان بۆ کراوە</div>
+<div class="bars">
+<div class="bars__row b" style="--v:100%"><span class="bars__l">لووتکەی چیای ئاگری</span><span class="bars__t"><i></i></span><span class="bars__v">٥١٣٧ مەتر</span></div>
+<div class="bars__row b" style="--v:92%"><span class="bars__l">«ئەنۆمالیی ئارارات»</span><span class="bars__t"><i></i></span><span class="bars__v">نزیکەی ٤٧٢٤ مەتر</span></div>
+<div class="bars__row b" style="--v:82%"><span class="bars__l">دارەکەی گروپی NAMI</span><span class="bars__t"><i></i></span><span class="bars__v">٤٢٠٠ مەتر</span></div>
+<div class="bars__row n" style="--v:50%"><span class="bars__l">پیرەمەگروون</span><span class="bars__t"><i></i></span><span class="bars__v">٢٥٨٨ مەتر</span></div>
+<div class="bars__row a" style="--v:42%"><span class="bars__l">لووتکەی چیای جوودی</span><span class="bars__t"><i></i></span><span class="bars__v">٢١٤٤ مەتر</span></div>
+</div>
+<ul class="legend"><li class="b">نەریتی ئاگری و گەڕانە مۆدێرنەکان</li><li class="n">ناسینەوەیەکی نادڵنیای نیموش</li><li class="a">نەریتی قەردوو و جوودی</li></ul>
+<figcaption>درێژیی هێڵەکان بەپێی بەرزیی لووتکەی ئاگرییە. لە هیچ کام لەم شوێنانەدا پاشماوەی کەشتییەک نەسەلمێنراوە. سەرچاوەکان: ویکیپیدیا (چیای ئارارات، ئەنۆمالیی ئارارات، گەڕان بە دوای کەشتیی نووحدا، چیای نیسیر، چیای جوودی).<sup class="ref"><a class="fnref" href="#fn-ararat11" title="چیای ئاگری و نەریتی سەدەی یازدەهەم">٧</a>،<a class="fnref" href="#fn-anomaly" title="ئەنۆمالیی ئارارات">١٦</a>،<a class="fnref" href="#fn-searches" title="مێژووی گەڕان بە دوای کەشتیی نووحدا">٨</a>،<a class="fnref" href="#fn-nimush" title="چیای نیموش لە داستانی گلگامێشدا">١٢</a>،<a class="fnref" href="#fn-judi" title="چیای جوودی: شوێن، ناو و مێژوو">٦</a></sup></figcaption>
+</figure>
 
 <h2 id="s6">شەشەم: پرسیارە گەورەکە: لافاوەکە جیهانی بوو یان ناوچەیی؟</h2>
 <p>پرسیاری «کەشتییەکە لە کوێیە؟» پەیوەستە بە پرسیارێکی گەورەترەوە: ئایا ئەو لافاوە کە هەموو زەویی داپۆشی ڕووی داوە؟</p>
@@ -126,6 +192,15 @@
 <li><strong>مێژوو:</strong> بەپێی ژمێرەی ئەسقەف ئاشەر، کە لە سەر ژمارەکانی تەورات دامەزراوە، لافاوەکە لە ساڵی ٢٣٤٨ی پێش زایین ڕووی داوە.<sup class="ref"><a class="fnref" href="#fn-ussher" title="ژمێرەی ئاشەر">١٨</a></sup> بەڵام شارستانییەتی میسر لەو سەردەمەدا بێ پچڕان بەردەوام بوو و هەرەمەکانی گیزە پێش ئەو بەروارە دروست کرابوون.</li>
 <li><strong>ئەندازیاری:</strong> گەورەترین کەشتیی داریی ناسراو، «وایۆمینگ»، نزیکەی ١٤٠ مەتر درێژ بوو. بەهۆی درێژییەکەیەوە لە دەریای توونددا دەچەمایەوە و ئاوی تێ دەچوو و لە ساڵی ١٩٢٤ دا نوقم بوو.<sup class="ref"><a class="fnref" href="#fn-wyoming" title="کەشتیی «وایۆمینگ»">١٩</a></sup> ئەمە لە سەر قەبارەی کەشتییەکەی تەورات کێشەی ڕاستەقینە دروست دەکات. قورئان قەبارەیەک دیاری ناکات.</li>
 </ul>
+<figure class="fig">
+<div class="fig__title">کەشتییەکەی تەورات و گەورەترین کەشتیی داریی ناسراو</div>
+<div class="stats">
+<div class="b"><b>نزیکەی ١٣٧ مەتر</b><span>درێژیی کەشتییەکەی تەورات: ٣٠٠ باڵ.</span></div>
+<div class="n"><b>١١٠ مەتر</b><span>درێژیی عەرشەی «وایۆمینگ». لەگەڵ دارە درێژەکانی پێش و دواوەی ١٤٠ مەتر بوو. لە ساڵی ١٩٢٤دا نوقم بوو.</span></div>
+<div class="a"><b>دیاری نەکراوە</b><span>قورئان قەبارە نادات. تەنیا دەڵێت «خاوەن تەختە و بزمار» بوو.</span></div>
+</div>
+<figcaption>وایۆمینگ لە هەر لایەکەوە ٩٠ کەمەرەی ئاسنیی هەبوو، کەچی لە دەریای توونددا دەچەمایەوە و ئاوی تێ دەچوو. سەرچاوەکان: پەیدابوون ٦:١٥؛ ویکیپیدیا (وایۆمینگ)؛ القمر ١٣.<sup class="ref"><a class="fnref" href="#fn-gen84" title="پەیدابوون ٨:٤، ٦:١٥ و ٧:١٩–٢٠">٢</a>،<a class="fnref" href="#fn-wyoming" title="کەشتیی «وایۆمینگ»">١٩</a>،<a class="fnref" href="#fn-qcompare" title="ئایەتەکانی بەراوردکاری">١٠</a></sup></figcaption>
+</figure>
 <h3>لافاوە ناوچەییەکان کە دەکرێت بنەمای چیرۆکەکە بن</h3>
 <ul>
 <li><strong>لافاوەکانی میزۆپۆتامیا:</strong> لیۆنارد وولی لە ساڵانی ١٩٢٠ دا چینێکی ئەستووری قوڕی لافاوی لە شاری ئوور دۆزییەوە و وتی: «بۆ دانیشتووانی ئەو دۆڵە، ئەوە هەموو جیهان بوو». لە شاری شوروپاک، شاری «ئوتناپیشتیم»ی پاڵەوانی لافاوی بابلی، چینی لافاویش دۆزراوەتەوە. بەڵام ئەم چینانە لە شارە جیاوازەکاندا مێژووی جیاوازیان هەیە، واتە لافاوی جیاوازی ڕووبار بوون.<sup class="ref"><a class="fnref" href="#fn-woolley" title="وولی و چینی لافاو لە ئوور، شاری شوروپاک">٢٠</a></sup></li>
@@ -150,7 +225,7 @@
 <h2 id="s7">حەوتەم: «تركناها آية»: ئایا کەشتییەکە وەک نیشانە ماوەتەوە؟</h2>
 <blockquote class="ayah"><p class="ar" lang="ar">وَلَقَد تَّرَكْنَاهَا آيَةً فَهَلْ مِن مُّدَّكِرٍ</p>
 <p class="tr">بە ڕاستی ئەوەمان وەک نیشانەیەک بەجێ هێشت. ئایا کەسێک هەیە پەند وەربگرێت؟</p><cite>[القمر: ١٥]</cite></blockquote>
-<p>تەبەری دەڵێت مەبەست لە «ئەوە» خودی کەشتییەکەیە. قەتادە، تابیعیی سەدەی یەکەمی کۆچی، دەڵێت: «خودا لە باقەردا لە خاکی جزیرە هێشتییەوە وەک پەند و نیشانە، هەتا یەکەمینەکانی ئەم ئوممەتە بینییان». هەر خۆی زیاد دەکات: «چەندین کەشتی دوای ئەو بوونە بە خۆڵەمێش».<sup class="ref"><a class="fnref" href="#fn-tabari5415" title="تەفسیری تەبەری، القمر ١٥">١٤</a></sup></p>
+<p>تەبەری دەڵێت مەبەست لە «ئەوە» خودی کەشتییەکەیە. قەتادە، تابیعیی سەدەی یەکەمی کۆچی، دەڵێت: «خوا لە باقەردا لە خاکی جزیرە هێشتییەوە وەک پەند و نیشانە، هەتا یەکەمینەکانی ئەم ئوممەتە بینییان». هەر خۆی زیاد دەکات: «چەندین کەشتی دوای ئەو بوونە بە خۆڵەمێش».<sup class="ref"><a class="fnref" href="#fn-tabari5415" title="تەفسیری تەبەری، القمر ١٥">١٤</a></sup></p>
 <div class="card b"><div class="label">ڕەخنە</div>
 <p>ئەگەر کەشتییەکە وەک نیشانە بۆ هەموو نەوەکان بەجێ هێڵرابێت، کوا ئێستا؟ بۆچی هیچ پاشماوەیەکی نییە؟</p></div>
 <div class="card a"><div class="label">وەڵامی تەفسیرنووسان</div>
@@ -205,7 +280,7 @@
         <details class="fn" id="fn-anomaly"><summary><span class="n">١٦</span><span class="t">ئەنۆمالیی ئارارات</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://en.wikipedia.org/wiki/Ararat_anomaly" target="_blank" rel="noopener noreferrer">Wikipedia: Ararat anomaly</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
         <details class="fn" id="fn-floodgeo"><summary><span class="n">١٧</span><span class="t">جیۆلۆجیی لافاو</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://en.wikipedia.org/wiki/Flood_geology" target="_blank" rel="noopener noreferrer">Wikipedia: Flood geology</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
         <details class="fn" id="fn-ussher"><summary><span class="n">١٨</span><span class="t">ژمێرەی ئاشەر</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://en.wikipedia.org/wiki/Ussher_chronology" target="_blank" rel="noopener noreferrer">Wikipedia: Ussher chronology</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
-        <details class="fn" id="fn-wyoming"><summary><span class="n">١٩</span><span class="t">کەشتیی «وایۆمینگ»</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://en.wikipedia.org/wiki/Wyoming_(schooner)" target="_blank" rel="noopener noreferrer">Wikipedia: Wyoming (schooner)</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
+        <details class="fn" id="fn-wyoming"><summary><span class="n">١٩</span><span class="t">کەشتیی «وایۆمینگ»</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p>درێژییەکەی ١٤٠ مەتر بوو لە سەری داری پێشەوە تا سەری داری دواوە و ١١٠ مەتر لە سەر عەرشە. لە هەر لایەکەوە ٩٠ کەمەرەی ئاسنیی هەبوو. لە ساڵی ١٩٢٤دا نزیک کەیپ کۆد نوقم بوو: <a href="https://en.wikipedia.org/wiki/Wyoming_(schooner)" target="_blank" rel="noopener noreferrer">Wikipedia: Wyoming (schooner)</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
         <details class="fn" id="fn-woolley"><summary><span class="n">٢٠</span><span class="t">وولی و چینی لافاو لە ئوور، شاری شوروپاک</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://en.wikipedia.org/wiki/Leonard_Woolley" target="_blank" rel="noopener noreferrer">Leonard Woolley</a> و <a href="https://en.wikipedia.org/wiki/Shuruppak" target="_blank" rel="noopener noreferrer">Shuruppak</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
         <details class="fn" id="fn-blacksea"><summary><span class="n">٢١</span><span class="t">گریمانەی لافاوی دەریای ڕەش</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://en.wikipedia.org/wiki/Black_Sea_deluge_hypothesis" target="_blank" rel="noopener noreferrer">Wikipedia: Black Sea deluge hypothesis</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
         <details class="fn" id="fn-qglobal"><summary><span class="n">٢٢</span><span class="t">ئایەتەکانی خوێندنەوەی جیهانی</span><span class="chev" aria-hidden="true">‹</span></summary><div class="note"><p><a href="https://quran.com/71/26" target="_blank" rel="noopener noreferrer">نوح ٢٦</a> و <a href="https://quran.com/37/77" target="_blank" rel="noopener noreferrer">الصافات ٧٧</a>.</p><button class="back" type="button">↩ گەڕانەوە بۆ شوێنی خوێندنەوە</button></div></details>
@@ -216,7 +291,7 @@
       </section>
       <nav class="pn" aria-label="بابەتەکانی تر"><a class="prev" href="/disputes/salih-nine/"><small>→ بابەتی پێشوو</small><b>نۆ کەسەکەی سەموود</b></a><a class="next" href="/disputes/tuwa/"><small>بابەتی دواتر ←</small><b>دۆڵی «طوى»</b></a></nav>
     </main>
-    <footer>© قورئانی پیرۆز — پەڕتووکی خودا</footer>
-    <script src="/disputes/assets/article.js?v=20261206"></script>
+    <footer>© قورئانی پیرۆز — پەڕتووکی خوا</footer>
+    <script src="/disputes/assets/article.js?v=20261206d"></script>
   </body>
 </html>
