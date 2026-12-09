@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ژمێرەری میرات — میرات — قورئانی پیرۆز</title>
+    <meta name="description" content="خێزانەکە هەنگاو بە هەنگاو دیاری بکە و بەشی هەر میراتگرێک بە کەرت و بە بڕی پارە ببینە، لەگەڵ بەڵگەی قورئان و فەرموودە و جیاوازیی چوار مەزهەبەکە.">
+    <link rel="canonical" href="https://qurany-piroz.com/inheritance/calculator/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ژمێرەری میرات — میرات">
+    <meta property="og:description" content="خێزانەکە هەنگاو بە هەنگاو دیاری بکە و بەشی هەر میراتگرێک بە کەرت و بە بڕی پارە ببینە، لەگەڵ بەڵگەی قورئان و فەرموودە و جیاوازیی چوار مەزهەبەکە.">
+    <meta property="og:url" content="https://qurany-piroz.com/inheritance/calculator/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/app-icon.js?v=20261126a"></script>
+    <script src="/fiqh/font-size.js?v=20261209a"></script>
+    <link rel="stylesheet" href="/fiqh/fiqh.css?v=20261209a">
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="32" height="32"><span>قورئانی پیرۆز</span></a>
+      <a class="bar__sec" href="/inheritance/">میرات</a>
+      <div class="fs" role="group" aria-label="قەبارەی نووسین" hidden>
+        <button type="button" data-step="-1" aria-label="نووسینی بچووکتر" title="نووسینی بچووکتر"><span class="fs__a fs__a--s" aria-hidden="true">ئا</span><span aria-hidden="true">−</span></button>
+        <button type="button" class="fs__val" data-step="0" aria-label="قەبارەی بنەڕەتیی نووسین" title="گەڕانەوە بۆ قەبارەی بنەڕەتی">١٠٠٪</button>
+        <button type="button" data-step="1" aria-label="نووسینی گەورەتر" title="نووسینی گەورەتر"><span class="fs__a fs__a--l" aria-hidden="true">ئا</span><span aria-hidden="true">+</span></button>
+      </div>
+    </header>
+    <main>
+      <nav class="crumbs" aria-label="شوێن"><a href="/">قورئانی پیرۆز</a><span aria-hidden="true">‹</span><a href="/inheritance/">میرات</a><span aria-hidden="true">‹</span><span>ژمێرەری میرات</span></nav>
+      <header class="head">
+        <p class="eyebrow">بەشی چوارەم · النساء ١١، ١٢، ١٧٦</p>
+        <h1>ژمێرەری میرات</h1>
+        <p class="lede">هەنگاو بە هەنگاو بڵێ کێ کۆچی دوایی کردووە و کێ لە خزمانی لە ژیاندان. ژمێرەرەکە تەنیا ئەو پرسیارانە دەکات کە وەڵامەکەیان کار دەکاتە سەر ئەنجام و لە هەر هەنگاوێکدا دەڵێت بۆچی. لە کۆتاییدا بەشی هەر میراتگرێک بە کەرت و بە بڕی پارە دەردەکەوێت، لەگەڵ بەڵگەی هەر بەشێک لە قورئان و فەرموودە و بەراوردی چوار مەزهەبەکە.</p>
+        <ul class="meta"><li>بەشی ٤ لە ٤</li><li>کەرتی تەواو، بێ نزیککردنەوە</li><li>حەنەفی، مالیکی، شافیعی، حەنبەلی</li><li>تێبینیی جەعفەری</li></ul>
+      </header>
+
+      <section class="calc" id="calc" aria-label="ژمێرەری میرات">
+        <div class="calc__intro">
+          <h2>خێزانەکە</h2>
+          <button type="button" class="btn btn--ghost" data-act="reset">دەستپێکردنەوە</button>
+        </div>
+        <details class="proof cases">
+          <summary>حاڵەتە ناسراوەکان: بە یەک کرتە تاقییان بکەرەوە</summary>
+          <div class="proof__body">
+            <div class="presets">
+              <button type="button" data-case="f=wife:1,daughter:2,fB:1">کچانی سەعد کوڕی ڕەبیع</button>
+              <button type="button" data-case="f=daughter:1,sonDaughter:1,fS:1">حوکمی ئیبن مەسعود</button>
+              <button type="button" data-case="d=f&amp;f=husband:1,father:1,mother:1">عومەرییە (مێرد)</button>
+              <button type="button" data-case="f=wife:1,father:1,mother:1">عومەرییە (ژن)</button>
+              <button type="button" data-case="f=wife:1,daughter:2,father:1,mother:1">مینبەرییە (عەول)</button>
+              <button type="button" data-case="d=f&amp;f=husband:1,mother:1,fS:2,uB:2">ئوممولفورووخ (عەول بۆ ١٠)</button>
+              <button type="button" data-case="d=f&amp;f=husband:1,mother:1,uB:2,fB:1">موشتەرەکە</button>
+              <button type="button" data-case="d=f&amp;f=husband:1,mother:1,grandfather:1,fS:1">ئەکدەرییە</button>
+              <button type="button" data-case="f=grandfather:1,fS:1,pB:1">عەشرییە</button>
+              <button type="button" data-case="f=mother:1,daughter:1">ڕەد</button>
+              <button type="button" data-case="f=wife:1,mother:1,daughter:1">ڕەد لەگەڵ ژن</button>
+              <button type="button" data-case="f=son:2,daughter:1,wife:1,mother:1">کوڕ و کچ</button>
+            </div>
+          </div>
+        </details>
+        <p class="calc__nojs card weak">ژمێرەرەکە پێویستی بە JavaScript هەیە. بەبێ ئەو دەتوانیت <a href="/inheritance/shares/">بەشە دیاریکراوەکان</a> و <a href="/inheritance/heirs/">ڕێساکانی بێبەشکردن</a> بخوێنیتەوە.</p>
+        <ol class="wiz" aria-label="هەنگاوەکان"></ol>
+        <section class="result" hidden aria-labelledby="result-title"></section>
+      </section>
+
+      <article class="body">
+        <h2 id="how">ژمێرەرەکە چۆن دەژمێرێت؟</h2>
+        <p>هەمان ڕیزبەندیی کتێبەکانی فەرائیز:</p>
+        <ol>
+          <li><strong>تەرکە:</strong> لە هەموو ماڵەکە سەرەتا خەرجیی کفن و ناشتن دەردەکرێت، پاشان قەرز، پاشان وەسیەت تا سێ یەکی ئەوەی دەمێنێتەوە [النساء: ١١–١٢]. عەلی دەڵێت پێغەمبەر (د.خ) قەرزی پێش وەسیەت خست، هەرچەندە لە ئایەتەکەدا وەسیەت پێشترە (تیرمیزی ٢٠٩٤، ئیبن ماجە ٢٧١٥؛ سەنەدەکەی لاوازە بەڵام زانایان لەسەری کۆکن). <a href="/inheritance/#estate">زیاتر</a></li>
+          <li><strong>بێبەشکردن (حەجب):</strong> ئەو خزمانەی کە کەسێکی نزیکتر لە ژیاندایە لادەبرێن، وەک کوڕی کوڕ لەگەڵ کوڕ و خوشک و برا لەگەڵ باوک. <a href="/inheritance/heirs/">ڕێساکان</a></li>
+          <li><strong>بەشە دیاریکراوەکان (فەرز):</strong> نیوە، چارەک، یەک لەسەر هەشت، دوو لەسەر سێ، سێ یەک و شەش یەک، بەپێی ئایەتەکانی سورەتی النساء و فەرموودە. <a href="/inheritance/shares/">ڕێساکان</a></li>
+          <li><strong>پاشماوە (عەسەبە):</strong> ئەوەی دەمێنێتەوە بۆ نزیکترین پیاوی خزمی باوکە: «<span lang="ar">أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ</span>» (بوخاری ٦٧٣٢، موسلیم ١٦١٥). کوڕ و کچ پێکەوە، یان خوشک و برا پێکەوە، دوو بە یەک دابەشی دەکەن [النساء: ١١، ١٧٦].</li>
+          <li><strong>عەول و ڕەد:</strong> ئەگەر بەشەکان لە هەمووی زیاتر بن، هەموویان بە یەک ڕێژە کەم دەبنەوە (عەول)؛ ئەگەر شتێک بمێنێتەوە و عەسەبە نەبێت، بۆ خاوەن بەشەکان دەگەڕێتەوە جگە لە هاوسەر (ڕەد). <a href="/inheritance/special/">حاڵەتە تایبەتەکان</a></li>
+        </ol>
+        <p>کەرتەکان تەواون و نزیک ناکرێنەوە؛ تەنیا بڕی پارە لە کۆتاییدا نزیک دەکرێتەوە. «بنەمای مەسەلە» ئەو ژمارەیەیە کە میراتەکە دەکرێتە ئەو هەموو بەشە یەکسانە، وەک لە کتێبەکانی فەرائیزدا.</p>
+
+        <h2 id="schools">مەزهەبەکان لە کوێدا ئەنجامەکە دەگۆڕن؟</h2>
+        <p>لە زۆربەی حاڵەتەکاندا چوار مەزهەبەکە یەک ئەنجامیان هەیە. ژمێرەرەکە هەر حاڵەتێک بە هەر چوار مەزهەبەکە دەژمێرێت و ئەگەر جیاوازییەک هەبێت خشتەیەکی بەراورد پیشان دەدات. جیاوازییە سەرەکییەکان:</p>
+        <div class="tbl"><table class="cmp">
+          <thead><tr><th>حاڵەت</th><th class="hanafi">حەنەفی</th><th class="maliki">مالیکی</th><th class="shafii">شافیعی</th><th class="hanbali">حەنبەلی</th></tr></thead>
+          <tbody>
+            <tr><td>باپیر لەگەڵ خوشک و برا</td><td>باپیر بێبەشیان دەکات (ئەبوو حەنیفە)</td><td colspan="3">بەشدار دەبن بە ڕێبازی زەید کوڕی سابت، لەگەڵ موعادە و ئەکدەرییە</td></tr>
+            <tr><td>موشتەرەکە</td><td>برای دایک و باوکی هیچی نییە</td><td colspan="2">لە سێ یەکی خوشک و برا دایکییەکاندا بەشدارە</td><td>برای دایک و باوکی هیچی نییە</td></tr>
+            <tr><td>دایکی باوک لەگەڵ باوک</td><td colspan="3">بێبەشە</td><td>میرات دەبات</td></tr>
+            <tr><td>ڕەد</td><td>هەیە</td><td colspan="2">ڕای کۆن: بۆ بەیتولمال؛ زانایانی دواتر: ڕەد</td><td>هەیە</td></tr>
+          </tbody>
+        </table></div>
+        <p>ئەگەر مەزهەبی خۆت نازانیت: زۆربەی کوردانی سوننە شافیعین، بۆیە ژمێرەرەکە بە شافیعی دەست پێ دەکات. بۆ فیقهی جەعفەری، کە سیستەمێکی جیاوازی هەیە (سێ پلەی میراتگر، بێ عەسەبە و بێ عەول)، ژمێرەرەکە تەنیا تێبینی دەنووسێت. <a href="/inheritance/special/#jafari">زیاتر</a></p>
+
+        <h2 id="limits">ئەوەی ژمێرەرەکە ناژمێرێت</h2>
+        <ul>
+          <li><strong>کەسی بێبەش بە هۆکارێکی تر:</strong> بکوژی مردووەکە (تیرمیزی ٢١٠٩)، هەروەها کەسێک کە ئاینی جیاوازە (بوخاری ٦٧٦٤، موسلیم ١٦١٤)، میرات نابەن؛ ئەوانە مەژمێرە. <a href="/inheritance/heirs/">زیاتر</a></li>
+          <li><strong>منداڵی لەدایکنەبوو و کەسی ونبوو:</strong> بەشیان ڕادەگیرێت تا ڕوون دەبێتەوە؛ ئەمە پێویستی بە دادگایە.</li>
+          <li><strong>خزمانی دوور (ذوو الأرحام):</strong> منداڵی کچ، منداڵی خوشک، خاڵ و پوور… تەنیا کاتێک میرات دەبەن کە جگە لە مێرد و ژن هیچ خاوەن بەش و عەسەبەیەک نەبێت؛ ڕێگای دابەشکردنیان لە نێوان مەزهەبەکاندا جیاوازە. <a href="/inheritance/special/#arham">زیاتر</a></li>
+          <li><strong>وەسیەتی واجب و یاسای وڵاتان:</strong> هەندێک یاسای نوێ بەشێک بە ناوی «وەسیەتی واجب» دەدەنە منداڵی کوڕ یان کچێک کە پێش باوکی مردووە. ئەمە لە چوار مەزهەبەکەدا نییە و پشت بە ڕای ئیبن حەزم دەبەستێت کە وەسیەت بۆ خزمانی بێبەش لە میرات بە پێویست دەزانێت [البقرة: ١٨٠]؛ لێرەدا ناژمێردرێت.</li>
+          <li><strong>عەسەبەی دوور کە لە لیستەکەدا نین:</strong> کوڕی کوڕی برا، کوڕی کوڕی مام، مامی باوک. ئەگەر لە حاڵەتەکەتدا ئەوانە نزیکترین عەسەبەن، پرسیار بکە.</li>
+        </ul>
+        <p class="caveat"><b>ئاگاداری:</b> ئەم ژمێرەرە ڕێنماییە بۆ تێگەیشتن، نەک فەتوا یان بڕیاری دادگا. بۆ دابەشکردنی ڕاستەقینە پرسیار بە زانایەکی شارەزا و دادگای باری کەسێتیی وڵاتەکەت بکە.</p>
+      </article>
+
+      <section class="sources">
+        <h2>سەرچاوەکان</h2>
+        <ul>
+          <li>قورئانی پیرۆز: النساء ٧، ١١، ١٢، ١٧٦.</li>
+          <li>صحیحی بوخاری، کتێبی الفرائض (٦٧٣٢، ٦٧٣٦، ٦٧٣٨، ٦٧٦٤)؛ صحیحی موسلیم، کتێبی الفرائض (١٦١٤، ١٦١٥)؛ سونەنی ئەبوو داود (٢٨٧٠، ٢٨٩١، ٢٨٩٤، ٢٩٢٠)؛ جامیعی تیرمیزی (٢٠٩٢، ٢٠٩٤، ٢١٠٠، ٢١٠٢، ٢١٠٩، ٢١٢٠)؛ سونەنی ئیبن ماجە (٢٧١٥، ٢٧٢٤).</li>
+          <li>حەنەفی: <span lang="ar">السراجي، «الفرائض السراجية»</span>؛ <span lang="ar">ابن عابدين، «رد المحتار»، كتاب الفرائض</span>.</li>
+          <li>مالیکی: <span lang="ar">الدردير، «الشرح الكبير»</span>؛ <span lang="ar">ابن رشد، «بداية المجتهد»</span> (بۆ جیاوازییەکان).</li>
+          <li>شافیعی: <span lang="ar">النووي، «روضة الطالبين»</span>؛ <span lang="ar">الرحبي، «متن الرحبية»</span>.</li>
+          <li>حەنبەلی: <span lang="ar">ابن قدامة، «المغني»، كتاب الفرائض</span>.</li>
+          <li>جەعفەری: <span lang="ar">المحقق الحلي، «شرائع الإسلام»، كتاب المواريث</span>.</li>
+          <li>هەمووی: <span lang="ar">الزحيلي، «الفقه الإسلامي وأدلته»</span>؛ <span lang="ar">«الموسوعة الفقهية الكويتية»، مادة «إرث»</span>.</li>
+        </ul>
+      </section>
+
+      <nav class="pn" aria-label="بەشەکانی تر">
+        <a class="prev" href="/inheritance/special/" style="grid-column:1/-1"><small>بەشی پێشوو</small><b>حاڵەتە تایبەتەکان و جیاوازیی مەزهەبەکان</b></a>
+      </nav>
+    </main>
+    <footer>© قورئانی پیرۆز — پەڕتووکی خوا</footer>
+    <script src="/inheritance/assets/faraid.js?v=20261209a"></script>
+    <script src="/inheritance/assets/calc.js?v=20261209a"></script>
+  </body>
+</html>

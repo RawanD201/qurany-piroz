@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261206b';
+  var VERSION = '20261209a';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -342,6 +342,10 @@
     'index.heviNote': 'ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو',
     'index.disputes': 'ناکۆکییە قورئانییەکان',
     'index.disputesNote': 'شەش پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک',
+    'index.inheritance': 'میرات',
+    'index.inheritanceNote': 'کێ میرات دەبات و چەند؟ نەخشەی هەنگاو بە هەنگاو و ژمێرەری بەشەکان، بە ئایەت و بەڵگەوە',
+    'index.divorce': 'تەڵاق',
+    'index.divorceNote': 'جۆرەکانی تەڵاق، عیددە، گەڕانەوە، مارەیی و بەخێوکردنی منداڵ، بە نەخشەی هەنگاو بە هەنگاو و بەڵگەوە',
     'index.sections': 'بەشەکانی ماڵپەڕەکە',
     'index.sectionsNote': 'فەرهەنگ، وتار، وێنە و سێ-ڕەهەندی، ڕاستەوخۆ لە وێبگەڕەکەتدا',
     'sims.title': 'سێ-ڕەهەندییەکان',
@@ -445,6 +449,10 @@
     'index.heviNote': 'The Qur’an’s Arabic roots, explained in Kurdish: every volume, fully searchable',
     'index.disputes': 'Qur’anic Disputes',
     'index.disputesNote': 'Six hard questions about the Qur’an, weighed impartially in Kurdish, with the source of every claim',
+    'index.inheritance': 'Inheritance',
+    'index.inheritanceNote': 'Who inherits and how much: step-by-step charts and a share calculator, in Kurdish, with the evidence for every rule',
+    'index.divorce': 'Divorce',
+    'index.divorceNote': 'Kinds of divorce, the waiting period, return, mahr and custody: step-by-step charts in Kurdish, with the evidence for every rule',
     'index.sections': 'On this website',
     'index.sectionsNote': 'A dictionary, articles, photos and 3D, right in your web browser',
     'sims.title': 'In 3D',
@@ -549,6 +557,10 @@
     'index.heviNote': 'قرآن کے عربی مادّے کردی زبان میں: تمام جلدیں، مکمل تلاش کے ساتھ',
     'index.disputes': 'قرآنی تنازعات',
     'index.disputesNote': 'قرآن کے بارے میں چھ مشکل سوالات، کردی زبان میں غیر جانبداری سے، ہر دعوے کے ماخذ کے ساتھ',
+    'index.inheritance': 'وراثت',
+    'index.inheritanceNote': 'کون وارث ہے اور کتنا؟ مرحلہ وار چارٹ اور حصوں کا کیلکولیٹر، کردی زبان میں، ہر حکم کی دلیل کے ساتھ',
+    'index.divorce': 'طلاق',
+    'index.divorceNote': 'طلاق کی اقسام، عدت، رجوع، مہر اور بچوں کی پرورش: کردی زبان میں مرحلہ وار چارٹ، ہر حکم کی دلیل کے ساتھ',
     'index.sections': 'اس ویب سائٹ پر',
     'index.sectionsNote': 'لغت، مضامین، تصاویر اور 3D، براہِ راست آپ کے ویب براؤزر میں',
     'sims.title': '3D',
@@ -652,6 +664,10 @@
     'index.heviNote': 'جذور القرآن العربية مشروحةً بالكردية: جميع المجلدات مع بحث شامل',
     'index.disputes': 'مسائل قرآنية خلافية',
     'index.disputesNote': 'ستة أسئلة صعبة عن القرآن، تُوزن بحياد وبالكردية، مع مصدر كل دعوى',
+    'index.inheritance': 'المواريث',
+    'index.inheritanceNote': 'من يرث وكم؟ مخططات خطوة بخطوة وحاسبة للأنصبة، بالكردية، مع دليل كل حكم',
+    'index.divorce': 'الطلاق',
+    'index.divorceNote': 'أنواع الطلاق والعدة والرجعة والمهر والحضانة: مخططات خطوة بخطوة بالكردية، مع دليل كل حكم',
     'index.sections': 'في هذا الموقع',
     'index.sectionsNote': 'معجم ومقالات وصور وعروض ثلاثية الأبعاد، في متصفحك مباشرةً',
     'sims.title': 'ثلاثي الأبعاد',
@@ -755,6 +771,10 @@
     'index.heviNote': 'ریشه‌های عربی قرآن به زبان کردی: همهٔ جلدها با جست‌وجوی کامل',
     'index.disputes': 'مسائل بحث‌برانگیز قرآنی',
     'index.disputesNote': 'شش پرسش دشوار دربارهٔ قرآن، بی‌طرفانه و به زبان کردی، با منبع هر ادعا',
+    'index.inheritance': 'ارث',
+    'index.inheritanceNote': 'چه کسی ارث می‌برد و چقدر؟ نمودارهای گام‌به‌گام و ماشین‌حساب سهم‌ها، به زبان کردی، با دلیل هر حکم',
+    'index.divorce': 'طلاق',
+    'index.divorceNote': 'انواع طلاق، عده، رجوع، مهریه و حضانت: نمودارهای گام‌به‌گام به زبان کردی، با دلیل هر حکم',
     'index.sections': 'در این وب‌سایت',
     'index.sectionsNote': 'فرهنگ لغت، مقاله، عکس و سه‌بعدی، مستقیم در مرورگر شما',
     'sims.title': 'سه‌بعدی',
@@ -858,6 +878,10 @@
     'index.heviNote': 'Kur’an’ın Arapça kökleri Kürtçe açıklamalarıyla: tüm ciltler, tam arama ile',
     'index.disputes': 'Kur’an Tartışmaları',
     'index.disputesNote': 'Kur’an hakkında altı zor soru, Kürtçe ve tarafsızca, her iddianın kaynağıyla',
+    'index.inheritance': 'Miras',
+    'index.inheritanceNote': 'Kim mirasçıdır, ne kadar alır? Adım adım şemalar ve pay hesaplayıcı, Kürtçe, her hükmün deliliyle',
+    'index.divorce': 'Boşanma',
+    'index.divorceNote': 'Boşanma türleri, iddet, ric’at, mehir ve çocukların bakımı: Kürtçe adım adım şemalar, her hükmün deliliyle',
     'index.sections': 'Bu sitede',
     'index.sectionsNote': 'Sözlük, makaleler, fotoğraflar ve 3D, doğrudan web tarayıcınızda',
     'sims.title': '3D',
