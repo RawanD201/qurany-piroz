@@ -34,6 +34,21 @@ and every claim has a folded note with links to its sources.
 | 25 | `/disputes/christian-sects/` | Christian groups from the Ebionites to today |
 | 26 | `/disputes/christmas/` | Christmas: history, benefits and harms, Christian and Muslim views |
 | 27 | `/disputes/adam-eve/` | Adam and Eve: what the nakedness and the forbidden tree signify, and the lessons of the story of Adam and Iblīs |
+| 28 | `/disputes/quran-challenge/` | What does the Qur'an challenge people to do? |
+| 29 | `/disputes/adam-names/` | Which names did God teach Adam (2:31)? |
+| 30 | `/disputes/harut-marut/` | Who are Hārūt and Mārūt (2:102)? |
+| 31 | `/disputes/magic/` | What is magic (siḥr), what does science say, is it real, and who is behind it? |
+| 32 | `/disputes/naskh/` | What are abrogation (naskh) and substitution of verses, and are they in the Qur'an? |
+| 33 | `/disputes/self-righteousness/` | Self-righteousness, as in the Jews and Christians of 2:111–113 who held only themselves right |
+| 34 | `/disputes/hanif/` | Abraham's ḥanīfiyya: what is a ḥanīf, and did Abraham worship the stars? |
+| 35 | `/disputes/martyrs/` | How are the martyrs alive (2:154, 3:169), and what do other religions say? |
+| 36 | `/disputes/pork/` | Why exactly is pork forbidden? |
+| 37 | `/disputes/ancestors/` | Following the ways of one's fathers: what the Qur'an condemns, and what drives it |
+| 38 | `/disputes/fasting-before/` | "As it was prescribed for those before you" (2:183): what fasting do outside sources show? |
+| 39 | `/disputes/sacred-months/` | Which are the sacred months, and do they still apply today or were they temporary? |
+| 40 | `/disputes/arabic-tongue/` | Why is the Qur'an in Arabic, and why «لسان عربي مبين» rather than «لغة»; what «عربي» and «مبين» mean |
+| 41 | `/disputes/muhammad-before/` | Is Muhammad mentioned, directly or indirectly, in any source before the Qur'an? |
+| 42 | `/disputes/dinosaurs/` | Does the Qur'an mention dinosaurs? |
 
 ## Source and build
 
@@ -59,7 +74,8 @@ and every claim has a folded note with links to its sources.
     Links between the sources (`05-shirk-jesus.html`) become site paths (`/disputes/shirk-jesus/`).
     External links open in a new tab. Tables are wrapped so they scroll on a phone.
   - `disputes/index.html`: the list of the articles, plus a short note on how to read them and what the
-    status badges mean.
+    status badges mean. Each card shows only the number, the part of the eyebrow after «·» (in gold)
+    and the question (the `h1`); the lede and the note count stay on the article's own page.
 
   The script stops if a note is cited but not written, or if a link points at a file the site does not
   serve. It removes pages it wrote earlier for articles that are gone; it only removes pages that carry

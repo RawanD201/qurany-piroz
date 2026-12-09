@@ -27,7 +27,7 @@ SOURCES = os.path.expanduser('~/Documents/Quranic Disputes/_source')
 GENERATOR = 'scripts/build-disputes.py'
 ORIGIN = 'https://qurany-piroz.com'
 SECTION = 'ناکۆکییە قورئانییەکان'
-ASSETS_V = '20261206d'     # bump with every change to disputes/assets/
+ASSETS_V = '20261209a'     # bump with every change to disputes/assets/
 APP_ICON_V = '20261126a'   # as on the rest of the site
 WORDS_PER_MINUTE = 200
 IMG_SRC = ''               # set by main(): the sources' img/ folder
@@ -274,8 +274,7 @@ def render_index(b, series):
         items.append(
             f'        <li><a class="item" href="{href(a.slug)}"><span class="item__num">{b.ku(i)}</span>'
             f'<span class="item__text"><span class="item__eyebrow">{sub}</span><span class="item__title">{a.meta["h1"]}</span>'
-            f'<span class="item__lede">{a.meta["lede"]}</span>'
-            f'<span class="item__meta">{b.ku(a.note_count)} پەراوێز · نزیکەی {b.ku(a.minutes)} خولەک خوێندنەوە</span></span>{ARROW}</a></li>')
+            f'</span>{ARROW}</a></li>')
     notes = sum(a.note_count for a in series)
     lede = ('لە هەر بابەتێکدا بەهێزترین بەڵگەی هەموو لایەنەکان لە تەنیشت یەک دادەنرێن و تەنیا لۆژیک و واقیع دەبنە دادوەر. '
             'هیچ لایەنێک نەگیراوە: نە موسڵمان، نە مەسیحی، نە قورئان و نە ئینجیل. بەڵگە لاوازەکانی هەموو لایەک ڕاشکاوانە ناو دەبرێن '
