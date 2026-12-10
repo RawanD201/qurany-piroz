@@ -14,7 +14,8 @@
 
     <!-- The privacy policy Google Play links to (App content → Privacy policy). It has to stay a
          plain, public page with no login and no script it depends on, so it carries its own
-         styles and loads nothing but the site's font. When the app starts sending something new
+         styles and loads nothing but the site's font. Its one small script, at the end, only folds
+         the sections; without it every section shows. When the app starts sending something new
          off the phone, this page and the Play Data safety form change together. -->
     <style>
       @font-face {
@@ -89,6 +90,50 @@
       ul { padding-inline-start: 22px; margin: 6px 0; }
       .updated { color: var(--muted); font-size: 0.9rem; }
       a { color: var(--brand); }
+      /* the app's package name may break anywhere, so it stays inside the card on a phone */
+      section.policy span[dir="ltr"], section.policy code { overflow-wrap: anywhere; }
+
+      /* The folding sections (the script at the end): in each language every heading opens and closes the
+         text under it. The first section of each stays open. Without JavaScript nothing folds. */
+      .fold-tools { display: flex; justify-content: flex-end; margin: 10px 0 2px; }
+      .fold-all {
+        font: inherit;
+        font-size: 0.85rem;
+        color: var(--text);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px 12px;
+        cursor: pointer;
+      }
+      .fold-all:hover { border-color: var(--brand); color: var(--brand); }
+      h2.fold { margin: 0; }
+      .fold__btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+        padding: 12px 2px;
+        font: inherit;
+        line-height: 1.6;
+        color: var(--brand);
+        text-align: start;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+      }
+      .fold__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+      .fold__chev { flex: none; width: 20px; height: 20px; margin-inline-start: auto; transition: transform .2s ease; }
+      h2.fold.is-open .fold__chev { transform: rotate(180deg); }
+      h2.fold.is-open .fold__btn { border-bottom-color: transparent; }
+      .fold__body:not([hidden]) { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+      section.policy > .fold__body:last-child { border-bottom: 0; }
+      @media print {
+        .fold-tools, .fold__chev { display: none; }
+        .fold__btn { padding: 0; border: 0; margin-top: 22px; }
+      }
     </style>
   </head>
   <body>
@@ -193,5 +238,87 @@
         <p>If the app starts sending anything new from your phone, this page is updated and the date above changes.</p>
       </section>
     </main>
+    <script>
+      /* Folds the policy. In each language every heading becomes a button over the text under it, up to the
+         next heading; all start closed but the first, which says who we are and how to reach us. A button
+         above them opens or closes them all. Closed sections are hidden="until-found", so Chrome's find in
+         page still searches them and opens the one it finds. Printing opens everything. Without JavaScript
+         nothing folds, so the policy never depends on this. */
+      (function () {
+        'use strict';
+        var CHEVRON = '<svg class="fold__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" ' +
+          'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        var untilFound = 'onbeforematch' in document.body;
+        var every = [];
+
+        function setOpen(f, open) {
+          f.open = open;
+          f.h.classList.toggle('is-open', open);
+          f.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) f.panel.removeAttribute('hidden');
+          else f.panel.setAttribute('hidden', untilFound ? 'until-found' : '');
+        }
+
+        document.querySelectorAll('section.policy').forEach(function (sec) {
+          var labels = sec.lang === 'ckb'
+            ? ['کردنەوەی هەموو بەشەکان', 'داخستنی هەموو بەشەکان']
+            : ['Open all sections', 'Close all sections'];
+          var heads = Array.prototype.filter.call(sec.children, function (el) { return el.tagName === 'H2'; });
+          if (heads.length < 2) return;
+          var folds = [];
+
+          var tools = document.createElement('div');
+          tools.className = 'fold-tools';
+          var all = document.createElement('button');
+          all.type = 'button';
+          all.className = 'fold-all';
+          tools.appendChild(all);
+          heads[0].before(tools);
+          function sync() { all.textContent = folds.some(function (f) { return !f.open; }) ? labels[0] : labels[1]; }
+
+          heads.forEach(function (h, i) {
+            var panel = document.createElement('div');
+            panel.className = 'fold__body';
+            panel.id = sec.id + '-' + (i + 1);
+            while (h.nextSibling && !(h.nextSibling.nodeType === 1 && h.nextSibling.tagName === 'H2')) {
+              panel.appendChild(h.nextSibling);
+            }
+            h.after(panel);
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'fold__btn';
+            btn.setAttribute('aria-controls', panel.id);
+            while (h.firstChild) btn.appendChild(h.firstChild);
+            btn.insertAdjacentHTML('beforeend', CHEVRON);
+            h.appendChild(btn);
+            h.classList.add('fold');
+            var f = { h: h, btn: btn, panel: panel, open: true };
+            folds.push(f);
+            every.push(f);
+            setOpen(f, i === 0);
+            btn.addEventListener('click', function () { setOpen(f, !f.open); sync(); });
+            panel.addEventListener('beforematch', function () { setOpen(f, true); sync(); });
+          });
+
+          all.addEventListener('click', function () {
+            var open = folds.some(function (f) { return !f.open; });
+            folds.forEach(function (f) { setOpen(f, open); });
+            sync();
+          });
+          sync();
+        });
+
+        var wasOpen = null;
+        window.addEventListener('beforeprint', function () {
+          wasOpen = every.map(function (f) { return f.open; });
+          every.forEach(function (f) { setOpen(f, true); });
+        });
+        window.addEventListener('afterprint', function () {
+          if (!wasOpen) return;
+          every.forEach(function (f, i) { setOpen(f, wasOpen[i]); });
+          wasOpen = null;
+        });
+      })();
+    </script>
   </body>
 </html>
