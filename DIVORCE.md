@@ -18,7 +18,9 @@ on Jaʿfarī fiqh, and interactive charts walk the reader to an answer one quest
 ## Files
 
 The pages are hand-written HTML (no build step) and use the shared files in `fiqh/`: the design
-(`fiqh/fiqh.css`), the text-size control (`fiqh/font-size.js`) and the step-by-step charts (`fiqh/flow.js`).
+(`fiqh/fiqh.css`), the text-size control (`fiqh/font-size.js`), the folding sections (`fiqh/fold.js`) and the
+step-by-step charts (`fiqh/flow.js`). On the hub, the «لە کوێدایت؟» chart is the one section that starts open
+(`data-open` on its heading), as it is the way into the section.
 How a chart is written, and the checker `scripts/check-fiqh.py`, are described in INHERITANCE.md. Run the
 checker on every page you change:
 

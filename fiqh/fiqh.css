@@ -112,7 +112,8 @@ body {
 }
 a { color: var(--brand); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 strong { font-weight: 700; }
-[hidden] { display: none !important; }
+/* a folded section (fold.js) is hidden="until-found": still there for find in page */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 button { font: inherit; }
 
 /* ---------- top bar ---------- */
@@ -265,6 +266,47 @@ h1 { margin: 0; font-size: calc(clamp(26px, 5.4vw, 36px) * var(--fs)); line-heig
   line-height: 1.6;
   border-bottom: 2px solid var(--brand-soft);
 }
+/* The folding sections (fold.js): each heading, and the sources' heading, is a button that opens the text
+   under it. The folded headings stand in for the table of contents, which then hides. Without JavaScript
+   nothing changes. */
+.secs-on .toc { display: none; }
+.secs__tools { display: flex; justify-content: flex-end; margin: 24px 0 2px; }
+.body h2.sec__h { margin: 10px 0 0; padding: 0; border: 0; font-size: calc(19px * var(--fs)); }
+.body h2.sec__h.is-open, .sec__body:not([hidden]) + h2.sec__h { margin-top: 30px; }
+.sec__btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  font: inherit;
+  line-height: 1.6;
+  color: inherit;
+  text-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color .15s ease;
+}
+.sec__btn:hover { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
+.sec__btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.sec__h.is-open .sec__btn { background: color-mix(in srgb, var(--brand) 8%, var(--surface)); border-color: color-mix(in srgb, var(--brand) 45%, transparent); }
+.sec__chev { flex: none; width: 22px; height: 22px; margin-inline-start: auto; color: var(--brand); transition: transform .2s ease; }
+.sec__h.is-open .sec__chev { transform: rotate(180deg); }
+.sources h2.sec__h { margin: 12px 0 4px; }
+button.tgl {
+  font-size: calc(13.5px * var(--fs));
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 14px;
+}
+button.tgl:hover { border-color: var(--brand); color: var(--brand); }
 .body h3 { margin: 26px 0 6px; font-size: calc(18.5px * var(--fs)); line-height: 1.7; }
 .body p { margin: 10px 0; text-align: justify; }
 .body ul, .body ol { margin: 10px 0; padding-inline-start: 26px; }
@@ -885,6 +927,8 @@ table.res .res__n { display: none; }
 
 @media print {
   .bar, .toc, .pn, .flow__tools, .presets, .step__next { display: none; }
+  .secs__tools, .sec__chev { display: none; }
+  .sec__btn { padding: 0 0 6px; background: none; border: 0; border-bottom: 2px solid var(--brand-soft); border-radius: 0; box-shadow: none; }
   :root { --fs: 1; }
   body { background: #fff; }
   .head, .card, .tbl, blockquote, .tldr, .flow__node, .step { box-shadow: none; }

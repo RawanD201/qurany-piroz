@@ -51,6 +51,13 @@ The design, the text-size control and the charts live in `fiqh/`, shared with `/
   `.jafari`, `th.hanafi` …), `.passage` for verse-by-verse text, `.fr` for stacked fractions, the chart and
   calculator styles, and print rules.
 - `fiqh/font-size.js` — the same text-size control as the disputes pages (it shares the `qp.fontScale` key).
+- `fiqh/fold.js` — the folding sections, as on the disputes articles. Each `h2` with an id directly in
+  `.body` becomes a button over the text under it (up to the next `h2` or `section.method`), and the sources
+  fold under their heading. All start closed but a heading marked `data-open`; the folded headings replace
+  the table of contents, and a button above them opens or closes them all. A link or an address into a
+  folded section opens it first, including a chart's step (`#idda-r1`) or answers (`#idda=0.1.2`), and the
+  page then goes to the chart. Closed parts are `hidden="until-found"`, so Chrome's find in page searches
+  them. Printing opens everything; without JavaScript nothing folds. Load it before `flow.js`.
 - `fiqh/flow.js` — the step-by-step charts. A chart is plain HTML:
 
   ```html
