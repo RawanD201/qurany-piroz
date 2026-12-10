@@ -27,7 +27,7 @@ QPI18n.register('zh-Hans', {
   "index.hevi": "Hevi 词源词典",
   "index.heviNote": "以库尔德语解释《古兰经》的阿拉伯语词根：全部卷册，可全文搜索",
   "index.disputes": "古兰经争议问题",
-  "index.disputesNote": "关于《古兰经》的六个难题，以库尔德语公正权衡，每项论断均附出处",
+  "index.disputesNote": "关于《古兰经》的难题，以库尔德语公正权衡，每项论断均附出处",
   "index.inheritance": "继承",
   "index.inheritanceNote": "谁继承、继承多少：分步流程图和份额计算器（库尔德语），每条规定均附依据",
   "index.divorce": "离婚",

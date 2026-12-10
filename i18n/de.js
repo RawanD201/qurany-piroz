@@ -27,7 +27,7 @@ QPI18n.register('de', {
   "index.hevi": "Hevi – Etymologisches Wörterbuch",
   "index.heviNote": "Die arabischen Wurzeln des Korans, auf Kurdisch erklärt: alle Bände, vollständig durchsuchbar",
   "index.disputes": "Streitfragen zum Koran",
-  "index.disputesNote": "Sechs schwierige Fragen zum Koran, unparteiisch auf Kurdisch abgewogen, mit der Quelle jeder Behauptung",
+  "index.disputesNote": "Schwierige Fragen zum Koran, unparteiisch auf Kurdisch abgewogen, mit der Quelle jeder Behauptung",
   "index.inheritance": "Erbrecht",
   "index.inheritanceNote": "Wer erbt und wie viel: Schritt-für-Schritt-Diagramme und ein Anteilsrechner, auf Kurdisch, mit dem Beleg für jede Regel",
   "index.divorce": "Scheidung",

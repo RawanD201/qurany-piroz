@@ -67,7 +67,7 @@ and every claim has a folded note with links to its sources.
     number, so `01-ahmad-paraclete.html` becomes `/disputes/ahmad-paraclete/`. Each article has:
     - the head: eyebrow, question, lede, and chips (its place in the series, the note count, the reading time);
     - a table of contents of its sections;
-    - the body;
+    - the body, whose sections fold (see "Assets" below);
     - the notes, numbered in order of first citation and folded;
     - links to the previous and next articles.
 
@@ -82,6 +82,14 @@ and every claim has a folded note with links to its sources.
   its `generator` mark.
 - **Assets:** `disputes/assets/article.css` and `disputes/assets/article.js` are written by hand, and the
   script does not touch them. Bump `ASSETS_V` in the script when either one changes.
+  - `article.js` folds the page: each `h2` of the body becomes a button over the text under it, up to the
+    next `h2`, and the notes fold the same way under their heading. All start closed, so a page opens on
+    the question, the short answer and the folded headings. The headings replace the table of contents,
+    which hides; a button above them opens or closes all the sections. A link to a section or to anything
+    inside one (a contents chip, a cross-reference, a note number, a note's «گەڕانەوە», an address with
+    `#…`) opens it first. Closed parts are `hidden="until-found"`, so Chrome's find in page still searches
+    them and opens the one it finds; other browsers search only open parts. Printing opens everything.
+    Without JavaScript nothing folds but the single notes.
   - The style follows the Hevi articles (`hevi/assets/article.css`): the same top bar, colours, cards,
     chips, notes and previous/next links, with light and dark modes from the system setting. It adds the
     explainers' own blocks:

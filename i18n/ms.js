@@ -27,7 +27,7 @@ QPI18n.register('ms', {
   "index.hevi": "Kamus Etimologi Hevi",
   "index.heviNote": "Akar kata Arab al-Quran dihuraikan dalam bahasa Kurdi: semua jilid, boleh dicari sepenuhnya",
   "index.disputes": "Pertikaian tentang al-Quran",
-  "index.disputesNote": "Enam soalan sukar tentang al-Quran, ditimbang secara saksama dalam bahasa Kurdi, dengan sumber setiap dakwaan",
+  "index.disputesNote": "Soalan-soalan sukar tentang al-Quran, ditimbang secara saksama dalam bahasa Kurdi, dengan sumber setiap dakwaan",
   "index.inheritance": "Pewarisan",
   "index.inheritanceNote": "Siapa yang mewarisi dan berapa: carta langkah demi langkah dan kalkulator bahagian, dalam bahasa Kurdi, dengan dalil setiap hukum",
   "index.divorce": "Perceraian",

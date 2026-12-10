@@ -15,6 +15,14 @@ walk the reader to an answer one question at a time.
 
 The pages link to `/disputes/inheritance/` (why a daughter's share is half a son's) rather than repeat it.
 
+The calculator is easy to reach from every page:
+- the hub puts a large gold «ژمێرەری میرات» button straight under its title, and its card in the chapter list
+  is framed in gold;
+- every inheritance page but the calculator itself has a gold calculator button in the top bar, which stays
+  on screen. On a
+  phone it says «ژمێرەر», and at 400px or narrower the bar drops the «میرات» link to make room (the
+  breadcrumb under it names the section).
+
 ## Files
 
 - `inheritance/**/index.html` — the pages, hand-written HTML (there is no build step).

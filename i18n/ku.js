@@ -27,7 +27,7 @@ QPI18n.register('ku', {
   "index.hevi": "Ferhenga Rehnasiyê ya Hêvî",
   "index.heviNote": "Rehên erebî yên Quranê bi kurdî: hemû cild, bi lêgerîneke temam",
   "index.disputes": "Nakokiyên Quranê",
-  "index.disputesNote": "Şeş pirsên dijwar li ser Quranê, bi bêalî û bi çavkaniya her îdîayê",
+  "index.disputesNote": "Pirsên dijwar li ser Quranê, bi bêalî û bi çavkaniya her îdîayê",
   "index.inheritance": "Mîrat",
   "index.inheritanceNote": "Kî mîrat dibe û çiqas? Nexşeyên gav bi gav û hejmarkera paran, bi soranî, bi delîla her hukmî",
   "index.divorce": "Telaq",

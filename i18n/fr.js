@@ -27,7 +27,7 @@ QPI18n.register('fr', {
   "index.hevi": "Dictionnaire étymologique Hevi",
   "index.heviNote": "Les racines arabes du Coran expliquées en kurde : tous les volumes, entièrement consultables",
   "index.disputes": "Controverses coraniques",
-  "index.disputesNote": "Six questions difficiles sur le Coran, pesées avec impartialité en kurde, avec la source de chaque affirmation",
+  "index.disputesNote": "Questions difficiles sur le Coran, pesées avec impartialité en kurde, avec la source de chaque affirmation",
   "index.inheritance": "Héritage",
   "index.inheritanceNote": "Qui hérite et combien : schémas pas à pas et calculateur des parts, en kurde, avec la preuve de chaque règle",
   "index.divorce": "Divorce",

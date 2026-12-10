@@ -132,6 +132,44 @@ button { font: inherit; }
 .bar__home { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
 .bar__home img { width: 32px; height: 32px; border-radius: 8px; }
 .bar__sec { color: var(--brand); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+/* The inheritance calculator, one tap away on every inheritance page: in the top bar, which stays on screen,
+   and as a large button under the section's title. */
+.bar__calc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(#E9C95A, #C99A2A);
+  color: #1D2231;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bar__calc svg { width: 20px; height: 20px; flex: none; }
+.bar__calc:hover, .bar__calc:focus-visible { filter: brightness(1.06); outline: none; box-shadow: 0 0 0 3px var(--brand-soft); }
+.calc-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 4px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(#EED574, #C99A2A);
+  color: #1D2231;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(169, 125, 25, 0.28);
+  transition: transform .15s ease, filter .15s ease;
+}
+.calc-cta:hover, .calc-cta:focus-visible { transform: translateY(-2px); filter: brightness(1.05); outline: none; }
+.calc-cta:focus-visible { box-shadow: 0 0 0 3px var(--text); }
+.calc-cta > svg:first-child { width: 40px; height: 40px; flex: none; }
+.calc-cta__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.calc-cta__text b { font-size: calc(19px * var(--fs)); font-weight: 800; line-height: 1.6; }
+.calc-cta__text span { font-size: calc(14px * var(--fs)); line-height: 1.8; color: rgba(29, 34, 49, 0.78); }
+.calc-cta__arrow { width: 20px; height: 20px; flex: none; transform: scaleX(-1); }
 /* The family of the deceased, generation by generation (inheritance chapter 1). */
 .kin { margin: 16px 0 10px; padding: 8px 16px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .kin__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
@@ -145,6 +183,10 @@ button { font: inherit; }
 .kin__p.fix { border-width: 3px; }
 
 @media (max-width: 560px) { .bar__home span { display: none; } }
+/* On a phone the calculator's button says «ژمێرەر»; on the narrowest, the section's name gives it room
+   (the breadcrumb under the bar names the section too). */
+@media (max-width: 560px) { .bar__calc-x { display: none; } }
+@media (max-width: 400px) { .bar:has(.bar__calc) .bar__sec { display: none; } }
 
 .fs {
   margin-inline-start: auto;
@@ -466,9 +508,9 @@ details.proof blockquote { box-shadow: none; }
 .item__title { font-size: calc(17.5px * var(--fs)); font-weight: 800; line-height: 1.7; }
 .item__lede { font-size: calc(14.5px * var(--fs)); line-height: 1.9; color: var(--muted); }
 .item__arrow { width: 18px; height: 18px; flex: none; align-self: center; color: var(--brand); transform: scaleX(-1); }
-.item--lead { background: var(--verdict-bg); color: var(--verdict-ink); border-color: rgba(246, 231, 168, 0.22); }
-.item--lead .item__eyebrow, .item--lead .item__arrow { color: var(--verdict-head); }
-.item--lead .item__lede { color: color-mix(in srgb, var(--verdict-ink) 75%, transparent); }
+/* the calculator's card: tinted gold with a gold frame, so it stands out from the chapters below it */
+.item--lead { background: color-mix(in srgb, var(--brand) 14%, var(--surface)); border: 2px solid var(--brand); }
+.item--lead .item__num { background: #F6E7A8; }
 
 .method {
   margin-top: 22px;
