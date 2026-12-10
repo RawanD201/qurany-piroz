@@ -35,6 +35,14 @@ The dictionary is written letter by letter, so this section grows with it. The b
 - **Articles opened from the search** get the query (`/hevi/ذكر/?q=نێر`): `hevi/assets/article.js`
   marks the words in the article, shows the first, and a small bar steps through the rest.
   `hevi/assets/article.css` is the articles' shared style.
+- **Folding:** `hevi/assets/article.js` also folds each article, as on the disputes articles: every `h2`
+  of the body becomes a button over the text under it, and the notes fold under their heading. All start
+  closed; the folded headings replace the table of contents, and a button above them opens or closes all
+  the sections. A link or an address into a folded part (`#s3`, `#n-2`, a note's «↩») opens it first, and
+  so does stepping to a search match. Closed parts are `hidden="until-found"`, so Chrome's find in page
+  searches them; printing opens everything; without JavaScript nothing folds. The script folds only when
+  `article.css` sets `--hevi-fold: 1`, so a browser holding an older copy of the style (the site lets
+  browsers keep these files for four hours) never gets folded sections without their look.
 - **Fonts:** Vazirmatn as on the rest of the site, and Amiri Quran (`fonts/amiri-quran/`, OFL; see
   ASSETS_LICENSES.md) for the Qur'anic verses. The pictures are hot-linked from Wikimedia Commons, as
   in the books; their credits are among each article's notes.

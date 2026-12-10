@@ -1,9 +1,151 @@
-/* The articles of «فەرهەنگی ڕیشەناسیی هێڤی»: opened from the search (?q=…), the words searched for are
-   marked in the article, the first one is shown, and a small bar steps through the rest. The folding of
-   letters is the same as the search page's (hevi/index.html): vowel marks, kashida, hamza seats, Hebrew
-   and Syriac pointing, and the Kurdish/Arabic letter pairs do not matter. */
+/* The articles of «فەرهەنگی ڕیشەناسیی هێڤی».
+   The sections fold, as on the «ناکۆکییە قورئانییەکان» articles: each heading of the article opens and
+   closes the text under it, and all start closed, so a page opens on the root, its meaning and the list
+   of headings, which take the place of the table of contents. A button above them opens or closes them
+   all. The notes fold the same way under their own heading. A link to a section, a note or a place in the
+   text opens what holds it first, and so does an address that points there (#s3, #n-2). Chrome's find in
+   page opens a folded section too (hidden="until-found"). Printing opens everything. The folding waits
+   for its styles: it runs only when article.css says it has them (--hevi-fold), so an old copy of the
+   style in a browser's cache never meets the new script. Without JavaScript nothing folds.
+   Opened from the search (?q=…), the words searched for are marked in the article, the first one is shown
+   (its section opened), and a small bar steps through the rest. The folding of letters is the same as the
+   search page's (hevi/index.html): vowel marks, kashida, hamza seats, Hebrew and Syriac pointing, and the
+   Kurdish/Arabic letter pairs do not matter. */
 (function () {
   'use strict';
+
+  /* ---------- the folding ---------- */
+  var CHEVRON = '<svg class="sec__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var OPEN_ALL = 'کردنەوەی هەموو بەشەکان';
+  var CLOSE_ALL = 'داخستنی هەموو بەشەکان';
+  var untilFound = 'onbeforematch' in document.body;
+  var folds = [];   // all of them: the sections, then the notes
+  var secs = [];    // the article's sections, which the open-all button works on
+  var secToggle = null;
+
+  function setOpen(f, open) {
+    f.open = open;
+    f.h.classList.toggle('is-open', open);
+    f.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) f.panel.removeAttribute('hidden');
+    else f.panel.setAttribute('hidden', untilFound ? 'until-found' : '');
+  }
+
+  function syncToggle() {
+    if (secToggle) secToggle.textContent = secs.some(function (s) { return !s.open; }) ? OPEN_ALL : CLOSE_ALL;
+  }
+
+  /* h becomes a button over panel */
+  function makeFold(h, panel) {
+    panel.id = h.id + '-text';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec__btn';
+    btn.setAttribute('aria-controls', panel.id);
+    while (h.firstChild) btn.appendChild(h.firstChild);
+    btn.insertAdjacentHTML('beforeend', CHEVRON);
+    h.appendChild(btn);
+    h.classList.add('sec__h');
+    var f = { h: h, btn: btn, panel: panel, open: true };
+    folds.push(f);
+    setOpen(f, false);
+    btn.addEventListener('click', function () { setOpen(f, !f.open); syncToggle(); });
+    panel.addEventListener('beforematch', function () { setOpen(f, true); syncToggle(); });
+    return f;
+  }
+
+  /* opens the fold that holds el, or whose heading el is */
+  function reveal(el) {
+    folds.forEach(function (f) {
+      if (!f.open && (f.h.contains(el) || f.panel.contains(el))) setOpen(f, true);
+    });
+    syncToggle();
+  }
+
+  function targetOf(hash) {
+    if (!hash || hash.length < 2) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+  }
+
+  var styled = getComputedStyle(document.documentElement).getPropertyValue('--hevi-fold').trim() === '1';
+  var body = styled && document.querySelector('article.body');
+  var heads = body ? Array.prototype.filter.call(body.children, function (el) { return el.tagName === 'H2' && el.id; }) : [];
+  if (heads.length > 1) {
+    heads.forEach(function (h) {
+      var panel = document.createElement('div');
+      panel.className = 'sec__body';
+      while (h.nextSibling && !(h.nextSibling.nodeType === 1 && h.nextSibling.tagName === 'H2')) {
+        panel.appendChild(h.nextSibling);
+      }
+      h.after(panel);
+      secs.push(makeFold(h, panel));
+    });
+
+    var tools = document.createElement('div');
+    tools.className = 'secs__tools';
+    tools.innerHTML = '<button class="tgl" type="button"></button>';
+    heads[0].before(tools);
+    secToggle = tools.firstChild;
+    secToggle.addEventListener('click', function () {
+      var open = secs.some(function (s) { return !s.open; });
+      secs.forEach(function (s) { setOpen(s, open); });
+      syncToggle();
+    });
+    syncToggle();
+    document.documentElement.classList.add('secs-on');
+
+    var notesTitle = document.querySelector('section.notes > h2[id]');
+    if (notesTitle) {
+      var notesPanel = document.createElement('div');
+      notesPanel.className = 'sec__body';
+      while (notesTitle.nextSibling) notesPanel.appendChild(notesTitle.nextSibling);
+      notesTitle.after(notesPanel);
+      makeFold(notesTitle, notesPanel);
+    }
+
+    /* a link to a place in this page opens what holds it before the page goes there */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var t = a && targetOf(a.getAttribute('href'));
+      if (t) reveal(t);
+    }, true);
+    window.addEventListener('hashchange', function () {
+      var t = targetOf(location.hash);
+      if (t) { reveal(t); t.scrollIntoView(); }
+    });
+
+    /* A page opened at a place: the place was folded when the browser looked for it, so the page goes
+       there itself, at once (a smooth scroll during loading is dropped), and again when loading ends, as
+       the fonts may have moved it, unless the reader has scrolled since. */
+    var start = targetOf(location.hash);
+    if (start) {
+      reveal(start);
+      var jump = function () {
+        var root = document.documentElement, sb = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        start.scrollIntoView();
+        root.style.scrollBehavior = sb;
+        return window.scrollY;
+      };
+      var y = jump();
+      window.addEventListener('load', function () { if (window.scrollY === y) jump(); });
+    }
+
+    var wasOpen = null;
+    window.addEventListener('beforeprint', function () {
+      wasOpen = folds.map(function (f) { return f.open; });
+      folds.forEach(function (f) { setOpen(f, true); });
+    });
+    window.addEventListener('afterprint', function () {
+      if (!wasOpen) return;
+      folds.forEach(function (f, i) { setOpen(f, wasOpen[i]); });
+      wasOpen = null;
+      syncToggle();
+    });
+  }
+
+  /* ---------- the words searched for ---------- */
 
   var KD = '٠١٢٣٤٥٦٧٨٩';
   function kd(n) { return String(n).replace(/\d/g, function (d) { return KD[d]; }); }
@@ -86,6 +228,7 @@
     if (cur >= 0) marks[cur].classList.remove('now');
     cur = (k + marks.length) % marks.length;
     marks[cur].classList.add('now');
+    reveal(marks[cur]);
     marks[cur].scrollIntoView({ block: 'center', behavior: k === 0 && cur === 0 ? 'auto' : 'smooth' });
     label.textContent = kd(cur + 1) + ' لە ' + kd(marks.length);
   }
