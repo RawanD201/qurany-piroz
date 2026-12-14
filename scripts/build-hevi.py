@@ -113,7 +113,9 @@ def quran_count(src):
 
 # ---------------------------------------------------------------- the articles, from the volumes
 
-TPL = re.compile(r'<template class="flow" data-root="([^"]+)"[^>]*>(.*?)</template>', re.S)
+# The rest of the tag may hold «>» inside a quoted value (a heading with <bdi> in it), so the tag ends at the
+# first «>» outside quotes; [^>]* stopped inside the value and leaked its tail into every article's text.
+TPL = re.compile(r'<template class="flow" data-root="([^"]+)"(?:"[^"]*"|[^">])*>(.*?)</template>', re.S)
 NOTE = re.compile(r'<li data-n="(r\d+-\d+)">(.*?)</li>', re.S)
 RH = re.compile(r'<div class="rh keep" id="r-(\d+)"><div class="rtl"><h3 class="rt" lang="ar">(.*?)</h3>'
                 r'<span class="roots">(.*?)</span></div>(?:<p class="rg">(.*?)</p>)?</div>', re.S)
