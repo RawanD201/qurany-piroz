@@ -49,6 +49,7 @@ and every claim has a folded note with links to its sources.
 | 40 | `/disputes/arabic-tongue/` | Why is the Qur'an in Arabic, and why «لسان عربي مبين» rather than «لغة»; what «عربي» and «مبين» mean |
 | 41 | `/disputes/muhammad-before/` | Is Muhammad mentioned, directly or indirectly, in any source before the Qur'an? |
 | 42 | `/disputes/dinosaurs/` | Does the Qur'an mention dinosaurs? |
+| 43 | `/disputes/haman-tower/` | Who was Hāmān, and the tower of burnt clay Pharaoh ordered him to build (28:38, 40:36–37) |
 
 ## Source and build
 
