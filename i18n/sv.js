@@ -26,7 +26,7 @@ QPI18n.register('sv', {
   "index.lineageNote": "Generation för generation från Adam, så som Ibn Ishaq återgav den, med källan till varje namn",
   "index.hevi": "Hevis etymologiska ordbok",
   "index.heviNote": "Koranens arabiska rötter förklarade på kurdiska: alla band, helt sökbara",
-  "index.disputes": "Tvistefrågor om Koranen",
+  "index.disputes": "Vanliga frågor om verserna",
   "index.disputesNote": "Svåra frågor om Koranen, opartiskt prövade på kurdiska, med källan till varje påstående",
   "index.inheritance": "Arv",
   "index.inheritanceNote": "Vem ärver och hur mycket: steg-för-steg-scheman och en andelskalkylator, på kurdiska, med belägget för varje regel",

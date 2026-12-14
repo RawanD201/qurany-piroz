@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261210a';
+  var VERSION = '20261214a';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -340,7 +340,7 @@
     'index.lineageNote': 'نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک',
     'index.hevi': 'فەرهەنگی ڕیشەناسیی هێڤی',
     'index.heviNote': 'ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو',
-    'index.disputes': 'ناکۆکییە قورئانییەکان',
+    'index.disputes': 'پرسیارە باوەکان لەبارەی ئایەتەکانەوە',
     'index.disputesNote': 'پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک',
     'index.inheritance': 'میرات',
     'index.inheritanceNote': 'کێ میرات دەبات و چەند؟ نەخشەی هەنگاو بە هەنگاو و ژمێرەری بەشەکان، بە ئایەت و بەڵگەوە',
@@ -447,7 +447,7 @@
     'index.lineageNote': 'Generation by generation from Adam, as Ibn Ishaq recorded it, with the source of every name',
     'index.hevi': 'Hevi Etymological Dictionary',
     'index.heviNote': 'The Qur’an’s Arabic roots, explained in Kurdish: every volume, fully searchable',
-    'index.disputes': 'Qur’anic Disputes',
+    'index.disputes': 'Common Questions About the Verses',
     'index.disputesNote': 'Hard questions about the Qur’an, weighed impartially in Kurdish, with the source of every claim',
     'index.inheritance': 'Inheritance',
     'index.inheritanceNote': 'Who inherits and how much: step-by-step charts and a share calculator, in Kurdish, with the evidence for every rule',
@@ -555,7 +555,7 @@
     'index.lineageNote': 'آدم سے نسل در نسل، جیسا کہ ابن اسحاق نے درج کیا، ہر نام کے ماخذ کے ساتھ',
     'index.hevi': 'ہیوی اشتقاقی لغت',
     'index.heviNote': 'قرآن کے عربی مادّے کردی زبان میں: تمام جلدیں، مکمل تلاش کے ساتھ',
-    'index.disputes': 'قرآنی تنازعات',
+    'index.disputes': 'آیات کے بارے میں عام سوالات',
     'index.disputesNote': 'قرآن کے بارے میں مشکل سوالات، کردی زبان میں غیر جانبداری سے، ہر دعوے کے ماخذ کے ساتھ',
     'index.inheritance': 'وراثت',
     'index.inheritanceNote': 'کون وارث ہے اور کتنا؟ مرحلہ وار چارٹ اور حصوں کا کیلکولیٹر، کردی زبان میں، ہر حکم کی دلیل کے ساتھ',
@@ -662,7 +662,7 @@
     'index.lineageNote': 'جيلًا بعد جيل من آدم، كما رواه ابن إسحاق، مع مصدر كل اسم',
     'index.hevi': 'معجم هيڤي الاشتقاقي',
     'index.heviNote': 'جذور القرآن العربية مشروحةً بالكردية: جميع المجلدات مع بحث شامل',
-    'index.disputes': 'مسائل قرآنية خلافية',
+    'index.disputes': 'أسئلة شائعة عن الآيات',
     'index.disputesNote': 'أسئلة صعبة عن القرآن، تُوزن بحياد وبالكردية، مع مصدر كل دعوى',
     'index.inheritance': 'المواريث',
     'index.inheritanceNote': 'من يرث وكم؟ مخططات خطوة بخطوة وحاسبة للأنصبة، بالكردية، مع دليل كل حكم',
@@ -769,7 +769,7 @@
     'index.lineageNote': 'نسل به نسل از آدم، چنان‌که ابن اسحاق ثبت کرده، با منبع هر نام',
     'index.hevi': 'فرهنگ ریشه‌شناسی هیوی',
     'index.heviNote': 'ریشه‌های عربی قرآن به زبان کردی: همهٔ جلدها با جست‌وجوی کامل',
-    'index.disputes': 'مسائل بحث‌برانگیز قرآنی',
+    'index.disputes': 'پرسش‌های رایج دربارهٔ آیات',
     'index.disputesNote': 'پرسش‌های دشوار دربارهٔ قرآن، بی‌طرفانه و به زبان کردی، با منبع هر ادعا',
     'index.inheritance': 'ارث',
     'index.inheritanceNote': 'چه کسی ارث می‌برد و چقدر؟ نمودارهای گام‌به‌گام و ماشین‌حساب سهم‌ها، به زبان کردی، با دلیل هر حکم',
@@ -876,7 +876,7 @@
     'index.lineageNote': 'Âdem’den nesil nesil, İbn İshak’ın kaydettiği gibi, her ismin kaynağıyla',
     'index.hevi': 'Hevi Köken Sözlüğü',
     'index.heviNote': 'Kur’an’ın Arapça kökleri Kürtçe açıklamalarıyla: tüm ciltler, tam arama ile',
-    'index.disputes': 'Kur’an Tartışmaları',
+    'index.disputes': 'Ayetler Hakkında Sık Sorulan Sorular',
     'index.disputesNote': 'Kur’an hakkında zor sorular, Kürtçe ve tarafsızca, her iddianın kaynağıyla',
     'index.inheritance': 'Miras',
     'index.inheritanceNote': 'Kim mirasçıdır, ne kadar alır? Adım adım şemalar ve pay hesaplayıcı, Kürtçe, her hükmün deliliyle',

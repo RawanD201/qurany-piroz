@@ -1,5 +1,5 @@
 /* The folding sections of the «میرات» and «تەڵاق» pages (/inheritance/, /divorce/), as on the
-   «ناکۆکییە قورئانییەکان» articles; fiqh.css has their look.
+   «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» articles; fiqh.css has their look.
    Each heading of the page's text (an h2 with an id, directly in .body) becomes a button that opens and
    closes the text under it, up to the next heading or the «how to read this section» box. The sources fold
    under their own heading. All start closed but a heading marked data-open, so a page opens on its title,

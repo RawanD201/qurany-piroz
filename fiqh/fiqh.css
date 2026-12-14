@@ -1,6 +1,6 @@
 /* «میرات» (/inheritance/) and «تەڵاق» (/divorce/): the style shared by both sections. Written by hand.
    The base (top bar, text-size control, head card, verses, cards, badges, tables, the navy-and-gold box,
-   the index cards) follows the «ناکۆکییە قورئانییەکان» articles (disputes/assets/article.css), so the
+   the index cards) follows the «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» articles (disputes/assets/article.css), so the
    three sections read as one site. On top of it: the four schools, folded evidence, the step-by-step
    flowcharts (flow.js), the fractions, and the inheritance calculator. Light and dark modes follow the
    system setting; every font size is multiplied by --fs, the reader's text size (font-size.js). */

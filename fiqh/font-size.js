@@ -1,5 +1,5 @@
 /* The reader's text size on the «میرات» and «تەڵاق» pages (/inheritance/, /divorce/). It is the same
-   control as on the «ناکۆکییە قورئانییەکان» pages, with the same storage key, so one choice holds on all
+   control as on the «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» pages, with the same storage key, so one choice holds on all
    three sections. Loaded in <head>, before the style, so a saved size applies before the first paint: it
    sets --fs on <html>, which every font size in fiqh.css is multiplied by. Once the page is read, it shows
    the control in the top bar (smaller · the size in per cent, which resets · larger). Open tabs follow a

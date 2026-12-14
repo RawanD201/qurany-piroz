@@ -1,4 +1,4 @@
-/* The articles of «ناکۆکییە قورئانییەکان» (/disputes/<slug>/).
+/* The articles of «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» (/disputes/<slug>/).
    The page folds. Each heading of the article opens and closes the text under it, and all start closed, so
    the page opens on the question, the short answer and the list of sections; the folded headings take the
    place of the table of contents, which hides. A button above them opens or closes them all. The notes fold

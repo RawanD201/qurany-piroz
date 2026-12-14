@@ -26,7 +26,7 @@ QPI18n.register('ja', {
   "index.lineageNote": "アダムから一代ずつ、イブン・イスハークの記録に基づき、すべての名前に典拠付き",
   "index.hevi": "ヘヴィ語源辞典",
   "index.heviNote": "クルアーンのアラビア語語根をクルド語で解説：全巻を全文検索",
-  "index.disputes": "クルアーンをめぐる論争",
+  "index.disputes": "節についてよくある質問",
   "index.disputesNote": "クルアーンをめぐる難問をクルド語で公平に検証：すべての主張に出典付き",
   "index.inheritance": "相続",
   "index.inheritanceNote": "誰がどれだけ相続するか：段階的なチャートと持分計算機（クルド語）、すべての規定に典拠付き",

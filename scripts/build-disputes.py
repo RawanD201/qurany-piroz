@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish «ناکۆکییە قورئانییەکان» (the Quranic Disputes explainers) to the site's /disputes/ section.
+"""Publish «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» (the Quranic Disputes explainers) to the site's /disputes/ section.
 
     python3 scripts/build-disputes.py                 # from ~/Documents/Quranic Disputes/_source
     python3 scripts/build-disputes.py --sources DIR   # DIR = a folder with the NN-*.src.html files and build.py
@@ -26,8 +26,8 @@ OUT = os.path.join(SITE, 'disputes')
 SOURCES = os.path.expanduser('~/Documents/Quranic Disputes/_source')
 GENERATOR = 'scripts/build-disputes.py'
 ORIGIN = 'https://qurany-piroz.com'
-SECTION = 'ناکۆکییە قورئانییەکان'
-ASSETS_V = '20261210a'     # bump with every change to disputes/assets/
+SECTION = 'پرسیارە باوەکان لەبارەی ئایەتەکانەوە'
+ASSETS_V = '20261214a'     # bump with every change to disputes/assets/
 APP_ICON_V = '20261126a'   # as on the rest of the site
 WORDS_PER_MINUTE = 200
 IMG_SRC = ''               # set by main(): the sources' img/ folder

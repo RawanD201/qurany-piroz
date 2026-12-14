@@ -1,5 +1,5 @@
 /* The articles of «فەرهەنگی ڕیشەناسیی هێڤی».
-   The sections fold, as on the «ناکۆکییە قورئانییەکان» articles: each heading of the article opens and
+   The sections fold, as on the «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» articles: each heading of the article opens and
    closes the text under it, and all start closed, so a page opens on the root, its meaning and the list
    of headings, which take the place of the table of contents. A button above them opens or closes them
    all. The notes fold the same way under their own heading. A link to a section, a note or a place in the

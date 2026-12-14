@@ -1,4 +1,4 @@
-/* The reader's text size on the «ناکۆکییە قورئانییەکان» pages (/disputes/). Loaded in <head>, before the
+/* The reader's text size on the «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» pages (/disputes/). Loaded in <head>, before the
    style, so a saved size applies before the first paint: it sets --fs on <html>, which every font size in
    article.css is multiplied by. Once the page is read, it shows the control in the top bar
    (smaller · the size in per cent, which resets · larger). The choice is kept in localStorage and
