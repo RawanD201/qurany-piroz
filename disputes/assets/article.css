@@ -25,6 +25,7 @@
   --verse: #8A6412;
   --shadow: 0 1px 2px rgba(29, 34, 49, 0.06), 0 8px 24px rgba(29, 34, 49, 0.06);
   --flash: #FBE7A1;
+  --tbl-edge: rgba(29, 34, 49, 0.30);
 
   /* the kinds of evidence: confirmed, open, possible, refuted; and the two voices of a debate */
   --ok: #2E7D5A;
@@ -73,6 +74,7 @@
     --verse: #F0CF5B;
     --shadow: none;
     --flash: rgba(226, 189, 55, 0.30);
+    --tbl-edge: rgba(226, 189, 55, 0.32);
 
     --ok: #6CC3A0;
     --open: #86AEE0;
@@ -324,8 +326,24 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
 .badge.maybe { --c: var(--maybe); }
 .badge.no { --c: var(--no); }
 
-/* tables (wrapped by the builder so that a wide one scrolls on a phone) */
-.tbl { margin: 16px 0 20px; overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+/* tables (wrapped by the builder so that a wide one scrolls on a phone). A shadow lies along each side that
+   has more columns past it: it stays at the edge of the box (scroll), and a patch in the table's own colour
+   moves with the columns (local) and covers it once that side's last column is in view. A table that fits
+   shows neither. */
+.tbl {
+  --tbl-bg: var(--surface);
+  margin: 16px 0 20px;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(to right, var(--tbl-bg) 45%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--tbl-bg) 45%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to right, var(--tbl-edge), transparent) left / 20px 100% no-repeat scroll padding-box,
+    linear-gradient(to left, var(--tbl-edge), transparent) right / 20px 100% no-repeat scroll padding-box,
+    var(--tbl-bg);
+  box-shadow: var(--shadow);
+}
 table.cmp { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--fs)); line-height: 1.85; }
 table.cmp th, table.cmp td { padding: 8px 12px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--border); }
 table.cmp th + th, table.cmp td + td { border-inline-start: 1px solid var(--border); }
@@ -345,7 +363,7 @@ table.cmp .badge { white-space: normal; }
 .verdict h3 { margin: 0 0 8px; color: var(--verdict-head); }
 .verdict a { color: var(--verdict-head); }
 .verdict strong { color: var(--verdict-head); }
-.verdict .tbl { background: transparent; border-color: rgba(246, 231, 168, 0.22); box-shadow: none; }
+.verdict .tbl { --tbl-bg: var(--verdict-bg); --tbl-edge: rgba(246, 231, 168, 0.32); border-color: rgba(246, 231, 168, 0.22); box-shadow: none; }
 .verdict table.cmp th { background: rgba(246, 231, 168, 0.10); color: var(--verdict-head); }
 .verdict table.cmp th, .verdict table.cmp td { border-color: rgba(246, 231, 168, 0.18); }
 .verdict .badge { color: var(--verdict-head); background: rgba(246, 231, 168, 0.12); }
@@ -381,8 +399,11 @@ ol.lessons > li::before {
 }
 
 /* ---------- footnotes: a number in the text opens its note below ---------- */
-sup.ref { font-size: calc(12px * var(--fs)); line-height: 0; margin-inline-start: 1px; }
+/* a run of numbers (١،٢،٣…) has no space to break at: one too long for its line breaks between the numbers,
+   never inside one */
+sup.ref { font-size: calc(12px * var(--fs)); line-height: 0; margin-inline-start: 1px; overflow-wrap: break-word; }
 sup.ref a {
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 800;
   color: var(--brand);

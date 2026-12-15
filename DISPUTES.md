@@ -99,7 +99,8 @@ and every claim has a folded note with links to its sources.
     - Qur'an verses in Amiri Quran, and Bible passages;
     - the two voices of a debate, the evaluation and the weak arguments, as cards with a coloured edge;
     - the status badges, which are green for confirmed, gold for possible, blue for unprovable and red for refuted;
-    - the comparison tables;
+    - the comparison tables. The script wraps each one in `div.tbl`, which is the box that scrolls sideways
+      on a phone (not the `div.wide` around it in a figure). A shadow marks a side with more columns past it;
     - the verdict, in the site's navy and gold;
     - the numbered lessons.
   - `disputes/assets/font-size.js` is the reader's text-size control in the top bar. It sets `--fs` on
@@ -108,6 +109,8 @@ and every claim has a folded note with links to its sources.
   - The script opens a note when its number in the text is clicked. «گەڕانەوە» returns to the place in the
     text, and one button opens or closes every note. Notes open for printing. Without JavaScript the numbers
     are still plain links to the notes.
+  - Several notes in one place are joined by «،» with no space, so the run normally stays on one line. One
+    that is too long for its line, as in some captions on a phone, breaks between the numbers (`sup.ref`).
 
 ## Figures and photos
 
