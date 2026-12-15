@@ -863,10 +863,14 @@
         return map;
       }
 
-      // Which rows are unfolded. Seeded once, on the first successful fetch, with the newest
-      // active campaign so the page still opens on the live request the way it did when that
-      // was the only campaign it showed; after that the reader's own taps are the only thing
-      // that changes it (a Realtime refetch must not snap their rows shut).
+      // The whole داواکارییەکان card folds under its heading, closed by default, same as the two
+      // cards below it.
+      let campaignsExpanded = false;
+
+      // Which rows are unfolded once the card itself is open. Seeded once, on the first
+      // successful fetch, with the newest active campaign so the card opens on the live request;
+      // after that the reader's own taps are the only thing that changes it (a Realtime refetch
+      // must not snap their rows shut).
       const expandedCampaigns = new Set();
       let expandedSeeded = false;
 
@@ -942,13 +946,29 @@
 
       function campaignsCard(campaigns, campaignDonations, expenses) {
         if (!campaigns.length) return '';
+
+        const header = `
+          <button type="button" class="collapsible-header" onclick="window.__toggleCampaigns()" aria-expanded="${campaignsExpanded}">
+            <h2>${QPI18n.t('donations.campaigns')}</h2>
+            <span class="chevron${campaignsExpanded ? ' open' : ''}">⌄</span>
+          </button>`;
+
+        if (!campaignsExpanded) {
+          return `<div class="card">${header}</div>`;
+        }
+
         const donationsByCampaign = groupByCampaign(campaignDonations);
         const expensesByCampaign = groupByCampaign(expenses.filter(e => e.campaign_id));
         const rows = campaigns
           .map(c => campaignRow(c, donationsByCampaign.get(c.id) || [], expensesByCampaign.get(c.id) || []))
           .join('');
-        return `<div class="card"><h2>${QPI18n.t('donations.campaigns')}</h2>${rows}</div>`;
+        return `<div class="card">${header}${rows}</div>`;
       }
+
+      window.__toggleCampaigns = function () {
+        campaignsExpanded = !campaignsExpanded;
+        renderDynamicFromCache();
+      };
 
       window.__toggleCampaign = function (id) {
         if (expandedCampaigns.has(id)) expandedCampaigns.delete(id);
@@ -1172,8 +1192,22 @@
         renderDynamicFromCache();
       };
 
+      // "خەرجییەکانی خەزێنە", closed by default like the cards in #content-dynamic.
+      let expensesExpanded = false;
+
       function expensesCard(expenses) {
         if (!expenses.length) return '';
+
+        const header = `
+          <button type="button" class="collapsible-header" onclick="window.__toggleExpenses()" aria-expanded="${expensesExpanded}">
+            <h2>${QPI18n.t('donations.expenses')}</h2>
+            <span class="chevron${expensesExpanded ? ' open' : ''}">⌄</span>
+          </button>`;
+
+        if (!expensesExpanded) {
+          return `<div class="card" id="expenses-card">${header}</div>`;
+        }
+
         const rows = expenses.map(e => `
           <div class="expense-row">
             <div class="top-line">
@@ -1182,8 +1216,16 @@
             </div>
             <div class="muted date">${formatDate(e.spent_at)}</div>
           </div>`).join('');
-        return `<div class="card"><h2>${QPI18n.t('donations.expenses')}</h2>${rows}</div>`;
+        return `<div class="card" id="expenses-card">${header}${rows}</div>`;
       }
+
+      // Replaces this one card instead of re-rendering #content, where the treasury card's logos
+      // would be torn down and flash (see the note on the two containers below).
+      window.__toggleExpenses = function () {
+        expensesExpanded = !expensesExpanded;
+        const card = document.getElementById('expenses-card');
+        if (card) card.outerHTML = expensesCard(lastExpenses);
+      };
 
       // ---- Full render ------------------------------------------------------------------------
 
@@ -1214,13 +1256,14 @@
       }
 
       // Two containers, two render functions: داواکارییەکان, بەخشینی خۆبەخشانە and هەموو
-      // بەخشەران are the only cards whose markup depends on UI-only state (expandedCampaigns,
-      // unlinkedExpanded/selectedMonth, donatorsExpanded), so they alone live in
-      // #content-dynamic and re-render on every toggle or month change. The rest — including
-      // the treasury card's FIB/Qi/Fastpay/AsiaPay logo <img> elements — sits in #content and is
-      // left alone unless the underlying data actually changed, so tapping a collapsible header
-      // no longer tears down and re-fetches those images (confirmed visible as a "reload" flash
-      // before this split).
+      // بەخشەران depend on UI-only state (campaignsExpanded/expandedCampaigns,
+      // unlinkedExpanded/selectedMonth, donatorsExpanded), so they live in #content-dynamic and
+      // re-render on every toggle or month change. The rest — including the treasury card's
+      // FIB/Qi/Fastpay/AsiaPay logo <img> elements — sits in #content and is left alone unless
+      // the underlying data actually changed, so tapping a collapsible header no longer tears
+      // down and re-fetches those images (confirmed visible as a "reload" flash before this
+      // split). خەرجییەکانی خەزێنە is in #content too, beside the treasury it belongs to; its
+      // own toggle swaps only its card.
       function renderStaticFromCache() {
         content.innerHTML = [
           treasuryCard(lastTreasury),
