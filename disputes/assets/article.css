@@ -400,7 +400,9 @@ ol.lessons > li::before {
 
 /* ---------- footnotes: a number in the text opens its note below ---------- */
 /* a run of numbers (١،٢،٣…) has no space to break at: one too long for its line breaks between the numbers,
-   never inside one */
+   never inside one. Isolated, so that the numbers run right to left like the text: otherwise the browser joins
+   them, and a number that ends the sentence before them, into one figure that runs left to right */
+sup.ref, sup.ref a { unicode-bidi: isolate; }
 sup.ref { font-size: calc(12px * var(--fs)); line-height: 0; margin-inline-start: 1px; overflow-wrap: break-word; }
 sup.ref a {
   white-space: nowrap;
