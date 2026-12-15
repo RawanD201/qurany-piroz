@@ -35,7 +35,7 @@ and every claim has a folded note with links to its sources.
 | 26 | `/disputes/christmas/` | Christmas: history, benefits and harms, Christian and Muslim views |
 | 27 | `/disputes/adam-eve/` | Adam and Eve: what the nakedness and the forbidden tree signify, and the lessons of the story of Adam and Iblīs |
 | 28 | `/disputes/quran-challenge/` | What does the Qur'an challenge people to do? |
-| 29 | `/disputes/adam-names/` | Which names did God teach Adam (2:31)? |
+| 29 | `/disputes/adam-names/` | Which names did God teach Adam (2:31), and why do they matter? |
 | 30 | `/disputes/harut-marut/` | Who are Hārūt and Mārūt (2:102)? |
 | 31 | `/disputes/magic/` | What is magic (siḥr), what does science say, is it real, and who is behind it? |
 | 32 | `/disputes/naskh/` | What are abrogation (naskh) and substitution of verses, and are they in the Qur'an? |
@@ -51,6 +51,11 @@ and every claim has a folded note with links to its sources.
 | 42 | `/disputes/dinosaurs/` | Does the Qur'an mention dinosaurs? |
 | 43 | `/disputes/haman-tower/` | Who was Hāmān, and the tower of burnt clay Pharaoh ordered him to build (28:38, 40:36–37) |
 | 44 | `/disputes/harut-marut-outside/` | Who were Hārūt and Mārūt outside Islam, and how are they described? (2:102; follows article 30) |
+| 45 | `/disputes/azar-terah/` | Why is Abraham's father Terah in the Torah and Āzar in the Qur'an (6:74)? |
+| 46 | `/disputes/samiri/` | Who is the Qur'an's Sāmirī, and why did he lead the Israelites to worship the calf (20:83–98)? |
+| 47 | `/disputes/white-hand-staff/` | What does Moses' white hand signify, and why did his staff become a snake rather than anything else? |
+| 48 | `/disputes/israel-name/` | The real meaning of the word «Israel» |
+| 49 | `/disputes/middle-nation/` | Why does «وكذلك جعلناكم أمة وسطا» (2:143) stand in the middle of al-Baqara, and what does that matter? |
 
 ## Source and build
 
