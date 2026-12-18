@@ -6,7 +6,7 @@
 // spell surat names out themselves.
 //
 // The links are the app's own deep links (see DEEPLINKS.md at the repository root):
-// https://www.qurany-piroz.com/ayat/<surat>/<ayat> opens the verse in the installed app, or, where
+// https://www.qurany-piroz.com/ayat/<surat>-<ayat> opens the verse in the installed app, or, where
 // the app does not take the link, a page that names the verse and offers to open it in the app or
 // download it.
 
@@ -148,12 +148,12 @@ export function quranReference(surat: number, verses: string, locale: Locale = g
 
 /** The app's deep link to a verse (the first one, for a range). */
 export function ayatUrl(surat: number, verses: string): string {
-  return `https://www.qurany-piroz.com/ayat/${surat}/${parseInt(verses, 10)}`;
+  return `https://www.qurany-piroz.com/ayat/${surat}-${parseInt(verses, 10)}`;
 }
 
 const APP_PACKAGE = 'com.alandkawaali.qurani_piroz_partuki_xwda';
 const APP_SCHEME = 'quranipiroz';
-const AYAT_LINK = /^https:\/\/www\.qurany-piroz\.com\/(ayat\/\d+\/\d+)$/;
+const AYAT_LINK = /^https:\/\/www\.qurany-piroz\.com\/ayat\/(\d+)-(\d+)$/;
 
 /**
  * Where a link to a verse should point on this device. The explorer is on the same site as the
@@ -162,11 +162,14 @@ const AYAT_LINK = /^https:\/\/www\.qurany-piroz\.com\/(ayat\/\d+\/\d+)$/;
  * link's page when the app is not installed, as the site's own pages do (open-in-app.js). Elsewhere
  * the deep link is used as it is: its page offers to open the verse in the app. (On iOS a direct
  * attempt would put up an error when the app is missing, so it is left to that page's button.)
+ *
+ * The verse goes to the app as quranipiroz://ayat/<surat>/<ayat>, with a slash, the shape every
+ * released version of the app reads; only versions from December 2026 on also read <surat>-<ayat>.
  */
 export function appHref(url: string, android: boolean): string {
   const match = AYAT_LINK.exec(url);
   if (!android || !match) return url;
-  return `intent://${match[1]}#Intent;scheme=${APP_SCHEME};package=${APP_PACKAGE};S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  return `intent://ayat/${match[1]}/${match[2]}#Intent;scheme=${APP_SCHEME};package=${APP_PACKAGE};S.browser_fallback_url=${encodeURIComponent(url)};end`;
 }
 
 /**

@@ -1,5 +1,5 @@
 // Surat number -> [Arabic name, Kurdish (Sorani) name, verse count].
-// Generated from the app's own Quran.db so the /ayat/<surat>/<ayat> landing page can name
+// Generated from the app's own Quran.db so the /ayat/<surat>-<ayat> landing page can name
 // the passage a link points at, and reject a reference that does not exist, without shipping
 // the whole Quran to the website. Regenerate with:
 //   sqlite3 -json Quran.db "SELECT CAST(suratNum AS INTEGER) n, arSuratName ar, soraniSuratName ku, totalVerseNum t FROM Surats ORDER BY n;"

@@ -41,23 +41,50 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-/** Converts the path-to-regexp subset used in vercel.json into a RegExp. */
+/**
+ * Converts the path-to-regexp subset used in vercel.json into a RegExp: `(.*)`, `/:name`,
+ * `/:name*`, and a parameter with its own pattern, `:name(\\d+)`, with or without a slash before
+ * it. Parameters become named groups, so a redirect's destination can use them (`/ayat/:surat-:ayat`).
+ */
 function pattern(source) {
   let re = '';
   for (let i = 0; i < source.length; ) {
     if (source.startsWith('(.*)', i)) {
       re += '(.*)';
       i += 4;
-    } else if (source[i] === '/' && source[i + 1] === ':') {
-      const match = /^\/:([A-Za-z_]+)(\*)?/.exec(source.slice(i));
-      re += match[2] ? '(?:/(.*))?' : '/([^/]+)';
-      i += match[0].length;
-    } else {
-      re += source[i].replace(/[.+?^${}|[\]\\()*]/g, '\\$&');
-      i += 1;
+      continue;
     }
+    const param = /^(\/?):([A-Za-z_]\w*)(\*)?/.exec(source.slice(i));
+    if (param) {
+      const [whole, slash, name, star] = param;
+      i += whole.length;
+      if (source[i] === '(') {
+        let depth = 0;
+        let j = i;
+        do {
+          if (source[j] === '\\') j += 1;
+          else if (source[j] === '(') depth += 1;
+          else if (source[j] === ')') depth -= 1;
+          j += 1;
+        } while (depth > 0 && j < source.length);
+        re += `${slash}(?<${name}>${source.slice(i + 1, j - 1)})`;
+        i = j;
+      } else if (star) {
+        re += slash ? `(?:/(?<${name}>.*))?` : `(?<${name}>.*)`;
+      } else {
+        re += `${slash}(?<${name}>[^/]+)`;
+      }
+      continue;
+    }
+    re += source[i].replace(/[.+?^${}|[\]\\()*]/g, '\\$&');
+    i += 1;
   }
   return new RegExp(`^${re}$`);
+}
+
+/** A redirect's destination with the source's parameters filled in. */
+function fill(destination, match) {
+  return destination.replace(/:([A-Za-z_]\w*)/g, (whole, name) => match.groups?.[name] ?? whole);
 }
 
 const redirects = (config.redirects || []).map((r) => ({ ...r, re: pattern(r.source) }));
@@ -91,8 +118,9 @@ createServer((req, res) => {
   }
 
   for (const r of redirects) {
-    if (r.re.test(pathname)) {
-      res.writeHead(r.permanent ? 308 : 307, { Location: r.destination });
+    const match = r.re.exec(pathname);
+    if (match) {
+      res.writeHead(r.permanent ? 308 : 307, { Location: fill(r.destination, match) });
       res.end();
       return;
     }

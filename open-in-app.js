@@ -30,7 +30,7 @@
   var isAndroid = QPPlatform.isAndroid;
   var isIOS = QPPlatform.isIOS;
 
-  // The path is the whole payload — /ayat/2/255, /quiz/K7F2 — so a link survives being
+  // The path is the whole payload — /ayat/2-255, /quiz/K7F2 — so a link survives being
   // copied, pasted and re-shared without a query string anything might strip.
   function pathSegments() {
     return window.location.pathname.split('/').filter(function (part) {

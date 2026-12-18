@@ -5,7 +5,9 @@
     { "source": "/haram-src", "destination": "/haram", "permanent": false },
     { "source": "/haram-src/:path*", "destination": "/haram", "permanent": false },
     { "source": "/demo", "destination": "/", "permanent": false },
-    { "source": "/demo/:path*", "destination": "/", "permanent": false }
+    { "source": "/demo/:path*", "destination": "/", "permanent": false },
+    { "source": "/ayat/:surat(\\d+)/:ayat(\\d+)", "destination": "/ayat/:surat-:ayat", "permanent": true },
+    { "source": "/ayat/:surat(\\d+):colon(:|%3[Aa]):ayat(\\d+)", "destination": "/ayat/:surat-:ayat", "permanent": true }
   ],
   "rewrites": [
     { "source": "/ayat/:path*", "destination": "/ayat" },

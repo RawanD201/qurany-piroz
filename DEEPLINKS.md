@@ -6,8 +6,28 @@ app** instead of on this website's front page. Two link shapes exist, and both a
 
 | Link | Opens |
 | --- | --- |
-| `https://www.qurany-piroz.com/ayat/<surat>/<ayat>` | that verse, in the Quran tab |
+| `https://www.qurany-piroz.com/ayat/<surat>-<ayat>` | that verse, in the Quran tab |
 | `https://www.qurany-piroz.com/quiz/<CODE>` | the online-quiz lobby for that invite code, already joined |
+
+## Old verse links
+
+Until December 2026 a verse link was `/ayat/<surat>/<ayat>` (`/ayat/2/255`), and people also
+write `/ayat/2:255` by hand. The separator is now `-` (`/ayat/2-255`): a dash reaches the other
+end exactly as written, where a colon is percent-encoded by some apps and a slash splits one
+reference into two path segments. Links in both old shapes are still out there, so:
+
+- **The website** 308-redirects `/ayat/2/255`, `/ayat/2:255` and `/ayat/2%3A255` to
+  `/ayat/2-255` (the `redirects` in `vercel.json`). `ayat.html` reads all three shapes as well,
+  for anything the redirects miss (a trailing slash, say), and replaces the address with the
+  new shape.
+- **Both apps** still parse all three shapes. A tapped link goes straight to the app through the
+  association files without loading the website, so the redirect never sees it.
+- **The `quranipiroz://` button** on the verse page still sends `quranipiroz://ayat/2/255`, with a
+  slash: every released version of both apps reads that shape, and nobody ever sees this URL.
+
+App versions released before the change (Play 2.0.14, App Store 3.3.6 and older) only read the
+slash shape. Given a `2-255` link they still open, because `/ayat/*` is claimed as before, but
+they stay on the screen they were on instead of going to the verse.
 
 **Always `www`, never the bare apex.** Vercel serves this site on `www.qurany-piroz.com` and
 308-redirects `qurany-piroz.com` to it. Neither iOS nor Android follows a redirect when it
@@ -24,7 +44,7 @@ with no code change.
 ayat.html  quiz.html                     the pages a link falls back to
 deeplink.css  open-in-app.js  surats.js  shared by those two pages
 i18n.js                                  six languages, shared by every page
-vercel.json                              /ayat/* and /quiz/* rewrites + JSON content types
+vercel.json                              /ayat/* and /quiz/* rewrites, old verse-link redirects, JSON content types
 ```
 
 The two HTML pages are only ever seen when the app did **not** take the link: no app
@@ -91,11 +111,13 @@ app" button still gets the reader in, it just costs them one extra tap.
 ```
 curl -sI https://www.qurany-piroz.com/.well-known/apple-app-site-association   # 200, application/json, no redirect
 curl -s  https://www.qurany-piroz.com/.well-known/assetlinks.json | python3 -m json.tool
-curl -sI https://www.qurany-piroz.com/ayat/2/255                              # 200 text/html
+curl -sI https://www.qurany-piroz.com/ayat/2-255                              # 200 text/html
+curl -sI https://www.qurany-piroz.com/ayat/2/255                              # 308 → /ayat/2-255
+curl -sI https://www.qurany-piroz.com/ayat/2:255                              # 308 → /ayat/2-255
 curl -sI https://www.qurany-piroz.com/quiz/K7F2                               # 200 text/html
 ```
 
-A 404 on the last two means the `rewrites` in `vercel.json` are not resolving. Note their
+A 404 on `/ayat/2-255` or `/quiz/K7F2` means the `rewrites` in `vercel.json` are not resolving. Note their
 destinations are `/ayat` and `/quiz`, **not** `/ayat.html` and `/quiz.html`: with
 `cleanUrls: true` Vercel registers every page at its extensionless path, so an `.html`
 destination points at a route that no longer exists and returns Vercel's own 404 page.

@@ -365,7 +365,7 @@
     var li = lang === 'en' ? 0 : (lang === 'ar' ? 1 : 2);
     if (ref[0] === 'Q') {
       var s = ref[1], v = ref[2], first = String(v).split('–')[0];
-      var href = '/ayat/' + s + '/' + first;
+      var href = '/ayat/' + s + '-' + first;
       if (li === 0) return { text: 'Quran ' + s + ':' + v, href: href };
       return { text: (li === 1 ? 'سورة ' + SURAH[s][0] : 'سورەتی ' + SURAH[s][1]) + ': ' + arDigits(v), href: href };
     }

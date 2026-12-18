@@ -621,7 +621,7 @@ are walkable.
 Quran references are written the way the Qurany Piroz app writes them, the surat's name, its
 number, then the verse, in the visitor's language: "Al-Baqarah (2): 125", "مانگاکە (2): 125". They
 link to the verse **in the app**, through the app's own deep link
-`https://www.qurany-piroz.com/ayat/<surat>/<ayat>` (see [`DEEPLINKS.md`](DEEPLINKS.md)), never to
+`https://www.qurany-piroz.com/ayat/<surat>-<ayat>` (see [`DEEPLINKS.md`](DEEPLINKS.md)), never to
 another Quran site. Where the app is installed and verified the link opens the verse in it;
 elsewhere it opens the site's page for the verse, which offers to open it in the app or download
 it. On Android the link hands the verse to the app directly (an `intent://` link with that page as

@@ -35,15 +35,15 @@ describe('Quran references', () => {
   });
 
   it('link to the verse in the Qurany Piroz app, never to another site', () => {
-    expect(ayatUrl(3, '96–97')).toBe('https://www.qurany-piroz.com/ayat/3/96');
+    expect(ayatUrl(3, '96–97')).toBe('https://www.qurany-piroz.com/ayat/3-96');
     for (const [id, source] of Object.entries(SOURCES)) {
-      if (id.startsWith('quran-')) expect(source.url).toMatch(/^https:\/\/www\.qurany-piroz\.com\/ayat\/\d+\/\d+$/);
+      if (id.startsWith('quran-')) expect(source.url).toMatch(/^https:\/\/www\.qurany-piroz\.com\/ayat\/\d+-\d+$/);
       expect(source.url).not.toContain('quran.com');
     }
     const url = ayatUrl(2, '125');
     expect(appHref(url, false)).toBe(url);
     expect(appHref(url, true)).toBe(
-      'intent://ayat/2/125#Intent;scheme=quranipiroz;package=com.alandkawaali.qurani_piroz_partuki_xwda;S.browser_fallback_url=https%3A%2F%2Fwww.qurany-piroz.com%2Fayat%2F2%2F125;end'
+      'intent://ayat/2/125#Intent;scheme=quranipiroz;package=com.alandkawaali.qurani_piroz_partuki_xwda;S.browser_fallback_url=https%3A%2F%2Fwww.qurany-piroz.com%2Fayat%2F2-125;end'
     );
     expect(appHref('https://sunnah.com/muslim:1218a', true)).toBe('https://sunnah.com/muslim:1218a');
   });

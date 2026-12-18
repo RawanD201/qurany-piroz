@@ -65,13 +65,24 @@
       (function () {
         QPDeepLink.init();
 
-        // /ayat/<surat>/<ayat>
+        // /ayat/<surat>-<ayat>, as in /ayat/2-255.
+        //
+        // The two shapes it replaced, /ayat/2/255 (what the apps shared until December 2026) and
+        // /ayat/2:255, are redirected here by vercel.json before this page loads. They are read
+        // here as well, so a link the redirect does not catch (a trailing slash, say) still
+        // names its verse, and the address bar is then changed to the new shape.
         var segments = QPDeepLink.pathSegments();
-        var suratNum = parseInt(segments[1], 10);
-        var ayatNum = parseInt(segments[2], 10);
+        var joined = /^(\d+)[-:](\d+)$/.exec(segments[1] || '');
+        var suratNum = parseInt(joined ? joined[1] : segments[1], 10);
+        var ayatNum = parseInt(joined ? joined[2] : segments[2], 10);
 
         var surat = window.QP_SURATS[suratNum];
         var valid = !(!surat || !ayatNum || ayatNum < 1 || ayatNum > surat[2]);
+
+        var canonicalPath = '/ayat/' + suratNum + '-' + ayatNum;
+        if (valid && window.location.pathname !== canonicalPath && window.history.replaceState) {
+          window.history.replaceState(null, '', canonicalPath + window.location.search + window.location.hash);
+        }
 
         // Everything below is written from the surat table rather than from the markup, so it
         // has to be redrawn itself when the reader switches language — the data-i18n pass that
@@ -105,6 +116,9 @@
         render();
         QPI18n.onChange(render);
 
+        // Still the slash shape here, on purpose: every released version of both apps reads
+        // quranipiroz://ayat/2/255, while only versions from December 2026 on read 2-255. This
+        // URL is never shown to anyone, so it has no reason to change.
         if (valid) QPDeepLink.wireOpenButton('quranipiroz://ayat/' + suratNum + '/' + ayatNum);
       })();
     </script>
