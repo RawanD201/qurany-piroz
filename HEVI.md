@@ -36,6 +36,14 @@ The dictionary is written letter by letter, so this section grows with it. The b
   the letter, and a roots dropdown opens the article of the root picked: it lists the chosen letter's
   roots, or every root under its letter. Where the arrow keys or typing change a closed dropdown at
   once (Windows, Firefox), the roots dropdown waits for Enter instead of leaving the page.
+- **Introductory topics:** above the index of roots, «سەرەتایەک بۆ ڕیشەناسی» holds five small folded
+  sections (`<details>`), written by hand in `hevi/index.html`: «ڕیشەناسی چییە؟» (`#etymology`),
+  «گرنگیی ڕیشەناسی» (`#importance`), «مێژووی ڕیشەناسی» (`#history`), «زمانە سامییەکان» (`#semitic`)
+  and «مێژوو و بنەچەی زمانی عەرەبی» (`#arabic`). They follow the disputes' adversarial method: the
+  strongest case of each side, then each claim with a verdict badge in the disputes' colours
+  (سەلمێنراوە، ئەگەری هەیە، ناسەلمێنرێت، ڕەتکراوەتەوە), then the sources. An address with one of those
+  ids (`/hevi/#semitic`) opens that topic and does not bring back the session's last search. The topics
+  hide while a search or a letter is shown.
 - **Articles opened from the search** get the query (`/hevi/ذكر/?q=نێر`): `hevi/assets/article.js`
   marks the words in the article, shows the first, and a small bar steps through the rest.
   `hevi/assets/article.css` is the articles' shared style.
