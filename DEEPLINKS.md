@@ -17,9 +17,11 @@ end exactly as written, where a colon is percent-encoded by some apps and a slas
 reference into two path segments. Links in both old shapes are still out there, so:
 
 - **The website** 308-redirects `/ayat/2/255`, `/ayat/2:255` and `/ayat/2%3A255` to
-  `/ayat/2-255` (the `redirects` in `vercel.json`). `ayat.html` reads all three shapes as well,
-  for anything the redirects miss (a trailing slash, say), and replaces the address with the
-  new shape.
+  `/ayat/2-255` (the `redirects` in `vercel.json`), keeping any query string. `ayat.html` reads
+  all three shapes as well, for anything that reaches it without those redirects, and replaces
+  the address with the new shape. A trailing slash (`/ayat/2-255/`, `/quiz/K7F2/`) is a 404 on
+  Vercel, as it always was; the apps never build one. `haram-src/scripts/serve-site.mjs` is
+  looser here and serves those paths, so check trailing slashes against the live site.
 - **Both apps** still parse all three shapes. A tapped link goes straight to the app through the
   association files without loading the website, so the redirect never sees it.
 - **The `quranipiroz://` button** on the verse page still sends `quranipiroz://ayat/2/255`, with a

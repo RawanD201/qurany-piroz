@@ -69,8 +69,10 @@
         //
         // The two shapes it replaced, /ayat/2/255 (what the apps shared until December 2026) and
         // /ayat/2:255, are redirected here by vercel.json before this page loads. They are read
-        // here as well, so a link the redirect does not catch (a trailing slash, say) still
-        // names its verse, and the address bar is then changed to the new shape.
+        // here as well, for anything that reaches this page without those redirects (an extra
+        // path segment after the verse, or a server that ignores vercel.json), and the address
+        // bar is then changed to the new shape. A trailing slash never gets this far: Vercel
+        // answers /ayat/2-255/ with a 404, as it does /quiz/K7F2/.
         var segments = QPDeepLink.pathSegments();
         var joined = /^(\d+)[-:](\d+)$/.exec(segments[1] || '');
         var suratNum = parseInt(joined ? joined[1] : segments[1], 10);
