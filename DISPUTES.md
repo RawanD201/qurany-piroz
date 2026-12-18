@@ -56,6 +56,8 @@ and every claim has a folded note with links to its sources.
 | 47 | `/disputes/white-hand-staff/` | What does Moses' white hand signify, and why did his staff become a snake rather than anything else? |
 | 48 | `/disputes/israel-name/` | The real meaning of the word «Israel» |
 | 49 | `/disputes/middle-nation/` | Why does «وكذلك جعلناكم أمة وسطا» (2:143) stand in the middle of al-Baqara, and what does that matter? |
+| 50 | `/disputes/jonah-gourd/` | Why is the gourd mentioned in the story of Jonah (in Jewish and Islamic sources), and what role does it play? |
+| 51 | `/disputes/jonah-hundred-thousand/` | Why does the story of Jonah name a city of a hundred thousand, and what is the significance of that number? |
 
 ## Source and build
 
@@ -131,9 +133,10 @@ and every claim has a folded note with links to its sources.
   to `disputes/img/` and stops if a page names a photo that is not there. Each photo figure has Kurdish
   alt text, `width`/`height`, `loading="lazy"`, and a credit line (`span.credit`: creator, licence,
   link to the Commons page). Portrait pages carry `class="tall"` so they stay narrow.
-  The 29 photos below were downloaded from Wikimedia Commons in December 2026, with the site owner's
-  approval: one for each of pages 1–11 and 13–26, and four for page 27. A pick for page 12 (an
-  inheritance-arithmetic manuscript) was dropped because the file shows only the book's cover.
+  The 36 photos below were downloaded from Wikimedia Commons in December 2026, with the site owner's
+  approval: one for each of pages 1–11 and 13–26, four for page 27, four for page 50 and three for
+  page 51. Pages 28–49 use diagrams only. A pick for page 12 (an inheritance-arithmetic manuscript)
+  was dropped because the file shows only the book's cover.
 
 | # | File | Commons file | Creator | Licence | Changes |
 |---|------|--------------|---------|---------|---------|
@@ -166,6 +169,13 @@ and every claim has a folded note with links to its sources.
 | 27 | `27-leningrad-genesis-2-3.jpg` | [Leningrad Codex Folio 002b.jpg](https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_002b.jpg) | Shmuel ben Ya'akov (scribe, 1008/9 CE) | Public domain | Scaled to 760 × 826 |
 | 27 | `27-gilgamesh-tablet-xi.jpg` | [British Museum Flood Tablet.jpg](https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet.jpg) | Unknown Assyrian scribe (7th century BC); British Museum | CC0 | Scaled to 760 × 860 |
 | 27 | `27-adams-peak.jpg` | [Sri Pada -Adam's Peak.jpg](https://commons.wikimedia.org/wiki/File:Sri_Pada_-Adam%27s_Peak.jpg) | Nisal Senanayaka | CC BY-SA 4.0 | Cropped to a wide strip and scaled to 1101 × 448; the credit line says "cropped" |
+| 50 | `50-jonah-jami-al-tawarikh.jpg` | ["Jonah and the Whale", Folio from a Jami al-Tavarikh (Compendium of Chronicles) MET DP245132.jpg](https://commons.wikimedia.org/wiki/File:%22Jonah_and_the_Whale%22,_Folio_from_a_Jami_al-Tavarikh_(Compendium_of_Chronicles)_MET_DP245132.jpg) | Unknown painter (Iran, c. 1400); The Metropolitan Museum of Art | CC0 | Cropped to the painting and scaled to 1000 × 682; the credit line says "cropped" |
+| 50 | `50-ricinus-communis.jpg` | [Ricinus March 2010-1.jpg](https://commons.wikimedia.org/wiki/File:Ricinus_March_2010-1.jpg) | Alvesgaspar | CC BY-SA 3.0 | Scaled to 760 × 999, JPEG quality 82 |
+| 50 | `50-calabash-trellis.jpg` | [Calabash Trellis.jpg](https://commons.wikimedia.org/wiki/File:Calabash_Trellis.jpg) | おむこさん志望 | CC BY 2.5 | Scaled to 1000 × 750, JPEG quality 82 |
+| 50 | `50-jonah-marble-cleveland.jpg` | [Jonah Under the Gourd Vine, 280-290 CE, marble, late Roman, Asia Minor, Cleveland Museum of Art.JPG](https://commons.wikimedia.org/wiki/File:Jonah_Under_the_Gourd_Vine,_280-290_CE,_marble,_late_Roman,_Asia_Minor,_Cleveland_Museum_of_Art.JPG) | Unknown Roman sculptor; photograph by Wmpearl | CC0 | Scaled to 1000 × 741, JPEG quality 82 |
+| 51 | `51-nineveh-walls-plan.jpg` | [Nineveh map city walls & gates.JPG](https://commons.wikimedia.org/wiki/File:Nineveh_map_city_walls_%26_gates.JPG) | Fredarch | CC BY-SA 3.0 | Scaled to 714 × 1023, JPEG quality 82 |
+| 51 | `51-mashki-gate.jpg` | [Mashki gate 2.jpg](https://commons.wikimedia.org/wiki/File:Mashki_gate_2.jpg) | Mohamed albaroodi91 | CC BY-SA 4.0 | Scaled to 1000 × 533, JPEG quality 82 |
+| 51 | `51-nebi-yunus-1932.jpg` | [Neby Yunis near Nineveh LOC matpc.13210.jpg](https://commons.wikimedia.org/wiki/File:Neby_Yunis_near_Nineveh_LOC_matpc.13210.jpg) | Matson Photo Service; Library of Congress | Public domain | Border cropped, scaled to 1000 × 742; the credit line says "cropped" |
 
 
 ## Style
