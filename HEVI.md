@@ -32,6 +32,10 @@ The dictionary is written letter by letter, so this section grows with it. The b
   narrowed to roots and Qur'anic words, meanings and headings, or the article text, and to one letter;
   `"…"` or «…» searches a phrase. The query is kept in the URL (`?q=…&s=…&l=…`) and for the session.
   `/hevi/?l=ذ` with no query lists one letter's roots (the articles' breadcrumb uses it).
+- **Dropdowns:** beside the search scopes, a letter dropdown (each letter with its count of roots) sets
+  the letter, and a roots dropdown opens the article of the root picked: it lists the chosen letter's
+  roots, or every root under its letter. Where the arrow keys or typing change a closed dropdown at
+  once (Windows, Firefox), the roots dropdown waits for Enter instead of leaving the page.
 - **Articles opened from the search** get the query (`/hevi/ذكر/?q=نێر`): `hevi/assets/article.js`
   marks the words in the article, shows the first, and a small bar steps through the rest.
   `hevi/assets/article.css` is the articles' shared style.

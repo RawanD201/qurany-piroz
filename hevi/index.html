@@ -183,7 +183,7 @@
       .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
       @media (max-width: 719px) { body.has-q .tips { display: none; } }
       .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
-      .seg button, .chips button {
+      .seg button {
         border: 0;
         background: transparent;
         color: var(--muted);
@@ -195,9 +195,44 @@
         cursor: pointer;
       }
       .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
-      .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-      .chips button { border: 1px solid var(--border); background: var(--surface); min-width: 38px; font-size: 16px; padding: 2px 10px; }
-      .chips button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+
+      /* the two dropdowns: a letter, which narrows the search and the index, and a root, which opens its article */
+      .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+      .pick { position: relative; display: inline-flex; max-width: 100%; }
+      .pick::after {
+        content: "";
+        position: absolute;
+        inset-inline-end: 14px;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        border: solid var(--muted);
+        border-width: 0 2px 2px 0;
+        transform: translateY(-70%) rotate(45deg);
+        pointer-events: none;
+      }
+      .pick select {
+        appearance: none;
+        -webkit-appearance: none;
+        color-scheme: light dark;
+        max-width: 100%;
+        min-height: 38px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 3px 14px;
+        padding-inline-end: 36px;
+        cursor: pointer;
+      }
+      .pick select:hover { border-color: var(--brand); }
+      .pick select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+      .pick select.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+      .pick:has(select.on)::after { border-color: var(--brand); }
+      .pick option, .pick optgroup { background: var(--surface); color: var(--text); }
       .tips { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
       .tips code { font-family: inherit; background: var(--brand-soft); color: var(--brand); padding: 0 6px; border-radius: 6px; }
 
@@ -245,7 +280,7 @@
 
       /* ---------- the index of roots ---------- */
       h2 { font-size: 20px; margin: 30px 2px 12px; }
-      .letter { margin-top: 14px; }
+      .letter { margin-top: 14px; scroll-margin-top: 96px; } /* clear of the pinned search box */
       .letter h3 { margin: 0 2px 6px; font-size: 16px; color: var(--muted); font-weight: 600; }
       .letter h3 b { color: var(--brand); font-size: 22px; }
       .roots { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -306,7 +341,10 @@
             <button type="button" data-s="meaning" aria-pressed="false">واتا و سەردێڕەکان</button>
             <button type="button" data-s="text" aria-pressed="false">دەقی وتارەکان</button>
           </div>
-          <div class="chips" id="letters" role="group" aria-label="پیت"></div>
+          <div class="picks">
+            <span class="pick"><select id="letter" aria-label="پیت" autocomplete="off"><option value="">هەموو پیتەکان</option></select></span>
+            <span class="pick"><select id="root" aria-label="بچۆ بۆ ڕیشەیەک" autocomplete="off"><option value="">ڕیشەیەک هەڵبژێرە…</option></select></span>
+          </div>
         </div>
         <p class="tips">بۆ نموونە: <code>كتب</code> · <code>الرحمن</code> · <code>باوک</code> · <code>ئیبن فارس</code> · <code>father</code> · <code>בְּרָכָה</code> — بۆ ڕستەی تەواو لە نێوان <code>"…"</code> بینووسە. بزوێن و هەمزە و جیاوازیی «ی/ي» و «ک/ك» گرنگ نین.</p>
 
@@ -369,7 +407,7 @@
       }
 
       // ---------- state ----------
-      var data = null, roots = [], texts = {}, textLoading = null, textReady = false;
+      var data = null, roots = [], byL = {}, rootsFor = null, texts = {}, textLoading = null, textReady = false;
       var state = { q: '', s: 'all', l: '' };
       var shown = 30, lastHits = [];
       var $ = function (id) { return document.getElementById(id); };
@@ -425,19 +463,13 @@
         $('progress').textContent = 'فەرهەنگەکە بەردەوامە: ئێستا ' + kd(m.roots) + ' ڕیشەی ' + kd(m.letters.length) +
           ' پیتی یەکەمی تێدایە و ڕیشەکانی تر لە داهاتوودا زیاد دەکرێن. دوایین نوێکردنەوە: ' + kd(m.generated) + '.';
 
-        var chips = $('letters');
-        [''].concat(m.letters).forEach(function (l) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.dataset.l = l;
-          b.textContent = l || 'هەموو پیتەکان';
-          b.setAttribute('aria-pressed', String(l === state.l));
-          if (!l) b.style.fontSize = '14px';
-          chips.appendChild(b);
+        roots.forEach(function (r) { (byL[r.x.l] = byL[r.x.l] || []).push(r.x); });
+
+        var letterSel = $('letter');
+        m.letters.forEach(function (l) {
+          letterSel.appendChild(new Option('پیتی ' + l + ' · ' + kd(byL[l].length) + ' ڕیشە', l));
         });
 
-        var byL = {};
-        roots.forEach(function (r) { (byL[r.x.l] = byL[r.x.l] || []).push(r.x); });
         m.letters.forEach(function (l) {
           var sec = document.createElement('section');
           sec.className = 'letter';
@@ -458,6 +490,28 @@
           sec.append(h, box);
           $('index').appendChild(sec);
         });
+      }
+
+      // The roots dropdown lists the picked letter's roots, or every root under its letter.
+      function fillRoots() {
+        var sel = $('root');
+        sel.textContent = '';
+        sel.appendChild(new Option('ڕیشەیەک هەڵبژێرە…', ''));
+        (state.l ? [state.l] : data.meta.letters).forEach(function (l) {
+          var parent = sel;
+          if (!state.l) {
+            parent = document.createElement('optgroup');
+            parent.label = 'پیتی ' + l;
+            sel.appendChild(parent);
+          }
+          byL[l].forEach(function (x) {
+            var o = new Option(x.r, x.r);
+            o.lang = 'ar';
+            parent.appendChild(o);
+          });
+        });
+        sel.value = '';
+        rootsFor = state.l;
       }
 
       // Each root's article; opened from a search, it is given the query so it can mark the words.
@@ -716,7 +770,9 @@
         $('clear').hidden = !state.q;
         document.body.classList.toggle('has-q', !!state.q);
         document.querySelectorAll('#scope button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === state.s)); });
-        document.querySelectorAll('#letters button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === state.l)); });
+        $('letter').value = state.l;
+        $('letter').classList.toggle('on', !!state.l);
+        if (data && rootsFor !== state.l) fillRoots();
       }
 
       // ---------- events ----------
@@ -730,15 +786,26 @@
         var b = e.target.closest('button'); if (!b) return;
         state.s = b.dataset.s; syncControls(); save(); run();
       });
-      $('letters').addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return;
-        state.l = b.dataset.l; syncControls(); save();
+      $('letter').addEventListener('change', function () {
+        state.l = this.value; syncControls(); save(); run();
+        // with nothing typed, the index now shows that letter only: bring it up if it is below the screen
         if (!state.q && state.l) {
-          var sec = [].find.call(document.querySelectorAll('.letter'), function (s) { return s.querySelector('b').textContent === state.l; });
-          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var sec = [].find.call(document.querySelectorAll('.letter'), function (s) { return !s.hidden; });
+          if (sec && sec.getBoundingClientRect().top > innerHeight - 120) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        run();
       });
+
+      // Picking a root opens its article. Where the arrow keys or typing change a closed dropdown at once
+      // (Windows, Firefox), that change does not leave the page: Enter does.
+      var rootSel = $('root'), navKeyAt = 0;
+      function openRoot() { if (rootSel.value) location.href = rootHref({ r: rootSel.value }); }
+      rootSel.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { if (rootSel.value) { e.preventDefault(); openRoot(); } return; }
+        if ((/^(Arrow|Page|Home$|End$)/.test(e.key) && !e.altKey) || (e.key.length === 1 && e.key !== ' ')) navKeyAt = Date.now();
+      });
+      rootSel.addEventListener('change', function () { if (Date.now() - navKeyAt > 300) openRoot(); });
+      // coming back to this page, the dropdown asks again instead of showing the root just opened
+      addEventListener('pageshow', function () { rootSel.value = ''; });
       $('more').addEventListener('click', function () { shown += 30; renderHits(); });
       document.addEventListener('keydown', function (e) {
         if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); qEl.select(); }
