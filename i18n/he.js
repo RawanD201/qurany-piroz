@@ -62,7 +62,7 @@ QPI18n.register('he', {
   "donations.pageTitle": "תרומות — קוראני פירוז",
   "donations.metaDescription": "מדור התרומות של האפליקציה \"קוראני פירוז — ספרו של אללה\": הקופה, הקמפיינים הפעילים, התורמים וההוצאות — בזמן אמת, ומתעדכן אוטומטית.",
   "donations.logoAlt": "הלוגו של קוראני פירוז",
-  "donations.back": "חזרה ›",
+  "donations.back": "‹ חזרה",
   "donations.heading": "תרומות",
   "donations.loading": "טוען…",
   "donations.currency": "IQD",

@@ -52,7 +52,7 @@ QPI18n.register('syr', {
   "donations.pageTitle": "ܡܘܗܒ̈ܬܐ — ܩܘܪܐܢܝ ܦܝܪܘܙ",
   "donations.metaDescription": "ܡܢܬܐ ܕܡܘܗܒ̈ܬܐ ܕܬܘܟܢܝܬܐ «ܩܘܪܐܢܝ ܦܝܪܘܙ — ܟܬܒܐ ܕܐܠܗܐ»: ܓܙܐ، ܟܢܘܫ̈ܝܐ ܦܥܝ̈ܠܐ، ܝܗܘܒ̈ܐ ܘܢܦܩ̈ܬܐ — ܚܝܐ، ܘܟܐ ܗܘܐ ܡܚܘܕܬܐ ܒܓܢܗ.",
   "donations.logoAlt": "ܐܬܐ ܕܩܘܪܐܢܝ ܦܝܪܘܙ",
-  "donations.back": "ܕܥܪܐ ›",
+  "donations.back": "‹ ܕܥܪܐ",
   "donations.heading": "ܡܘܗܒ̈ܬܐ",
   "donations.loading": "ܛܥܢܐ…",
   "donations.currency": "IQD",

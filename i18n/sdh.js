@@ -62,7 +62,7 @@ QPI18n.register('sdh', {
   "donations.pageTitle": "بەخشای — قورئانی پیرۆز",
   "donations.metaDescription": "بەشو بەخشای پەی ئەپو «قورئانی پیرۆز — پەڕتووکی خودا»: خەزێنە، داواکارییە چالاکەکێ، بەخشەرەکێ و خەرجییەکێ — ڕاستەوخۆ و بە نوێبیەیوەو خۆکار.",
   "donations.logoAlt": "لۆگۆو قورئانی پیرۆز",
-  "donations.back": "گێڵایوە ›",
+  "donations.back": "‹ گێڵایوە",
   "donations.heading": "بەخشای",
   "donations.loading": "بارکەردەی...",
   "donations.currency": "د.ع",

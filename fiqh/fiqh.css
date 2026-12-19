@@ -228,7 +228,7 @@ main { max-width: 860px; margin: 0 auto; padding: 18px 16px 80px; }
 .crumbs { font-size: calc(14px * var(--fs)); color: var(--muted); margin: 4px 2px 12px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--brand); }
-.crumbs span[aria-hidden] { margin: 0 6px; opacity: .6; }
+.crumbs span[aria-hidden] { margin: 0 6px; opacity: .6; direction: ltr; unicode-bidi: isolate; } /* U+2039 is bidi-mirrored: an LTR isolate keeps it pointing left in this RTL trail */
 
 .head {
   background: var(--surface);
@@ -665,7 +665,7 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: c
   cursor: pointer;
   transition: border-color .15s, background-color .15s, opacity .2s;
 }
-.flow__opt::after { content: "‹"; margin-inline-start: auto; font-weight: 800; color: var(--brand); }
+.flow__opt::after { content: "‹"; margin-right: auto; font-weight: 800; color: var(--brand); direction: ltr; unicode-bidi: isolate; } /* LTR isolate stops U+2039 being mirrored; it also flips logical margins, so the margin is physical */
 .flow__opt:hover, .flow__opt:focus-visible { border-color: var(--brand); outline: none; }
 .flow__opt.is-chosen { border-color: var(--brand); background: var(--brand-soft); color: var(--text); }
 .flow__opt.is-chosen::after { content: "✓"; }

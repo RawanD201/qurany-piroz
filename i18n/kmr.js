@@ -62,7 +62,7 @@ QPI18n.register('kmr', {
   "donations.pageTitle": "بەخشین — قورئانی پیرۆز",
   "donations.metaDescription": "پشکا بەخشینێ یا ئەپا «قورئانی پیرۆز — پەڕتووکی خودا»: خەزینە، داخوازیێن چالاک، بەخشەر و خەرجی — ڕاستەوخۆ و ب نووبوونا خۆکار.",
   "donations.logoAlt": "لۆگۆیا قورئانی پیرۆز",
-  "donations.back": "زڤڕین ›",
+  "donations.back": "‹ زڤڕین",
   "donations.heading": "بەخشین",
   "donations.loading": "بارکرن...",
   "donations.currency": "د.ع",

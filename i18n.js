@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261214a';
+  var VERSION = '20261219a';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -380,7 +380,7 @@
     'donations.pageTitle': 'بەخشین — قورئانی پیرۆز',
     'donations.metaDescription': 'بەشی بەخشین بۆ ئەپی «قورئانی پیرۆز — پەڕتووکی خودا»: خەزێنە، داواکارییە چالاکەکان، بەخشەران و خەرجییەکان — بە ڕاستەقینە کاتی و نوێبوونەوەی خۆکار.',
     'donations.logoAlt': 'لۆگۆی قورئانی پیرۆز',
-    'donations.back': 'گەڕانەوە ›',
+    'donations.back': '‹ گەڕانەوە',
     'donations.heading': 'بەخشین',
     'donations.loading': 'بارکردن...',
     'donations.currency': 'د.ع',
@@ -595,7 +595,7 @@
     'donations.pageTitle': 'عطیات — قرآنِ پیروز',
     'donations.metaDescription': '«قرآنِ پیروز — اللہ کی کتاب» ایپ کا عطیات کا حصہ: خزانہ، جاری مہمات، عطیہ دہندگان اور اخراجات — براہِ راست اور خودکار طور پر تازہ۔',
     'donations.logoAlt': 'قرآنِ پیروز کا لوگو',
-    'donations.back': 'واپس ›',
+    'donations.back': '‹ واپس',
     'donations.heading': 'عطیات',
     'donations.loading': 'لوڈ ہو رہا ہے…',
     'donations.currency': 'IQD',
@@ -702,7 +702,7 @@
     'donations.pageTitle': 'التبرعات — قرآني بيروز',
     'donations.metaDescription': 'قسم التبرعات في تطبيق «قرآني بيروز — كتاب الله»: الخزينة والحملات النشطة والمتبرعون والمصروفات — مباشرةً ومحدَّثة تلقائيًا.',
     'donations.logoAlt': 'شعار قرآني بيروز',
-    'donations.back': 'رجوع ›',
+    'donations.back': '‹ رجوع',
     'donations.heading': 'التبرعات',
     'donations.loading': 'جارٍ التحميل…',
     'donations.currency': 'د.ع',
@@ -809,7 +809,7 @@
     'donations.pageTitle': 'کمک‌های مالی — قرآنی پیروز',
     'donations.metaDescription': 'بخش کمک‌های مالی برنامهٔ «قرآنی پیروز — کتاب خدا»: خزانه، کارزارهای فعال، یاری‌رسانان و هزینه‌ها — زنده و با به‌روزرسانی خودکار.',
     'donations.logoAlt': 'نشان قرآنی پیروز',
-    'donations.back': 'بازگشت ›',
+    'donations.back': '‹ بازگشت',
     'donations.heading': 'کمک‌های مالی',
     'donations.loading': 'در حال بارگذاری…',
     'donations.currency': 'IQD',
