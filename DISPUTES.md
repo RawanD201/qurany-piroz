@@ -58,6 +58,7 @@ and every claim has a folded note with links to its sources.
 | 49 | `/disputes/middle-nation/` | Why does «وكذلك جعلناكم أمة وسطا» (2:143) stand in the middle of al-Baqara, and what does that matter? |
 | 50 | `/disputes/jonah-gourd/` | Why is the gourd mentioned in the story of Jonah (in Jewish and Islamic sources), and what role does it play? |
 | 51 | `/disputes/jonah-hundred-thousand/` | Why does the story of Jonah name a city of a hundred thousand, and what is the significance of that number? |
+| 52 | `/disputes/tawhid/` | What are the philosophical and psychological dimensions of tawḥīd, and why does it matter if God needs no one's worship? |
 
 ## Source and build
 
