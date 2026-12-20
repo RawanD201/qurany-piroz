@@ -63,3 +63,12 @@ The dictionary is written letter by letter, so this section grows with it. The b
   back to the Kurdish title.
 - **Headers:** `vercel.json` gives `/hevi/` the same security headers as `/album/`, and an hour of
   caching for its data.
+- **In the two apps:** the word sheet of the iOS app (Swift) and of the Flutter app has a segment
+  «ڕوونکردنەوەی پتر» that shows these articles offline, with the same folding. They read a pack built
+  from the pages here: `python3 scripts/build-hevi-app-pack.py OUT.db [OUT2.db …]` writes
+  `HeviArticles.db` (table `articles`: each root's `<main>`, raw-DEFLATE compressed; `aliases`; `meta`,
+  which also carries the app style and script from `scripts/hevi-app/`). Links to other roots become
+  `hevi-root:<root>`, which the apps open themselves. After the dictionary changes, rebuild the pack
+  into both apps: the iOS app's `Files/Database and Related/Main DB/HeviArticles.db` and the Flutter
+  app's `assets/db/HeviArticles.db`, then rebuild the apps. The pictures stay online-only; an article
+  drops a picture that cannot load.

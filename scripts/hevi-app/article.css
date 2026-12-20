@@ -1,0 +1,219 @@
+/* The Hevi articles as the two apps show them, offline, in a root's «ڕوونکردنەوەی پتر» (the word sheet's
+   middle segment). This is hevi/assets/article.css without what the app has no use for (the top bar and
+   search, the breadcrumbs, previous/next, the search marks) and with sizes in em, so the reader's text size
+   (--reader-size, which the app sets and changes with a pinch) scales everything. The app also sets
+   --app-font and --quran-font, and puts the class "dark" on <html> for its dark mode.
+   scripts/build-hevi-app-pack.py puts this file, with article.js, into the pack. */
+
+:root {
+  --brand: #A97D19;
+  --brand-soft: rgba(169, 125, 25, 0.10);
+  --surface: #FFFFFF;
+  --text: #1D2231;
+  --muted: #5B6272;
+  --border: rgba(29, 34, 49, 0.12);
+  --verse: #8A6412;
+  --shadow: 0 1px 2px rgba(29, 34, 49, 0.06), 0 6px 18px rgba(29, 34, 49, 0.06);
+  /* tells article.js that these styles have the folding rules */
+  --hevi-fold: 1;
+}
+html.dark {
+  --brand: #E2BD37;
+  --brand-soft: rgba(226, 189, 55, 0.12);
+  --surface: rgba(255, 255, 255, 0.06);
+  --text: #F1F1F3;
+  --muted: #A9AEBD;
+  --border: rgba(226, 189, 55, 0.18);
+  --verse: #F0CF5B;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 6px 16px 48px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--app-font, Rabar_009), -apple-system, "Segoe UI", Tahoma, Roboto, sans-serif;
+  font-size: var(--reader-size, 17px);
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+a { color: var(--brand); }
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+
+/* ---------- the head: the root, its letters, the counts, its meaning, the Qur'an box ---------- */
+.head {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.head__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+h1 { margin: 0; font-size: 2.6em; line-height: 1.25; color: var(--brand); font-weight: 800; }
+.letters { display: flex; gap: 6px; }
+.letters i {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--text);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 1.1em;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.meta li { font-size: .8em; color: var(--muted); background: var(--brand-soft); border-radius: 999px; padding: 1px 12px; }
+.gloss { margin: 12px 0 0; font-size: 1.03em; line-height: 2.05; }
+
+.qbox {
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--brand-soft);
+  padding: 10px 14px;
+}
+.qbox .qb { font-weight: 800; color: var(--brand); margin-inline-end: 10px; }
+.qbox .qc { font-weight: 800; font-size: 1.06em; }
+.qbox ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .85em; color: var(--muted); }
+.qbox ul li::before { content: "◆ "; color: var(--brand); font-size: .7em; }
+
+/* the table of contents, for when the sections do not fold */
+.toc { margin: 16px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.toc a {
+  font-size: .82em;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 12px;
+}
+
+/* ---------- the article ---------- */
+.body { margin-top: 8px; }
+.body h2 {
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  font-size: 1.3em;
+  line-height: 1.6;
+  border-bottom: 2px solid var(--brand-soft);
+}
+/* The folding sections (article.js): each heading, and the notes' heading, is a button that opens the
+   text under it. The folded headings stand in for the table of contents, which then hides. */
+.secs-on .toc { display: none; }
+.secs__tools { display: flex; justify-content: flex-end; margin: 18px 0 2px; }
+button.tgl {
+  font: inherit;
+  font-size: .8em;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 14px;
+}
+.body h2.sec__h { margin: 10px 0 0; padding: 0; border: 0; font-size: 1.12em; }
+.body h2.sec__h.is-open, .sec__body:not([hidden]) + h2.sec__h { margin-top: 24px; }
+.sec__btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  font: inherit;
+  line-height: 1.6;
+  color: inherit;
+  text-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s ease;
+}
+.sec__btn:active { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
+.sec__h.is-open .sec__btn { background: color-mix(in srgb, var(--brand) 8%, var(--surface)); border-color: color-mix(in srgb, var(--brand) 45%, transparent); }
+.sec__chev { flex: none; width: 1.3em; height: 1.3em; margin-inline-start: auto; color: var(--brand); transition: transform .2s ease; }
+.sec__h.is-open .sec__chev { transform: rotate(180deg); }
+.notes h2.sec__h { margin: 12px 0 8px; }
+.body p { margin: 10px 0; text-align: justify; }
+.body ul { margin: 10px 0; padding-inline-start: 24px; }
+.body li { margin: 4px 0; }
+.body bdi[lang="he"], .body bdi[lang="arc"], .body bdi[lang="syc"] { font-size: 1.08em; }
+
+/* a quotation from a dictionary: the original, its Kurdish meaning, and the source */
+.oq {
+  margin: 14px 0 !important;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--brand);
+  box-shadow: var(--shadow);
+  font-size: 1.12em;
+  line-height: 2.1;
+  text-align: start !important;
+}
+.oq .tr {
+  display: block;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: .84em;
+  line-height: 2;
+  color: var(--text);
+}
+.oq cite { display: block; margin-top: 6px; font-style: normal; font-size: .68em; font-weight: 700; color: var(--muted); }
+.oq.en-q { font-family: Georgia, "Times New Roman", serif; font-size: 1em; line-height: 1.75; }
+.oq.en-q .tr, .oq.en-q cite { font-family: var(--app-font, Rabar_009), -apple-system, sans-serif; text-align: right; }
+
+/* Qur'anic text */
+.qv { font-family: var(--quran-font, serif), "Noto Naskh Arabic", serif; font-size: 1.22em; line-height: 1.9; color: var(--verse); }
+
+/* footnote markers */
+sup.fn { font-size: .68em; line-height: 0; }
+sup.fn a { text-decoration: none; font-weight: 700; padding: 0 2px; }
+/* A finger needs more than a superscript digit: the link's own box is widened, with nothing moved. */
+sup.fn a, .notes .back { position: relative; }
+sup.fn a::after, .notes .back::after { content: ""; position: absolute; inset: -.9em -.6em; }
+sup.fnsep { font-size: .68em; color: var(--muted); }
+sup.fn + sup.fn::before { content: "،"; color: var(--muted); }
+
+/* pictures (online only: article.js hides one that cannot load) */
+figure.pic { margin: 18px 0; }
+figure.pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--brand-soft);
+}
+figure.pic.narrow img { width: min(100%, 360px); margin: 0 auto; }
+figure.pic figcaption {
+  margin-top: 8px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--brand);
+  font-size: .82em;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* sources */
+.notes { margin-top: 32px; padding-top: 6px; border-top: 2px solid var(--border); }
+.notes h2 { font-size: 1.12em; margin: 12px 0 8px; }
+.notes ol { margin: 0; padding: 0; list-style: none; font-size: .82em; line-height: 1.9; color: var(--muted); }
+.notes li { display: flex; gap: 10px; padding: 4px 6px; border-radius: 8px; transition: background-color .3s ease; }
+.notes li.is-target { background: var(--brand-soft); color: var(--text); }
+.notes .n { flex: none; min-width: 1.8em; font-weight: 800; color: var(--brand); }
+.notes .back { text-decoration: none; margin-inline-start: 6px; }
+.notes bdi.en { direction: ltr; unicode-bidi: isolate; }
+
+.source { margin-top: 16px; font-size: .8em; color: var(--muted); }
+
+/* a word the reader marks while the pinch is not on (the app's own selection rules) */
+* { -webkit-touch-callout: none; }
+body:not(.enable-selection) * { -webkit-user-select: none; user-select: none; }
