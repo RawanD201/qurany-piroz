@@ -56,7 +56,7 @@ def write(path, data):
 
 
 def slug_of(file_name):
-    m = re.fullmatch(r'\d\d-([a-z0-9-]+)\.html', file_name)
+    m = re.fullmatch(r'\d{2,3}-([a-z0-9-]+)\.html', file_name)
     if not m:
         sys.exit(f'unexpected page name {file_name!r} (want NN-name.html)')
     return m.group(1)
@@ -121,7 +121,8 @@ class Article:
 
 
 def read_series(b, sources):
-    srcs = sorted(f for f in os.listdir(sources) if re.fullmatch(r'\d\d-.+\.src\.html', f))
+    srcs = sorted((f for f in os.listdir(sources) if re.fullmatch(r'\d{2,3}-.+\.src\.html', f)),
+                  key=lambda f: int(f.split('-')[0]))     # by number: 100 comes after 99, not after 10
     if not srcs:
         sys.exit(f'no NN-*.src.html sources in {sources}')
     series = []

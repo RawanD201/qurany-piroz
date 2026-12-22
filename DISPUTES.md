@@ -59,11 +59,61 @@ and every claim has a folded note with links to its sources.
 | 50 | `/disputes/jonah-gourd/` | Why is the gourd mentioned in the story of Jonah (in Jewish and Islamic sources), and what role does it play? |
 | 51 | `/disputes/jonah-hundred-thousand/` | Why does the story of Jonah name a city of a hundred thousand, and what is the significance of that number? |
 | 52 | `/disputes/tawhid/` | What are the philosophical and psychological dimensions of tawḥīd, and why does it matter if God needs no one's worship? |
+| 53 | `/disputes/strike-wives/` | «واضربوهن» (4:34): does the Qur'an allow hitting a wife? |
+| 54 | `/disputes/hijab/` | What does the Qur'an actually ask women to cover (24:31, 33:59)? |
+| 55 | `/disputes/two-women-witnesses/` | Why are two women set against one man as witnesses (2:282)? |
+| 56 | `/disputes/tilth/` | «نساؤكم حرث لكم» (2:223): why does the Qur'an compare wives to a field? |
+| 57 | `/disputes/interfaith-marriage/` | Why may a Muslim man marry a Jewish or Christian woman, but not a Muslim woman a man of theirs? |
+| 58 | `/disputes/child-marriage/` | «واللائي لم يحضن» (65:4): does the Qur'an allow child marriage? |
+| 59 | `/disputes/adoption/` | Why may an adopted child not be called by the new father's name (33:4–5, 33:37)? |
+| 60 | `/disputes/apostasy/` | If «لا إكراه في الدين», why did Islamic law set death as the penalty for apostasy? |
+| 61 | `/disputes/sword-verse/` | Whom does the «sword verse» (9:5) order to be killed? |
+| 62 | `/disputes/jizya/` | What was the jizya, and what does «وهم صاغرون» (9:29) mean? |
+| 63 | `/disputes/friends-jews-christians/` | Does the Qur'an forbid friendship with Jews and Christians (5:51)? |
+| 64 | `/disputes/banu-qurayza/` | What happened to the Banū Qurayẓa (33:26–27)? |
+| 65 | `/disputes/slavery/` | Why did the Qur'an not abolish slavery once and for all? |
+| 66 | `/disputes/hand-of-thief/` | Cutting off the thief's hand (5:38): when, how and on what conditions? |
+| 67 | `/disputes/adultery-stoning/` | Why does the Qur'an say a hundred lashes (24:2) while Islamic law also sets stoning? |
+| 68 | `/disputes/anfal/` | Why did the Ba'ath regime use the name «Anfal», and what is the sura itself about? |
+| 69 | `/disputes/god-misleads/` | If God «leads astray whom He wills», why are people punished? |
+| 70 | `/disputes/suffering-children/` | Why do innocent children suffer? |
+| 71 | `/disputes/best-of-planners/` | «خير الماكرين» (3:54, 8:30): does God deceive? |
+| 72 | `/disputes/god-says-we/` | If God is one, why does He say «We»? |
+| 73 | `/disputes/spirit/` | What is the spirit, and what does «I breathed into him of My spirit» mean? |
+| 74 | `/disputes/primordial-covenant/` | «ألست بربكم» (7:172): when was that covenant made, and why does no one remember it? |
+| 75 | `/disputes/mysterious-letters/` | What do «الم», «كهيعص» and «ق» mean? |
+| 76 | `/disputes/quran-compilation/` | How was the Qur'an collected, and why did 'Uthmān burn the other copies? |
+| 77 | `/disputes/hafs-warsh/` | Ḥafṣ and Warsh: are there several Qur'ans? |
+| 78 | `/disputes/satanic-verses/` | Is the story of the gharānīq, the «satanic verses», true? |
+| 79 | `/disputes/ummi-prophet/` | «النبي الأمي»: could the Prophet not read and write? |
+| 80 | `/disputes/grammar-errors/` | Are there grammatical errors in the Qur'an? |
+| 81 | `/disputes/tawba-basmala/` | Why does sura 9 have no basmala, and who set the order of the suras? |
+| 82 | `/disputes/embryo-stages/` | The stages of the embryo (23:12–14): scientific miracle, or the science of its time? |
+| 83 | `/disputes/sun-muddy-spring/` | Does the Qur'an say the sun sets in a muddy spring (18:86)? |
+| 84 | `/disputes/flat-earth/` | Does the Qur'an say the earth is flat? |
+| 85 | `/disputes/seven-heavens/` | What are the seven heavens and the seven earths? |
+| 86 | `/disputes/shooting-stars/` | Are shooting stars there to drive off devils (37:6–10, 67:5, 72:8–9)? |
+| 87 | `/disputes/moon-split/` | Did the moon really split (54:1)? |
+| 88 | `/disputes/ishmael-isaac/` | Which son did Abraham mean to sacrifice: Ishmael or Isaac (37:102–112)? |
+| 89 | `/disputes/crucifixion/` | «ولكن شبه لهم» (4:157): who was crucified? |
+| 90 | `/disputes/sister-of-aaron/` | Why does the Qur'an call Mary «sister of Aaron» (19:28)? |
+| 91 | `/disputes/khidr-boy/` | Why did Moses' companion (al-Khiḍr) kill a boy (18:74, 18:80)? |
+| 92 | `/disputes/cave-sleepers/` | Who were the people of the cave, and did they sleep for 309 years (18:9–26)? |
+| 93 | `/disputes/pharaoh-body/` | Which Pharaoh's body was «saved» (10:92)? |
+| 94 | `/disputes/uzair/` | Which Jews said that 'Uzayr is the son of God (9:30)? |
+| 95 | `/disputes/prophets-sin/` | Do prophets sin? |
+| 96 | `/disputes/night-journey/` | The night journey and the ascension: in body, in spirit or in a dream (17:1)? |
+| 97 | `/disputes/jinn/` | What are the jinn, and do they enter human bodies? |
+| 98 | `/disputes/grave-punishment/` | Is the punishment of the grave in the Qur'an? |
+| 99 | `/disputes/mahdi-dajjal/` | The Mahdi, the Dajjāl and the return of Jesus: what does the Qur'an say about them? |
+| 100 | `/disputes/riba/` | What is ribā, and does it include bank interest (2:275–279)? |
+| 101 | `/disputes/sabians/` | Who are the Sabians, and are they the Mandaeans of Iraq (2:62, 5:69, 22:17)? |
+| 102 | `/disputes/kurds-in-quran/` | Are the Kurds mentioned in the Qur'an? |
 
 ## Source and build
 
 - **Source:** the explainers are kept outside this repository, in `~/Documents/Quranic Disputes/_source/`.
-  There is one file per article, `NN-name.src.html`, with three parts:
+  There is one file per article, `NN-name.src.html` (the number has two or three digits), with three parts:
   - front matter: `file`, `short`, `title`, `eyebrow`, `h1`, `lede`;
   - the body, with `{{fn:key}}` or `{{fn:key1,key2}}` where a note is cited;
   - after `===NOTES===`, the notes themselves, written as `<note key="…" title="…">…</note>`.
