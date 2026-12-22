@@ -6,6 +6,9 @@
 // kept in localStorage so the next page opens with the right icon before the request returns.
 // Each themed icon lives in /app-icons/<key>/; "original" is the files at the site's root. A key
 // with no folder here (an icon added to the apps later) leaves the original in place.
+//
+// It also loads seasons.js, the effects that go with the season (see SEASONS.md): this file is on
+// every page already, and both follow the same row. Change SEASONS_V whenever seasons.js changes.
 (function () {
   'use strict';
   var THEMES = ['spring', 'summer', 'autumn', 'winter', 'rain', 'flood', 'ramadan', 'qadr',
@@ -13,6 +16,7 @@
   var URL = 'https://ugfipcwtkwmuukipmgst.supabase.co/rest/v1/app_icon?id=eq.1&select=icon_key';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVnZmlwY3d0a3dtdXVraXBtZ3N0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE3MTIzODQsImV4cCI6MjA0NzI4ODM4NH0.oRKqjlM2mXTAsunBjSLRzcGjjWD12Wp8WZYony10en0';
   var STORE = 'qp-app-icon';
+  var SEASONS_V = '20261222a';
 
   function themed(key) { return THEMES.indexOf(key) !== -1; }
 
@@ -61,6 +65,13 @@
       if (typeof key !== 'string') return;
       try { localStorage.setItem(STORE, key); } catch (e) {}
       if (key !== cached) apply(key);
+      window.QPAppIcon = key;
+      document.dispatchEvent(new CustomEvent('qp:appicon'));
     })
     .catch(function () {});
+
+  var seasons = document.createElement('script');
+  seasons.src = '/seasons.js?v=' + SEASONS_V;
+  seasons.async = true;
+  document.head.appendChild(seasons);
 })();
