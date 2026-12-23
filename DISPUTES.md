@@ -109,6 +109,106 @@ and every claim has a folded note with links to its sources.
 | 100 | `/disputes/riba/` | What is ribā, and does it include bank interest (2:275–279)? |
 | 101 | `/disputes/sabians/` | Who are the Sabians, and are they the Mandaeans of Iraq (2:62, 5:69, 22:17)? |
 | 102 | `/disputes/kurds-in-quran/` | Are the Kurds mentioned in the Qur'an? |
+| 103 | `/disputes/degree-qiwama/` | What is the «degree» men have over women, and what does «qawwāmūn» mean (2:228, 4:34)? |
+| 104 | `/disputes/women-at-home/` | «Stay in your houses»: must a woman stay at home (33:33)? |
+| 105 | `/disputes/women-leaders/` | Can a woman be a ruler or a judge (27:23, 9:71)? |
+| 106 | `/disputes/women-prophets/` | Was any woman a prophet (3:42, 28:7, 12:109)? |
+| 107 | `/disputes/triple-talaq/` | Does a triple divorce at one time take effect (2:229-230, 65:1)? |
+| 108 | `/disputes/mutah/` | Did the Qur'an allow temporary marriage, mutʿa (4:24)? |
+| 109 | `/disputes/mahr/` | Is the mahr a woman's price or her right (4:4)? |
+| 110 | `/disputes/buried-girls/` | How common was the burying of baby girls (81:8-9, 16:58-59)? |
+| 111 | `/disputes/honour-killing/` | «Honour» killing: does the Qur'an allow it in any way (24:4-9)? |
+| 112 | `/disputes/qisas/` | Is qiṣāṣ justice or revenge (2:178-179, 5:45)? |
+| 113 | `/disputes/whole-humanity/` | «Killing one person is like killing all mankind»: for whom was the sentence written (5:32)? |
+| 114 | `/disputes/hirabah/` | Why is the penalty for «muḥāraba» crucifixion and cutting off hand and foot (5:33)? |
+| 115 | `/disputes/mockery-of-religion/` | What does the Qur'an say to do with people who mock religion (4:140, 6:68)? |
+| 116 | `/disputes/hukm-state/` | «Judgement belongs to God alone»: does the Qur'an ask for a religious state (12:40, 5:44)? |
+| 117 | `/disputes/ulu-al-amr/` | «Those in authority among you»: must a tyrant be obeyed (4:59)? |
+| 118 | `/disputes/shura-democracy/` | Is shūrā the same as democracy (42:38, 3:159)? |
+| 119 | `/disputes/fitna/` | «Fitna is worse than killing»: what is fitna (2:191, 2:217)? |
+| 120 | `/disputes/jihad-meaning/` | Is jihād fighting, striving or both (25:52, 22:78, 29:69)? |
+| 121 | `/disputes/suicide/` | What does the Qur'an say about suicide (4:29)? |
+| 122 | `/disputes/five-prayers/` | Where in the Qur'an are the five prayers (11:114, 17:78, 30:17-18)? |
+| 123 | `/disputes/wudu-feet/` | Wuḍūʾ: wash the feet or wipe them (5:6)? |
+| 124 | `/disputes/touch-quran/` | Who may touch the Qur'an (56:79)? |
+| 125 | `/disputes/fidya/` | Who may pay fidya instead of fasting (2:184)? |
+| 126 | `/disputes/laylat-al-qadr/` | When is the Night of Power, and how did the Qur'an come down in one night (97:1, 2:185, 17:106)? |
+| 127 | `/disputes/animal-sacrifice/` | If flesh and blood don't reach God, why sacrifice animals (22:37)? |
+| 128 | `/disputes/hajj-rites/` | The stoning of Satan and the Black Stone: how did they enter the hajj (2:198-203)? |
+| 129 | `/disputes/wine-stages/` | Why was wine forbidden in stages (16:67, 2:219, 4:43, 5:90)? |
+| 130 | `/disputes/slaughter-ahl-kitab/` | Is meat slaughtered by Jews and Christians lawful (5:5, 6:121)? |
+| 131 | `/disputes/music/` | Does the Qur'an forbid music and song (31:6)? |
+| 132 | `/disputes/images-statues/` | If Solomon had statues, why were statues declared forbidden (34:13, 21:52)? |
+| 133 | `/disputes/dogs/` | Are dogs unclean (5:4, 18:18)? |
+| 134 | `/disputes/khums/` | What is khums, and why do Sunnis and Shia differ on it (8:41)? |
+| 135 | `/disputes/six-or-eight-days/` | Creation in six days or eight (41:9-12)? |
+| 136 | `/disputes/day-thousand-years/` | Is God's day a thousand years or fifty thousand (22:47, 32:5, 70:4)? |
+| 137 | `/disputes/oaths/` | Why does God swear by the fig and the stars (95:1, 56:75)? |
+| 138 | `/disputes/god-tests/` | If God knows everything, why does he test us (47:31, 3:140)? |
+| 139 | `/disputes/seeing-god/` | Can God be seen (75:23, 6:103, 7:143)? |
+| 140 | `/disputes/quran-created/` | Is the Qur'an created or eternal (43:3, 85:22)? |
+| 141 | `/disputes/unanswered-prayers/` | Why are some prayers not answered (40:60, 2:186)? |
+| 142 | `/disputes/rizq-hunger/` | If God guarantees provision, why do people starve (11:6)? |
+| 143 | `/disputes/ajal-medicine/` | If the hour of death is fixed, what does medicine change (7:34, 35:11)? |
+| 144 | `/disputes/unreached/` | What becomes of those whom the message never reached (17:15)? |
+| 145 | `/disputes/iblis-angel/` | Was Iblīs an angel or a jinn (2:34, 18:50)? |
+| 146 | `/disputes/bodily-resurrection/` | Is the resurrection of the body or of the spirit (36:78-79, 75:3-4)? |
+| 147 | `/disputes/reincarnation/` | Does the Qur'an leave room for reincarnation (40:11, 2:28, 23:100)? |
+| 148 | `/disputes/all-enter-hell/` | Will everyone enter hell (19:71)? |
+| 149 | `/disputes/eternal-hell/` | Does the punishment of hell come to an end (11:107, 78:23)? |
+| 150 | `/disputes/scales/` | The scales of deeds: the same idea as in ancient Egypt and Zoroastrianism (7:8, 21:47)? |
+| 151 | `/disputes/animals-resurrected/` | Are animals raised from the dead too (6:38, 81:5)? |
+| 152 | `/disputes/wine-paradise/` | Why is wine forbidden here when paradise has rivers of it (47:15, 37:47)? |
+| 153 | `/disputes/hour-near/` | «The Hour has drawn near»: after 1,400 years, what does «near» mean (54:1, 21:1, 70:6-7)? |
+| 154 | `/disputes/first-last-verse/` | Which verses were the first and the last (96:1, 74:1, 5:3, 2:281)? |
+| 155 | `/disputes/muhkam-mutashabih/` | Clear and ambiguous verses: does anyone know the meaning of the whole Qur'an (3:7)? |
+| 156 | `/disputes/moses-repeated/` | Why is the story of Moses repeated so often (20:9, 39:23)? |
+| 157 | `/disputes/rahman-refrain/` | Why does «Which of your Lord's favours» come 31 times in sura 55? |
+| 158 | `/disputes/code-19/` | The number 19: does the Qur'an hold a mathematical code (74:30-31)? |
+| 159 | `/disputes/taught-by-human/` | «Only a human being teaches him»: did someone teach the Prophet (16:103, 25:4-5)? |
+| 160 | `/disputes/prophet-doubt/` | «If you are in doubt»: did the Prophet doubt (10:94)? |
+| 161 | `/disputes/quran-alone/` | Is the Qur'an enough without hadith (16:44, 16:89, 59:7, 53:3)? |
+| 162 | `/disputes/seal-of-prophets/` | «The seal of the prophets»: «seal» or «last» (33:40)? |
+| 163 | `/disputes/asking-questions/` | Does the Qur'an forbid asking questions (5:101)? |
+| 164 | `/disputes/big-bang/` | Does the Qur'an speak of the Big Bang (21:30, 51:47)? |
+| 165 | `/disputes/evolution/` | Is evolution compatible with the Qur'an (32:7, 71:14, 71:17, 24:45)? |
+| 166 | `/disputes/mountains-pegs/` | Do mountains hold the earth in place (78:7, 16:15)? |
+| 167 | `/disputes/iron-sent-down/` | «We sent down iron»: did iron come from the sky (57:25)? |
+| 168 | `/disputes/two-seas/` | Where are the two seas that do not mix (55:19-20, 25:53)? |
+| 169 | `/disputes/heart-thinks/` | Does the heart think (22:46, 7:179)? |
+| 170 | `/disputes/wombs-ultrasound/` | If only God knows what is in the womb, what about ultrasound (31:34)? |
+| 171 | `/disputes/evil-eye/` | Does the evil eye do harm (68:51, 113:5)? |
+| 172 | `/disputes/dreams/` | Do dreams show the future (12:4, 12:43)? |
+| 173 | `/disputes/depression/` | Is depression a sign of weak faith (13:28, 12:84)? |
+| 174 | `/disputes/disasters-punishment/` | Are earthquakes and disasters God's punishment (42:30, 30:41)? |
+| 175 | `/disputes/noah-950/` | Did Noah live 950 years (29:14)? |
+| 176 | `/disputes/abraham-birds/` | Abraham and the four birds: why did he ask for proof (2:260)? |
+| 177 | `/disputes/dead-hundred-years/` | Who was the man who died for a hundred years (2:259)? |
+| 178 | `/disputes/joseph-king/` | Why «king» and not «Pharaoh» in the story of Joseph (12:43)? |
+| 179 | `/disputes/sea-crossing/` | Which sea did Moses cross (26:63, 20:77)? |
+| 180 | `/disputes/qarun/` | Who was Qārūn (28:76-82)? |
+| 181 | `/disputes/talut-saul/` | Ṭālūt and Jālūt: the story of Saul or of Gideon (2:246-251)? |
+| 182 | `/disputes/luqman/` | Who was Luqmān (31:12-19)? |
+| 183 | `/disputes/idris-dhulkifl/` | Who were Idrīs and Dhū l-Kifl (19:56, 21:85)? |
+| 184 | `/disputes/jesus-cradle-birds/` | Jesus speaking in the cradle and the clay birds: where do they come from (3:46-49)? |
+| 185 | `/disputes/sabbath-apes/` | Were some people really turned into apes (2:65, 7:166)? |
+| 186 | `/disputes/elephant/` | Did Abraha attack Mecca with an elephant (105:1-5)? |
+| 187 | `/disputes/rum-prophecy/` | «The Romans have been defeated»: did the prediction come true (30:1-6)? |
+| 188 | `/disputes/ukhdud/` | Who were the people of the trench (85:4-8)? |
+| 189 | `/disputes/angels-badr/` | Did angels fight at Badr (8:9, 3:124)? |
+| 190 | `/disputes/abu-lahab/` | Why is there a sura against Abū Lahab (111:1-5)? |
+| 191 | `/disputes/ahl-al-bayt/` | Who are the ahl al-bayt (33:33)? |
+| 192 | `/disputes/wilaya-ali/` | Do 5:55 and 5:67 speak of ʿAlī? |
+| 193 | `/disputes/taqiyya/` | What is taqiyya (3:28, 16:106)? |
+| 194 | `/disputes/shrines-wasila/` | Wasīla and shrines: is asking the dead shirk (5:35)? |
+| 195 | `/disputes/saints-miracles/` | Do saints work wonders (10:62)? |
+| 196 | `/disputes/zoroastrians/` | Are Zoroastrians People of the Book (22:17)? |
+| 197 | `/disputes/newroz/` | Was the «day of adornment» Newroz, and what does Islam say of Newroz (20:59)? |
+| 198 | `/disputes/tawusi-melek/` | Is Tawûsî Melek the Qur'an's Iblīs? |
+| 199 | `/disputes/holy-land/` | Does the Qur'an give the Holy Land to the Children of Israel (5:21)? |
+| 200 | `/disputes/maghdub-dallin/` | Who are «those who earned anger» and «those astray» (1:7)? |
+| 201 | `/disputes/nationalism/` | «That you may know one another»: the Qur'an on nations and nationalism (49:13) |
+| 202 | `/disputes/poverty-inequality/` | Does God want poverty and inequality (43:32, 16:71)? |
 
 ## Source and build
 

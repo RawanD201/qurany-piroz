@@ -316,7 +316,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size
   font-size: calc(13px * var(--fs));
   font-weight: 800;
   line-height: 1.9;
-  white-space: nowrap;
+  white-space: normal; /* a long one wraps when it is wider than its line; a short one still moves down whole */
   vertical-align: 1px;
   color: var(--c, var(--brand));
   background: color-mix(in srgb, var(--c, var(--brand)) 14%, transparent);
@@ -477,6 +477,7 @@ button.back { font: inherit; font-size: calc(13px * var(--fs)); cursor: pointer;
 .pn small { color: var(--muted); font-size: calc(13px * var(--fs)); }
 .pn b { font-size: calc(16px * var(--fs)); line-height: 1.7; color: var(--brand); }
 .pn .next { text-align: left; grid-column: 2; }
+.pn a { min-width: 0; overflow-wrap: anywhere; } /* a long word must not widen the page at the largest text size */
 
 /* ---------- the index: one card per article (number, the eyebrow's second part, the question) ---------- */
 .list { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
