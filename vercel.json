@@ -128,6 +128,10 @@
       ]
     },
     {
+      "source": "/lineage/audio/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
       "source": "/disputes/:path*",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },

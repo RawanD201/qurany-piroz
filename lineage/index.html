@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>ڕەچەڵەکی محەممەد ﷺ — قورئانی پیرۆز</title>
-    <meta name="description" content="ڕەچەڵەکی محەممەد ﷺ نەوە بە نەوە، لە ئادەمەوە (د.خ)، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک.">
+    <title>ڕەچەڵەکی محەممەد ﷺ و عیسا (د.خ) — قورئانی پیرۆز</title>
+    <meta name="description" content="ڕەچەڵەکی محەممەد ﷺ و عیسا (د.خ) نەوە بە نەوە، لە ئادەمەوە (د.خ)، وەک ئیبن ئیسحاق و تەبەری تۆماریان کردووە، لەگەڵ سەرچاوەی هەر ناوێک.">
     <meta name="format-detection" content="telephone=no">
     <meta name="theme-color" content="#0B0C11">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -13,10 +13,12 @@
     <!-- The icon Hevi Edit picked for the apps, and the season's effects. See app-icon.js and SEASONS.md. -->
     <script src="/app-icon.js?v=20261222a"></script>
 
-    <!-- The line of Muhammad ﷺ (see LINEAGE.md): the lineage drawn generation by generation, to
-         play, pause, scrub and tap for the sources. In Central Kurdish, Arabic and English, like the
-         album: ?lang= from the home page, else the language last picked on the site, else Kurdish.
-         ?from=abraham starts the line at Abraham; #12 opens on generation 12. -->
+    <!-- The lines of Muhammad ﷺ and Jesus (see LINEAGE.md): the lineage drawn generation by
+         generation, to play, pause, scrub and tap for the sources. In Central Kurdish, Arabic and
+         English, like the album: ?lang= from the home page, else the language last picked on the
+         site, else Kurdish. The two lines are drawn side by side; ?from=adam shows Muhammad's ﷺ
+         alone, and ?from=abraham starts it at Abraham. #30 opens on generation 30 of Muhammad's
+         line, #j30 on generation 30 of Jesus's. -->
     <style>
       @font-face {
         font-family: "Vazirmatn";
@@ -143,24 +145,22 @@
       .tab[aria-selected="true"] { background: var(--brand); color: var(--on-brand); }
       .tab .n { font-size: 12px; font-weight: 500; opacity: 0.8; font-variant-numeric: tabular-nums; }
 
-      @media (max-width: 520px) {
-        .back span { display: none; }
-        .top .wrap { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; min-height: 56px; }
-        .tabs { min-width: 0; }
-        .tab { padding: 6px 11px; font-size: 13px; gap: 6px; }
+      @media (max-width: 900px) { .back span { display: none; } }
+
+      /* Three tabs beside the way back: on a small screen their labels take two lines, without the
+         numbers, so that all three stay in view. */
+      @media (max-width: 720px) {
+        .top .wrap { flex-wrap: nowrap; gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; min-height: 56px; }
+        .back { flex: none; }
+        .tabs { min-width: 0; border-radius: 16px; gap: 2px; padding: 3px; }
+        .tab { flex: 1 1 auto; justify-content: center; text-align: center; white-space: normal; text-wrap: balance; line-height: 1.3; font-size: 12.5px; padding: 5px 9px; border-radius: 13px; }
+        .tab .n { display: none; }
+        #tab-both { flex-shrink: 1.7; } /* the longest label gives way first, so that none needs three lines */
       }
 
-      @media (max-width: 400px) { .tab .n { display: none; } }
-      @media (max-width: 340px) { .back img { display: none; } }
-      /* The English tab labels are the longest ("From Abraham (pbuh)"): on a phone they give up the
-         numbers, the logo and some padding, so that both tabs still fit. */
-      @media (max-width: 480px) { html[lang="en"] .tab .n { display: none; } }
-      @media (max-width: 400px) {
-        html[lang="en"] .tabs { gap: 2px; padding: 3px; }
-        html[lang="en"] .tab { padding: 6px 9px; gap: 4px; }
-        html[lang="en"] .back img { display: none; }
-      }
-      @media (max-width: 340px) { html[lang="en"] .tab { font-size: 12px; padding: 6px 7px; } }
+      @media (max-width: 480px) { .back img { display: none; } .tab { padding: 5px 7px; } }
+      @media (max-width: 374px) { .tab { font-size: 12px; padding: 5px 4px; } }
+      @media (max-width: 350px) { .tab { font-size: 11.5px; } }
 
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
@@ -357,6 +357,13 @@
       .scrub__segs--dim { opacity: 0.28; }
       .seg { position: absolute; top: 0; bottom: 0; }
 
+      /* With two lines the rail has two lanes after Abraham: Muhammad's above, Jesus's below. */
+      .scrub--two .scrub__rail { top: 9px; height: 8px; }
+      .scrub--two:hover .scrub__rail, .scrub--two.is-drag .scrub__rail { top: 8px; height: 10px; }
+      .scrub--two .scrub__ticks { top: 3px; }
+      .seg--m { bottom: calc(50% + 0.5px); }
+      .seg--j { top: calc(50% + 0.5px); }
+
       .scrub__ticks { position: absolute; inset-inline: 0; top: 5px; height: 4px; pointer-events: none; }
       .tick { position: absolute; top: 0; width: 1px; height: 4px; background: rgba(255, 255, 255, 0.22); }
 
@@ -444,6 +451,37 @@
       .legend li { display: flex; align-items: center; gap: 10px; }
       .legend svg { width: 34px; height: 10px; flex: none; }
 
+      /* Whose line the list shows after Abraham. It stays in view while its list is read. */
+      .lines {
+        position: sticky;
+        top: var(--top-h);
+        z-index: 5;
+        display: flex;
+        gap: 4px;
+        margin: 0 -4px 14px;
+        padding: 4px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 -8px 0 4px var(--bg); /* so the list does not show above it */
+      }
+
+      .lines button {
+        flex: 1;
+        appearance: none;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        padding: 8px 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .lines button:hover { color: var(--text); }
+      .lines button[aria-selected="true"] { background: var(--surface-2); color: var(--line-c); box-shadow: inset 0 -2px 0 var(--line-c); }
+
       .part { margin: 0 0 18px; }
       .part__title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
       .part__note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
@@ -515,6 +553,7 @@
         .stage { height: auto; min-height: 0; }
         .panel { overflow-y: auto; border-inline-start: 1px solid var(--border); overscroll-behavior: contain; }
         .panel__in { padding: 22px 18px 10px; }
+        .lines { top: 8px; }
         .list-btn { display: none; }
         .card { inset-inline: 14px; bottom: 14px; }
       }
@@ -538,7 +577,8 @@
           <span id="back-text">گەڕانەوە بۆ ماڵپەڕە سەرەکییەکە</span>
         </a>
         <div class="tabs" role="tablist" id="tabs">
-          <button class="tab" role="tab" id="tab-adam" data-from="adam" aria-selected="true"><span id="tab-adam-text">لە ئادەمەوە <span class="hon">(د.خ)</span></span><span class="n" id="tab-adam-n">٥٠</span></button>
+          <button class="tab" role="tab" id="tab-both" data-from="both" aria-selected="true"><span id="tab-both-text">محەممەد ﷺ و عیسا <span class="hon">(د.خ)</span></span></button>
+          <button class="tab" role="tab" id="tab-adam" data-from="adam" aria-selected="false"><span id="tab-adam-text">لە ئادەمەوە <span class="hon">(د.خ)</span></span><span class="n" id="tab-adam-n">٥٠</span></button>
           <button class="tab" role="tab" id="tab-abraham" data-from="abraham" aria-selected="false"><span id="tab-abraham-text">لە ئیبراهیمەوە <span class="hon">(د.خ)</span></span><span class="n" id="tab-abraham-n">٣١</span></button>
         </div>
       </div>
@@ -623,8 +663,8 @@
 
     <noscript><p style="text-align:center;padding:16px">JavaScript is needed to draw the line.</p></noscript>
 
-    <script src="/lineage/data.js?v=20261218a"></script>
-    <script src="/lineage/engine.js?v=20261206b"></script>
+    <script src="/lineage/data.js?v=20261226a"></script>
+    <script src="/lineage/engine.js?v=20261226a"></script>
     <script>
       (function () {
         'use strict';
@@ -638,11 +678,27 @@
             site: 'قورئانی پیرۆز — پەڕتووکی خودا',
             fromAdam: 'لە ئادەمەوە \u0001(د.خ)\u0002', fromAbraham: 'لە ئیبراهیمەوە \u0001(د.خ)\u0002', variants: 'سەرەتای زنجیرەکە',
             title: 'ڕەچەڵەکی محەممەد ﷺ',
+            both: 'محەممەد ﷺ و عیسا \u0001(د.خ)\u0002',
+            pageTitleBoth: 'ڕەچەڵەکی محەممەد ﷺ و عیسا (د.خ) — قورئانی پیرۆز',
+            descriptionBoth: 'ڕەچەڵەکی محەممەد ﷺ و عیسا (د.خ) نەوە بە نەوە، لە ئادەمەوە (د.خ)، وەک ئیبن ئیسحاق و تەبەری تۆماریان کردووە، لەگەڵ سەرچاوەی هەر ناوێک.',
+            titleBoth: 'ڕەچەڵەکی محەممەد ﷺ و عیسا \u0001(د.خ)\u0002',
+            leadBoth: 'دوو زنجیرە لە یەک باوکەوە: نەوە بە نەوە، لە ئادەمەوە (د.خ) تا ئیبراهیم (د.خ)، پاشان بە ئیسماعیلدا (د.خ) تا محەممەد ﷺ و بە ئیسحاقدا (د.خ) تا عیسا (د.خ)، وەک ئیبن ئیسحاق و تەبەری تۆماریان کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
+            canvasBoth: 'ڕەچەڵەکی محەممەد ﷺ و عیسا (د.خ)، نەوە بە نەوە کێشراون',
+            lineM: 'محەممەد ﷺ', lineJ: 'عیسا \u0001(د.خ)\u0002', lines: 'زنجیرەکە',
+            lgJesus: 'ڕەچەڵەکی عیسا (د.خ)', lgDisputedBoth: 'ناوی جێی ناکۆکی، هەروەها بازەکەی پێش عیمران',
+            lgAltBoth: 'ڕێگەکانی تر: قەیزەر (زۆربەی لیستەکانی تر) و ناتان (لۆقا)', lgMaternalBoth: 'دایکان: ئامینە و ڕەچەڵەکەکەی، هەروەها مەریەم',
+            lgStar: 'پێغەمبەرێک کە ناوی لە قورئاندا هاتووە',
+            partTrunk: 'لە ئادەمەوە \u0001(د.خ)\u0002 تا ئیبراهیم \u0001(د.خ)\u0002',
+            partIsaac: 'لە ئیسحاقەوە \u0001(د.خ)\u0002 تا داود \u0001(د.خ)\u0002', partDavid: 'لە سولەیمانەوە \u0001(د.خ)\u0002 تا یاشهەم', partImran: 'لە عیمرانەوە تا عیسا \u0001(د.خ)\u0002',
+            noteIsaac: 'تەبەری ئەم زنجیرەیەی لە سەرەتای باسی داودی پێغەمبەردا (د.خ) هێناوە، بەبێ سەنەد. ناوەکان هەمان ناوەکانی ڕائووس ٤ن.',
+            noteDavid: 'ئەمە لیستەکەی ئیبن ئیسحاقە: هەمان لیستی پاشاکانی یەهووزا لە یەکەم پوختەی مێژوودا. مەتا سێیانی تێدا نییە، لۆقاش ڕەچەڵەکەکە بە ناتاندا دەبات کە کوڕێکی تری داودە (د.خ).',
+            noteImran: 'لە یاشهەمەوە زنجیرەکە نزیکەی شەش سەدە باز دەدات بۆ عیمران، بۆیە ژمارەی نەوەکان لێرەوە نزیکەیین. زنجیرەیەکی تر، کە ئیبن عەساکیر هێناویەتی، شوێن لیستەکەی مەتا دەکەوێت.',
+            editionBoth: 'بۆ ڕەچەڵەکی عیسا (د.خ): تاریخی تەبەری، چاپی لایدن (بەرگی یەکەم/لاپەڕە)؛ ئەلبیدایە وەننیهایەی ئیبن کەسیر، لێکۆڵینەوەی تورکی. ناوەکان بە شێوە عەرەبییەکەی لای تەبەری نووسراون، بۆیە هەندێک پاشا جیاوازن لەوەی لە کتێبی پیرۆزدا هاتووە.',
             leadAdam: 'نەوە بە نەوە، لە ئادەمەوە (د.خ) تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
             leadAbraham: 'نەوە بە نەوە، لە ئیبراهیمەوە (د.خ) تا محەممەد ﷺ، وەک ئیبن ئیسحاق تۆماری کردووە. دوگمەی لێدان دابگرە، یان هەر ناوێک هەڵبژێرە بۆ ئەوەی بزانیت کێیە و لە کوێدا نووسراوە.',
             hint: 'ناوێک لەسەر هێڵەکە هەڵبژێرە بۆ ئەوەی بزانیت کێیە و سەرچاوەکانی ببینیت',
             play: 'لێدان', pause: 'ڕاگرتن', replay: 'دووبارە لێدانەوە',
-            prev: 'نەوەی پێشوو', next: 'نەوەی دواتر', speed: 'خێرایی', sound: 'دەنگ',
+            prev: 'نەوەی پێشوو', next: 'نەوەی دواتر', speed: 'خێرایی', sound: 'مۆسیقا و دەنگ',
             list: 'هەموو نەوەکان', timeline: 'نەوەکان', close: 'داخستن', loading: 'بارکردن…',
             canvas: 'ڕەچەڵەکی محەممەد ﷺ، نەوە بە نەوە کێشراوە',
             gen: 'نەوەی {n}', genApprox: 'نەوەی نزیکەی {n}',
@@ -655,7 +711,7 @@
             partDisputed: 'لە ئیسماعیلەوە \u0001(د.خ)\u0002 تا عەدنان', partAgreed: 'لە عەدنانەوە تا محەممەد ﷺ',
             noteEarly: 'ئەم ناوانە بە شێوەی عەرەبی لە پەیدابوون ٥ و ١١ یشدا هاتوون.',
             noteEarlyAbraham: 'ئیبراهیم (د.خ) و ئیسماعیلی کوڕی (د.خ)، کە هەردووکیان لە قورئاندا ناویان هاتووە؛ بۆیە ئەم دوو ژمارەیە وردن.',
-            noteDisputed: 'لەسەر ناوەکانی ئێرە ناکۆکی هەیە: ئیبن ئیسحاق حەوت ناو دەهێنێت و لیستەکانی تر نزیکەی چل، و زۆربەیان بە قەیزەردا دەڕۆن نەک بە نابیتدا. بۆیە ژمارەی نەوەکان لێرەوە نزیکەیین.',
+            noteDisputed: 'لەسەر ناوەکانی ئێرە ناکۆکی هەیە: ئیبن ئیسحاق حەوت ناو دەهێنێت و لیستەکانی تر نزیکەی چل. زۆربەیان بە قەیزەردا دەڕۆن نەک بە نابیتدا. بۆیە ژمارەی نەوەکان لێرەوە نزیکەیین.',
             noteAgreed: 'لە عەدنانەوە تا محەممەد ﷺ، ڕەچەڵەکناسان کۆکن.',
             edition: 'ژمارەی لاپەڕەکان: سیرەی ئیبن هیشام، لێکۆڵینەوەی سەقا و ئەبیاری و شەلەبی، بەرگی یەکەم؛ تاریخی تەبەری، چاپی دار المعارف (بەرگ/لاپەڕە) و چاپی لایدن. ژمارەی فەرموودەکان بەپێی ژمارەکردنی محەممەد فوئاد عەبدولباقی (بوخاری و موسلیم) و مۆئەسەسەی ڕیسالە (ئەحمەد). سەرچاوەکان هیچ ساڵێک نادەن: درێژیی هەر هێڵێک تەنیا بۆ نمایشەکەیە.'
           },
@@ -666,11 +722,27 @@
             site: 'قرآني بيروز — كتاب الله',
             fromAdam: 'من آدم \u0001(عليه السلام)\u0002', fromAbraham: 'من إبراهيم \u0001(عليه السلام)\u0002', variants: 'بداية السلسلة',
             title: 'نسب محمد ﷺ',
+            both: 'محمد ﷺ وعيسى \u0001(عليه السلام)\u0002',
+            pageTitleBoth: 'نسب محمد ﷺ وعيسى (عليه السلام) — قرآني بيروز',
+            descriptionBoth: 'نسب محمد ﷺ وعيسى (عليه السلام) جيلًا بعد جيل من آدم (عليه السلام)، كما رواه ابن إسحاق والطبري، مع مصدر كل اسم.',
+            titleBoth: 'نسب محمد ﷺ وعيسى \u0001(عليه السلام)\u0002',
+            leadBoth: 'سلسلتان من أبٍ واحد: جيلًا بعد جيل، من آدم إلى إبراهيم (عليهما السلام)، ثم من طريق إسماعيل (عليه السلام) إلى محمد ﷺ، ومن طريق إسحاق (عليه السلام) إلى عيسى (عليه السلام)، كما رواهما ابن إسحاق والطبري. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
+            canvasBoth: 'نسب محمد ﷺ وعيسى (عليه السلام) مرسومًا جيلًا بعد جيل',
+            lineM: 'محمد ﷺ', lineJ: 'عيسى \u0001(عليه السلام)\u0002', lines: 'السلسلة',
+            lgJesus: 'نسب عيسى (عليه السلام)', lgDisputedBoth: 'أسماء مختلَف فيها، والقفزة قبل عمران',
+            lgAltBoth: 'طرق أخرى: قيذر (أكثر القوائم الأخرى) وناثان (لوقا)', lgMaternalBoth: 'الأمّان: آمنة ونسبها، ومريم',
+            lgStar: 'نبيٌّ ذُكر اسمه في القرآن',
+            partTrunk: 'من آدم إلى إبراهيم \u0001(عليهما السلام)\u0002',
+            partIsaac: 'من إسحاق إلى داود \u0001(عليهما السلام)\u0002', partDavid: 'من سليمان \u0001(عليه السلام)\u0002 إلى ياشهم', partImran: 'من عمران إلى عيسى \u0001(عليه السلام)\u0002',
+            noteIsaac: 'هذه السلسلة ساقها الطبري في أول خبر داود (عليه السلام) بلا إسناد، وأسماؤها هي أسماء راعوث ٤.',
+            noteDavid: 'هذه قائمة ابن إسحاق، وهي قائمة ملوك يهوذا نفسها في أخبار الأيام الأول. ومتّى يُسقط ثلاثةً منهم، ولوقا يسوق النسب من ناثان، ابنٍ آخر لداود (عليه السلام).',
+            noteImran: 'من ياشهم تقفز السلسلة نحو ستة قرون إلى عمران؛ ولذلك فأرقام الأجيال من هنا تقريبية. وثمّة سلسلة أخرى عند ابن عساكر تتبع قائمة متّى.',
+            editionBoth: 'ولنسب عيسى (عليه السلام): تاريخ الطبري، ط. ليدن (السلسلة الأولى/الصفحة)؛ والبداية والنهاية لابن كثير بتحقيق التركي. والأسماء بصيغتها عند الطبري، ولذلك يختلف بعض الملوك عن صيغتهم في الكتاب المقدس.',
             leadAdam: 'جيلًا بعد جيل، من آدم (عليه السلام) إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
             leadAbraham: 'جيلًا بعد جيل، من إبراهيم (عليه السلام) إلى محمد ﷺ، كما رواه ابن إسحاق. اضغط زر التشغيل، أو اختر أيّ اسم لتعرف صاحبه وأين ورد ذكره.',
             hint: 'اختر اسمًا على الخط لتعرف صاحبه ومصادره',
             play: 'تشغيل', pause: 'إيقاف مؤقت', replay: 'إعادة التشغيل',
-            prev: 'الجيل السابق', next: 'الجيل التالي', speed: 'السرعة', sound: 'الصوت',
+            prev: 'الجيل السابق', next: 'الجيل التالي', speed: 'السرعة', sound: 'الموسيقى والصوت',
             list: 'كل الأجيال', timeline: 'الأجيال', close: 'إغلاق', loading: 'جارٍ التحميل…',
             canvas: 'نسب محمد ﷺ مرسومًا جيلًا بعد جيل',
             gen: 'الجيل {n}', genApprox: 'الجيل: نحو {n}',
@@ -694,11 +766,27 @@
             site: 'Qurany Piroz — The Book of God',
             fromAdam: 'From Adam \u0001(pbuh)\u0002', fromAbraham: 'From Abraham \u0001(pbuh)\u0002', variants: 'Where the line starts',
             title: 'The Line of Muhammad ﷺ',
+            both: 'Muhammad ﷺ and Jesus \u0001(pbuh)\u0002',
+            pageTitleBoth: 'The Lines of Muhammad ﷺ and Jesus (pbuh) — Qurany Piroz',
+            descriptionBoth: 'The lines of Muhammad ﷺ and Jesus (pbuh), generation by generation from Adam (pbuh), as Ibn Ishaq and al-Tabari recorded them, with the source of every name.',
+            titleBoth: 'The Lines of Muhammad ﷺ and Jesus \u0001(pbuh)\u0002',
+            leadBoth: 'Two lines from one father: generation by generation from Adam (pbuh) to Abraham (pbuh), then through Ishmael (pbuh) to Muhammad ﷺ and through Isaac (pbuh) to Jesus (pbuh), as Ibn Ishaq and al-Tabari recorded them. Press play, or select any name to see who it is and where it is written.',
+            canvasBoth: 'The lines of Muhammad ﷺ and Jesus (pbuh), drawn generation by generation',
+            lineM: 'Muhammad ﷺ', lineJ: 'Jesus \u0001(pbuh)\u0002', lines: 'Whose line',
+            lgJesus: 'The line of Jesus (pbuh)', lgDisputedBoth: 'Names that are disputed, and the leap before Imran',
+            lgAltBoth: 'Other routes: Kedar (most other lists) and Nathan (Luke)', lgMaternalBoth: 'The mothers: Aminah and her line, and Mary',
+            lgStar: 'A prophet named in the Quran',
+            partTrunk: 'Adam \u0001(pbuh)\u0002 to Abraham \u0001(pbuh)\u0002',
+            partIsaac: 'Isaac \u0001(pbuh)\u0002 to David \u0001(pbuh)\u0002', partDavid: 'Solomon \u0001(pbuh)\u0002 to Josiah', partImran: 'Imran to Jesus \u0001(pbuh)\u0002',
+            noteIsaac: 'al-Tabari gives this chain at the head of his account of David (pbuh), with no chain of narrators. Its names are those of Ruth 4.',
+            noteDavid: 'This is Ibn Ishaq’s list, the same as the kings of Judah in 1 Chronicles. Matthew skips three of them, and Luke goes through Nathan, another son of David (pbuh).',
+            noteImran: 'From Josiah, the list leaps some six centuries to Imran, so the numbers from here on are approximate (~). Another chain, given by Ibn Asakir, follows Matthew’s list instead.',
+            editionBoth: 'For the line of Jesus (pbuh): al-Tabari, Tarikh, Leiden edition (I, page); Ibn Kathir, al-Bidaya wa-l-Nihaya, ed. al-Turki. The Arabic names are in al-Tabari’s forms, so some kings differ from their form in an Arabic Bible.',
             leadAdam: 'Generation by generation, from Adam (pbuh) to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
             leadAbraham: 'Generation by generation, from Abraham (pbuh) to Muhammad ﷺ, as Ibn Ishaq recorded it. Press play, or select any name to see who it is and where it is written.',
             hint: 'Select a name on the line to see who it is and its sources',
             play: 'Play', pause: 'Pause', replay: 'Play again',
-            prev: 'Previous generation', next: 'Next generation', speed: 'Speed', sound: 'Sound',
+            prev: 'Previous generation', next: 'Next generation', speed: 'Speed', sound: 'Music and sound',
             list: 'All generations', timeline: 'Generations', close: 'Close', loading: 'Loading…',
             canvas: 'The line of Muhammad ﷺ, drawn generation by generation',
             gen: 'Generation {n}', genApprox: 'Generation ~{n}',
@@ -764,23 +852,19 @@
         var root = document.documentElement;
         root.lang = lang;
         root.dir = rtl ? 'rtl' : 'ltr';
-        document.title = S.pageTitle;
-        document.querySelector('meta[name="description"]').setAttribute('content', S.description);
         $('back-text').textContent = S.back;
         if (lang !== 'ckb') $('back').href = '/?lang=' + lang;
         $('site-name').textContent = S.site;
         $('year').textContent = num(new Date().getFullYear());
+        rich($('tab-both-text'), S.both);
         rich($('tab-adam-text'), S.fromAdam);
         rich($('tab-abraham-text'), S.fromAbraham);
         $('tab-adam-n').textContent = num(50);
         $('tab-abraham-n').textContent = num(31);
         $('tabs').setAttribute('aria-label', S.variants);
-        $('title').textContent = S.title;
         $('legend-title').textContent = S.legendTitle;
-        $('edition').textContent = S.edition;
         $('poster-hint').textContent = S.hint;
         $('loading-text').textContent = S.loading;
-        $('cv').setAttribute('aria-label', S.canvas);
         $('prev').setAttribute('aria-label', S.prev);
         $('next').setAttribute('aria-label', S.next);
         $('card-close').setAttribute('aria-label', S.close);
@@ -790,30 +874,36 @@
         $('card-src-label').textContent = S.sources;
 
         // The key: one short stroke for each kind of line drawn.
-        (function legend() {
+        function legend() {
+          var two = from === 'both';
           var rows = [
             [S.lgMain, '<path d="M2 5h30" stroke="rgba(246,206,124,0.3)" stroke-width="6" stroke-linecap="round"/><path d="M2 5h30" stroke="#FFF1D6" stroke-width="2.4" stroke-linecap="round"/>'],
-            [S.lgDisputed, '<path d="M2 5h30" stroke="#E4BA70" stroke-width="2.4" stroke-dasharray="7 5"/>'],
-            [S.lgAlt, '<path d="M3 5h29" stroke="#E4BA70" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 6"/>'],
-            [S.lgMaternal, '<path d="M2 5h30" stroke="#F0A8BC" stroke-width="2.4" stroke-linecap="round"/>'],
-            [S.lgOthers, '<path d="M2 5h30" stroke="rgba(170,170,200,0.55)" stroke-width="1.4" stroke-linecap="round"/>']
-          ];
+            two && [S.lgJesus, '<path d="M2 5h30" stroke="rgba(208,224,252,0.3)" stroke-width="6" stroke-linecap="round"/><path d="M2 5h30" stroke="#ECF3FF" stroke-width="2.4" stroke-linecap="round"/>'],
+            [two ? S.lgDisputedBoth : S.lgDisputed, '<path d="M2 5h30" stroke="#E4BA70" stroke-width="2.4" stroke-dasharray="7 5"/>'],
+            [two ? S.lgAltBoth : S.lgAlt, '<path d="M3 5h29" stroke="#E4BA70" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 6"/>'],
+            [two ? S.lgMaternalBoth : S.lgMaternal, '<path d="M2 5h30" stroke="#F0A8BC" stroke-width="2.4" stroke-linecap="round"/>'],
+            [S.lgOthers, '<path d="M2 5h30" stroke="rgba(170,170,200,0.55)" stroke-width="1.4" stroke-linecap="round"/>'],
+            two && [S.lgStar, '<path d="M17 0q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z" fill="#ECECF2"/>']
+          ].filter(Boolean);
           var ul = $('legend');
+          ul.textContent = '';
           rows.forEach(function (r) {
             var li = el('li');
             li.innerHTML = '<svg viewBox="0 0 34 10" aria-hidden="true" fill="none">' + r[1] + '</svg>';
             li.appendChild(el('span', null, r[0]));
             ul.appendChild(li);
           });
-        })();
+        }
 
         // ---------- state ----------
         var canvas = $('cv'), frameEl = $('frame'), box = $('box'), card = $('card'), scrub = $('scrub'), rail = $('rail');
         var panel = $('panel'), stage = $('stage');
         var qs = new URLSearchParams(location.search);
-        var from = qs.get('from') === 'abraham' ? 'abraham' : 'adam';
+        var from = /^(adam|abraham)$/.test(qs.get('from')) ? qs.get('from') : 'both';
         var D = null, E = null;
-        var t = 0, playing = false, started = false, sel = null, lastNow = 0, curGen = -1, dragging = false, wasPlaying = false;
+        var t = 0, playing = false, started = false, sel = null, lastNow = 0, nowKey = '', dragging = false, wasPlaying = false;
+        var cursor = -1;     // the step last picked, while the line is still on it
+        var lineShown = 'M'; // whose line the list shows after Abraham, with two lines
         var SPEEDS = [1, 1.5, 2, 0.5], speedIx = 0;
         var POSTER = 1.0;
         var genEls = [];
@@ -824,10 +914,10 @@
         function baseName(o) { return lang === 'en' ? Data.titleCase(o.en) : o[lang]; }
         // A prophet's name with its honorific, marked for rich().
         function dispName(o) { return baseName(o) + (Data.PROPHETS.indexOf(o.en) >= 0 ? ' \u0001' + Data.HON[lang] + '\u0002' : ''); }
-        function genLabel(i) { return fill(i >= D.APPROX_FROM ? S.genApprox : S.gen, { n: num(i + 1) }); }
-        function mainName(i) { var g = D.GEN[i]; return { en: g[0], ar: g[1], ckb: g[2] }; }
+        function genLabel(p) { return fill(p.approx ? S.genApprox : S.gen, { n: num(p.n) }); }
+        function mainInfo(p) { return p.src.j !== undefined ? Data.jInfo(p.src.j) : Data.mainInfo(D, p.src.main); }
         // Where to stop when a generation is picked: just after the birth, with its caption showing.
-        function genTime(i) { var T = E.T; return T[i] + Math.min(0.9, 0.6 * (T[i + 1] - T[i])); }
+        function genTime(p) { return p.t + Math.min(0.9, 0.6 * (p.tNext - p.t)); }
 
         function appendRefs(parent, refs, cls) {
           if (!refs || !refs.length) return;
@@ -846,14 +936,14 @@
         // ---------- the card ----------
         function personInfo(p) {
           var info = { name: '', alt: '', rel: '', gen: '', notes: [], refs: [], color: p.color };
-          if (p.src && p.src.main !== undefined) {
-            var i = p.src.main, mi = Data.mainInfo(D, i);
+          if (p.kind === 'main') {
+            var mi = mainInfo(p);
             info.name = dispName(p.name);
-            info.gen = genLabel(i);
-            if (i > 0) info.rel = fill(S.sonOf, { p: dispName(E.MAIN[i - 1].name) });
+            info.gen = genLabel(p);
+            if (p.parent) info.rel = fill(p.src.f ? S.daughterOf : S.sonOf, { p: dispName(p.parent.name) });
             info.notes = mi.notes.map(function (n) { return { text: n.t[lang], refs: n.r }; });
             info.refs = mi.refs;
-            if (i === E.N - 1) info.color = [255, 214, 140];
+            if (p.last) info.color = p.glow;
           } else {
             var e = p.src || {};
             var par = p.parent && p.parent.name ? dispName(p.parent.name) : '';
@@ -893,55 +983,102 @@
           early: { adam: [S.noteEarly, [['IH', '1:2–3'], ['GEN', '5:1–32'], ['GEN', '11:10–26']]],
                    abraham: [S.noteEarlyAbraham, [['Q', 2, '127']]] },
           disputed: [S.noteDisputed, [['IH', '1:1–2'], ['TL', '1114–23'], ['IS', '1:48']]],
-          agreed: [S.noteAgreed, [['ZAD', '1:53'], ['ISTIAB', '1:25–26'], ['BIDAYA', '3:360']]]
+          agreed: [S.noteAgreed, [['ZAD', '1:53'], ['ISTIAB', '1:25–26'], ['BIDAYA', '3:360']]],
+          trunk: [S.noteEarly, [['IH', '1:2–3'], ['GEN', '5:1–32'], ['GEN', '11:10–26']]],
+          isaac: [S.noteIsaac, [['TL', '559'], ['RUTH', '4:18–22']]],
+          david: [S.noteDavid, [['TL', '712'], ['CHR', '3:10–14'], ['MATT', '1:8'], ['LUKE', '3:23–31']]],
+          imran: [S.noteImran, [['TL', '712'], ['MATT', '1:11–16'], ['BIDAYA', '2:418']]]
         };
+        var PART_TITLES = { early: S.partEarly, disputed: S.partDisputed, agreed: S.partAgreed, trunk: S.partTrunk, isaac: S.partIsaac, david: S.partDavid, imran: S.partImran };
 
         function buildPanel() {
-          $('lead').textContent = from === 'abraham' ? S.leadAbraham : S.leadAdam;
+          var two = from === 'both';
+          document.title = two ? S.pageTitleBoth : S.pageTitle;
+          document.querySelector('meta[name="description"]').setAttribute('content', two ? S.descriptionBoth : S.description);
+          canvas.setAttribute('aria-label', two ? S.canvasBoth : S.canvas);
+          rich($('title'), two ? S.titleBoth : S.title);
+          $('lead').textContent = two ? S.leadBoth : (from === 'abraham' ? S.leadAbraham : S.leadAdam);
+          $('edition').textContent = S.edition + (two ? ' ' + S.editionBoth : '');
+          legend();
           var parts = $('parts');
           parts.textContent = '';
           genEls = [];
-          D.PARTS.forEach(function (part) {
+          // person(i) = the i-th of the line in E.MAIN
+          function addPart(box, part, person) {
             var key = part[2];
             var sec = el('section', 'part');
-            var title = key === 'early' ? (from === 'abraham' ? S.partEarlyAbraham : S.partEarly) : (key === 'disputed' ? S.partDisputed : S.partAgreed);
-            sec.appendChild(rich(el('h2', 'part__title'), title));
+            sec.appendChild(rich(el('h2', 'part__title'), key === 'early' && from === 'abraham' ? S.partEarlyAbraham : PART_TITLES[key]));
             var pn = key === 'early' ? PART_NOTES.early[from] : PART_NOTES[key];
             var p = el('p', 'part__note', pn[0] + ' ');
             appendRefs(p, pn[1]);
             sec.appendChild(p);
             var ol = el('ol', 'gens');
-            for (var i = part[0]; i <= part[1]; i++) ol.appendChild(genItem(i));
+            for (var i = part[0]; i <= part[1]; i++) ol.appendChild(genItem(person(i)));
             sec.appendChild(ol);
-            parts.appendChild(sec);
+            box.appendChild(sec);
+          }
+          var main = function (i) { return E.MAIN[i]; };
+          if (!two) { D.PARTS.forEach(function (part) { addPart(parts, part, main); }); return; }
+
+          // The trunk, then a switch between the two lines from Abraham on.
+          addPart(parts, D.PARTS[0], main);
+          var sw = el('div', 'lines');
+          sw.setAttribute('role', 'tablist');
+          sw.setAttribute('aria-label', S.lines);
+          var boxes = { M: el('div'), J: el('div') };
+          [['M', S.lineM, [255, 214, 140]], ['J', S.lineJ, [208, 224, 252]]].forEach(function (l) {
+            var b = rich(el('button'), l[1]);
+            b.type = 'button'; b.id = 'line-' + l[0];
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-controls', 'line-list-' + l[0]);
+            b.style.setProperty('--line-c', rgb(l[2]));
+            b.addEventListener('click', function () { lastPanelScroll = Date.now(); showLine(l[0]); });
+            sw.appendChild(b);
+            boxes[l[0]].id = 'line-list-' + l[0];
+            boxes[l[0]].setAttribute('role', 'tabpanel');
+            boxes[l[0]].setAttribute('aria-labelledby', b.id);
+          });
+          parts.appendChild(sw);
+          D.PARTS.slice(1).forEach(function (part) { addPart(boxes.M, part, main); });
+          D.PARTS_J.forEach(function (part) { addPart(boxes.J, part, function (i) { return E.MAIN[E.N + i - D.J_FROM]; }); });
+          parts.appendChild(boxes.M);
+          parts.appendChild(boxes.J);
+          showLine(lineShown);
+        }
+
+        function showLine(l) {
+          lineShown = l;
+          if (from !== 'both') return;
+          ['M', 'J'].forEach(function (x) {
+            $('line-' + x).setAttribute('aria-selected', x === l ? 'true' : 'false');
+            $('line-list-' + x).hidden = x !== l;
           });
         }
 
-        function genItem(i) {
-          var g = D.GEN[i];
-          var li = el('li', 'gen' + ((g[5] || {}).disputed ? ' gen--disputed' : ''));
-          li.style.setProperty('--era', rgb(i === D.GEN.length - 1 ? [255, 214, 140] : D.ERAS[g[4]].c));
+        function genItem(p) {
+          var li = el('li', 'gen' + (p.disputed ? ' gen--disputed' : ''));
+          li.style.setProperty('--era', rgb(p.last ? p.glow : p.color));
           var b = el('button', 'gen__btn');
           b.type = 'button';
-          var name = dispName(mainName(i));
-          b.setAttribute('aria-label', genLabel(i) + (rtl ? '، ' : ', ') + plain(name));
-          b.appendChild(el('span', 'gen__n', (i >= D.APPROX_FROM ? '~' : '') + num(i + 1)));
+          var name = dispName(p.name);
+          b.setAttribute('aria-label', genLabel(p) + (rtl ? '، ' : ', ') + plain(name));
+          b.appendChild(el('span', 'gen__n', (p.approx ? '~' : '') + num(p.n)));
           var body = el('span', 'gen__body');
           body.appendChild(rich(el('span', 'gen__name'), name));
-          if (lang !== 'ar') { var ar = el('span', 'gen__ar', g[1]); ar.lang = 'ar'; ar.dir = 'rtl'; body.appendChild(ar); }
+          if (lang !== 'ar') { var ar = el('span', 'gen__ar', p.name.ar); ar.lang = 'ar'; ar.dir = 'rtl'; body.appendChild(ar); }
           b.appendChild(body);
           b.addEventListener('click', function () {
-            seekGen(i, true);
+            seekTo(p, true);
             if (!wide.matches) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
           li.appendChild(b);
-          var notes = Data.mainInfo(D, i).notes;
+          var notes = mainInfo(p).notes;
           if (notes.length) {
             var ul = el('ul', 'gen__notes');
             notes.forEach(function (n) { var x = el('li', null, n.t[lang] + ' '); appendRefs(x, n.r); ul.appendChild(x); });
             li.appendChild(ul);
           }
-          genEls[i] = li;
+          genEls[p.mi] = li;
           return li;
         }
 
@@ -949,33 +1086,38 @@
         function buildScrub() {
           var dim = $('segs-dim'), lit = $('segs-lit'), ticks = $('ticks');
           dim.textContent = ''; lit.textContent = ''; ticks.textContent = '';
-          var T = E.T, DUR = E.DURATION, N = E.N;
-          function seg(a, b, bg) {
+          var DUR = E.DURATION, two = from === 'both';
+          scrub.classList.toggle('scrub--two', two);
+          function seg(a, b, bg, lane) {
             [dim, lit].forEach(function (c) {
-              var s = el('div', 'seg');
+              var s = el('div', 'seg' + (lane || ''));
               s.style.setProperty('inset-inline-start', (a / DUR * 100) + '%');
               s.style.width = ((b - a) / DUR * 100) + '%';
               s.style.background = bg;
               c.appendChild(s);
             });
           }
-          seg(0, T[0], 'rgba(244,214,150,0.55)');
-          var i = 0;
-          while (i < N) {
-            var g = D.GEN[i], key = g[4] + ((g[5] || {}).disputed ? '-d' : ''), j = i;
-            while (j + 1 < N && (D.GEN[j + 1][4] + ((D.GEN[j + 1][5] || {}).disputed ? '-d' : '')) === key && j + 1 < N - 1) j++;
-            var c = i === N - 1 ? 'rgb(255,214,140)' : rgb(D.ERAS[g[4]].c);
-            var bg = (g[5] || {}).disputed ? 'repeating-linear-gradient(90deg,' + c + ' 0 5px,transparent 5px 8px)' : c;
-            seg(T[i], T[j + 1], bg);
-            i = j + 1;
+          // One band for each run of generations of the same era; the last person's runs to the end.
+          function band(list, end, lane) {
+            for (var i = 0, j; i < list.length; i = j) {
+              var p = list[i], c = rgb(p.last ? p.glow : p.color);
+              for (j = i + 1; j < list.length && !list[j].last && list[j].era === p.era && list[j].disputed === p.disputed && String(list[j].color) === String(p.color);) j++;
+              seg(p.t, p.last ? DUR : (j < list.length ? list[j].t : end), p.disputed ? 'repeating-linear-gradient(90deg,' + c + ' 0 5px,transparent 5px 8px)' : c, lane);
+            }
           }
-          seg(T[N], DUR, 'rgb(255,214,140)');
-          for (i = 1; i < N; i++) {
+          seg(0, E.INTRO, 'rgba(244,214,150,0.55)');
+          if (two) {
+            band(E.MAIN.slice(0, 20), E.MAIN[20].t, '');
+            band(E.MAIN.slice(20, E.N), DUR, ' seg--m');
+            band(E.MAIN.slice(E.N), DUR, ' seg--j');
+          } else band(E.MAIN, DUR, '');
+          E.STEPS.forEach(function (p, i) {
+            if (!i) return;
             var tk = el('div', 'tick');
-            tk.style.setProperty('inset-inline-start', (T[i] / DUR * 100) + '%');
+            tk.style.setProperty('inset-inline-start', (p.t / DUR * 100) + '%');
             ticks.appendChild(tk);
-          }
-          scrub.setAttribute('aria-valuemax', String(N));
+          });
+          scrub.setAttribute('aria-valuemax', String(E.STEPS.length));
         }
 
         function scrubTo(ev) {
@@ -991,7 +1133,7 @@
           ev.preventDefault();
           try { scrub.setPointerCapture(ev.pointerId); } catch (e) {}
           dragging = true; wasPlaying = playing; playing = false; started = true;
-          sel = null; hideCard();
+          sel = null; cursor = -1; hideCard();
           scrub.classList.add('is-drag');
           scrubTo(ev);
         });
@@ -1000,7 +1142,7 @@
           if (!dragging) return;
           dragging = false;
           scrub.classList.remove('is-drag');
-          if (wasPlaying && t < E.DURATION) { playing = true; lastNow = performance.now(); }
+          if (wasPlaying && t < E.DURATION) { playing = true; lastNow = performance.now(); startMusic(); }
           requestDraw();
         }
         scrub.addEventListener('pointerup', endDrag);
@@ -1009,7 +1151,7 @@
 
         scrub.addEventListener('keydown', function (ev) {
           if (!E) return;
-          var cur = E.focusIndex(t), i;
+          var cur = curStep(), i;
           switch (ev.key) {
             case 'ArrowRight': i = cur + (rtl ? -1 : 1); break;
             case 'ArrowLeft': i = cur + (rtl ? 1 : -1); break;
@@ -1018,15 +1160,49 @@
             case 'PageUp': i = cur + 5; break;
             case 'PageDown': i = cur - 5; break;
             case 'Home': i = 0; break;
-            case 'End': i = E.N - 1; break;
+            case 'End': i = E.STEPS.length - 1; break;
             case ' ': case 'Enter': ev.preventDefault(); togglePlay(); return;
             default: return;
           }
           ev.preventDefault();
-          seekGen(clamp(i, 0, E.N - 1), !card.hidden);
+          seekTo(E.STEPS[clamp(i, 0, E.STEPS.length - 1)], !card.hidden);
         });
 
-        // ---------- sound: a glassy tick for each birth, made here (nothing is downloaded) ----------
+        // ---------- music ----------
+        // The soundtrack of the video of this version: the music, with a tick at every birth. The page's
+        // timeline is the video's, so second t of one is second t of the other. It is downloaded only
+        // when the line is played with the sound on; until it can play, and if it cannot, the ticks are
+        // made here instead (below).
+        var music = new Audio(), lastSync = 0;
+        music.preload = 'none';
+        function startMusic() {
+          if (!sound || !playing || !E) return;
+          var src = '/lineage/audio/' + (from === 'both' ? (rtl ? 'both-rtl' : 'both-ltr') : from) + '.m4a?v=20261226a';
+          if (music.getAttribute('src') !== src) music.setAttribute('src', src);
+          music.playbackRate = SPEEDS[speedIx];
+          try { music.currentTime = t; } catch (e) {}
+          lastSync = performance.now();
+          var pr = music.play();
+          if (pr && pr.catch) pr.catch(function () {}); // refused or interrupted: the ticks go on
+        }
+        function musicLive() { return !music.paused && !music.seeking && !music.ended && music.readyState >= 3; }
+        // Keeps the picture and the music together: small differences are taken up by the picture, and
+        // after a jump the music is moved to where the picture is.
+        function follow(nt, now) {
+          if (!musicLive()) return nt;
+          var off = music.currentTime - nt;
+          if (Math.abs(off) < 0.3) return Math.max(t, nt + off * 0.12);
+          if (now - lastSync > 700) { lastSync = now; music.currentTime = nt; }
+          return nt;
+        }
+        // A hidden tab stops drawing, so the music waits with it.
+        var resume = false;
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { if (playing) { resume = true; playing = false; music.pause(); } }
+          else if (resume) { resume = false; playing = true; lastNow = performance.now(); startMusic(); requestDraw(); }
+        });
+
+        // ---------- ticks: a glassy tick for each birth, made here, for when the music is not playing ----------
         var actx = null, master = null;
         function ensureAudio() {
           if (!sound) return;
@@ -1040,33 +1216,39 @@
           }
           if (actx.state === 'suspended') actx.resume();
         }
-        function tone(f, amp, tau, at) {
+        function tone(f, amp, tau, at, out) {
           var o = actx.createOscillator(), g = actx.createGain();
           o.type = 'sine';
           o.frequency.value = f;
           g.gain.setValueAtTime(0, at);
           g.gain.linearRampToValueAtTime(amp, at + 0.003);
           g.gain.setTargetAtTime(0, at + 0.003, tau);
-          o.connect(g); g.connect(master);
+          o.connect(g); g.connect(out);
           o.start(at); o.stop(at + 0.01 + tau * 7);
         }
+        // Jesus's line ticks a fifth lower and a little softer, and each column leans to its own side.
         var BASE = 4264, DEG = [0, 2, 4, 7, 9];
-        function ping(i) {
-          if (!sound || !actx || actx.state !== 'running') return;
-          var at = actx.currentTime + 0.01;
-          if (i === E.N - 1) {
-            var F = BASE * Math.pow(2, 7 / 12);
-            tone(BASE, 0.17, 0.32, at); tone(BASE * 2.53, 0.14, 0.12, at);
-            tone(F, 0.09, 0.28, at); tone(F * 2.53, 0.07, 0.10, at);
+        function ping(p) {
+          if (!sound || !actx || actx.state !== 'running' || musicLive()) return;
+          var at = actx.currentTime + 0.01, j = p.ch === 'J', base = j ? BASE / 1.5 : BASE, v = j ? 0.8 : 1, out = master;
+          if (p.grp && actx.createStereoPanner) {
+            out = actx.createStereoPanner();
+            out.pan.value = (j === rtl ? -1 : 1) * 0.22;
+            out.connect(master);
+          }
+          if (p.last) {
+            var F = base * Math.pow(2, 7 / 12);
+            tone(base, 0.17 * v, 0.32, at, out); tone(base * 2.53, 0.14 * v, 0.12, at, out);
+            tone(F, 0.09 * v, 0.28, at, out); tone(F * 2.53, 0.07 * v, 0.10, at, out);
           } else {
-            var f0 = BASE * Math.pow(2, DEG[i % 5] / 12);
-            tone(f0, 0.16, 0.13, at); tone(f0 * 2.53, 0.14, 0.06, at);
+            var f0 = base * Math.pow(2, DEG[p.idx % 5] / 12);
+            tone(f0, 0.16 * v, 0.13, at, out); tone(f0 * 2.53, 0.14 * v, 0.06, at, out);
           }
         }
         function ticksBetween(a, b) {
-          var hit = -1;
-          for (var i = 0; i < E.N; i++) if (E.T[i] > a && E.T[i] <= b) hit = i;
-          if (hit >= 0) ping(hit);
+          var hit = null;
+          E.STEPS.forEach(function (p) { if (p.t > a && p.t <= b) hit = p; });
+          if (hit) ping(hit);
         }
 
         // ---------- playing ----------
@@ -1079,12 +1261,13 @@
           if (playing) {
             var dt = clamp((now - lastNow) / 1000, 0, 0.1);
             lastNow = now;
-            var nt = Math.min(E.DURATION, t + dt * SPEEDS[speedIx]);
+            var nt = Math.min(E.DURATION, follow(t + dt * SPEEDS[speedIx], now));
             ticksBetween(t, nt);
             t = nt;
             if (t >= E.DURATION) playing = false;
             else requestDraw();
           }
+          if (!playing && !music.paused) music.pause();
           E.render(t, sel);
           updateUI();
         }
@@ -1092,9 +1275,10 @@
         function play() {
           if (!E) return;
           if (!started || t >= E.DURATION - 0.05) t = 0;
-          started = true; playing = true; sel = null;
+          started = true; playing = true; sel = null; cursor = -1;
           hideCard(); setHash(null);
           ensureAudio();
+          startMusic();
           lastNow = performance.now();
           requestDraw();
         }
@@ -1102,33 +1286,51 @@
         function pause() { playing = false; requestDraw(); }
         function togglePlay() { if (playing) pause(); else play(); }
 
-        function seekGen(i, select) {
-          if (!E) return;
-          i = clamp(i, 0, E.N - 1);
+        // Goes to a person on one of the lines, just after the birth.
+        function seekTo(p, select) {
+          if (!E || !p) return;
           playing = false; started = true;
-          t = genTime(i);
-          if (select) { sel = E.MAIN[i]; showCard(sel); setHash(i + 1); }
+          t = genTime(p);
+          cursor = p.step;
+          if (p.grp) showLine(p.ch);
+          if (select) { sel = p; showCard(p); setHash(hashOf(p)); }
           else { sel = null; hideCard(); }
           requestDraw();
         }
 
+        // The step the page is on: the one last picked, else the last birth. With two lines, the
+        // steps are the births of both, in order.
+        function curStep() { return cursor >= 0 ? cursor : E.stepAt(t); }
+
         function step(d) {
           if (!E) return;
-          var cur = t < E.INTRO ? (d > 0 ? -1 : 0) : E.focusIndex(t);
-          var i = clamp(cur + d, 0, E.N - 1);
-          if (playing) { t = E.T[i] + 0.02; started = true; requestDraw(); }
-          else seekGen(i, !card.hidden && sel && sel.kind === 'main');
+          var cur = t < E.INTRO ? (d > 0 ? -1 : 0) : curStep();
+          var p = E.STEPS[clamp(cur + d, 0, E.STEPS.length - 1)];
+          if (playing) { t = p.t + 0.02; started = true; lastSync = 0; requestDraw(); }
+          else seekTo(p, !card.hidden && sel && sel.kind === 'main');
         }
 
         function select(p) {
           playing = false; started = true;
           sel = p;
+          cursor = p.kind === 'main' ? p.step : -1;
+          if (p.grp) showLine(p.grp === 2 ? 'J' : 'M');
           showCard(p);
-          setHash(p.src && p.src.main !== undefined ? p.src.main + 1 : null);
+          setHash(p.kind === 'main' ? hashOf(p) : null);
           requestDraw();
         }
 
         function closeCard() { sel = null; hideCard(); setHash(null); requestDraw(); }
+
+        // "30" is generation 30 of Muhammad's line (or of the trunk), "j30" of Jesus's.
+        function hashOf(p) { return (p.ch === 'J' ? 'j' : '') + p.n; }
+        function fromHash() {
+          var h = /^#(j?)(\d+)$/.exec(location.hash);
+          if (!h) return null;
+          var j = h[1] && +h[2] > 20 ? 'J' : 'M';
+          if (h[1] && from !== 'both') return null;
+          return E.MAIN.filter(function (p) { return p.n === +h[2] && p.ch === j; })[0] || null;
+        }
 
         function setHash(n) {
           var url = location.pathname + location.search + (n ? '#' + n : '');
@@ -1156,24 +1358,28 @@
           shown($('play').querySelector('.i-play'), !playing);
           shown($('play').querySelector('.i-pause'), playing);
 
-          var cur = E.focusIndex(t);
-          if (cur !== curGen) {
-            if (curGen >= 0 && genEls[curGen]) genEls[curGen].classList.remove('is-now');
-            curGen = cur;
-            var name = dispName(mainName(cur));
-            $('now-gen').textContent = genLabel(cur);
+          // the person in focus, or one for each line
+          var who = E.focusPeople(t), key = who.map(function (p) { return p.mi; }).join(' ');
+          if (key !== nowKey) {
+            nowKey = key;
+            genEls.forEach(function (li) { li.classList.remove('is-now'); });
+            var name = who.map(function (p) { return dispName(p.name); }).join(' · ');
+            var gen = who.length === 1 ? genLabel(who[0]) : fill(S.gen, { n: who.map(function (p) { return (p.approx ? '~' : '') + num(p.n); }).join(' · ') });
+            $('now-gen').textContent = gen;
             rich($('now-name'), name);
-            scrub.setAttribute('aria-valuenow', String(cur + 1));
-            scrub.setAttribute('aria-valuetext', genLabel(cur) + (rtl ? '، ' : ', ') + plain(name));
-            var li = genEls[cur];
-            if (li) {
+            scrub.setAttribute('aria-valuenow', String(E.stepAt(t) + 1));
+            scrub.setAttribute('aria-valuetext', gen + (rtl ? '، ' : ', ') + plain(name));
+            who.forEach(function (p) {
+              var li = genEls[p.mi];
+              if (!li) return;
               li.classList.add('is-now');
+              if (p.grp && p.ch !== lineShown) return; // on the list that is not shown
               // keep the generation in view in the list beside the line, unless the reader is scrolling it
               if (started && wide.matches && Date.now() - lastPanelScroll > 2500) {
                 var top = li.offsetTop - panel.clientHeight / 2 + li.offsetHeight / 2;
                 panel.scrollTo({ top: Math.max(0, top), behavior: playing ? 'smooth' : 'auto' });
               }
-            }
+            });
           }
         }
 
@@ -1229,7 +1435,7 @@
           $('speed').textContent = num(v) + '×';
           $('speed').setAttribute('aria-label', S.speed + ' ' + num(v) + '×');
         }
-        $('speed').addEventListener('click', function () { speedIx = (speedIx + 1) % SPEEDS.length; showSpeed(); });
+        $('speed').addEventListener('click', function () { speedIx = (speedIx + 1) % SPEEDS.length; music.playbackRate = SPEEDS[speedIx]; showSpeed(); });
 
         function showSound() {
           $('sound').setAttribute('aria-pressed', sound ? 'true' : 'false');
@@ -1239,7 +1445,7 @@
         $('sound').addEventListener('click', function () {
           sound = !sound;
           try { localStorage.setItem('qp-lineage-sound', sound ? 'on' : 'off'); } catch (e) {}
-          if (sound) ensureAudio();
+          if (sound) { ensureAudio(); startMusic(); } else music.pause();
           showSound();
         });
 
@@ -1255,8 +1461,8 @@
           }
         });
 
-        // ---------- the two versions ----------
-        var tabs = [$('tab-adam'), $('tab-abraham')];
+        // ---------- the versions ----------
+        var tabs = [$('tab-both'), $('tab-adam'), $('tab-abraham')];
         function markTabs() { tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-from') === from ? 'true' : 'false'); }); }
         tabs.forEach(function (b) {
           b.addEventListener('click', function () {
@@ -1264,18 +1470,19 @@
             if (f === from) return;
             from = f;
             var q = new URLSearchParams(location.search);
-            if (from === 'abraham') q.set('from', 'abraham'); else q.delete('from');
+            if (from === 'both') q.delete('from'); else q.set('from', from);
             var s = q.toString();
             history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
             markTabs();
-            start(null);
+            start();
           });
         });
 
         // Builds the line for the version picked (the work is done once, here) and shows its first
-        // picture, or generation n of the link.
-        function start(n) {
-          playing = false; started = false; sel = null; curGen = -1;
+        // picture, or the generation of the link.
+        function start() {
+          playing = false; started = false; sel = null; nowKey = ''; cursor = -1; lineShown = 'M';
+          music.pause();
           hideCard();
           $('loading').hidden = false;
           $('poster').hidden = true;
@@ -1286,7 +1493,8 @@
             buildPanel();
             layout();
             $('loading').hidden = true;
-            if (n && n >= 1 && n <= E.N) seekGen(n - 1, true);
+            var linked = fromHash();
+            if (linked) seekTo(linked, true);
             else { t = POSTER; requestDraw(); }
           }, 30);
         }
@@ -1303,7 +1511,7 @@
         markTabs();
         showSpeed();
         showSound();
-        fontsReady().then(function () { start(parseInt(location.hash.slice(1), 10)); });
+        fontsReady().then(start);
       })();
     </script>
   </body>

@@ -1,4 +1,8 @@
-// The lineage of Muhammad ﷺ for /lineage/ (see LINEAGE.md): the people, the captions and every source.
+// The lineage of Muhammad ﷺ and of Jesus for /lineage/ (see LINEAGE.md): the people, the captions and
+// every source.
+//
+// Jesus's line (GEN_J) leaves the main chain at Abraham. It joins two passages of al-Tabari's Tarikh:
+// Isaac to David (Leiden I, 559) and, from Ibn Ishaq, Solomon to Mary (Leiden I, 712).
 //
 // The main chain is Ibn Ishaq's, as preserved by Ibn Hisham, al-Sira al-Nabawiyya, ed. al-Saqqa,
 // al-Abyari and Shalabi, vol. 1 ("IH" below; references are vol:page). Index 0 = Adam
@@ -16,7 +20,7 @@
   // line, in the card, in the list). Text that names a prophet carries it inline, except inside a
   // Quran or hadith quotation or a caption that renders one. Between \u0001 and \u0002 it is drawn
   // smaller than the name. Enoch is not marked: Ibn Ishaq only says "so they claim" he is Idris.
-  var PROPHETS = ['ADAM', 'NOAH', 'ABRAHAM', 'ISHMAEL', 'ISAAC', 'JACOB'];
+  var PROPHETS = ['ADAM', 'NOAH', 'ABRAHAM', 'ISHMAEL', 'ISAAC', 'JACOB', 'JOSEPH', 'MOSES', 'AARON', 'DAVID', 'SOLOMON', 'JESUS'];
   var HON = { en: '(pbuh)', ar: '(عليه السلام)', ckb: '(د.خ)' };
 
   var ERAS = {
@@ -26,7 +30,12 @@
     adnan:   { c: [236, 146, 116], en: 'LINE OF ADNAN',   ar: 'نسل عدنان',   ckb: 'نەوەی عەدنان' },
     kinana:  { c: [236, 146, 116], en: 'BANU KINANAH',    ar: 'بنو كنانة',   ckb: 'بەنو کینانە' },
     quraysh: { c: [240, 152, 128], en: 'QURAYSH',         ar: 'قريش',        ckb: 'قوڕەیش' },
-    hashim:  { c: [246, 206, 124], en: 'BANU HASHIM',     ar: 'بنو هاشم',    ckb: 'بەنو هاشم' }
+    hashim:  { c: [246, 206, 124], en: 'BANU HASHIM',     ar: 'بنو هاشم',    ckb: 'بەنو هاشم' },
+    // Jesus's side: these bands are reading aids, not ancient categories.
+    isaac:   { c: [150, 204, 248], en: 'LINE OF ISAAC \u0001(PBUH)\u0002', ar: 'نسل إسحاق \u0001(عليه السلام)\u0002', ckb: 'نەوەی ئیسحاق \u0001(د.خ)\u0002' },
+    judah:   { c: [122, 174, 250], en: 'TRIBE OF JUDAH',  ar: 'سبط يهوذا',   ckb: 'تیرەی یەهووزا' },
+    david:   { c: [170, 166, 250], en: 'HOUSE OF DAVID \u0001(PBUH)\u0002', ar: 'آل داود \u0001(عليه السلام)\u0002', ckb: 'بنەماڵەی داود \u0001(د.خ)\u0002' },
+    imran:   { c: [202, 190, 250], en: 'FAMILY OF IMRAN', ar: 'آل عمران',    ckb: 'بنەماڵەی عیمران' }
   };
 
   var GEN = [
@@ -321,6 +330,210 @@
       ckb: ['«من نزای ئیبراهیمی باوکمم»', 'سیرەی ئیبن هیشام ١/١٦٦ · موسنەدی ئەحمەد ١٧١٥٠ · سورەتی بەقەرە: ١٢٩'] }
   ];
 
+  // ---- Jesus's line ------------------------------------------------------------------------------
+
+  // When each generation is born in the version with both lines, in seconds: the trunk and
+  // Muhammad's line, then the end of his segment. They are the times of the ticks in the video's
+  // soundtrack (lineage/audio/both-*.m4a), so the picture and the sound fall together.
+  var T_BOTH = [2.1, 6.7, 9.1, 11.5, 12.9, 14.2, 15.5, 18.5, 19.8, 21.2, 23.2, 27.8, 29.1, 30.4, 33.2, 34.5, 35.7, 36.9, 38.1, 39.6,
+    42.6, 46.8, 50.2, 51.8, 54.2, 55.6, 58.0, 59.4, 60.8, 62.15, 63.5, 64.85, 66.2, 67.55, 68.9, 70.25, 72.25, 74.25, 76.25, 78.25,
+    80.25, 82.25, 84.25, 86.25, 88.25, 90.25, 92.6, 95.0, 98.4, 102.6, 106.5];
+
+  // Generations 21 to ~52, Isaac to Jesus: [English, Arabic, Central Kurdish, second of the birth,
+  // era, options, the verse of the Bible that has the name]. The Arabic forms are al-Tabari's, so some
+  // kings look unlike their form in an Arabic Bible. options: f = female, ghosts = how many unnamed
+  // brothers and sisters are drawn (none beside Imran, Mary and Jesus), c = a colour of its own.
+  var J_FROM = 20; // GEN_J[0] is index 20 of his line, as Ishmael is of Muhammad's
+  var GEN_J = [
+    ['ISAAC', 'إسحاق', 'ئیسحاق', 43.5, 'isaac', {}, ['GEN', '21:3']],
+    ['JACOB', 'يعقوب', 'یەعقووب', 46.5, 'isaac', {}, ['GEN', '25:26']],
+    ['JUDAH', 'يهوذا', 'یەهووزا', 49.1, 'judah', {}, ['GEN', '29:35']],
+    ['PEREZ', 'فارص', 'فاریس', 50.9, 'judah', {}, ['RUTH', '4:18']],
+    ['HEZRON', 'حصرون', 'حەسروون', 52.3, 'judah', {}, ['RUTH', '4:18']],
+    ['RAM', 'رام', 'ڕام', 53.7, 'judah', {}, ['RUTH', '4:19']],
+    ['AMMINADAB', 'عمي نادب', 'عەممی نادەب', 55.1, 'judah', {}, ['RUTH', '4:19–20']],
+    ['NAHSHON', 'نحشون', 'نەحشوون', 56.6, 'judah', {}, ['RUTH', '4:20']],
+    ['SALMON', 'سلمون', 'سەلموون', 58.1, 'judah', {}, ['RUTH', '4:20–21']],
+    ['BOAZ', 'باعز', 'باعەز', 59.7, 'judah', {}, ['RUTH', '4:21']],
+    ['OBED', 'عويد', 'عوەید', 61.3, 'judah', {}, ['RUTH', '4:21–22']],
+    ['JESSE', 'إيشى', 'ئیشا', 62.9, 'judah', {}, ['RUTH', '4:22']],
+    ['DAVID', 'داود', 'داود', 65.0, 'david', {}, ['RUTH', '4:22']],
+    ['SOLOMON', 'سليمان', 'سولەیمان', 68.6, 'david', {}, ['CHR', '3:5, 10']],
+    ['REHOBOAM', 'رحبعم', 'ڕەحبەعەم', 71.0, 'david', { ghosts: 2 }, ['CHR', '3:10']],
+    ['ABIJAH', 'أبيا', 'ئەبیا', 71.78, 'david', { ghosts: 2 }, ['CHR', '3:10']],
+    ['ASA', 'أسا', 'ئەسا', 72.56, 'david', { ghosts: 2 }, ['CHR', '3:10']],
+    ['JEHOSHAPHAT', 'يهشافاط', 'یەهشافات', 73.34, 'david', { ghosts: 2 }, ['CHR', '3:10']],
+    ['JEHORAM', 'يارم', 'یارەم', 74.12, 'david', { ghosts: 2 }, ['CHR', '3:11']],
+    ['AHAZIAH', 'أحزيهو', 'ئەحزیهوو', 74.9, 'david', { ghosts: 2 }, ['CHR', '3:11']],
+    ['JOASH', 'ياوش', 'یاوەش', 75.68, 'david', { ghosts: 2 }, ['CHR', '3:11']],
+    ['AMAZIAH', 'أمصيا', 'ئەمسیا', 76.46, 'david', { ghosts: 2 }, ['CHR', '3:12']],
+    ['AZARIAH', 'عزريا', 'عەزەریا', 77.24, 'david', { ghosts: 2 }, ['CHR', '3:12']],
+    ['JOTHAM', 'يوثام', 'یووسام', 78.02, 'david', { ghosts: 2 }, ['CHR', '3:12']],
+    ['AHAZ', 'أحزيق', 'ئەحزیق', 78.8, 'david', { ghosts: 2 }, ['CHR', '3:13']],
+    ['HEZEKIAH', 'حزقيا', 'حیزقیا', 79.58, 'david', { ghosts: 2 }, ['CHR', '3:13']],
+    ['MANASSEH', 'منشا', 'مەنشا', 80.36, 'david', { ghosts: 2 }, ['CHR', '3:13']],
+    ['AMON', 'أمون', 'ئەموون', 81.14, 'david', { ghosts: 2 }, ['CHR', '3:14']],
+    ['JOSIAH', 'ياشهم', 'یاشهەم', 81.92, 'david', { ghosts: 2 }, ['CHR', '3:14']],
+    ['IMRAN', 'عمران', 'عیمران', 83.1, 'imran', { disputed: true, ghosts: 0 }],
+    ['MARY', 'مريم', 'مەریەم', 86.5, 'imran', { f: true, ghosts: 0, life: 4.5, c: [240, 168, 188] }, ['LUKE', '1:27']],
+    ['JESUS', 'عيسى', 'عیسا', 92.8, 'imran', { ghosts: 0, life: 99, c: [208, 224, 252] }, ['LUKE', '2:7']]
+  ];
+  var J_APPROX = 49; // from Imran on, the numbers are approximate
+
+  var NOT_IN_MATTHEW = { t: { en: 'Not in Matthew’s list', ar: 'لا يذكره متّى في سلسلته', ckb: 'لە لیستەکەی مەتادا نییە' }, r: [['MATT', '1:8']] };
+
+  // Notes on Jesus's line, by index (Isaac = 20).
+  var INFO_J = {
+    20: [{ t: { en: 'Ishmael and Isaac, granted in old age', ar: '﴿وَهَبَ لِي عَلَى الْكِبَرِ إِسْمَاعِيلَ وَإِسْحَاقَ﴾', ckb: 'ئیسماعیل و ئیسحاق لە پیریدا پێی بەخشران' }, r: [['Q', 14, '39']] }],
+    21: [
+      { t: { en: 'Good news of Isaac, and after Isaac, Jacob', ar: '﴿فَبَشَّرْنَاهَا بِإِسْحَاقَ وَمِنْ وَرَاءِ إِسْحَاقَ يَعْقُوبَ﴾', ckb: 'مژدەی ئیسحاقمان پێ دا و لە دوای ئیسحاقیش یەعقووب' }, r: [['Q', 11, '71']] },
+      { t: { en: 'Jacob (pbuh), who is Israel, had twelve sons, Joseph (pbuh) among them', ar: 'ليعقوب (عليه السلام)، وهو إسرائيل، اثنا عشر ابنًا، منهم يوسف (عليه السلام)', ckb: 'یەعقووب (د.خ)، کە ئیسرائیلە، دوازدە کوڕی هەبوو، یووسفیش (د.خ) یەکێکیان' }, r: [['TL', '354–355'], ['GEN', '35:22–26']] }
+    ],
+    22: [{ t: { en: 'From Judah to David (pbuh), the names follow Ruth 4', ar: 'من يهوذا إلى داود (عليه السلام)، الأسماء كما في سفر راعوث', ckb: 'لە یەهووزاوە تا داود (د.خ)، ناوەکان وەک ئەوانەی کتێبی ڕائووسن' }, r: [['TL', '559'], ['RUTH', '4:18–22']] }],
+    32: [{ t: { en: '“To David We gave the Psalms”', ar: '﴿وَآتَيْنَا دَاوُودَ زَبُورًا﴾', ckb: '«زەبوورمان بە داود بەخشی»' }, r: [['Q', 4, '163']] }],
+    34: [{ t: { en: 'The kings of Judah, father to son; Matthew skips three', ar: 'ملوك يهوذا، الابن بعد الأب؛ ومتّى يُسقط ثلاثةً منهم', ckb: 'پاشاکانی یەهووزا، کوڕ لە دوای باوک؛ مەتا سێیانی تێدا نییە' }, r: [['CHR', '3:10–14'], ['MATT', '1:8']] }],
+    39: [NOT_IN_MATTHEW], 40: [NOT_IN_MATTHEW], 41: [NOT_IN_MATTHEW],
+    48: [{ t: { en: 'al-Tabari has “Yashham”. That he is Josiah is the reading of his translator', ar: '«ياشهم» عند الطبري، ومترجمه يرى أنه يوشيا', ckb: 'تەبەری ناوی بە «یاشهەم» دەهێنێت، وەرگێڕەکەی دەڵێت ئەمە یۆشیایە' }, r: [['TL', '712']] }],
+    49: [{ t: { en: 'From Josiah, the list leaps some six centuries to Imran', ar: 'من ياشهم تقفز السلسلة نحو ستة قرون إلى عمران', ckb: 'لە یاشهەمەوە زنجیرەکە نزیکەی شەش سەدە باز دەدات بۆ عیمران' }, r: [['TL', '712'], ['MATT', '1:11–16']] }],
+    50: [
+      { t: { en: '“I have named her Mary”', ar: '﴿وَإِنِّي سَمَّيْتُهَا مَرْيَمَ﴾', ckb: '«ناوم نا مەریەم»' }, r: [['Q', 3, '36']] },
+      { t: { en: '“No one disputes that she descends from David”', ar: '«ولا خلاف أنها من سلالة داود»', ckb: '«هیچ ناکۆکییەک نییە کە ئەو لە نەوەی داودە»' }, r: [['BIDAYA', '2:418']] }
+    ],
+    51: [
+      { t: { en: 'He was born without a father, so his line is his mother’s', ar: 'وُلد من غير أب، فنسبه من جهة أمّه', ckb: 'بێ باوک لەدایک بووە، بۆیە ڕەچەڵەکی لە دایکییەوەیە' }, r: [['Q', 3, '47'], ['Q', 19, '20']] },
+      { t: { en: '“Jesus, before God, is like Adam: He created him from dust”', ar: '﴿إِنَّ مَثَلَ عِيسَىٰ عِنْدَ اللَّهِ كَمَثَلِ آدَمَ ۖ خَلَقَهُ مِنْ تُرَابٍ﴾', ckb: '«نموونەی عیسا لای خوا وەک نموونەی ئادەمە: لە خۆڵ دروستی کرد»' }, r: [['Q', 3, '59']] },
+      { t: { en: '“…a messenger to come after me, whose name is Ahmad”', ar: '﴿وَمُبَشِّرًا بِرَسُولٍ يَأْتِي مِنْ بَعْدِي اسْمُهُ أَحْمَدُ﴾', ckb: '«…مژدەدەرم بە پێغەمبەرێک کە لە دوای من دێت و ناوی ئەحمەدە»' }, r: [['Q', 61, '6']] }
+    ]
+  };
+
+  // The side lines on Jesus's side, written as EXTRA is, with g and b counted along his line (c: 'J').
+  // hide = the name is in the card but not on the line. Moses's and Aaron's descent has one
+  // generation more than Exodus 6 (Izhar), as Ibn Ishaq gives it.
+  var R_JAC = [['TL', '354–355'], ['GEN', '35:22–26']]; // Jacob's twelve sons
+  var R_LEVI = [['TL', '442–443'], ['EXOD', '6:16–20']];
+  var D_LEVI = { en: 'Moses (pbuh) and Aaron (pbuh) descend from Levi', ar: 'موسى وهارون (عليهما السلام) من ذرية لاوي', ckb: 'مووسا (د.خ) و هاروون (د.خ) لە نەوەی لاوین' };
+  var EXTRA_J = [
+    { c: 'J', g: 21, dt: -0.16, side: 1, en: 'ESAU', ar: 'العيص', ckb: 'عیس', kind: 'named', life: 2.2, ghosts: 2, r: [['TL', '354'], ['GEN', '25:24–26']] },
+    { c: 'J', g: 22, dt: -0.34, side: -1, kind: 'unl', life: 1.9, ghosts: 1, r: R_JAC }, { c: 'J', g: 22, dt: -0.24, side: 1, kind: 'unl', life: 1.7, ghosts: 0, r: R_JAC },
+    { c: 'J', g: 22, dt: -0.12, side: -1, id: 'levi', en: 'LEVI', ar: 'لاوي', ckb: 'لاوی', kind: 'named', life: 2.4, ghosts: 0, r: R_JAC, d: D_LEVI },
+    { c: 'J', g: 22, dt: 0.12, side: 1, kind: 'unl', life: 1.9, ghosts: 1, r: R_JAC }, { c: 'J', g: 22, dt: 0.20, side: 1, kind: 'unl', life: 1.6, ghosts: 0, r: R_JAC },
+    { c: 'J', g: 22, dt: 0.28, side: 1, kind: 'unl', life: 2.0, ghosts: 1, r: R_JAC }, { c: 'J', g: 22, dt: 0.36, side: 1, kind: 'unl', life: 1.7, ghosts: 0, r: R_JAC },
+    { c: 'J', g: 22, dt: 0.44, side: -1, kind: 'unl', life: 1.8, ghosts: 1, r: R_JAC }, { c: 'J', g: 22, dt: 0.52, side: 1, kind: 'unl', life: 1.6, ghosts: 0, r: R_JAC },
+    { c: 'J', g: 22, dt: 0.64, side: 1, en: 'JOSEPH', ar: 'يوسف', ckb: 'یووسف', kind: 'named', life: 2.4, ghosts: 1, r: R_JAC },
+    { c: 'J', g: 22, dt: 0.76, side: 1, kind: 'unl', life: 1.7, ghosts: 1, r: R_JAC },
+    { c: 'J', p: 'levi', b: 23.5, side: -1, id: 'kohath', en: 'KOHATH', ar: 'قاهث', ckb: 'قاهیس', hide: true, kind: 'named', life: 2.2, ghosts: 0, r: R_LEVI },
+    { c: 'J', p: 'kohath', b: 24.7, side: -1, id: 'izhar', en: 'IZHAR', ar: 'يصهر', ckb: 'یەسهەر', hide: true, kind: 'named', life: 2.0, ghosts: 0, r: [['TL', '442–443']],
+      d: { en: 'In Exodus he is Amram’s brother; Ibn Ishaq makes him his father', ar: 'هو في سفر الخروج أخو عمران، وعند ابن إسحاق أبوه', ckb: 'لە دەرچووندا برای عیمرانە، بەڵام لای ئیبن ئیسحاق باوکیەتی' } },
+    { c: 'J', p: 'izhar', b: 25.8, side: -1, id: 'amram', en: 'AMRAM', ar: 'عمران', ckb: 'عیمران', kind: 'named', life: 2.0, ghosts: 0, r: R_LEVI,
+      d: { en: 'Father of Moses (pbuh) and Aaron (pbuh); not the Imran who is Mary’s father', ar: 'والد موسى وهارون (عليهما السلام)، وهو غير عمران والد مريم', ckb: 'باوکی مووسا (د.خ) و هاروونە (د.خ)، جیایە لە عیمرانی باوکی مەریەم' } },
+    { c: 'J', p: 'amram', b: 27.0, side: 1, en: 'AARON', ar: 'هارون', ckb: 'هاروون', kind: 'named', hl: true, life: 2.0, ghosts: 0, r: R_LEVI, d: D_LEVI },
+    { c: 'J', p: 'amram', b: 27.2, side: -1, id: 'moses', en: 'MOSES', ar: 'موسى', ckb: 'مووسا', kind: 'named', hl: true, life: 2.0, ghosts: 0, r: R_LEVI, d: D_LEVI },
+    // Four lines stand for Jesse's other sons: seven sons in 1 Chronicles 2, eight in 1 Samuel 16.
+    { c: 'J', g: 32, dt: -0.46, side: -1, kind: 'unl', life: 1.7, ghosts: 1, r: [['CHR', '2:13–15']] }, { c: 'J', g: 32, dt: -0.36, side: 1, kind: 'unl', life: 1.9, ghosts: 1, r: [['CHR', '2:13–15']] },
+    { c: 'J', g: 32, dt: -0.26, side: -1, kind: 'unl', life: 1.6, ghosts: 0, r: [['CHR', '2:13–15']] }, { c: 'J', g: 32, dt: -0.16, side: 1, kind: 'unl', life: 1.8, ghosts: 0, r: [['CHR', '2:13–15']] },
+    // Luke's line. Where it joins Mary's is a way to draw it, not a view on whose genealogy it is.
+    { c: 'J', g: 33, dt: -0.30, side: -1, en: 'NATHAN', ar: 'ناثان', ckb: 'ناتان', kind: 'alt', end: 50.5, converge: [49.3, 50.5, 0], r: [['LUKE', '3:23–31'], ['CHR', '3:5']],
+      d: { en: 'Luke traces Jesus (pbuh) through Nathan, another son of David (pbuh)', ar: 'ولوقا يسوق نسب عيسى (عليه السلام) من ناثان، ابنٍ آخر لداود (عليه السلام)', ckb: 'لۆقا ڕەچەڵەکی عیسا (د.خ) بە ناتاندا دەبات، کوڕێکی تری داود (د.خ)' } }
+  ];
+
+  // The captions of the version with both lines. t = the second it starts; col = the line it is
+  // written under ('M' or 'J'; none = the full width); from = the caption of CAPTIONS it repeats, as
+  // [segment, which of that segment's].
+  var CAPTIONS_BOTH = [
+    { t: 2.6, dur: 2.3, from: [0, 0] },
+    { t: 5.4, dur: 2.4, from: [0, 1] },
+    { t: 8.3, dur: 3.3,
+      en: ['God chose Adam, Noah, the family of Abraham and the family of Imran', 'QURAN 3:33'],
+      ar: ['﴿إِنَّ اللَّهَ اصْطَفَىٰ آدَمَ وَنُوحًا وَآلَ إِبْرَاهِيمَ وَآلَ عِمْرَانَ﴾', 'سورة آل عمران: ٣٣'],
+      ckb: ['خوا ئادەم و نووح و بنەماڵەی ئیبراهیم و بنەماڵەی عیمرانی هەڵبژارد', 'سورەتی ئال عیمران: ٣٣'] },
+    { t: 12.2, dur: 2.9, from: [2, 0] },
+    { t: 15.7, dur: 2.9, from: [6, 0] },
+    { t: 25.2, dur: 3.0, from: [10, 0] },
+    { t: 30.5, dur: 2.8, from: [13, 0] },
+    { t: 39.8, dur: 2.8,
+      en: ['“We placed prophethood and the Book among his descendants”', 'QURAN 29:27'],
+      ar: ['﴿وَجَعَلْنَا فِي ذُرِّيَّتِهِ النُّبُوَّةَ وَالْكِتَابَ﴾', 'سورة العنكبوت: ٢٧'],
+      ckb: ['پێغەمبەرایەتی و کتێبمان لە نەوەکانیدا دانا', 'سورەتی عەنکەبووت: ٢٧'] },
+    { t: 43.1, dur: 2.3, from: [20, 0] },
+    { t: 45.9, dur: 2.5, col: 'M', from: [20, 1] },
+    { t: 48.9, dur: 2.5, col: 'J',
+      en: ['Good news of Isaac, and after Isaac, Jacob', 'QURAN 11:71'],
+      ar: ['﴿فَبَشَّرْنَاهَا بِإِسْحَاقَ وَمِنْ وَرَاءِ إِسْحَاقَ يَعْقُوبَ﴾', 'سورة هود: ٧١'],
+      ckb: ['مژدەی ئیسحاقمان پێ دا و لە دوای ئیسحاقیش یەعقووب', 'سورەتی هوود: ٧١'] },
+    { t: 51.9, dur: 2.8, col: 'J',
+      en: ['Jacob (pbuh), who is Israel, had twelve sons, Joseph (pbuh) among them', 'AL-TABARI I, 354–55 · GENESIS 35:22–26'],
+      ar: ['ليعقوب (عليه السلام)، وهو إسرائيل، اثنا عشر ابنًا، منهم يوسف (عليه السلام)', 'تاريخ الطبري ١/٣٥٤–٣٥٥ · التكوين ٣٥: ٢٢–٢٦'],
+      ckb: ['یەعقووب (د.خ)، کە ئیسرائیلە، دوازدە کوڕی هەبوو، یووسفیش (د.خ) یەکێکیان', 'تاریخی تەبەری ١/٣٥٤–٣٥٥ · پەیدابوون ٣٥: ٢٢–٢٦'] },
+    { t: 55.2, dur: 2.9, col: 'M', from: [21, 1] },
+    { t: 58.6, dur: 2.6, col: 'J',
+      en: ['Moses (pbuh) and Aaron (pbuh) descend from Levi', 'AL-TABARI I, 442–43 · EXODUS 6:16–20'],
+      ar: ['موسى وهارون (عليهما السلام) من ذرية لاوي', 'تاريخ الطبري ١/٤٤٢–٤٤٣ · الخروج ٦: ١٦–٢٠'],
+      ckb: ['مووسا (د.خ) و هاروون (د.خ) لە نەوەی لاوین', 'تاریخی تەبەری ١/٤٤٢–٤٤٣ · دەرچوون ٦: ١٦–٢٠'] },
+    { t: 61.7, dur: 2.7, col: 'M', from: [28, 0] },
+    { t: 64.9, dur: 2.8, col: 'J',
+      en: ['From Judah to David (pbuh), the names follow Ruth 4', 'AL-TABARI I, 559 · RUTH 4:18–22'],
+      ar: ['من يهوذا إلى داود (عليه السلام)، الأسماء كما في سفر راعوث', 'تاريخ الطبري ١/٥٥٩ · راعوث ٤: ١٨–٢٢'],
+      ckb: ['لە یەهووزاوە تا داود (د.خ)، ناوەکان وەک ئەوانەی کتێبی ڕائووسن', 'تاریخی تەبەری ١/٥٥٩ · ڕائووس ٤: ١٨–٢٢'] },
+    { t: 68.2, dur: 2.3, col: 'J',
+      en: ['“To David We gave the Psalms”', 'QURAN 4:163'],
+      ar: ['﴿وَآتَيْنَا دَاوُودَ زَبُورًا﴾', 'سورة النساء: ١٦٣'],
+      ckb: ['«زەبوورمان بە داود بەخشی»', 'سورەتی نیسا: ١٦٣'] },
+    { t: 71.0, dur: 2.8, col: 'M', from: [35, 0] },
+    { t: 74.3, dur: 2.7, col: 'J',
+      en: ['The kings of Judah, father to son; Matthew skips three', '1 CHRONICLES 3:10–14 · MATTHEW 1:8'],
+      ar: ['ملوك يهوذا، الابن بعد الأب؛ ومتّى يُسقط ثلاثةً منهم', 'أخبار الأيام الأول ٣: ١٠–١٤ · متى ١: ٨'],
+      ckb: ['پاشاکانی یەهووزا، کوڕ لە دوای باوک؛ مەتا سێیانی تێدا نییە', 'یەکەم پوختەی مێژوو ٣: ١٠–١٤ · مەتا ١: ٨'] },
+    { t: 77.5, dur: 2.6, col: 'M', from: [36, 0] },
+    { t: 80.6, dur: 2.7, col: 'J',
+      en: ['Luke traces Jesus (pbuh) through Nathan, another son of David (pbuh)', 'LUKE 3:23–31'],
+      ar: ['ولوقا يسوق نسب عيسى (عليه السلام) من ناثان، ابنٍ آخر لداود (عليه السلام)', 'لوقا ٣: ٢٣–٣١'],
+      ckb: ['لۆقا ڕەچەڵەکی عیسا (د.خ) بە ناتاندا دەبات، کوڕێکی تری داود (د.خ)', 'لۆقا ٣: ٢٣–٣١'] },
+    { t: 83.8, dur: 3.0, col: 'J',
+      en: ['From Josiah, the list leaps some six centuries to Imran', 'AL-TABARI I, 712 · MATTHEW 1:11–16'],
+      ar: ['من ياشهم تقفز السلسلة نحو ستة قرون إلى عمران', 'تاريخ الطبري ١/٧١٢ · متى ١: ١١–١٦'],
+      ckb: ['لە یاشهەمەوە زنجیرەکە نزیکەی شەش سەدە باز دەدات بۆ عیمران', 'تاریخی تەبەری ١/٧١٢ · مەتا ١: ١١–١٦'] },
+    { t: 87.3, dur: 2.5, col: 'J',
+      en: ['“I have named her Mary”', 'QURAN 3:36'],
+      ar: ['﴿وَإِنِّي سَمَّيْتُهَا مَرْيَمَ﴾', 'سورة آل عمران: ٣٦'],
+      ckb: ['«ناوم نا مەریەم»', 'سورەتی ئال عیمران: ٣٦'] },
+    { t: 90.3, dur: 2.8, col: 'J',
+      en: ['“No one disputes that she descends from David”', 'IBN KATHIR, AL-BIDAYA 2:418'],
+      ar: ['«ولا خلاف أنها من سلالة داود»', 'البداية والنهاية ٢/٤١٨'],
+      ckb: ['«هیچ ناکۆکییەک نییە کە ئەو لە نەوەی داودە»', 'ئەلبیدایە وەننیهایە ٢/٤١٨'] },
+    { t: 93.6, dur: 3.2, col: 'J',
+      en: ['“Jesus, before God, is like Adam: He created him from dust”', 'QURAN 3:59'],
+      ar: ['﴿إِنَّ مَثَلَ عِيسَىٰ عِنْدَ اللَّهِ كَمَثَلِ آدَمَ ۖ خَلَقَهُ مِنْ تُرَابٍ﴾', 'سورة آل عمران: ٥٩'],
+      ckb: ['«نموونەی عیسا لای خوا وەک نموونەی ئادەمە: لە خۆڵ دروستی کرد»', 'سورەتی ئال عیمران: ٥٩'] },
+    { t: 97.3, dur: 2.4, col: 'M', from: [46, 0] },
+    { t: 100.2, dur: 2.8, col: 'J',
+      en: ['“…a messenger to come after me, whose name is Ahmad”', 'QURAN 61:6'],
+      ar: ['﴿وَمُبَشِّرًا بِرَسُولٍ يَأْتِي مِنْ بَعْدِي اسْمُهُ أَحْمَدُ﴾', 'سورة الصف: ٦'],
+      ckb: ['«…مژدەدەرم بە پێغەمبەرێک کە لە دوای من دێت و ناوی ئەحمەدە»', 'سورەتی سەف: ٦'] },
+    { t: 103.5, dur: 3.1, col: 'M', from: [49, 0] },
+    { t: 107.2, dur: 3.7, pos: 'high',
+      en: ['“I am the prayer of my father Abraham, and the good news of Jesus”', 'IBN HISHAM 1:166 · MUSNAD AHMAD 22261'],
+      ar: ['«أَنَا دَعْوَةُ أَبِي إِبْرَاهِيمَ، وَبُشْرَى عِيسَى»', 'سيرة ابن هشام ١/١٦٦ · مسند أحمد ٢٢٢٦١'],
+      ckb: ['«من نزای ئیبراهیمی باوکمم و مژدەی عیسام»', 'سیرەی ئیبن هیشام ١/١٦٦ · موسنەدی ئەحمەد ٢٢٢٦١'] },
+    { t: 111.4, dur: 3.9, pos: 'high',
+      en: ['“The prophets are brothers: their mothers differ, their religion is one”', 'SAHIH AL-BUKHARI 3443'],
+      ar: ['«وَالْأَنْبِيَاءُ إِخْوَةٌ لِعَلَّاتٍ، أُمَّهَاتُهُمْ شَتَّى، وَدِينُهُمْ وَاحِدٌ»', 'صحيح البخاري ٣٤٤٣'],
+      ckb: ['«پێغەمبەران برای یەکترن: دایکیان جیاوازە و ئایینیان یەکە»', 'سەحیحی بوخاری ٣٤٤٣'] }
+  ];
+
+  // Text drawn on the line in the version with both lines, beside what strings() gives. title is in two
+  // lines; col is the heading of each column; star explains the mark of the prophets.
+  var STR_BOTH = {
+    en: { title: ['Adam \u0001(pbuh)\u0002 to Muhammad ﷺ', 'and Jesus \u0001(pbuh)\u0002'], sub: 'TWO LINES FROM ONE FATHER · AS IBN ISHAQ AND AL-TABARI RECORDED THEM',
+      header: 'FROM ADAM \u0001(PBUH)\u0002 TO MUHAMMAD ﷺ AND JESUS \u0001(PBUH)\u0002', col: ['MUHAMMAD ﷺ', 'JESUS \u0001(PBUH)\u0002'],
+      agoJ: '~2000 years ago', genAtJ: 'GENERATION ~52', star: 'PROPHET NAMED IN THE QURAN' },
+    ar: { title: ['من آدم \u0001(عليه السلام)\u0002 إلى', 'محمد ﷺ وعيسى \u0001(عليه السلام)\u0002'], sub: 'سلسلتان من أبٍ واحد · كما رواهما ابن إسحاق والطبري',
+      header: 'من آدم \u0001(عليه السلام)\u0002 إلى محمد ﷺ وعيسى \u0001(عليه السلام)\u0002', col: ['محمد ﷺ', 'عيسى \u0001(عليه السلام)\u0002'],
+      agoJ: 'قبل نحو ٢٠٠٠ عام', genAtJ: 'الجيل: نحو ٥٢', star: 'نبيٌّ ذُكر اسمه في القرآن' },
+    ckb: { title: ['لە ئادەمەوە \u0001(د.خ)\u0002 بۆ', 'محەممەد ﷺ و عیسا \u0001(د.خ)\u0002'], sub: 'دوو زنجیرە لە یەک باوکەوە · بەپێی ئیبن ئیسحاق و تەبەری',
+      header: 'لە ئادەمەوە \u0001(د.خ)\u0002 بۆ محەممەد ﷺ و عیسا \u0001(د.خ)\u0002', col: ['محەممەد ﷺ', 'عیسا \u0001(د.خ)\u0002'],
+      agoJ: 'نزیکەی ٢٠٠٠ ساڵ لەمەوبەر', genAtJ: 'نەوەی نزیکەی ٥٢', star: 'پێغەمبەرێک کە ناوی لە قورئاندا هاتووە' }
+  };
+
   // Text drawn on the line. genAt is the label at the last generation; ago replaces its number.
   function strings(fromAbraham, n) {
     return {
@@ -339,9 +552,9 @@
   // ---- References ------------------------------------------------------------------------------
 
   var SURAH = {
-    2: ['البقرة', 'بەقەرە'], 4: ['النساء', 'نیسا'], 5: ['المائدة', 'مائیدە'], 6: ['الأنعام', 'ئەنعام'],
+    2: ['البقرة', 'بەقەرە'], 3: ['آل عمران', 'ئال عیمران'], 4: ['النساء', 'نیسا'], 5: ['المائدة', 'مائیدە'], 6: ['الأنعام', 'ئەنعام'],
     11: ['هود', 'هوود'], 14: ['إبراهيم', 'ئیبراهیم'], 19: ['مريم', 'مەریەم'], 29: ['العنكبوت', 'عەنکەبووت'],
-    37: ['الصافات', 'سافات'], 38: ['ص', 'ص']
+    37: ['الصافات', 'سافات'], 38: ['ص', 'ص'], 61: ['الصف', 'سەف'], 66: ['التحريم', 'تەحریم']
   };
 
   // [English, Arabic, Kurdish, how the location is written: 'vp' vol/page, 'cv' chapter: verse, 'n' a
@@ -351,12 +564,17 @@
     T: ['al-Tabari, Tarikh', 'تاريخ الطبري', 'تاریخی تەبەری', 'vp'],
     IS: ["Ibn Sa'd, al-Tabaqat", 'طبقات ابن سعد', 'تەبەقاتی ئیبن سەعد', 'vp'],
     GEN: ['Genesis', 'التكوين', 'پەیدابوون', 'cv'],
+    EXOD: ['Exodus', 'الخروج', 'دەرچوون', 'cv'],
+    RUTH: ['Ruth', 'راعوث', 'ڕائووس', 'cv'],
+    CHR: ['1 Chronicles', 'أخبار الأيام الأول', 'یەکەم پوختەی مێژوو', 'cv'],
+    MATT: ['Matthew', 'متى', 'مەتا', 'cv'],
+    LUKE: ['Luke', 'لوقا', 'لۆقا', 'cv'],
     MUSLIM: ['Sahih Muslim', 'صحيح مسلم', 'سەحیحی موسلیم', 'n'],
     BUKHARI: ['Sahih al-Bukhari', 'صحيح البخاري', 'سەحیحی بوخاری', 'n'],
     AHMAD: ['Musnad Ahmad', 'مسند أحمد', 'موسنەدی ئەحمەد', 'n'],
     ZAD: ["Ibn al-Qayyim, Zad al-Ma'ad", 'زاد المعاد', 'زادولمەعاد', 'vp'],
     ISTIAB: ["Ibn Abd al-Barr, al-Isti'ab", 'الاستيعاب', 'الاستیعاب', 'vp'],
-    BIDAYA: ['Ibn Kathir, al-Bidaya wa-l-Nihaya', 'البداية والنهاية', 'البدایە والنهایە', 'vp'],
+    BIDAYA: ['Ibn Kathir, al-Bidaya wa-l-Nihaya', 'البداية والنهاية', 'ئەلبیدایە وەننیهایە', 'vp'],
     TL: ['al-Tabari, Tarikh (Leiden) I,', 'تاريخ الطبري (ط. ليدن)', 'تاریخی تەبەری (چاپی لایدن)', 'tl']
   };
 
@@ -373,7 +591,7 @@
     if (li === 0) return { text: w[0] + ' ' + loc };
     if (w[3] === 'vp') loc = loc.replace(/:/g, '/').replace(/, /g, '، ');
     else if (w[3] === 'tl') loc = '١/' + loc; // Leiden series I, as the captions write it
-    else if (w[3] === 'cv') loc = loc.replace(/:/g, ': ');
+    else if (w[3] === 'cv') loc = loc.replace(/:/g, ': ').replace(/, /g, '، ');
     return { text: w[li] + ' ' + arDigits(loc) };
   }
 
@@ -389,15 +607,30 @@
     }).join(' ');
   }
 
-  // ---- The two versions --------------------------------------------------------------------------
+  // ---- The versions ------------------------------------------------------------------------------
 
   // The parts of the chain, for the list beside the line: [first index, last index, key].
   var PARTS_ADAM = [[0, 20, 'early'], [21, 27, 'disputed'], [28, 49, 'agreed']];
 
-  // from: 'adam' (the whole chain, 50 generations) or 'abraham' (31, starting at Abraham).
+  // from: 'both' (Muhammad's line and Jesus's side by side), 'adam' (Muhammad's whole chain, 50
+  // generations) or 'abraham' (31, starting at Abraham).
   function build(from) {
     var copy = function (o) { return JSON.parse(JSON.stringify(o)); };
     var gen = copy(GEN), extra = copy(EXTRA), caps = copy(CAPTIONS);
+    if (from === 'both') {
+      var str = strings(false, 50);
+      for (var l in str) for (var key in STR_BOTH[l]) str[l][key] = STR_BOTH[l][key];
+      return { from: 'both', OFF: 0, GEN: gen, J: copy(GEN_J), J_FROM: J_FROM, J_APPROX: J_APPROX, T: T_BOTH, DURATION: 117.5,
+        // Isaac and Jacob are on Jesus's line here, not side lines
+        EXTRA: extra.filter(function (e) { return e.id !== 'isaac' && e.p !== 'isaac'; }).concat(copy(EXTRA_J)),
+        CAPTIONS: CAPTIONS_BOTH.map(function (c) {
+          var src = c.from ? caps.filter(function (x) { return x.seg === c.from[0]; })[c.from[1]] : c;
+          return { t: c.t, dur: c.dur, col: c.col, pos: c.pos, en: src.en, ar: src.ar, ckb: src.ckb };
+        }),
+        ERAS: ERAS, STR: str, PROPHETS: PROPHETS, S_FLOOD: S_FLOOD, SIDE_OFF: 0, APPROX_FROM: 21,
+        PARTS: [[0, 19, 'trunk'], [20, 27, 'disputed'], [28, 49, 'agreed']],
+        PARTS_J: [[20, 32, 'isaac'], [33, 48, 'david'], [49, 51, 'imran']] };
+    }
     if (from !== 'abraham') {
       return { from: 'adam', OFF: 0, GEN: gen, EXTRA: extra, ERAS: ERAS, CAPTIONS: caps, STR: strings(false, 50), PROPHETS: PROPHETS,
         S_FLOOD: S_FLOOD, SIDE_OFF: 0, APPROX_FROM: 21, PARTS: PARTS_ADAM };
@@ -445,6 +678,16 @@
     return { notes: notes, refs: base };
   }
 
-  window.QPLineageData = { build: build, cite: cite, titleCase: titleCase, mainInfo: mainInfo, arDigits: arDigits,
+  // The same for a person on Jesus's line, by index (Isaac = 20).
+  function jInfo(i) {
+    var bible = GEN_J[i - J_FROM][6], refs;
+    if (i <= 32) refs = [['TL', '559']];
+    else if (i <= 48) refs = [['TL', '712']];
+    else if (i === 49) refs = [['TL', '712'], ['Q', 66, '12']];
+    else refs = [['Q', 3, i === 50 ? '36' : '45']];
+    return { notes: INFO_J[i] || [], refs: bible ? refs.concat([bible]) : refs };
+  }
+
+  window.QPLineageData = { build: build, cite: cite, titleCase: titleCase, mainInfo: mainInfo, jInfo: jInfo, arDigits: arDigits,
     PROPHETS: PROPHETS, HON: HON };
 })();

@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261219a';
+  var VERSION = '20261226a';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -336,8 +336,8 @@
     'index.albumNote': 'وێنەکانی پێغەمبەران موحەممەد (د.خ)، عیسا (د.خ) و مووسا (د.خ)',
     'index.mosques': 'نوێژ هەرگیز ناوەستێت',
     'index.mosquesNote': 'مزگەوتەکانی جیهان و کاتەکانی نوێژ بە سێڕەهەندی، لە وێبگەڕەکەتدا',
-    'index.lineage': 'ڕەچەڵەکی موحەممەد (د.خ)',
-    'index.lineageNote': 'نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق تۆماری کردووە، لەگەڵ سەرچاوەی هەر ناوێک',
+    'index.lineage': 'ڕەچەڵەکی موحەممەد (د.خ) و عیسا\u00A0(د.خ)',
+    'index.lineageNote': 'نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق و تەبەری تۆماریان کردووە، لەگەڵ سەرچاوەی هەر ناوێک',
     'index.hevi': 'فەرهەنگی ڕیشەناسیی هێڤی',
     'index.heviNote': 'ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو',
     'index.disputes': 'پرسیارە باوەکان لەبارەی ئایەتەکانەوە',
@@ -443,8 +443,8 @@
     'index.albumNote': 'Pictures of the Prophets Muhammad, Jesus and Moses',
     'index.mosques': 'Prayer Never Stops',
     'index.mosquesNote': 'The world’s mosques and prayer times in 3D, in your web browser',
-    'index.lineage': 'The Line of Muhammad',
-    'index.lineageNote': 'Generation by generation from Adam, as Ibn Ishaq recorded it, with the source of every name',
+    'index.lineage': 'The Lines of Muhammad and Jesus',
+    'index.lineageNote': 'Generation by generation from Adam, as Ibn Ishaq and al-Tabari recorded them, with the source of every name',
     'index.hevi': 'Hevi Etymological Dictionary',
     'index.heviNote': 'The Qur’an’s Arabic roots, explained in Kurdish: every volume, fully searchable',
     'index.disputes': 'Common Questions About the Verses',
@@ -551,8 +551,8 @@
     'index.albumNote': 'انبیا محمد، عیسیٰ اور موسیٰ کی تصاویر',
     'index.mosques': 'نماز کبھی نہیں رکتی',
     'index.mosquesNote': 'دنیا کی مساجد اور نماز کے اوقات 3D میں، آپ کے ویب براؤزر میں',
-    'index.lineage': 'محمد کا نسب',
-    'index.lineageNote': 'آدم سے نسل در نسل، جیسا کہ ابن اسحاق نے درج کیا، ہر نام کے ماخذ کے ساتھ',
+    'index.lineage': 'محمد اور عیسیٰ کا نسب',
+    'index.lineageNote': 'آدم سے نسل در نسل، جیسا کہ ابن اسحاق اور طبری نے درج کیا، ہر نام کے ماخذ کے ساتھ',
     'index.hevi': 'ہیوی اشتقاقی لغت',
     'index.heviNote': 'قرآن کے عربی مادّے کردی زبان میں: تمام جلدیں، مکمل تلاش کے ساتھ',
     'index.disputes': 'آیات کے بارے میں عام سوالات',
@@ -658,8 +658,8 @@
     'index.albumNote': 'صور الأنبياء محمد وعيسى وموسى',
     'index.mosques': 'الصلاة لا تتوقف',
     'index.mosquesNote': 'مساجد العالم وأوقات الصلاة ثلاثية الأبعاد، في متصفحك',
-    'index.lineage': 'نسب محمد',
-    'index.lineageNote': 'جيلًا بعد جيل من آدم، كما رواه ابن إسحاق، مع مصدر كل اسم',
+    'index.lineage': 'نسب محمد وعيسى',
+    'index.lineageNote': 'جيلًا بعد جيل من آدم، كما رواه ابن إسحاق والطبري، مع مصدر كل اسم',
     'index.hevi': 'معجم هيڤي الاشتقاقي',
     'index.heviNote': 'جذور القرآن العربية مشروحةً بالكردية: جميع المجلدات مع بحث شامل',
     'index.disputes': 'أسئلة شائعة عن الآيات',
@@ -765,8 +765,8 @@
     'index.albumNote': 'تصاویر پیامبران محمد، عیسی و موسی',
     'index.mosques': 'نماز هرگز متوقف نمی‌شود',
     'index.mosquesNote': 'مساجد جهان و اوقات نماز به‌صورت سه‌بعدی، در مرورگر شما',
-    'index.lineage': 'نسب محمد',
-    'index.lineageNote': 'نسل به نسل از آدم، چنان‌که ابن اسحاق ثبت کرده، با منبع هر نام',
+    'index.lineage': 'نسب محمد و عیسی',
+    'index.lineageNote': 'نسل به نسل از آدم، چنان‌که ابن اسحاق و طبری ثبت کرده‌اند، با منبع هر نام',
     'index.hevi': 'فرهنگ ریشه‌شناسی هیوی',
     'index.heviNote': 'ریشه‌های عربی قرآن به زبان کردی: همهٔ جلدها با جست‌وجوی کامل',
     'index.disputes': 'پرسش‌های رایج دربارهٔ آیات',
@@ -872,8 +872,8 @@
     'index.albumNote': 'Peygamberler Muhammed, İsa ve Musa’nın resimleri',
     'index.mosques': 'Namaz Hiç Durmaz',
     'index.mosquesNote': 'Dünyanın camileri ve namaz vakitleri 3D olarak, web tarayıcınızda',
-    'index.lineage': 'Muhammed’in Soyu',
-    'index.lineageNote': 'Âdem’den nesil nesil, İbn İshak’ın kaydettiği gibi, her ismin kaynağıyla',
+    'index.lineage': 'Muhammed ve İsa’nın Soyu',
+    'index.lineageNote': 'Âdem’den nesil nesil, İbn İshak ve Taberî’nin kaydettiği gibi, her ismin kaynağıyla',
     'index.hevi': 'Hevi Köken Sözlüğü',
     'index.heviNote': 'Kur’an’ın Arapça kökleri Kürtçe açıklamalarıyla: tüm ciltler, tam arama ile',
     'index.disputes': 'Ayetler Hakkında Sık Sorulan Sorular',

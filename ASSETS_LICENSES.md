@@ -7,7 +7,8 @@ The 3D model and almost every texture are generated in code by this project (see
 belt (hizam) and door curtain (sitara), and the **plan of the mosque and the buildings around
 it**, derived from OpenStreetMap data — both listed below with their licences — and one
 font, **Vazirmatn**, for Arabic-script text (also used by the main pages), and the **flag of
-Kurdistan** in the "Made in Kurdistan" dialog. No third-party 3D models or audio are used. The
+Kurdistan** in the "Made in Kurdistan" dialog. No third-party 3D models are used, and
+no third-party audio except the music on the lineage page (see "Music"). The
 only external code shipped to visitors is three.js.
 
 ## The flag of Kurdistan
@@ -59,6 +60,16 @@ OpenStreetMap copyright page and the licence. Keep both if the plan is kept.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `haram-src/src/assets/fonts/Vazirmatn-v33.003-wght.woff2` (built into `haram/assets/`) and `fonts/vazirmatn/Vazirmatn-v33.003-wght.woff2` | Vazirmatn v33.003, variable (weights 100–900) | Saber Rastikerdar — "The Vazirmatn Project Authors" | <https://github.com/rastikerdar/vazirmatn> (tag v33.003, `fonts/webfonts/Vazirmatn[wght].woff2`) | [SIL Open Font License 1.1](https://openfontlicense.org) — no Reserved Font Name | Keep the copyright notice and licence with every copy; the font may not be sold on its own | None — the official file, renamed to carry its version | Arabic-script text (Central Kurdish, Badini, Hawrami, Arabic, Persian, Urdu) in the explorer and on the main pages, and the explorer's Arabic place names and recitations in every language. The licence and author list are served beside the main pages' copy (`fonts/vazirmatn/OFL.txt`, `AUTHORS.txt`) and kept beside the explorer's source copy (`Vazirmatn-OFL.txt`); the copyright and licence are also in the font file itself. |
 | `fonts/amiri-quran/AmiriQuran-arabic-400-fontsource-5.3.0.woff2` | Amiri Quran, regular, Arabic subset | Khaled Hosny — "The Amiri Project Authors" | <https://github.com/aliftype/amiri>, as packaged by Fontsource (`@fontsource/amiri-quran` 5.3.0, `files/amiri-quran-arabic-400-normal.woff2`) | [SIL Open Font License 1.1](https://openfontlicense.org) | Keep the copyright notice and licence with every copy; the font may not be sold on its own | None — Fontsource's file, renamed to carry its version | The Qur'anic verses in the Hevi dictionary's articles (`/hevi/<root>/`, see HEVI.md), and the ﷺ sign on the line of Muhammad ﷺ (`/lineage/`, see LINEAGE.md), which Vazirmatn does not have. The licence is served beside it (`fonts/amiri-quran/OFL.txt`); the copyright and licence are also in the font file itself. |
+
+## Music
+
+| File | Creator | Source | Licence | Changes made | Where used |
+| --- | --- | --- | --- | --- | --- |
+| `lineage/audio/adam.m4a`, `abraham.m4a`, `both-ltr.m4a`, `both-rtl.m4a` | **Not known** | The soundtracks of the "From Adam to Muhammad", "From Abraham to Muhammad" and "From Adam to Muhammad and Jesus" videos, whose music comes from a reference video | **Not confirmed** | The reference's own ticks removed and whole bars repeated to fit the line's length; this project's ticks added at each birth | The lines of Muhammad ﷺ and Jesus (`/lineage/`, see LINEAGE.md) |
+
+The owner of this music has not been identified, so there is no licence to rely on, and the owner may
+ask for it to be taken down. To replace it, put a licensed track of the same length in the same files,
+with a tick at each birth. To remove it, delete the files: the page then makes its ticks itself.
 
 ## Third-party components shipped to the browser
 
