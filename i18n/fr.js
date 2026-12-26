@@ -16,6 +16,8 @@ QPI18n.register('fr', {
   "index.donations": "🤍 Faire un don",
   "index.haram": "Explorer le Haram",
   "index.haramNote": "Masjid al-Haram en 3D, dans votre navigateur",
+  "index.makkah": "La Mecque (VIe siècle)",
+  "index.makkahNote": "La ville vers l’an 600 en 3D, de jour comme de nuit",
   "index.explore3d": "Explorer en 3D",
   "index.explore3dNote": "Le Haram et les récits du Coran en 3D, dans votre navigateur",
   "index.album": "Album photo",

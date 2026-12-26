@@ -16,6 +16,8 @@ QPI18n.register('ru', {
   "index.donations": "🤍 Пожертвовать",
   "index.haram": "Исследовать Харам",
   "index.haramNote": "Запретная мечеть в 3D — прямо в браузере",
+  "index.makkah": "Мекка (VI век)",
+  "index.makkahNote": "Город около 600 года в 3D, днём и ночью",
   "index.explore3d": "Исследовать в 3D",
   "index.explore3dNote": "Харам и коранические повествования в 3D — прямо в браузере",
   "index.album": "Фотоальбом",

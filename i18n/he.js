@@ -16,6 +16,8 @@ QPI18n.register('he', {
   "index.donations": "🤍 תרומה",
   "index.haram": "גלו את החראם",
   "index.haramNote": "אל-מסג'ד אל-חראם בתלת־ממד, ישירות בדפדפן שלכם",
+  "index.makkah": "מכה (המאה השישית)",
+  "index.makkahNote": "העיר בסביבות שנת 600 לספירה בתלת־ממד, ביום ובלילה",
   "index.explore3d": "גלו בתלת־ממד",
   "index.explore3dNote": "החראם וסיפורי הקוראן בתלת־ממד, ישירות בדפדפן שלכם",
   "index.album": "אלבום תמונות",

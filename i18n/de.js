@@ -16,6 +16,8 @@ QPI18n.register('de', {
   "index.donations": "🤍 Spenden",
   "index.haram": "Den Haram erkunden",
   "index.haramNote": "Masdschid al-Haram in 3D, direkt im Webbrowser",
+  "index.makkah": "Mekka (6. Jahrhundert)",
+  "index.makkahNote": "Die Stadt um 600 n. Chr. in 3D, bei Tag und bei Nacht",
   "index.explore3d": "In 3D erkunden",
   "index.explore3dNote": "Der Haram und die Erzählungen des Korans in 3D, direkt im Webbrowser",
   "index.album": "Fotoalbum",

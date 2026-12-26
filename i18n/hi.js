@@ -16,6 +16,8 @@ QPI18n.register('hi', {
   "index.donations": "🤍 दान करें",
   "index.haram": "हरम को घूमकर देखें",
   "index.haramNote": "मस्जिद अल-हराम 3D में, आपके वेब ब्राउज़र में",
+  "index.makkah": "मक्का (छठी सदी)",
+  "index.makkahNote": "लगभग 600 ई. का शहर 3D में, दिन और रात में",
   "index.explore3d": "3D में घूमकर देखें",
   "index.explore3dNote": "हरम और क़ुरआन के क़िस्से 3D में, आपके वेब ब्राउज़र में",
   "index.album": "फ़ोटो एल्बम",

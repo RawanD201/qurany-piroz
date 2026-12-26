@@ -16,6 +16,8 @@ QPI18n.register('sv', {
   "index.donations": "🤍 Donera",
   "index.haram": "Utforska Haram",
   "index.haramNote": "Masjid al-Haram i 3D, i din webbläsare",
+  "index.makkah": "Mecka (500-talet)",
+  "index.makkahNote": "Staden omkring år 600 i 3D, dag och natt",
   "index.explore3d": "Utforska i 3D",
   "index.explore3dNote": "Haram och Koranens berättelser i 3D, i din webbläsare",
   "index.album": "Fotoalbum",

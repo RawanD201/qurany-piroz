@@ -16,6 +16,8 @@ QPI18n.register('bn', {
   "index.donations": "🤍 দান করুন",
   "index.haram": "হারাম ঘুরে দেখুন",
   "index.haramNote": "মসজিদুল হারাম 3D-তে, আপনার ওয়েব ব্রাউজারেই",
+  "index.makkah": "মক্কা (৬ষ্ঠ শতাব্দী)",
+  "index.makkahNote": "আনুমানিক ৬০০ খ্রিস্টাব্দের শহর 3D-তে, দিনে ও রাতে",
   "index.explore3d": "3D-তে ঘুরে দেখুন",
   "index.explore3dNote": "হারাম ও কুরআনের ঘটনাবলি 3D-তে, আপনার ওয়েব ব্রাউজারেই",
   "index.album": "ছবির অ্যালবাম",

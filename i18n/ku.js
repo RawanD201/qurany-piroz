@@ -16,6 +16,8 @@ QPI18n.register('ku', {
   "index.donations": "🤍 Bexşîn",
   "index.haram": "Li Heremê bigere",
   "index.haramNote": "Mizgefta Heram bi 3D, di geroka xwe ya webê de",
+  "index.makkah": "Mekke (sedsala 6an)",
+  "index.makkahNote": "Bajar li dora sala 600 ya zayînî bi 3D, bi roj û bi şev",
   "index.explore3d": "Bi 3D bigere",
   "index.explore3dNote": "Herem û çîrokên Quranê bi 3D, di geroka xwe ya webê de",
   "index.album": "Albûma wêneyan",

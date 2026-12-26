@@ -1,13 +1,21 @@
 # The Quranic 3D simulations (/3d/)
 
-The home page's "بگەڕە سێ-ڕەهەندییەکان" card opens a sheet with the Haram explorer (`/haram/`)
-and the Quranic 3D simulations, each served from `/3d/<id>/`.
+The home page's "بگەڕە سێ-ڕەهەندییەکان" card opens a sheet with the Haram explorer (`/haram/`),
+Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/<id>/`.
 
 - **Source:** the simulations are separate Vite + three.js projects kept outside this repository
   (by default in `~/Documents/3D Simulations/`). Only their build output is committed here, as
   with `haram/`.
-- **List:** `simulations.js` holds the order, the titles (English, Central Kurdish, Arabic) and the
-  main passage of each. The sheet is built from it, and the sync script builds what it lists.
+- **List:** `simulations.js` holds the order, the titles (English, Central Kurdish, Arabic), the
+  main passage and the group of each. The sheet is built from it, and the sync script builds what
+  it lists. Bump its `?v=` in `index.html` when it changes.
+- **Makkah (6th century):** `/3d/makkah-sixth-century/` is a free walk through the town of about
+  600 CE, not an account from the Quran, so it has a button of its own beside the Haram. Its id is
+  in `QPPlaces`, and its words are `index.makkah` and `index.makkahNote` in `i18n.js` and `i18n/`.
+- **Layout:** the Haram and Makkah are two banners at the top, and the accounts follow in three groups
+  (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill
+  their rows; on narrower screens the first card of a group widens to fill what is left over.
+  Each card's picture is the simulation's own `favicon.svg`.
 - **Rebuilding:** after changing a simulation, run
   `node scripts/sync-3d-simulations.mjs <id>` (or no id for all; `--src <path>` if the projects
   are elsewhere). Each is built with `--base /3d/<id>/`, and its "Return to the website" link
