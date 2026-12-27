@@ -15,8 +15,8 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
 - **Layout:** the Haram and Makkah are two banners at the top, and the accounts follow in three groups
   (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill
   their rows; on narrower screens the first card of a group widens to fill what is left over.
-  A simulation with a `note` in `simulations.js` (the story of Moses) has a larger card: a row of
-  its own on phones and tablets, and the place of six cards on a computer. The other cards of its
+  A simulation with a `note` in `simulations.js` (the stories of Abraham and Moses) has a wide
+  card: a row of its own on phones and tablets, and the place of three cards on a computer. The other cards of its
   group fill the rows around it.
   Each card's picture is the simulation's own `favicon.svg`.
 - **Rebuilding:** after changing a simulation, run
@@ -24,10 +24,13 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   are elsewhere). Each is built with `--base /3d/<id>/`, and its "Return to the website" link
   goes to `/`.
 - **Languages:** the simulations are in English, Central Kurdish (verses from the Hevi
-  translation) and Arabic (verse with al-Tafsir al-Muyassar; the story of Moses shows the verses
-  alone, because it is told from the Quran only). The sheet opens them with
+  translation) and Arabic (verse with al-Tafsir al-Muyassar; the stories of Abraham and Moses
+  show the verses alone, because they are told from the Quran only). The sheet opens them with
   `?lang=` set from this page's language: `ckb`, `ar` and `en` as they are, Badini and Hawrami
   as Central Kurdish, and every other language as English.
+- **The story of Abraham:** `/3d/story-of-abraham/` tells the whole story in 16 chapters, from the
+  Quran alone. Abraham is shown with light in place of his face; `IBRAHIM_SHOWN` in the project's
+  `src/figures/ibrahim.ts` leaves him out.
 - **The story of Moses:** `/3d/story-of-moses/` tells the whole story in 23 chapters. Its chapters
   of the sea are a rebuilt "Crossing of the Sea", so the older one has no card any more. Its page
   `/3d/crossing-of-the-sea/` stays (`QPUnlisted` in `simulations.js`), because articles in

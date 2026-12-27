@@ -484,7 +484,7 @@
         line-height: 1.5;
       }
 
-      /* A long story of many chapters has a row of its own, and on a computer a large card with
+      /* A long story of many chapters has a row of its own, and on a computer a wide card with
          others beside it. The cards after it move up into the places left before it, so that no
          row has a gap. */
       .sims-group__grid--wide { grid-auto-flow: row dense; }
@@ -503,7 +503,7 @@
          as wide as it takes, with the picture beside the name. Two cards to a row on phones,
          three on small tablets; from 760px, five, which all three groups fill. */
       @media (max-width: 519px) {
-        .sims-group__grid--wide > .sims-item:first-child:nth-last-child(even),
+        .sims-group__grid--wide > .sims-item:first-child:nth-last-child(odd),
         .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(odd) {
           grid-column: 1 / -1;
           flex-direction: row;
@@ -540,9 +540,9 @@
       @media (min-width: 760px) {
         .sims-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .sims-group__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-        .sims-item.sims-item--wide { grid-column: span 3; grid-row: span 2; gap: 20px; padding: 20px; }
-        .sims-item--wide .sims-item__icon { width: 128px; height: 128px; border-radius: 28px; }
-        .sims-item--wide .sims-item__title { font-size: 21px; }
+        .sims-item.sims-item--wide { grid-column: span 3; gap: 20px; padding: 16px 20px; }
+        .sims-item--wide .sims-item__icon { width: 104px; height: 104px; border-radius: 24px; }
+        .sims-item--wide .sims-item__title { font-size: 20px; }
         .sims-item--wide .sims-item__note { font-size: 14px; }
       }
 
@@ -1026,7 +1026,7 @@
 
     <script src="/surats.js"></script>
     <!-- ?v= is bumped whenever simulations.js changes, as for i18n.js. -->
-    <script src="/simulations.js?v=20261227c"></script>
+    <script src="/simulations.js?v=20261227d"></script>
     <script src="/platform.js"></script>
     <script src="/play-badge.js"></script>
     <script>
