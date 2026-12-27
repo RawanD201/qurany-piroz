@@ -18,6 +18,11 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   small tablets the first card of a group widens to fill what is left over. Every story has a card
   of the same kind, however long it is.
   Each card's picture is the simulation's own `favicon.svg`.
+- **Controls:** walking, looking and zooming are the same in every simulation, and the same as in the
+  Haram explorer: the same buttons in the same places, speeds, sensitivities, keys, words and settings.
+  The code is in `shared-controls/` beside the projects, and each project has a copy in
+  `src/controls/haram/`. A wheel or two fingers on a trackpad zoom, and dragging turns the view. If the
+  Haram's controls change (`haram-src/`), change them there too; its README says how.
 - **Rebuilding:** after changing a simulation, run
   `node scripts/sync-3d-simulations.mjs <id>` (or no id for all; `--src <path>` if the projects
   are elsewhere). Each is built with `--base /3d/<id>/`, and its "Return to the website" link
