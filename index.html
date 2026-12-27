@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261227a"></script>
+    <script src="/i18n.js?v=20261227b"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -190,75 +190,172 @@
         max-width: 340px;
       }
 
-      /* The 3D explorer of Masjid al-Haram (/haram), which works in any browser — unlike the
-         app, it needs no phone. */
-      .haram-link {
-        display: flex;
-        align-items: center;
-        gap: 14px;
+      /* The site's own sections: a panel of small buttons, all of them always in view. With a
+         mouse they are pictures alone, and a tooltip gives the section's full name and what is in
+         it; on a phone or tablet, where nothing can be hovered over, a short name stands under
+         each instead. A keyboard gets the tooltip as well. */
+      .site-parts {
         max-width: 420px;
         margin: 28px auto 0;
-        padding: 14px 16px;
-        border-radius: 16px;
+        padding: 18px 12px 14px;
+        border-radius: 22px;
         background: var(--surface);
         border: 1px solid var(--border);
         box-shadow: 0 8px 22px rgba(29, 34, 49, 0.08);
-        color: var(--text);
-        text-decoration: none;
-        text-align: start;
-        transition: transform 0.15s ease, border-color 0.15s ease;
       }
 
-      .haram-link:hover {
-        transform: translateY(-2px);
-        border-color: color-mix(in srgb, var(--brand) 60%, transparent);
-      }
-
-      .haram-link:focus-visible {
-        outline: 2px solid var(--brand);
-        outline-offset: 3px;
-      }
-
-      .haram-link__icon { width: 44px; height: 44px; flex: none; }
-
-      .haram-link__text {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-width: 0;
-      }
-
-      .haram-link__title {
+      .site-parts__title {
+        margin: 0 0 14px;
         font-size: 16px;
         font-weight: 700;
         line-height: 1.4;
       }
 
-      .haram-link__note {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.5;
+      .site-parts__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px 4px;
       }
 
-      .haram-link__arrow { width: 18px; height: 18px; flex: none; color: var(--brand); }
+      .site-tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        border-radius: 18px;
+        color: var(--text);
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
 
-      /* Points the way the line reads. */
-      [dir="rtl"] .haram-link__arrow { transform: scaleX(-1); }
+      .site-tile:focus-visible { outline: none; }
 
-      /* The photo album's card sits just before the 3D one, as a pair. */
-      .haram-link + .haram-link { margin-top: 12px; }
+      .site-tile__icon {
+        width: 56px;
+        height: 56px;
+        flex: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(29, 34, 49, 0.2);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
 
-      /* The site's sections (Hevi, the disputes, the album, the lineage, 3D, AllMosques) are folded
-         under one card, closed until it is opened. The card is the <summary> of a <details>, so it
-         works without JavaScript and tells screen readers whether it is open. */
-      .sections > summary { list-style: none; cursor: pointer; }
-      .sections > summary::-webkit-details-marker { display: none; }
-      .sections[open] > summary { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
-      .sections__chev { width: 18px; height: 18px; flex: none; color: var(--brand); transition: transform 0.2s ease; }
-      .sections[open] .sections__chev { transform: rotate(180deg); }
-      .sections__grid .haram-link { margin: 12px auto 0; }
+      .site-tile:active .site-tile__icon { transform: scale(0.94); }
 
-      /* The sheet of 3D experiences opened by the card above: a bottom sheet on phones, a
+      .site-tile:focus-visible .site-tile__icon {
+        outline: 2px solid var(--brand);
+        outline-offset: 3px;
+      }
+
+      .site-tile__label {
+        max-width: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+      }
+
+      .site-tile__tip { display: none; }
+
+      /* The tooltip opens away from the other buttons: over the first row, under the second (and
+         under the only row, on wide pages). At the ends of a row it lines up with its button
+         rather than standing over its middle, so that it stays within the panel. */
+      @media (hover: hover) and (pointer: fine) {
+        .site-tile {
+          --away: 6px;
+          --middle: -50%;
+          --tip-edge: color-mix(in srgb, var(--brand) 45%, var(--surface));
+          --tip-fill: color-mix(in srgb, var(--brand) 7%, var(--surface));
+        }
+        .site-tile__label { display: none; }
+
+        .site-tile__tip {
+          position: absolute;
+          bottom: calc(100% + 12px);
+          left: 50%;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          width: 236px;
+          padding: 10px 14px 12px;
+          border: 1px solid var(--tip-edge);
+          border-radius: 14px;
+          background: var(--tip-fill);
+          box-shadow: var(--shadow);
+          text-align: start;
+        }
+
+        /* Its point, always at the middle of the button. */
+        .site-tile::after {
+          content: "";
+          position: absolute;
+          bottom: calc(100% + 7px);
+          left: calc(50% - 5.5px);
+          width: 11px;
+          height: 11px;
+          border: solid var(--tip-edge);
+          border-width: 0 1px 1px 0;
+          background: var(--tip-fill);
+          clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+
+        .site-tile__tip,
+        .site-tile::after {
+          pointer-events: none;
+          visibility: hidden;
+          opacity: 0;
+          transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s linear 0.14s;
+        }
+        .site-tile__tip { transform: translate(var(--middle), var(--away)); }
+        .site-tile::after { transform: translateY(var(--away)) rotate(var(--turn, 45deg)); }
+
+        .site-tile:nth-child(n + 5) { --away: -6px; --turn: 225deg; }
+        .site-tile:nth-child(n + 5) .site-tile__tip { top: calc(100% + 12px); bottom: auto; }
+        .site-tile:nth-child(n + 5)::after { top: calc(100% + 7px); bottom: auto; }
+
+        .site-tile:nth-child(4n + 1),
+        .site-tile:nth-child(4n) { --middle: 0; }
+        .site-tile:nth-child(4n + 1) .site-tile__tip { left: auto; inset-inline-start: -4px; }
+        .site-tile:nth-child(4n) .site-tile__tip { left: auto; inset-inline-end: -4px; }
+
+        .site-tile__title { font-size: 15px; font-weight: 700; line-height: 1.5; }
+        .site-tile__note { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+        .site-tile:hover .site-tile__icon {
+          transform: translateY(-3px) scale(1.05);
+          box-shadow: 0 10px 22px color-mix(in srgb, var(--brand) 42%, transparent);
+        }
+        .site-tile:active .site-tile__icon { transform: scale(0.97); }
+
+        /* Over the snow that lies on the page in winter (seasons.js, z-index 4). */
+        .site-tile:is(:hover, :focus-visible) { z-index: 6; }
+
+        .site-tile:is(:hover, :focus-visible):not(.is-quiet) { --away: 0px; }
+        .site-tile:is(:hover, :focus-visible):not(.is-quiet) .site-tile__tip,
+        .site-tile:is(:hover, :focus-visible):not(.is-quiet)::after {
+          visibility: visible;
+          opacity: 1;
+          transition-delay: 0.08s;
+        }
+      }
+
+      @media (hover: hover) and (pointer: fine) and (min-width: 720px) and (max-width: 1079px) {
+        .site-tile { --away: -6px; --turn: 225deg; }
+        .site-tile .site-tile__tip { top: calc(100% + 12px); bottom: auto; }
+        .site-tile::after { top: calc(100% + 7px); bottom: auto; }
+        .site-tile:is(:nth-child(4), :nth-child(5)) { --middle: -50%; }
+        .site-tile:is(:nth-child(4), :nth-child(5)) .site-tile__tip { left: 50%; right: auto; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site-tile__icon,
+        .site-tile__tip,
+        .site-tile::after { transition: none !important; }
+      }
+
+      /* The sheet of 3D experiences opened by the 3D button above: a bottom sheet on phones, a
          centred panel on wider screens. The Haram comes first, on its own; the Quranic accounts
          follow in three groups (simulations.js), each a grid of cards led by its picture. */
       .sims-sheet {
@@ -447,6 +544,11 @@
         background: color-mix(in srgb, var(--text) 3%, transparent);
       }
 
+      .sims-hero__arrow { width: 18px; height: 18px; flex: none; color: var(--brand); }
+
+      /* Points the way the line reads. */
+      [dir="rtl"] .sims-hero__arrow { transform: scaleX(-1); }
+
       .sims-hero:active,
       .sims-item:active { transform: scale(0.98); }
 
@@ -584,7 +686,7 @@
       }
 
       /* Everything above is the phone layout, and none of it changes below 720px. From there the
-         page gets a larger hero with the two cards side by side, and from 1080px it becomes two
+         page gets a larger hero with all the buttons in one row, and from 1080px it becomes two
          columns: the app on the reading side, and what can be done here in the browser beside
          it. */
       @media (min-width: 720px) {
@@ -600,15 +702,17 @@
           margin-top: 36px;
         }
 
-        .explore .haram-link { max-width: none; margin: 0; }
-        /* Eight cards, four pairs. (With an odd number, give the last card the full row:
-           grid-column: 1 / -1.) */
-        .sections__grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 14px;
-          margin-top: 14px;
+        .site-parts {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          padding: 24px 24px 26px;
+          border-radius: 26px;
         }
+        .site-parts__title { font-size: 18px; margin-bottom: 18px; }
+        .site-parts__grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px 4px; }
+        .site-tile__icon { width: 64px; height: 64px; border-radius: 17px; }
+        .site-tile__label { font-size: 13px; }
         .donations-link { align-self: center; margin-top: 18px; }
       }
 
@@ -650,12 +754,8 @@
         .note { max-width: 520px; margin-inline: 0; }
 
         .explore { gap: 16px; margin-top: 0; }
-        .sections__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
-        .explore .haram-link { gap: 18px; padding: 20px 22px; border-radius: 20px; }
-        .haram-link__icon { width: 56px; height: 56px; }
-        .haram-link__title { font-size: 18px; }
-        .haram-link__note { font-size: 14px; }
-        .donations-link { align-self: flex-start; margin-top: 8px; }
+        .site-parts__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .donations-link { align-self: center; margin-top: 8px; }
       }
     </style>
   </head>
@@ -693,35 +793,13 @@
       </div>
 
       <div class="explore">
-        <details class="sections" id="sections">
-          <summary class="haram-link">
-            <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
-              <defs>
-                <linearGradient id="sections-tile" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#E9C95A"/>
-                  <stop offset="1" stop-color="#B8891F"/>
-                </linearGradient>
-              </defs>
-              <rect width="44" height="44" rx="12" fill="url(#sections-tile)"/>
-              <!-- The sections as four tiles, one of them lit. -->
-              <rect x="10" y="10" width="10.5" height="10.5" rx="2.6" fill="#232838"/>
-              <rect x="23.5" y="10" width="10.5" height="10.5" rx="2.6" fill="#F6E7A8"/>
-              <rect x="10" y="23.5" width="10.5" height="10.5" rx="2.6" fill="#3A4052"/>
-              <rect x="23.5" y="23.5" width="10.5" height="10.5" rx="2.6" fill="#14161E"/>
-            </svg>
-            <span class="haram-link__text">
-              <span class="haram-link__title" data-i18n="index.sections">بەشەکانی ماڵپەڕەکە</span>
-              <span class="haram-link__note" data-i18n="index.sectionsNote">فەرهەنگ، وتار، وێنە و سێ-ڕەهەندی، ڕاستەوخۆ لە وێبگەڕەکەتدا</span>
-            </span>
-            <svg class="sections__chev" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </summary>
-          <div class="sections__grid">
+        <section class="site-parts" aria-labelledby="site-parts-title">
+          <h2 class="site-parts__title" id="site-parts-title" data-i18n="index.sections">بەشەکانی ماڵپەڕەکە</h2>
+          <div class="site-parts__grid">
             <!-- «فەرهەنگی ڕیشەناسیی هێڤی» (/hevi/, see HEVI.md): the finished volumes of the Qur'anic root
                  dictionary and a search over all of them. The dictionary is in Central Kurdish only. -->
-            <a class="haram-link" id="hevi-link" href="/hevi/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="hevi-link" href="/hevi/" aria-labelledby="hevi-name" aria-describedby="hevi-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="hevi-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -740,19 +818,17 @@
                 <circle cx="24.5" cy="14.4" r="2.6" fill="#F6E7A8"/>
                 <circle cx="29" cy="16.5" r="2.3" fill="#F6E7A8"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.hevi">فەرهەنگی ڕیشەناسیی هێڤی</span>
-                <span class="haram-link__note" data-i18n="index.heviNote">ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو</span>
+              <span class="site-tile__label" data-i18n="index.heviShort">فەرهەنگ</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="hevi-name" data-i18n="index.hevi">فەرهەنگی ڕیشەناسیی هێڤی</span>
+                <span class="site-tile__note" id="hevi-note" data-i18n="index.heviNote">ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» (/disputes/, see DISPUTES.md): long explainers that weigh the
                  evidence on hard questions about the Qur'an. In Central Kurdish only, like Hevi. -->
-            <a class="haram-link" id="disputes-link" href="/disputes/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="disputes-link" href="/disputes/" aria-labelledby="disputes-name" aria-describedby="disputes-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="disputes-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -774,20 +850,18 @@
                 <circle cx="22" cy="11.5" r="3" fill="#14161E"/>
                 <circle cx="22" cy="11.5" r="1.5" fill="#F6E7A8"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.disputes">پرسیارە باوەکان لەبارەی ئایەتەکانەوە</span>
-                <span class="haram-link__note" data-i18n="index.disputesNote">پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک</span>
+              <span class="site-tile__label" data-i18n="index.disputesShort">پرسیارەکان</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="disputes-name" data-i18n="index.disputes">پرسیارە باوەکان لەبارەی ئایەتەکانەوە</span>
+                <span class="site-tile__note" id="disputes-note" data-i18n="index.disputesNote">پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- «میرات» (/inheritance/, see INHERITANCE.md): Islamic inheritance step by step, with
                  interactive charts, a share calculator and the evidence for every rule. In Central
                  Kurdish only, like Hevi. -->
-            <a class="haram-link" id="inheritance-link" href="/inheritance/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="inheritance-link" href="/inheritance/" aria-labelledby="inheritance-name" aria-describedby="inheritance-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="inheritance-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -801,20 +875,18 @@
                 <path d="M21 20.6H8.8A12.2 12.2 0 0 1 21 8.4z" fill="#F6E7A8"/>
                 <path d="M23.2 22.8l8.6-8.6" stroke="#14161E" stroke-width="1.4" stroke-linecap="round"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.inheritance">میرات</span>
-                <span class="haram-link__note" data-i18n="index.inheritanceNote">کێ میرات دەبات و چەند؟ نەخشەی هەنگاو بە هەنگاو و ژمێرەری بەشەکان، بە ئایەت و بەڵگەوە</span>
+              <span class="site-tile__label" data-i18n="index.inheritanceShort">میرات</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="inheritance-name" data-i18n="index.inheritance">میرات</span>
+                <span class="site-tile__note" id="inheritance-note" data-i18n="index.inheritanceNote">کێ میرات دەبات و چەند؟ نەخشەی هەنگاو بە هەنگاو و ژمێرەری بەشەکان، بە ئایەت و بەڵگەوە</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- «تەڵاق» (/divorce/, see DIVORCE.md): the kinds of divorce, the waiting period, return,
                  mahr, maintenance and custody, with interactive charts and the evidence for every
                  rule. In Central Kurdish only. -->
-            <a class="haram-link" id="divorce-link" href="/divorce/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="divorce-link" href="/divorce/" aria-labelledby="divorce-name" aria-describedby="divorce-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="divorce-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -828,19 +900,17 @@
                 <path d="M30.4 6.4l2.5 2.5-2.5 2.5-2.5-2.5z" fill="#F6E7A8" stroke="#14161E" stroke-width=".8"/>
                 <path d="M22.6 12.5l-1.8 3.4 2.4 2.4-1.8 3.4 2.4 2.4-1.8 3.4" fill="none" stroke="#F6E7A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.divorce">تەڵاق</span>
-                <span class="haram-link__note" data-i18n="index.divorceNote">جۆرەکانی تەڵاق، عیددە، گەڕانەوە، مارەیی و بەخێوکردنی منداڵ، بە نەخشەی هەنگاو بە هەنگاو و بەڵگەوە</span>
+              <span class="site-tile__label" data-i18n="index.divorceShort">تەڵاق</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="divorce-name" data-i18n="index.divorce">تەڵاق</span>
+                <span class="site-tile__note" id="divorce-note" data-i18n="index.divorceNote">جۆرەکانی تەڵاق، عیددە، گەڕانەوە، مارەیی و بەخێوکردنی منداڵ، بە نەخشەی هەنگاو بە هەنگاو و بەڵگەوە</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- The photo album (/album/, see ALBUM.md). The script below adds this page's language to
                  the link. -->
-            <a class="haram-link" id="album-link" href="/album/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="album-link" href="/album/" aria-labelledby="album-name" aria-describedby="album-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="album-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -854,20 +924,18 @@
                 <path d="M10.5 32.5l6-7.5 4.5 4.5 3-3 6.5 6z" fill="#E9CF6E"/>
                 <circle cx="25.5" cy="21" r="2.2" fill="#F6E7A8"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.album">ئەلبومی وێنەکان</span>
-                <span class="haram-link__note" data-i18n="index.albumNote">وێنەکانی پێغەمبەران موحەممەد (د.خ)، عیسا (د.خ) و مووسا (د.خ)</span>
+              <span class="site-tile__label" data-i18n="index.albumShort">ئەلبوم</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="album-name" data-i18n="index.album">ئەلبومی وێنەکان</span>
+                <span class="site-tile__note" id="album-note" data-i18n="index.albumNote">وێنەکانی پێغەمبەران موحەممەد (د.خ)، عیسا (د.خ) و مووسا (د.خ)</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- The lines of Muhammad ﷺ and Jesus (/lineage/, see LINEAGE.md): the lineage drawn
                  generation by generation, with the source of every name. The script below adds this
                  page's language to the link. -->
-            <a class="haram-link" id="lineage-link" href="/lineage/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="lineage-link" href="/lineage/" aria-labelledby="lineage-name" aria-describedby="lineage-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="lineage-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -889,19 +957,17 @@
                 <circle cx="30" cy="10.8" r="4.3" fill="#14161E"/>
                 <circle cx="30" cy="10.8" r="2.5" fill="#EAF1FF"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.lineage">ڕەچەڵەکی موحەممەد (د.خ) و عیسا&nbsp;(د.خ)</span>
-                <span class="haram-link__note" data-i18n="index.lineageNote">نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق و تەبەری تۆماریان کردووە، لەگەڵ سەرچاوەی هەر ناوێک</span>
+              <span class="site-tile__label" data-i18n="index.lineageShort">ڕەچەڵەک</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="lineage-name" data-i18n="index.lineage">ڕەچەڵەکی موحەممەد (د.خ) و عیسا&nbsp;(د.خ)</span>
+                <span class="site-tile__note" id="lineage-note" data-i18n="index.lineageNote">نەوە بە نەوە لە ئادەمەوە، وەک ئیبن ئیسحاق و تەبەری تۆماریان کردووە، لەگەڵ سەرچاوەی هەر ناوێک</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- Opens the sheet of 3D experiences below: the Haram and the Quranic simulations in /3d/.
                  Without JavaScript it is still a plain link to the Haram. -->
-            <a class="haram-link" id="explore-3d" href="/haram/" aria-haspopup="dialog" aria-controls="sims-sheet">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="explore-3d" href="/haram/" aria-haspopup="dialog" aria-controls="sims-sheet" aria-labelledby="explore3d-name" aria-describedby="explore3d-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <defs>
                   <linearGradient id="haram-tile" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#E9C95A"/>
@@ -915,19 +981,17 @@
                 <path d="M8 19.2l14 5v2.2l-14-5z" fill="#F6E7A8"/>
                 <path d="M22 24.2l14-5v2.2l-14 5z" fill="#E9CF6E"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.explore3d">بگەڕە سێ-ڕەهەندییەکان</span>
-                <span class="haram-link__note" data-i18n="index.explore3dNote">حەرەم و گێڕانەوەکانی قورئان بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
+              <span class="site-tile__label" data-i18n="index.explore3dShort">سێ-ڕەهەندی</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="explore3d-name" data-i18n="index.explore3d">بگەڕە سێ-ڕەهەندییەکان</span>
+                <span class="site-tile__note" id="explore3d-note" data-i18n="index.explore3dNote">حەرەم و گێڕانەوەکانی قورئان بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
 
             <!-- AllMosques (/mosques/, see SIMULATIONS.md): the 3D Earth showing that prayer never
                  stops. The script below hands it this page's language. -->
-            <a class="haram-link" id="mosques-link" href="/mosques/">
-              <svg class="haram-link__icon" viewBox="0 0 44 44" aria-hidden="true">
+            <a class="site-tile" id="mosques-link" href="/mosques/" aria-labelledby="mosques-name" aria-describedby="mosques-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
                 <rect width="44" height="44" rx="12" fill="url(#haram-tile)"/>
                 <!-- A globe, its sunlit half lighter, with mosque pins on it. -->
                 <circle cx="22" cy="22" r="13" fill="#14161E"/>
@@ -941,16 +1005,14 @@
                 <circle cx="27.5" cy="25.5" r="2" fill="#E9CF6E"/>
                 <circle cx="25" cy="15.5" r="2" fill="#E9CF6E"/>
               </svg>
-              <span class="haram-link__text">
-                <span class="haram-link__title" data-i18n="index.mosques">نوێژ هەرگیز ناوەستێت</span>
-                <span class="haram-link__note" data-i18n="index.mosquesNote">مزگەوتەکانی جیهان و کاتەکانی نوێژ بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
+              <span class="site-tile__label" data-i18n="index.mosquesShort">مزگەوتەکان</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="mosques-name" data-i18n="index.mosques">نوێژ هەرگیز ناوەستێت</span>
+                <span class="site-tile__note" id="mosques-note" data-i18n="index.mosquesNote">مزگەوتەکانی جیهان و کاتەکانی نوێژ بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
             </a>
           </div>
-        </details>
+        </section>
 
         <a class="donations-link" href="donations">
           <span data-i18n="index.donations">🤍 بەخشین</span>
@@ -986,7 +1048,7 @@
                 <span class="sims-item__title" data-i18n="index.haram">بە حەرەمدا بگەڕێ</span>
                 <span class="sims-item__note" data-i18n="index.haramNote">سوجدەگای حەرام بە سێڕەهەندی، لە وێبگەڕەکەتدا</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="sims-hero__arrow" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
@@ -996,7 +1058,7 @@
                 <span class="sims-item__title" data-i18n="index.makkah">مەککە (سەدەی ٦)</span>
                 <span class="sims-item__note" data-i18n="index.makkahNote">شارەکە لە نزیکەی ساڵی ٦٠٠ی زایینیدا، بە ڕۆژ و بە شەو</span>
               </span>
-              <svg class="haram-link__arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="sims-hero__arrow" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
@@ -1141,6 +1203,19 @@
       }
       setAlbumLang();
       document.addEventListener('qp:langchange', setAlbumLang);
+
+      // Escape puts away the tooltip of the section button that is pointed at or focused, until the
+      // pointer or the keyboard comes back to it.
+      var tiles = document.querySelectorAll('.site-tile');
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        tiles.forEach(function (tile) { if (tile.matches(':hover, :focus')) tile.classList.add('is-quiet'); });
+      });
+      tiles.forEach(function (tile) {
+        ['mouseenter', 'blur'].forEach(function (kind) {
+          tile.addEventListener(kind, function () { tile.classList.remove('is-quiet'); });
+        });
+      });
 
       opener.addEventListener('click', function (e) {
         if (typeof sheet.showModal !== 'function') return; // very old browsers keep the plain link

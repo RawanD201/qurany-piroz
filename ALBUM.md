@@ -1,6 +1,6 @@
 # The photo album (/album/)
 
-The home page's "ئەلبومی وێنەکان" card, just before the 3D one, opens the photo album: pictures of
+The home page's "ئەلبومی وێنەکان" button, among the site's sections, opens the photo album: pictures of
 the Prophets Muhammad, Jesus and Moses, one tab each, with a full-size viewer.
 
 - **Source:** the original pictures are kept outside this repository (by default in

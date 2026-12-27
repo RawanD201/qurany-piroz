@@ -1,6 +1,6 @@
 # The Quranic 3D simulations (/3d/)
 
-The home page's "بگەڕە سێ-ڕەهەندییەکان" card opens a sheet with the Haram explorer (`/haram/`),
+The home page's "بگەڕە سێ-ڕەهەندییەکان" button opens a sheet with the Haram explorer (`/haram/`),
 Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/<id>/`.
 
 - **Source:** the simulations are separate Vite + three.js projects kept outside this repository
@@ -39,7 +39,7 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
 
 # AllMosques (/mosques/)
 
-The home page's third card, "نوێژ هەرگیز ناوەستێت", opens AllMosques: a 3D Earth with the world's
+The home page's "نوێژ هەرگیز ناوەستێت" button opens AllMosques: a 3D Earth with the world's
 mosques that shows each of the five prayers is always being prayed somewhere.
 
 - **Source:** a separate Vite + three.js project kept outside this repository (by default in
@@ -53,3 +53,16 @@ mosques that shows each of the five prayers is always being prayed somewhere.
   reader ticks "More mosques". The Earth pictures in `mosques/earth/` (NASA Blue Marble and
   relief, 3.3 MB in all) load smallest first: 1K, then 4K, then 8K on computers. `vercel.json`
   caches both for a day, and the hashed `assets/` for good.
+
+## The sections on the home page
+
+The site's sections (Hevi, the disputes, inheritance, divorce, the album, the lineage, the 3D window
+and AllMosques) are eight small buttons in the "بەشەکانی ماڵپەڕەکە" panel of `index.html`, always in view.
+
+- **With a mouse** they are pictures alone, and a tooltip gives the full name (`index.<key>`) and what is
+  in the section (`index.<key>Note`). A keyboard gets the tooltip as well, and Escape puts it away.
+- **On a phone or tablet**, where nothing can be hovered over, there is no tooltip: a short name
+  (`index.<key>Short`) stands under each button.
+- The buttons are four to a row, and eight to a row from 720 to 1079px. **A new section** needs those
+  three strings in `i18n.js` and `i18n/`, and the tooltip rules in `index.html` count the buttons
+  (`:nth-child`), so check that every tooltip still opens inside the page.

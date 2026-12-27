@@ -1,6 +1,6 @@
 # Divorce (/divorce/)
 
-The home page's "تەڵاق" card, in the folded "بەشەکانی ماڵپەڕەکە" section, opens a section in Central Kurdish on
+The home page's "تەڵاق" button, in the "بەشەکانی ماڵپەڕەکە" panel, opens a section in Central Kurdish on
 divorce in Islamic law. Every rule cites its verse or hadith (al-Baqara 2:226–242, al-Ṭalāq 65:1–7, al-Nisāʾ
 4:19–21, 4:34–35, 4:128–130, al-Aḥzāb 33:49), the four Sunni schools are shown where they differ, with notes
 on Jaʿfarī fiqh, and interactive charts walk the reader to an answer one question at a time.

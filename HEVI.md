@@ -1,6 +1,6 @@
 # The Hevi dictionary (/hevi/)
 
-The home page's "فەرهەنگی ڕیشەناسیی هێڤی" card, the first in the list, opens the Qur'anic root
+The home page's "فەرهەنگی ڕیشەناسیی هێڤی" button, the first of the site's sections, opens the Qur'anic root
 dictionary «فەرهەنگی هێڤی» by ئەلەند کاوە عەلی as a website: a search page, and one article per root.
 The dictionary is written letter by letter, so this section grows with it. The books themselves
 (the paged HTML volumes and their PDFs) are not published here.
@@ -58,7 +58,7 @@ The dictionary is written letter by letter, so this section grows with it. The b
 - **Fonts:** Vazirmatn as on the rest of the site, and Amiri Quran (`fonts/amiri-quran/`, OFL; see
   ASSETS_LICENSES.md) for the Qur'anic verses. The pictures are hot-linked from Wikimedia Commons, as
   in the books; their credits are among each article's notes.
-- **Language:** the section is in Central Kurdish only, like the dictionary. The home-page card is
+- **Language:** the section is in Central Kurdish only, like the dictionary. The home-page button is
   translated into the site's languages (`index.hevi`, `index.heviNote`); Syriac (`syr`, `syc`) falls
   back to the Kurdish title.
 - **Headers:** `vercel.json` gives `/hevi/` the same security headers as `/album/`, and an hour of

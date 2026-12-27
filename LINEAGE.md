@@ -1,6 +1,6 @@
 # The lines of Muhammad ﷺ and Jesus (/lineage/)
 
-The home page's "ڕەچەڵەکی موحەممەد (د.خ) و عیسا (د.خ)" card, after the photo album, opens an
+The home page's "ڕەچەڵەکی موحەممەد (د.خ) و عیسا (د.خ)" button, after the photo album, opens an
 interactive lineage, drawn generation by generation: one trunk from Adam to Abraham, then two lines
 side by side, through Ishmael to Muhammad ﷺ and through Isaac to Jesus, as Ibn Ishaq (through Ibn
 Hisham and al-Tabari) and al-Tabari recorded them. It is the same picture as the "From Adam to

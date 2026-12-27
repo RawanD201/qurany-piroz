@@ -1,6 +1,6 @@
 # The Quranic Disputes (/disputes/)
 
-The home page's "پرسیارە باوەکان لەبارەی ئایەتەکانەوە" card, after Hevi's in the folded "بەشەکانی ماڵپەڕەکە" section, opens a series of long explainers in Central
+The home page's "پرسیارە باوەکان لەبارەی ئایەتەکانەوە" button, after Hevi's in the "بەشەکانی ماڵپەڕەکە" panel, opens a series of long explainers in Central
 Kurdish. Each one takes a hard question about the Qur'an and weighs it with an adversarial, neutral method.
 The strongest case of every side is set out next to the others, the weak arguments of every side are named,
 and every claim has a folded note with links to its sources.
@@ -347,7 +347,7 @@ adds around them:
 
 - **Fonts:** Vazirmatn and Amiri Quran, both self-hosted (see ASSETS_LICENSES.md). No third-party fonts
   or scripts are loaded.
-- **Language:** the section is in Central Kurdish only. The home-page card is translated into the site's
+- **Language:** the section is in Central Kurdish only. The home-page button is translated into the site's
   languages (`index.disputes`, `index.disputesNote`). Syriac (`syr`, `syc`) has no translation and
-  falls back to English, as it does for Hevi's card.
+  falls back to English, as it does for Hevi's button.
 - **Headers:** `vercel.json` gives `/disputes/` the same security headers as `/hevi/` and `/lineage/`.

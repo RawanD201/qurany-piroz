@@ -1,6 +1,6 @@
 # Inheritance (/inheritance/)
 
-The home page's "میرات" card, in the folded "بەشەکانی ماڵپەڕەکە" section, opens a section in Central Kurdish on
+The home page's "میرات" button, in the "بەشەکانی ماڵپەڕەکە" panel, opens a section in Central Kurdish on
 Islamic inheritance (farāʾiḍ). Every rule cites its verse, hadith or the companion's ruling it rests on, and
 where the four Sunni schools differ the page shows each one, with notes on Jaʿfarī fiqh. Interactive charts
 walk the reader to an answer one question at a time.
