@@ -1,0 +1,1425 @@
+/* Talut, Jalut and Dawud — interface styles. All UI lives inside #ui (.dg-ui). */
+.dg-ui {
+  --ink: #f4ecdc;
+  --ink-soft: #d8cfbe;
+  --muted: #b9b0a0;
+  --panel: rgba(24, 16, 12, 0.84);
+  --panel-solid: #1e1510;
+  --panel-border: rgba(226, 176, 116, 0.24);
+  --accent: #e6b46e;
+  --accent-ink: #1d1206;
+  --focus: #ffd58a;
+  --quran: #8fd6c8;
+  --interp: #cdb2ee;
+  --tradition: #9fc2ef;
+  --artistic: #f0b48a;
+  --radius: 14px;
+  --gap: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --fs: 15px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.5;
+}
+
+.dg-ui.dg-large-text {
+  --fs: 18px;
+}
+
+.dg-ui * {
+  box-sizing: border-box;
+}
+
+.dg-ui > * {
+  pointer-events: auto;
+}
+
+.dg-ui [hidden] {
+  display: none !important;
+}
+
+.dg-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.dg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 220, 0.22);
+  background: rgba(244, 236, 220, 0.08);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dg-btn:hover {
+  background: rgba(244, 236, 220, 0.16);
+  border-color: rgba(244, 236, 220, 0.4);
+}
+
+.dg-btn:active {
+  transform: translateY(1px);
+}
+
+.dg-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dg-btn:focus-visible,
+.dg-chip:focus-visible,
+.dg-ui a:focus-visible,
+.dg-ui input:focus-visible,
+.dg-ui select:focus-visible,
+.dg-ui summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.dg-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.dg-primary:hover {
+  background: #f2d297;
+}
+
+.dg-icon-btn {
+  padding: 8px 12px;
+  min-width: 44px;
+}
+
+.dg-icon {
+  flex: none;
+}
+
+.dg-link {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dg-small,
+.dg-ui .dg-small {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.dg-small-btn {
+  min-height: 40px;
+  margin-top: 8px;
+}
+
+.dg-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  margin: 2px 6px 2px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 214, 200, 0.45);
+  background: rgba(143, 214, 200, 0.1);
+  color: var(--quran);
+  font: inherit;
+  font-size: 0.86em;
+  cursor: pointer;
+}
+
+.dg-chip:hover {
+  background: rgba(143, 214, 200, 0.22);
+}
+
+.dg-chip-small {
+  min-height: 28px;
+  padding: 2px 10px;
+}
+
+.dg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.dg-actions-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dg-spacer {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------- loading */
+.dg-loading {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-loading, 60);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 60%, #3a2618 0%, #140d09 72%);
+  transition: opacity 0.6s ease;
+}
+
+.dg-loading.dg-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dg-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 6vw, 46px);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.dg-loading-bar {
+  width: min(360px, 80vw);
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(244, 236, 220, 0.15);
+  overflow: hidden;
+}
+
+.dg-loading-bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.dg-loading-label {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- HUD */
+.dg-hud {
+  position: absolute;
+  top: calc(10px + var(--safe-t));
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: var(--z-hud, 20);
+}
+
+.dg-hud > * {
+  pointer-events: auto;
+}
+
+.dg-hud-left {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-width: 0;
+}
+
+.dg-hud-mode {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.dg-hud-chapter {
+  font-family: var(--serif);
+  font-size: 1.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dg-hud-right {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dg-hud-right .dg-btn {
+  border-color: transparent;
+  background: transparent;
+}
+
+.dg-hud-right .dg-btn:hover {
+  background: rgba(244, 236, 220, 0.12);
+}
+
+/* ---------------------------------------------------------------- narration */
+.dg-narration {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px - var(--safe-l) - var(--safe-r)));
+  padding: 14px 18px 10px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-hud, 20);
+}
+
+.dg-narr-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dg-narr-head-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dg-speed {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-speed.dg-speed-fast {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.dg-narr-status {
+  color: var(--accent);
+}
+
+.dg-narr-title {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+
+.dg-narr-speaker {
+  margin: 4px 0 0;
+  font-size: 0.75em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dg-narr-text {
+  margin: 2px 0 8px;
+  min-height: 3em;
+  font-size: 1.04em;
+  color: var(--ink);
+}
+
+.dg-fade-in {
+  animation: dg-fade 0.6s ease;
+}
+
+@keyframes dg-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dg-narr-refs {
+  margin-bottom: 8px;
+}
+
+.dg-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(244, 236, 220, 0.14);
+  overflow: hidden;
+}
+
+.dg-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.dg-narr-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dg-narration.dg-ended .dg-next {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------------------------------------------------------------- key verse */
+.dg-keyverse {
+  position: absolute;
+  top: calc(74px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(680px, calc(100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  z-index: var(--z-hud, 20);
+}
+
+.dg-keyverse.dg-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.dg-keyverse-card {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: rgba(10, 15, 26, 0.72);
+  border: 1px solid rgba(143, 214, 200, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.dg-arabic {
+  margin: 0 0 6px;
+  font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  font-size: 1.55em;
+  line-height: 2.1;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: #fff8ea;
+}
+
+.dg-translation {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.05em;
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* Long verses (2:246, 2:249 …): smaller type, and the card scrolls rather than covering the scene. */
+.dg-keyverse-card {
+  max-height: min(46vh, calc(100vh - 330px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dg-keyverse.dg-long .dg-arabic {
+  font-size: 1.25em;
+  line-height: 1.95;
+}
+
+.dg-keyverse.dg-long .dg-translation {
+  font-size: 0.95em;
+}
+
+/* Wide screens: the verse sits at the upper left so the centre of the scene stays visible. */
+@media (min-width: 1000px) {
+  .dg-keyverse {
+    left: calc(12px + var(--safe-l));
+    transform: translateY(-8px);
+    width: min(440px, 34vw);
+  }
+  .dg-keyverse.dg-visible {
+    transform: none;
+  }
+  .dg-keyverse-card {
+    text-align: start;
+    max-height: calc(100vh - 340px);
+  }
+  .dg-keyverse .dg-arabic {
+    text-align: right;
+  }
+  .dg-keyverse-ref {
+    justify-content: flex-start;
+  }
+}
+
+.dg-keyverse-ref {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+/* ---------------------------------------------------------------- free tools */
+/* The lower corners belong to the controls (src/controls/haram): on computers the tools stand at
+   the lower left, on touch screens, where the joystick is, below the bar at the top. */
+.dg-free-tools {
+  position: absolute;
+  left: calc(16px + var(--safe-l));
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: var(--z-hud, 20);
+}
+
+.dg-tool {
+  background: var(--panel);
+  border-color: var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dg-free-state {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  font-size: 0.8em;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.dg-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.dg-inline-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- info panel */
+.dg-info {
+  position: absolute;
+  top: calc(70px + var(--safe-t));
+  right: calc(12px + var(--safe-r));
+  width: min(420px, 40vw);
+  max-height: calc(100% - 180px - var(--safe-t) - var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-panel, 30);
+  overflow: hidden;
+}
+
+.dg-info-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 6px 18px;
+}
+
+.dg-info-title {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+
+.dg-info-body {
+  padding: 0 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dg-info-body h3 {
+  margin: 14px 0 4px;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.dg-info-body p {
+  margin: 0 0 6px;
+}
+
+.dg-info-summary {
+  color: var(--ink-soft);
+}
+
+.dg-statements {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dg-statement {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(244, 236, 220, 0.05);
+  border-inline-start: 3px solid var(--muted);
+}
+
+.dg-kind-quran {
+  border-inline-start-color: var(--quran);
+}
+
+.dg-kind-interpretation {
+  border-inline-start-color: var(--interp);
+}
+
+.dg-kind-tradition {
+  border-inline-start-color: var(--tradition);
+}
+
+.dg-kind-artistic {
+  border-inline-start-color: var(--artistic);
+}
+
+.dg-tag {
+  display: inline-block;
+  margin-inline-end: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+
+.dg-tag-quran {
+  background: rgba(143, 214, 200, 0.18);
+  color: var(--quran);
+}
+
+.dg-tag-interpretation {
+  background: rgba(205, 178, 238, 0.18);
+  color: var(--interp);
+}
+
+.dg-tag-tradition {
+  background: rgba(159, 194, 239, 0.18);
+  color: var(--tradition);
+}
+
+.dg-tag-artistic {
+  background: rgba(240, 180, 138, 0.18);
+  color: var(--artistic);
+}
+
+.dg-statement-text {
+  color: var(--ink);
+}
+
+.dg-statement-refs {
+  display: block;
+  margin-top: 4px;
+}
+
+.dg-legend {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+.dg-legend summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.dg-legend ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------------------------------------------------------------- overlays */
+.dg-hover-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.85);
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  font-size: 0.88em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: var(--z-toast, 50);
+}
+
+.dg-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(120px + var(--safe-t));
+  transform: translateX(-50%) translateY(-6px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.9);
+  border: 1px solid var(--panel-border);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: var(--z-toast, 50);
+  pointer-events: none;
+}
+
+.dg-toast.dg-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+/* ---------------------------------------------------------------- dialogs */
+.dg-modal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-modal, 40);
+}
+
+.dg-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l));
+  background: rgba(5, 8, 14, 0.55);
+  pointer-events: auto;
+  animation: dg-fade 0.25s ease;
+}
+
+.dg-dialog {
+  width: min(520px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.dg-dialog-wide {
+  width: min(760px, 100%);
+}
+
+.dg-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 8px 22px;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.08);
+}
+
+.dg-dialog-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.45em;
+}
+
+.dg-dialog-body {
+  padding: 12px 22px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dg-dialog-body h3 {
+  margin: 18px 0 6px;
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.dg-intro .dg-dialog {
+  background: rgba(14, 21, 35, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dg-intro .dg-dialog-title {
+  font-size: clamp(26px, 5vw, 40px);
+}
+
+.dg-intro-sub {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.15em;
+  color: var(--ink-soft);
+}
+
+.dg-intro-lead {
+  margin: 0 0 4px;
+}
+
+.dg-big {
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  text-align: start;
+}
+
+.dg-big-label {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.dg-big-hint {
+  font-size: 0.86em;
+  opacity: 0.8;
+}
+
+.dg-notice {
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(240, 180, 138, 0.08);
+  border: 1px solid rgba(240, 180, 138, 0.28);
+}
+
+.dg-notice h3 {
+  margin: 0 0 6px !important;
+  color: var(--artistic) !important;
+}
+
+.dg-notice p {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+}
+
+.dg-actions-secondary .dg-btn {
+  min-height: 40px;
+}
+
+/* ---------------------------------------------------------------- verses */
+.dg-verses {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dg-verse-group-title {
+  margin: 0 0 6px !important;
+}
+
+.dg-verse {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.08);
+}
+
+.dg-verse-key {
+  margin: 0 0 4px;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.dg-verse .dg-arabic {
+  text-align: right;
+}
+
+.dg-verse .dg-translation {
+  font-style: normal;
+}
+
+.dg-attribution {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 236, 220, 0.1);
+  font-size: 0.82em;
+  color: var(--muted);
+}
+
+.dg-attribution p {
+  margin: 0 0 6px;
+}
+
+.dg-attribution a,
+.dg-dialog a:not(.dg-btn) {
+  color: var(--quran);
+}
+
+.dg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dg-tab {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 220, 0.2);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.88em;
+  cursor: pointer;
+}
+
+.dg-tab[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- lists */
+.dg-chapter-list,
+.dg-place-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dg-chapter,
+.dg-place {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(244, 236, 220, 0.05);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dg-place {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dg-chapter:hover,
+.dg-place:hover {
+  background: rgba(244, 236, 220, 0.1);
+}
+
+.dg-chapter.dg-current {
+  border-color: var(--accent);
+}
+
+.dg-chapter-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(232, 194, 122, 0.16);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dg-chapter-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.dg-chapter-title,
+.dg-place-title {
+  font-family: var(--serif);
+  font-size: 1.08em;
+}
+
+.dg-chapter-sub,
+.dg-place-sub {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.dg-help-list {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.dg-help-list li {
+  margin-bottom: 4px;
+}
+
+/* ---------------------------------------------------------------- settings */
+.dg-fieldset {
+  margin: 0 0 14px;
+  padding: 10px 14px 6px;
+  border: 1px solid rgba(244, 236, 220, 0.12);
+  border-radius: 12px;
+}
+
+.dg-fieldset legend {
+  padding: 0 6px;
+  color: var(--accent);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.dg-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.dg-field label {
+  flex: 1;
+}
+
+.dg-field-range input {
+  flex: 1.2;
+  accent-color: var(--accent);
+}
+
+.dg-field-range output {
+  width: 52px;
+  text-align: end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.dg-field select {
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 236, 220, 0.25);
+  background: #1a2336;
+  color: var(--ink);
+  font: inherit;
+}
+
+.dg-show-narrow {
+  display: none !important;
+}
+
+.dg-collapse {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.dg-narration.dg-collapsed .dg-narr-title,
+.dg-narration.dg-collapsed .dg-narr-speaker,
+.dg-narration.dg-collapsed .dg-narr-text,
+.dg-narration.dg-collapsed .dg-narr-refs {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- captions & depiction */
+.dg-caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--narr-h, 210px) + 24px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 24px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(20, 14, 10, 0.78);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.88em;
+  z-index: var(--z-hud, 20);
+}
+
+.dg-ui[data-mode='free'] .dg-caption {
+  bottom: auto;
+  top: calc(70px + var(--safe-t));
+}
+
+/* Wide screens: captions sit at the upper right, clear of the verse card (upper left) and the narration. */
+@media (min-width: 1000px) {
+  .dg-caption,
+  .dg-ui[data-mode='free'] .dg-caption {
+    left: auto;
+    right: calc(12px + var(--safe-r));
+    top: calc(74px + var(--safe-t));
+    bottom: auto;
+    transform: none;
+    width: min(400px, 32vw);
+  }
+}
+
+.dg-caption-tag {
+  flex: none;
+}
+
+.dg-caption-text {
+  flex: 1 1 260px;
+  color: var(--ink-soft);
+}
+
+.dg-trad-toggle {
+  margin: 0;
+  padding: 2px 10px;
+  min-height: 0;
+  font-size: 0.8em;
+  border-radius: 999px;
+  border-style: dashed;
+}
+
+.dg-trad-toggle.dg-on {
+  border-color: var(--tradition);
+  color: var(--tradition);
+  border-style: solid;
+}
+
+.dg-part-head {
+  margin: 10px 2px 2px;
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dg-part-head:first-child {
+  margin-top: 0;
+}
+
+.dg-moment {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  gap: 2px;
+}
+
+.dg-moment.dg-current {
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 760px) {
+  .dg-hide-narrow .dg-btn-label,
+  .dg-hud-right .dg-btn-label {
+    display: none;
+  }
+  .dg-hud-right .dg-hide-narrow,
+  .dg-narr-controls .dg-hide-narrow {
+    display: none;
+  }
+  .dg-narr-controls .dg-btn-label {
+    display: none;
+  }
+  .dg-keyverse {
+    top: calc(66px + var(--safe-t));
+  }
+  .dg-arabic {
+    font-size: 1.3em;
+  }
+  .dg-narr-text {
+    font-size: 0.95em;
+    min-height: 2.4em;
+    margin-bottom: 4px;
+  }
+  .dg-show-narrow {
+    display: inline-flex !important;
+  }
+  .dg-narr-speaker {
+    display: none;
+  }
+  .dg-narr-refs .dg-chip {
+    display: none;
+  }
+  .dg-narr-refs {
+    margin: 0 0 4px;
+  }
+  .dg-keyverse-card {
+    max-height: 30vh;
+  }
+  .dg-narration {
+    padding: 10px 12px 8px;
+  }
+  .dg-narr-title {
+    font-size: 1.12em;
+  }
+  .dg-narr-controls {
+    gap: 4px;
+  }
+  .dg-narr-controls .dg-icon-btn {
+    padding: 6px 9px;
+  }
+  .dg-keyverse-card {
+    padding: 8px 12px;
+  }
+  .dg-keyverse .dg-arabic {
+    font-size: 1.12em;
+    line-height: 1.85;
+    margin-bottom: 2px;
+  }
+  .dg-keyverse .dg-translation {
+    font-size: 0.9em;
+  }
+  .dg-keyverse-ref .dg-small {
+    font-size: 0.72em;
+  }
+  .dg-caption {
+    bottom: calc(var(--narr-h, 180px) + 20px + var(--safe-b));
+    font-size: 0.8em;
+    padding: 7px 10px;
+  }
+}
+
+/* Seven 44px controls do not fit a 360px-wide phone; tighten them so the last one is not clipped. */
+@media (max-width: 380px) {
+  .dg-narr-controls {
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .dg-narr-controls .dg-icon-btn {
+    min-width: 40px;
+    padding: 6px 8px;
+  }
+}
+
+.dg-touch .dg-free-tools {
+  top: calc(66px + var(--safe-t));
+  bottom: auto;
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+}
+
+.dg-touch .dg-free-tools > * {
+  pointer-events: auto;
+}
+
+.dg-ui.dg-touch[dir='rtl'] .dg-free-tools {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.dg-touch .dg-free-tools .dg-btn-label,
+.dg-touch .dg-free-state {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .dg-touch .dg-info {
+    top: calc(64px + var(--safe-t));
+    left: calc(10px + var(--safe-l));
+    right: calc(10px + var(--safe-r));
+    width: auto;
+    max-height: 46vh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .dg-narration {
+    left: calc(10px + var(--safe-l));
+    transform: none;
+    width: min(560px, 58vw);
+  }
+  .dg-keyverse,
+  .dg-keyverse.dg-visible {
+    left: auto;
+    right: calc(10px + var(--safe-r));
+    transform: none;
+    width: min(380px, 38vw);
+  }
+  .dg-keyverse-card {
+    max-height: calc(100vh - 80px - var(--safe-t) - var(--safe-b));
+  }
+  .dg-caption {
+    left: calc(10px + var(--safe-l));
+    transform: none;
+    width: min(560px, 58vw);
+  }
+  .dg-info {
+    top: calc(56px + var(--safe-t));
+    width: min(420px, 46vw);
+    max-height: calc(100% - 70px - var(--safe-t) - var(--safe-b));
+  }
+  .dg-keyverse {
+    top: calc(56px + var(--safe-t));
+  }
+  .dg-narration {
+    padding: 8px 12px 6px;
+  }
+  .dg-narr-title {
+    font-size: 1.05em;
+  }
+  .dg-narr-text {
+    min-height: 0;
+    margin-bottom: 4px;
+  }
+  .dg-arabic {
+    font-size: 1.1em;
+    line-height: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-ui *,
+  .dg-ui *::before,
+  .dg-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.dg-ui.dg-reduced-motion *,
+.dg-ui.dg-reduced-motion *::before,
+.dg-ui.dg-reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------------------------------------------------------------- Kurdish & Arabic (right to left) */
+.dg-ui[dir='rtl'] {
+  --font: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+.dg-ui[dir='rtl'] .dg-title,
+.dg-ui[dir='rtl'] .dg-btn,
+.dg-ui[dir='rtl'] .dg-part-head {
+  letter-spacing: 0;
+}
+
+/* Arabic script has no italic; keep translations upright. */
+.dg-ui[dir='rtl'] .dg-translation {
+  font-style: normal;
+}
+
+.dg-ui[dir='rtl'] .dg-progress-fill {
+  transform-origin: right center;
+}
+
+.dg-tafsir-label {
+  color: var(--quran);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.dg-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.dg-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+}
+
+.dg-lang-btn[lang='ckb'],
+.dg-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.dg-lang-btn.dg-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* al-Muyassar is longer than a translation: keep the verse card clear of the narration card. */
+@media (min-width: 1000px) {
+  .dg-ui[dir='rtl'] .dg-keyverse-card {
+    max-height: calc(100vh - 365px);
+  }
+}
+
+/* The free-mode tools stay flush with the right edge (cross-axis start is the right side in RTL). */
+.dg-ui[dir='rtl'] .dg-free-tools {
+  align-items: flex-end;
+}
+
+/* Narrow windows on a computer: only the pictures of the tools, so that the hint has room. */
+@media (max-width: 900px) {
+  .dg-free-tools .dg-btn-label {
+    display: none;
+  }
+}
+
+/* The information panel ends above the zoom and mouse-look buttons. */
+@media (min-width: 761px) and (min-height: 600px) {
+  .dg-ui:not(.dg-touch) .dg-info {
+    max-height: calc(100% - 252px - var(--safe-t) - var(--safe-b));
+  }
+}

@@ -1,0 +1,289 @@
+/* The controls over the 3D view: the same places, sizes and colours as in the Haram explorer
+   (haram-src/src/styles/main.css). */
+
+.hc-view {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hc-view.is-looking {
+  cursor: grab;
+}
+
+.hc-view.is-looking:active {
+  cursor: grabbing;
+}
+
+.hc-view.is-looking.is-pickable {
+  cursor: pointer;
+}
+
+.hc-controls {
+  --hc-brand: #e2bd37;
+  --hc-brand-strong: #f0cf55;
+  --hc-on-brand: #1a1405;
+  --hc-text: #f4f4f5;
+  --hc-border: rgba(226, 189, 55, 0.22);
+  --hc-tap: 44px;
+  --hc-safe-right: env(safe-area-inset-right, 0px);
+  --hc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --hc-safe-left: env(safe-area-inset-left, 0px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+  color: var(--hc-text);
+  font-family: Vazirmatn, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hc-controls *,
+.hc-controls *::before,
+.hc-controls *::after {
+  box-sizing: border-box;
+}
+
+.hc-controls[hidden],
+.hc-controls [hidden] {
+  display: none !important;
+}
+
+.hc-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--hc-tap);
+  min-height: var(--hc-tap);
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid var(--hc-border);
+  border-radius: 999px;
+  background: rgba(16, 18, 26, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: var(--hc-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.hc-button:hover {
+  border-color: rgba(226, 189, 55, 0.5);
+}
+
+.hc-button:active {
+  transform: scale(0.97);
+}
+
+.hc-button:focus-visible {
+  outline: 3px solid var(--hc-brand-strong);
+  outline-offset: 2px;
+}
+
+.hc-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hc-button[aria-pressed='true'] {
+  background: var(--hc-brand);
+  border-color: var(--hc-brand);
+  color: var(--hc-on-brand);
+}
+
+.hc-button--small {
+  font-size: 14px;
+}
+
+.hc-button--icon {
+  width: var(--hc-tap);
+  padding: 0;
+}
+
+.hc-button--hold {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.hc-bottom-left {
+  position: absolute;
+  left: calc(16px + var(--hc-safe-left));
+  bottom: calc(16px + var(--hc-safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.hc-bottom-right {
+  position: absolute;
+  right: calc(16px + var(--hc-safe-right));
+  bottom: calc(16px + var(--hc-safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hc-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hc-zoom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hc-zoom__level {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + var(--hc-safe-bottom));
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(16, 18, 26, 0.72);
+  color: var(--hc-text);
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.hc-hint.is-hidden {
+  opacity: 0;
+}
+
+.hc-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.hc-joystick {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: rgba(16, 18, 26, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
+
+.hc-joystick__knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 50%;
+  background: rgba(244, 244, 245, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.hc-joystick.is-active {
+  border-color: var(--hc-brand);
+}
+
+.hc-joystick.is-active .hc-joystick__knob {
+  background: var(--hc-brand-strong);
+}
+
+/* The short fade of a double-click walk when motion is reduced. */
+.hc-fade {
+  position: absolute;
+  inset: 0;
+  background: #0b0c10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.hc-fade.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 420px) {
+  .hc-joystick {
+    width: 124px;
+    height: 124px;
+  }
+}
+
+/* Short landscape phones: smaller joystick, with "Walk faster" beside it. */
+@media (max-height: 420px) {
+  .hc-joystick {
+    width: 112px;
+    height: 112px;
+  }
+
+  .hc-bottom-left {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-button,
+  .hc-hint {
+    transition: none;
+  }
+}

@@ -1,0 +1,1553 @@
+/*
+ * Interface styles (HUD, dialogs, screens). Restrained and unobtrusive so the
+ * environment stays the focus. Text scales with --jj-text-scale (settings).
+ */
+
+.jj-app {
+  --jj-text-scale: 1;
+  --jj-bg: rgba(18, 13, 9, 0.78);
+  --jj-bg-solid: #1a140f;
+  --jj-bg-raise: rgba(255, 255, 255, 0.06);
+  --jj-line: rgba(232, 228, 218, 0.16);
+  --jj-text: #ece7dc;
+  --jj-text-dim: #b9b2a4;
+  --jj-accent: #e3b46e;
+  --jj-accent-ink: #1b1408;
+  --jj-radius: 14px;
+  --jj-gap: 16px;
+  --jj-safe-t: env(safe-area-inset-top, 0px);
+  --jj-safe-r: env(safe-area-inset-right, 0px);
+  --jj-safe-b: env(safe-area-inset-bottom, 0px);
+  --jj-safe-l: env(safe-area-inset-left, 0px);
+  --jj-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --jj-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --jj-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  font-family: var(--jj-sans);
+  color: var(--jj-text);
+}
+
+.jj-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: calc(16px * var(--jj-text-scale));
+  line-height: 1.5;
+}
+
+.jj-ui button,
+.jj-ui a,
+.jj-ui input,
+.jj-ui select,
+.jj-ui details,
+.jj-ui summary {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+}
+
+.jj-ui button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jj-ui :focus-visible {
+  outline: 2px solid var(--jj-accent);
+  outline-offset: 2px;
+}
+
+.jj-ui [hidden] {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--jj-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--jj-bg-raise);
+  font-family: var(--jj-sans);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.jj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--jj-line);
+  background: var(--jj-bg-raise);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.jj-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.jj-btn-primary {
+  background: var(--jj-accent);
+  border-color: var(--jj-accent);
+  color: var(--jj-accent-ink) !important;
+}
+
+.jj-btn-primary:hover {
+  background: #ecc778;
+}
+
+.jj-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.jj-btn-ghost {
+  background: rgba(10, 13, 18, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.jj-btn-big {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  border-radius: 16px;
+  padding: 0.75em 1.2em;
+  text-align: start;
+}
+
+.jj-btn-hint {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.jj-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--jj-line);
+  background: var(--jj-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.jj-icon-btn:hover {
+  background: rgba(30, 36, 46, 0.9);
+}
+
+.jj-text-btn {
+  background: none;
+  border: none;
+  padding: 0.4em 0.2em;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--jj-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.jj-text-btn:hover {
+  color: var(--jj-accent);
+}
+
+/* ------------------------------------------------------------------- badges */
+
+.jj-badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  vertical-align: 0.12em;
+}
+
+.jj-badge-quran { background: #1d6b52; }
+.jj-badge-summary { background: #22597a; }
+.jj-badge-interpretation { background: #594784; }
+.jj-badge-reconstruction { background: #4d5561; }
+
+/* ---------------------------------------------------------------------- HUD */
+
+.jj-hud {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.jj-app[data-mode='guided'] .jj-hud,
+.jj-app[data-mode='free'] .jj-hud {
+  display: block;
+}
+
+.jj-hud-top {
+  position: absolute;
+  top: calc(12px + var(--jj-safe-t));
+  left: calc(12px + var(--jj-safe-l));
+  right: calc(12px + var(--jj-safe-r));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.jj-chapter-card {
+  max-width: min(440px, 60vw);
+  padding: 0.55em 0.85em 0.6em;
+  border-radius: var(--jj-radius);
+  background: var(--jj-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--jj-line);
+  pointer-events: auto;
+}
+
+.jj-chapter-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.jj-chapter-num {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jj-accent);
+  font-weight: 700;
+}
+
+.jj-chapter-title {
+  font-family: var(--jj-serif);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.jj-chapter-sub {
+  font-size: 0.85em;
+  color: var(--jj-text-dim);
+}
+
+.jj-chapter-refs {
+  margin-top: 0.3em;
+  padding: 0.15em 0;
+  min-height: 32px;
+  background: none;
+  border: none;
+  color: var(--jj-text-dim);
+  font-size: 0.82em;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline dotted rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.jj-hud-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.jj-hud-bottom {
+  position: absolute;
+  left: calc(12px + var(--jj-safe-l));
+  right: calc(12px + var(--jj-safe-r));
+  bottom: calc(12px + var(--jj-safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.jj-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  background: var(--jj-bg);
+  border: 1px solid var(--jj-line);
+  font-weight: 600;
+}
+
+.jj-inspect-btn {
+  min-height: 48px;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  border: 1px solid var(--jj-accent);
+  background: rgba(224, 184, 102, 0.92);
+  color: var(--jj-accent-ink) !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jj-caption {
+  display: block;
+  max-width: min(800px, 100%);
+  padding: 0.75em 1.05em;
+  border-radius: var(--jj-radius);
+  border: 1px solid var(--jj-line);
+  background: rgba(8, 10, 14, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: start;
+  cursor: pointer;
+  font-size: calc(1.125em);
+  line-height: 1.5;
+}
+
+.jj-caption.is-new {
+  animation: jj-fade-up 0.5s ease-out;
+}
+
+.jj-caption .jj-badge {
+  margin-inline-end: 0.6em;
+}
+
+.jj-caption-text.is-quote {
+  font-family: var(--jj-serif);
+  font-style: italic;
+}
+
+.jj-caption-refs {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.8em;
+  color: var(--jj-accent);
+}
+
+.jj-caption-refs:empty {
+  display: none;
+}
+
+.jj-transport,
+.jj-freebar {
+  display: none;
+}
+
+.jj-app[data-mode='guided'] .jj-transport {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(640px, 100%);
+}
+
+.jj-app[data-mode='free'] .jj-freebar {
+  display: flex;
+  gap: 8px;
+}
+
+.jj-transport-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jj-transport-spacer {
+  flex: 1;
+}
+
+.jj-tbtn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--jj-line);
+  background: var(--jj-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.jj-tbtn-play {
+  width: 54px;
+  height: 54px;
+  background: rgba(224, 184, 102, 0.95);
+  color: var(--jj-accent-ink) !important;
+  border-color: var(--jj-accent);
+}
+
+.jj-tbtn-speed {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jj-tbtn-speed.is-fast {
+  color: var(--jj-accent);
+  border-color: var(--jj-accent);
+}
+
+.jj-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.jj-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--jj-accent);
+  transition: width 0.25s linear;
+}
+
+/* Exploring: room for the controls (hint in the middle, zoom and mouse look on the right). */
+.jj-app[data-mode='free'] .jj-hud-bottom {
+  bottom: calc(72px + var(--jj-safe-b));
+  left: calc(200px + var(--jj-safe-l));
+  right: calc(200px + var(--jj-safe-r));
+}
+
+/* Touch: the joystick stands on the left, the zoom buttons on the right. */
+.jj-touch[data-mode='free'] .jj-hud-bottom {
+  bottom: calc(16px + var(--jj-safe-b));
+  left: calc(152px + var(--jj-safe-l));
+  right: calc(74px + var(--jj-safe-r));
+}
+
+/* A phone held sideways has "Walk faster" beside the joystick. */
+@media (max-height: 420px) {
+  .jj-touch[data-mode='free'] .jj-hud-bottom {
+    left: calc(276px + var(--jj-safe-l));
+  }
+}
+
+.jj-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + var(--jj-safe-t));
+  transform: translate(-50%, -8px);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.85);
+  border: 1px solid var(--jj-line);
+  font-size: 0.92em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.jj-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----------------------------------------------------------------- dialogs */
+
+.jj-dialogs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.jj-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--jj-safe-t)) calc(16px + var(--jj-safe-r)) calc(16px + var(--jj-safe-b)) calc(16px + var(--jj-safe-l));
+  background: rgba(4, 6, 9, 0.5);
+  pointer-events: auto;
+  animation: th-fade 0.2s ease-out;
+}
+
+.jj-backdrop.is-behind {
+  visibility: hidden;
+}
+
+.jj-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--jj-line);
+  background: var(--jj-bg-solid);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: jj-fade-up 0.25s ease-out;
+}
+
+.jj-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 10px 22px;
+  border-bottom: 1px solid var(--jj-line);
+}
+
+.jj-dialog-head h2 {
+  margin: 0;
+  font-family: var(--jj-serif);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.jj-dialog-close {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.jj-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 16px 22px 22px;
+}
+
+.jj-dialog-body h3 {
+  margin: 1.1em 0 0.45em;
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jj-accent);
+}
+
+.jj-dialog-body section:first-child h3 {
+  margin-top: 0.2em;
+}
+
+.jj-dialog-body p {
+  margin: 0.4em 0;
+}
+
+.jj-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.jj-dialog-pause {
+  width: min(420px, 100%);
+}
+
+.jj-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jj-menu .jj-btn {
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+
+/* Source blocks (captions in panels, info sections, the text-only story). */
+.jj-source {
+  margin: 0 0 14px;
+  padding-block: 10px;
+  padding-inline: 14px 12px;
+  border-inline-start: 3px solid var(--jj-line);
+  background: rgba(255, 255, 255, 0.03);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+
+.jj-source-quran { border-inline-start-color: #2e9c78; }
+.jj-source-summary { border-inline-start-color: #3683b0; }
+.jj-source-interpretation { border-inline-start-color: #8a73c4; }
+.jj-source-reconstruction { border-inline-start-color: #7c8592; }
+
+.jj-source-text {
+  margin: 0.45em 0 0;
+}
+
+blockquote.jj-source-text {
+  font-family: var(--jj-serif);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+.jj-source-ref {
+  margin: 0.25em 0 0 !important;
+  font-size: 0.85em;
+  color: var(--jj-accent);
+}
+
+/* Verse reader */
+.jj-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.jj-tab {
+  min-height: 40px;
+  padding: 0.35em 0.9em;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--jj-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.jj-tab[aria-selected='true'] {
+  background: var(--jj-accent);
+  border-color: var(--jj-accent);
+  color: var(--jj-accent-ink) !important;
+  font-weight: 700;
+}
+
+.jj-verse-range {
+  margin: 1em 0 0.4em !important;
+  color: var(--jj-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 1em !important;
+  font-family: var(--jj-serif);
+}
+
+.jj-surah-ar {
+  font-family: var(--jj-arabic);
+  color: var(--jj-accent);
+  font-size: 1.15em;
+}
+
+.jj-verse {
+  padding: 10px 12px;
+  margin: 0 -12px;
+  border-radius: 12px;
+}
+
+.jj-verse + .jj-verse {
+  border-top: 1px solid rgba(232, 228, 218, 0.08);
+}
+
+.jj-verse.is-highlight {
+  background: rgba(224, 184, 102, 0.1);
+}
+
+.jj-arabic {
+  margin: 0 0 0.35em !important;
+  font-family: var(--jj-arabic);
+  font-size: 1.65em;
+  line-height: 2.1;
+  text-align: right;
+  direction: rtl;
+}
+
+.jj-ayah-mark {
+  color: var(--jj-accent);
+  font-size: 0.85em;
+}
+
+.jj-translation {
+  margin: 0 !important;
+  color: var(--jj-text-dim);
+}
+
+.jj-verse-num {
+  display: inline-block;
+  min-width: 3.2em;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--jj-accent);
+}
+
+.jj-sources {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--jj-line);
+  font-size: 0.82em;
+  color: var(--jj-text-dim);
+}
+
+.jj-sources a,
+.jj-dialog-body a {
+  color: var(--jj-accent);
+}
+
+.jj-notice {
+  white-space: pre-wrap;
+  font-size: 0.78em;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--jj-text-dim);
+  overflow-x: auto;
+}
+
+/* Chapters */
+.jj-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jj-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--jj-line);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: start;
+}
+
+.jj-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.jj-chapter-item.is-current {
+  border-color: var(--jj-accent);
+  background: rgba(224, 184, 102, 0.08);
+}
+
+.jj-chapter-n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(224, 184, 102, 0.16);
+  color: var(--jj-accent);
+  font-weight: 700;
+}
+
+.jj-chapter-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.jj-chapter-refs-small {
+  font-size: 0.78em;
+  color: var(--jj-accent);
+}
+
+.jj-chapter-current {
+  font-size: 0.75em;
+  color: var(--jj-accent);
+  font-weight: 700;
+}
+
+/* Settings */
+.jj-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.jj-field-label {
+  font-weight: 600;
+}
+
+.jj-field-note {
+  font-size: 0.82em;
+  color: var(--jj-text-dim);
+}
+
+.jj-field select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--jj-line);
+  background: #1a2029;
+}
+
+.jj-field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--jj-accent);
+}
+
+.jj-field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.jj-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--jj-accent);
+}
+
+/* Help */
+.jj-moves {
+  margin: 0 0 0.8em;
+  padding-inline-start: 1.2em;
+}
+
+.jj-moves li {
+  margin-block: 0.3em;
+}
+
+.jj-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jj-keys th,
+.jj-keys td {
+  padding: 6px 4px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(232, 228, 218, 0.07);
+}
+
+.jj-keys th {
+  width: 42%;
+  font-weight: 400;
+}
+
+/* Legend */
+.jj-legend {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jj-legend li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9em;
+}
+
+.jj-legend .jj-badge {
+  flex: none;
+  min-width: 9.5em;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- screens */
+
+.jj-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
+  display: none;
+}
+
+.jj-app[data-mode='loading'] .jj-screen,
+.jj-app[data-mode='intro'] .jj-screen,
+.jj-app[data-mode='fallback'] .jj-screen,
+.jj-app[data-mode='complete'] .jj-screen {
+  display: block;
+  pointer-events: auto;
+}
+
+.jj-app[data-mode='loading'] .jj-screen {
+  background: radial-gradient(ellipse at 50% 40%, #2a1e15 0%, #0d0907 70%);
+}
+
+.jj-app[data-mode='intro'] .jj-screen,
+.jj-app[data-mode='complete'] .jj-screen {
+  background: linear-gradient(90deg, rgba(12, 8, 5, 0.88) 0%, rgba(12, 8, 5, 0.7) 45%, rgba(12, 8, 5, 0.15) 100%);
+}
+
+.jj-app[data-mode='fallback'] .jj-screen {
+  background: #15100c;
+}
+
+.jj-title {
+  margin: 0 0 0.25em;
+  font-family: var(--jj-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.jj-kicker {
+  margin: 0 0 0.5em;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jj-accent);
+  font-weight: 700;
+}
+
+.jj-lead {
+  margin: 0 0 1.1em;
+  font-size: 1.08em;
+  color: #ddd6c8;
+  max-width: 36em;
+}
+
+.jj-note {
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+  color: var(--jj-text-dim);
+}
+
+.jj-note-dim {
+  color: #968f82;
+}
+
+.jj-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.jj-loading .jj-title {
+  font-size: clamp(1.8rem, 1.2rem + 2.5vw, 2.6rem);
+}
+
+.jj-loading-label {
+  margin: 0.4em 0 0.8em;
+  color: var(--jj-text-dim);
+}
+
+.jj-loading-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.jj-loading-fill {
+  height: 100%;
+  width: 0;
+  background: var(--jj-accent);
+  transition: width 0.3s ease-out;
+}
+
+.jj-loading-msg {
+  margin-top: 0.7em;
+  font-size: 0.88em;
+  color: #968f82;
+}
+
+.jj-intro,
+.jj-complete,
+.jj-fallback {
+  box-sizing: border-box;
+  width: min(600px, 100%);
+  padding-block: calc(40px + var(--jj-safe-t)) calc(40px + var(--jj-safe-b));
+  padding-inline: calc(max(20px, 6vw) + var(--jj-safe-l)) calc(20px + var(--jj-safe-r));
+  animation: jj-fade-up 0.6s ease-out;
+}
+
+.jj-fallback {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding-inline-start: calc(20px + var(--jj-safe-l));
+}
+
+.jj-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0.4em 0 0.6em;
+}
+
+.jj-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.2em 0 0.6em;
+}
+
+.jj-intro-details {
+  margin: 0.8em 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--jj-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.jj-intro-details summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.jj-exit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 1.2em;
+  min-height: 44px;
+  color: var(--jj-text-dim) !important;
+  text-decoration: none;
+}
+
+.jj-exit-link:hover {
+  color: var(--jj-accent) !important;
+}
+
+.jj-story-chapter {
+  margin: 1.4em 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--jj-line);
+}
+
+.jj-story-chapter h3 {
+  margin: 0;
+  font-family: var(--jj-serif);
+  font-size: 1.3em;
+}
+
+.jj-story-chapter .jj-chapter-sub {
+  display: block;
+  margin: 0.1em 0 0.8em;
+}
+
+/* ------------------------------------------------------------ small screens */
+
+/* Status chip (years of plenty and hardship, the place in free exploration). */
+.jj-hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.jj-chip {
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 180, 110, 0.45);
+  background: var(--jj-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--jj-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+
+@media (max-width: 640px) {
+  .jj-hud-actions .jj-icon-btn:nth-child(3) {
+    display: none; /* Help stays reachable from the pause menu. */
+  }
+
+  .jj-chapter-card {
+    max-width: calc(100vw - 24px - 4 * 52px);
+  }
+
+  .jj-chapter-sub,
+  .jj-hud .jj-chapter-refs {
+    display: none;
+  }
+
+  .jj-caption {
+    font-size: 1em;
+    padding: 0.6em 0.85em;
+  }
+
+  .jj-explore-btn span {
+    display: none;
+  }
+
+  .jj-backdrop {
+    align-items: flex-end;
+    padding: calc(8px + var(--jj-safe-t)) 0 0 0;
+  }
+
+  .jj-dialog {
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: var(--jj-safe-b);
+  }
+
+  .jj-dialog-body {
+    padding: 14px 16px 18px;
+  }
+
+  .jj-legend li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .jj-app[data-mode='intro'] .jj-screen,
+  .jj-app[data-mode='complete'] .jj-screen {
+    background: linear-gradient(180deg, rgba(12, 8, 5, 0.6) 0%, rgba(12, 8, 5, 0.9) 40%);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .jj-chapter-sub,
+  .jj-hud .jj-chapter-refs {
+    display: none;
+  }
+
+  .jj-caption {
+    font-size: 0.95em;
+    max-width: min(640px, 100%);
+  }
+
+  .jj-tbtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .jj-tbtn-play {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ------------------------------------------------------------ Joseph's Journey */
+
+.jj-title-ar {
+  margin: -0.2em 0 0.4em;
+  font-family: var(--jj-arabic);
+  font-size: 1.6em;
+  color: var(--jj-accent);
+}
+
+.jj-btn-dream {
+  min-height: 40px;
+  padding: 0.4em 0.95em;
+  border-color: rgba(227, 180, 110, 0.6);
+  background: rgba(30, 22, 54, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: jj-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes jj-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 180, 110, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(227, 180, 110, 0.25); }
+}
+
+/* Story timeline: the ten chapters. */
+.jj-strip {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(820px, 100%);
+  gap: 4px;
+}
+
+.jj-app[data-mode='guided'] .jj-strip,
+.jj-app[data-mode='free'] .jj-strip {
+  display: flex;
+}
+
+.jj-strip li {
+  flex: 1;
+  min-width: 0;
+}
+
+.jj-strip-item {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 4px 2px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--jj-text-dim);
+  cursor: pointer;
+  text-align: center;
+}
+
+.jj-strip-item:hover,
+.jj-strip-item:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--jj-text);
+}
+
+.jj-strip-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.jj-strip-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--jj-accent);
+}
+
+.jj-strip-item.is-done .jj-strip-fill {
+  background: rgba(227, 180, 110, 0.6);
+}
+
+.jj-strip-n {
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jj-strip-title {
+  font-size: 0.68em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jj-strip-item.is-current {
+  color: var(--jj-accent);
+}
+
+.jj-strip-item.is-current .jj-strip-bar {
+  height: 6px;
+}
+
+/* Verse reader extras. */
+.jj-section-select {
+  min-height: 40px;
+  padding: 0 0.6em;
+  border-radius: 10px;
+  border: 1px solid var(--jj-line);
+  background: var(--jj-bg-solid);
+  color: var(--jj-text);
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jj-ref-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--jj-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.jj-corrections {
+  margin: 0.4em 0 0.8em;
+  padding-inline-start: 1.2em;
+  font-size: 0.9em;
+  color: var(--jj-text-dim);
+}
+
+/* The king's dream explorer: a side sheet so the dream stays visible. */
+.jj-dialog-dream-backdrop {
+  justify-content: flex-end;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 30%, rgba(6, 4, 14, 0.55) 100%);
+}
+
+.jj-dialog-dream {
+  width: min(460px, 100%);
+  max-height: 100%;
+  margin-inline-end: max(12px, var(--jj-safe-r));
+  background: rgba(16, 12, 30, 0.9);
+}
+
+.jj-dream-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0.8em 0;
+}
+
+.jj-dream-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 56px;
+  padding: 0.5em 0.7em;
+  border-radius: 12px;
+  border: 1px solid var(--jj-line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--jj-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.jj-dream-card[aria-pressed='true'] {
+  border-color: var(--jj-accent);
+  background: rgba(227, 180, 110, 0.16);
+}
+
+.jj-dream-seven {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #10101a;
+}
+
+.jj-dream-plenty .jj-dream-seven { background: #9bc46a; }
+.jj-dream-hardship .jj-dream-seven { background: #c9a06a; }
+
+.jj-dream-name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.jj-dream-label {
+  margin: 0.8em 0 0.3em !important;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jj-text-dim);
+}
+
+.jj-dream-detail h3 {
+  margin-top: 0.4em;
+}
+
+.jj-years-title {
+  margin-top: 1.2em !important;
+}
+
+.jj-years {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 3px;
+  margin: 0.5em 0;
+}
+
+.jj-year {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #10101a;
+}
+
+.jj-year.is-plenty { background: #9bc46a; }
+.jj-year.is-hard { background: #c9a06a; }
+.jj-year.is-relief { background: #7fb8d8; }
+
+.jj-years-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.82em;
+  color: var(--jj-text-dim);
+}
+
+.jj-years-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.jj-years-legend .is-plenty::before { background: #9bc46a; }
+.jj-years-legend .is-hard::before { background: #c9a06a; }
+.jj-years-legend .is-relief::before { background: #7fb8d8; }
+
+.jj-dream-relief {
+  margin-top: 0.8em;
+}
+
+@media (max-width: 640px) {
+  .jj-strip-title {
+    display: none;
+  }
+
+  .jj-strip-item {
+    min-height: 30px;
+  }
+
+  .jj-dialog-dream-backdrop {
+    justify-content: center;
+    background: rgba(6, 4, 14, 0.35);
+  }
+
+  .jj-dialog-dream {
+    margin-inline-end: 0;
+    max-height: 62vh;
+  }
+
+  .jj-years {
+    gap: 2px;
+  }
+}
+
+/* Touch, free mode: the joystick sits bottom-left; keep the strip clear of it. */
+.jj-touch[data-mode='free'] .jj-strip {
+  width: min(560px, 100%);
+}
+
+/* ----------------------------------------------------------------- motion */
+
+@keyframes jj-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes jj-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.jj-reduce-motion *,
+.jj-reduce-motion *::before,
+.jj-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-ui *,
+  .jj-ui *::before,
+  .jj-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------- Kurdish & Arabic (right to left) */
+
+[dir='rtl'] .jj-app,
+[dir='rtl'] .jj-ui {
+  --jj-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --jj-serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+[dir='rtl'] .jj-badge,
+[dir='rtl'] .jj-kicker,
+[dir='rtl'] .jj-title,
+[dir='rtl'] .jj-chapter-num,
+[dir='rtl'] .jj-verse-range,
+[dir='rtl'] .jj-dialog h3 {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Arabic script has no italic; keep quotations upright. */
+[dir='rtl'] .jj-caption-text.is-quote,
+[dir='rtl'] .jj-source-text,
+[dir='rtl'] .jj-translation {
+  font-style: normal;
+}
+
+/* Arabic mode quotes the Quran itself: use the Quran font for those excerpts. */
+[lang='ar'] .jj-caption-text.is-quote,
+[lang='ar'] blockquote.jj-source-text {
+  font-family: var(--jj-arabic);
+  line-height: 2;
+}
+
+[dir='rtl'] .jj-verse-num {
+  min-width: 2.2em;
+}
+
+/* Previous / next chevrons point along the reading direction. */
+[dir='rtl'] .jj-tbtn-dir svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .jj-notice {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+/* The dream explorer's side sheet opens from the reading side. */
+[dir='rtl'] .jj-dialog-dream-backdrop {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0) 30%, rgba(6, 4, 14, 0.55) 100%);
+}
+
+.jj-tafsir-label {
+  color: var(--jj-accent);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.jj-lang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.jj-dialog .jj-lang {
+  margin: 4px 0;
+}
+
+.jj-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+  padding: 0.35em 0.9em;
+}
+
+.jj-lang-btn[lang='ckb'],
+.jj-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.jj-lang-btn.is-active {
+  border-color: var(--jj-accent);
+  color: var(--jj-accent);
+}
+
+/* The intro scrim darkens the side the text starts from. */
+@media (min-width: 641px) {
+  [dir='rtl'] .jj-app[data-mode='intro'] .jj-screen,
+  [dir='rtl'] .jj-app[data-mode='complete'] .jj-screen {
+    background: linear-gradient(270deg, rgba(12, 8, 5, 0.88) 0%, rgba(12, 8, 5, 0.7) 45%, rgba(12, 8, 5, 0.15) 100%);
+  }
+}

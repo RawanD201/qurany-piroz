@@ -1,0 +1,20 @@
+17|1|Glorified be He Who carried His servant by night from the Inviolable Place of Worship to the Far distant place of worship the neighbourhood whereof We have blessed, that We might show him of Our tokens! Lo! He, only He, is the Hearer, the Seer.
+17|60|And (it was a warning) when we told thee: Lo! thy Lord encompasseth mankind, and We appointed the sight which We showed thee as an ordeal for mankind, and (likewise) the Accursed Tree in the Qur'an. We warn them, but it increaseth them in naught save gross impiety.
+53|13|And verily he saw him yet another time
+53|14|By the lote-tree of the utmost boundary,
+53|15|Nigh unto which is the Garden of Abode.
+53|16|When that which shroudeth did enshroud the lote-tree,
+53|17|The eye turned not aside nor yet was overbold.
+53|18|Verily he saw one of the greater revelations of his Lord.
+
+# --------------------------------------------------------------------
+#
+#  Quran Translation
+#  Name: Pickthall
+#  Translator: Mohammed Marmaduke William Pickthall
+#  Language: English
+#  ID: en.pickthall
+#  Last Update: September 4, 2010
+#  Source: Tanzil.net
+#
+# --------------------------------------------------------------------

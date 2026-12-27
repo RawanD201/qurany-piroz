@@ -1,0 +1,36 @@
+{
+  "name": "makkah-sixth-century",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Makkah in the 6th century: a free walk and flight through the town, reconstructed after a map of the city about 600 CE, under the real sky of the present moment. Built with Three.js.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test && vite build",
+    "build:standalone": "node ../standalone/build-standalone.mjs makkah-sixth-century"
+  },
+  "dependencies": {
+    "@fontsource/vazirmatn": "5.3.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.13.6",
+    "@types/three": "0.186.0",
+    "eslint": "10.10.0",
+    "globals": "17.12.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.1",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
+  }
+}

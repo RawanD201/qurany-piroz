@@ -1,0 +1,155 @@
+/**
+ * Locale registry. Three languages are bundled: English, Central Kurdish
+ * (Sorani, `ckb`) and Arabic (`ar`). Each has src/i18n/<lang>/ui.ts and
+ * content.ts with the same shapes; Quran texts for each language are registered
+ * in src/content/quran/index.ts.
+ *
+ * The language is chosen by `?lang=` in the address, then the visitor's saved
+ * choice (shared by every simulation on the site), then the browser languages,
+ * then English. Choosing a language saves it and reloads the page.
+ */
+import { content as enContent, type ContentStrings } from './en/content';
+import { ui as enUi } from './en/ui';
+import { content as ckbContent } from './ckb/content';
+import { ui as ckbUi } from './ckb/ui';
+import { content as arContent } from './ar/content';
+import { ui as arUi } from './ar/ui';
+
+/** Widens literal string types so other locales can supply their own text. */
+type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
+
+export type UiStrings = Widen<typeof enUi>;
+export type { ContentStrings };
+
+/** Languages offered, in the order they appear in the language picker. */
+export const LANGUAGES = [
+  { code: 'en', name: 'English' },
+  { code: 'ckb', name: 'کوردی' },
+  { code: 'ar', name: 'العربية' },
+] as const;
+
+export type LanguageCode = (typeof LANGUAGES)[number]['code'];
+
+export interface LocaleBundle {
+  lang: LanguageCode;
+  dir: 'ltr' | 'rtl';
+  /** Digits for numbers the interface inserts: Western (latn) or Arabic-Indic (arab). */
+  digits: 'latn' | 'arab';
+  ui: UiStrings;
+  content: ContentStrings;
+}
+
+const BUNDLES: Record<LanguageCode, LocaleBundle> = {
+  en: { lang: 'en', dir: 'ltr', digits: 'latn', ui: enUi, content: enContent },
+  ckb: { lang: 'ckb', dir: 'rtl', digits: 'arab', ui: ckbUi, content: ckbContent },
+  ar: { lang: 'ar', dir: 'rtl', digits: 'arab', ui: arUi, content: arContent },
+};
+
+let current: LocaleBundle = BUNDLES.en;
+
+export function strings(): LocaleBundle {
+  return current;
+}
+
+export function bundle(lang: LanguageCode): LocaleBundle {
+  return BUNDLES[lang];
+}
+
+export function availableLocales(): string[] {
+  return Object.keys(BUNDLES);
+}
+
+export function setLocale(lang: string): void {
+  current = BUNDLES[lang as LanguageCode] ?? BUNDLES.en;
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = current.lang;
+    document.documentElement.dir = current.dir;
+    document.title = current.ui.app.docTitle;
+  }
+}
+
+/**
+ * Shared by every simulation on the same site, so a visitor chooses a language
+ * once. Stored only in this browser.
+ */
+const LANGUAGE_KEY = 'quran-3d:language';
+
+function known(code: string | null | undefined): LanguageCode | null {
+  if (!code) return null;
+  const c = code.trim().toLowerCase();
+  if (c === 'en' || c.startsWith('en-')) return 'en';
+  // Central Kurdish: ckb, or ku written in Arabic script (ku-Arab, ku-IQ, ku-IR).
+  if (c === 'ckb' || c.startsWith('ckb-') || c === 'ku-arab' || c === 'ku-iq' || c === 'ku-ir' || c === 'sorani') return 'ckb';
+  if (c === 'ar' || c.startsWith('ar-')) return 'ar';
+  return null;
+}
+
+/**
+ * The language to start in: `?lang=` in the address, then the visitor's earlier
+ * choice, then the browser's preferred languages, then English.
+ */
+export function resolveLanguage(): LanguageCode {
+  try {
+    const fromUrl = known(new URLSearchParams(window.location.search).get('lang'));
+    if (fromUrl) return fromUrl;
+  } catch {
+    /* no window (tests) */
+  }
+  try {
+    const saved = known(window.localStorage.getItem(LANGUAGE_KEY));
+    if (saved) return saved;
+  } catch {
+    /* storage unavailable */
+  }
+  try {
+    for (const l of navigator.languages ?? [navigator.language]) {
+      const k = known(l);
+      if (k) return k;
+    }
+  } catch {
+    /* no navigator */
+  }
+  return 'en';
+}
+
+/** Remembers the choice and reloads the page in that language. */
+export function chooseLanguage(code: LanguageCode): void {
+  try {
+    window.localStorage.setItem(LANGUAGE_KEY, code);
+  } catch {
+    /* storage unavailable: the address carries the choice instead */
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', code);
+  window.location.replace(url.toString());
+}
+
+const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩';
+
+/** Writes the digits of `value` in the current locale's digits (e.g. ١٢ for ckb and ar). */
+export function num(value: string | number): string {
+  const s = String(value);
+  if (current.digits === 'latn') return s;
+  return s.replace(/[0-9]/g, (d) => ARABIC_INDIC[Number(d)]).replace(/%/g, '٪');
+}
+
+/**
+ * Separator between short items. The middle dot is not used in right-to-left
+ * locales because it looks like the Arabic-Indic zero (٠).
+ */
+export function sep(): string {
+  return current.dir === 'rtl' ? ' • ' : ' · ';
+}
+
+/** Joins a list with the locale's comma (، in Kurdish and Arabic). */
+export function joinList(items: string[]): string {
+  return items.join(current.dir === 'rtl' ? '، ' : ', ');
+}
+
+/**
+ * Replaces {name} placeholders; numbers and digits in the values are written in
+ * the locale's digits. Unknown placeholders are left untouched.
+ */
+export function format(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? num(vars[k]) : m));
+}

@@ -1,0 +1,1363 @@
+/* The Battle of Uhud — interface styles. All UI lives inside #ui (.uh-ui). */
+.uh-ui {
+  --ink: #f4ecdc;
+  --ink-soft: #d8cfbe;
+  --muted: #b9b0a0;
+  --panel: rgba(24, 16, 12, 0.84);
+  --panel-solid: #1e1510;
+  --panel-border: rgba(226, 176, 116, 0.24);
+  --accent: #e6b46e;
+  --accent-ink: #1d1206;
+  --focus: #ffd58a;
+  --quran: #8fd6c8;
+  --interp: #cdb2ee;
+  --history: #9fc2ef;
+  --artistic: #f0b48a;
+  --radius: 14px;
+  --gap: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --fs: 15px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.5;
+}
+
+.uh-ui.uh-large-text {
+  --fs: 18px;
+}
+
+.uh-ui * {
+  box-sizing: border-box;
+}
+
+.uh-ui > * {
+  pointer-events: auto;
+}
+
+.uh-ui [hidden] {
+  display: none !important;
+}
+
+.uh-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.uh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 220, 0.22);
+  background: rgba(244, 236, 220, 0.08);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.uh-btn:hover {
+  background: rgba(244, 236, 220, 0.16);
+  border-color: rgba(244, 236, 220, 0.4);
+}
+
+.uh-btn:active {
+  transform: translateY(1px);
+}
+
+.uh-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.uh-btn:focus-visible,
+.uh-chip:focus-visible,
+.uh-ui a:focus-visible,
+.uh-ui input:focus-visible,
+.uh-ui select:focus-visible,
+.uh-ui summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.uh-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.uh-primary:hover {
+  background: #f2d297;
+}
+
+.uh-icon-btn {
+  padding: 8px 12px;
+  min-width: 44px;
+}
+
+.uh-icon {
+  flex: none;
+}
+
+.uh-link {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.uh-small,
+.uh-ui .uh-small {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.uh-small-btn {
+  min-height: 40px;
+  margin-top: 8px;
+}
+
+.uh-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  margin: 2px 6px 2px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 214, 200, 0.45);
+  background: rgba(143, 214, 200, 0.1);
+  color: var(--quran);
+  font: inherit;
+  font-size: 0.86em;
+  cursor: pointer;
+}
+
+.uh-chip:hover {
+  background: rgba(143, 214, 200, 0.22);
+}
+
+.uh-chip-small {
+  min-height: 28px;
+  padding: 2px 10px;
+}
+
+.uh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.uh-actions-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.uh-spacer {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------- loading */
+.uh-loading {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-loading, 60);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 60%, #3a2618 0%, #140d09 72%);
+  transition: opacity 0.6s ease;
+}
+
+.uh-loading.uh-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uh-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 6vw, 46px);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.uh-loading-bar {
+  width: min(360px, 80vw);
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(244, 236, 220, 0.15);
+  overflow: hidden;
+}
+
+.uh-loading-bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.uh-loading-label {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- HUD */
+.uh-hud {
+  position: absolute;
+  top: calc(10px + var(--safe-t));
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: var(--z-hud, 20);
+}
+
+.uh-hud > * {
+  pointer-events: auto;
+}
+
+.uh-hud-left {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-width: 0;
+}
+
+.uh-hud-mode {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.uh-hud-chapter {
+  font-family: var(--serif);
+  font-size: 1.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uh-hud-right {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.uh-hud-right .uh-btn {
+  border-color: transparent;
+  background: transparent;
+}
+
+.uh-hud-right .uh-btn:hover {
+  background: rgba(244, 236, 220, 0.12);
+}
+
+/* ---------------------------------------------------------------- narration */
+.uh-narration {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px - var(--safe-l) - var(--safe-r)));
+  padding: 14px 18px 10px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-hud, 20);
+}
+
+.uh-narr-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.uh-narr-head-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.uh-speed {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.uh-speed.uh-speed-fast {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.uh-narr-status {
+  color: var(--accent);
+}
+
+.uh-narr-title {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+
+.uh-narr-speaker {
+  margin: 4px 0 0;
+  font-size: 0.75em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.uh-narr-text {
+  margin: 2px 0 8px;
+  min-height: 3em;
+  font-size: 1.04em;
+  color: var(--ink);
+}
+
+.uh-fade-in {
+  animation: uh-fade 0.6s ease;
+}
+
+@keyframes uh-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.uh-narr-refs {
+  margin-bottom: 8px;
+}
+
+.uh-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(244, 236, 220, 0.14);
+  overflow: hidden;
+}
+
+.uh-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.uh-narr-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.uh-narration.uh-ended .uh-next {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------------------------------------------------------------- key verse */
+.uh-keyverse {
+  position: absolute;
+  top: calc(74px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(680px, calc(100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  z-index: var(--z-hud, 20);
+}
+
+.uh-keyverse.uh-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.uh-keyverse-card {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: rgba(10, 15, 26, 0.72);
+  border: 1px solid rgba(143, 214, 200, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.uh-arabic {
+  margin: 0 0 6px;
+  font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  font-size: 1.55em;
+  line-height: 2.1;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: #fff8ea;
+}
+
+.uh-translation {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.05em;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.uh-keyverse-ref {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+/* ---------------------------------------------------------------- free tools */
+/* The lower corners belong to the controls (src/controls/haram): on computers the tools stand at
+   the lower left, on touch screens, where the joystick is, below the bar at the top. */
+.uh-free-tools {
+  position: absolute;
+  left: calc(16px + var(--safe-l));
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: var(--z-hud, 20);
+}
+
+.uh-tool {
+  background: var(--panel);
+  border-color: var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.uh-free-state {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  font-size: 0.8em;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.uh-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.uh-inline-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- info panel */
+.uh-info {
+  position: absolute;
+  top: calc(70px + var(--safe-t));
+  right: calc(12px + var(--safe-r));
+  width: min(420px, 40vw);
+  max-height: calc(100% - 180px - var(--safe-t) - var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-panel, 30);
+  overflow: hidden;
+}
+
+.uh-info-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 6px 18px;
+}
+
+.uh-info-title {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+
+.uh-info-body {
+  padding: 0 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.uh-info-body h3 {
+  margin: 14px 0 4px;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.uh-info-body p {
+  margin: 0 0 6px;
+}
+
+.uh-info-summary {
+  color: var(--ink-soft);
+}
+
+.uh-statements {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uh-statement {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(244, 236, 220, 0.05);
+  border-inline-start: 3px solid var(--muted);
+}
+
+.uh-kind-quran {
+  border-inline-start-color: var(--quran);
+}
+
+.uh-kind-interpretation {
+  border-inline-start-color: var(--interp);
+}
+
+.uh-kind-history {
+  border-inline-start-color: var(--history);
+}
+
+.uh-kind-artistic {
+  border-inline-start-color: var(--artistic);
+}
+
+.uh-tag {
+  display: inline-block;
+  margin-inline-end: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+
+.uh-tag-quran {
+  background: rgba(143, 214, 200, 0.18);
+  color: var(--quran);
+}
+
+.uh-tag-interpretation {
+  background: rgba(205, 178, 238, 0.18);
+  color: var(--interp);
+}
+
+.uh-tag-history {
+  background: rgba(159, 194, 239, 0.18);
+  color: var(--history);
+}
+
+.uh-tag-artistic {
+  background: rgba(240, 180, 138, 0.18);
+  color: var(--artistic);
+}
+
+.uh-statement-text {
+  color: var(--ink);
+}
+
+.uh-statement-refs {
+  display: block;
+  margin-top: 4px;
+}
+
+.uh-legend {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+.uh-legend summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.uh-legend ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------------------------------------------------------------- overlays */
+.uh-hover-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.85);
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  font-size: 0.88em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: var(--z-toast, 50);
+}
+
+.uh-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(120px + var(--safe-t));
+  transform: translateX(-50%) translateY(-6px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.9);
+  border: 1px solid var(--panel-border);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: var(--z-toast, 50);
+  pointer-events: none;
+}
+
+.uh-toast.uh-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+/* ---------------------------------------------------------------- dialogs */
+.uh-modal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-modal, 40);
+}
+
+.uh-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l));
+  background: rgba(5, 8, 14, 0.55);
+  pointer-events: auto;
+  animation: uh-fade 0.25s ease;
+}
+
+.uh-dialog {
+  width: min(520px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.uh-dialog-wide {
+  width: min(760px, 100%);
+}
+
+.uh-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 8px 22px;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.08);
+}
+
+.uh-dialog-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.45em;
+}
+
+.uh-dialog-body {
+  padding: 12px 22px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.uh-dialog-body h3 {
+  margin: 18px 0 6px;
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.uh-intro .uh-dialog {
+  background: rgba(14, 21, 35, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.uh-intro .uh-dialog-title {
+  font-size: clamp(26px, 5vw, 40px);
+}
+
+.uh-intro-sub {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.15em;
+  color: var(--ink-soft);
+}
+
+.uh-intro-lead {
+  margin: 0 0 4px;
+}
+
+.uh-big {
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  text-align: start;
+}
+
+.uh-big-label {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.uh-big-hint {
+  font-size: 0.86em;
+  opacity: 0.8;
+}
+
+.uh-notice {
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(240, 180, 138, 0.08);
+  border: 1px solid rgba(240, 180, 138, 0.28);
+}
+
+.uh-notice h3 {
+  margin: 0 0 6px !important;
+  color: var(--artistic) !important;
+}
+
+.uh-notice p {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+}
+
+.uh-actions-secondary .uh-btn {
+  min-height: 40px;
+}
+
+/* ---------------------------------------------------------------- verses */
+.uh-verses {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uh-verse-group-title {
+  margin: 0 0 6px !important;
+}
+
+.uh-verse {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.08);
+}
+
+.uh-verse-key {
+  margin: 0 0 4px;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.uh-verse .uh-arabic {
+  text-align: right;
+}
+
+.uh-verse .uh-translation {
+  font-style: normal;
+}
+
+.uh-attribution {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 236, 220, 0.1);
+  font-size: 0.82em;
+  color: var(--muted);
+}
+
+.uh-attribution p {
+  margin: 0 0 6px;
+}
+
+.uh-attribution a,
+.uh-dialog a:not(.uh-btn) {
+  color: var(--quran);
+}
+
+.uh-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.uh-tab {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 220, 0.2);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.88em;
+  cursor: pointer;
+}
+
+.uh-tab[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- lists */
+.uh-chapter-list,
+.uh-place-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.uh-chapter,
+.uh-place {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(244, 236, 220, 0.05);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.uh-place {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.uh-chapter:hover,
+.uh-place:hover {
+  background: rgba(244, 236, 220, 0.1);
+}
+
+.uh-chapter.uh-current {
+  border-color: var(--accent);
+}
+
+.uh-chapter-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(232, 194, 122, 0.16);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.uh-chapter-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.uh-chapter-title,
+.uh-place-title {
+  font-family: var(--serif);
+  font-size: 1.08em;
+}
+
+.uh-chapter-sub,
+.uh-place-sub {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.uh-help-list {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.uh-help-list li {
+  margin-bottom: 4px;
+}
+
+/* ---------------------------------------------------------------- settings */
+.uh-fieldset {
+  margin: 0 0 14px;
+  padding: 10px 14px 6px;
+  border: 1px solid rgba(244, 236, 220, 0.12);
+  border-radius: 12px;
+}
+
+.uh-fieldset legend {
+  padding: 0 6px;
+  color: var(--accent);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.uh-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.uh-field label {
+  flex: 1;
+}
+
+.uh-field-range input {
+  flex: 1.2;
+  accent-color: var(--accent);
+}
+
+.uh-field-range output {
+  width: 52px;
+  text-align: end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uh-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.uh-field select {
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 236, 220, 0.25);
+  background: #1a2336;
+  color: var(--ink);
+  font: inherit;
+}
+
+.uh-show-narrow {
+  display: none !important;
+}
+
+.uh-collapse {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.uh-narration.uh-collapsed .uh-narr-title,
+.uh-narration.uh-collapsed .uh-narr-speaker,
+.uh-narration.uh-collapsed .uh-narr-text,
+.uh-narration.uh-collapsed .uh-narr-refs {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 760px) {
+  .uh-hide-narrow .uh-btn-label,
+  .uh-hud-right .uh-btn-label {
+    display: none;
+  }
+  .uh-hud-right .uh-hide-narrow,
+  .uh-narr-controls .uh-hide-narrow {
+    display: none;
+  }
+  .uh-narr-controls .uh-btn-label {
+    display: none;
+  }
+  .uh-keyverse {
+    top: calc(66px + var(--safe-t));
+  }
+  .uh-arabic {
+    font-size: 1.3em;
+  }
+  .uh-narr-text {
+    font-size: 0.95em;
+    min-height: 2.4em;
+    margin-bottom: 4px;
+  }
+  .uh-show-narrow {
+    display: inline-flex !important;
+  }
+  .uh-narr-refs,
+  .uh-narr-speaker {
+    display: none;
+  }
+  .uh-narration {
+    padding: 10px 12px 8px;
+  }
+  .uh-narr-title {
+    font-size: 1.12em;
+  }
+  .uh-narr-controls {
+    gap: 4px;
+  }
+  .uh-narr-controls .uh-icon-btn {
+    padding: 6px 9px;
+  }
+  .uh-keyverse-card {
+    padding: 8px 12px;
+  }
+  .uh-keyverse .uh-arabic {
+    font-size: 1.12em;
+    line-height: 1.85;
+    margin-bottom: 2px;
+  }
+  .uh-keyverse .uh-translation {
+    font-size: 0.9em;
+  }
+  .uh-keyverse-ref .uh-small {
+    font-size: 0.72em;
+  }
+}
+
+/* Seven 44px controls do not fit a 360px-wide phone; tighten them so the last one is not clipped. */
+@media (max-width: 380px) {
+  .uh-narr-controls {
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .uh-narr-controls .uh-icon-btn {
+    min-width: 40px;
+    padding: 6px 8px;
+  }
+}
+
+.uh-touch .uh-free-tools {
+  top: calc(66px + var(--safe-t));
+  bottom: auto;
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+}
+
+.uh-touch .uh-free-tools > * {
+  pointer-events: auto;
+}
+
+.uh-ui.uh-touch[dir='rtl'] .uh-free-tools {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.uh-touch .uh-free-tools .uh-btn-label,
+.uh-touch .uh-free-state {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .uh-touch .uh-info {
+    top: calc(64px + var(--safe-t));
+    left: calc(10px + var(--safe-l));
+    right: calc(10px + var(--safe-r));
+    width: auto;
+    max-height: 46vh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .uh-info {
+    top: calc(56px + var(--safe-t));
+    width: min(420px, 46vw);
+    max-height: calc(100% - 70px - var(--safe-t) - var(--safe-b));
+  }
+  .uh-keyverse {
+    top: calc(56px + var(--safe-t));
+    width: min(560px, 60vw);
+  }
+  .uh-narration {
+    padding: 8px 12px 6px;
+  }
+  .uh-narr-title {
+    font-size: 1.05em;
+  }
+  .uh-narr-text {
+    min-height: 0;
+    margin-bottom: 4px;
+  }
+  .uh-arabic {
+    font-size: 1.1em;
+    line-height: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uh-ui *,
+  .uh-ui *::before,
+  .uh-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.uh-ui.uh-reduced-motion *,
+.uh-ui.uh-reduced-motion *::before,
+.uh-ui.uh-reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------------------------------------------------------------- Uhud additions */
+.uh-loading-sub {
+  margin: -6px 0 18px;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  text-align: center;
+}
+
+.uh-narr-kind {
+  margin: 2px 0 4px;
+}
+
+.uh-narr-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 6px;
+}
+
+.uh-narr-sources:empty {
+  display: none;
+}
+
+.uh-narr-note {
+  margin: 6px 0 0;
+  font-size: 0.78em;
+  color: var(--muted);
+}
+
+.uh-collapsed .uh-narr-kind,
+.uh-collapsed .uh-narr-sources,
+.uh-collapsed .uh-narr-note {
+  display: none;
+}
+
+.uh-chip-source {
+  border-style: dashed;
+  color: var(--history);
+}
+
+.uh-ext {
+  color: var(--accent);
+  font-size: 0.85em;
+  text-decoration: none;
+  margin-inline: 8px;
+  white-space: nowrap;
+}
+
+.uh-ext:hover,
+.uh-ext:focus-visible {
+  text-decoration: underline;
+}
+
+.uh-keyverse-label {
+  margin: 0 0 6px;
+}
+
+.uh-verse-key {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uh-source-list {
+  margin: 0 0 12px;
+  padding-inline-start: 18px;
+}
+
+.uh-source-list li {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+}
+
+.uh-source-list strong {
+  color: var(--ink);
+}
+
+/* Long verses (e.g. 3:154) scroll inside the card instead of covering the view. */
+.uh-keyverse-card {
+  max-height: min(46vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 640px) {
+  .uh-keyverse-card {
+    max-height: 34vh;
+  }
+}
+
+/* ---------------------------------------------------------------- Kurdish & Arabic (right to left) */
+.uh-ui[dir='rtl'] {
+  --font: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+.uh-ui[dir='rtl'] .uh-title,
+.uh-ui[dir='rtl'] .uh-btn,
+.uh-ui[dir='rtl'] .uh-tag,
+.uh-ui[dir='rtl'] .uh-hud-mode,
+.uh-ui[dir='rtl'] .uh-narr-count,
+.uh-ui[dir='rtl'] .uh-dialog-body h3 {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Arabic script has no italic; keep translations upright. */
+.uh-ui[dir='rtl'] .uh-translation {
+  font-style: normal;
+}
+
+/* Previous / next point the way the text reads. */
+.uh-ui[dir='rtl'] .uh-prev svg,
+.uh-ui[dir='rtl'] .uh-next svg {
+  transform: scaleX(-1);
+}
+
+.uh-ui[dir='rtl'] .uh-progress-fill {
+  transform-origin: right center;
+}
+
+.uh-tafsir-label {
+  color: var(--quran);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.uh-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.uh-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+}
+
+.uh-lang-btn[lang='ckb'],
+.uh-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.uh-lang-btn.uh-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The free-mode tools stay flush with the right edge (cross-axis start is the right side in RTL). */
+.uh-ui[dir='rtl'] .uh-free-tools {
+  align-items: flex-end;
+}
+
+/* Narrow windows on a computer: only the pictures of the tools, so that the hint has room. */
+@media (max-width: 900px) {
+  .uh-free-tools .uh-btn-label {
+    display: none;
+  }
+}
+
+/* The information panel ends above the zoom and mouse-look buttons. */
+@media (min-width: 761px) and (min-height: 600px) {
+  .uh-ui:not(.uh-touch) .uh-info {
+    max-height: calc(100% - 252px - var(--safe-t) - var(--safe-b));
+  }
+}

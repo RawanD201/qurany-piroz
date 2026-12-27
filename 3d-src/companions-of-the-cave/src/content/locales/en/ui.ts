@@ -1,0 +1,247 @@
+/**
+ * English interface strings. Keys are shared by every locale; add a new
+ * locale by translating the values of this object (see src/content/i18n.ts
+ * and src/content/locales/index.ts).
+ */
+export const uiEn = {
+  'app.title': 'The Companions of the Cave',
+  'app.shortTitle': 'Companions of the Cave',
+  'app.subtitle': 'An interactive reflection on the account of the People of the Cave in Surah Al-Kahf (18:9–26)',
+
+  'loading.title': 'Preparing the scene',
+  'loading.terrain': 'Shaping the mountains…',
+  'loading.cave': 'Hollowing the cave…',
+  'loading.city': 'Building the city…',
+  'loading.plants': 'Planting the valley…',
+  'loading.people': 'Placing the figures…',
+  'loading.ready': 'Ready',
+
+  'intro.lead':
+    'Climb a mountain path to a quiet cave, follow the Quranic account of the young men who took refuge there, and compare the stillness inside the cave with the world changing outside over three centuries. Every verse can be read in Arabic with an English translation.',
+  'intro.noticeTitle': 'Before you begin',
+  'intro.notice1':
+    'Verses are shown from the Quran in Arabic with a sourced English translation and references. Everything else — the cave, the landscape, the city, the people, the passage of time and the lighting — is an artistic reconstruction and is labelled as such.',
+  'intro.notice2':
+    'The young men appear only as distant, faceless silhouettes, or in the cave as still, draped, indistinct forms. Their number is not shown: the Quran reports differing claims and says that God knows best (18:22).',
+  'intro.notice3': 'The Quran does not name the place, the young men or the period. No cave has been conclusively identified as theirs, and none is depicted here.',
+  'intro.notice4': 'The time-lapse is an artistic visualisation — not a measurement of time, and not a picture of what the sleepers experienced.',
+  'intro.guided': 'Begin the guided account',
+  'intro.guidedHint': '6 chapters with narration and verses',
+  'intro.free': 'Explore freely',
+  'intro.freeHint': 'Walk the mountain, enter the cave, use the timeline',
+  'intro.text': 'Read without 3D',
+  'intro.sound': 'Sound begins when you start. It is quiet by design; headphones are recommended.',
+  'intro.quality': 'Graphics: {level}',
+
+  'common.close': 'Close',
+  'common.back': 'Back',
+  'common.on': 'On',
+  'common.off': 'Off',
+  'common.returnToWebsite': 'Return to the website',
+
+  'hud.menu': 'Menu',
+  'hud.verses': 'Verses',
+  'hud.chapters': 'Chapters',
+  'hud.places': 'Places',
+  'hud.settings': 'Settings',
+  'hud.help': 'Help',
+  'hud.mute': 'Mute sound',
+  'hud.unmute': 'Turn sound on',
+  'hud.guidedMode': 'Guided account',
+  'hud.freeMode': 'Free exploration',
+  'hud.chapterOf': 'Chapter {n} of {total}',
+
+  'guided.previous': 'Previous chapter',
+  'guided.pause': 'Pause',
+  'guided.resume': 'Resume',
+  'guided.replay': 'Replay chapter',
+  'guided.next': 'Next chapter',
+  'guided.exploreHere': 'Explore from here',
+  'guided.exit': 'Exit guided mode',
+  'guided.autoNext': 'Next chapter in {s} s',
+  'guided.paused': 'Paused',
+  'guided.speed': 'Playback speed',
+  'guided.narrator': 'Narrator',
+  'guided.references': 'References',
+  'guided.hideText': 'Hide the narration text',
+  'guided.showText': 'Show the narration text',
+
+  'free.viewpoints': 'Viewpoints',
+  'free.timeline': 'Timeline',
+  'free.startGuided': 'Guided account',
+  'free.inspect': 'Inspect: {name}',
+  'free.respect': 'Out of respect, you cannot come closer to the sleepers.',
+
+  'timeline.title': 'Time inside and outside the cave',
+  'timeline.artistic': 'Artistic visualisation',
+  'timeline.slider': 'Years in the cave',
+  'timeline.year': 'Year {y} of 309',
+  'timeline.before': 'Before the sleep',
+  'timeline.generations': '≈ {g} generations (symbolic, 30 years each)',
+  'timeline.generationsOne': '≈ 1 generation (symbolic, 30 years)',
+  'timeline.generationsNone': 'Less than one generation',
+  'timeline.outside': 'Outside',
+  'timeline.inside': 'Inside the cave',
+  'timeline.insideState': 'Unchanged — still and silent',
+  'timeline.season.spring': 'spring',
+  'timeline.season.summer': 'summer',
+  'timeline.season.autumn': 'autumn',
+  'timeline.season.winter': 'winter',
+  'timeline.season.averaged': 'seasons averaged',
+  'timeline.days': 'days and nights averaged',
+  'timeline.hour': '{h}:{m}',
+  'timeline.play': 'Play',
+  'timeline.pause': 'Pause',
+  'timeline.speed': 'Speed',
+  'timeline.speed.days': 'Days',
+  'timeline.speed.seasons': 'Seasons',
+  'timeline.speed.centuries': 'Centuries',
+  'timeline.compare': 'Compare inside and outside',
+  'timeline.jump.start': 'Start',
+  'timeline.jump.middle': 'Midway',
+  'timeline.jump.end': 'Year 309',
+  'timeline.note':
+    'The Quran states the duration — three hundred years and nine more (18:25) — and that God knows best how long they stayed (18:26). It does not describe the world outside or what the sleepers perceived; on waking they said “a day or some part of a day” (18:19).',
+  'timeline.close': 'Close the timeline',
+  'compare.inside': 'Inside the cave — unchanged',
+  'compare.outside': 'Outside — the years passing',
+
+  'claims.title': 'Their number (18:22)',
+  'claims.0': '“They were three, their dog the fourth”',
+  'claims.1': '“Five, their dog the sixth, guessing at random”',
+  'claims.2': '“Seven, and their dog the eighth”',
+  'claims.3': '“My Lord is Best Aware of their number. None knoweth them save a few.”',
+  'claims.note': 'The Quran does not confirm a number, so none is shown in this experience.',
+
+  'duration.title': 'The stated duration',
+  'duration.years': 'three hundred years',
+  'duration.add': 'and add nine',
+  'duration.note':
+    'Pickthall’s “(it is said)” is the translator’s addition. Some commentators note that 300 solar years are about 309 lunar years — an interpretation, not part of the verse.',
+
+  'keyverse.translation': 'Translation: M. M. Pickthall (1930)',
+
+  'info.role': 'In this experience',
+  'info.sources': 'What the Quran says, interpretations, later sources and reconstruction',
+  'info.openVerses': 'Read the verses',
+  'info.openTimeline': 'Open the timeline',
+  'info.legend': 'How statements are labelled',
+
+  'verses.title': 'Verses',
+  'verses.passagesTitle': 'The Quranic passage',
+  'verses.arabicSource': 'Arabic: Tanzil Quran Text (Uthmani), reproduced verbatim — CC BY 3.0, source:',
+  'verses.translationSource':
+    'English: M. M. Pickthall, The Meaning of the Glorious Koran (1930), public domain; digitised by the Tanzil Project. A translation conveys meaning and cannot replace the Arabic text.',
+  'verses.allPassages': 'The whole passage (18:9–26)',
+  'verses.ayah': 'Verse {key}',
+  'verses.tafsirLabel': 'Explanation (tafsir):',
+
+  'pause.title': 'Paused',
+  'pause.resume': 'Resume',
+  'pause.restart': 'Restart the experience',
+  'pause.startGuided': 'Start the guided account',
+  'pause.exitGuided': 'Exit guided mode and explore',
+  'pause.about': 'About & sources',
+  'pause.location': 'Where was the cave? A note on proposed sites',
+  'pause.number': 'Their number (18:22)',
+  'pause.text': 'Read the account without 3D',
+
+  'chapters.title': 'Chapters',
+
+  'places.title': 'Places & topics',
+  'places.hint': 'Select a place or topic to read about it. In the 3D view, glowing markers, the cave, the dog, figures and patches of sunlight can be clicked or tapped.',
+
+  'settings.title': 'Settings',
+  'settings.graphics': 'Graphics',
+  'settings.quality': 'Quality',
+  'settings.quality.auto': 'Automatic ({level})',
+  'settings.quality.low': 'Low',
+  'settings.quality.medium': 'Medium',
+  'settings.quality.high': 'High',
+  'settings.qualityNote': 'Changing the quality level reloads the 3D scene.',
+  'settings.resolution': 'Resolution',
+  'settings.adaptive': 'Lower resolution automatically when slow',
+  'settings.shadows': 'Shadows',
+  'settings.sound': 'Sound',
+  'settings.master': 'Master volume',
+  'settings.ambience': 'Environment',
+  'settings.effects': 'Effects',
+  'settings.muted': 'Mute all sound',
+  'settings.accessibility': 'Accessibility & reading',
+  'settings.reducedMotion': 'Reduce motion (gentler camera, no head bob)',
+  'settings.largeText': 'Larger text',
+  'settings.showArabic': 'Show Arabic text with key verses',
+  'settings.narrationVoice': 'Read the narration aloud (device voice; narrator only)',
+  'settings.autoAdvance': 'Continue to the next chapter automatically',
+  'settings.controls': 'Controls',
+  'settings.language': 'Language',
+  'settings.languageNote': 'Changing the language reloads the page and starts the experience again.',
+
+  'help.title': 'Controls & help',
+  'help.desktop': 'Keyboard and mouse',
+  'help.desktop.inspect': 'Click a marker, the cave, the dog or a figure — or press E / Enter — to read about it',
+  'help.touch': 'Touch screens',
+  'help.touch.inspect': 'Tap a marker or an object — read about it',
+  'help.keys': 'Shortcuts',
+  'help.keys.list':
+    'T — timeline · X — compare inside and outside · P — menu · Space — pause narration · N / B — next / previous chapter · R — replay chapter · V — verses · C — chapters · M — mute · H — help',
+  'help.guided':
+    'In the guided account the camera is directed for you. You can pause, replay or skip any chapter, or choose “Explore from here” to walk freely at that moment. In free exploration, open the timeline to move through the years of the stay.',
+  'help.respect':
+    'Out of respect, the young men are never shown closely and their number is not shown. You cannot walk right up to the sleepers. The experience uses quiet natural sounds only; there is no music or voice acting.',
+
+  'about.title': 'About & sources',
+  'about.approach': 'Approach',
+  'about.approachText':
+    'The Quran is the primary source (Al-Kahf 18:9–26). Each statement is labelled as a Quranic statement (with references), an interpretation, a later source or tradition, or an artistic reconstruction. Narration summarises the verses in plain words and always points to them; it is not a translation. Where the Quran reports speech, the verse is quoted — no dialogue is invented.',
+  'about.sources': 'Sources',
+  'about.reconstruction': 'What is reconstructed',
+  'about.reconstructionText':
+    'The location, mountain, cave, terrace and path; the city, its fields and how it changes; the plants, seasons and climate; the appearance of all figures; the dog’s appearance; the times of day and seasons of the events; the light in the cave, including the faint light near the sleepers; the time-lapse; and all sounds.',
+  'about.time': 'The passage of time',
+  'about.timeText':
+    'The time-lapse is an artistic visualisation, not a scientific reconstruction. The sun’s path is computed for an assumed mid-northern latitude. When time runs fast, days and then seasons are averaged rather than flickering. A “generation” is a symbolic thirty years.',
+  'about.location': 'No identified site',
+  'about.locationText':
+    'The Quran does not name the place, the young men or the period, and does not confirm their number. Later traditions — including the Christian legend of the Seven Sleepers of Ephesus — add names, numbers and settings; proposed sites include caves near Ephesus and near Amman. None has been conclusively identified, and none is depicted here.',
+  'about.respect': 'Respect',
+  'about.respectText':
+    'The young men are shown only as faceless silhouettes or indistinct draped forms, never closely. No dialogue is invented, and there is no music or voice acting. An optional device voice can read the narrator’s text aloud.',
+  'about.assets': 'Software and assets',
+  'about.assetsText':
+    'All 3D models, textures and sounds are generated in code for this project. Built with three.js (MIT licence). Arabic font: Amiri Quran (SIL Open Font License 1.1).',
+  'about.privacy': 'Privacy',
+  'about.privacyText': 'No account, tracking or analytics. Settings are stored only in this browser, if storage is available.',
+
+  'complete.title': 'The Companions of the Cave',
+  'complete.text':
+    'You have followed the account in Surah Al-Kahf (18:9–26), from the young men’s faith to the discussion of their number and the duration of their stay — of which God knows best (18:22; 18:26). Explore the cave and the timeline freely, or review the passage.',
+  'complete.review': 'Read the whole passage',
+  'complete.timeline': 'Explore the timeline',
+  'complete.restart': 'Restart the experience',
+  'complete.free': 'Explore freely',
+
+  'text.title': 'The account without 3D',
+  'text.intro': 'The same account as the guided chapters, with the verses. The scenes described are artistic reconstructions.',
+  'text.timelineTitle': 'The duration (18:25)',
+  'text.timelineCaption': '309 years, shown as ten symbolic generations of thirty years and the nine added years',
+  'text.back': 'Return to the start',
+  'text.chapter': 'Chapter {n}',
+
+  'error.webglTitle': 'This device cannot show the 3D scene',
+  'error.webglText':
+    'The experience needs WebGL 2, which is not available here or has been disabled. You can read the account without 3D, or try a recent version of Safari, Chrome, Edge or Firefox with hardware acceleration turned on.',
+  'error.contextLostTitle': 'The graphics were interrupted',
+  'error.contextLostText': 'The device paused the 3D graphics (this can happen when memory is low). Reload the page to continue, or read the account without 3D.',
+  'error.genericTitle': 'Something went wrong',
+  'error.genericText': 'The experience could not continue. Reloading the page usually helps, or you can read the account without 3D.',
+  'error.reload': 'Reload',
+
+  'toast.muted': 'Sound off',
+  'toast.unmuted': 'Sound on',
+  'toast.moved': 'You were moved to open ground',
+  'toast.compareOn': 'Comparing inside and outside',
+  'toast.compareOff': 'Single view',
+} as const;
+
+export type UiKey = keyof typeof uiEn;

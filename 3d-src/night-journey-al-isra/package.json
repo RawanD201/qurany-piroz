@@ -1,0 +1,38 @@
+{
+  "name": "night-journey-al-isra",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Night Journey (Al-Isra): an interactive, respectful 3D experience based on Quran 17:1, with clearly labelled hadith, commentary, history and artistic reconstruction. Built with Three.js.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test && vite build",
+    "build:standalone": "node ../standalone/build-standalone.mjs night-journey-al-isra",
+    "quran:data": "python3 -I scripts/build_quran_data.py"
+  },
+  "dependencies": {
+    "@fontsource/amiri-quran": "5.3.0",
+    "@fontsource/vazirmatn": "5.3.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.13.6",
+    "@types/three": "0.186.0",
+    "eslint": "10.10.0",
+    "globals": "17.12.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.1",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
+  }
+}

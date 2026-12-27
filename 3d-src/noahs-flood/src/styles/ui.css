@@ -1,0 +1,1392 @@
+/*
+ * Interface styles (HUD, dialogs, screens). Restrained and unobtrusive so the
+ * environment stays the focus. Text scales with --nf-text-scale (settings).
+ */
+
+.nf-app {
+  --nf-text-scale: 1;
+  --nf-bg: rgba(10, 13, 18, 0.78);
+  --nf-bg-solid: #10151c;
+  --nf-bg-raise: rgba(255, 255, 255, 0.06);
+  --nf-line: rgba(232, 228, 218, 0.16);
+  --nf-text: #ece7dc;
+  --nf-text-dim: #b9b2a4;
+  --nf-accent: #e0b866;
+  --nf-accent-ink: #1b1408;
+  --nf-radius: 14px;
+  --nf-gap: 16px;
+  --nf-safe-t: env(safe-area-inset-top, 0px);
+  --nf-safe-r: env(safe-area-inset-right, 0px);
+  --nf-safe-b: env(safe-area-inset-bottom, 0px);
+  --nf-safe-l: env(safe-area-inset-left, 0px);
+  --nf-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --nf-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --nf-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  font-family: var(--nf-sans);
+  color: var(--nf-text);
+}
+
+.nf-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: calc(16px * var(--nf-text-scale));
+  line-height: 1.5;
+}
+
+.nf-ui button,
+.nf-ui a,
+.nf-ui input,
+.nf-ui select,
+.nf-ui details,
+.nf-ui summary {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+}
+
+.nf-ui button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nf-ui :focus-visible {
+  outline: 2px solid var(--nf-accent);
+  outline-offset: 2px;
+}
+
+.nf-ui [hidden] {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--nf-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--nf-bg-raise);
+  font-family: var(--nf-sans);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--nf-line);
+  background: var(--nf-bg-raise);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.nf-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nf-btn-primary {
+  background: var(--nf-accent);
+  border-color: var(--nf-accent);
+  color: var(--nf-accent-ink) !important;
+}
+
+.nf-btn-primary:hover {
+  background: #ecc778;
+}
+
+.nf-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nf-btn-ghost {
+  background: rgba(10, 13, 18, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nf-btn-big {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  border-radius: 16px;
+  padding: 0.75em 1.2em;
+  text-align: start;
+}
+
+.nf-btn-hint {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.nf-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--nf-line);
+  background: var(--nf-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.nf-icon-btn:hover {
+  background: rgba(30, 36, 46, 0.9);
+}
+
+.nf-text-btn {
+  background: none;
+  border: none;
+  padding: 0.4em 0.2em;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--nf-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.nf-text-btn:hover {
+  color: var(--nf-accent);
+}
+
+/* ------------------------------------------------------------------- badges */
+
+.nf-badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  vertical-align: 0.12em;
+}
+
+.nf-badge-quran { background: #1d6b52; }
+.nf-badge-summary { background: #22597a; }
+.nf-badge-interpretation { background: #594784; }
+.nf-badge-bible { background: #7a5520; }
+.nf-badge-reconstruction { background: #4d5561; }
+
+/* ---------------------------------------------------------------------- HUD */
+
+.nf-hud {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.nf-app[data-mode='guided'] .nf-hud,
+.nf-app[data-mode='free'] .nf-hud {
+  display: block;
+}
+
+.nf-hud-top {
+  position: absolute;
+  top: calc(12px + var(--nf-safe-t));
+  left: calc(12px + var(--nf-safe-l));
+  right: calc(12px + var(--nf-safe-r));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nf-chapter-card {
+  max-width: min(440px, 60vw);
+  padding: 0.55em 0.85em 0.6em;
+  border-radius: var(--nf-radius);
+  background: var(--nf-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--nf-line);
+  pointer-events: auto;
+}
+
+.nf-chapter-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.nf-chapter-num {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nf-accent);
+  font-weight: 700;
+}
+
+.nf-chapter-title {
+  font-family: var(--nf-serif);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.nf-chapter-sub {
+  font-size: 0.85em;
+  color: var(--nf-text-dim);
+}
+
+.nf-chapter-refs {
+  margin-top: 0.3em;
+  padding: 0.15em 0;
+  min-height: 32px;
+  background: none;
+  border: none;
+  color: var(--nf-text-dim);
+  font-size: 0.82em;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline dotted rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.nf-hud-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nf-hud-bottom {
+  position: absolute;
+  left: calc(12px + var(--nf-safe-l));
+  right: calc(12px + var(--nf-safe-r));
+  bottom: calc(12px + var(--nf-safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nf-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  background: var(--nf-bg);
+  border: 1px solid var(--nf-line);
+  font-weight: 600;
+}
+
+.nf-inspect-btn {
+  min-height: 48px;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  border: 1px solid var(--nf-accent);
+  background: rgba(224, 184, 102, 0.92);
+  color: var(--nf-accent-ink) !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nf-caption {
+  display: block;
+  max-width: min(800px, 100%);
+  padding: 0.75em 1.05em;
+  border-radius: var(--nf-radius);
+  border: 1px solid var(--nf-line);
+  background: rgba(8, 10, 14, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: start;
+  cursor: pointer;
+  font-size: calc(1.125em);
+  line-height: 1.5;
+}
+
+.nf-caption.is-new {
+  animation: nf-fade-up 0.5s ease-out;
+}
+
+.nf-caption .nf-badge {
+  margin-inline-end: 0.6em;
+}
+
+.nf-caption-text.is-quote {
+  font-family: var(--nf-serif);
+  font-style: italic;
+}
+
+.nf-caption-refs {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.8em;
+  color: var(--nf-accent);
+}
+
+.nf-caption-refs:empty {
+  display: none;
+}
+
+.nf-transport,
+.nf-freebar {
+  display: none;
+}
+
+.nf-app[data-mode='guided'] .nf-transport {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(640px, 100%);
+}
+
+.nf-app[data-mode='free'] .nf-freebar {
+  display: flex;
+  gap: 8px;
+}
+
+.nf-transport-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nf-transport-spacer {
+  flex: 1;
+}
+
+.nf-tbtn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--nf-line);
+  background: var(--nf-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.nf-tbtn-play {
+  width: 54px;
+  height: 54px;
+  background: rgba(224, 184, 102, 0.95);
+  color: var(--nf-accent-ink) !important;
+  border-color: var(--nf-accent);
+}
+
+.nf-tbtn-speed {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nf-tbtn-speed.is-fast {
+  color: var(--nf-accent);
+  border-color: var(--nf-accent);
+}
+
+/* The journey as a line: one stretch per chapter. */
+.nf-scrub {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 24px;
+  margin-block: -6px -4px;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 6px;
+}
+
+.nf-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nf-seg-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+  transition: height 0.15s, background-color 0.15s;
+}
+
+.nf-seg.is-over .nf-seg-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.nf-seg-fill {
+  position: relative;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--nf-accent);
+  transition: width 0.25s linear;
+}
+
+.nf-seg.is-current .nf-seg-fill::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff4dc;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.nf-scrub-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 0.25em 0.8em;
+  border-radius: 8px;
+  border: 1px solid var(--nf-line);
+  background: var(--nf-bg-solid);
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* The chapter's name as it begins. */
+.nf-title-card {
+  position: absolute;
+  inset-inline: 24px;
+  top: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+.nf-title-num {
+  color: #f0cd84;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nf-title-name {
+  font-family: var(--nf-serif);
+  font-size: clamp(2.1em, 5.2vw, 3.9em);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nf-title-sub {
+  font-size: 1.15em;
+  color: #f1ece2;
+}
+
+.nf-hud.has-title .nf-title-card {
+  animation: nf-title 4.6s 0.35s ease-in-out both;
+}
+
+/* The small chapter card arrives when the large title leaves. */
+.nf-hud.has-title .nf-chapter-card {
+  animation: nf-fade 0.6s 4.3s ease-out both;
+}
+
+/* Nobody is touching anything: leave the picture and the captions. */
+.nf-hud-top,
+.nf-transport-row,
+.nf-scrub {
+  transition: opacity 0.5s;
+}
+
+.nf-idle[data-mode='guided'] .nf-hud-top,
+.nf-idle[data-mode='guided'] .nf-transport-row {
+  opacity: 0;
+}
+
+.nf-idle[data-mode='guided'] .nf-hud-top *,
+.nf-idle[data-mode='guided'] .nf-transport * {
+  pointer-events: none;
+}
+
+.nf-idle[data-mode='guided'] .nf-scrub {
+  opacity: 0.6;
+}
+
+.nf-idle[data-mode='guided'] .nf-canvas {
+  cursor: none;
+}
+
+/* Exploring: room for the controls (hint in the middle, zoom and mouse look on the right). */
+.nf-app[data-mode='free'] .nf-hud-bottom {
+  bottom: calc(72px + var(--nf-safe-b));
+  left: calc(200px + var(--nf-safe-l));
+  right: calc(200px + var(--nf-safe-r));
+}
+
+/* Touch: the joystick stands on the left, the zoom buttons on the right. */
+.nf-touch[data-mode='free'] .nf-hud-bottom {
+  bottom: calc(16px + var(--nf-safe-b));
+  left: calc(152px + var(--nf-safe-l));
+  right: calc(74px + var(--nf-safe-r));
+}
+
+/* A phone held sideways has "Walk faster" beside the joystick. */
+@media (max-height: 420px) {
+  .nf-touch[data-mode='free'] .nf-hud-bottom {
+    left: calc(276px + var(--nf-safe-l));
+  }
+}
+
+.nf-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + var(--nf-safe-t));
+  transform: translate(-50%, -8px);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.85);
+  border: 1px solid var(--nf-line);
+  font-size: 0.92em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.nf-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----------------------------------------------------------------- dialogs */
+
+.nf-dialogs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.nf-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--nf-safe-t)) calc(16px + var(--nf-safe-r)) calc(16px + var(--nf-safe-b)) calc(16px + var(--nf-safe-l));
+  background: rgba(4, 6, 9, 0.5);
+  pointer-events: auto;
+  animation: nf-fade 0.2s ease-out;
+}
+
+.nf-backdrop.is-behind {
+  visibility: hidden;
+}
+
+.nf-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--nf-line);
+  background: var(--nf-bg-solid);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: nf-fade-up 0.25s ease-out;
+}
+
+.nf-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 14px 10px;
+  padding-inline: 22px 14px;
+  border-bottom: 1px solid var(--nf-line);
+}
+
+.nf-dialog-head h2 {
+  margin: 0;
+  font-family: var(--nf-serif);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.nf-dialog-close {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.nf-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 16px 22px 22px;
+}
+
+.nf-dialog-body h3 {
+  margin: 1.1em 0 0.45em;
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nf-accent);
+}
+
+.nf-dialog-body section:first-child h3 {
+  margin-top: 0.2em;
+}
+
+.nf-dialog-body p {
+  margin: 0.4em 0;
+}
+
+.nf-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.nf-dialog-pause {
+  width: min(420px, 100%);
+}
+
+.nf-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-menu .nf-btn {
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+
+/* Source blocks (captions in panels, info sections, the text-only story). */
+.nf-source {
+  margin: 0 0 14px;
+  padding-block: 10px;
+  padding-inline: 14px 12px;
+  border-inline-start: 3px solid var(--nf-line);
+  background: rgba(255, 255, 255, 0.03);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+
+.nf-source-quran { border-inline-start-color: #2e9c78; }
+.nf-source-summary { border-inline-start-color: #3683b0; }
+.nf-source-interpretation { border-inline-start-color: #8a73c4; }
+.nf-source-bible { border-inline-start-color: #b9812f; }
+.nf-source-reconstruction { border-inline-start-color: #7c8592; }
+
+.nf-source-text {
+  margin: 0.45em 0 0;
+}
+
+blockquote.nf-source-text {
+  font-family: var(--nf-serif);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+.nf-source-ref {
+  margin: 0.25em 0 0 !important;
+  font-size: 0.85em;
+  color: var(--nf-accent);
+}
+
+/* Verse reader */
+.nf-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.nf-tab {
+  min-height: 40px;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  border: 1px solid var(--nf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.nf-tab[aria-selected='true'] {
+  background: var(--nf-accent);
+  border-color: var(--nf-accent);
+  color: var(--nf-accent-ink) !important;
+  font-weight: 700;
+}
+
+.nf-verse-range {
+  margin: 1em 0 0.4em !important;
+  color: var(--nf-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 1em !important;
+  font-family: var(--nf-serif);
+}
+
+.nf-surah-ar {
+  font-family: var(--nf-arabic);
+  color: var(--nf-accent);
+  font-size: 1.15em;
+}
+
+.nf-verse {
+  padding: 10px 12px;
+  margin: 0 -12px;
+  border-radius: 12px;
+}
+
+.nf-verse + .nf-verse {
+  border-top: 1px solid rgba(232, 228, 218, 0.08);
+}
+
+.nf-verse.is-highlight {
+  background: rgba(224, 184, 102, 0.1);
+}
+
+.nf-arabic {
+  margin: 0 0 0.35em !important;
+  font-family: var(--nf-arabic);
+  font-size: 1.65em;
+  line-height: 2.1;
+  text-align: right;
+  direction: rtl;
+}
+
+.nf-ayah-mark {
+  color: var(--nf-accent);
+  font-size: 0.85em;
+}
+
+.nf-translation {
+  margin: 0 !important;
+  color: var(--nf-text-dim);
+}
+
+.nf-verse-num {
+  display: inline-block;
+  min-width: 3.2em;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--nf-accent);
+}
+
+.nf-sources {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nf-line);
+  font-size: 0.82em;
+  color: var(--nf-text-dim);
+}
+
+.nf-sources a,
+.nf-dialog-body a {
+  color: var(--nf-accent);
+}
+
+.nf-notice {
+  white-space: pre-wrap;
+  font-size: 0.78em;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nf-text-dim);
+  overflow-x: auto;
+}
+
+/* Chapters */
+.nf-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--nf-line);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: start;
+}
+
+.nf-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nf-chapter-item.is-current {
+  border-color: var(--nf-accent);
+  background: rgba(224, 184, 102, 0.08);
+}
+
+.nf-chapter-n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(224, 184, 102, 0.16);
+  color: var(--nf-accent);
+  font-weight: 700;
+}
+
+.nf-chapter-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.nf-chapter-refs-small {
+  font-size: 0.78em;
+  color: var(--nf-accent);
+}
+
+.nf-chapter-current {
+  font-size: 0.75em;
+  color: var(--nf-accent);
+  font-weight: 700;
+}
+
+/* Settings */
+.nf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.nf-field-label {
+  font-weight: 600;
+}
+
+.nf-field-note {
+  font-size: 0.82em;
+  color: var(--nf-text-dim);
+}
+
+.nf-field select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--nf-line);
+  background: #1a2029;
+}
+
+.nf-field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--nf-accent);
+}
+
+.nf-field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.nf-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--nf-accent);
+}
+
+/* Help */
+.nf-moves {
+  margin: 0 0 0.8em;
+  padding-inline-start: 1.2em;
+}
+
+.nf-moves li {
+  margin-block: 0.3em;
+}
+
+.nf-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nf-keys th,
+.nf-keys td {
+  padding: 6px 4px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(232, 228, 218, 0.07);
+}
+
+.nf-keys th {
+  width: 42%;
+  font-weight: 400;
+}
+
+/* Legend */
+.nf-legend {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-legend li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9em;
+}
+
+.nf-legend .nf-badge {
+  flex: none;
+  min-width: 9.5em;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- screens */
+
+.nf-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
+  display: none;
+}
+
+.nf-app[data-mode='loading'] .nf-screen,
+.nf-app[data-mode='intro'] .nf-screen,
+.nf-app[data-mode='fallback'] .nf-screen,
+.nf-app[data-mode='complete'] .nf-screen {
+  display: block;
+  pointer-events: auto;
+}
+
+.nf-app[data-mode='loading'] .nf-screen {
+  background: radial-gradient(ellipse at 50% 40%, #1a2230 0%, #0b0f15 70%);
+}
+
+.nf-app[data-mode='intro'] .nf-screen,
+.nf-app[data-mode='complete'] .nf-screen {
+  background: linear-gradient(90deg, rgba(6, 8, 12, 0.86) 0%, rgba(6, 8, 12, 0.66) 34%, rgba(6, 8, 12, 0.12) 64%, rgba(6, 8, 12, 0) 80%);
+}
+
+.nf-app[data-mode='fallback'] .nf-screen {
+  background: #0d1218;
+}
+
+.nf-title {
+  margin: 0 0 0.25em;
+  font-family: var(--nf-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.nf-kicker {
+  margin: 0 0 0.5em;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nf-accent);
+  font-weight: 700;
+}
+
+.nf-lead {
+  margin: 0 0 1.1em;
+  font-size: 1.08em;
+  color: #ddd6c8;
+  max-width: 36em;
+}
+
+.nf-note {
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+  color: var(--nf-text-dim);
+}
+
+.nf-note-dim {
+  color: #968f82;
+}
+
+.nf-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.nf-loading .nf-title {
+  font-size: clamp(1.8rem, 1.2rem + 2.5vw, 2.6rem);
+}
+
+.nf-loading-label {
+  margin: 0.4em 0 0.8em;
+  color: var(--nf-text-dim);
+}
+
+.nf-loading-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.nf-loading-fill {
+  height: 100%;
+  width: 0;
+  background: var(--nf-accent);
+  transition: width 0.3s ease-out;
+}
+
+.nf-loading-msg {
+  margin-top: 0.7em;
+  font-size: 0.88em;
+  color: #968f82;
+}
+
+.nf-intro,
+.nf-complete,
+.nf-fallback {
+  box-sizing: border-box;
+  width: min(680px, 100%);
+  padding: calc(40px + var(--nf-safe-t)) calc(20px + var(--nf-safe-r)) calc(40px + var(--nf-safe-b)) calc(max(20px, 6vw) + var(--nf-safe-l));
+  animation: nf-fade-up 0.6s ease-out;
+}
+
+.nf-fallback {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding-inline-start: calc(20px + var(--nf-safe-l));
+}
+
+.nf-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0.4em 0 0.6em;
+}
+
+.nf-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.2em 0 0.6em;
+}
+
+.nf-intro-details {
+  margin: 0.8em 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--nf-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nf-intro-details summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.nf-exit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  color: var(--nf-text-dim) !important;
+  text-decoration: none;
+}
+
+.nf-exit-link:hover {
+  color: var(--nf-accent) !important;
+}
+
+.nf-story-chapter {
+  margin: 1.4em 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--nf-line);
+}
+
+.nf-story-chapter h3 {
+  margin: 0;
+  font-family: var(--nf-serif);
+  font-size: 1.3em;
+}
+
+.nf-story-chapter .nf-chapter-sub {
+  display: block;
+  margin: 0.1em 0 0.8em;
+}
+
+/* ------------------------------------------------------------ small screens */
+
+@media (max-width: 640px) {
+  /* Leave the ark in view between the languages and the title. */
+  .nf-intro {
+    padding-top: calc(20px + var(--nf-safe-t));
+  }
+
+  .nf-intro .nf-lang {
+    margin-bottom: min(17vh, 160px);
+  }
+
+  .nf-hud-actions .nf-icon-btn:nth-child(3) {
+    display: none; /* Help stays reachable from the pause menu. */
+  }
+
+  .nf-hud-actions {
+    flex-wrap: nowrap;
+  }
+
+  .nf-chapter-card {
+    max-width: calc(100vw - 24px - 4 * 52px);
+  }
+
+  .nf-chapter-sub,
+  .nf-hud .nf-chapter-refs {
+    display: none;
+  }
+
+  .nf-caption {
+    font-size: 1em;
+    padding: 0.6em 0.85em;
+  }
+
+  .nf-explore-btn span {
+    display: none;
+  }
+
+  .nf-backdrop {
+    align-items: flex-end;
+    padding: calc(8px + var(--nf-safe-t)) 0 0 0;
+  }
+
+  .nf-dialog {
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: var(--nf-safe-b);
+  }
+
+  .nf-dialog-body {
+    padding: 14px 16px 18px;
+  }
+
+  .nf-legend li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nf-app[data-mode='intro'] .nf-screen,
+  .nf-app[data-mode='complete'] .nf-screen {
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.15) 0%, rgba(6, 8, 12, 0.12) 20%, rgba(6, 8, 12, 0.72) 32%, rgba(6, 8, 12, 0.88) 55%);
+  }
+}
+
+@media (max-height: 780px) and (min-width: 641px) {
+  .nf-intro {
+    padding-block: calc(26px + var(--nf-safe-t)) calc(20px + var(--nf-safe-b));
+  }
+}
+
+@media (max-width: 380px) {
+  .nf-hud-actions .nf-icon-btn:nth-child(2) {
+    display: none; /* The chapter card opens the same list. */
+  }
+
+  .nf-chapter-card {
+    max-width: calc(100vw - 24px - 3 * 52px);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .nf-title-card {
+    top: 22%;
+  }
+
+  .nf-chapter-sub,
+  .nf-hud .nf-chapter-refs {
+    display: none;
+  }
+
+  .nf-caption {
+    font-size: 0.95em;
+    max-width: min(640px, 100%);
+  }
+
+  .nf-tbtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nf-tbtn-play {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ----------------------------------------------------------------- motion */
+
+@keyframes nf-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nf-title {
+  0% { opacity: 0; transform: translateY(14px); }
+  18% { opacity: 1; transform: none; }
+  78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes nf-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nf-reduce-motion *,
+.nf-reduce-motion *::before,
+.nf-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-ui *,
+  .nf-ui *::before,
+  .nf-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------- Kurdish & Arabic (right to left) */
+
+:root[dir='rtl'] .nf-app {
+  --nf-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --nf-serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+}
+
+:root[dir='rtl'] .nf-ui {
+  line-height: 1.75;
+}
+
+/* The intro card sits on the right: darken that side instead. */
+@media (min-width: 641px) {
+  :root[dir='rtl'] .nf-app[data-mode='intro'] .nf-screen,
+  :root[dir='rtl'] .nf-app[data-mode='complete'] .nf-screen {
+    background: linear-gradient(270deg, rgba(6, 8, 12, 0.86) 0%, rgba(6, 8, 12, 0.66) 34%, rgba(6, 8, 12, 0.12) 64%, rgba(6, 8, 12, 0) 80%);
+  }
+}
+
+.nf-intro .nf-lang {
+  justify-content: flex-start;
+}
+
+/* Arabic script has no italics and no letter-spacing. */
+:root[dir='rtl'] .nf-ui *:not(.nf-arabic) {
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+}
+
+/* In Arabic, Quran quotations are the Quran text itself: use the Quran font. */
+:root[lang='ar'] .nf-caption-text.is-quote,
+:root[lang='ar'] blockquote.nf-source-text {
+  font-family: var(--nf-arabic);
+  font-size: 1.2em;
+  line-height: 1.9;
+}
+
+:root[dir='rtl'] .nf-flip-rtl svg {
+  transform: scaleX(-1);
+}
+
+:root[dir='rtl'] .nf-surah-ar {
+  font-family: var(--nf-serif);
+}
+
+.nf-tafsir-label {
+  color: #2e9c78;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+.nf-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 0.8em;
+  pointer-events: auto;
+}
+
+.nf-lang-btn {
+  min-width: 92px;
+  min-height: 38px;
+  padding: 0.25em 0.9em;
+  justify-content: center;
+}
+
+.nf-lang-btn[lang='ckb'],
+.nf-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.nf-lang-btn.is-active {
+  border-color: var(--nf-accent);
+  color: var(--nf-accent) !important;
+}

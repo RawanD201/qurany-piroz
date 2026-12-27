@@ -1,0 +1,1927 @@
+/*
+ * Interface styles (HUD, dialogs, screens). Restrained and unobtrusive so the
+ * environment stays the focus. Text scales with --nj-text-scale (settings).
+ */
+
+.nj-app {
+  --nj-text-scale: 1;
+  --nj-bg: rgba(8, 12, 26, 0.78);
+  --nj-bg-solid: #0d1222;
+  --nj-bg-raise: rgba(255, 255, 255, 0.06);
+  --nj-line: rgba(232, 228, 218, 0.16);
+  --nj-text: #ece8de;
+  --nj-text-dim: #b4b3b8;
+  --nj-accent: #e8c98a;
+  --nj-accent-ink: #15110a;
+  --nj-radius: 14px;
+  --nj-gap: 16px;
+  --nj-safe-t: env(safe-area-inset-top, 0px);
+  --nj-safe-r: env(safe-area-inset-right, 0px);
+  --nj-safe-b: env(safe-area-inset-bottom, 0px);
+  --nj-safe-l: env(safe-area-inset-left, 0px);
+  --nj-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --nj-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --nj-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  font-family: var(--nj-sans);
+  color: var(--nj-text);
+}
+
+.nj-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: calc(16px * var(--nj-text-scale));
+  line-height: 1.5;
+}
+
+.nj-ui button,
+.nj-ui a,
+.nj-ui input,
+.nj-ui select,
+.nj-ui details,
+.nj-ui summary {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+}
+
+.nj-ui button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nj-ui :focus-visible {
+  outline: 2px solid var(--nj-accent);
+  outline-offset: 2px;
+}
+
+.nj-ui [hidden] {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--nj-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--nj-bg-raise);
+  font-family: var(--nj-sans);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.nj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--nj-line);
+  background: var(--nj-bg-raise);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.nj-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nj-btn-primary {
+  background: var(--nj-accent);
+  border-color: var(--nj-accent);
+  color: var(--nj-accent-ink) !important;
+}
+
+.nj-btn-primary:hover {
+  background: #f1d79f;
+}
+
+.nj-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nj-btn-ghost {
+  background: rgba(8, 12, 26, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nj-btn-big {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  border-radius: 16px;
+  padding: 0.75em 1.2em;
+  text-align: start;
+}
+
+.nj-btn-hint {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.nj-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--nj-line);
+  background: var(--nj-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.nj-icon-btn:hover {
+  background: rgba(22, 30, 54, 0.92);
+}
+
+.nj-text-btn {
+  background: none;
+  border: none;
+  padding: 0.4em 0.2em;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--nj-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.nj-text-btn:hover {
+  color: var(--nj-accent);
+}
+
+/* ------------------------------------------------------------------- badges */
+
+.nj-badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  vertical-align: 0.12em;
+}
+
+.nj-badge-quran { background: #1d6b52; }
+.nj-badge-summary { background: #22597a; }
+.nj-badge-hadith { background: #7a5326; }
+.nj-badge-commentary { background: #594784; }
+.nj-badge-history { background: #6a4a5e; }
+.nj-badge-reconstruction { background: #4d5561; }
+
+/* ---------------------------------------------------------------------- HUD */
+
+.nj-hud {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.nj-app[data-mode='guided'] .nj-hud,
+.nj-app[data-mode='free'] .nj-hud {
+  display: block;
+}
+
+.nj-hud-top {
+  position: absolute;
+  top: calc(12px + var(--nj-safe-t));
+  left: calc(12px + var(--nj-safe-l));
+  right: calc(12px + var(--nj-safe-r));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nj-chapter-card {
+  max-width: min(440px, 60vw);
+  padding: 0.55em 0.85em 0.6em;
+  border-radius: var(--nj-radius);
+  background: var(--nj-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--nj-line);
+  pointer-events: auto;
+}
+
+.nj-chapter-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.nj-chapter-num {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nj-accent);
+  font-weight: 700;
+}
+
+.nj-chapter-title {
+  font-family: var(--nj-serif);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.nj-chapter-sub {
+  font-size: 0.85em;
+  color: var(--nj-text-dim);
+}
+
+.nj-chapter-refs {
+  margin-top: 0.3em;
+  padding: 0.15em 0;
+  min-height: 32px;
+  background: none;
+  border: none;
+  color: var(--nj-text-dim);
+  font-size: 0.82em;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline dotted rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.nj-hud-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nj-hud-bottom {
+  position: absolute;
+  left: calc(12px + var(--nj-safe-l));
+  right: calc(12px + var(--nj-safe-r));
+  bottom: calc(12px + var(--nj-safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nj-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  background: var(--nj-bg);
+  border: 1px solid var(--nj-line);
+  font-weight: 600;
+}
+
+.nj-inspect-btn {
+  min-height: 48px;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  border: 1px solid var(--nj-accent);
+  background: rgba(232, 201, 138, 0.92);
+  color: var(--nj-accent-ink) !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nj-caption {
+  display: block;
+  max-width: min(800px, 100%);
+  padding: 0.75em 1.05em;
+  border-radius: var(--nj-radius);
+  border: 1px solid var(--nj-line);
+  background: rgba(6, 9, 20, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: start;
+  cursor: pointer;
+  font-size: calc(1.125em);
+  line-height: 1.5;
+}
+
+.nj-caption.is-new {
+  animation: nj-fade-up 0.5s ease-out;
+}
+
+.nj-caption .nj-badge {
+  margin-inline-end: 0.6em;
+}
+
+.nj-caption-text.is-quote {
+  font-family: var(--nj-serif);
+  font-style: italic;
+}
+
+.nj-caption-refs {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.8em;
+  color: var(--nj-accent);
+}
+
+.nj-caption-refs:empty {
+  display: none;
+}
+
+.nj-transport,
+.nj-freebar {
+  display: none;
+}
+
+.nj-app[data-mode='guided'] .nj-transport {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(640px, 100%);
+}
+
+.nj-app[data-mode='free'] .nj-freebar {
+  display: flex;
+  gap: 8px;
+}
+
+.nj-transport-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nj-transport-spacer {
+  flex: 1;
+}
+
+.nj-tbtn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--nj-line);
+  background: var(--nj-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.nj-tbtn-play {
+  width: 54px;
+  height: 54px;
+  background: rgba(232, 201, 138, 0.95);
+  color: var(--nj-accent-ink) !important;
+  border-color: var(--nj-accent);
+}
+
+.nj-tbtn-speed {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nj-tbtn-speed.is-fast {
+  color: var(--nj-accent);
+  border-color: var(--nj-accent);
+}
+
+/* Exploring: room for the controls (hint in the middle, zoom and mouse look on the right). */
+.nj-app[data-mode='free'] .nj-hud-bottom {
+  bottom: calc(72px + var(--nj-safe-b));
+  left: calc(200px + var(--nj-safe-l));
+  right: calc(200px + var(--nj-safe-r));
+}
+
+/* Touch: the joystick stands on the left, the zoom buttons on the right. */
+.nj-touch[data-mode='free'] .nj-hud-bottom {
+  bottom: calc(16px + var(--nj-safe-b));
+  left: calc(152px + var(--nj-safe-l));
+  right: calc(74px + var(--nj-safe-r));
+}
+
+/* A phone held sideways has "Walk faster" beside the joystick. */
+@media (max-height: 420px) {
+  .nj-touch[data-mode='free'] .nj-hud-bottom {
+    left: calc(276px + var(--nj-safe-l));
+  }
+}
+
+.nj-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + var(--nj-safe-t));
+  transform: translate(-50%, -8px);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  background: rgba(6, 9, 20, 0.88);
+  border: 1px solid var(--nj-line);
+  font-size: 0.92em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.nj-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----------------------------------------------------------------- dialogs */
+
+.nj-dialogs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.nj-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--nj-safe-t)) calc(16px + var(--nj-safe-r)) calc(16px + var(--nj-safe-b)) calc(16px + var(--nj-safe-l));
+  background: rgba(2, 4, 10, 0.55);
+  pointer-events: auto;
+  animation: nj-fade 0.2s ease-out;
+}
+
+.nj-backdrop.is-behind {
+  visibility: hidden;
+}
+
+.nj-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--nj-line);
+  background: var(--nj-bg-solid);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: nj-fade-up 0.25s ease-out;
+}
+
+.nj-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 10px 22px;
+  border-bottom: 1px solid var(--nj-line);
+}
+
+.nj-dialog-head h2 {
+  margin: 0;
+  font-family: var(--nj-serif);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.nj-dialog-close {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.nj-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 16px 22px 22px;
+}
+
+.nj-dialog-body h3 {
+  margin: 1.1em 0 0.45em;
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nj-accent);
+}
+
+.nj-dialog-body section:first-child h3 {
+  margin-top: 0.2em;
+}
+
+.nj-dialog-body p {
+  margin: 0.4em 0;
+}
+
+.nj-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.nj-dialog-pause {
+  width: min(420px, 100%);
+}
+
+.nj-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nj-menu .nj-btn {
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+
+/* Source blocks (captions in panels, info sections, the text-only story). */
+.nj-source {
+  margin: 0 0 14px;
+  padding-block: 10px;
+  padding-inline: 14px 12px;
+  border-inline-start: 3px solid var(--nj-line);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 10px 10px 0;
+}
+
+.nj-source-quran { border-inline-start-color: #2e9c78; }
+.nj-source-summary { border-inline-start-color: #3683b0; }
+.nj-source-hadith { border-inline-start-color: #c08b45; }
+.nj-source-commentary { border-inline-start-color: #8a73c4; }
+.nj-source-history { border-inline-start-color: #a87b97; }
+.nj-source-reconstruction { border-inline-start-color: #7c8592; }
+
+.nj-source-text {
+  margin: 0.45em 0 0;
+}
+
+blockquote.nj-source-text {
+  font-family: var(--nj-serif);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+.nj-source-ref {
+  margin: 0.25em 0 0 !important;
+  font-size: 0.85em;
+  color: var(--nj-accent);
+}
+
+/* Verse reader */
+.nj-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.nj-tab {
+  min-height: 40px;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  border: 1px solid var(--nj-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.nj-tab[aria-selected='true'] {
+  background: var(--nj-accent);
+  border-color: var(--nj-accent);
+  color: var(--nj-accent-ink) !important;
+  font-weight: 700;
+}
+
+.nj-verse-range {
+  margin: 1em 0 0.4em !important;
+  color: var(--nj-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 1em !important;
+  font-family: var(--nj-serif);
+}
+
+.nj-surah-ar {
+  font-family: var(--nj-arabic);
+  color: var(--nj-accent);
+  font-size: 1.15em;
+}
+
+.nj-verse {
+  padding: 10px 12px;
+  margin: 0 -12px;
+  border-radius: 12px;
+}
+
+.nj-verse + .nj-verse {
+  border-top: 1px solid rgba(232, 228, 218, 0.08);
+}
+
+.nj-verse.is-highlight {
+  background: rgba(224, 184, 102, 0.1);
+}
+
+.nj-arabic {
+  margin: 0 0 0.35em !important;
+  font-family: var(--nj-arabic);
+  font-size: 1.65em;
+  line-height: 2.1;
+  text-align: right;
+  direction: rtl;
+}
+
+.nj-ayah-mark {
+  color: var(--nj-accent);
+  font-size: 0.85em;
+}
+
+.nj-translation {
+  margin: 0 !important;
+  color: var(--nj-text-dim);
+}
+
+.nj-verse-num {
+  display: inline-block;
+  min-width: 3.2em;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--nj-accent);
+}
+
+.nj-sources {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nj-line);
+  font-size: 0.82em;
+  color: var(--nj-text-dim);
+}
+
+.nj-sources a,
+.nj-dialog-body a {
+  color: var(--nj-accent);
+}
+
+.nj-notice {
+  white-space: pre-wrap;
+  font-size: 0.78em;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nj-text-dim);
+  overflow-x: auto;
+}
+
+/* Chapters */
+.nj-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nj-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--nj-line);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: start;
+}
+
+.nj-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nj-chapter-item.is-current {
+  border-color: var(--nj-accent);
+  background: rgba(224, 184, 102, 0.08);
+}
+
+.nj-chapter-n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(224, 184, 102, 0.16);
+  color: var(--nj-accent);
+  font-weight: 700;
+}
+
+.nj-chapter-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.nj-chapter-refs-small {
+  font-size: 0.78em;
+  color: var(--nj-accent);
+}
+
+.nj-chapter-current {
+  font-size: 0.75em;
+  color: var(--nj-accent);
+  font-weight: 700;
+}
+
+/* Settings */
+.nj-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.nj-field-label {
+  font-weight: 600;
+}
+
+.nj-field-note {
+  font-size: 0.82em;
+  color: var(--nj-text-dim);
+}
+
+.nj-field select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--nj-line);
+  background: #161d33;
+}
+
+.nj-field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--nj-accent);
+}
+
+.nj-field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.nj-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--nj-accent);
+}
+
+/* Help */
+.nj-moves {
+  margin: 0 0 0.8em;
+  padding-inline-start: 1.2em;
+}
+
+.nj-moves li {
+  margin-block: 0.3em;
+}
+
+.nj-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nj-keys th,
+.nj-keys td {
+  padding: 6px 4px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(232, 228, 218, 0.07);
+}
+
+.nj-keys th {
+  width: 42%;
+  font-weight: 400;
+}
+
+/* Legend */
+.nj-legend {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nj-legend li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9em;
+}
+
+.nj-legend .nj-badge {
+  flex: none;
+  min-width: 9.5em;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- screens */
+
+.nj-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
+  display: none;
+}
+
+.nj-app[data-mode='loading'] .nj-screen,
+.nj-app[data-mode='intro'] .nj-screen,
+.nj-app[data-mode='fallback'] .nj-screen,
+.nj-app[data-mode='complete'] .nj-screen {
+  display: block;
+  pointer-events: auto;
+}
+
+.nj-app[data-mode='loading'] .nj-screen {
+  background: radial-gradient(ellipse at 50% 35%, #17213f 0%, #050812 70%);
+}
+
+.nj-app[data-mode='intro'] .nj-screen,
+.nj-app[data-mode='complete'] .nj-screen {
+  background: linear-gradient(90deg, rgba(4, 7, 16, 0.9) 0%, rgba(4, 7, 16, 0.72) 48%, rgba(4, 7, 16, 0.12) 100%);
+}
+
+.nj-app[data-mode='fallback'] .nj-screen {
+  background: #070b17;
+}
+
+.nj-title {
+  margin: 0 0 0.25em;
+  font-family: var(--nj-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.nj-kicker {
+  margin: 0 0 0.5em;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nj-accent);
+  font-weight: 700;
+}
+
+.nj-lead {
+  margin: 0 0 1.1em;
+  font-size: 1.08em;
+  color: #dcd8cd;
+  max-width: 36em;
+}
+
+.nj-note {
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+  color: var(--nj-text-dim);
+}
+
+.nj-note-dim {
+  color: #8f909c;
+}
+
+.nj-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.nj-loading .nj-title {
+  font-size: clamp(1.8rem, 1.2rem + 2.5vw, 2.6rem);
+}
+
+.nj-loading-label {
+  margin: 0.4em 0 0.8em;
+  color: var(--nj-text-dim);
+}
+
+.nj-loading-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.nj-loading-fill {
+  height: 100%;
+  width: 0;
+  background: var(--nj-accent);
+  transition: width 0.3s ease-out;
+}
+
+.nj-loading-msg {
+  margin-top: 0.7em;
+  font-size: 0.88em;
+  color: #8f909c;
+}
+
+.nj-intro,
+.nj-complete,
+.nj-fallback {
+  box-sizing: border-box;
+  width: min(600px, 100%);
+  padding: calc(40px + var(--nj-safe-t)) calc(20px + var(--nj-safe-r)) calc(40px + var(--nj-safe-b)) calc(max(20px, 6vw) + var(--nj-safe-l));
+  animation: nj-fade-up 0.6s ease-out;
+}
+
+.nj-fallback {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding-left: calc(20px + var(--nj-safe-l));
+}
+
+.nj-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0.4em 0 0.6em;
+}
+
+.nj-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.2em 0 0.6em;
+}
+
+.nj-intro-details {
+  margin: 0.8em 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--nj-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nj-intro-details summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.nj-exit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 1.2em;
+  min-height: 44px;
+  color: var(--nj-text-dim) !important;
+  text-decoration: none;
+}
+
+.nj-exit-link:hover {
+  color: var(--nj-accent) !important;
+}
+
+.nj-story-chapter {
+  margin: 1.4em 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--nj-line);
+}
+
+.nj-story-chapter h3 {
+  margin: 0;
+  font-family: var(--nj-serif);
+  font-size: 1.3em;
+}
+
+.nj-story-chapter .nj-chapter-sub {
+  display: block;
+  margin: 0.1em 0 0.8em;
+}
+
+/* ------------------------------------------------------------ small screens */
+
+@media (max-width: 640px) {
+  .nj-hud-actions .nj-icon-btn:nth-child(3),
+  .nj-hud-actions .nj-icon-btn:nth-child(5) {
+    display: none; /* Sources and settings stay reachable from the pause menu. */
+  }
+
+  .nj-journey-marks {
+    display: none;
+  }
+
+  .nj-journey-ends {
+    font-size: 0.72em;
+  }
+
+  .nj-phrase-en {
+    display: none;
+  }
+
+  .nj-chapter-card {
+    max-width: calc(100vw - 24px - 4 * 52px);
+    min-width: 0;
+  }
+
+  .nj-chapter-sub,
+  .nj-hud .nj-chapter-refs {
+    display: none;
+  }
+
+  .nj-caption {
+    font-size: 1em;
+    padding: 0.6em 0.85em;
+  }
+
+  .nj-explore-btn span {
+    display: none;
+  }
+
+  .nj-backdrop {
+    align-items: flex-end;
+    padding: calc(8px + var(--nj-safe-t)) 0 0 0;
+  }
+
+  .nj-dialog {
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: var(--nj-safe-b);
+  }
+
+  .nj-dialog-body {
+    padding: 14px 16px 18px;
+  }
+
+  .nj-legend li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nj-app[data-mode='intro'] .nj-screen,
+  .nj-app[data-mode='complete'] .nj-screen {
+    background: linear-gradient(180deg, rgba(4, 7, 16, 0.55) 0%, rgba(4, 7, 16, 0.92) 38%);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .nj-chapter-sub,
+  .nj-hud .nj-chapter-refs {
+    display: none;
+  }
+
+  .nj-caption {
+    font-size: 0.95em;
+    max-width: min(640px, 100%);
+  }
+
+  .nj-tbtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nj-tbtn-play {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ----------------------------------------------------------------- motion */
+
+@keyframes nj-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nj-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nj-reduce-motion *,
+.nj-reduce-motion *::before,
+.nj-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nj-ui *,
+  .nj-ui *::before,
+  .nj-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ------------------------------------------------------- night journey parts */
+
+.nj-hud-top .nj-chapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+.nj-phrase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05em;
+  padding: 0.3em 0 0.1em;
+  border: none;
+  border-top: 1px solid var(--nj-line);
+  background: none;
+  cursor: pointer;
+  text-align: start;
+  min-height: 44px;
+}
+
+.nj-phrase-label {
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fd1b7;
+  font-weight: 700;
+}
+
+.nj-phrase-ar {
+  align-self: stretch;
+  font-family: var(--nj-arabic);
+  font-size: 1.45em;
+  line-height: 1.75;
+  color: #f4e7c4;
+  text-align: right;
+}
+
+.nj-phrase-en {
+  font-family: var(--nj-serif);
+  font-style: italic;
+  font-size: 0.92em;
+  color: var(--nj-text-dim);
+}
+
+.nj-caption-ar {
+  display: block;
+  margin: 0.15em 0 0.1em;
+  font-family: var(--nj-arabic);
+  font-size: 1.45em;
+  line-height: 1.8;
+  color: #f4e7c4;
+  text-align: right;
+}
+
+.nj-tbtn-play {
+  width: auto;
+  min-width: 54px;
+  padding: 0 0.6em;
+  border-radius: 27px;
+  gap: 0.4em;
+}
+
+.nj-play-label:empty {
+  display: none;
+}
+
+.nj-play-label {
+  font-weight: 700;
+  padding-inline-end: 0.3em;
+}
+
+.nj-tbtn-play.is-continue {
+  box-shadow: 0 0 0 3px rgba(232, 201, 138, 0.25);
+}
+
+/* The journey bar */
+.nj-journey {
+  display: none;
+  width: min(720px, 100%);
+  padding: 0.35em 0.8em 0.45em;
+  border-radius: var(--nj-radius);
+  border: 1px solid var(--nj-line);
+  background: var(--nj-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.nj-app[data-mode='guided'] .nj-journey,
+.nj-app[data-mode='free'] .nj-journey {
+  display: block;
+}
+
+.nj-journey-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.75em;
+  color: var(--nj-text-dim);
+}
+
+.nj-journey-end {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nj-journey-current {
+  flex: 1;
+  text-align: center;
+  color: var(--nj-accent);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nj-scrub {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 28px;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 6px;
+}
+
+.nj-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nj-seg-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+  transition: height 0.15s, background-color 0.15s;
+}
+
+.nj-seg.is-over .nj-seg-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.nj-seg-fill {
+  position: relative;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--nj-accent);
+  transition: width 0.25s linear;
+}
+
+.nj-seg.is-current .nj-seg-fill::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff4dc;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.nj-scrub-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 0.25em 0.8em;
+  border-radius: 8px;
+  border: 1px solid var(--nj-line);
+  background: var(--nj-bg-solid);
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nj-place-jerusalem .nj-seg-fill {
+  background: #b9d6c0;
+}
+
+.nj-journey-marks {
+  display: flex;
+  gap: 4px;
+}
+
+.nj-journey-node {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0 2px 2px;
+  border: none;
+  background: none;
+  color: var(--nj-text-dim);
+  font: inherit;
+  font-size: 0.7em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.nj-journey-node:hover {
+  color: var(--nj-text);
+}
+
+.nj-journey-node.is-current {
+  color: var(--nj-accent);
+  font-weight: 700;
+}
+
+/* The chapter's name as it begins. */
+.nj-title-card {
+  position: absolute;
+  inset-inline: 24px;
+  top: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+.nj-title-num {
+  color: #f0cd84;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nj-title-name {
+  font-family: var(--nj-serif);
+  font-size: clamp(2.1em, 5.2vw, 3.9em);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nj-title-sub {
+  font-size: 1.15em;
+  color: #f1ece2;
+}
+
+.nj-hud.has-title .nj-title-card {
+  animation: nj-title 4.6s 0.35s ease-in-out both;
+}
+
+/* The small chapter card arrives when the large title leaves. */
+.nj-hud.has-title .nj-chapter-card {
+  animation: nj-fade 0.6s 4.3s ease-out both;
+}
+
+/* Nobody is touching anything: leave the picture and the captions. */
+.nj-hud-top,
+.nj-transport-row,
+.nj-scrub {
+  transition: opacity 0.5s;
+}
+
+.nj-idle[data-mode='guided'] .nj-hud-top,
+.nj-idle[data-mode='guided'] .nj-transport-row {
+  opacity: 0;
+}
+
+.nj-idle[data-mode='guided'] .nj-hud-top *,
+.nj-idle[data-mode='guided'] .nj-transport * {
+  pointer-events: none;
+}
+
+.nj-idle[data-mode='guided'] .nj-scrub {
+  opacity: 0.6;
+}
+
+.nj-idle[data-mode='guided'] .nj-canvas {
+  cursor: none;
+}
+
+.nj-touch[data-mode='free'] .nj-journey {
+  width: min(560px, 100%);
+}
+
+/* Verse card (intro, completion, fallback) */
+.nj-verse-card {
+  margin: 0.4em 0 1em;
+  padding: 0.8em 1em 0.9em;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 201, 138, 0.28);
+  background: rgba(10, 16, 34, 0.72);
+}
+
+.nj-verse-card-title {
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: var(--nj-text-dim);
+  margin-bottom: 0.3em;
+}
+
+.nj-verse-card .nj-arabic {
+  font-size: 1.55em;
+  color: #f7ecd0;
+}
+
+.nj-verse-en {
+  margin: 0.2em 0 0;
+  font-family: var(--nj-serif);
+  font-style: italic;
+  font-size: 1.02em;
+  line-height: 1.5;
+  color: #e7e2d6;
+}
+
+.nj-verse-cite {
+  margin: 0.35em 0 0;
+  font-size: 0.8em;
+  color: var(--nj-accent);
+}
+
+.nj-title-ar,
+.nj-title-ar-inline {
+  font-family: var(--nj-arabic);
+  color: var(--nj-accent);
+}
+
+.nj-title-ar {
+  margin: 0;
+  font-size: 2.2em;
+  line-height: 1.6;
+}
+
+.nj-title-ar-inline {
+  font-size: 0.7em;
+  font-weight: 400;
+}
+
+/* Verse panel */
+.nj-dialog-verse {
+  width: min(760px, 100%);
+}
+
+.nj-basmala {
+  margin: 0.2em 0 0 !important;
+  font-family: var(--nj-arabic);
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--nj-accent);
+}
+
+.nj-center {
+  text-align: center;
+}
+
+.nj-ar-phrase.is-current {
+  color: #ffe9b8;
+  background: rgba(232, 201, 138, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px rgba(232, 201, 138, 0.14);
+}
+
+.nj-phrases {
+  list-style: none;
+  margin: 0.5em 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nj-phrase-row {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--nj-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nj-phrase-row.is-current {
+  border-color: var(--nj-accent);
+  background: rgba(232, 201, 138, 0.07);
+}
+
+.nj-phrase-row-ar {
+  margin: 0 !important;
+  font-size: 1.5em !important;
+}
+
+.nj-phrase-row-en {
+  margin: 0 !important;
+  font-family: var(--nj-serif);
+  font-style: italic;
+}
+
+.nj-sources-foot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nj-line);
+  font-size: 0.82em;
+  color: var(--nj-text-dim);
+}
+
+.nj-sources-foot a {
+  color: var(--nj-accent);
+}
+
+.nj-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 36px;
+  color: var(--nj-accent) !important;
+  word-break: break-all;
+}
+
+/* Source blocks with Arabic, and source lists */
+.nj-source-ar {
+  margin: 0.4em 0 0 !important;
+  font-family: var(--nj-arabic);
+  font-size: 1.45em;
+  line-height: 1.85;
+  text-align: right;
+  color: #f4e7c4;
+}
+
+.nj-source-list {
+  list-style: none;
+  margin: 0.4em 0 1em;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nj-source-list li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(232, 228, 218, 0.08);
+}
+
+.nj-source-cite {
+  margin: 0 !important;
+  font-weight: 700;
+}
+
+.nj-source-detail {
+  margin: 0.2em 0 0.1em !important;
+  font-size: 0.9em;
+  color: var(--nj-text-dim);
+}
+
+.nj-dialog-sources {
+  width: min(720px, 100%);
+}
+
+.nj-chapter-ar {
+  font-family: var(--nj-arabic);
+  font-size: 1.15em;
+  line-height: 1.7;
+  color: #f4e7c4;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .nj-phrase-ar {
+    font-size: 1.2em;
+  }
+
+  .nj-caption-ar {
+    font-size: 1.25em;
+  }
+
+  .nj-journey {
+    padding: 0.25em 0.6em 0.3em;
+  }
+
+  .nj-journey-marks {
+    display: none;
+  }
+
+  .nj-verse-card .nj-arabic {
+    font-size: 1.35em;
+  }
+
+  .nj-transport-row {
+    gap: 6px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .nj-journey-marks,
+  .nj-journey-ends,
+  .nj-phrase-en {
+    display: none;
+  }
+
+  .nj-phrase-ar {
+    font-size: 1.1em;
+    line-height: 1.5;
+  }
+
+  .nj-caption-ar {
+    font-size: 1.1em;
+    line-height: 1.5;
+  }
+}
+
+/* Phones exploring: the journey bar sits beside the joystick. */
+@media (max-width: 640px) {
+  .nj-touch[data-mode='free'] .nj-journey-ends {
+    display: none;
+  }
+
+  .nj-tabs {
+    flex-wrap: wrap;
+  }
+
+  .nj-tab {
+    font-size: 0.9em;
+    padding: 0.3em 0.75em;
+  }
+}
+
+/* ------------------------------------------------- Kurdish & Arabic (right to left) */
+
+[dir='rtl'] .nj-app,
+[dir='rtl'] .nj-ui {
+  --nj-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --nj-serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+[dir='rtl'] .nj-badge,
+[dir='rtl'] .nj-kicker,
+[dir='rtl'] .nj-title,
+[dir='rtl'] .nj-chapter-num,
+[dir='rtl'] .nj-phrase-label,
+[dir='rtl'] .nj-verse-range,
+[dir='rtl'] .nj-journey-end,
+[dir='rtl'] .nj-loading-label {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Arabic script has no italic; keep quotations upright. */
+[dir='rtl'] .nj-ui em,
+[dir='rtl'] .nj-caption-text.is-quote,
+[dir='rtl'] .nj-source-text,
+[dir='rtl'] .nj-translation,
+[dir='rtl'] .nj-verse-en,
+[dir='rtl'] .nj-phrase-en,
+[dir='rtl'] .nj-phrase-row-en,
+[dir='rtl'] .nj-chapter-sub,
+[dir='rtl'] .nj-verse-cite {
+  font-style: normal;
+}
+
+/* Arabic mode quotes the Quran itself: use the Quran font for those excerpts. */
+[lang='ar'] .nj-caption-text.is-quote,
+[lang='ar'] blockquote.nj-source-text {
+  font-family: var(--nj-arabic);
+  line-height: 2;
+}
+
+[dir='rtl'] .nj-source {
+  border-radius: 10px 0 0 10px;
+}
+
+[dir='rtl'] .nj-verse-num {
+  min-width: 2.2em;
+}
+
+/* Previous / next chevrons point along the reading direction. */
+[dir='rtl'] .nj-tbtn-dir svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .nj-notice {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+/* Keyboard keys stay in Latin letters, written left to right. */
+[dir='rtl'] .nj-keys kbd,
+[dir='rtl'] .nj-prompt kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.nj-tafsir-label {
+  color: var(--nj-accent, #e8c98a);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.nj-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.nj-dialog .nj-lang {
+  margin: 4px 0;
+}
+
+.nj-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+  padding: 0.35em 0.9em;
+  font-size: 0.9em;
+}
+
+.nj-lang-btn[lang='ckb'],
+.nj-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.nj-lang-btn.is-active {
+  border-color: var(--nj-accent, #e8c98a);
+  color: var(--nj-accent, #e8c98a);
+}
+
+/* The intro scrim darkens the side the text starts from. */
+@media (min-width: 641px) {
+  [dir='rtl'] .nj-app[data-mode='intro'] .nj-screen,
+  [dir='rtl'] .nj-app[data-mode='complete'] .nj-screen {
+    background: linear-gradient(270deg, rgba(4, 7, 16, 0.9) 0%, rgba(4, 7, 16, 0.72) 48%, rgba(4, 7, 16, 0.12) 100%);
+  }
+}
+
+@keyframes nj-title {
+  0% { opacity: 0; transform: translateY(14px); }
+  18% { opacity: 1; transform: none; }
+  78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* Names in the landscape ---------------------------------------------------- */
+
+.nj-names {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nj-ui .nj-name {
+  --tint: #e9dfc8;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 8px 13px;
+  border: 0;
+  background: none;
+  color: #f6f1e4;
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-shadow: 0 0 3px rgba(4, 7, 16, 0.95), 0 0 9px rgba(4, 7, 16, 0.85), 0 1px 1px rgba(4, 7, 16, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.45s ease;
+  will-change: transform;
+}
+
+.nj-ui .nj-name.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nj-name::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 0 1.5px rgba(4, 7, 16, 0.75), 0 0 8px rgba(4, 7, 16, 0.8);
+}
+
+.nj-ui .nj-name:hover span,
+.nj-ui .nj-name:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The colours of the map: mountains, passes, valleys, houses, markets. */
+.nj-name-mountain { --tint: #f0b45a; }
+.nj-name-pass { --tint: #c69af5; }
+.nj-name-valley { --tint: #79c58a; }
+.nj-name-house { --tint: #dcd8cf; }
+.nj-name-market { --tint: #8aa6ff; }
+.nj-name-sacred { --tint: #ffe9b0; }
+.nj-ui .nj-name-sea { --tint: #7fc4ea; color: #cfe8f7; font-style: italic; letter-spacing: 0.04em; }
+.nj-ui .nj-name-sea::after { display: none; }
+.nj-name-lava, .nj-name-desert { --tint: #d59a72; }
+.nj-ui .nj-name-lava, .nj-ui .nj-name-desert { color: #ecd9c6; font-weight: 500; }
+[dir='rtl'] .nj-name-sea { font-style: normal; letter-spacing: 0; }
+
+.nj-app[data-reduced-motion='on'] .nj-name { transition: none; }
+
+/* The list of places -------------------------------------------------------- */
+
+.nj-place-group {
+  border-top: 1px solid var(--nj-line);
+}
+
+.nj-place-group > summary {
+  padding: 13px 2px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nj-place-count {
+  margin-inline-start: 4px;
+  color: var(--nj-text-dim);
+  font-weight: 400;
+}
+
+.nj-place-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.nj-ui .nj-place-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 7px 11px;
+  border: 1px solid var(--nj-line);
+  border-radius: 10px;
+  background: var(--nj-bg-raise);
+  text-align: start;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.nj-ui .nj-place-item:hover {
+  border-color: var(--nj-accent);
+}
+
+.nj-place-n {
+  flex: none;
+  min-width: 1.7em;
+  color: var(--nj-accent);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

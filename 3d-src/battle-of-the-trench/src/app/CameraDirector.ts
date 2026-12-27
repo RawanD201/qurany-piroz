@@ -1,0 +1,134 @@
+/**
+ * Guided-mode camera: follows each chapter's camera keys (world space), blends
+ * smoothly from wherever the camera currently is, and never dips below the
+ * ground (including the trench as dug so far). The horizon always stays level.
+ */
+import { MathUtils, Quaternion, Vector3, type PerspectiveCamera } from 'three';
+import type { CameraKey } from '../core/types';
+import { clamp01, easeInOutSine, lerp } from '../core/math';
+import { worldNoise } from '../core/noise';
+
+const DEFAULT_FOV = 55;
+
+function catmullRom(p0: number, p1: number, p2: number, p3: number, t: number): number {
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+}
+
+export class CameraDirector {
+  private keys: readonly CameraKey[] = [];
+  private readonly pts: Vector3[] = [];
+  private readonly looks: Vector3[] = [];
+  private readonly tmpPos = new Vector3();
+  private readonly tmpLook = new Vector3();
+  private readonly blendPos = new Vector3();
+  private readonly blendQuat = new Quaternion();
+  private readonly targetQuat = new Quaternion();
+  private blendFov = DEFAULT_FOV;
+  private blendElapsed = 0;
+  private blendDuration = 0;
+
+  constructor(private readonly camera: PerspectiveCamera, private readonly ground: (x: number, z: number) => number) {}
+
+  setKeys(keys: readonly CameraKey[]): void {
+    this.keys = [...keys].sort((a, b) => a.t - b.t);
+    while (this.pts.length < this.keys.length) {
+      this.pts.push(new Vector3());
+      this.looks.push(new Vector3());
+    }
+  }
+
+  /** Start blending from the camera's current pose into the path over `seconds`. */
+  blendFromCurrent(seconds: number): void {
+    this.blendPos.copy(this.camera.position);
+    this.blendQuat.copy(this.camera.quaternion);
+    this.blendFov = this.camera.fov;
+    this.blendElapsed = 0;
+    this.blendDuration = seconds;
+  }
+
+  /** Position the camera for normalised chapter time u. */
+  update(u: number, time: number, dt: number, reducedMotion: boolean): void {
+    const keys = this.keys;
+    if (keys.length === 0) return;
+    const n = keys.length;
+    // Looks are interpolated as unit view directions, which keeps motion smooth
+    // even when neighbouring targets are at very different distances.
+    for (let i = 0; i < n; i++) {
+      const k = keys[i];
+      const p = this.pts[i].set(k.pos[0], k.pos[1], k.pos[2]);
+      this.looks[i].set(k.look[0], k.look[1], k.look[2]).sub(p).normalize();
+    }
+
+    const x = lerp(clamp01(u), easeInOutSine(u), 0.5);
+    let i = 0;
+    while (i < n - 2 && x > keys[i + 1].t) i++;
+    let fov = keys[0].fov ?? DEFAULT_FOV;
+    if (n === 1 || x <= keys[0].t) {
+      this.tmpPos.copy(this.pts[0]);
+      this.tmpLook.copy(this.looks[0]);
+    } else if (x >= keys[n - 1].t) {
+      this.tmpPos.copy(this.pts[n - 1]);
+      this.tmpLook.copy(this.looks[n - 1]);
+      fov = keys[n - 1].fov ?? DEFAULT_FOV;
+    } else {
+      const span = keys[i + 1].t - keys[i].t;
+      const s = span > 0 ? (x - keys[i].t) / span : 1;
+      const a = Math.max(0, i - 1);
+      const b = i;
+      const c = i + 1;
+      const d = Math.min(n - 1, i + 2);
+      const P = this.pts;
+      const L = this.looks;
+      this.tmpPos.set(
+        catmullRom(P[a].x, P[b].x, P[c].x, P[d].x, s),
+        catmullRom(P[a].y, P[b].y, P[c].y, P[d].y, s),
+        catmullRom(P[a].z, P[b].z, P[c].z, P[d].z, s),
+      );
+      this.tmpLook.set(
+        catmullRom(L[a].x, L[b].x, L[c].x, L[d].x, s),
+        catmullRom(L[a].y, L[b].y, L[c].y, L[d].y, s),
+        catmullRom(L[a].z, L[b].z, L[c].z, L[d].z, s),
+      );
+      fov = lerp(keys[b].fov ?? DEFAULT_FOV, keys[c].fov ?? DEFAULT_FOV, easeInOutSine(s));
+    }
+    this.tmpLook.normalize().multiplyScalar(20).add(this.tmpPos);
+
+    // Subtle handheld drift (disabled for reduced motion).
+    if (!reducedMotion) {
+      const amp = 0.1;
+      this.tmpPos.x += worldNoise.noise(time * 0.13, 3.1) * amp;
+      this.tmpPos.y += worldNoise.noise(time * 0.11, 7.7) * amp * 0.6;
+      this.tmpLook.x += worldNoise.noise(time * 0.07, 1.3) * amp * 1.2;
+      this.tmpLook.y += worldNoise.noise(time * 0.09, 5.9) * amp * 0.6;
+    }
+    this.keepClear(this.tmpPos);
+
+    const cam = this.camera;
+    cam.position.copy(this.tmpPos);
+    cam.up.set(0, 1, 0);
+    cam.lookAt(this.tmpLook);
+
+    if (this.blendDuration > 0) {
+      this.blendElapsed += dt;
+      const t = easeInOutSine(this.blendElapsed / this.blendDuration);
+      this.targetQuat.copy(cam.quaternion);
+      cam.position.lerpVectors(this.blendPos, this.tmpPos, t);
+      cam.quaternion.slerpQuaternions(this.blendQuat, this.targetQuat, t);
+      fov = lerp(this.blendFov, fov, t);
+      if (this.blendElapsed >= this.blendDuration) this.blendDuration = 0;
+    }
+
+    if (Math.abs(cam.fov - fov) > 0.01) {
+      cam.fov = MathUtils.clamp(fov, 25, 80);
+      cam.updateProjectionMatrix();
+    }
+  }
+
+  /** Keep the camera above the ground. */
+  private keepClear(p: Vector3): void {
+    const floor = this.ground(p.x, p.z) + 1.3;
+    if (p.y < floor) p.y = floor;
+  }
+}

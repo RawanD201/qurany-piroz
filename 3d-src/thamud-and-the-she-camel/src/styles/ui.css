@@ -1,0 +1,1255 @@
+/*
+ * Interface styles (HUD, dialogs, screens). Restrained and unobtrusive so the
+ * environment stays the focus. Text scales with --th-text-scale (settings).
+ */
+
+.th-app {
+  --th-text-scale: 1;
+  --th-bg: rgba(18, 13, 9, 0.78);
+  --th-bg-solid: #1a140f;
+  --th-bg-raise: rgba(255, 255, 255, 0.06);
+  --th-line: rgba(232, 228, 218, 0.16);
+  --th-text: #ece7dc;
+  --th-text-dim: #b9b2a4;
+  --th-accent: #e3b46e;
+  --th-accent-ink: #1b1408;
+  --th-radius: 14px;
+  --th-gap: 16px;
+  --th-safe-t: env(safe-area-inset-top, 0px);
+  --th-safe-r: env(safe-area-inset-right, 0px);
+  --th-safe-b: env(safe-area-inset-bottom, 0px);
+  --th-safe-l: env(safe-area-inset-left, 0px);
+  --th-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --th-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --th-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  font-family: var(--th-sans);
+  color: var(--th-text);
+}
+
+.th-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: calc(16px * var(--th-text-scale));
+  line-height: 1.5;
+}
+
+.th-ui button,
+.th-ui a,
+.th-ui input,
+.th-ui select,
+.th-ui details,
+.th-ui summary {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+}
+
+.th-ui button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.th-ui :focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 2px;
+}
+
+.th-ui [hidden] {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--th-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--th-bg-raise);
+  font-family: var(--th-sans);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--th-line);
+  background: var(--th-bg-raise);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.th-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.th-btn-primary {
+  background: var(--th-accent);
+  border-color: var(--th-accent);
+  color: var(--th-accent-ink) !important;
+}
+
+.th-btn-primary:hover {
+  background: #ecc778;
+}
+
+.th-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.th-btn-ghost {
+  background: rgba(10, 13, 18, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.th-btn-big {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  border-radius: 16px;
+  padding: 0.75em 1.2em;
+  text-align: start;
+}
+
+.th-btn-hint {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.th-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--th-line);
+  background: var(--th-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.th-icon-btn:hover {
+  background: rgba(30, 36, 46, 0.9);
+}
+
+.th-text-btn {
+  background: none;
+  border: none;
+  padding: 0.4em 0.2em;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--th-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.th-text-btn:hover {
+  color: var(--th-accent);
+}
+
+/* ------------------------------------------------------------------- badges */
+
+.th-badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  vertical-align: 0.12em;
+}
+
+.th-badge-quran { background: #1d6b52; }
+.th-badge-summary { background: #22597a; }
+.th-badge-interpretation { background: #594784; }
+.th-badge-reconstruction { background: #4d5561; }
+
+/* ---------------------------------------------------------------------- HUD */
+
+.th-hud {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.th-app[data-mode='guided'] .th-hud,
+.th-app[data-mode='free'] .th-hud {
+  display: block;
+}
+
+.th-hud-top {
+  position: absolute;
+  top: calc(12px + var(--th-safe-t));
+  left: calc(12px + var(--th-safe-l));
+  right: calc(12px + var(--th-safe-r));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.th-chapter-card {
+  max-width: min(440px, 60vw);
+  padding: 0.55em 0.85em 0.6em;
+  border-radius: var(--th-radius);
+  background: var(--th-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--th-line);
+  pointer-events: auto;
+}
+
+.th-chapter-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.th-chapter-num {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+.th-chapter-title {
+  font-family: var(--th-serif);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.th-chapter-sub {
+  font-size: 0.85em;
+  color: var(--th-text-dim);
+}
+
+.th-chapter-refs {
+  margin-top: 0.3em;
+  padding: 0.15em 0;
+  min-height: 32px;
+  background: none;
+  border: none;
+  color: var(--th-text-dim);
+  font-size: 0.82em;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline dotted rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.th-hud-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.th-hud-bottom {
+  position: absolute;
+  left: calc(12px + var(--th-safe-l));
+  right: calc(12px + var(--th-safe-r));
+  bottom: calc(12px + var(--th-safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.th-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  background: var(--th-bg);
+  border: 1px solid var(--th-line);
+  font-weight: 600;
+}
+
+.th-inspect-btn {
+  min-height: 48px;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  border: 1px solid var(--th-accent);
+  background: rgba(224, 184, 102, 0.92);
+  color: var(--th-accent-ink) !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.th-caption {
+  display: block;
+  max-width: min(800px, 100%);
+  padding: 0.75em 1.05em;
+  border-radius: var(--th-radius);
+  border: 1px solid var(--th-line);
+  background: rgba(8, 10, 14, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: start;
+  cursor: pointer;
+  font-size: calc(1.125em);
+  line-height: 1.5;
+}
+
+.th-caption.is-new {
+  animation: th-fade-up 0.5s ease-out;
+}
+
+.th-caption .th-badge {
+  margin-inline-end: 0.6em;
+}
+
+.th-caption-text.is-quote {
+  font-family: var(--th-serif);
+  font-style: italic;
+}
+
+.th-caption-refs {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.8em;
+  color: var(--th-accent);
+}
+
+.th-caption-refs:empty {
+  display: none;
+}
+
+.th-transport,
+.th-freebar {
+  display: none;
+}
+
+.th-app[data-mode='guided'] .th-transport {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(640px, 100%);
+}
+
+.th-app[data-mode='free'] .th-freebar {
+  display: flex;
+  gap: 8px;
+}
+
+.th-transport-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.th-transport-spacer {
+  flex: 1;
+}
+
+.th-tbtn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--th-line);
+  background: var(--th-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.th-tbtn-play {
+  width: 54px;
+  height: 54px;
+  background: rgba(224, 184, 102, 0.95);
+  color: var(--th-accent-ink) !important;
+  border-color: var(--th-accent);
+}
+
+.th-tbtn-speed {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.th-tbtn-speed.is-fast {
+  color: var(--th-accent);
+  border-color: var(--th-accent);
+}
+
+.th-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.th-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--th-accent);
+  transition: width 0.25s linear;
+}
+
+/* Exploring: room for the controls (hint in the middle, zoom and mouse look on the right). */
+.th-app[data-mode='free'] .th-hud-bottom {
+  bottom: calc(72px + var(--th-safe-b));
+  left: calc(200px + var(--th-safe-l));
+  right: calc(200px + var(--th-safe-r));
+}
+
+/* Touch: the joystick stands on the left, the zoom buttons on the right. */
+.th-touch[data-mode='free'] .th-hud-bottom {
+  bottom: calc(16px + var(--th-safe-b));
+  left: calc(152px + var(--th-safe-l));
+  right: calc(74px + var(--th-safe-r));
+}
+
+/* A phone held sideways has "Walk faster" beside the joystick. */
+@media (max-height: 420px) {
+  .th-touch[data-mode='free'] .th-hud-bottom {
+    left: calc(276px + var(--th-safe-l));
+  }
+}
+
+.th-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + var(--th-safe-t));
+  transform: translate(-50%, -8px);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.85);
+  border: 1px solid var(--th-line);
+  font-size: 0.92em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.th-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----------------------------------------------------------------- dialogs */
+
+.th-dialogs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.th-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--th-safe-t)) calc(16px + var(--th-safe-r)) calc(16px + var(--th-safe-b)) calc(16px + var(--th-safe-l));
+  background: rgba(4, 6, 9, 0.5);
+  pointer-events: auto;
+  animation: th-fade 0.2s ease-out;
+}
+
+.th-backdrop.is-behind {
+  visibility: hidden;
+}
+
+.th-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--th-line);
+  background: var(--th-bg-solid);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: th-fade-up 0.25s ease-out;
+}
+
+.th-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 10px 22px;
+  border-bottom: 1px solid var(--th-line);
+}
+
+.th-dialog-head h2 {
+  margin: 0;
+  font-family: var(--th-serif);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.th-dialog-close {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.th-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 16px 22px 22px;
+}
+
+.th-dialog-body h3 {
+  margin: 1.1em 0 0.45em;
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--th-accent);
+}
+
+.th-dialog-body section:first-child h3 {
+  margin-top: 0.2em;
+}
+
+.th-dialog-body p {
+  margin: 0.4em 0;
+}
+
+.th-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.th-dialog-pause {
+  width: min(420px, 100%);
+}
+
+.th-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.th-menu .th-btn {
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+
+/* Source blocks (captions in panels, info sections, the text-only story). */
+.th-source {
+  margin: 0 0 14px;
+  padding: 10px 12px 10px 14px;
+  border-inline-start: 3px solid var(--th-line);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 10px 10px 0;
+}
+
+.th-source-quran { border-inline-start-color: #2e9c78; }
+.th-source-summary { border-inline-start-color: #3683b0; }
+.th-source-interpretation { border-inline-start-color: #8a73c4; }
+.th-source-reconstruction { border-inline-start-color: #7c8592; }
+
+.th-source-text {
+  margin: 0.45em 0 0;
+}
+
+blockquote.th-source-text {
+  font-family: var(--th-serif);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+.th-source-ref {
+  margin: 0.25em 0 0 !important;
+  font-size: 0.85em;
+  color: var(--th-accent);
+}
+
+/* Verse reader */
+.th-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.th-tab {
+  min-height: 40px;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  border: 1px solid var(--th-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.th-tab[aria-selected='true'] {
+  background: var(--th-accent);
+  border-color: var(--th-accent);
+  color: var(--th-accent-ink) !important;
+  font-weight: 700;
+}
+
+.th-verse-range {
+  margin: 1em 0 0.4em !important;
+  color: var(--th-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 1em !important;
+  font-family: var(--th-serif);
+}
+
+.th-surah-ar {
+  font-family: var(--th-arabic);
+  color: var(--th-accent);
+  font-size: 1.15em;
+}
+
+.th-verse {
+  padding: 10px 12px;
+  margin: 0 -12px;
+  border-radius: 12px;
+}
+
+.th-verse + .th-verse {
+  border-top: 1px solid rgba(232, 228, 218, 0.08);
+}
+
+.th-verse.is-highlight {
+  background: rgba(224, 184, 102, 0.1);
+}
+
+.th-arabic {
+  margin: 0 0 0.35em !important;
+  font-family: var(--th-arabic);
+  font-size: 1.65em;
+  line-height: 2.1;
+  text-align: right;
+  direction: rtl;
+}
+
+.th-ayah-mark {
+  color: var(--th-accent);
+  font-size: 0.85em;
+}
+
+.th-translation {
+  margin: 0 !important;
+  color: var(--th-text-dim);
+}
+
+.th-verse-num {
+  display: inline-block;
+  min-width: 3.2em;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--th-accent);
+}
+
+.th-sources {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--th-line);
+  font-size: 0.82em;
+  color: var(--th-text-dim);
+}
+
+.th-sources a,
+.th-dialog-body a {
+  color: var(--th-accent);
+}
+
+.th-notice {
+  white-space: pre-wrap;
+  font-size: 0.78em;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--th-text-dim);
+  overflow-x: auto;
+}
+
+/* Chapters */
+.th-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.th-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--th-line);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: start;
+}
+
+.th-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.th-chapter-item.is-current {
+  border-color: var(--th-accent);
+  background: rgba(224, 184, 102, 0.08);
+}
+
+.th-chapter-n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(224, 184, 102, 0.16);
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+.th-chapter-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.th-chapter-refs-small {
+  font-size: 0.78em;
+  color: var(--th-accent);
+}
+
+.th-chapter-current {
+  font-size: 0.75em;
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+/* Settings */
+.th-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.th-field-label {
+  font-weight: 600;
+}
+
+.th-field-note {
+  font-size: 0.82em;
+  color: var(--th-text-dim);
+}
+
+.th-field select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--th-line);
+  background: #1a2029;
+}
+
+.th-field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--th-accent);
+}
+
+.th-field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.th-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--th-accent);
+}
+
+/* Help */
+.th-moves {
+  margin: 0 0 0.8em;
+  padding-inline-start: 1.2em;
+}
+
+.th-moves li {
+  margin-block: 0.3em;
+}
+
+.th-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th-keys th,
+.th-keys td {
+  padding: 6px 4px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(232, 228, 218, 0.07);
+}
+
+.th-keys th {
+  width: 42%;
+  font-weight: 400;
+}
+
+/* Legend */
+.th-legend {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.th-legend li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9em;
+}
+
+.th-legend .th-badge {
+  flex: none;
+  min-width: 9.5em;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- screens */
+
+.th-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
+  display: none;
+}
+
+.th-app[data-mode='loading'] .th-screen,
+.th-app[data-mode='intro'] .th-screen,
+.th-app[data-mode='fallback'] .th-screen,
+.th-app[data-mode='complete'] .th-screen {
+  display: block;
+  pointer-events: auto;
+}
+
+.th-app[data-mode='loading'] .th-screen {
+  background: radial-gradient(ellipse at 50% 40%, #2a1e15 0%, #0d0907 70%);
+}
+
+.th-app[data-mode='intro'] .th-screen,
+.th-app[data-mode='complete'] .th-screen {
+  background: linear-gradient(90deg, rgba(12, 8, 5, 0.88) 0%, rgba(12, 8, 5, 0.7) 45%, rgba(12, 8, 5, 0.15) 100%);
+}
+
+.th-app[data-mode='fallback'] .th-screen {
+  background: #15100c;
+}
+
+.th-title {
+  margin: 0 0 0.25em;
+  font-family: var(--th-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.th-kicker {
+  margin: 0 0 0.5em;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--th-accent);
+  font-weight: 700;
+}
+
+.th-lead {
+  margin: 0 0 1.1em;
+  font-size: 1.08em;
+  color: #ddd6c8;
+  max-width: 36em;
+}
+
+.th-note {
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+  color: var(--th-text-dim);
+}
+
+.th-note-dim {
+  color: #968f82;
+}
+
+.th-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.th-loading .th-title {
+  font-size: clamp(1.8rem, 1.2rem + 2.5vw, 2.6rem);
+}
+
+.th-loading-label {
+  margin: 0.4em 0 0.8em;
+  color: var(--th-text-dim);
+}
+
+.th-loading-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.th-loading-fill {
+  height: 100%;
+  width: 0;
+  background: var(--th-accent);
+  transition: width 0.3s ease-out;
+}
+
+.th-loading-msg {
+  margin-top: 0.7em;
+  font-size: 0.88em;
+  color: #968f82;
+}
+
+.th-intro,
+.th-complete,
+.th-fallback {
+  box-sizing: border-box;
+  width: min(600px, 100%);
+  padding: calc(40px + var(--th-safe-t)) calc(20px + var(--th-safe-r)) calc(40px + var(--th-safe-b)) calc(max(20px, 6vw) + var(--th-safe-l));
+  animation: th-fade-up 0.6s ease-out;
+}
+
+.th-fallback {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding-left: calc(20px + var(--th-safe-l));
+}
+
+.th-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0.4em 0 0.6em;
+}
+
+.th-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.2em 0 0.6em;
+}
+
+.th-intro-details {
+  margin: 0.8em 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--th-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.th-intro-details summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.th-exit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 1.2em;
+  min-height: 44px;
+  color: var(--th-text-dim) !important;
+  text-decoration: none;
+}
+
+.th-exit-link:hover {
+  color: var(--th-accent) !important;
+}
+
+.th-story-chapter {
+  margin: 1.4em 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--th-line);
+}
+
+.th-story-chapter h3 {
+  margin: 0;
+  font-family: var(--th-serif);
+  font-size: 1.3em;
+}
+
+.th-story-chapter .th-chapter-sub {
+  display: block;
+  margin: 0.1em 0 0.8em;
+}
+
+/* ------------------------------------------------------------ small screens */
+
+/* Day chip (the shared water, the three days). */
+.th-hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.th-daychip {
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 180, 110, 0.45);
+  background: var(--th-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--th-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.th-dialog-sensitive {
+  width: min(520px, 100%);
+}
+
+@media (max-width: 640px) {
+  .th-hud-actions .th-icon-btn:nth-child(3) {
+    display: none; /* Help stays reachable from the pause menu. */
+  }
+
+  .th-chapter-card {
+    max-width: calc(100vw - 24px - 4 * 52px);
+  }
+
+  .th-chapter-sub,
+  .th-hud .th-chapter-refs {
+    display: none;
+  }
+
+  .th-caption {
+    font-size: 1em;
+    padding: 0.6em 0.85em;
+  }
+
+  .th-explore-btn span {
+    display: none;
+  }
+
+  .th-backdrop {
+    align-items: flex-end;
+    padding: calc(8px + var(--th-safe-t)) 0 0 0;
+  }
+
+  .th-dialog {
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: var(--th-safe-b);
+  }
+
+  .th-dialog-body {
+    padding: 14px 16px 18px;
+  }
+
+  .th-legend li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .th-app[data-mode='intro'] .th-screen,
+  .th-app[data-mode='complete'] .th-screen {
+    background: linear-gradient(180deg, rgba(12, 8, 5, 0.6) 0%, rgba(12, 8, 5, 0.9) 40%);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .th-chapter-sub,
+  .th-hud .th-chapter-refs {
+    display: none;
+  }
+
+  .th-caption {
+    font-size: 0.95em;
+    max-width: min(640px, 100%);
+  }
+
+  .th-tbtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .th-tbtn-play {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ----------------------------------------------------------------- motion */
+
+@keyframes th-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes th-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.th-reduce-motion *,
+.th-reduce-motion *::before,
+.th-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-ui *,
+  .th-ui *::before,
+  .th-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------- Kurdish & Arabic (right to left) */
+
+[dir='rtl'] .th-app,
+[dir='rtl'] .th-ui {
+  --th-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --th-serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+[dir='rtl'] .th-badge,
+[dir='rtl'] .th-kicker,
+[dir='rtl'] .th-title,
+[dir='rtl'] .th-chapter-num,
+[dir='rtl'] .th-verse-range {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Arabic script has no italic; keep quotations upright. */
+[dir='rtl'] .th-caption-text.is-quote,
+[dir='rtl'] .th-source-text,
+[dir='rtl'] .th-translation {
+  font-style: normal;
+}
+
+/* Arabic mode quotes the Quran itself: use the Quran font for those excerpts. */
+[lang='ar'] .th-caption-text.is-quote,
+[lang='ar'] blockquote.th-source-text {
+  font-family: var(--th-arabic);
+  line-height: 2;
+}
+
+[dir='rtl'] .th-verse-num {
+  min-width: 2.2em;
+}
+
+/* Previous / next chevrons point along the reading direction. */
+[dir='rtl'] .th-tbtn-dir svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .th-notice {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.th-tafsir-label {
+  color: var(--th-accent);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.th-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.th-dialog .th-lang {
+  justify-content: flex-start;
+  margin: 4px 0;
+}
+
+.th-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+  padding: 0.35em 0.9em;
+}
+
+.th-lang-btn[lang='ckb'],
+.th-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.th-lang-btn.is-active {
+  border-color: var(--th-accent);
+  color: var(--th-accent);
+}
+
+/* The intro scrim darkens the side the text starts from. */
+@media (min-width: 641px) {
+  [dir='rtl'] .th-app[data-mode='intro'] .th-screen,
+  [dir='rtl'] .th-app[data-mode='complete'] .th-screen {
+    background: linear-gradient(270deg, rgba(12, 8, 5, 0.88) 0%, rgba(12, 8, 5, 0.7) 45%, rgba(12, 8, 5, 0.15) 100%);
+  }
+}

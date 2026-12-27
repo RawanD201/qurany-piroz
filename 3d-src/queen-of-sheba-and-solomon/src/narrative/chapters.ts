@@ -1,0 +1,311 @@
+import type { ChapterDefinition, ShotPoint, ShotY, WorldSnapshot } from '../core/types';
+import { cx, sx } from '../world/layout';
+
+/**
+ * Guided chapters: world state, camera shots, timed events and narration
+ * timings. Narration text lives in the locale bundle; verse references are
+ * listed per chapter so viewers can always open the source text.
+ *
+ * The order follows Quran 27:20–44: the hoopoe's report (27:20–28), the
+ * letter (27:28–31), the consultation (27:32–35), the present and Solomon's
+ * reply (27:35–37), the throne (27:38–41), the Queen's arrival (27:42–43) and
+ * the hall of glass with her statement (27:44). Places, timings, people,
+ * colours and effects are artistic reconstruction.
+ */
+
+/** Shot point in Sheba / Solomon's court (local x). */
+const S = (x: number, y: ShotY, z: number): ShotPoint => [sx(x), y, z];
+const C = (x: number, y: ShotY, z: number): ShotPoint => [cx(x), y, z];
+
+const base: WorldSnapshot = {
+  timeOfDay: 'morning',
+  throne: 'sheba',
+  queen: 'hidden',
+  solomon: 'hidden',
+  hoopoe: 'hidden',
+  letter: 'hidden',
+  sheba: 'hidden',
+  advisers: 'hidden',
+  courtiers: 'hidden',
+  envoys: 'hidden',
+  attendants: 'hidden',
+  birds: 'scattered',
+};
+const snap = (s: Partial<WorldSnapshot>): WorldSnapshot => ({ ...base, ...s });
+
+export const CHAPTERS: readonly ChapterDefinition[] = [
+  {
+    id: 'the-hoopoe',
+    location: 'court',
+    duration: 78,
+    initial: snap({ timeOfDay: 'morning', solomon: 'courtyard', courtiers: 'courtyard', birds: 'assembled', sheba: 'daily' }),
+    shots: [
+      {
+        kind: 'path',
+        duration: 16,
+        points: [C(150, { ground: 60 }, 270), C(70, { ground: 36 }, 160), C(14, { ground: 16 }, 64)],
+        targets: [C(0, 8, -20), C(0, 4, 0), C(0, 2.5, -4)],
+        fov: 50,
+      },
+      { kind: 'orbit', duration: 10, center: C(0, { ground: 1 }, 10), radius: 24, height: 8, fromDeg: 245, toDeg: 285, fov: 50 },
+      { kind: 'follow', duration: 15, subject: 'hoopoe', offset: [3.5, -0.3, 5.5], lookOffset: [0, 0.5, -2.5], fov: 52 },
+      { kind: 'static', duration: 38, position: C(-3.2, { ground: 0.75 }, 9.5), target: C(0, 1.25, -1), fov: 46 },
+    ],
+    events: [
+      { at: 4, type: 'keyVerse', ref: '27:16' },
+      { at: 14, type: 'keyVerse', ref: '27:20-21' },
+      { at: 24, type: 'hoopoe', state: 'arrive' },
+      { at: 25, type: 'keyVerse', ref: null },
+      { at: 43, type: 'audio', cue: 'hoopoe' },
+      { at: 45, type: 'keyVerse', ref: '27:22-26', passage: 'report' },
+      { at: 61, type: 'keyVerse', ref: '27:27-28' },
+      { at: 75, type: 'keyVerse', ref: null },
+    ],
+    narrationTimes: [1.5, 14, 28, 45, 61],
+    refs: ['27:15-17', '27:20-28'],
+    exploreSpawn: { x: cx(0), z: 30, yawDeg: 0 },
+    final: { hoopoe: 'report' },
+  },
+  {
+    id: 'the-letter',
+    location: 'sheba',
+    duration: 84,
+    initial: snap({ timeOfDay: 'dawn', queen: 'enthroned', sheba: 'sunrise' }),
+    shots: [
+      {
+        kind: 'path',
+        duration: 13,
+        points: [S(70, { ground: 70 }, 430), S(24, { ground: 40 }, 240), S(6, { ground: 22 }, 116)],
+        targets: [S(0, 10, 0), S(0, 8, 0), S(0, 7, -6)],
+        fov: 50,
+      },
+      { kind: 'static', duration: 13, position: S(25.6, { ground: 2.0 }, -30.5), target: S(40, 6.5, -12), fov: 50 },
+      { kind: 'follow', duration: 18, subject: 'hoopoe', offset: [-2.2, 0.9, 4.2], lookOffset: [0, -0.2, -3], fov: 55 },
+      { kind: 'static', duration: 16, position: S(-4.6, { ground: 1.8 }, -30.8), target: S(0, 3.9, -38.2), fov: 50 },
+      {
+        kind: 'path',
+        duration: 26,
+        points: [S(2.4, { ground: 1.6 }, -31.4), S(-2.4, { ground: 1.7 }, -31.8)],
+        targets: [S(0, 4.4, -35.9), S(0, 4.4, -35.9)],
+        ease: 'linear',
+        fov: 44,
+      },
+    ],
+    events: [
+      { at: 14, type: 'keyVerse', ref: '27:24' },
+      { at: 24, type: 'timeOfDay', name: 'morning', seconds: 22 },
+      { at: 25, type: 'keyVerse', ref: null },
+      { at: 26, type: 'hoopoe', state: 'deliver' },
+      { at: 26, type: 'letter', state: 'carried' },
+      { at: 27, type: 'group', group: 'sheba', state: 'daily' },
+      { at: 28, type: 'keyVerse', ref: '27:28' },
+      { at: 40, type: 'keyVerse', ref: null },
+      { at: 46, type: 'queen', state: 'receiving' },
+      { at: 47, type: 'keyVerse', ref: '27:29' },
+      { at: 59, type: 'keyVerse', ref: null },
+      { at: 61, type: 'audio', cue: 'letterOpen' },
+      { at: 62, type: 'keyVerse', ref: '27:29-31', passage: 'letter' },
+      { at: 82, type: 'keyVerse', ref: null },
+    ],
+    narrationTimes: [1.5, 13, 27, 46, 62],
+    refs: ['27:28-31', '27:24'],
+    exploreSpawn: { x: sx(0), z: 4, yawDeg: 0 },
+    final: { timeOfDay: 'morning', queen: 'reading', hoopoe: 'watching', letter: 'inHand', sheba: 'daily' },
+  },
+  {
+    id: 'the-consultation',
+    location: 'sheba',
+    duration: 72,
+    initial: snap({ timeOfDay: 'midday', queen: 'council', hoopoe: 'watching', letter: 'inHand', sheba: 'daily', advisers: 'council' }),
+    shots: [
+      {
+        kind: 'path',
+        duration: 18,
+        points: [S(0, { ground: 2.2 }, 6), S(0, { ground: 2.6 }, -12)],
+        targets: [S(0, 5.6, -40), S(0, 5.2, -42)],
+        fov: 48,
+      },
+      { kind: 'orbit', duration: 16, center: S(0, { ground: 1 }, -24), radius: 9, height: 4.5, fromDeg: 205, toDeg: 160, fov: 52 },
+      { kind: 'static', duration: 18, position: S(-4.6, { ground: 1.7 }, -33.2), target: S(0, 5.6, -42.4), fov: 46 },
+      {
+        kind: 'path',
+        duration: 22,
+        points: [S(-7.2, 15.6, -18.5), S(-3.5, 13.2, -12)],
+        targets: [S(0, 4.8, -38), S(0, 4.6, -36)],
+        fov: 50,
+      },
+    ],
+    events: [
+      { at: 3, type: 'keyVerse', ref: '27:32' },
+      { at: 14, type: 'keyVerse', ref: null },
+      { at: 16, type: 'keyVerse', ref: '27:33' },
+      { at: 27, type: 'keyVerse', ref: null },
+      { at: 30, type: 'keyVerse', ref: '27:34' },
+      { at: 42, type: 'keyVerse', ref: null },
+      { at: 44, type: 'keyVerse', ref: '27:35' },
+      { at: 56, type: 'keyVerse', ref: null },
+    ],
+    narrationTimes: [1.5, 15, 29, 43, 57],
+    refs: ['27:32-35'],
+    exploreSpawn: { x: sx(-3), z: -10, yawDeg: 0 },
+  },
+  {
+    id: 'the-present',
+    location: 'court',
+    duration: 68,
+    initial: snap({ timeOfDay: 'afternoon', solomon: 'courtyard', hoopoe: 'court', courtiers: 'courtyard', envoys: 'arriving' }),
+    shots: [
+      { kind: 'follow', duration: 22, subject: 'envoys', offset: [8, 3.6, -9], lookOffset: [-1, -0.4, 6], fov: 50 },
+      { kind: 'static', duration: 18, position: C(4, { ground: 3.4 }, -9.5), target: C(0, 1.1, 14), fov: 46 },
+      { kind: 'static', duration: 12, position: C(-30, { ground: 4 }, 24), target: C(0, 1.5, 10), fov: 46 },
+      { kind: 'follow', duration: 18, subject: 'envoys', offset: [-6, 4, -11], lookOffset: [0, -0.5, 8], fov: 50 },
+    ],
+    events: [
+      { at: 22, type: 'group', group: 'envoys', state: 'presenting' },
+      { at: 23, type: 'audio', cue: 'chest' },
+      { at: 24, type: 'keyVerse', ref: '27:36' },
+      { at: 45, type: 'keyVerse', ref: null },
+      { at: 47, type: 'group', group: 'envoys', state: 'returning' },
+      { at: 48, type: 'keyVerse', ref: '27:37' },
+      { at: 64, type: 'keyVerse', ref: null },
+    ],
+    narrationTimes: [1.5, 22, 36, 52],
+    refs: ['27:35-37'],
+    exploreSpawn: { x: cx(6), z: 24, yawDeg: 0 },
+    final: { envoys: 'presenting' },
+  },
+  {
+    id: 'the-throne',
+    location: 'court',
+    duration: 86,
+    initial: snap({ timeOfDay: 'morning', solomon: 'enthroned', courtiers: 'hall' }),
+    shots: [
+      {
+        kind: 'path',
+        duration: 18,
+        points: [C(0, { ground: 2.2 }, -16), C(0, { ground: 2.6 }, -50)],
+        targets: [C(0, 3.8, -80), C(0, 3.8, -80)],
+        fov: 50,
+      },
+      { kind: 'orbit', duration: 12, center: C(2, { ground: 1.5 }, -72), radius: 15, height: 4, fromDeg: 300, toDeg: 325, fov: 50 },
+      { kind: 'static', duration: 14, position: S(0, { ground: 2.3 }, -27.5), target: S(0, 5.2, -43), fov: 46 },
+      { kind: 'static', duration: 16, position: C(-1.5, { ground: 2.0 }, -54.5), target: C(10, 2.2, -66), fov: 46 },
+      { kind: 'orbit', duration: 28, center: C(10, { ground: 1.4 }, -66), radius: 7.5, height: 2.6, fromDeg: 300, toDeg: 215, fov: 48 },
+    ],
+    events: [
+      { at: 3, type: 'keyVerse', ref: '27:38' },
+      { at: 14, type: 'keyVerse', ref: null },
+      { at: 16, type: 'keyVerse', ref: '27:39' },
+      { at: 28, type: 'keyVerse', ref: null },
+      { at: 31, type: 'keyVerse', ref: '27:40' },
+      { at: 36, type: 'throne', action: 'vanish' },
+      { at: 36, type: 'audio', cue: 'transfer' },
+      { at: 46, type: 'throne', action: 'appear' },
+      { at: 46, type: 'audio', cue: 'transfer' },
+      { at: 58, type: 'keyVerse', ref: null },
+      { at: 72, type: 'throne', action: 'disguise' },
+      { at: 72, type: 'audio', cue: 'disguise' },
+      { at: 73, type: 'keyVerse', ref: '27:41' },
+      { at: 85, type: 'keyVerse', ref: null },
+    ],
+    narrationTimes: [1.5, 15, 29, 46, 60, 72],
+    refs: ['27:38-41'],
+    exploreSpawn: { x: cx(-1.5), z: -54, yawDeg: -48 },
+    final: { throne: 'courtDisguised' },
+  },
+  {
+    id: 'the-arrival',
+    location: 'court',
+    duration: 82,
+    initial: snap({ timeOfDay: 'afternoon', throne: 'courtDisguised', queen: 'procession', solomon: 'enthroned', courtiers: 'hall', attendants: 'procession' }),
+    shots: [
+      { kind: 'static', duration: 16, position: C(-2.5, { ground: 2.1 }, 62), target: C(0, 2.0, 100), fov: 46 },
+      { kind: 'follow', duration: 14, subject: 'queen', offset: [4.5, 1.2, -6], lookOffset: [0, -0.1, 1.5], fov: 50 },
+      { kind: 'static', duration: 16, position: C(-5, { ground: 2.2 }, -57), target: C(0, 2.0, -27), fov: 48 },
+      { kind: 'static', duration: 16, position: C(-3, { ground: 1.7 }, -56), target: C(8.5, 1.9, -64.5), fov: 46 },
+      { kind: 'orbit', duration: 22, center: C(8, { ground: 1.3 }, -64), radius: 8, height: 2.4, fromDeg: 255, toDeg: 315, fov: 48 },
+    ],
+    events: [
+      { at: 30, type: 'queen', state: 'enterHall' },
+      { at: 30, type: 'group', group: 'attendants', state: 'procession' },
+      { at: 60, type: 'keyVerse', ref: '27:42' },
+      { at: 71, type: 'keyVerse', ref: '27:43' },
+      { at: 81, type: 'keyVerse', ref: null },
+    ],
+    narrationTimes: [1.5, 30, 60, 71],
+    refs: ['27:42-43'],
+    exploreSpawn: { x: cx(-1), z: -54, yawDeg: -48 },
+    final: { queen: 'beforeThrone', attendants: 'atHall' },
+  },
+  {
+    id: 'the-glass-hall',
+    location: 'court',
+    duration: 78,
+    initial: snap({ timeOfDay: 'afternoon', throne: 'courtDisguised', queen: 'threshold', solomon: 'glassHall', courtiers: 'glassHall', attendants: 'glassHall' }),
+    shots: [
+      {
+        kind: 'path',
+        duration: 16,
+        points: [C(-127, { ground: 9 }, 66), C(-121, { ground: 7 }, 60)],
+        targets: [C(-76, 1.5, 38), C(-78, 1.2, 38)],
+        fov: 50,
+      },
+      { kind: 'static', duration: 16, position: C(-72.8, { ground: 2.3 }, 39.6), target: C(-92, 0, 36.5), fov: 52 },
+      { kind: 'static', duration: 16, position: C(-78.8, { ground: 0.45 }, 34.6), target: C(-75.4, 0.6, 38), fov: 46 },
+      {
+        kind: 'path',
+        duration: 32,
+        points: [C(-80, { ground: 1.6 }, 30.5), C(-97, { ground: 1.6 }, 30.5)],
+        targets: [C(-77, 1.2, 38), C(-95, 1.2, 38)],
+        ease: 'linear',
+        fov: 48,
+      },
+    ],
+    events: [
+      { at: 2, type: 'keyVerse', ref: '27:44' },
+      { at: 16, type: 'keyVerse', ref: null },
+      { at: 24, type: 'queen', state: 'liftHem' },
+      { at: 36, type: 'glass', action: 'gleam' },
+      { at: 36, type: 'audio', cue: 'glass' },
+      { at: 50, type: 'queen', state: 'crossing' },
+    ],
+    narrationTimes: [1.5, 18, 34, 48, 62],
+    refs: ['27:44'],
+    exploreSpawn: { x: cx(-73), z: 35.5, yawDeg: 90 },
+    final: { queen: 'liftHem' },
+  },
+  {
+    id: 'the-recognition',
+    location: 'court',
+    duration: 72,
+    initial: snap({ timeOfDay: 'afternoon', throne: 'courtDisguised', queen: 'statement', solomon: 'glassHall', courtiers: 'glassHall', attendants: 'glassHall' }),
+    shots: [
+      { kind: 'static', duration: 20, position: C(-101.5, { ground: 1.5 }, 33.5), target: C(-95, 1.4, 38), fov: 44 },
+      {
+        kind: 'path',
+        duration: 24,
+        points: [C(-86, { ground: 3 }, 21.5), C(-104, { ground: 3 }, 21.5)],
+        targets: [C(-108, 1.2, 38), C(-112, 1.2, 38)],
+        fov: 50,
+      },
+      {
+        kind: 'path',
+        duration: 30,
+        points: [C(-100, { ground: 4 }, 50), C(-100, 42, 84)],
+        targets: [C(-100, 0, 38), C(-100, 0, 38)],
+        fov: 50,
+      },
+    ],
+    events: [
+      { at: 3, type: 'keyVerse', ref: '27:44', passage: 'statement' },
+      { at: 34, type: 'keyVerse', ref: null },
+      { at: 40, type: 'timeOfDay', name: 'golden', seconds: 28 },
+    ],
+    narrationTimes: [1.5, 20, 36, 54],
+    refs: ['27:44', '27:15-16'],
+    exploreSpawn: { x: cx(-80), z: 30, yawDeg: 60 },
+  },
+];
+
+/** Index of the throne chapter (for "Watch the throne being brought"). */
+export const THRONE_CHAPTER = CHAPTERS.findIndex((c) => c.id === 'the-throne');

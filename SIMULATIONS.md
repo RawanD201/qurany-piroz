@@ -3,9 +3,12 @@
 The home page's "بگەڕە سێ-ڕەهەندییەکان" button opens a sheet with the Haram explorer (`/haram/`),
 Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/<id>/`.
 
-- **Source:** the simulations are separate Vite + three.js projects kept outside this repository
-  (by default in `~/Documents/3D Simulations/`). Only their build output is committed here, as
-  with `haram/`.
+- **Source:** the simulations are separate Vite + three.js projects, worked on in
+  `~/Documents/3D Simulations/`. Their build output is in `3d/`, and a copy of their source is in
+  `3d-src/`, with the same folders inside. The copy is not deployed (`.vercelignore`). It leaves out
+  `node_modules/`, builds, the downloaded Quran texts (`.quran-cache/`), old backups and the offline
+  copies in `standalone/`, all of which can be made again. Change the projects in Documents, not the
+  copy: the sync script replaces the copy.
 - **List:** `simulations.js` holds the order, the titles (English, Central Kurdish, Arabic), the
   main passage and the group of each. The sheet is built from it, and the sync script builds what
   it lists. Bump its `?v=` in `index.html` when it changes.
@@ -20,13 +23,15 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   Each card's picture is the simulation's own `favicon.svg`.
 - **Controls:** walking, looking and zooming are the same in every simulation, and the same as in the
   Haram explorer: the same buttons in the same places, speeds, sensitivities, keys, words and settings.
-  The code is in `shared-controls/` beside the projects, and each project has a copy in
+  The code is in `3d-src/shared-controls/` beside the projects, and each project has a copy in
   `src/controls/haram/`. A wheel or two fingers on a trackpad zoom, and dragging turns the view. If the
   Haram's controls change (`haram-src/`), change them there too; its README says how.
 - **Rebuilding:** after changing a simulation, run
   `node scripts/sync-3d-simulations.mjs <id>` (or no id for all; `--src <path>` if the projects
   are elsewhere). Each is built with `--base /3d/<id>/`, and its "Return to the website" link
-  goes to `/`.
+  goes to `/`. The script also brings the simulation's source in `3d-src/` up to date;
+  `--sources-only` does that without building. On a computer without the projects, run
+  `npm install` in `3d-src/<id>/` and build with `--src 3d-src`.
 - **Languages:** the simulations are in English, Central Kurdish (verses from the Hevi
   translation) and Arabic (verse with al-Tafsir al-Muyassar; the stories of Abraham and Moses
   show the verses alone, because they are told from the Quran only). The sheet opens them with

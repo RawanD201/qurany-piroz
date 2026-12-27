@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+import { DEG } from '../src/core/math';
+import { Clock, dayHour, nightHour } from '../src/sky/Clock';
+import { SkyLight } from '../src/sky/SkyLight';
+import { createSkyState, skyAt } from '../src/sky/SkyState';
+import { atHour, daysOf, heavensAt, hourOf, moonAt, starTime, sunAt, sunTimes } from '../src/sky/astronomy';
+
+const utc = (y: number, m: number, d: number, h = 0, min = 0): number => Date.UTC(y, m - 1, d, h, min);
+const deg = (r: number): number => ((r / DEG) % 360 + 360) % 360;
+
+describe('the heavens', () => {
+  it('matches the worked examples in Meeus', () => {
+    // Example 25.a (13 October 1992) and 47.a (12 April 1992), both at 0h dynamical time.
+    const early = 70000;
+    const sun = sunAt(daysOf(utc(1992, 10, 13) - early));
+    expect(deg(sun.ra)).toBeCloseTo(198.381, 2);
+    expect(sun.dec / DEG).toBeCloseTo(-7.785, 2);
+    const moon = moonAt(daysOf(utc(1992, 4, 12) - early));
+    expect(Math.abs(deg(moon.ra) - 134.6885)).toBeLessThan(0.03);
+    expect(Math.abs(moon.dec / DEG - 13.7684)).toBeLessThan(0.03);
+    expect(Math.abs(moon.dist - 368409.7)).toBeLessThan(60);
+    // Example 12.b: star time at Greenwich, 10 April 1987, 19:21 UT.
+    expect(deg(starTime(daysOf(utc(1987, 4, 10, 19, 21)), 0))).toBeCloseTo(128.7379, 3);
+  });
+
+  it('puts the sun straight above the Kaaba on the two days a year when it is', () => {
+    // 27/28 May at 12:18 and 15/16 July at 12:27, Makkah time.
+    for (const at of [utc(2026, 5, 28, 9, 18), utc(2026, 7, 16, 9, 27)]) expect(heavensAt(at).sun.alt / DEG).toBeGreaterThan(89.4);
+  });
+
+  it('knows full and new moons and eclipses', () => {
+    // Total solar eclipse of 2 August 2027, seen from Makkah as nearly total about 13:25 local time.
+    const eclipse = heavensAt(utc(2027, 8, 2, 10, 25));
+    expect(eclipse.lit).toBeLessThan(0.002);
+    expect(Math.hypot(eclipse.sun.alt - eclipse.moon.alt, (eclipse.sun.az - eclipse.moon.az) * Math.cos(eclipse.sun.alt)) / DEG).toBeLessThan(0.25);
+    // Total lunar eclipse of 3 March 2026.
+    expect(heavensAt(utc(2026, 3, 3, 11, 34)).lit).toBeGreaterThan(0.999);
+  });
+
+  it('rises in the east and sets in the west', () => {
+    const day = utc(2026, 3, 20, 9);
+    const t = sunTimes(day);
+    expect(hourOf(t.noon)).toBeCloseTo(12.47, 1);
+    expect(heavensAt(t.rise).sun.az / DEG).toBeCloseTo(90, 0);
+    expect(heavensAt(t.set).sun.az / DEG).toBeCloseTo(270, 0);
+    expect((t.set - t.rise) / 3600000).toBeCloseTo(12.1, 1);
+  });
+});
+
+describe('the clock', () => {
+  it('shows the present, a day and a night of today', () => {
+    for (let k = 0; k < 40; k++) {
+      const now = utc(2026, 1, 3, 5) + k * 9.4 * 86400000;
+      const s = createSkyState();
+      expect(skyAt(atHour(now, dayHour(now)), s).sun.alt / DEG).toBeGreaterThan(20);
+      expect(skyAt(atHour(now, nightHour(now)), s).sun.alt / DEG).toBeLessThan(-14);
+      const c = new Clock(() => now);
+      expect(c.ms).toBe(now);
+      c.set('night');
+      for (let i = 0; i < 80; i++) c.update(0.1);
+      expect(c.ms).toBe(c.target);
+      c.set('now', undefined, true);
+      expect(c.ms).toBe(now);
+      c.drag(6.5);
+      expect(hourOf(c.ms)).toBeCloseTo(6.5, 6);
+    }
+  });
+
+  it('stays in the night it is already in', () => {
+    for (let k = 0; k < 30; k++) {
+      const now = atHour(utc(2026, 1, 3, 12) + k * 86400000, 2);
+      const c = new Clock(() => now);
+      c.set('night');
+      expect(Math.abs(c.target - now) / 3600000).toBeLessThanOrEqual(3);
+    }
+    // By day it is the evening to come.
+    const day = utc(2026, 5, 3, 9);
+    expect(nightHour(day)).toBeGreaterThan(19);
+  });
+});
+
+describe('the light of the sky', () => {
+  it('is blue at noon, red at sunset and dark at night', () => {
+    const l = new SkyLight();
+    l.update(70 * DEG);
+    expect(l.sky.b).toBeGreaterThan(l.sky.r * 1.6);
+    const noon = l.sun.clone();
+    expect(noon.r / noon.b).toBeLessThan(1.5);
+    l.update(2 * DEG);
+    expect(l.sun.r / l.sun.b).toBeGreaterThan(3);
+    expect(l.sun.r).toBeLessThan(noon.r);
+    l.update(-3 * DEG);
+    expect(l.sun.r).toBe(0);
+    expect(l.clouds.r).toBeGreaterThan(l.clouds.b);
+    l.update(-20 * DEG);
+    expect(l.sky.r + l.sky.g + l.sky.b).toBe(0);
+  });
+});

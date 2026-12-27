@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/3d-src/**/node_modules
+/3d-src/**/.quran-cache
 /.pnp
 .pnp.js
 .yarn/install-state.gz

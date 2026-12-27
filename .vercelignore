@@ -2,6 +2,9 @@
 # vercel.json also redirects /haram-src/* to /haram, in case this file is ever bypassed.
 haram-src
 
+# The same for the sources of the 3D simulations: only their build output (3d/) is deployed.
+3d-src
+
 # Local editor settings (also in .gitignore), in case they are ever committed again.
 .claude
 

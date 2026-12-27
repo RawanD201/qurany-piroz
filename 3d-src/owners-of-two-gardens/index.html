@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121a0e" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="The Owners of the Two Gardens — an interactive 3D experience of the Quranic parable of the two men and the two gardens (Al-Kahf 18:32–44), with the Arabic text and an English translation. The landscape and figures are an artistic reconstruction."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>The Owners of the Two Gardens — A Quranic 3D Experience</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" tabindex="-1" aria-label="3D view of the gardens"></div>
+      <div id="touch-controls"></div>
+      <div id="ui"></div>
+    </div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #f1ead8; background: #121a0e; min-height: 100vh">
+        <h1>The Owners of the Two Gardens</h1>
+        <p>
+          This interactive 3D experience requires JavaScript and WebGL 2. It is based on the parable in Surah Al-Kahf
+          (18:32–44). Please enable JavaScript or use a recent browser.
+        </p>
+        <p><a href="/" style="color: #e3c27a">Return to the main website</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

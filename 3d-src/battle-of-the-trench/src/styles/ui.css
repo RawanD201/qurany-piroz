@@ -1,0 +1,1483 @@
+/*
+ * Interface styles (HUD, dialogs, screens). Restrained and unobtrusive so the
+ * environment stays the focus. Text scales with --bt-text-scale (settings).
+ */
+
+.bt-app {
+  --bt-text-scale: 1;
+  --bt-bg: rgba(18, 13, 9, 0.78);
+  --bt-bg-solid: #1a140f;
+  --bt-bg-raise: rgba(255, 255, 255, 0.06);
+  --bt-line: rgba(232, 228, 218, 0.16);
+  --bt-text: #ece7dc;
+  --bt-text-dim: #b9b2a4;
+  --bt-accent: #e3b46e;
+  --bt-accent-ink: #1b1408;
+  --bt-radius: 14px;
+  --bt-gap: 16px;
+  --bt-safe-t: env(safe-area-inset-top, 0px);
+  --bt-safe-r: env(safe-area-inset-right, 0px);
+  --bt-safe-b: env(safe-area-inset-bottom, 0px);
+  --bt-safe-l: env(safe-area-inset-left, 0px);
+  --bt-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bt-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --bt-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  font-family: var(--bt-sans);
+  color: var(--bt-text);
+}
+
+.bt-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: calc(16px * var(--bt-text-scale));
+  line-height: 1.5;
+}
+
+.bt-ui button,
+.bt-ui a,
+.bt-ui input,
+.bt-ui select,
+.bt-ui details,
+.bt-ui summary {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+}
+
+.bt-ui button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bt-ui :focus-visible {
+  outline: 2px solid var(--bt-accent);
+  outline-offset: 2px;
+}
+
+.bt-ui [hidden] {
+  display: none !important;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--bt-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bt-bg-raise);
+  font-family: var(--bt-sans);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.bt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--bt-line);
+  background: var(--bt-bg-raise);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.bt-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bt-btn-primary {
+  background: var(--bt-accent);
+  border-color: var(--bt-accent);
+  color: var(--bt-accent-ink) !important;
+}
+
+.bt-btn-primary:hover {
+  background: #ecc778;
+}
+
+.bt-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bt-btn-ghost {
+  background: rgba(10, 13, 18, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.bt-btn-big {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  border-radius: 16px;
+  padding: 0.75em 1.2em;
+  text-align: start;
+}
+
+.bt-btn-hint {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.bt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--bt-line);
+  background: var(--bt-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.bt-icon-btn:hover {
+  background: rgba(30, 36, 46, 0.9);
+}
+
+.bt-text-btn {
+  background: none;
+  border: none;
+  padding: 0.4em 0.2em;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--bt-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.bt-text-btn:hover {
+  color: var(--bt-accent);
+}
+
+/* ------------------------------------------------------------------- badges */
+
+.bt-badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  vertical-align: 0.12em;
+}
+
+.bt-badge-quran { background: #1d6b52; }
+.bt-badge-summary { background: #22597a; }
+.bt-badge-history { background: #7d5a22; }
+.bt-badge-interpretation { background: #594784; }
+.bt-badge-reconstruction { background: #4d5561; }
+
+/* ---------------------------------------------------------------------- HUD */
+
+.bt-hud {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.bt-app[data-mode='guided'] .bt-hud,
+.bt-app[data-mode='free'] .bt-hud {
+  display: block;
+}
+
+.bt-hud-top {
+  position: absolute;
+  top: calc(12px + var(--bt-safe-t));
+  left: calc(12px + var(--bt-safe-l));
+  right: calc(12px + var(--bt-safe-r));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bt-chapter-card {
+  max-width: min(440px, 60vw);
+  padding: 0.55em 0.85em 0.6em;
+  border-radius: var(--bt-radius);
+  background: var(--bt-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--bt-line);
+  pointer-events: auto;
+}
+
+.bt-chapter-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.bt-chapter-num {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bt-accent);
+  font-weight: 700;
+}
+
+.bt-chapter-title {
+  font-family: var(--bt-serif);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bt-chapter-sub {
+  font-size: 0.85em;
+  color: var(--bt-text-dim);
+}
+
+.bt-chapter-refs {
+  margin-top: 0.3em;
+  padding: 0.15em 0;
+  min-height: 32px;
+  background: none;
+  border: none;
+  color: var(--bt-text-dim);
+  font-size: 0.82em;
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline dotted rgba(224, 184, 102, 0.6);
+  text-underline-offset: 3px;
+}
+
+.bt-hud-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.bt-hud-bottom {
+  position: absolute;
+  left: calc(12px + var(--bt-safe-l));
+  right: calc(12px + var(--bt-safe-r));
+  bottom: calc(12px + var(--bt-safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bt-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  background: var(--bt-bg);
+  border: 1px solid var(--bt-line);
+  font-weight: 600;
+}
+
+.bt-inspect-btn {
+  min-height: 48px;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  border: 1px solid var(--bt-accent);
+  background: rgba(224, 184, 102, 0.92);
+  color: var(--bt-accent-ink) !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bt-caption {
+  display: block;
+  max-width: min(800px, 100%);
+  padding: 0.75em 1.05em;
+  border-radius: var(--bt-radius);
+  border: 1px solid var(--bt-line);
+  background: rgba(8, 10, 14, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: start;
+  cursor: pointer;
+  font-size: calc(1.125em);
+  line-height: 1.5;
+}
+
+.bt-caption.is-new {
+  animation: bt-fade-up 0.5s ease-out;
+}
+
+.bt-caption .bt-badge {
+  margin-inline-end: 0.6em;
+}
+
+.bt-caption-text.is-quote {
+  font-family: var(--bt-serif);
+  font-style: italic;
+}
+
+.bt-caption-refs {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.8em;
+  color: var(--bt-accent);
+}
+
+.bt-caption-refs:empty {
+  display: none;
+}
+
+.bt-transport,
+.bt-freebar {
+  display: none;
+}
+
+.bt-app[data-mode='guided'] .bt-transport {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(640px, 100%);
+}
+
+.bt-app[data-mode='free'] .bt-freebar {
+  display: flex;
+  gap: 8px;
+}
+
+.bt-transport-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bt-transport-spacer {
+  flex: 1;
+}
+
+.bt-tbtn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--bt-line);
+  background: var(--bt-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.bt-tbtn-play {
+  width: 54px;
+  height: 54px;
+  background: rgba(224, 184, 102, 0.95);
+  color: var(--bt-accent-ink) !important;
+  border-color: var(--bt-accent);
+}
+
+.bt-tbtn-speed {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bt-tbtn-speed.is-fast {
+  color: var(--bt-accent);
+  border-color: var(--bt-accent);
+}
+
+.bt-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.bt-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--bt-accent);
+  transition: width 0.25s linear;
+}
+
+/* Exploring: room for the controls (hint in the middle, zoom and mouse look on the right). */
+.bt-app[data-mode='free'] .bt-hud-bottom {
+  bottom: calc(72px + var(--bt-safe-b));
+  left: calc(200px + var(--bt-safe-l));
+  right: calc(200px + var(--bt-safe-r));
+}
+
+/* Touch: the joystick stands on the left, the zoom buttons on the right. */
+.bt-touch[data-mode='free'] .bt-hud-bottom {
+  bottom: calc(16px + var(--bt-safe-b));
+  left: calc(152px + var(--bt-safe-l));
+  right: calc(74px + var(--bt-safe-r));
+}
+
+/* A phone held sideways has "Walk faster" beside the joystick. */
+@media (max-height: 420px) {
+  .bt-touch[data-mode='free'] .bt-hud-bottom {
+    left: calc(276px + var(--bt-safe-l));
+  }
+}
+
+.bt-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + var(--bt-safe-t));
+  transform: translate(-50%, -8px);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.85);
+  border: 1px solid var(--bt-line);
+  font-size: 0.92em;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.bt-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----------------------------------------------------------------- dialogs */
+
+.bt-dialogs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.bt-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--bt-safe-t)) calc(16px + var(--bt-safe-r)) calc(16px + var(--bt-safe-b)) calc(16px + var(--bt-safe-l));
+  background: rgba(4, 6, 9, 0.5);
+  pointer-events: auto;
+  animation: bt-fade 0.2s ease-out;
+}
+
+.bt-backdrop.is-behind {
+  visibility: hidden;
+}
+
+.bt-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--bt-line);
+  background: var(--bt-bg-solid);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: bt-fade-up 0.25s ease-out;
+}
+
+.bt-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 10px 22px;
+  border-bottom: 1px solid var(--bt-line);
+}
+
+.bt-dialog-head h2 {
+  margin: 0;
+  font-family: var(--bt-serif);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.bt-dialog-close {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.bt-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 16px 22px 22px;
+}
+
+.bt-dialog-body h3 {
+  margin: 1.1em 0 0.45em;
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bt-accent);
+}
+
+.bt-dialog-body section:first-child h3 {
+  margin-top: 0.2em;
+}
+
+.bt-dialog-body p {
+  margin: 0.4em 0;
+}
+
+.bt-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bt-dialog-pause {
+  width: min(420px, 100%);
+}
+
+.bt-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-menu .bt-btn {
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+
+/* Source blocks (captions in panels, info sections, the text-only story). */
+.bt-source {
+  margin: 0 0 14px;
+  padding-block: 10px;
+  padding-inline: 14px 12px;
+  border-inline-start: 3px solid var(--bt-line);
+  background: rgba(255, 255, 255, 0.03);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+
+.bt-source-quran { border-inline-start-color: #2e9c78; }
+.bt-source-summary { border-inline-start-color: #3683b0; }
+.bt-source-history { border-inline-start-color: #c08a3e; }
+.bt-source-interpretation { border-inline-start-color: #8a73c4; }
+.bt-source-reconstruction { border-inline-start-color: #7c8592; }
+
+.bt-source-text {
+  margin: 0.45em 0 0;
+}
+
+blockquote.bt-source-text {
+  font-family: var(--bt-serif);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+.bt-source-ref {
+  margin: 0.25em 0 0 !important;
+  font-size: 0.85em;
+  color: var(--bt-accent);
+}
+
+/* Verse reader */
+.bt-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.bt-tab {
+  min-height: 40px;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  border: 1px solid var(--bt-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.bt-tab[aria-selected='true'] {
+  background: var(--bt-accent);
+  border-color: var(--bt-accent);
+  color: var(--bt-accent-ink) !important;
+  font-weight: 700;
+}
+
+.bt-verse-range {
+  margin: 1em 0 0.4em !important;
+  color: var(--bt-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 1em !important;
+  font-family: var(--bt-serif);
+}
+
+.bt-surah-ar {
+  font-family: var(--bt-arabic);
+  color: var(--bt-accent);
+  font-size: 1.15em;
+}
+
+.bt-verse {
+  padding: 10px 12px;
+  margin: 0 -12px;
+  border-radius: 12px;
+}
+
+.bt-verse + .bt-verse {
+  border-top: 1px solid rgba(232, 228, 218, 0.08);
+}
+
+.bt-verse.is-highlight {
+  background: rgba(224, 184, 102, 0.1);
+}
+
+.bt-arabic {
+  margin: 0 0 0.35em !important;
+  font-family: var(--bt-arabic);
+  font-size: 1.65em;
+  line-height: 2.1;
+  text-align: right;
+  direction: rtl;
+}
+
+.bt-ayah-mark {
+  color: var(--bt-accent);
+  font-size: 0.85em;
+}
+
+.bt-translation {
+  margin: 0 !important;
+  color: var(--bt-text-dim);
+}
+
+.bt-verse-num {
+  display: inline-block;
+  min-width: 3.2em;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--bt-accent);
+}
+
+.bt-sources {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bt-line);
+  font-size: 0.82em;
+  color: var(--bt-text-dim);
+}
+
+.bt-sources a,
+.bt-dialog-body a {
+  color: var(--bt-accent);
+}
+
+.bt-notice {
+  white-space: pre-wrap;
+  font-size: 0.78em;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--bt-text-dim);
+  overflow-x: auto;
+}
+
+/* Chapters */
+.bt-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--bt-line);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: start;
+}
+
+.bt-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bt-chapter-item.is-current {
+  border-color: var(--bt-accent);
+  background: rgba(224, 184, 102, 0.08);
+}
+
+.bt-chapter-n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(224, 184, 102, 0.16);
+  color: var(--bt-accent);
+  font-weight: 700;
+}
+
+.bt-chapter-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bt-chapter-refs-small {
+  font-size: 0.78em;
+  color: var(--bt-accent);
+}
+
+.bt-chapter-current {
+  font-size: 0.75em;
+  color: var(--bt-accent);
+  font-weight: 700;
+}
+
+/* Settings */
+.bt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.bt-field-label {
+  font-weight: 600;
+}
+
+.bt-field-note {
+  font-size: 0.82em;
+  color: var(--bt-text-dim);
+}
+
+.bt-field select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bt-line);
+  background: #1a2029;
+}
+
+.bt-field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--bt-accent);
+}
+
+.bt-field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.bt-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--bt-accent);
+}
+
+/* Help */
+.bt-moves {
+  margin: 0 0 0.8em;
+  padding-inline-start: 1.2em;
+}
+
+.bt-moves li {
+  margin-block: 0.3em;
+}
+
+.bt-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bt-keys th,
+.bt-keys td {
+  padding: 6px 4px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(232, 228, 218, 0.07);
+}
+
+.bt-keys th {
+  width: 42%;
+  font-weight: 400;
+}
+
+/* Legend */
+.bt-legend {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-legend li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9em;
+}
+
+.bt-legend .bt-badge {
+  flex: none;
+  min-width: 9.5em;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- screens */
+
+.bt-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
+  display: none;
+}
+
+.bt-app[data-mode='loading'] .bt-screen,
+.bt-app[data-mode='intro'] .bt-screen,
+.bt-app[data-mode='fallback'] .bt-screen,
+.bt-app[data-mode='complete'] .bt-screen {
+  display: block;
+  pointer-events: auto;
+}
+
+.bt-app[data-mode='loading'] .bt-screen {
+  background: radial-gradient(ellipse at 50% 40%, #2a1e15 0%, #0d0907 70%);
+}
+
+.bt-app[data-mode='intro'] .bt-screen,
+.bt-app[data-mode='complete'] .bt-screen {
+  background: linear-gradient(90deg, rgba(12, 8, 5, 0.88) 0%, rgba(12, 8, 5, 0.7) 45%, rgba(12, 8, 5, 0.15) 100%);
+}
+
+.bt-app[data-mode='fallback'] .bt-screen {
+  background: #15100c;
+}
+
+.bt-title {
+  margin: 0 0 0.25em;
+  font-family: var(--bt-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.bt-kicker {
+  margin: 0 0 0.5em;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bt-accent);
+  font-weight: 700;
+}
+
+.bt-lead {
+  margin: 0 0 1.1em;
+  font-size: 1.08em;
+  color: #ddd6c8;
+  max-width: 36em;
+}
+
+.bt-note {
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+  color: var(--bt-text-dim);
+}
+
+.bt-note-dim {
+  color: #968f82;
+}
+
+.bt-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.bt-loading .bt-title {
+  font-size: clamp(1.8rem, 1.2rem + 2.5vw, 2.6rem);
+}
+
+.bt-loading-label {
+  margin: 0.4em 0 0.8em;
+  color: var(--bt-text-dim);
+}
+
+.bt-loading-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.bt-loading-fill {
+  height: 100%;
+  width: 0;
+  background: var(--bt-accent);
+  transition: width 0.3s ease-out;
+}
+
+.bt-loading-msg {
+  margin-top: 0.7em;
+  font-size: 0.88em;
+  color: #968f82;
+}
+
+.bt-intro,
+.bt-complete,
+.bt-fallback {
+  box-sizing: border-box;
+  width: min(600px, 100%);
+  padding: calc(40px + var(--bt-safe-t)) calc(20px + var(--bt-safe-r)) calc(40px + var(--bt-safe-b)) calc(max(20px, 6vw) + var(--bt-safe-l));
+  animation: bt-fade-up 0.6s ease-out;
+}
+
+.bt-fallback {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding-inline-start: calc(20px + var(--bt-safe-l));
+}
+
+.bt-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0.4em 0 0.6em;
+}
+
+.bt-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.2em 0 0.6em;
+}
+
+.bt-intro-details {
+  margin: 0.8em 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--bt-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bt-intro-details summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.bt-exit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 1.2em;
+  min-height: 44px;
+  color: var(--bt-text-dim) !important;
+  text-decoration: none;
+}
+
+.bt-exit-link:hover {
+  color: var(--bt-accent) !important;
+}
+
+.bt-story-chapter {
+  margin: 1.4em 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--bt-line);
+}
+
+.bt-story-chapter h3 {
+  margin: 0;
+  font-family: var(--bt-serif);
+  font-size: 1.3em;
+}
+
+.bt-story-chapter .bt-chapter-sub {
+  display: block;
+  margin: 0.1em 0 0.8em;
+}
+
+/* ------------------------------------------------------------ small screens */
+
+/* Day chip (the shared water, the three days). */
+.bt-hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bt-daychip {
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 180, 110, 0.45);
+  background: var(--bt-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--bt-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* Stage timeline: in the column under the stage card; centred in the top bar on wide screens. */
+.bt-strip {
+  pointer-events: auto;
+}
+
+.bt-strip-list {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  border-radius: 999px;
+  border: 1px solid var(--bt-line);
+  background: var(--bt-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.bt-strip-item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bt-text-dim);
+  font-size: 0.8em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bt-strip-item:hover {
+  background: var(--bt-bg-raise);
+  color: var(--bt-text);
+}
+
+.bt-strip-item.is-done {
+  color: var(--bt-text);
+}
+
+.bt-strip-item.is-current {
+  background: rgba(227, 180, 110, 0.16);
+  color: var(--bt-text);
+}
+
+.bt-strip-n {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--bt-line);
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+.bt-strip-item.is-done .bt-strip-n {
+  border-color: rgba(227, 180, 110, 0.6);
+}
+
+.bt-strip-item.is-current .bt-strip-n {
+  background: var(--bt-accent);
+  border-color: transparent;
+  color: var(--bt-accent-ink);
+}
+
+.bt-strip-label {
+  display: none;
+}
+
+.bt-strip-fill {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--bt-accent);
+}
+
+@media (min-width: 1280px) {
+  .bt-strip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .bt-strip-label {
+    display: inline;
+  }
+
+  .bt-strip-item {
+    padding-block: 0;
+    padding-inline: 7px 11px;
+  }
+}
+
+/* Citations and links in panels and captions. */
+.bt-ref-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--bt-accent);
+  cursor: pointer;
+  text-decoration: underline dotted rgba(227, 180, 110, 0.7);
+  text-underline-offset: 3px;
+}
+
+.bt-source-cites {
+  margin: 0.3em 0 0 !important;
+  font-size: 0.82em;
+  color: var(--bt-text-dim);
+}
+
+.bt-cite {
+  color: #e6c38a;
+  text-decoration: underline;
+  text-decoration-color: rgba(230, 195, 138, 0.5);
+  text-underline-offset: 2px;
+}
+
+.bt-cite-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.bt-verse-links {
+  margin: 0.2em 0 0 !important;
+  font-size: 0.8em;
+}
+
+.bt-verse-links a {
+  color: var(--bt-text-dim);
+}
+
+/* Places and sources lists. */
+.bt-dialog-places,
+.bt-dialog-sources {
+  width: min(560px, 100%);
+}
+
+.bt-places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bt-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.4em 0.8em;
+  border-radius: 12px;
+  border: 1px solid var(--bt-line);
+  background: var(--bt-bg-raise);
+  text-align: start;
+  cursor: pointer;
+}
+
+.bt-place:hover {
+  border-color: rgba(227, 180, 110, 0.6);
+}
+
+.bt-place svg {
+  color: var(--bt-accent);
+  flex: none;
+}
+
+.bt-source-list {
+  margin: 10px 0 0;
+  padding-inline-start: 1.1em;
+}
+
+.bt-source-list li {
+  margin: 0 0 0.55em;
+  font-size: 0.92em;
+}
+
+.bt-source-list li.is-highlight {
+  color: var(--bt-accent);
+}
+
+.bt-source-list a {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .bt-hud-actions .bt-icon-btn:nth-child(2),
+  .bt-hud-actions .bt-icon-btn:nth-child(4) {
+    display: none; /* Stages and Help stay reachable from the timeline and the pause menu. */
+  }
+
+  .bt-hud-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .bt-chapter-card {
+    /* Room for the four visible buttons (4 × 44 px + 3 gaps) and the bar's own gap. */
+    max-width: calc(100vw - 24px - 12px - 4 * 44px - 3 * 6px - var(--bt-safe-l) - var(--bt-safe-r));
+  }
+
+  .bt-chapter-sub,
+  .bt-hud .bt-chapter-refs {
+    display: none;
+  }
+
+  .bt-caption {
+    font-size: 1em;
+    padding: 0.6em 0.85em;
+  }
+
+  .bt-explore-btn span {
+    display: none;
+  }
+
+  .bt-backdrop {
+    align-items: flex-end;
+    padding: calc(8px + var(--bt-safe-t)) 0 0 0;
+  }
+
+  .bt-dialog {
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: var(--bt-safe-b);
+  }
+
+  .bt-dialog-body {
+    padding: 14px 16px 18px;
+  }
+
+  .bt-legend li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bt-app[data-mode='intro'] .bt-screen,
+  .bt-app[data-mode='complete'] .bt-screen {
+    background: linear-gradient(180deg, rgba(12, 8, 5, 0.6) 0%, rgba(12, 8, 5, 0.9) 40%);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .bt-chapter-sub,
+  .bt-hud .bt-chapter-refs {
+    display: none;
+  }
+
+  .bt-caption {
+    font-size: 0.95em;
+    max-width: min(640px, 100%);
+  }
+
+  .bt-tbtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bt-tbtn-play {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ----------------------------------------------------------------- motion */
+
+@keyframes bt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bt-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.bt-reduce-motion *,
+.bt-reduce-motion *::before,
+.bt-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-ui *,
+  .bt-ui *::before,
+  .bt-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------- Kurdish & Arabic (right to left) */
+
+[dir='rtl'] .bt-app,
+[dir='rtl'] .bt-ui {
+  --bt-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --bt-serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+[dir='rtl'] .bt-badge,
+[dir='rtl'] .bt-kicker,
+[dir='rtl'] .bt-title,
+[dir='rtl'] .bt-chapter-num,
+[dir='rtl'] .bt-dialog-body h3,
+[dir='rtl'] .bt-verse-range {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+[dir='rtl'] .bt-title {
+  line-height: 1.35;
+}
+
+/* Arabic script has no italic; keep quotations upright. */
+[dir='rtl'] .bt-caption-text.is-quote,
+[dir='rtl'] .bt-source-text,
+[dir='rtl'] .bt-translation {
+  font-style: normal;
+}
+
+/* Arabic mode quotes the Quran itself: use the Quran font for those excerpts. */
+[lang='ar'] .bt-caption-text.is-quote,
+[lang='ar'] blockquote.bt-source-text {
+  font-family: var(--bt-arabic);
+  line-height: 2;
+}
+
+[dir='rtl'] .bt-verse-num {
+  display: inline-block;
+  min-width: 2.2em;
+}
+
+[dir='rtl'] .bt-notice {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+/* The intro column sits on the right: mirror its wider outer padding. */
+[dir='rtl'] .bt-intro,
+[dir='rtl'] .bt-complete {
+  padding-left: calc(20px + var(--bt-safe-l));
+  padding-right: calc(max(20px, 6vw) + var(--bt-safe-r));
+}
+
+/* Previous / next chevrons point along the reading direction. */
+[dir='rtl'] .bt-tbtn-dir svg {
+  transform: scaleX(-1);
+}
+
+/* Kurdish and Arabic stage labels are longer: keep the centred timeline clear of the HUD buttons. */
+@media (min-width: 1280px) and (max-width: 1499px) {
+  [dir='rtl'] .bt-strip-label {
+    display: none;
+  }
+
+  [dir='rtl'] .bt-strip-item {
+    padding: 0 7px;
+  }
+}
+
+.bt-tafsir-label {
+  color: var(--bt-accent);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.bt-lang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.bt-dialog .bt-lang {
+  margin: 4px 0;
+}
+
+.bt-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+  padding: 0.35em 0.9em;
+}
+
+.bt-lang-btn[lang='ckb'],
+.bt-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.bt-lang-btn.is-active {
+  border-color: var(--bt-accent);
+  color: var(--bt-accent);
+}
+
+/* The intro scrim darkens the side the text starts from. */
+@media (min-width: 641px) {
+  [dir='rtl'] .bt-app[data-mode='intro'] .bt-screen,
+  [dir='rtl'] .bt-app[data-mode='complete'] .bt-screen {
+    background: linear-gradient(270deg, rgba(12, 8, 5, 0.88) 0%, rgba(12, 8, 5, 0.7) 45%, rgba(12, 8, 5, 0.15) 100%);
+  }
+}

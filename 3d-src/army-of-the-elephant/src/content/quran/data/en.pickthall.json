@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "id": "en.pickthall",
+    "language": "en",
+    "title": "The Meaning of the Glorious Koran",
+    "translator": "Mohammed Marmaduke William Pickthall",
+    "firstPublished": 1930,
+    "source": "Tanzil Project translation file en.pickthall",
+    "sourceUrl": "https://tanzil.net/trans/",
+    "license": "The 1930 translation is in the public domain in the United States (published 1930) and in countries whose copyright term is the author's life plus 70 years or less (the translator died in 1936). The digitised text is distributed by the Tanzil Project for non-commercial use.",
+    "retrieved": "2026-10-09",
+    "notice": "# --------------------------------------------------------------------\n#\n#  Quran Translation\n#  Name: Pickthall\n#  Translator: Mohammed Marmaduke William Pickthall\n#  Language: English\n#  ID: en.pickthall\n#  Last Update: September 4, 2010\n#  Source: Tanzil.net\n#\n# --------------------------------------------------------------------"
+  },
+  "verses": {
+    "2:125": "And when We made the House (at Makka) a resort for mankind and sanctuary, (saying): Take as your place of worship the place where Abraham stood (to pray). And We imposed a duty upon Abraham and Ishmael, (saying): Purify My house for those who go around and those who meditate therein and those who bow down and prostrate themselves (in worship).",
+    "2:126": "And when Abraham prayed: My Lord! Make this a region of security and bestow upon its people fruits, such of them as believe in Allah and the Last Day, He answered: As for him who disbelieveth, I shall leave him in contentment for a while, then I shall compel him to the doom of Fire - a hapless journey's end!",
+    "2:127": "And when Abraham and Ishmael were raising the foundations of the House, (Abraham prayed): Our Lord! Accept from us (this duty). Lo! Thou, only Thou, art the Hearer, the Knower.",
+    "3:96": "Lo! the first Sanctuary appointed for mankind was that at Becca, a blessed place, a guidance to the peoples;",
+    "3:97": "Wherein are plain memorials (of Allah's guidance); the place where Abraham stood up to pray; and whosoever entereth it is safe. And pilgrimage to the House is a duty unto Allah for mankind, for him who can find a way thither. As for him who disbelieveth, (let him know that) lo! Allah is Independent of (all) creatures.",
+    "5:97": "Allah hath appointed the Ka'bah, the Sacred House, a standard for mankind, and the Sacred Month and the offerings and the garlands. That is so that ye may know that Allah knoweth whatsoever is in the heavens and whatsoever is in the earth, and that Allah is Knower of all things.",
+    "14:37": "Our Lord! Lo! I have settled some of my posterity in an uncultivable valley near unto Thy holy House, our Lord! that they may establish proper worship; so incline some hearts of men that they may yearn toward them, and provide Thou them with fruits in order that they may be thankful.",
+    "105:1": "Hast thou not seen how thy Lord dealt with the owners of the Elephant?",
+    "105:2": "Did He not bring their stratagem to naught,",
+    "105:3": "And send against them swarms of flying creatures,",
+    "105:4": "Which pelted them with stones of baked clay,",
+    "105:5": "And made them like green crops devoured (by cattle)?",
+    "106:1": "For the taming of Qureysh.",
+    "106:2": "For their taming (We cause) the caravans to set forth in winter and summer.",
+    "106:3": "So let them worship the Lord of this House,",
+    "106:4": "Who hath fed them against hunger and hath made them safe from fear."
+  }
+}

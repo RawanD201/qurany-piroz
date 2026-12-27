@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "id": "ckb.hevi",
+    "language": "ckb",
+    "kind": "translation",
+    "title": "وەرگێڕانی هێڤی",
+    "translator": "ئەلەند کاوە عەلی ئەحمەد",
+    "translatorLatin": "Aland Kawa Ali Ahmad",
+    "firstPublished": 2024,
+    "source": "Hevi database (Hevi.db), table Ayats, column hevi",
+    "sourceUrl": "",
+    "license": "© Aland Kawa Ali Ahmad. All rights reserved; used in this experience with the translator’s permission.",
+    "retrieved": "2026-10-24",
+    "notice": "Hevi translation of the meanings of the Quran into Central Kurdish (Sorani). Do not copy without the translator’s permission."
+  },
+  "verses": {
+    "22:73": "ئەی خەڵکینە! وێنەێک هێنراوەتەوە، دەی بەوردی گوێبیستی بن: بەدڵنیاییەوە ئەوانەی خوارووی خودا کە بانگیان دەکەن، هەرگیز مێشێک دروست ناکەن، ئەگەرچی پێکەوە بۆ ئەو مەبەستە کۆببنەوە. ئەگەریش مێشەکە شتێکیان لێ ڕاپسکێنێت، ناتوانن لەدەست ئەو فریای بکەون؛ داواکار و داوالێکراو لاوازن.",
+    "29:41": "وێنەی ئەوانەی کە لە خوارووی خوداوە لاگرانیان داناوە وەک وێنەی ئەو جاڵجاڵۆکەیە کە شەوگەیەکی پێکهێنابێت لە کاتێکدا لاوازترینی شەوگەکان شەوگەی جاڵجاڵۆکەیە؛ ئەگەر دەیانزانی.",
+    "29:42": "بەڕاستی خودا دەزانێت کە لەخوارووی خۆیەوە بانگی چ شتێک دەکەن؛ هەر خۆیشیەتی پڕشکۆ و خیرەدمەند.",
+    "29:43": "ئەو وێنە هەمەجۆرانە بۆ ئینسانەکان دەهێنینەوە؛ تەنیا زاناکانیش بەبەردەوامی ئەقڵیان پێی دەشکێت."
+  }
+}

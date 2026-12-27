@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1424" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="An interactive 3D reflection on the crossing of the sea in the time of Moses, following the Quran (2:50, 7:103–137, 10:75–92, 20:77–79, 26:52–68, 44:17–24). Scenery and staging are artistic reconstructions."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>The Crossing of the Sea — an interactive reflection on the Quranic account</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" tabindex="-1" aria-label="3D view of the scene"></div>
+      <div id="touch-controls"></div>
+      <div id="ui"></div>
+    </div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #f3ead8; background: #0b1424; min-height: 100vh">
+        <h1>The Crossing of the Sea</h1>
+        <p>This interactive 3D experience requires JavaScript and WebGL 2. Please enable JavaScript or use a recent browser.</p>
+        <p><a href="/" style="color: #e8c27a">Return to the main website</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

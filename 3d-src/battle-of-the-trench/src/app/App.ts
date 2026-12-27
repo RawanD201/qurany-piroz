@@ -1,0 +1,1033 @@
+/**
+ * Application orchestrator: owns the renderer, scene, modules, timeline, camera,
+ * controls, audio and UI, runs the frame loop and implements every mode change
+ * (intro → guided ↔ free → complete), pausing, stage jumps, travel to places,
+ * and cleanup.
+ */
+import {
+  ACESFilmicToneMapping,
+  Mesh,
+  PCFShadowMap,
+  PerspectiveCamera,
+  SRGBColorSpace,
+  Scene,
+  Vector3,
+  WebGLRenderer,
+  type Material,
+} from 'three';
+import type { EnvState, FrameContext, NarrationCue, ObjectId, QualityProfile, WalkWorld } from '../core/types';
+import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
+import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice } from '../core/quality';
+import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
+import { ListenerBag } from '../core/events';
+import { copyEnv, createEnv } from '../core/env';
+import { CHAPTERS } from '../content/chapters';
+import { OBJECTS } from '../content/objects';
+import { format, resolveLanguage, strings, setLocale } from '../i18n';
+import { Timeline } from '../narrative/Timeline';
+import { CameraDirector } from './CameraDirector';
+import { TRENCH } from '../world/layout';
+import { baseHeight, groundHeight, trenchDistance } from '../world/terrainHeight';
+import { Terrain } from '../world/Terrain';
+import { Trench } from '../world/Trench';
+import { Settlement } from '../world/Settlement';
+import { Camps } from '../world/Camps';
+import { Vegetation } from '../world/Vegetation';
+import { People } from '../world/People';
+import { Effects } from '../world/Effects';
+import { Landmarks } from '../world/Landmarks';
+import { createWalkWorld } from '../world/walkWorld';
+import { Atmosphere } from '../env/Atmosphere';
+import { AudioEngine } from '../audio/AudioEngine';
+import { PlayerController, type BlockReason } from '../controls/PlayerController';
+import { Interactions } from '../interaction/Interactions';
+import { UI, type AppMode, type CaptionData, type UIHandlers } from '../ui/UI';
+
+type Mode = 'loading' | 'intro' | 'guided' | 'free' | 'complete';
+
+interface Modules {
+  terrain: Terrain;
+  trench: Trench;
+  settlement: Settlement;
+  camps: Camps;
+  vegetation: Vegetation;
+  people: People;
+  effects: Effects;
+  landmarks: Landmarks;
+  atmosphere: Atmosphere;
+}
+
+/** Yield to the browser so the loading screen can paint (falls back to a timeout in background tabs). */
+const nextFrame = (): Promise<void> =>
+  new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (!done) {
+        done = true;
+        resolve();
+      }
+    };
+    requestAnimationFrame(finish);
+    setTimeout(finish, 60);
+  });
+
+export interface AppOptions {
+  mainSiteUrl: string;
+}
+
+export class App {
+  private readonly listeners = new ListenerBag();
+  private readonly listenersCleanup: Array<() => void> = [];
+  private readonly settings: Settings = loadSettings();
+  private readonly touch = isTouchDevice();
+  private readonly ui: UI;
+
+  private renderer: WebGLRenderer | null = null;
+  private readonly scene = new Scene();
+  private readonly camera = new PerspectiveCamera(55, 1, 0.3, 6000);
+  private readonly uniforms: SharedUniforms = createSharedUniforms();
+  private quality: QualityProfile = QUALITY_PRESETS.medium;
+  private dynRes: DynamicResolution | null = null;
+  private m: Modules | null = null;
+  private readonly timeline = new Timeline(CHAPTERS);
+  private readonly director: CameraDirector;
+  private player: PlayerController | null = null;
+  private interactions: Interactions | null = null;
+  private readonly audio = new AudioEngine();
+  private resizeObserver: ResizeObserver | null = null;
+  private readonly canvasHost: HTMLDivElement;
+  private readonly touchRoot: HTMLDivElement;
+  private readonly fadeEl: HTMLDivElement;
+
+  private mode: Mode = 'loading';
+  private paused = false;
+  private running = false;
+  private disposed = false;
+  private reducedMotion = false;
+  private time = 0;
+  private lastNow = 0;
+  private holdAfterEnd = 0;
+  private resumeAfterPanel = false;
+  private panelOpen = false;
+  private transitioning = false;
+  private focusId: ObjectId | null = null;
+  private focusTimer = 0;
+  private uiTimer = 0;
+  private lastCueKey = '';
+  private lastChip = '';
+  private lastToast = 0;
+  /** Development aid: a fixed camera set from the debug handle. */
+  private debugView: { pos: [number, number, number]; look: [number, number, number] } | null = null;
+
+  /** The environment the modules see (a copy of the timeline's). */
+  private readonly env: EnvState = createEnv();
+  private readonly ctx: FrameContext;
+  private readonly tmpV = new Vector3();
+
+  constructor(private readonly root: HTMLElement, private readonly opts: AppOptions) {
+    setLocale(resolveLanguage());
+    this.reducedMotion = resolveReducedMotion(this.settings);
+    this.director = new CameraDirector(this.camera, (x, z) => groundHeight(x, z, this.env.dig));
+
+    this.canvasHost = document.createElement('div');
+    this.canvasHost.className = 'bt-canvas-host';
+    this.touchRoot = document.createElement('div');
+    this.touchRoot.className = 'bt-touch-root';
+    this.fadeEl = document.createElement('div');
+    this.fadeEl.className = 'bt-fade';
+    this.fadeEl.setAttribute('aria-hidden', 'true');
+    this.root.append(this.canvasHost, this.touchRoot, this.fadeEl);
+
+    this.ui = new UI(this.root, this.createHandlers(), this.settings, { mainSiteUrl: opts.mainSiteUrl, touch: this.touch });
+
+    this.ctx = {
+      dt: 0,
+      time: 0,
+      env: this.env,
+      camera: this.camera,
+      quality: this.quality,
+      reducedMotion: this.reducedMotion,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+
+  async boot(): Promise<void> {
+    const s = strings().ui.app.loading;
+    this.ui.setMode('loading');
+    this.ui.setLoading(0, s.renderer);
+
+    const support = probeWebGL2();
+    if (!support.ok) {
+      this.ui.showFallback('no-webgl');
+      return;
+    }
+
+    try {
+      await this.build(support.gl);
+    } catch (err) {
+      console.error('[trench] Failed to start', err);
+      this.ui.showFallback('error', err instanceof Error ? err.message : String(err));
+      this.dispose();
+      return;
+    }
+    if (this.disposed) return;
+
+    this.attachGlobalListeners();
+    this.ui.setLoading(1, s.ready);
+    this.enterIntro();
+    this.startLoop();
+  }
+
+  private async build(probeGl: WebGL2RenderingContext | null): Promise<void> {
+    const s = strings().ui.app.loading;
+    const step = async (p: number, msg: string): Promise<void> => {
+      this.ui.setLoading(p, msg);
+      await nextFrame();
+    };
+
+    const level = this.settings.quality === 'auto' ? detectAutoQuality(probeGl) : this.settings.quality;
+    releaseProbe(probeGl);
+    this.quality = QUALITY_PRESETS[level];
+    this.ctx.quality = this.quality;
+
+    const renderer = new WebGLRenderer({
+      antialias: this.quality.antialias,
+      powerPreference: 'high-performance',
+      alpha: false,
+      stencil: false,
+    });
+    this.renderer = renderer;
+    renderer.outputColorSpace = SRGBColorSpace;
+    renderer.toneMapping = ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    renderer.shadowMap.enabled = this.quality.shadows;
+    renderer.shadowMap.type = PCFShadowMap;
+    renderer.domElement.className = 'bt-canvas';
+    renderer.domElement.setAttribute('aria-label', strings().ui.app.title);
+    this.canvasHost.appendChild(renderer.domElement);
+    this.dynRes = new DynamicResolution(renderer, this.quality);
+    this.camera.far = this.quality.drawDistance;
+    this.resize();
+
+    const q = this.quality;
+    const u = this.uniforms;
+    await step(0.06, s.terrain);
+    const terrain = new Terrain({ quality: q, uniforms: u });
+    this.scene.add(terrain.object);
+
+    await step(0.2, s.trench);
+    const trench = new Trench({ quality: q, uniforms: u });
+    this.scene.add(trench.object);
+
+    await step(0.32, s.settlement);
+    const settlement = new Settlement({ quality: q, uniforms: u });
+    this.scene.add(settlement.object);
+
+    await step(0.44, s.camps);
+    const camps = new Camps({ quality: q, uniforms: u });
+    this.scene.add(camps.object);
+
+    await step(0.56, s.vegetation);
+    const vegetation = new Vegetation({ quality: q, uniforms: u });
+    this.scene.add(vegetation.object);
+
+    await step(0.68, s.people);
+    const people = new People({
+      quality: q,
+      uniforms: u,
+      fortDoors: settlement.fortDoors,
+      lookouts: settlement.strongholdRoofs,
+      ownFires: camps.ownFires,
+      enemyFires: camps.enemyFires,
+    });
+    const effects = new Effects({ quality: q, uniforms: u, hearths: settlement.hearths, ownFires: camps.ownFires, enemyFires: camps.enemyFires });
+    const landmarks = new Landmarks();
+    this.scene.add(people.object, effects.object, landmarks.object);
+
+    await step(0.78, s.atmosphere);
+    const atmosphere = new Atmosphere({ scene: this.scene, quality: q, uniforms: u });
+    this.scene.add(atmosphere.object);
+
+    this.m = { terrain, trench, settlement, camps, vegetation, people, effects, landmarks, atmosphere };
+
+    await step(0.84, s.audio);
+    const walk: WalkWorld = createWalkWorld(
+      [...settlement.obstacles, ...vegetation.obstacles],
+      [(x, z, r, env) => camps.blocked(x, z, r, env), (x, z, r, env) => settlement.gateBlocked(x, z, r, env)],
+      () => this.env,
+    );
+    const player = new PlayerController({
+      camera: this.camera,
+      canvas: renderer.domElement,
+      touchRoot: this.touchRoot,
+      renderer,
+      scene: this.scene,
+      walk,
+      getSettings: () => this.settings,
+      language: resolveLanguage(),
+      direction: document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr',
+      reducedMotion: () => this.reducedMotion,
+      notify: (text) => this.toast(text, true),
+    });
+    this.player = player;
+    player.onTap = (x, y) => this.onTap(x, y);
+    player.onInspect = () => this.inspectFocused();
+    player.onBlocked = (r) => this.onBlocked(r);
+
+    const interactions = new Interactions({ camera: this.camera });
+    interactions.register([
+      ...trench.interactables,
+      ...settlement.interactables,
+      ...camps.interactables,
+      ...people.interactables,
+      ...landmarks.interactables,
+    ]);
+    this.interactions = interactions;
+    this.scene.add(interactions.object);
+
+    // Prime the world in its first chapter state, then compile shaders up front.
+    await step(0.9, s.shaders);
+    this.timeline.goTo(0, 'snap');
+    this.syncEnv();
+    this.placeAttractCamera(0);
+    this.updateModules(0);
+    try {
+      await renderer.compileAsync(this.scene, this.camera);
+    } catch {
+      // compileAsync is an optimisation only.
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Frame loop
+  // ---------------------------------------------------------------------------
+
+  private startLoop(): void {
+    if (!this.renderer || this.running || this.disposed) return;
+    this.running = true;
+    this.lastNow = performance.now();
+    this.renderer.setAnimationLoop((now) => this.frame(now));
+  }
+
+  private stopLoop(): void {
+    this.running = false;
+    this.renderer?.setAnimationLoop(null);
+  }
+
+  private frame(now: number): void {
+    const renderer = this.renderer;
+    const m = this.m;
+    if (!renderer || !m) return;
+    const frameMs = now - this.lastNow;
+    this.lastNow = now;
+    // The guided journey can play faster; the step keeps its cap so the world stays stable.
+    const speed = this.mode === 'guided' && this.timeline.playing ? this.settings.playbackSpeed : 1;
+    const dt = Math.min(Math.max(frameMs / 1000, 0) * speed, 0.1);
+    this.time += dt;
+
+    // Narrative / environment
+    this.timeline.update(dt);
+    this.handleChapterEnd(dt);
+    this.syncEnv();
+    const env = this.env;
+
+    // Camera
+    if (this.mode === 'free' && this.player) {
+      this.player.update(this.fillCtx(dt));
+    } else if (this.debugView) {
+      this.camera.position.fromArray(this.debugView.pos);
+      this.camera.lookAt(this.debugView.look[0], this.debugView.look[1], this.debugView.look[2]);
+    } else if (this.mode === 'intro') {
+      this.placeAttractCamera(this.time);
+    } else {
+      const lead = () => this.director.update(this.timeline.progress, this.time, dt, this.reducedMotion);
+      if (this.player && this.mode === 'guided') this.player.followStory(Math.min(frameMs / 1000, 0.1), !this.timeline.playing, lead);
+      else lead();
+    }
+
+    // Shared uniforms written by the app
+    const U = this.uniforms;
+    U.uTime.value = this.time;
+    U.uDig.value = env.dig;
+    U.uCamps.value = env.camps;
+    U.uCollapse.value = env.collapse;
+    U.uWithdraw.value = env.withdraw;
+    U.uDust.value = Math.min(1, env.dust * 0.6 + env.remains * 0.1);
+
+    this.updateModules(dt);
+    this.audio.update(this.ctx);
+    this.updateInteractionUI(dt);
+
+    renderer.toneMappingExposure = m.atmosphere.exposure;
+    renderer.render(this.scene, this.camera);
+    this.dynRes?.update(frameMs);
+  }
+
+  private syncEnv(): void {
+    copyEnv(this.env, this.timeline.env);
+  }
+
+  private fillCtx(dt: number): FrameContext {
+    const c = this.ctx;
+    c.dt = dt;
+    c.time = this.time;
+    c.reducedMotion = this.reducedMotion;
+    c.quality = this.quality;
+    return c;
+  }
+
+  private updateModules(dt: number): void {
+    const m = this.m;
+    if (!m) return;
+    const ctx = this.fillCtx(dt);
+    m.atmosphere.update(ctx);
+    m.terrain.update(ctx);
+    m.trench.update(ctx);
+    m.settlement.update(ctx);
+    m.camps.update(ctx);
+    m.vegetation.update(ctx);
+    m.people.update(ctx);
+    m.effects.update(ctx);
+    m.landmarks.update(ctx);
+  }
+
+  private handleChapterEnd(dt: number): void {
+    const tl = this.timeline;
+    if (this.mode !== 'guided' || !tl.playing || !tl.ended || this.transitioning) {
+      this.holdAfterEnd = 0;
+      return;
+    }
+    this.holdAfterEnd += dt;
+    if (this.holdAfterEnd < 1.5) return;
+    this.holdAfterEnd = 0;
+    if (tl.isLast) this.complete();
+    else this.goToChapter(tl.index + 1);
+  }
+
+  private updateInteractionUI(dt: number): void {
+    const inter = this.interactions;
+    if (!inter) return;
+    const env = this.env;
+    const showMarkers = this.settings.hotspots && (this.mode === 'free' || (this.mode === 'guided' && !this.timeline.playing));
+    inter.update(this.ctx, showMarkers, this.timeline.chapter.focus);
+
+    this.focusTimer -= dt;
+    if (this.focusTimer <= 0) {
+      this.focusTimer = 0.12;
+      let id: ObjectId | null = null;
+      if (this.mode === 'free' && !this.panelOpen && !this.paused) id = this.pointedAt();
+      this.player?.controls.setPickable(id !== null);
+      if (id !== this.focusId) {
+        this.focusId = id;
+        this.ui.setFocus(id);
+      }
+    }
+
+    const cue = this.mode === 'guided' ? this.timeline.activeCue : null;
+    const cueKey = cue ? `${this.timeline.index}:${cue.key}` : '';
+    if (cueKey !== this.lastCueKey) {
+      this.lastCueKey = cueKey;
+      this.ui.setCaption(cue ? this.captionFor(cue) : null);
+    }
+    this.uiTimer -= dt;
+    if (this.uiTimer <= 0) {
+      this.uiTimer = 0.25;
+      if (this.mode === 'guided') this.ui.setGuidedState(this.timeline.playing, this.timeline.progress);
+      const chip = this.mode === 'guided' || this.mode === 'free' ? this.statusChip(env) : '';
+      if (chip !== this.lastChip) {
+        this.lastChip = chip;
+        this.ui.setDayChip(chip || null);
+      }
+    }
+  }
+
+  /** A small status line under the stage card. */
+  private statusChip(env: Readonly<EnvState>): string {
+    const t = strings().ui.hud;
+    if (env.wind > 0.4) return t.chipWind;
+    if (env.diggers > 0.3 && env.dig > 0.02 && env.dig < 0.99) return t.chipDig;
+    if (this.timeline.chapter.id === 'trial') return t.chipSiege;
+    return '';
+  }
+
+  private captionFor(cue: NarrationCue): CaptionData {
+    const ch = strings().content.chapters[this.timeline.chapter.id];
+    return { kind: cue.kind, text: ch.cues[cue.key] ?? '', refs: cue.refs, cites: cue.cites };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Modes and navigation
+  // ---------------------------------------------------------------------------
+
+  private enterIntro(): void {
+    this.mode = 'intro';
+    this.timeline.mode = 'guided';
+    this.timeline.playing = false;
+    this.timeline.goTo(0, 'snap');
+    this.syncEnv();
+    this.ui.setCaption(null);
+    this.lastCueKey = '';
+    this.ui.setMode('intro');
+    this.ui.setChapter(0);
+    this.ui.showIntro();
+    this.refreshControls();
+  }
+
+  private start(mode: 'guided' | 'free'): void {
+    void this.unlockAudio();
+    if (mode === 'guided') {
+      this.setGuided(0);
+    } else {
+      this.fadeTransition(() => {
+        // Free exploration starts with the trench dug and the camps in place (stage 3).
+        this.timeline.goTo(2, 'snap', CHAPTERS[2].duration * 0.7);
+        this.syncEnv();
+        this.enterFree(true);
+      });
+    }
+    if (!this.settings.seenHelp) {
+      this.settings.seenHelp = true;
+      saveSettings(this.settings);
+      if (mode === 'free') this.ui.openHelp();
+    }
+  }
+
+  /** Enter guided mode, playing chapter `index` from its start. */
+  private setGuided(index: number): void {
+    this.mode = 'guided';
+    this.timeline.mode = 'guided';
+    this.timeline.goTo(index, 'smooth', 0);
+    this.timeline.playing = true;
+    this.director.setKeys(this.timeline.chapter.camera);
+    this.director.blendFromCurrent(this.reducedMotion ? 1.2 : 2.5);
+    this.ui.setMode('guided');
+    this.ui.setChapter(this.timeline.index);
+    this.refreshControls();
+  }
+
+  /** Enter free exploration at the current chapter. `spawn` = use the chapter's spawn point. */
+  private enterFree(spawn: boolean): void {
+    const player = this.player;
+    if (!player) return;
+    this.mode = 'free';
+    this.timeline.mode = 'free';
+    this.timeline.playing = true;
+    this.ui.setCaption(null);
+    this.lastCueKey = '';
+    let placed = false;
+    if (!spawn) {
+      const dir = this.camera.getWorldDirection(this.tmpV);
+      placed = player.placeAt(this.camera.position, Math.atan2(-dir.x, -dir.z), 0);
+    }
+    if (!placed) player.spawn(this.timeline.chapter.spawn);
+    this.ui.setMode('free');
+    this.ui.setChapter(this.timeline.index);
+    this.refreshControls();
+  }
+
+  /** Go straight to a place (from the Places panel); switches to free exploration. */
+  private travel(id: ObjectId): void {
+    const spot = OBJECTS[id].visit;
+    if (!spot || !this.player) return;
+    this.resumeExperience();
+    this.fadeTransition(() => {
+      if (this.mode !== 'free') {
+        this.enterFree(true);
+      }
+      this.player?.spawn({ x: spot.x, z: spot.z, yaw: spot.yaw });
+      this.toast(format(strings().ui.app.toasts.travelled, { name: strings().content.objects[id].name }), true);
+    });
+  }
+
+  private goToChapter(index: number): void {
+    const tl = this.timeline;
+    if (index < 0 || index >= tl.count) return;
+    const adjacentForward = index === tl.index + 1;
+    if (this.mode === 'guided') {
+      if (adjacentForward) {
+        tl.goTo(index, 'smooth');
+        tl.playing = true;
+        this.director.setKeys(tl.chapter.camera);
+        this.director.blendFromCurrent(this.reducedMotion ? 1 : 2);
+        this.ui.setChapter(index);
+      } else {
+        this.fadeTransition(() => {
+          tl.goTo(index, 'snap');
+          tl.playing = true;
+          this.syncEnv();
+          this.director.setKeys(tl.chapter.camera);
+          this.director.blendFromCurrent(0);
+          this.ui.setChapter(index);
+        });
+      }
+    } else if (this.mode === 'free') {
+      this.fadeTransition(() => {
+        tl.goTo(index, 'snap');
+        tl.playing = true;
+        this.syncEnv();
+        this.player?.spawn(tl.chapter.spawn);
+        this.ui.setChapter(index);
+      });
+    } else if (this.mode === 'complete' || this.mode === 'intro') {
+      this.fadeTransition(() => {
+        tl.goTo(index, 'snap');
+        this.syncEnv();
+        this.setGuided(index);
+        this.director.blendFromCurrent(0);
+      });
+    }
+  }
+
+  private complete(): void {
+    this.mode = 'complete';
+    this.timeline.playing = false;
+    this.ui.setCaption(null);
+    this.lastCueKey = '';
+    this.ui.setMode('complete');
+    this.refreshControls();
+    this.ui.showCompletion();
+  }
+
+  /** Fade to black, run `mid`, fade back in. Quicker for reduced motion. */
+  private fadeTransition(mid: () => void): void {
+    if (this.transitioning) return;
+    this.transitioning = true;
+    const half = this.reducedMotion ? 150 : 450;
+    this.fadeEl.style.transitionDuration = `${half}ms`;
+    this.fadeEl.classList.add('is-on');
+    window.setTimeout(() => {
+      if (this.disposed) return;
+      mid();
+      requestAnimationFrame(() => {
+        this.fadeEl.classList.remove('is-on');
+        window.setTimeout(() => {
+          this.transitioning = false;
+        }, half);
+      });
+    }, half);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pause / panels / input callbacks
+  // ---------------------------------------------------------------------------
+
+  private pauseExperience(showMenu: boolean): void {
+    if (this.paused) return;
+    this.paused = true;
+    this.stopLoop();
+    this.audio.suspend();
+    if (showMenu) this.ui.setPaused(true);
+    this.refreshControls();
+  }
+
+  private resumeExperience(): void {
+    if (!this.paused) return;
+    this.paused = false;
+    this.audio.resume();
+    this.startLoop();
+    this.refreshControls();
+  }
+
+  private onPanelChanged(open: boolean): void {
+    this.panelOpen = open;
+    if (open) {
+      if (this.mode === 'guided' && this.timeline.playing) {
+        this.timeline.playing = false;
+        this.resumeAfterPanel = true;
+      }
+    } else {
+      if (this.resumeAfterPanel && this.mode === 'guided') this.timeline.playing = true;
+      this.resumeAfterPanel = false;
+    }
+    this.refreshControls();
+  }
+
+  /** Tells the controls whether one walks about, watches the story or has a panel open. */
+  private refreshControls(): void {
+    const { mode } = this;
+    this.player?.setMode(this.paused || this.panelOpen ? 'off' : mode === 'free' ? 'explore' : mode === 'guided' ? 'story' : 'off', mode === 'free');
+    if (mode === 'intro') this.player?.controls.resetZoom();
+  }
+
+  private onTap(ndcX: number, ndcY: number): void {
+    if (this.panelOpen || this.paused || !this.interactions) return;
+    if (this.mode !== 'guided' && this.mode !== 'free') return;
+    const id = this.interactions.pickAt(ndcX, ndcY, this.env);
+    if (id) this.ui.openInfo(id);
+  }
+
+  private inspectFocused(): void {
+    if (this.panelOpen || this.paused) return;
+    const id = this.pointedAt();
+    if (id) this.ui.openInfo(id);
+  }
+
+  /** What the visitor points at: under the mouse, or in the middle of the view when it is captured and on touch screens. */
+  private pointedAt(): ObjectId | null {
+    const { player, interactions } = this;
+    if (!player || !interactions) return null;
+    if (player.controls.device.isTouch || player.controls.pointerLocked) return interactions.focusCenter(this.env)?.id ?? null;
+    return player.pointer ? interactions.pickAt(player.pointer.x, player.pointer.y, this.env) : null;
+  }
+
+  private onBlocked(reason: BlockReason): void {
+    const t = strings().ui.app.toasts;
+    if (reason === 'edge') {
+      this.toast(t.edge);
+      return;
+    }
+    // Only explain steepness at the trench (hillsides need no explanation).
+    const p = this.player?.position;
+    if (p && p.x > TRENCH.x0 && p.x < TRENCH.x1 && Math.abs(trenchDistance(p.x, p.z)) < 9) this.toast(t.steep);
+  }
+
+  private toast(msg: string, force = false): void {
+    const now = performance.now();
+    if (!force && now - this.lastToast < 3000) return;
+    this.lastToast = now;
+    this.ui.toast(msg);
+  }
+
+  private async unlockAudio(): Promise<void> {
+    this.audio.setVolume(this.settings.volume);
+    this.audio.setEnabled(this.settings.soundEnabled);
+    const ok = await this.audio.unlock();
+    if (!ok && this.settings.soundEnabled && this.audio.state === 'locked') {
+      const retry = () => {
+        void this.audio.unlock();
+      };
+      this.listeners.add(window, 'pointerdown', retry, { once: true });
+      this.listeners.add(window, 'keydown', retry, { once: true });
+    }
+  }
+
+  private applySettings(changed: ReadonlyArray<keyof Settings>): void {
+    saveSettings(this.settings);
+    if (changed.includes('soundEnabled') || changed.includes('volume')) {
+      this.audio.setVolume(this.settings.volume);
+      this.audio.setEnabled(this.settings.soundEnabled);
+      if (this.settings.soundEnabled) void this.audio.unlock();
+    }
+    if (changed.includes('reducedMotion')) this.reducedMotion = resolveReducedMotion(this.settings);
+    if (changed.includes('quality')) {
+      const level = this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality;
+      this.applyQuality(QUALITY_PRESETS[level]);
+    }
+  }
+
+  private applyQuality(q: QualityProfile): void {
+    const renderer = this.renderer;
+    const m = this.m;
+    if (!renderer || !m || q === this.quality) return;
+    const structural = q.terrainSegments !== this.quality.terrainSegments || q.vegetationDensity !== this.quality.vegetationDensity;
+    const shadowsChanged = q.shadows !== this.quality.shadows;
+    this.quality = q;
+    this.ctx.quality = q;
+    this.dynRes?.setProfile(q);
+    this.camera.far = q.drawDistance;
+    this.camera.updateProjectionMatrix();
+    renderer.shadowMap.enabled = q.shadows;
+    if (shadowsChanged) {
+      this.scene.traverse((o) => {
+        if (o instanceof Mesh) {
+          const mats: Material[] = Array.isArray(o.material) ? o.material : [o.material];
+          for (const mat of mats) mat.needsUpdate = true;
+        }
+      });
+    }
+    if (structural) this.toast(strings().ui.app.toasts.qualityReload, true);
+  }
+
+  private createHandlers(): UIHandlers {
+    return {
+      start: (mode) => this.start(mode),
+      pauseChanged: (p) => (p ? this.pauseExperience(false) : this.resumeExperience()),
+      restartChapter: () => {
+        this.resumeExperience();
+        if (this.mode === 'guided' || this.mode === 'complete') this.setGuidedReplay();
+        else if (this.mode === 'free') this.goToChapterForce(this.timeline.index);
+      },
+      restartExperience: () => {
+        this.resumeExperience();
+        if (this.mode === 'free') this.goToChapterForce(0);
+        else
+          this.fadeTransition(() => {
+            this.timeline.goTo(0, 'snap');
+            this.syncEnv();
+            this.setGuided(0);
+            this.director.blendFromCurrent(0);
+          });
+      },
+      toIntro: () => {
+        this.resumeExperience();
+        this.fadeTransition(() => this.enterIntro());
+      },
+      selectChapter: (i) => {
+        this.resumeExperience();
+        if (this.mode === 'intro') void this.unlockAudio();
+        this.ui.closePanels();
+        this.goToChapter(i);
+      },
+      togglePlay: () => {
+        if (this.mode !== 'guided') return;
+        if (this.timeline.ended && this.timeline.isLast) return;
+        this.timeline.playing = !this.timeline.playing;
+        this.ui.setGuidedState(this.timeline.playing, this.timeline.progress);
+      },
+      next: () => {
+        if (this.timeline.isLast) this.complete();
+        else this.goToChapter(this.timeline.index + 1);
+      },
+      prev: () => this.goToChapter(this.timeline.index - 1),
+      replay: () => this.setGuidedReplay(),
+      exploreHere: () => {
+        this.resumeExperience();
+        this.enterFree(false);
+      },
+      watchGuided: () => {
+        this.resumeExperience();
+        this.fadeTransition(() => {
+          const i = this.timeline.index;
+          this.timeline.goTo(i, 'snap');
+          this.syncEnv();
+          this.setGuided(i);
+          this.director.blendFromCurrent(0);
+        });
+      },
+      exitToSite: () => this.exitToSite(),
+      settingsChanged: (s, changed) => {
+        Object.assign(this.settings, s);
+        this.applySettings(changed);
+      },
+      panelChanged: (open) => this.onPanelChanged(open),
+      inspect: () => {
+        if (this.focusId) this.ui.openInfo(this.focusId);
+      },
+      travel: (id) => this.travel(id),
+    };
+  }
+
+  private setGuidedReplay(): void {
+    this.fadeTransition(() => {
+      const i = this.timeline.index;
+      this.timeline.goTo(i, 'snap');
+      this.syncEnv();
+      this.setGuided(i);
+      this.director.blendFromCurrent(0);
+    });
+  }
+
+  private goToChapterForce(index: number): void {
+    const tl = this.timeline;
+    this.fadeTransition(() => {
+      tl.goTo(index, 'snap');
+      tl.playing = true;
+      this.syncEnv();
+      this.player?.spawn(tl.chapter.spawn);
+      this.ui.setChapter(index);
+    });
+  }
+
+  private exitToSite(): void {
+    const url = this.opts.mainSiteUrl;
+    this.dispose();
+    window.location.assign(url);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Camera for the intro screen
+  // ---------------------------------------------------------------------------
+
+  private placeAttractCamera(time: number): void {
+    const speed = this.reducedMotion ? 0.004 : 0.01;
+    const a = 1.3 + time * speed;
+    const cx = 0;
+    const cz = 120;
+    const r = 520;
+    const x = cx + Math.cos(a) * r;
+    const z = cz + Math.sin(a) * r;
+    const y = Math.max(baseHeight(x, z) + 70, 95);
+    this.camera.position.set(x, y, z);
+    this.camera.up.set(0, 1, 0);
+    this.camera.lookAt(0, 6, -60);
+    if (this.camera.fov !== 55) {
+      this.camera.fov = 55;
+      this.camera.updateProjectionMatrix();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Environment listeners
+  // ---------------------------------------------------------------------------
+
+  private attachGlobalListeners(): void {
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(this.root);
+    this.listeners.add(window, 'orientationchange', () => window.setTimeout(() => this.resize(), 250));
+
+    this.listeners.add(document, 'visibilitychange', () => {
+      if (document.hidden) {
+        if (this.mode === 'guided' || this.mode === 'free') this.pauseExperience(true);
+        else {
+          this.stopLoop();
+          this.audio.suspend();
+        }
+      } else if (!this.paused) {
+        this.audio.resume();
+        this.startLoop();
+      }
+    });
+    this.listeners.add(window, 'pagehide', () => this.audio.suspend());
+
+    const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (media) {
+      const onChange = () => {
+        this.reducedMotion = resolveReducedMotion(this.settings);
+      };
+      media.addEventListener('change', onChange);
+      this.listenersCleanup.push(() => media.removeEventListener('change', onChange));
+    }
+
+    const canvas = this.renderer?.domElement;
+    if (canvas) {
+      this.listeners.add(canvas, 'webglcontextlost', (e: Event) => {
+        e.preventDefault();
+        this.stopLoop();
+        this.audio.suspend();
+        this.ui.showFallback('context-lost');
+      });
+    }
+  }
+
+  private resize(): void {
+    const renderer = this.renderer;
+    if (!renderer) return;
+    const w = Math.max(1, this.root.clientWidth);
+    const h = Math.max(1, this.root.clientHeight);
+    renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Cleanup
+  // ---------------------------------------------------------------------------
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.stopLoop();
+    this.listeners.removeAll();
+    for (const fn of this.listenersCleanup.splice(0)) fn();
+    this.resizeObserver?.disconnect();
+    this.player?.dispose();
+    this.interactions?.dispose();
+    this.audio.dispose();
+    const m = this.m;
+    if (m) {
+      for (const mod of [m.terrain, m.trench, m.settlement, m.camps, m.vegetation, m.people, m.effects, m.landmarks, m.atmosphere]) {
+        try {
+          mod.dispose();
+        } catch (err) {
+          console.warn('[trench] dispose failed', err);
+        }
+      }
+    }
+    this.scene.clear();
+    this.renderer?.dispose();
+    this.renderer?.domElement.remove();
+    this.renderer = null;
+    this.ui.dispose();
+  }
+
+  /** Debug handle for development builds only. */
+  debug(): Record<string, unknown> {
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
+    const app = this;
+    return {
+      timeline: this.timeline,
+      camera: this.camera,
+      scene: this.scene,
+      env: this.env,
+      get renderer() {
+        return app.renderer;
+      },
+      get modules() {
+        return app.m;
+      },
+      get player() {
+        return app.player;
+      },
+      get interactions() {
+        return app.interactions;
+      },
+      get audio() {
+        return app.audio;
+      },
+      mode: () => this.mode,
+      goTo: (i: number) => this.goToChapter(i),
+      start: (mode: 'guided' | 'free') => this.start(mode),
+      travel: (id: ObjectId) => this.travel(id),
+      setTime: (t: number) => {
+        this.timeline.time = t;
+      },
+      setMode: (mode: AppMode) => this.ui.setMode(mode),
+      view: (pos: [number, number, number] | null, look?: [number, number, number]) => {
+        this.debugView = pos && look ? { pos, look } : null;
+      },
+      info: (id: ObjectId) => this.ui.openInfo(id),
+      /** Run `n` frames synchronously (useful when rAF is throttled). */
+      step: (n = 1, dtMs = 16.7) => {
+        for (let k = 0; k < n; k++) this.frame(this.lastNow + dtMs);
+      },
+      /** Freeze the story at chapter i, normalised time u, viewed by the guided camera (for screenshots). */
+      freeze: (i: number, u: number, frames = 90) => {
+        this.ui.closePanels();
+        this.paused = false;
+        this.mode = 'guided';
+        this.timeline.mode = 'guided';
+        this.debugView = null;
+        this.ui.setMode('guided');
+        this.refreshControls();
+        this.ui.setChapter(i);
+        this.timeline.goTo(i, 'snap', Math.max(0, u * CHAPTERS[i].duration - frames / 60));
+        this.timeline.playing = true;
+        this.syncEnv();
+        this.director.setKeys(CHAPTERS[i].camera);
+        this.director.blendFromCurrent(0);
+        for (let k = 0; k < frames; k++) this.frame(this.lastNow + 16.7);
+        this.timeline.playing = false;
+        return { chapter: i, time: this.timeline.time, camera: this.camera.position.toArray().map((v) => +v.toFixed(2)) };
+      },
+      stats: () => {
+        const r = app.renderer;
+        return r ? { calls: r.info.render.calls, triangles: r.info.render.triangles, geometries: r.info.memory.geometries, textures: r.info.memory.textures } : null;
+      },
+    };
+  }
+}
+
+// -----------------------------------------------------------------------------
+// WebGL capability probe
+// -----------------------------------------------------------------------------
+
+function probeWebGL2(): { ok: boolean; gl: WebGL2RenderingContext | null } {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false });
+    return { ok: !!gl, gl };
+  } catch {
+    return { ok: false, gl: null };
+  }
+}
+
+function releaseProbe(gl: WebGL2RenderingContext | null): void {
+  try {
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch {
+    // ignore
+  }
+}

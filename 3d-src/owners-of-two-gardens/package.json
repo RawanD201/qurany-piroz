@@ -1,0 +1,40 @@
+{
+  "name": "owners-of-two-gardens",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Owners of the Two Gardens — an interactive 3D experience of the Quranic parable in Al-Kahf 18:32–44 (Three.js).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run validate:content",
+    "validate:content": "vitest run tests/content.test.ts",
+    "quran:fetch": "node scripts/fetch-quran-data.mjs",
+    "quran:verify": "node scripts/verify-quran-data.mjs",
+    "build:standalone": "node ../standalone/build-standalone.mjs owners-of-two-gardens"
+  },
+  "dependencies": {
+    "@fontsource/amiri-quran": "5.3.0",
+    "@fontsource/vazirmatn": "5.3.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.1",
+    "@types/three": "0.186.0",
+    "eslint": "^10.12.0",
+    "globals": "^16.5.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.1",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  }
+}

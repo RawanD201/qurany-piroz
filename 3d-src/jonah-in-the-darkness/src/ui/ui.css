@@ -1,0 +1,1699 @@
+/* Jonah in the Darkness — interface styles. All UI lives inside #ui (.jd-ui). */
+.jd-ui {
+  --ink: #eef2f7;
+  --ink-soft: #c9d3e0;
+  --muted: #9aa8ba;
+  --panel: rgba(5, 11, 22, 0.84);
+  --panel-solid: #070e1b;
+  --panel-border: rgba(233, 201, 138, 0.22);
+  --accent: #e9c98a;
+  --accent-ink: #1a1306;
+  --focus: #ffe2a8;
+  --quran: #8fd6c8;
+  --interp: #cdb2ee;
+  --tradition: #9fc2ef;
+  --artistic: #f0b48a;
+  --radius: 14px;
+  --gap: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --fs: 15px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.5;
+}
+
+.jd-ui.jd-large-text {
+  --fs: 18px;
+}
+
+.jd-ui * {
+  box-sizing: border-box;
+}
+
+.jd-ui > * {
+  pointer-events: auto;
+}
+
+.jd-ui [hidden] {
+  display: none !important;
+}
+
+.jd-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.jd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 220, 0.22);
+  background: rgba(244, 236, 220, 0.08);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jd-btn:hover {
+  background: rgba(244, 236, 220, 0.16);
+  border-color: rgba(244, 236, 220, 0.4);
+}
+
+.jd-btn:active {
+  transform: translateY(1px);
+}
+
+.jd-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.jd-btn:focus-visible,
+.jd-chip:focus-visible,
+.jd-ui a:focus-visible,
+.jd-ui input:focus-visible,
+.jd-ui select:focus-visible,
+.jd-ui summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.jd-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.jd-primary:hover {
+  background: #f4dcaa;
+}
+
+.jd-icon-btn {
+  padding: 8px 12px;
+  min-width: 44px;
+}
+
+.jd-icon {
+  flex: none;
+}
+
+.jd-link {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jd-small,
+.jd-ui .jd-small {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.jd-small-btn {
+  min-height: 40px;
+  margin-top: 8px;
+}
+
+.jd-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  margin: 2px 6px 2px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 214, 200, 0.45);
+  background: rgba(143, 214, 200, 0.1);
+  color: var(--quran);
+  font: inherit;
+  font-size: 0.86em;
+  cursor: pointer;
+}
+
+.jd-chip:hover {
+  background: rgba(143, 214, 200, 0.22);
+}
+
+.jd-chip-small {
+  min-height: 28px;
+  padding: 2px 10px;
+}
+
+.jd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.jd-actions-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.jd-spacer {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------- loading */
+.jd-loading {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-loading, 60);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 42%, #0c1a30 0%, #02050b 70%);
+  transition: opacity 0.6s ease;
+}
+
+.jd-loading.jd-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jd-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 6vw, 46px);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.jd-loading-bar {
+  width: min(360px, 80vw);
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(244, 236, 220, 0.15);
+  overflow: hidden;
+}
+
+.jd-loading-bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.jd-loading-label {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- HUD */
+.jd-hud {
+  position: absolute;
+  top: calc(10px + var(--safe-t));
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: var(--z-hud, 20);
+}
+
+.jd-hud > * {
+  pointer-events: auto;
+}
+
+.jd-hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.jd-hud-left > * {
+  pointer-events: auto;
+}
+
+.jd-hud-box {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jd-hud-mode {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.jd-hud-chapter {
+  font-family: var(--serif);
+  font-size: 1.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jd-hud-right {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.jd-hud-right .jd-btn {
+  border-color: transparent;
+  background: transparent;
+}
+
+.jd-hud-right .jd-btn:hover {
+  background: rgba(244, 236, 220, 0.12);
+}
+
+/* ---------------------------------------------------------------- narration */
+.jd-narration {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px - var(--safe-l) - var(--safe-r)));
+  padding: 14px 18px 10px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-hud, 20);
+}
+
+.jd-narr-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.jd-narr-head-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jd-speed {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.jd-speed.jd-speed-fast {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.jd-narr-status {
+  color: var(--accent);
+}
+
+.jd-narr-title {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+
+.jd-narr-speaker {
+  margin: 4px 0 0;
+  font-size: 0.75em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.jd-narr-text {
+  margin: 2px 0 8px;
+  min-height: 3em;
+  font-size: 1.04em;
+  color: var(--ink);
+}
+
+.jd-fade-in {
+  animation: jd-fade 0.6s ease;
+}
+
+@keyframes jd-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.jd-narr-refs {
+  margin-bottom: 8px;
+}
+
+.jd-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(244, 236, 220, 0.14);
+  overflow: hidden;
+}
+
+.jd-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.jd-narr-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.jd-narration.jd-ended .jd-next {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------------------------------------------------------------- key verse */
+.jd-keyverse {
+  position: absolute;
+  top: calc(102px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(680px, calc(100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  z-index: var(--z-hud, 20);
+}
+
+.jd-keyverse.jd-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.jd-keyverse-card {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: rgba(3, 8, 18, 0.86);
+  border: 1px solid rgba(143, 214, 200, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.jd-arabic {
+  margin: 0 0 6px;
+  font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  font-size: 1.55em;
+  line-height: 2.1;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: #fff7e6;
+}
+
+.jd-translation {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.05em;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.jd-keyverse-ref {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+/* ---------------------------------------------------------------- free tools */
+/* The lower corners belong to the controls (src/controls/haram): on computers the tools stand at
+   the lower left, on touch screens, where the joystick is, below the bar at the top. */
+.jd-free-tools {
+  position: absolute;
+  left: calc(16px + var(--safe-l));
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: var(--z-hud, 20);
+}
+
+.jd-tool {
+  background: var(--panel);
+  border-color: var(--panel-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.jd-free-state {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  font-size: 0.8em;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.jd-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.jd-inline-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- info panel */
+.jd-info {
+  position: absolute;
+  top: calc(70px + var(--safe-t));
+  right: calc(12px + var(--safe-r));
+  width: min(420px, 40vw);
+  max-height: calc(100% - 180px - var(--safe-t) - var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-panel, 30);
+  overflow: hidden;
+}
+
+.jd-info-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 6px 18px;
+}
+
+.jd-info-title {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+
+.jd-info-body {
+  padding: 0 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jd-info-body h3 {
+  margin: 14px 0 4px;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.jd-info-body p {
+  margin: 0 0 6px;
+}
+
+.jd-info-summary {
+  color: var(--ink-soft);
+}
+
+.jd-statements {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jd-statement {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(244, 236, 220, 0.05);
+  border-inline-start: 3px solid var(--muted);
+}
+
+.jd-kind-quran {
+  border-inline-start-color: var(--quran);
+}
+
+.jd-kind-interpretation {
+  border-inline-start-color: var(--interp);
+}
+
+.jd-kind-tradition {
+  border-inline-start-color: var(--tradition);
+}
+
+.jd-kind-artistic {
+  border-inline-start-color: var(--artistic);
+}
+
+.jd-tag {
+  display: inline-block;
+  margin-inline-end: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+
+.jd-tag-quran {
+  background: rgba(143, 214, 200, 0.18);
+  color: var(--quran);
+}
+
+.jd-tag-interpretation {
+  background: rgba(205, 178, 238, 0.18);
+  color: var(--interp);
+}
+
+.jd-tag-tradition {
+  background: rgba(159, 194, 239, 0.18);
+  color: var(--tradition);
+}
+
+.jd-tag-artistic {
+  background: rgba(240, 180, 138, 0.18);
+  color: var(--artistic);
+}
+
+.jd-statement-text {
+  color: var(--ink);
+}
+
+.jd-statement-refs {
+  display: block;
+  margin-top: 4px;
+}
+
+.jd-legend {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+.jd-legend summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.jd-legend ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------------------------------------------------------------- overlays */
+.jd-hover-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.85);
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  font-size: 0.88em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: var(--z-toast, 50);
+}
+
+.jd-toast {
+  position: absolute;
+  left: 50%;
+  top: calc(120px + var(--safe-t));
+  transform: translateX(-50%) translateY(-6px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 15, 26, 0.9);
+  border: 1px solid var(--panel-border);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: var(--z-toast, 50);
+  pointer-events: none;
+}
+
+.jd-toast.jd-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+/* ---------------------------------------------------------------- dialogs */
+.jd-modal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-modal, 40);
+}
+
+.jd-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l));
+  background: rgba(5, 8, 14, 0.55);
+  pointer-events: auto;
+  animation: jd-fade 0.25s ease;
+}
+
+.jd-dialog {
+  width: min(520px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.jd-dialog-wide {
+  width: min(760px, 100%);
+}
+
+.jd-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 8px 22px;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.08);
+}
+
+.jd-dialog-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.45em;
+}
+
+.jd-dialog-body {
+  padding: 12px 22px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jd-dialog-body h3 {
+  margin: 18px 0 6px;
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.jd-intro .jd-dialog {
+  background: rgba(4, 9, 19, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.jd-intro .jd-dialog-title {
+  font-size: clamp(26px, 5vw, 40px);
+}
+
+.jd-intro-sub {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.15em;
+  color: var(--ink-soft);
+}
+
+.jd-intro-lead {
+  margin: 0 0 4px;
+}
+
+.jd-big {
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  text-align: start;
+}
+
+.jd-big-label {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.jd-big-hint {
+  font-size: 0.86em;
+  opacity: 0.8;
+}
+
+.jd-notice {
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(240, 180, 138, 0.08);
+  border: 1px solid rgba(240, 180, 138, 0.28);
+}
+
+.jd-notice h3 {
+  margin: 0 0 6px !important;
+  color: var(--artistic) !important;
+}
+
+.jd-notice p {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+}
+
+.jd-actions-secondary .jd-btn {
+  min-height: 40px;
+}
+
+/* ---------------------------------------------------------------- verses */
+.jd-verses {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jd-verse-group-title {
+  margin: 0 0 6px !important;
+}
+
+.jd-verse {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.08);
+}
+
+.jd-verse-key {
+  margin: 0 0 4px;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.jd-verse .jd-arabic {
+  text-align: right;
+}
+
+.jd-verse .jd-translation {
+  font-style: normal;
+}
+
+.jd-attribution {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 236, 220, 0.1);
+  font-size: 0.82em;
+  color: var(--muted);
+}
+
+.jd-attribution p {
+  margin: 0 0 6px;
+}
+
+.jd-attribution a,
+.jd-dialog a:not(.jd-btn) {
+  color: var(--quran);
+}
+
+.jd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.jd-tab {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 220, 0.2);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.88em;
+  cursor: pointer;
+}
+
+.jd-tab[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- lists */
+.jd-chapter-list,
+.jd-place-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jd-chapter,
+.jd-place {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(244, 236, 220, 0.05);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.jd-place {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jd-chapter:hover,
+.jd-place:hover {
+  background: rgba(244, 236, 220, 0.1);
+}
+
+.jd-chapter.jd-current {
+  border-color: var(--accent);
+}
+
+.jd-chapter-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(233, 201, 138, 0.14);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.jd-chapter-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.jd-chapter-title,
+.jd-place-title {
+  font-family: var(--serif);
+  font-size: 1.08em;
+}
+
+.jd-chapter-sub,
+.jd-place-sub {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.jd-help-list {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.jd-help-list li {
+  margin-bottom: 4px;
+}
+
+/* ---------------------------------------------------------------- settings */
+.jd-fieldset {
+  margin: 0 0 14px;
+  padding: 10px 14px 6px;
+  border: 1px solid rgba(244, 236, 220, 0.12);
+  border-radius: 12px;
+}
+
+.jd-fieldset legend {
+  padding: 0 6px;
+  color: var(--accent);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.jd-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.jd-field label {
+  flex: 1;
+}
+
+.jd-field-range input {
+  flex: 1.2;
+  accent-color: var(--accent);
+}
+
+.jd-field-range output {
+  width: 52px;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jd-field-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.jd-field select {
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 236, 220, 0.25);
+  background: #0d1729;
+  color: var(--ink);
+  font: inherit;
+}
+
+.jd-show-narrow {
+  display: none !important;
+}
+
+.jd-collapse {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.jd-narration.jd-collapsed .jd-narr-title,
+.jd-narration.jd-collapsed .jd-narr-speaker,
+.jd-narration.jd-collapsed .jd-narr-text,
+.jd-narration.jd-collapsed .jd-narr-refs {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 760px) {
+  .jd-hide-narrow .jd-btn-label,
+  .jd-hud-right .jd-btn-label {
+    display: none;
+  }
+  .jd-hud-right .jd-hide-narrow,
+  .jd-narr-controls .jd-hide-narrow {
+    display: none;
+  }
+  .jd-narr-controls .jd-btn-label {
+    display: none;
+  }
+  .jd-keyverse {
+    top: calc(66px + var(--safe-t));
+  }
+  .jd-arabic {
+    font-size: 1.3em;
+  }
+  .jd-narr-text {
+    font-size: 0.95em;
+    min-height: 2.4em;
+    margin-bottom: 4px;
+  }
+  .jd-show-narrow {
+    display: inline-flex !important;
+  }
+  .jd-narr-refs,
+  .jd-narr-speaker {
+    display: none;
+  }
+  .jd-narration {
+    padding: 10px 12px 8px;
+  }
+  .jd-narr-title {
+    font-size: 1.12em;
+  }
+  .jd-narr-controls {
+    gap: 4px;
+  }
+  .jd-narr-controls .jd-icon-btn {
+    padding: 6px 9px;
+  }
+  .jd-keyverse-card {
+    padding: 8px 12px;
+  }
+  .jd-keyverse .jd-arabic {
+    font-size: 1.12em;
+    line-height: 1.85;
+    margin-bottom: 2px;
+  }
+  .jd-keyverse .jd-translation {
+    font-size: 0.9em;
+  }
+  .jd-keyverse-ref .jd-small {
+    font-size: 0.72em;
+  }
+}
+
+/* Seven 44px controls do not fit a 360px-wide phone; tighten them so the last one is not clipped. */
+@media (max-width: 380px) {
+  .jd-narr-controls {
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .jd-narr-controls .jd-icon-btn {
+    min-width: 40px;
+    padding: 6px 8px;
+  }
+}
+
+.jd-touch .jd-free-tools {
+  top: calc(66px + var(--safe-t));
+  bottom: auto;
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+}
+
+.jd-touch .jd-free-tools > * {
+  pointer-events: auto;
+}
+
+.jd-ui.jd-touch[dir='rtl'] .jd-free-tools {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.jd-touch .jd-free-tools .jd-btn-label,
+.jd-touch .jd-free-state {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .jd-touch .jd-info {
+    top: calc(64px + var(--safe-t));
+    left: calc(10px + var(--safe-l));
+    right: calc(10px + var(--safe-r));
+    width: auto;
+    max-height: 46vh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .jd-info {
+    top: calc(56px + var(--safe-t));
+    width: min(420px, 46vw);
+    max-height: calc(100% - 70px - var(--safe-t) - var(--safe-b));
+  }
+  .jd-keyverse {
+    top: calc(56px + var(--safe-t));
+    width: min(560px, 60vw);
+  }
+  .jd-narration {
+    padding: 8px 12px 6px;
+  }
+  .jd-narr-title {
+    font-size: 1.05em;
+  }
+  .jd-narr-text {
+    min-height: 0;
+    margin-bottom: 4px;
+  }
+  .jd-arabic {
+    font-size: 1.1em;
+    line-height: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jd-ui *,
+  .jd-ui *::before,
+  .jd-ui *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.jd-ui.jd-reduced-motion *,
+.jd-ui.jd-reduced-motion *::before,
+.jd-ui.jd-reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------------------------------------------------------------- Jonah additions */
+.jd-loading-light {
+  width: 34px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 46%, rgba(255, 248, 228, 0.95) 0%, rgba(241, 207, 138, 0.55) 30%, rgba(241, 207, 138, 0) 72%);
+  filter: blur(1px);
+  animation: jd-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes jd-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.jd-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(250px, calc(100vw - 120px));
+  min-height: 32px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 201, 138, 0.3);
+  background: rgba(5, 11, 22, 0.7);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.78em;
+  text-align: start;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.jd-symbol:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.jd-symbol-dot {
+  flex: none;
+  width: 9px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff6dc 0%, #f1cf8a 55%, rgba(241, 207, 138, 0) 100%);
+}
+
+.jd-narr-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.78em;
+  text-align: start;
+  cursor: pointer;
+}
+
+.jd-narr-symbol:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.jd-narration.jd-collapsed .jd-narr-symbol {
+  display: none;
+}
+
+.jd-caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(300px + var(--safe-b));
+  transform: translateX(-50%) translateY(6px);
+  width: min(560px, calc(100% - 24px));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  z-index: var(--z-hud, 20);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+}
+
+.jd-caption.jd-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.jd-caption-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.45em;
+  letter-spacing: 0.02em;
+  color: #fff6e2;
+}
+
+.jd-caption-note {
+  margin: 2px 0 0;
+  font-size: 0.82em;
+  color: var(--ink-soft);
+}
+
+/* The supplication */
+.jd-supplication {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + var(--safe-t));
+  transform: translateX(-50%) translateY(-6px);
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100% - 390px - var(--safe-t) - var(--safe-b));
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 1.4s ease, transform 1.4s ease;
+  z-index: var(--z-panel, 30);
+}
+
+.jd-supplication.jd-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.jd-supp-card {
+  padding: 18px 22px 14px;
+  border-radius: 18px;
+  background: rgba(2, 6, 14, 0.86);
+  border: 1px solid rgba(233, 201, 138, 0.26);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.jd-supp-head {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.jd-supp-label {
+  margin: 0;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.jd-supp-close {
+  position: absolute;
+  inset-inline-end: -10px;
+  top: -8px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.jd-supp-arabic {
+  margin: 6px 0 4px;
+  font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  font-size: clamp(1.8em, 4.6vw, 2.5em);
+  line-height: 1.9;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: #fff8e8;
+  text-shadow: 0 0 22px rgba(241, 207, 138, 0.28);
+}
+
+.jd-supp-translit {
+  margin: 0 0 6px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.jd-supp-translation {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.12em;
+  color: var(--ink);
+}
+
+.jd-supp-source {
+  margin: 0;
+}
+
+.jd-supp-words {
+  margin: 10px 0 0;
+  text-align: start;
+}
+
+.jd-supp-words summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+.jd-words {
+  list-style: none;
+  margin: 6px 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.jd-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  flex: 1 1 0;
+  min-width: 88px;
+  max-width: 150px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.jd-word-ar {
+  font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  font-size: 1.2em;
+  line-height: 1.75;
+  color: #fff7e6;
+}
+
+.jd-word-tr {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.jd-word-en {
+  font-size: 0.78em;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: center;
+}
+
+.jd-supp-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.jd-intro-sound {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+}
+
+.jd-intro-sound .jd-small {
+  margin: 0;
+  flex: 1 1 260px;
+}
+
+.jd-sound-toggle[aria-pressed='false'] {
+  color: var(--muted);
+}
+
+.jd-verse-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jd-ext {
+  font-size: 0.82em;
+}
+
+.jd-reader-chapter {
+  padding: 8px 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.jd-reader-title {
+  margin: 10px 0 2px !important;
+  font-family: var(--serif);
+  font-size: 1.15em !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--ink) !important;
+}
+
+.jd-reader-supp {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(233, 201, 138, 0.06);
+  border: 1px solid rgba(233, 201, 138, 0.2);
+  text-align: center;
+}
+
+.jd-reader-supp .jd-supp-arabic {
+  font-size: 1.8em;
+}
+
+.jd-dialog .jd-supp-arabic {
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .jd-symbol-text {
+    font-size: 0.92em;
+  }
+  .jd-caption {
+    bottom: calc(232px + var(--safe-b));
+  }
+  .jd-caption-text {
+    font-size: 1.15em;
+  }
+  .jd-supplication {
+    top: calc(64px + var(--safe-t));
+    max-height: calc(100% - 230px - var(--safe-t) - var(--safe-b));
+  }
+  .jd-supp-card {
+    padding: 12px 14px 10px;
+  }
+  .jd-word {
+    min-width: 0;
+    padding: 4px 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .jd-supplication {
+    top: calc(52px + var(--safe-t));
+    width: min(620px, 70vw);
+    max-height: calc(100% - 140px - var(--safe-t) - var(--safe-b));
+  }
+  .jd-supp-arabic {
+    font-size: 1.6em;
+    line-height: 1.8;
+    margin: 4px 0;
+  }
+  .jd-caption {
+    bottom: calc(150px + var(--safe-b));
+  }
+}
+
+.jd-symbol-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .jd-symbol-long {
+    display: none;
+  }
+  .jd-symbol-short {
+    display: inline;
+  }
+}
+
+.jd-info-title:focus {
+  outline: none;
+}
+
+.jd-info-title:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* On touch screens an open information panel takes the place of the tools. */
+.jd-ui.jd-touch.jd-info-open .jd-free-tools {
+  display: none;
+}
+
+/* Without the narration card the supplication can use more of the height. */
+.jd-ui[data-mode='free'] .jd-supplication {
+  max-height: calc(100% - 120px - var(--safe-t) - var(--safe-b));
+}
+
+/* In free exploration, toasts appear low in the view (clear of the supplication card and the light). */
+.jd-ui[data-mode='free'] .jd-toast {
+  top: auto;
+  bottom: calc(96px + var(--safe-b));
+}
+
+/* ---------------------------------------------------------------- Kurdish & Arabic (right to left) */
+.jd-ui[dir='rtl'] {
+  --font: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --serif: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', serif;
+  line-height: 1.75;
+}
+
+.jd-ui[dir='rtl'] .jd-title,
+.jd-ui[dir='rtl'] .jd-btn,
+.jd-ui[dir='rtl'] .jd-hud-mode,
+.jd-ui[dir='rtl'] .jd-narr-head,
+.jd-ui[dir='rtl'] .jd-narr-speaker,
+.jd-ui[dir='rtl'] .jd-free-state,
+.jd-ui[dir='rtl'] .jd-info-body h3,
+.jd-ui[dir='rtl'] .jd-tag,
+.jd-ui[dir='rtl'] .jd-dialog-body h3,
+.jd-ui[dir='rtl'] .jd-supp-label {
+  letter-spacing: 0;
+}
+
+/* Arabic script has no italic; keep translations upright. */
+.jd-ui[dir='rtl'] .jd-translation,
+.jd-ui[dir='rtl'] .jd-supp-translation {
+  font-style: normal;
+}
+
+.jd-ui[dir='rtl'] .jd-progress-fill {
+  transform-origin: right center;
+}
+
+/* Mirror the information panel to the left, under the menu, as the HUD is mirrored (touch screens keep it on the right, clear of the joystick). */
+.jd-ui[dir='rtl']:not(.jd-touch) .jd-info {
+  right: auto;
+  left: calc(12px + var(--safe-l));
+}
+
+/* The taller line height of Arabic script makes the narration card taller; keep the supplication card clear of it. */
+@media (min-width: 761px) and (min-height: 561px) {
+  .jd-ui[dir='rtl'][data-mode='guided'] .jd-supplication {
+    max-height: calc(100% - 425px - var(--safe-t) - var(--safe-b));
+  }
+}
+
+@media (max-width: 760px) {
+  .jd-ui[dir='rtl'][data-mode='guided'] .jd-supplication {
+    max-height: calc(100% - 335px - var(--safe-t) - var(--safe-b));
+  }
+}
+
+.jd-tafsir-label {
+  color: var(--quran);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.jd-lang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.jd-lang-btn {
+  min-width: 92px;
+  justify-content: center;
+}
+
+.jd-lang-btn[lang='ckb'],
+.jd-lang-btn[lang='ar'] {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.jd-lang-btn.jd-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The free-mode tools stay flush with the right edge (cross-axis start is the right side in RTL). */
+.jd-ui[dir='rtl'] .jd-free-tools {
+  align-items: flex-end;
+}
+
+/* Narrow windows on a computer: only the pictures of the tools, so that the hint has room. */
+@media (max-width: 900px) {
+  .jd-free-tools .jd-btn-label {
+    display: none;
+  }
+}
+
+/* The information panel ends above the zoom and mouse-look buttons. */
+@media (min-width: 761px) and (min-height: 600px) {
+  .jd-ui:not(.jd-touch) .jd-info {
+    max-height: calc(100% - 252px - var(--safe-t) - var(--safe-b));
+  }
+}

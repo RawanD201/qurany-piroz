@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c140c" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="The Army of the Elephant — an interactive 3D experience following Surah Al-Fil (Quran 105:1–5). The landscape, the army, the birds and every effect are labelled artistic reconstructions."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>The Army of the Elephant</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" tabindex="-1" aria-label="3D view of the scene"></div>
+      <div id="touch-controls"></div>
+      <div id="ui"></div>
+    </div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #f3ead8; background: #1c140c; min-height: 100vh">
+        <h1>The Army of the Elephant</h1>
+        <p>This interactive 3D experience requires JavaScript and WebGL 2. Please enable JavaScript or use a recent browser.</p>
+        <p>The account it follows is Surah Al-Fil, the Quran 105:1–5.</p>
+        <p><a href="/" style="color: #e6b46e">Return to the main website</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

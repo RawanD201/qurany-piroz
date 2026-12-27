@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "id": "en.pickthall",
+    "language": "en",
+    "title": "The Meaning of the Glorious Koran",
+    "translator": "Mohammed Marmaduke William Pickthall",
+    "firstPublished": 1930,
+    "source": "Tanzil Project translation file en.pickthall",
+    "sourceUrl": "https://tanzil.net/trans/",
+    "license": "The 1930 translation is in the public domain in the United States (published 1930) and in countries whose copyright term is the author's life plus 70 years or less (the translator died in 1936). The digitised text is distributed by the Tanzil Project for non-commercial use.",
+    "retrieved": "2026-10-24",
+    "notice": "# --------------------------------------------------------------------\n#\n#  Quran Translation\n#  Name: Pickthall\n#  Translator: Mohammed Marmaduke William Pickthall\n#  Language: English\n#  ID: en.pickthall\n#  Last Update: September 4, 2010\n#  Source: Tanzil.net\n#\n# --------------------------------------------------------------------"
+  },
+  "verses": {
+    "22:73": "O mankind! A similitude is coined, so pay ye heed to it: Lo! those on whom ye call beside Allah will never create a fly though they combine together for the purpose. And if the fly took something from them, they could not rescue it from it. So weak are (both) the seeker and the sought!",
+    "29:41": "The likeness of those who choose other patrons than Allah is as the likeness of the spider when she taketh unto herself a house, and lo! the frailest of all houses is the spider's house, if they but knew.",
+    "29:42": "Lo! Allah knoweth what thing they invoke instead of Him. He is the Mighty, the Wise.",
+    "29:43": "As for these similitudes, We coin them for mankind, but none will grasp their meaning save the wise."
+  }
+}
