@@ -3,13 +3,15 @@
 // reads this list to know which ones to build.
 //
 // The simulations themselves are in three languages: English, Central Kurdish (the Hevi
-// translation of the verses) and Arabic (with al-Tafsir al-Muyassar). `title` holds each name in
-// those three; `ref` is the main passage as [surah, first verse, last verse]; `group` is the part
-// of the sheet it is shown in.
+// translation of the verses) and Arabic (with al-Tafsir al-Muyassar; the story of Moses has the
+// verses alone). `title` holds each name in those three; `ref` is the main passage as [surah,
+// first verse, last verse]; `group` is the part of the sheet it is shown in. One with a `note` is
+// a long story of many chapters: its card takes a row of its own and shows the note as well.
 (function () {
   'use strict';
 
-  // Ten, five and five: the sheet shows five to a row on a computer, so each group fills its rows.
+  // Ten (besides the wide card), five and five: the sheet shows five to a row on a computer, so
+  // each group fills its rows.
   window.QPSimulationGroups = [
     { key: 'peoples', title: { en: 'Prophets and past peoples', ckb: 'پێغەمبەران و قەومەکان', ar: 'الأنبياء والأقوام السابقة' } },
     { key: 'signs', title: { en: 'Signs and parables', ckb: 'نیشانە و نموونەکان', ar: 'آيات وأمثال' } },
@@ -27,6 +29,7 @@
     { id: 'thamud-and-the-she-camel', group: 'peoples', ref: [7, 73, 79], title: { en: 'Thamud and the She-Camel', ckb: 'سەموود و وشترمێکە', ar: 'ثمود والناقة' } },
     { id: 'people-of-lot', group: 'peoples', ref: [11, 69, 83], title: { en: 'The People of Lot', ckb: 'قەومی ڵوت', ar: 'قوم لوط' } },
     { id: 'josephs-journey', group: 'peoples', ref: [12, 4, 101], title: { en: 'Joseph’s Journey', ckb: 'گەشتی یوسف', ar: 'رحلة يوسف' } },
+    { id: 'story-of-moses', group: 'peoples', ref: [28, 3, 43], title: { en: 'The Story of Moses', ckb: 'چیرۆکی مووسا', ar: 'قصة موسى' }, note: { en: 'The whole story in 23 chapters, from the river to the end', ckb: 'هەموو چیرۆکەکە لە ٢٣ بەشدا، لە ڕووبارەکەوە تا کۆتایی', ar: 'القصة كاملة في 23 فصلًا، من اليمّ إلى آخرها' } },
     { id: 'crossing-of-the-sea', group: 'peoples', ref: [26, 52, 68], title: { en: 'The Crossing of the Sea', ckb: 'پەڕینەوە لە دەریا', ar: 'عبور البحر' } },
     { id: 'qarun-and-his-destruction', group: 'peoples', ref: [28, 76, 82], title: { en: 'Qarun', ckb: 'قاروون', ar: 'قارون' } },
     { id: 'david-and-goliath', group: 'peoples', ref: [2, 246, 251], title: { en: 'David and Goliath', ckb: 'داوود و جالووت', ar: 'داود وجالوت' } },

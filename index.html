@@ -484,11 +484,25 @@
         line-height: 1.5;
       }
 
+      /* A long story of many chapters has a row of its own. The cards after it move up into the
+         places left before it, so that no row has a gap. */
+      .sims-group__grid--wide { grid-auto-flow: row dense; }
+
+      .sims-item--wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        background: color-mix(in srgb, var(--brand) 6%, transparent);
+      }
+
+      .sims-item--wide .sims-item__title { font-size: 17px; }
+
       /* No row is left with a gap in it: where a group does not fill its rows, its first card is
          as wide as it takes, with the picture beside the name. Two cards to a row on phones,
          three on small tablets; from 760px, five, which all three groups fill. */
       @media (max-width: 519px) {
-        .sims-item:first-child:nth-last-child(odd) {
+        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(odd) {
           grid-column: 1 / -1;
           flex-direction: row;
           align-items: center;
@@ -498,14 +512,15 @@
 
       @media (min-width: 520px) and (max-width: 759px) {
         .sims-group__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .sims-item:first-child:nth-last-child(3n + 1),
-        .sims-item:first-child:nth-last-child(3n + 2) {
+        .sims-item--wide { grid-column: span 2; }
+        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(3n + 1),
+        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(3n + 2) {
           grid-column: span 2;
           flex-direction: row;
           align-items: center;
           gap: 14px;
         }
-        .sims-item:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
+        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
       }
 
       @media (min-width: 640px) {
@@ -1006,7 +1021,7 @@
 
     <script src="/surats.js"></script>
     <!-- ?v= is bumped whenever simulations.js changes, as for i18n.js. -->
-    <script src="/simulations.js?v=20261227a"></script>
+    <script src="/simulations.js?v=20261227b"></script>
     <script src="/platform.js"></script>
     <script src="/play-badge.js"></script>
     <script>
@@ -1061,7 +1076,9 @@
           var grid = document.createElement('div');
           grid.className = 'sims-group__grid';
           window.QPSimulations.forEach(function (sim) {
-            if (sim.group === group.key) grid.appendChild(simCard(sim, lang));
+            if (sim.group !== group.key) return;
+            grid.appendChild(simCard(sim, lang));
+            if (sim.note) grid.classList.add('sims-group__grid--wide');
           });
           section.append(heading, grid);
           simsList.appendChild(section);
@@ -1087,7 +1104,15 @@
         var note = document.createElement('span');
         note.className = 'sims-item__note';
         note.textContent = surahRef(sim.ref);
-        text.append(title, note);
+        text.append(title);
+        if (sim.note) {
+          a.classList.add('sims-item--wide');
+          var about = document.createElement('span');
+          about.className = 'sims-item__note';
+          about.textContent = sim.note[lang];
+          text.append(about);
+        }
+        text.append(note);
         a.append(img, text);
         return a;
       }

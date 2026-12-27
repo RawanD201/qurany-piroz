@@ -15,15 +15,21 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
 - **Layout:** the Haram and Makkah are two banners at the top, and the accounts follow in three groups
   (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill
   their rows; on narrower screens the first card of a group widens to fill what is left over.
+  A simulation with a `note` in `simulations.js` (the story of Moses) has a wide card on a row of
+  its own; the other cards of its group fill their rows around it.
   Each card's picture is the simulation's own `favicon.svg`.
 - **Rebuilding:** after changing a simulation, run
   `node scripts/sync-3d-simulations.mjs <id>` (or no id for all; `--src <path>` if the projects
   are elsewhere). Each is built with `--base /3d/<id>/`, and its "Return to the website" link
   goes to `/`.
 - **Languages:** the simulations are in English, Central Kurdish (verses from the Hevi
-  translation) and Arabic (verse with al-Tafsir al-Muyassar). The sheet opens them with
+  translation) and Arabic (verse with al-Tafsir al-Muyassar; the story of Moses shows the verses
+  alone, because it is told from the Quran only). The sheet opens them with
   `?lang=` set from this page's language: `ckb`, `ar` and `en` as they are, Badini and Hawrami
   as Central Kurdish, and every other language as English.
+- **The story of Moses:** `/3d/story-of-moses/` tells the whole story in 23 chapters. Its chapters
+  of the sea are a rebuilt "Crossing of the Sea"; the older page `/3d/crossing-of-the-sea/` and
+  its card stay until it is decided whether the new one takes their place.
 - **Headers:** `vercel.json` gives `/3d/` the same security headers as the rest of the site, and
   long-term caching for each simulation's hashed `assets/`.
 
