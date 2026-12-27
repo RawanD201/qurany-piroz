@@ -4,14 +4,13 @@
 //
 // The simulations themselves are in three languages: English, Central Kurdish (the Hevi
 // translation of the verses) and Arabic (with al-Tafsir al-Muyassar; the stories of Abraham
-// and Moses have the verses alone). `title` holds each name in those three; `ref` is the main passage as [surah,
-// first verse, last verse]; `group` is the part of the sheet it is shown in. One with a `note` is
-// a long story of many chapters: its card is larger and shows the note as well.
+// and Moses have the verses alone). `title` holds each name in those three; `ref` is the main
+// passage as [surah, first verse, last verse]; `group` is the part of the sheet it is shown in.
 (function () {
   'use strict';
 
-  // Nine and two long cards, five and five: the sheet shows five to a row on a computer, where a
-  // long card takes the place of three, so each group fills its rows.
+  // Eleven, five and five: the sheet shows five to a row on a computer, and six and five where
+  // there are eleven, so each group fills its rows.
   window.QPSimulationGroups = [
     { key: 'peoples', title: { en: 'Prophets and past peoples', ckb: 'پێغەمبەران و قەومەکان', ar: 'الأنبياء والأقوام السابقة' } },
     { key: 'signs', title: { en: 'Signs and parables', ckb: 'نیشانە و نموونەکان', ar: 'آيات وأمثال' } },
@@ -31,10 +30,10 @@
     { id: 'noahs-flood', group: 'peoples', ref: [11, 25, 49], title: { en: 'The Flood of Noah', ckb: 'تۆفانەکەی نوح', ar: 'طوفان نوح' } },
     { id: 'people-of-ad-and-devastating-wind', group: 'peoples', ref: [46, 21, 25], title: { en: 'The People of ʿĀd', ckb: 'قەومی عاد', ar: 'قوم عاد' } },
     { id: 'thamud-and-the-she-camel', group: 'peoples', ref: [7, 73, 79], title: { en: 'Thamud and the She-Camel', ckb: 'سەموود و وشترمێکە', ar: 'ثمود والناقة' } },
-    { id: 'story-of-abraham', group: 'peoples', ref: [37, 83, 113], title: { en: 'The Story of Abraham', ckb: 'چیڕۆکی ئیبراهیم (د.خ)', ar: 'قصة إبراهيم' }, note: { en: 'The whole story in 16 chapters, from the star to the House', ckb: 'هەموو چیرۆکەکە لە ١٦ بەشدا، لە ئەستێرەکەوە تا ماڵی خودا', ar: 'القصة كاملة في 16 فصلًا، من الكوكب إلى البيت' } },
+    { id: 'story-of-abraham', group: 'peoples', ref: [37, 83, 113], title: { en: 'The Story of Abraham', ckb: 'چیڕۆکی ئیبراهیم (د.خ)', ar: 'قصة إبراهيم' } },
     { id: 'people-of-lot', group: 'peoples', ref: [11, 69, 83], title: { en: 'The People of Lot', ckb: 'قەومی ڵوت', ar: 'قوم لوط' } },
     { id: 'josephs-journey', group: 'peoples', ref: [12, 4, 101], title: { en: 'Joseph’s Journey', ckb: 'گەشتی یوسف', ar: 'رحلة يوسف' } },
-    { id: 'story-of-moses', group: 'peoples', ref: [28, 3, 43], title: { en: 'The Story of Moses', ckb: 'چیڕۆکی مووسا (د.خ)', ar: 'قصة موسى' }, note: { en: 'The whole story in 23 chapters, from the river to the end', ckb: 'هەموو چیرۆکەکە لە ٢٣ بەشدا، لە ڕووبارەکەوە تا کۆتایی', ar: 'القصة كاملة في 23 فصلًا، من اليمّ إلى آخرها' } },
+    { id: 'story-of-moses', group: 'peoples', ref: [28, 3, 43], title: { en: 'The Story of Moses', ckb: 'چیڕۆکی مووسا (د.خ)', ar: 'قصة موسى' } },
     { id: 'qarun-and-his-destruction', group: 'peoples', ref: [28, 76, 82], title: { en: 'Qarun', ckb: 'قاروون', ar: 'قارون' } },
     { id: 'david-and-goliath', group: 'peoples', ref: [2, 246, 251], title: { en: 'David and Goliath', ckb: 'داوود و جالووت', ar: 'داود وجالوت' } },
     { id: 'queen-of-sheba-and-solomon', group: 'peoples', ref: [27, 20, 44], title: { en: 'The Queen of Sheba', ckb: 'شاژنی شەبا', ar: 'ملكة سبأ' } },

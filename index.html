@@ -484,27 +484,12 @@
         line-height: 1.5;
       }
 
-      /* A long story of many chapters has a row of its own, and on a computer a wide card with
-         others beside it. The cards after it move up into the places left before it, so that no
-         row has a gap. */
-      .sims-group__grid--wide { grid-auto-flow: row dense; }
-
-      .sims-item--wide {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        align-items: center;
-        gap: 14px;
-        background: color-mix(in srgb, var(--brand) 6%, transparent);
-      }
-
-      .sims-item--wide .sims-item__title { font-size: 17px; }
-
       /* No row is left with a gap in it: where a group does not fill its rows, its first card is
          as wide as it takes, with the picture beside the name. Two cards to a row on phones,
-         three on small tablets; from 760px, five, which all three groups fill. */
+         three on small tablets, five from 760px. A group with one card more than that has six in
+         its first row (or, where these would be too narrow, three, four and four). */
       @media (max-width: 519px) {
-        .sims-group__grid--wide > .sims-item:first-child:nth-last-child(odd),
-        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(odd) {
+        .sims-item:first-child:nth-last-child(odd) {
           grid-column: 1 / -1;
           flex-direction: row;
           align-items: center;
@@ -514,14 +499,14 @@
 
       @media (min-width: 520px) and (max-width: 759px) {
         .sims-group__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(3n + 1),
-        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(3n + 2) {
+        .sims-item:first-child:nth-last-child(3n + 1),
+        .sims-item:first-child:nth-last-child(3n + 2) {
           grid-column: span 2;
           flex-direction: row;
           align-items: center;
           gap: 14px;
         }
-        .sims-group__grid:not(.sims-group__grid--wide) > .sims-item:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
+        .sims-item:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
       }
 
       @media (min-width: 640px) {
@@ -540,13 +525,18 @@
       @media (min-width: 760px) {
         .sims-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .sims-group__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-        .sims-item.sims-item--wide { grid-column: span 3; gap: 20px; padding: 16px 20px; }
-        .sims-item--wide .sims-item__icon { width: 104px; height: 104px; border-radius: 24px; }
-        .sims-item--wide .sims-item__title { font-size: 20px; }
-        .sims-item--wide .sims-item__note { font-size: 14px; }
+      }
+
+      @media (min-width: 760px) and (max-width: 999px) {
+        .sims-group__grid--eleven { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+        .sims-group__grid--eleven > .sims-item { grid-column: span 3; }
+        .sims-group__grid--eleven > .sims-item:nth-child(-n + 3) { grid-column: span 4; }
       }
 
       @media (min-width: 1000px) {
+        .sims-group__grid--eleven { grid-template-columns: repeat(30, minmax(0, 1fr)); }
+        .sims-group__grid--eleven > .sims-item { grid-column: span 6; }
+        .sims-group__grid--eleven > .sims-item:nth-child(-n + 6) { grid-column: span 5; }
         .sims-item { padding: 14px; }
         .sims-item__icon { width: 64px; height: 64px; border-radius: 16px; }
         .sims-hero { padding: 16px 20px; }
@@ -1026,7 +1016,7 @@
 
     <script src="/surats.js"></script>
     <!-- ?v= is bumped whenever simulations.js changes, as for i18n.js. -->
-    <script src="/simulations.js?v=20261227d"></script>
+    <script src="/simulations.js?v=20261227e"></script>
     <script src="/platform.js"></script>
     <script src="/play-badge.js"></script>
     <script>
@@ -1081,10 +1071,9 @@
           var grid = document.createElement('div');
           grid.className = 'sims-group__grid';
           window.QPSimulations.forEach(function (sim) {
-            if (sim.group !== group.key) return;
-            grid.appendChild(simCard(sim, lang));
-            if (sim.note) grid.classList.add('sims-group__grid--wide');
+            if (sim.group === group.key) grid.appendChild(simCard(sim, lang));
           });
+          if (grid.children.length === 11) grid.classList.add('sims-group__grid--eleven');
           section.append(heading, grid);
           simsList.appendChild(section);
         });
@@ -1109,15 +1098,7 @@
         var note = document.createElement('span');
         note.className = 'sims-item__note';
         note.textContent = surahRef(sim.ref);
-        text.append(title);
-        if (sim.note) {
-          a.classList.add('sims-item--wide');
-          var about = document.createElement('span');
-          about.className = 'sims-item__note';
-          about.textContent = sim.note[lang];
-          text.append(about);
-        }
-        text.append(note);
+        text.append(title, note);
         a.append(img, text);
         return a;
       }

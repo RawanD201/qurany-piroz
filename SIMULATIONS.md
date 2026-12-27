@@ -14,10 +14,9 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   in `QPPlaces`, and its words are `index.makkah` and `index.makkahNote` in `i18n.js` and `i18n/`.
 - **Layout:** the Haram and Makkah are two banners at the top, and the accounts follow in three groups
   (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill
-  their rows; on narrower screens the first card of a group widens to fill what is left over.
-  A simulation with a `note` in `simulations.js` (the stories of Abraham and Moses) has a wide
-  card: a row of its own on phones and tablets, and the place of three cards on a computer. The other cards of its
-  group fill the rows around it.
+  their rows, and a group of eleven has six and five (`sims-group__grid--eleven`); on phones and
+  small tablets the first card of a group widens to fill what is left over. Every story has a card
+  of the same kind, however long it is.
   Each card's picture is the simulation's own `favicon.svg`.
 - **Rebuilding:** after changing a simulation, run
   `node scripts/sync-3d-simulations.mjs <id>` (or no id for all; `--src <path>` if the projects
