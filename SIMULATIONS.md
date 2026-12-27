@@ -69,10 +69,10 @@ mosques that shows each of the five prayers is always being prayed somewhere.
 The site's sections (Hevi, the disputes, inheritance, divorce, the album, the lineage, the 3D window
 and AllMosques) are eight small buttons in the "بەشەکانی ماڵپەڕەکە" panel of `index.html`, always in view.
 
-- **With a mouse** they are pictures alone, and a tooltip gives the full name (`index.<key>`) and what is
-  in the section (`index.<key>Note`). A keyboard gets the tooltip as well, and Escape puts it away.
-- **On a phone or tablet**, where nothing can be hovered over, there is no tooltip: a short name
-  (`index.<key>Short`) stands under each button.
+- **A short name** (`index.<key>Short`) stands under each button, on every device.
+- **With a mouse** a tooltip also gives the full name (`index.<key>`) and what is in the section
+  (`index.<key>Note`). A keyboard gets the tooltip as well, and Escape puts it away. A phone or tablet,
+  where nothing can be hovered over, has no tooltip.
 - The buttons are four to a row, and eight to a row from 720 to 1079px. **A new section** needs those
   three strings in `i18n.js` and `i18n/`, and the tooltip rules in `index.html` count the buttons
   (`:nth-child`), so check that every tooltip still opens inside the page.

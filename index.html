@@ -190,10 +190,9 @@
         max-width: 340px;
       }
 
-      /* The site's own sections: a panel of small buttons, all of them always in view. With a
-         mouse they are pictures alone, and a tooltip gives the section's full name and what is in
-         it; on a phone or tablet, where nothing can be hovered over, a short name stands under
-         each instead. A keyboard gets the tooltip as well. */
+      /* The site's own sections: a panel of small buttons, all of them always in view, each with
+         a short name under it. With a mouse or a keyboard, a tooltip gives the section's full name
+         and what is in it as well. */
       .site-parts {
         max-width: 420px;
         margin: 28px auto 0;
@@ -255,6 +254,7 @@
         overflow-wrap: break-word;
         -webkit-hyphens: auto;
         hyphens: auto;
+        transition: color 0.16s ease;
       }
 
       .site-tile__tip { display: none; }
@@ -269,7 +269,6 @@
           --tip-edge: color-mix(in srgb, var(--brand) 45%, var(--surface));
           --tip-fill: color-mix(in srgb, var(--brand) 7%, var(--surface));
         }
-        .site-tile__label { display: none; }
 
         .site-tile__tip {
           position: absolute;
@@ -329,6 +328,9 @@
         }
         .site-tile:active .site-tile__icon { transform: scale(0.97); }
 
+        .site-tile__label { font-size: 13px; }
+        .site-tile:hover .site-tile__label { color: var(--brand); }
+
         /* Over the snow that lies on the page in winter (seasons.js, z-index 4). */
         .site-tile:is(:hover, :focus-visible) { z-index: 6; }
 
@@ -351,6 +353,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .site-tile__icon,
+        .site-tile__label,
         .site-tile__tip,
         .site-tile::after { transition: none !important; }
       }
