@@ -5,10 +5,11 @@
 //   ground   Masjid al-Haram
 //   balcony  the clock tower's balcony, high above it
 //   kaaba    inside the Kaaba
+//   miqat    the miqat, where the guided Umrah begins (data/miqat-plan.ts); reached only by the journey
 
-export type Level = 'ground' | 'balcony' | 'kaaba';
+export type Level = 'ground' | 'balcony' | 'kaaba' | 'miqat';
 
-export const LEVELS: readonly Level[] = ['ground', 'balcony', 'kaaba'];
+export const LEVELS: readonly Level[] = ['ground', 'balcony', 'kaaba', 'miqat'];
 
 export function isLevel(value: unknown): value is Level {
   return typeof value === 'string' && (LEVELS as readonly string[]).includes(value);

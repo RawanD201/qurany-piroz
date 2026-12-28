@@ -3,6 +3,7 @@
 import { NeutralToneMapping, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, WebGLRenderer } from 'three';
 import type { DeviceProfile } from '../boot/support';
 import { CAMERA } from '../config';
+import type { CollisionWorld } from '../physics/collision';
 import type { Player } from '../player/player';
 import type { QualitySettings } from './quality';
 
@@ -12,7 +13,8 @@ export function createRenderer(canvas: HTMLCanvasElement, quality: QualitySettin
     // Antialiasing is fixed when the context is created; the low tier goes without it.
     antialias: quality.tier !== 'low',
     alpha: false,
-    stencil: false,
+    // The pilgrim's shadow on the floor darkens each spot once (world/floor-shadow.ts).
+    stencil: true,
     depth: true,
     // Discrete GPU on desktops with two; the battery-friendly default on phones and tablets.
     powerPreference: profile.isMobile ? 'default' : 'high-performance',
@@ -76,9 +78,65 @@ export class CameraRig {
     this.camera.updateProjectionMatrix();
   }
 
+  /** The share of the view's height, from the bottom, that a card covers: the middle of the view moves up out of it. */
+  covered = 0;
+  private raised = 0;
+
+  /** Eases the middle of the view clear of the card; true while it moves. */
+  private clearCard(dt: number): boolean {
+    if (this.raised === this.covered) return false;
+    this.raised += (this.covered - this.raised) * (1 - Math.exp(-7 * dt));
+    if (Math.abs(this.raised - this.covered) < 0.002) this.raised = this.covered;
+    const { camera } = this;
+    if (this.raised > 0) camera.setViewOffset(camera.aspect, 1, 0, this.raised / 2, camera.aspect, 1);
+    else camera.clearViewOffset();
+    return true;
+  }
+
+  /** Whether the camera follows behind the visitor's pilgrim (the guided Umrah) or looks through their eyes. */
+  following = false;
+  /** How far behind the camera is now (it eases there, and comes closer when a wall is in the way). */
+  private behind = 0;
+
+  /** Whether the pilgrim should be drawn: not when the camera is in, or almost in, their head. */
+  get seesPilgrim(): boolean {
+    return this.behind > 0.85;
+  }
+
+  /** Eases the camera behind the pilgrim or back to their eyes; true while it moves. */
+  follow(player: Player, world: CollisionWorld, dt: number): boolean {
+    let wanted = 0;
+    if (this.following) {
+      const { distance } = CAMERA.follow;
+      const pitch = this.followPitch(player);
+      const level = Math.cos(pitch);
+      const reach = distance * level;
+      const free = world.castRay(player.x, player.z, Math.sin(player.yaw), Math.cos(player.yaw), reach + 0.4) - 0.4;
+      wanted = Math.max(0, Math.min(distance, free / Math.max(0.2, level)));
+    }
+    const raising = this.clearCard(dt);
+    const before = this.behind;
+    // Closer at once, so a wall never comes between; further away gently.
+    this.behind += (wanted - this.behind) * (1 - Math.exp(-(wanted < this.behind && this.following ? 22 : 5) * dt));
+    if (Math.abs(this.behind - wanted) < 0.004) this.behind = wanted;
+    return raising || this.behind !== before;
+  }
+
+  /** Behind the pilgrim the camera swings up and down less than the view turns, and stays off the floor. */
+  private followPitch(player: Player): number {
+    return Math.max(-1.1, Math.min(0.06, player.pitch));
+  }
+
   sync(player: Player): void {
     const eye = player.eye;
     this.camera.position.set(eye.x, eye.y, eye.z);
+    if (this.behind > 0.001) {
+      const pitch = this.followPitch(player);
+      const share = Math.min(1, this.behind / 1.2);
+      this.camera.position.x += Math.sin(player.yaw) * Math.cos(pitch) * this.behind;
+      this.camera.position.z += Math.cos(player.yaw) * Math.cos(pitch) * this.behind;
+      this.camera.position.y += -Math.sin(pitch) * this.behind + CAMERA.follow.above * share;
+    }
     this.camera.rotation.set(player.pitch, player.yaw, 0);
     this.camera.updateMatrixWorld();
   }

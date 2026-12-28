@@ -167,3 +167,12 @@ export function localizeDigits(value: string | number, locale: Locale = currentL
   const text = String(value);
   return digits ? text.replace(/[0-9]/g, (d) => digits[Number(d)]) : text;
 }
+
+const DECIMAL_COMMA: readonly Locale[] = ['ckb', 'kmr', 'sdh', 'ku', 'tr', 'de', 'fr', 'es', 'sv', 'ru'];
+const DECIMAL_ARABIC: readonly Locale[] = ['ar', 'fa', 'ur'];
+
+/** A number with one decimal place, its separator and digits written as the current language does. */
+export function localizeDecimal(value: number, locale: Locale = currentLocale): string {
+  const separator = DECIMAL_COMMA.includes(locale) ? ',' : DECIMAL_ARABIC.includes(locale) ? '\u066b' : '.';
+  return localizeDigits(value.toFixed(1).replace('.', separator), locale);
+}

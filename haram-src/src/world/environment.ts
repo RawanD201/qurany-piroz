@@ -27,6 +27,7 @@ import {
 } from 'three';
 import { MAIN_OUTER, MASA_OUTLINE } from '../data/plan-data';
 import { bounds } from '../data/polygon';
+import type { Bounds } from '../physics/collision';
 import type { QualitySettings } from '../engine/quality';
 import type { TimeOfDay } from './materials';
 
@@ -55,8 +56,8 @@ interface LightingPreset {
 
 const PRESETS: Record<TimeOfDay, LightingPreset> = {
   day: {
-    skyTop: '#5d8fc9',
-    skyHorizon: '#dfe8ef',
+    skyTop: '#4a80c2',
+    skyHorizon: '#dde7ef',
     skyGround: '#cdbfa6',
     night: 0,
     fog: '#dfe8ef',
@@ -64,9 +65,9 @@ const PRESETS: Record<TimeOfDay, LightingPreset> = {
     fogScale: 1,
     hemiSky: '#e8edf1',
     hemiGround: '#d6c8ac',
-    hemiIntensity: 1.1,
-    lightColor: '#fff4e2',
-    lightIntensity: 2.7,
+    hemiIntensity: 1.02,
+    lightColor: '#fff0d8',
+    lightIntensity: 2.75,
     lightDirection: SUN_DIRECTION,
     exposure: 1,
   },
@@ -78,11 +79,11 @@ const PRESETS: Record<TimeOfDay, LightingPreset> = {
     fog: '#141a29',
     fogNear: 110,
     fogScale: 0.7,
-    hemiSky: '#3a4772',
-    hemiGround: '#8c7c62',
-    hemiIntensity: 1.05,
-    lightColor: '#fff3e2',
-    lightIntensity: 2.3,
+    hemiSky: '#8b8a8c',
+    hemiGround: '#8f8574',
+    hemiIntensity: 1.5,
+    lightColor: '#fff8ec',
+    lightIntensity: 2.2,
     lightDirection: FLOOD_DIRECTION,
     exposure: 1.05,
   },
@@ -105,6 +106,7 @@ const SKY_FRAGMENT = /* glsl */ `
   uniform vec3 sunDirection;
   uniform float night;
   uniform float sunDisc;
+  uniform float clouds;
   varying vec3 vDirection;
 
   float hash13(vec3 p) {
@@ -113,11 +115,48 @@ const SKY_FRAGMENT = /* glsl */ `
     return fract((p.x + p.y) * p.z);
   }
 
+  float hash12(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+
+  float cloudNoise(vec2 p) {
+    float sum = 0.0;
+    float size = 0.5;
+    for (int i = 0; i < 5; i++) {
+      vec2 cell = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      sum += size * mix(
+        mix(hash12(cell), hash12(cell + vec2(1.0, 0.0)), f.x),
+        mix(hash12(cell + vec2(0.0, 1.0)), hash12(cell + vec2(1.0, 1.0)), f.x),
+        f.y);
+      p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3;
+      size *= 0.5;
+    }
+    return sum;
+  }
+
   void main() {
     vec3 d = normalize(vDirection);
     float h = d.y;
     vec3 sky = mix(horizonColor, topColor, pow(clamp(h, 0.0, 1.0), 0.55));
     vec3 color = h >= 0.0 ? sky : mix(horizonColor, groundColor, clamp(-h * 6.0, 0.0, 1.0));
+    // Haze thickens towards the horizon.
+    color = mix(color, horizonColor, 0.55 * pow(1.0 - clamp(abs(h), 0.0, 1.0), 14.0));
+    if (clouds > 0.0 && h > 0.015) {
+      // A high, thin layer, seen in perspective: drawn-out wisps with a few thicker banks.
+      vec2 p = d.xz / (h + 0.13);
+      vec2 drawn = vec2(p.x * 0.75 + p.y * 0.35, p.y * 1.7 - p.x * 0.5);
+      float wisps = cloudNoise(drawn * 1.15 + 1.4 * cloudNoise(p * 0.7 + 3.1));
+      float banks = cloudNoise(p * 0.55 + 11.7);
+      float cover = smoothstep(0.5, 0.82, wisps * 0.62 + banks * 0.46) * smoothstep(0.015, 0.2, h);
+      float thick = smoothstep(0.62, 0.9, wisps * 0.62 + banks * 0.46);
+      vec3 lit = mix(vec3(0.97, 0.98, 1.0), vec3(0.8, 0.83, 0.88), thick * 0.55);
+      lit = mix(lit, vec3(0.055, 0.06, 0.085) + vec3(0.1, 0.066, 0.036) * pow(1.0 - h, 4.0), night);
+      color = mix(color, lit, cover * clouds * mix(0.72, 0.6, night));
+    }
     float s = max(dot(d, sunDirection), 0.0);
     color += sunColor * (pow(s, 900.0) * 2.5 * sunDisc + pow(s, 24.0) * 0.18) * (1.0 - night);
     if (night > 0.0 && h > 0.0) {
@@ -149,6 +188,8 @@ function skyMaterial(): ShaderMaterial {
       night: { value: 0 },
       // The sun's bright disc (1), or only the glow round it (0).
       sunDisc: { value: 1 },
+      // How much cloud there is (0 on the low tier and in the reflections).
+      clouds: { value: 0 },
     },
     vertexShader: SKY_VERTEX,
     fragmentShader: SKY_FRAGMENT,
@@ -175,6 +216,10 @@ export interface Environment {
   setTimeOfDay(time: TimeOfDay): void;
   /** Turns shadows on/off (e.g. when quality changes) and redraws the static shadow map. */
   setShadows(enabled: boolean, mapSize: number): void;
+  /**
+   * Fits the shadow map to another area (the miqat's), or to the Haram again (null), and redraws it.
+   */
+  setShadowArea(area: Bounds | null): void;
   /** Sets the quality tier's fog distance (scaled for the time of day). */
   setFogDistance(far: number): void;
   /** Recreates GPU-side resources after a lost WebGL context is restored. */
@@ -230,6 +275,7 @@ export function createEnvironment(
   // The reflection maps keep the bright disc, so polished surfaces still catch the sun.
   const material = skyMaterial();
   material.uniforms.sunDisc.value = 0;
+  material.uniforms.clouds.value = quality.tier === 'low' ? 0 : 1;
   const sky = new Mesh(new SphereGeometry(2900, 32, 16), material);
   sky.frustumCulled = false;
   sky.renderOrder = -1;
@@ -241,19 +287,26 @@ export function createEnvironment(
   const sun = new DirectionalLight();
   // The static shadow map covers the courtyard, the halls and the Mas'a.
   const covered = bounds([...MAIN_OUTER, ...MASA_OUTLINE]);
-  const center = new Vector3((covered.minX + covered.maxX) / 2, 0, (covered.minZ + covered.maxZ) / 2);
-  const half = Math.max(covered.maxX - covered.minX, covered.maxZ - covered.minZ) / 2 + 12;
-  sun.target.position.copy(center);
+  const center = new Vector3();
   scene.add(sun, sun.target);
   const cam = sun.shadow.camera;
-  cam.left = -half;
-  cam.right = half;
-  cam.top = half;
-  cam.bottom = -half;
   cam.near = 200;
   cam.far = 900;
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.06;
+  const coverShadows = (area: Bounds) => {
+    center.set((area.minX + area.maxX) / 2, 0, (area.minZ + area.maxZ) / 2);
+    const half = Math.max(area.maxX - area.minX, area.maxZ - area.minZ) / 2 + 12;
+    sun.target.position.copy(center);
+    cam.left = -half;
+    cam.right = half;
+    cam.top = half;
+    cam.bottom = -half;
+    cam.updateProjectionMatrix();
+    // Finer over a smaller area, so surfaces need less of an offset to stay clear of their own shadow.
+    const scale = half / 230;
+    sun.shadow.bias = -0.0004 * Math.min(1, scale + 0.25);
+    sun.shadow.normalBias = 0.06 * Math.min(1, scale + 0.25);
+  };
+  coverShadows(covered);
   sun.shadow.radius = 2;
 
   // One reflection map per time of day, built the first time it is needed and then reused.
@@ -326,6 +379,10 @@ export function createEnvironment(
       applyPreset();
     },
     setShadows,
+    setShadowArea(area: Bounds | null) {
+      coverShadows(area ?? covered);
+      applyPreset();
+    },
     setFogDistance(far: number) {
       fogFar = far;
       fog.far = far * PRESETS[time].fogScale;

@@ -4,6 +4,7 @@ import { PLAYER, SPAWN, WORLD_BOUNDS, type Vec2 } from '../src/data/layout';
 import type { Level } from '../src/data/levels';
 import { PLACE_LOCATIONS, type PlaceLocation } from '../src/data/place-locations';
 import { CATEGORY_LABELS, CATEGORY_ORDER, PLACES } from '../src/data/places';
+import { IHRAM_QUESTIONS, JOURNEY, RECITATIONS } from '../src/data/journey';
 import { GUIDES } from '../src/data/rites';
 import { SOURCES } from '../src/data/sources';
 import { buildCollisionWorld, buildKaabaInteriorWorld } from '../src/physics/build-colliders';
@@ -35,6 +36,9 @@ describe('place content', () => {
     const cited = new Set<string>([
       ...PLACES.flatMap((p) => p.sources),
       ...Object.values(GUIDES).flatMap((g) => [...g.sources, ...g.steps.flatMap((s) => s.sources), ...g.steps.flatMap((s) => (s.recitation ? [s.recitation.source] : []))]),
+      ...JOURNEY.flatMap((task) => task.sources),
+      ...IHRAM_QUESTIONS.flatMap((q) => q.sources),
+      ...Object.values(RECITATIONS).map((r) => r.source),
     ]);
     for (const [id, source] of Object.entries(SOURCES)) {
       expect(source.url.startsWith('https://')).toBe(true);
@@ -61,9 +65,15 @@ function reachable(
   const visited = new Uint8Array(width * height);
   const toCell = (x: number, z: number) => [Math.round((x - bounds.minX) / step), Math.round((z - bounds.minZ) / step)];
   const center = (i: number, j: number) => ({ x: bounds.minX + i * step, z: bounds.minZ + j * step });
+  // Each cell is asked about from every side: the answer is kept (1 free, 2 not).
+  const known = new Uint8Array(width * height);
   const free = (i: number, j: number) => {
-    const p = center(i, j);
-    return world.isFree(p.x, p.z, PLAYER.radius);
+    const n = i + j * width;
+    if (!known[n]) {
+      const p = center(i, j);
+      known[n] = world.isFree(p.x, p.z, PLAYER.radius) ? 1 : 2;
+    }
+    return known[n] === 1;
   };
 
   const [si, sj] = toCell(start.x, start.z);

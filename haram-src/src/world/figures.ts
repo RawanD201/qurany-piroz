@@ -32,6 +32,7 @@ import {
   type WebGLProgramParametersWithUniforms,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { laySheet, sheetTriangles, type ArmLine, type SheetBody } from './upper-sheet';
 
 export type V3 = readonly [number, number, number];
 /** A section's radius: round, or [across the body, front to back]. */
@@ -55,16 +56,18 @@ interface PartStyle {
 
 /**
  * A tube swept through sections (`folds`: how deeply cloth falls in folds at its first section,
- * fading along it), a solid oval, a ring, or a face (a head shaped as described above, at `face`,
- * tipped down by `pitch`).
+ * fading along it), a solid oval, a ring, a face (a head shaped as described above, at `face`,
+ * tipped down by `pitch`), or the upper sheet of ihram laid over a body and its arms.
  */
 export type Part =
   | (PartStyle & { tube: readonly (readonly [V3, Radius])[]; capStart?: boolean; capEnd?: boolean; folds?: number })
   | (PartStyle & { blob: V3; size: V3 })
   | (PartStyle & { ring: V3; radius: number; thickness: number })
-  | (PartStyle & { face: V3; size: V3; pitch: number; hair: boolean; beard: boolean });
+  | (PartStyle & { face: V3; size: V3; pitch: number; hair: boolean; beard: boolean })
+  | (PartStyle & { sheet: SheetBody });
 
-export type Detail = 'near' | 'far' | 'walk';
+/** 'close' is only for a face looked at from close by (the pilgrim of the guided Umrah, pilgrim.ts). */
+export type Detail = 'near' | 'far' | 'walk' | 'close';
 
 // ---- building the shapes ---------------------------------------------------------------------
 
@@ -154,10 +157,12 @@ function tube(sections: readonly (readonly [V3, Radius])[], radial: number, capS
 interface Shaped {
   geometry: BufferGeometry;
   tints?: Float32Array;
+  /** How far an arm carries each vertex (the upper sheet: right above 0, left below). */
+  carried?: Float32Array;
 }
 
 const gauss = (dx: number, dy: number, sx: number, sy: number) => Math.exp(-((dx / sx) ** 2 + (dy / sy) ** 2));
-const smooth = (from: number, to: number, x: number) => {
+export const smooth = (from: number, to: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - from) / (to - from)));
   return t * t * (3 - 2 * t);
 };
@@ -168,8 +173,8 @@ const smooth = (from: number, to: number, x: number) => {
  * higher at the forehead than at the nape) and a beard over the jaw and chin, both shaped a little
  * proud of the skin and darkened. The far version keeps the shading but not the shape.
  */
-function faceGeometry(size: V3, hair: boolean, beard: boolean, detail: Detail): Shaped {
-  const [w, h] = detail === 'near' ? [20, 14] : detail === 'walk' ? [12, 9] : [5, 3];
+export function faceGeometry(size: V3, hair: boolean, beard: boolean, detail: Detail): Shaped {
+  const [w, h] = detail === 'close' ? [44, 32] : detail === 'near' ? [20, 14] : detail === 'walk' ? [12, 9] : [5, 3];
   const geometry = new SphereGeometry(1, w, h);
   // The face is painted (faceTexture): spread the front of the head over the painted part of the
   // texture, three times wider and twice taller than the sphere's own mapping; far away, none.
@@ -230,7 +235,7 @@ function faceGeometry(size: V3, hair: boolean, beard: boolean, detail: Detail): 
 
 /** How many sides a tube of this radius has at each level of detail. */
 function radial(radius: number, detail: Detail): number {
-  const [big, middle, small] = detail === 'near' ? [9, 6, 5] : detail === 'walk' ? [6, 4, 3] : [4, 3, 3];
+  const [big, middle, small] = detail === 'near' ? [12, 8, 5] : detail === 'walk' ? [6, 4, 3] : [4, 3, 3];
   return radius > 0.1 ? big : radius > 0.045 ? middle : small;
 }
 
@@ -244,6 +249,16 @@ function shape(part: Part, detail: Detail): Shaped {
     // Folds need sides enough to show.
     const sides = Math.max(radial(largest, detail), folds ? (detail === 'near' ? 16 : 10) : 0);
     return tube(sections, sides, !far && (part.capStart ?? false), !far && (part.capEnd ?? false), folds);
+  }
+  if ('sheet' in part) {
+    const [columns, rows] = detail === 'far' ? [13, 4] : detail === 'walk' ? [22, 7] : [46, 14];
+    const style = { columns, rows, folds: detail === 'far' ? 0 : 1 };
+    const surface = laySheet(part.sheet, style);
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new Float32BufferAttribute(surface.positions, 3));
+    geometry.setIndex(sheetTriangles(style));
+    geometry.computeVertexNormals();
+    return { geometry, tints: surface.shades, carried: surface.carried };
   }
   if ('face' in part) {
     const shaped = faceGeometry(part.size, part.hair, part.beard, detail);
@@ -275,7 +290,7 @@ export function buildFigure(parts: readonly Part[], detail: Detail): BufferGeome
   const pieces = parts
     .filter((part) => (detail === 'near' || !part.fine) && (detail !== 'far' || !part.small))
     .map((part) => {
-      const { geometry: g, tints } = shape(part, detail);
+      const { geometry: g, tints, carried } = shape(part, detail);
       const count = g.getAttribute('position').count;
       const position = g.getAttribute('position');
       const normal = g.getAttribute('normal');
@@ -292,7 +307,10 @@ export function buildFigure(parts: readonly Part[], detail: Detail): BufferGeome
         g.setAttribute('uv', new Float32BufferAttribute(blank, 2));
       }
       g.setAttribute('skin', new Float32BufferAttribute(new Float32Array(count).fill(part.skin ? 1 : 0), 1));
-      g.setAttribute('swing', new Float32BufferAttribute(new Float32Array(count).fill(part.swing ?? 0), 1));
+      // Each arm swings against its own side's leg, and takes its part of the upper sheet with it.
+      const swing = new Float32Array(count).fill(part.swing ?? 0);
+      if (carried) for (let i = 0; i < count; i++) swing[i] *= -carried[i];
+      g.setAttribute('swing', new Float32BufferAttribute(swing, 1));
       g.setAttribute('bend', new Float32BufferAttribute(new Float32Array(count).fill(part.bend ? 1 : 0), 1));
       const pivot = new Float32Array(count * 2);
       for (let i = 0; i < count; i++) pivot.set(part.pivot ?? [0, 0], i * 2);
@@ -368,13 +386,14 @@ function placeHead(parts: Part[], at: V3, pitch: number): Part[] {
       const [sx, sy, sz] = part.size;
       return { ...part, blob: move(part.blob), size: [sx, sy * c + sz * s, sz * c + sy * s] as V3 };
     }
-    return { ...part, ring: move(part.ring) };
+    if ('ring' in part) return { ...part, ring: move(part.ring) };
+    return part;
   });
 }
 
 // ---- the bodies --------------------------------------------------------------------------------
 
-/** A limb on the person's left (+X) and its mirror on the right. */
+/** A limb on the person's right (+X: they face −Z) and its mirror on the left. */
 function mirrored(part: Part, swing = 0): Part[] {
   const flip = (p: V3): V3 => [-p[0], p[1], p[2]];
   const other: Part =
@@ -384,7 +403,9 @@ function mirrored(part: Part, swing = 0): Part[] {
         ? { ...part, blob: flip(part.blob) }
         : 'face' in part
           ? { ...part, face: flip(part.face) }
-          : { ...part, ring: flip(part.ring) };
+          : 'ring' in part
+            ? { ...part, ring: flip(part.ring) }
+            : part;
   return swing ? [{ ...part, swing }, { ...other, swing: -swing }] : [part, other];
 }
 
@@ -407,10 +428,11 @@ function uprightTorso(from: readonly (readonly [V3, Radius])[]): readonly (reado
     ...from,
     [[0, 1.05, 0], [0.183, 0.138]],
     [[0, 1.24, -0.01], [0.18, 0.13]],
-    [[0, 1.36, 0], [0.205, 0.12]],
-    [[0, 1.42, 0.003], [0.2, 0.11]],
-    [[0, 1.465, 0.008], [0.14, 0.088]],
-    [[0, 1.495, 0.012], [0.066, 0.06]],
+    [[0, 1.35, 0], [0.188, 0.122]],
+    [[0, 1.41, 0.003], [0.174, 0.112]],
+    [[0, 1.452, 0.007], [0.137, 0.095]],
+    [[0, 1.482, 0.01], [0.094, 0.077]],
+    [[0, 1.503, 0.012], [0.062, 0.059]],
   ];
 }
 
@@ -431,20 +453,61 @@ const IZAR: readonly (readonly [V3, Radius])[] = [
   [[0, 1.04, 0], [0.17, 0.13]],
 ];
 
-/**
- * The upper sheet of ihram, worn over both shoulders like a shawl: its edge hangs over the lower
- * sheet at the hips, and it covers the upper arms (see arm()).
- */
-const RIDA: readonly (readonly [V3, Radius])[] = [
-  [[0, 0.84, 0], [0.228, 0.192]],
-  [[0, 0.95, 0], [0.212, 0.172]],
-  [[0, 1.08, -0.005], [0.19, 0.145]],
-  [[0, 1.25, -0.01], [0.2, 0.145]],
-  [[0, 1.37, 0], [0.218, 0.13]],
-  [[0, 1.425, 0.004], [0.21, 0.118]],
-  [[0, 1.468, 0.009], [0.145, 0.092]],
-  [[0, 1.497, 0.012], [0.07, 0.065]],
-];
+/** The lines the upper sheet of ihram hangs by, from the neck to its hem (upper-sheet.ts). */
+const sheetLine = (rows: readonly (readonly [y: number, z: number, rx: number, rz: number])[]): SheetBody['line'] => rows.map(([y, z, rx, rz]) => ({ at: [0, y, z], rx, rz }));
+const SHEET_UPRIGHT = sheetLine([
+  [1.487, 0.011, 0.1, 0.083],
+  [1.457, 0.008, 0.141, 0.101],
+  [1.415, 0.004, 0.178, 0.12],
+  [1.355, 0, 0.192, 0.132],
+  [1.25, -0.01, 0.194, 0.14],
+  [1.08, -0.005, 0.19, 0.145],
+  [0.95, 0, 0.212, 0.172],
+  [0.84, 0, 0.228, 0.192],
+]);
+const SHEET_LINES: Record<PrayerPostureShape, SheetBody['line']> = {
+  standing: SHEET_UPRIGHT,
+  bowing: sheetLine([
+    [0.962, -0.518, 0.1, 0.075],
+    [0.975, -0.49, 0.172, 0.103],
+    [0.99, -0.42, 0.205, 0.13],
+    [0.995, -0.3, 0.192, 0.137],
+    [0.985, -0.12, 0.184, 0.143],
+    [0.955, 0.03, 0.2, 0.164],
+    [0.87, 0.07, 0.206, 0.168],
+  ]),
+  prostrating: sheetLine([
+    [0.332, -0.568, 0.1, 0.075],
+    [0.355, -0.54, 0.172, 0.103],
+    [0.41, -0.47, 0.205, 0.129],
+    [0.5, -0.34, 0.203, 0.14],
+    [0.6, -0.18, 0.2, 0.161],
+    [0.64, -0.02, 0.206, 0.172],
+  ]),
+  sitting: sheetLine([
+    [0.83, 0.069, 0.1, 0.075],
+    [0.79, 0.065, 0.172, 0.103],
+    [0.72, 0.06, 0.206, 0.129],
+    [0.59, 0.065, 0.188, 0.14],
+    [0.4, 0.085, 0.176, 0.137],
+    [0.3, 0.1, 0.203, 0.153],
+    [0.22, 0.112, 0.214, 0.164],
+  ]),
+};
+/** The chest, bare where the sheet's ends open below the neck. */
+const CHEST: Part = {
+  tube: [
+    [[0, 1.0, 0], [0.16, 0.12]],
+    [[0, 1.24, -0.008], [0.168, 0.119]],
+    [[0, 1.35, 0], [0.173, 0.111]],
+    [[0, 1.41, 0.003], [0.16, 0.101]],
+    [[0, 1.452, 0.007], [0.124, 0.085]],
+    [[0, 1.482, 0.01], [0.086, 0.07]],
+    [[0, 1.503, 0.012], [0.058, 0.055]],
+  ],
+  capEnd: true,
+  skin: true,
+};
 
 /** Bare lower legs below the izar (ihram), standing: the calf, then slimming to the ankle. */
 const SHIN: Part = {
@@ -459,26 +522,33 @@ const SHIN: Part = {
 
 const NECK_UPRIGHT: Part = { tube: [[[0, 1.47, 0.01], 0.052], [[0, 1.56, 0], 0.05]], skin: true };
 
+type Joints = readonly (readonly [V3, number])[];
+type Hand = readonly (readonly [V3, Radius])[];
+
 /**
- * An arm, from the shoulder through `joints` to the wrist, then the hand to `fingers`: sleeved to
- * the wrist, or (ihram) to just past the elbow with the forearm bare; `bare` for a bare arm.
+ * An arm, from the shoulder through `joints` to the wrist, then the hand to `fingers`: in a sleeve,
+ * or bare (ihram, under the upper sheet). Hanging from an upright body (`upright`: +1 or −1, the
+ * arm's side), it slopes out from the neck without a joint.
  */
-function arm(joints: readonly (readonly [V3, number])[], hand: readonly (readonly [V3, Radius])[], sleeve: 'long' | 'elbow' | 'bare'): Part[] {
+function arm(joints: Joints, hand: Hand, bare: boolean, upright: 1 | -1 | 0 = 0): Part[] {
+  const fingers: Part = { tube: hand, capEnd: true, skin: true, small: true };
+  if (upright !== 0) {
+    const loose = bare ? 0.94 : 1.04;
+    const sloped: (readonly [V3, number])[] = [
+      [[0.108 * upright, bare ? 1.46 : 1.472, 0.004], 0.036],
+      [[0.146 * upright, bare ? 1.43 : 1.442, 0.002], bare ? 0.046 : 0.052],
+      [[0.178 * upright, 1.402, 0], 0.056 * Math.sqrt(loose)],
+      [[0.2 * upright, 1.345, 0.001], 0.055 * loose],
+    ];
+    return [{ tube: [...sloped, ...joints.slice(1).map(([p, r]) => [p, r * loose] as const)], capEnd: true, skin: bare }, fingers];
+  }
   // The shoulder: a rounded joint over the top of the arm, joining it to the body.
   const [shoulder, upper] = joints[0];
-  const parts: Part[] = [{ blob: shoulder, size: [upper * 1.08, upper * 1.05, upper * 1.15], skin: sleeve === 'bare' }];
-  if (sleeve === 'long') parts.push({ tube: joints, capEnd: true });
-  else if (sleeve === 'bare') parts.push({ tube: joints, capEnd: true, skin: true });
-  else {
-    // The upper sheet draped over the upper arm, fuller than a sleeve; the forearm bare.
-    parts[0] = { blob: shoulder, size: [upper * 1.32, upper * 1.25, upper * 1.4] };
-    const elbow = 2;
-    parts.push({ tube: joints.slice(0, elbow + 1).map(([p, r]) => [p, r * 1.3] as const), capEnd: true });
-    parts.push({ tube: joints.slice(elbow).map(([p, r], i) => [p, i === 0 ? r * 0.95 : r * 0.9] as const), capEnd: true, skin: true });
-  }
-  parts.push({ tube: hand, capEnd: true, skin: true, small: true });
-  return parts;
+  const round = bare ? 0.84 : 1;
+  return [{ blob: shoulder, size: [upper * 1.08 * round, upper * 1.05 * round, upper * 1.15 * round], skin: bare }, { tube: joints, capEnd: true, skin: bare }, fingers];
 }
+
+const armLine = (joints: Joints): ArmLine => ({ shoulder: joints[0][0], elbow: joints[2][0], wrist: joints[4][0] });
 
 export type PrayerPostureShape = 'standing' | 'bowing' | 'prostrating' | 'sitting';
 export type Dress = 'kufi' | 'ghutra' | 'ihram' | 'abaya';
@@ -490,19 +560,22 @@ function headwearOf(dress: Dress): Headwear {
 /** A person at one moment of the prayer, facing −Z from where they stood. */
 export function prayingFigure(posture: PrayerPostureShape, dress: Dress): Part[] {
   const ihram = dress === 'ihram';
-  const sleeve = ihram ? 'elbow' : 'long';
   const head = headParts(headwearOf(dress), dress === 'kufi' || dress === 'ghutra');
   const parts: Part[] = [];
+  const lines: { right?: ArmLine; left?: ArmLine } = {};
+  const limb = (joints: Joints, hand: Hand, side: number, upright: 1 | -1 | 0 = 0) => {
+    lines[side > 0 ? 'right' : 'left'] = armLine(joints);
+    parts.push(...arm(joints, hand, ihram, upright));
+  };
   if (posture === 'standing') {
     // Standing, the hands on the chest, the right over the left: the left forearm and hand lie
-    // against the body, the right forearm in front of them, its hand over the left wrist.
-    if (ihram) parts.push({ tube: IZAR, folds: 0.05 }, { tube: RIDA, capEnd: true, folds: 0.05 }, ...mirrored(SHIN));
+    // against the body, the right forearm in front of them, its hand over the left wrist. Facing
+    // −Z, the right is +X.
+    if (ihram) parts.push({ tube: IZAR, folds: 0.05 }, CHEST, ...mirrored(SHIN));
     else parts.push({ tube: uprightTorso(THOBE_SKIRT), capEnd: true, folds: 0.07 });
     parts.push(...mirrored(FOOT), NECK_UPRIGHT, ...placeHead(head, [0, 1.635, -0.005], 0));
-    parts.push(
-      ...arm([[[0.19, 1.41, 0], 0.058], [[0.215, 1.27, -0.01], 0.054], [[0.205, 1.14, -0.035], 0.048], [[0.12, 1.165, -0.112], 0.042], [[0.03, 1.188, -0.138], 0.036]], [[[0.03, 1.19, -0.14], [0.036, 0.02]], [[-0.05, 1.195, -0.146], [0.04, 0.016]], [[-0.09, 1.195, -0.144], [0.03, 0.013]]], sleeve),
-      ...arm([[[-0.19, 1.41, 0], 0.058], [[-0.215, 1.27, -0.01], 0.054], [[-0.205, 1.135, -0.045], 0.048], [[-0.11, 1.172, -0.168], 0.042], [[-0.005, 1.198, -0.195], 0.037]], [[[-0.005, 1.2, -0.197], [0.036, 0.02]], [[0.06, 1.2, -0.193], [0.04, 0.016]], [[0.1, 1.198, -0.184], [0.03, 0.013]]], sleeve)
-    );
+    limb([[[-0.19, 1.41, 0], 0.058], [[-0.215, 1.27, -0.01], 0.054], [[-0.205, 1.14, -0.035], 0.048], [[-0.12, 1.165, -0.112], 0.042], [[-0.03, 1.188, -0.138], 0.036]], [[[-0.03, 1.19, -0.14], [0.036, 0.02]], [[0.05, 1.195, -0.146], [0.04, 0.016]], [[0.09, 1.195, -0.144], [0.03, 0.013]]], -1, -1);
+    limb([[[0.19, 1.41, 0], 0.058], [[0.215, 1.27, -0.01], 0.054], [[0.205, 1.135, -0.045], 0.048], [[0.11, 1.172, -0.168], 0.042], [[0.005, 1.198, -0.195], 0.037]], [[[0.005, 1.2, -0.197], [0.036, 0.02]], [[-0.06, 1.2, -0.193], [0.04, 0.016]], [[-0.1, 1.198, -0.184], [0.03, 0.013]]], 1, 1);
   } else if (posture === 'bowing') {
     // Bowing, the back level and the hands on the knees.
     const back: readonly (readonly [V3, Radius])[] = [
@@ -521,12 +594,10 @@ export function prayingFigure(posture: PrayerPostureShape, dress: Dress): Part[]
     if (ihram) parts.push(...mirrored({ tube: [[[0.09, 0.37, 0.035], 0.052], [[0.09, 0.2, 0.03], 0.045], [[0.09, 0.08, 0.02], 0.036]], skin: true }));
     parts.push(...mirrored(FOOT), { tube: [[[0, 0.965, -0.5], 0.05], [[0, 0.95, -0.575], 0.048]], skin: true }, ...placeHead(head, [0, 0.93, -0.655], (80 * Math.PI) / 180));
     for (const s of [1, -1]) {
-      parts.push(
-        ...arm(
-          [[[0.19 * s, 0.985, -0.42], 0.058], [[0.185 * s, 0.83, -0.33], 0.052], [[0.17 * s, 0.7, -0.23], 0.047], [[0.15 * s, 0.6, -0.15], 0.042], [[0.14 * s, 0.56, -0.12], 0.038]],
-          [[[0.14 * s, 0.56, -0.12], [0.04, 0.02]], [[0.125 * s, 0.49, -0.09], [0.042, 0.018]], [[0.115 * s, 0.45, -0.08], [0.03, 0.014]]],
-          sleeve
-        )
+      limb(
+      [[[0.19 * s, 0.985, -0.42], 0.058], [[0.185 * s, 0.83, -0.33], 0.052], [[0.17 * s, 0.7, -0.23], 0.047], [[0.15 * s, 0.6, -0.15], 0.042], [[0.14 * s, 0.56, -0.12], 0.038]],
+      [[[0.14 * s, 0.56, -0.12], [0.04, 0.02]], [[0.125 * s, 0.49, -0.09], [0.042, 0.018]], [[0.115 * s, 0.45, -0.08], [0.03, 0.014]]],
+      s
       );
     }
   } else if (posture === 'prostrating') {
@@ -551,12 +622,10 @@ export function prayingFigure(posture: PrayerPostureShape, dress: Dress): Part[]
       ...placeHead(head, [0, 0.145, -0.705], (100 * Math.PI) / 180)
     );
     for (const s of [1, -1]) {
-      parts.push(
-        ...arm(
-          [[[0.19 * s, 0.37, -0.52], 0.058], [[0.27 * s, 0.27, -0.52], 0.052], [[0.3 * s, 0.15, -0.56], 0.047], [[0.24 * s, 0.06, -0.65], 0.04], [[0.19 * s, 0.035, -0.7], 0.037]],
-          [[[0.19 * s, 0.03, -0.7], [0.04, 0.014]], [[0.185 * s, 0.02, -0.79], [0.045, 0.012]], [[0.18 * s, 0.016, -0.85], [0.03, 0.01]]],
-          sleeve
-        )
+      limb(
+      [[[0.19 * s, 0.37, -0.52], 0.058], [[0.27 * s, 0.27, -0.52], 0.052], [[0.3 * s, 0.15, -0.56], 0.047], [[0.24 * s, 0.06, -0.65], 0.04], [[0.19 * s, 0.035, -0.7], 0.037]],
+      [[[0.19 * s, 0.03, -0.7], [0.04, 0.014]], [[0.185 * s, 0.02, -0.79], [0.045, 0.012]], [[0.18 * s, 0.016, -0.85], [0.03, 0.01]]],
+      s
       );
     }
   } else {
@@ -581,15 +650,14 @@ export function prayingFigure(posture: PrayerPostureShape, dress: Dress): Part[]
       ...placeHead(head, [0, 0.985, 0.055], (12 * Math.PI) / 180)
     );
     for (const s of [1, -1]) {
-      parts.push(
-        ...arm(
-          [[[0.19 * s, 0.76, 0.06], 0.058], [[0.215 * s, 0.62, 0.05], 0.054], [[0.21 * s, 0.49, 0.02], 0.048], [[0.17 * s, 0.33, -0.08], 0.042], [[0.15 * s, 0.27, -0.16], 0.037]],
-          [[[0.15 * s, 0.265, -0.16], [0.04, 0.016]], [[0.14 * s, 0.255, -0.25], [0.045, 0.014]], [[0.13 * s, 0.245, -0.3], [0.03, 0.011]]],
-          sleeve
-        )
+      limb(
+      [[[0.19 * s, 0.76, 0.06], 0.058], [[0.215 * s, 0.62, 0.05], 0.054], [[0.21 * s, 0.49, 0.02], 0.048], [[0.17 * s, 0.33, -0.08], 0.042], [[0.15 * s, 0.27, -0.16], 0.037]],
+      [[[0.15 * s, 0.265, -0.16], [0.04, 0.016]], [[0.14 * s, 0.255, -0.25], [0.045, 0.014]], [[0.13 * s, 0.245, -0.3], [0.03, 0.011]]],
+      s
       );
     }
   }
+  if (ihram && lines.right && lines.left) parts.push({ sheet: { line: SHEET_LINES[posture], right: lines.right, left: lines.left } });
   return parts;
 }
 
@@ -605,7 +673,7 @@ export function walkingFigure(dress: Dress): Part[] {
   const head = headParts(headwearOf(dress), dress === 'kufi');
   const parts: Part[] = [NECK_UPRIGHT, ...placeHead(head, [0, 1.635, -0.005], (6 * Math.PI) / 180)];
   if (dress === 'ihram') {
-    parts.push({ tube: IZAR, folds: 0.05 }, { tube: RIDA, capEnd: true, folds: 0.05 });
+    parts.push({ tube: IZAR, folds: 0.05 }, CHEST);
     parts.push(...mirrored({ ...SHIN, pivot: HIP, bend: true }, 1), ...mirrored({ ...FOOT, pivot: HIP, bend: true }, 1));
   } else {
     const robe: readonly (readonly [V3, Radius])[] =
@@ -615,26 +683,16 @@ export function walkingFigure(dress: Dress): Part[] {
     parts.push({ tube: uprightTorso(robe), capEnd: true, folds: dress === 'abaya' ? 0.08 : 0.07 });
     parts.push(...mirrored({ ...FOOT, pivot: HIP, bend: true }, 1));
   }
-  const sleeves: Record<Dress, readonly ['long' | 'elbow' | 'bare', 'long' | 'elbow' | 'bare']> = {
-    ihram: ['elbow', 'elbow'],
-    abaya: ['long', 'long'],
-    kufi: ['long', 'long'],
-    ghutra: ['long', 'long'],
-  };
-  const [left, right] = sleeves[dress];
-  for (const [s, sleeve] of [
-    [1, left],
-    [-1, right],
-  ] as const) {
+  const lines: ArmLine[] = [];
+  for (const s of [1, -1] as const) {
+    const joints: Joints = [[[0.19 * s, 1.41, 0], 0.058], [[0.21 * s, 1.27, 0.005], 0.053], [[0.215 * s, 1.15, 0.01], 0.047], [[0.21 * s, 1.02, -0.005], 0.042], [[0.205 * s, 0.9, -0.02], 0.037]];
+    lines.push(armLine(joints));
     // Each arm swings with the opposite leg.
-    for (const part of arm(
-      [[[0.19 * s, 1.41, 0], 0.058], [[0.21 * s, 1.27, 0.005], 0.053], [[0.215 * s, 1.15, 0.01], 0.047], [[0.21 * s, 1.02, -0.005], 0.042], [[0.205 * s, 0.9, -0.02], 0.037]],
-      [[[0.205 * s, 0.9, -0.02], [0.022, 0.035]], [[0.2 * s, 0.83, -0.03], [0.018, 0.04]], [[0.195 * s, 0.78, -0.035], [0.014, 0.03]]],
-      sleeve
-    )) {
+    for (const part of arm(joints, [[[0.205 * s, 0.9, -0.02], [0.022, 0.035]], [[0.2 * s, 0.83, -0.03], [0.018, 0.04]], [[0.195 * s, 0.78, -0.035], [0.014, 0.03]]], dress === 'ihram', s)) {
       parts.push({ ...part, swing: -s, pivot: SHOULDER });
     }
   }
+  if (dress === 'ihram') parts.push({ sheet: { line: SHEET_UPRIGHT, right: lines[0], left: lines[1] }, swing: 1, pivot: SHOULDER });
   return parts;
 }
 
@@ -663,7 +721,7 @@ export function figureMaterial(name: string, patch?: (shader: WebGLProgramParame
 // ---- the painted face -----------------------------------------------------------------------------
 
 /** Where on the face texture every other part samples: its plain white half. */
-const BLANK: readonly [number, number] = [0.25, 0.5];
+export const BLANK: readonly [number, number] = [0.25, 0.5];
 
 let face: CanvasTexture | null = null;
 
@@ -673,7 +731,7 @@ let face: CanvasTexture | null = null;
  * them. The texture's left half is plain white for the clothes and the rest of the skin; its right
  * half is the front of the head (see faceGeometry). Drawn once and shared.
  */
-function faceTexture(): CanvasTexture {
+export function faceTexture(): CanvasTexture {
   if (face) return face;
   const size = 256;
   const canvas = document.createElement('canvas');

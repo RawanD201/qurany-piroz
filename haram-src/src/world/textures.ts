@@ -9,14 +9,17 @@
 // map (polish: glossy marble, matte grout, shiny gold thread) and a metalness map (only the gold
 // and silver thread is metal). Detail maps are skipped on the low quality tier.
 //
-// RESPECT FOR THE SACRED TEXT: the real kiswah carries calligraphy — inscriptions woven into the
-// silk, and Quranic verses embroidered on the belt, the corner panels and the door curtain. None
-// of it is imitated. Those areas are represented by abstract geometric and floral patterns that
-// follow the real layout (four belt pieces per side, a medallion panel at each corner, the
-// curtain over the door) without any letters.
+// RESPECT FOR THE SACRED TEXT: the real kiswah carries calligraphy, woven into the silk and
+// embroidered on it in gold. No letters are invented here: until the pictures that carry the real
+// words have loaded (kiswah-photos.ts), its places are filled with abstract ornament that follows
+// the real layout piece by piece (data/kiswah-plan.ts).
 
 import { CanvasTexture, NoColorSpace, RepeatWrapping, SRGBColorSpace, type Texture } from 'three';
+import { EDGING, EMBROIDERY, IKHLAS_SQUARE, KISWAH_BELT, KISWAH_LANTERNS, KISWAH_PANELS, LANTERN_OUTLINE, MIZAB_PIECE, beltRect, type AtlasRect } from '../data/kiswah-plan';
 import { MAQAM } from '../data/layout';
+import { Fbm, TAU, hash2, makeCanvas, mulberry32, normalCanvas, readChannel, rgbCanvas, smoothstep, surfaceCanvas, upscale, type Painted } from './canvas';
+import { facadeAtlas, gatePattern } from './facade-textures';
+import { masaAtlas, masaCeiling } from './masa-textures';
 
 export type TextureKey =
   | 'marble'
@@ -24,13 +27,18 @@ export type TextureKey =
   | 'kiswah'
   | 'hizam'
   | 'sitara'
-  | 'kardashiyya'
   | 'rock'
   | 'plaza'
   | 'ceiling'
+  | 'plaster'
   | 'city'
+  | 'tower'
   | 'blackStone'
-  | 'lattice';
+  | 'lattice'
+  | 'masa'
+  | 'masaCeiling'
+  | 'facade'
+  | 'gatePattern';
 
 /** Metres covered by one repeat of the world-mapped textures. */
 export const TEXTURE_WORLD_SIZE = {
@@ -41,6 +49,7 @@ export const TEXTURE_WORLD_SIZE = {
   rock: 5,
   plaza: 4,
   ceiling: 5,
+  gatePattern: 2,
 } as const;
 
 export interface TextureSet {
@@ -52,183 +61,6 @@ export interface TextureSet {
   metalnessMap?: Texture;
   emissiveMap?: Texture;
   /** Suggested normalScale for the material. */
-  normalStrength: number;
-}
-
-// ---- seeded, tileable value noise --------------------------------------------------------
-
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Value noise on a lattice with the given period, so it repeats exactly across [0, 1). */
-class TileNoise {
-  private readonly values: Float32Array;
-
-  constructor(
-    private readonly period: number,
-    seed: number
-  ) {
-    const random = mulberry32(seed);
-    this.values = new Float32Array(period * period);
-    for (let i = 0; i < this.values.length; i++) this.values[i] = random();
-  }
-
-  sample(u: number, v: number): number {
-    const p = this.period;
-    const x = u * p;
-    const y = v * p;
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    let fx = x - ix;
-    let fy = y - iy;
-    fx = fx * fx * (3 - 2 * fx);
-    fy = fy * fy * (3 - 2 * fy);
-    const x0 = ((ix % p) + p) % p;
-    const y0 = ((iy % p) + p) % p;
-    const x1 = (x0 + 1) % p;
-    const y1 = (y0 + 1) % p;
-    const a = this.values[y0 * p + x0];
-    const b = this.values[y0 * p + x1];
-    const c = this.values[y1 * p + x0];
-    const d = this.values[y1 * p + x1];
-    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
-  }
-}
-
-class Fbm {
-  private readonly octaves: TileNoise[];
-  private readonly norm: number;
-
-  constructor(basePeriod: number, count: number, seed: number) {
-    this.octaves = [];
-    let norm = 0;
-    for (let i = 0; i < count; i++) {
-      this.octaves.push(new TileNoise(basePeriod << i, seed + i * 101));
-      norm += 1 / (1 << i);
-    }
-    this.norm = norm;
-  }
-
-  sample(u: number, v: number): number {
-    let sum = 0;
-    for (let i = 0; i < this.octaves.length; i++) sum += this.octaves[i].sample(u, v) / (1 << i);
-    return sum / this.norm;
-  }
-}
-
-/** Deterministic pseudo-random value for an integer cell. */
-function hash2(x: number, y: number, seed: number): number {
-  let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 2147483647);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
-function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-
-const TAU = Math.PI * 2;
-
-// ---- canvas helpers ------------------------------------------------------------------------
-
-function makeCanvas(width: number, height: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) throw new Error('2D canvas unavailable');
-  return { canvas, ctx };
-}
-
-/** A canvas from interleaved RGB bytes. */
-function rgbCanvas(width: number, height: number, rgb: Uint8ClampedArray): HTMLCanvasElement {
-  const { canvas, ctx } = makeCanvas(width, height);
-  const image = ctx.createImageData(width, height);
-  for (let i = 0, j = 0; i < rgb.length; i += 3, j += 4) {
-    image.data[j] = rgb[i];
-    image.data[j + 1] = rgb[i + 1];
-    image.data[j + 2] = rgb[i + 2];
-    image.data[j + 3] = 255;
-  }
-  ctx.putImageData(image, 0, 0);
-  return canvas;
-}
-
-/** Red channel of a canvas as 0–1 values. */
-function readChannel(canvas: HTMLCanvasElement): Float32Array {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) throw new Error('2D canvas unavailable');
-  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-  const out = new Float32Array(canvas.width * canvas.height);
-  for (let i = 0; i < out.length; i++) out[i] = data[i * 4] / 255;
-  return out;
-}
-
-/**
- * A tangent-space normal map (OpenGL convention, +Y up) from a height field. Sampling wraps,
- * so tileable heights give tileable normals.
- */
-export function normalCanvas(height: Float32Array, width: number, h: number, strength: number): HTMLCanvasElement {
-  const rgb = new Uint8ClampedArray(width * h * 3);
-  for (let y = 0; y < h; y++) {
-    const up = ((y - 1 + h) % h) * width;
-    const down = ((y + 1) % h) * width;
-    const row = y * width;
-    for (let x = 0; x < width; x++) {
-      const left = (x - 1 + width) % width;
-      const right = (x + 1) % width;
-      const dx = (height[row + right] - height[row + left]) * strength;
-      // Canvas rows run downwards while texture v runs upwards, hence the sign.
-      const dy = (height[down + x] - height[up + x]) * strength;
-      const inv = 1 / Math.sqrt(dx * dx + dy * dy + 1);
-      const i = (row + x) * 3;
-      rgb[i] = (-dx * inv * 0.5 + 0.5) * 255;
-      rgb[i + 1] = (dy * inv * 0.5 + 0.5) * 255;
-      rgb[i + 2] = (inv * 0.5 + 0.5) * 255;
-    }
-  }
-  return rgbCanvas(width, h, rgb);
-}
-
-/** Roughness in green and metalness in blue, as three.js reads them. */
-export function surfaceCanvas(width: number, h: number, roughness: Float32Array, metalness?: Float32Array): HTMLCanvasElement {
-  const rgb = new Uint8ClampedArray(width * h * 3);
-  for (let i = 0; i < roughness.length; i++) {
-    rgb[i * 3] = 255;
-    rgb[i * 3 + 1] = roughness[i] * 255;
-    rgb[i * 3 + 2] = metalness ? metalness[i] * 255 : 0;
-  }
-  return rgbCanvas(width, h, rgb);
-}
-
-/** Scales a canvas up (smoothly) for the colour map; the detail maps stay at base size. */
-function upscale(source: HTMLCanvasElement, width: number, height: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
-  if (source.width === width && source.height === height) {
-    const ctx = source.getContext('2d');
-    if (!ctx) throw new Error('2D canvas unavailable');
-    return { canvas: source, ctx };
-  }
-  const out = makeCanvas(width, height);
-  out.ctx.imageSmoothingEnabled = true;
-  out.ctx.drawImage(source, 0, 0, width, height);
-  return out;
-}
-
-interface Painted {
-  color: HTMLCanvasElement;
-  normal?: HTMLCanvasElement;
-  surface?: HTMLCanvasElement;
-  hasMetal?: boolean;
-  emissive?: HTMLCanvasElement;
   normalStrength: number;
 }
 
@@ -351,66 +183,73 @@ function stone(size: number, detail: boolean): Painted {
 
 function plaza(size: number, detail: boolean): Painted {
   const n = Math.min(size, 512);
-  const speckle = new Fbm(96, 1, 31);
-  const speckle2 = new Fbm(64, 2, 47);
-  const cloud = new Fbm(2, 2, 61);
+  const grains = new Fbm(128, 2, 31);
+  const cloud = new Fbm(2, 3, 61);
+  const slabs = 4;
   const rgb = new Uint8ClampedArray(n * n * 3);
   const height = new Float32Array(n * n);
   const rough = new Float32Array(n * n);
-  const joint = 1.5 / n;
+  const joint = 1.3 / n;
   for (let y = 0; y < n; y++) {
     const v = y / n;
     for (let x = 0; x < n; x++) {
       const u = x / n;
-      const s = speckle.sample(u, v);
-      const s2 = speckle2.sample(u, v);
-      const dark = s > 0.78 ? 46 : s > 0.7 ? 20 : 0;
-      const light = s2 > 0.8 ? 14 : 0;
-      const c = 198 - dark + light + (cloud.sample(u, v) - 0.5) * 12;
-      const slab = hash2(u < 0.5 ? 0 : 1, v < 0.5 ? 0 : 1, 3) - 0.5;
+      // Fine crystals, seen only from close by; each slab a tone of its own, worn a little unevenly.
+      const s = grains.sample(u, v) - 0.5;
+      const slab = hash2(Math.floor(u * slabs), Math.floor(v * slabs), 3) - 0.5;
+      const c = 200 + s * 26 + slab * 13 + (cloud.sample(u, v) - 0.5) * 20;
       const i = (y * n + x) * 3;
-      rgb[i] = c + slab * 8;
-      rgb[i + 1] = c - 1 + slab * 8;
-      rgb[i + 2] = c - 4 + slab * 6;
-      const ju = Math.min(u, Math.abs(u - 0.5), 1 - u);
-      const jv = Math.min(v, Math.abs(v - 0.5), 1 - v);
+      rgb[i] = c;
+      rgb[i + 1] = c - 3 - slab * 2;
+      rgb[i + 2] = c - 9 - slab * 4;
+      const ju = Math.abs(u * slabs - Math.round(u * slabs)) / slabs;
+      const jv = Math.abs(v * slabs - Math.round(v * slabs)) / slabs;
       const inJoint = Math.min(ju, jv) < joint;
-      height[y * n + x] = inJoint ? 0 : 0.6;
-      rough[y * n + x] = inJoint ? 0.9 : 0.5 + (s - 0.5) * 0.2;
+      if (inJoint) for (let ch = 0; ch < 3; ch++) rgb[i + ch] -= 34;
+      height[y * n + x] = inJoint ? 0 : 0.6 + s * 0.05;
+      rough[y * n + x] = inJoint ? 0.9 : 0.55 + s * 0.2;
     }
   }
   return {
     color: upscale(rgbCanvas(n, n, rgb), size, size).canvas,
     normal: detail ? normalCanvas(height, n, n, 2.5) : undefined,
     surface: detail ? surfaceCanvas(n, n, rough) : undefined,
-    normalStrength: 0.5,
+    normalStrength: 0.4,
   };
 }
 
 function rock(size: number, detail: boolean): Painted {
-  const n = Math.min(size, 256);
-  const ridged = new Fbm(4, 5, 23);
-  const strata = new Fbm(3, 2, 99);
+  const n = Math.min(size, 512);
+  const broad = new Fbm(3, 5, 23);
+  const warp = new Fbm(4, 3, 99);
+  const grain = new Fbm(48, 3, 7);
+  const cracks = new Fbm(5, 3, 57);
   const rgb = new Uint8ClampedArray(n * n * 3);
   const height = new Float32Array(n * n);
   for (let y = 0; y < n; y++) {
     const v = y / n;
     for (let x = 0; x < n; x++) {
       const u = x / n;
-      const r = 1 - Math.abs(ridged.sample(u, v) * 2 - 1);
-      const s = Math.sin((v * 7 + strata.sample(u, v) * 3) * TAU) * 0.5 + 0.5;
-      const h = r * 0.75 + s * 0.25;
-      const c = 92 + h * 78;
+      const w = warp.sample(u, v) - 0.5;
+      // Folded layers of stone, uneven in width, with cracks across them and a mineral grain.
+      const layers = Math.sin((v * 9 + u * 3 + w * 5) * TAU) * 0.5 + 0.5;
+      const mass = broad.sample(u, v);
+      const crack = Math.pow(1 - Math.abs(cracks.sample(u, v) * 2 - 1), 22);
+      const g = grain.sample(u, v) - 0.5;
+      const h = mass * 0.6 + layers * 0.22 + g * 0.35 - crack * 0.5;
+      const c = 66 + mass * 104 + layers * 24 + g * 62 - crack * 74;
+      // Some layers greyer, some rustier.
+      const warm = (warp.sample((u + 0.37) % 1, v) - 0.5) * 34;
       const i = (y * n + x) * 3;
-      rgb[i] = c + 10;
-      rgb[i + 1] = c + 1;
-      rgb[i + 2] = c - 12;
+      rgb[i] = c + 7 + warm * 0.6;
+      rgb[i + 1] = c + warm * 0.12;
+      rgb[i + 2] = c - 8 - warm * 0.4;
       height[y * n + x] = h;
     }
   }
   return {
     color: rgbCanvas(n, n, rgb),
-    normal: detail ? normalCanvas(height, n, n, 5) : undefined,
+    normal: detail ? normalCanvas(height, n, n, 7) : undefined,
     normalStrength: 1,
   };
 }
@@ -761,13 +600,6 @@ function embroidered(width: number, height: number, detail: boolean, draw: (ctx:
   };
 }
 
-/**
- * The belt texture is an atlas of three rows — the same layout as the photographic belt atlas
- * (assets/kiswah/hizam-atlas.webp), so one belt geometry works with either. Each row covers
- * half of one side of the Kaaba.
- */
-export const BELT_ATLAS = { width: 1536, height: 760, rowHeight: 248, gap: 8, rows: 3 } as const;
-
 /** One abstract belt piece: a cartouche with an interlaced guilloche, beaded borders, and
  *  half rosette roundels at both ends (neighbouring pieces complete each other's). */
 function drawBeltPiece(ctx: CanvasRenderingContext2D, inks: Inks, x0: number, y0: number, w: number, h: number): void {
@@ -803,30 +635,62 @@ function drawBeltPiece(ctx: CanvasRenderingContext2D, inks: Inks, x0: number, y0
 }
 
 /**
- * The abstract belt, used until the photographic belt has loaded (or if it cannot load). The
- * real belt has four pieces per side, so each row (half a side) holds two pieces.
+ * The embroidery's stand-in, used until its picture has loaded (or if it cannot): the same pieces in
+ * the same places (data/kiswah-plan.ts), but with interlaced ornament instead of the verses.
  */
 function hizam(size: number, detail: boolean): Painted {
-  const scale = Math.min(size, 1024) / BELT_ATLAS.width;
-  const w = Math.round(BELT_ATLAS.width * scale);
-  const h = Math.round(BELT_ATLAS.height * scale);
-  const rowH = BELT_ATLAS.rowHeight * scale;
-  const gap = BELT_ATLAS.gap * scale;
+  const scale = Math.min(size, 1536) / EMBROIDERY.width;
+  const w = Math.round(EMBROIDERY.width * scale);
+  const h = Math.round(EMBROIDERY.height * scale);
   return embroidered(w, h, detail, (ctx, inks) => {
     ctx.fillStyle = inks.ground;
     ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    for (let row = 0; row < BELT_ATLAS.rows; row++) {
-      const y = row * (rowH + gap);
+    const within = (rect: AtlasRect, draw: (x: number, y: number, w: number, h: number) => void) => {
       ctx.save();
       ctx.beginPath();
-      ctx.rect(0, y, w, rowH);
+      ctx.rect(rect.x * scale, rect.y * scale, rect.w * scale, rect.h * scale);
       ctx.clip();
-      drawBeltPiece(ctx, inks, 0, y, w / 2, rowH);
-      drawBeltPiece(ctx, inks, w / 2, y, w / 2, rowH);
+      draw(rect.x * scale, rect.y * scale, rect.w * scale, rect.h * scale);
       ctx.restore();
+    };
+    for (const { side, joins } of KISWAH_BELT) {
+      const ends = [0, ...joins, 1];
+      within(beltRect(side), (x, y, length, high) => {
+        for (let k = 0; k < 4; k++) drawBeltPiece(ctx, inks, x + length * (1 - ends[k + 1]), y, length * (ends[k + 1] - ends[k]), high);
+      });
     }
-    ctx.restore();
+    for (const { rect } of KISWAH_PANELS) within(rect, (x, y, long, high) => drawBeltPiece(ctx, inks, x, y, long, high));
+    ctx.strokeStyle = inks.gold;
+    for (const { rect } of Object.values(KISWAH_LANTERNS)) {
+      within(rect, (x, y, wide, high) => {
+        ctx.beginPath();
+        for (const side of [1, -1]) {
+          for (const [across, down] of side > 0 ? LANTERN_OUTLINE : [...LANTERN_OUTLINE].reverse()) ctx.lineTo(x + wide * (0.5 + side * across * 0.92), y + high * (0.5 + (down - 0.5) * 0.92));
+        }
+        ctx.closePath();
+        ctx.lineWidth = Math.max(1.5, high * 0.035);
+        ctx.strokeStyle = inks.gold;
+        ctx.stroke();
+        drawRosette(ctx, inks, x + wide / 2, y + high * 0.6, wide * 0.24, 8);
+      });
+    }
+    within(IKHLAS_SQUARE.rect, (x, y, s) => {
+      const line = Math.max(1.5, s * 0.016);
+      drawBeadedBorder(ctx, inks, x + s * 0.04, y + s * 0.04, s * 0.92, s * 0.92, s * 0.02, line);
+      ctx.strokeStyle = inks.gold;
+      ctx.lineWidth = line * 1.4;
+      ctx.beginPath();
+      ctx.arc(x + s / 2, y + s / 2, s * 0.34, 0, TAU);
+      ctx.stroke();
+      drawRosette(ctx, inks, x + s / 2, y + s / 2, s * 0.22, 12);
+    });
+    for (const rect of [EDGING.rect, MIZAB_PIECE.rect]) {
+      within(rect, (x, y, long, high) => {
+        ctx.fillStyle = inks.gold;
+        for (const v of [0.04, 0.86]) ctx.fillRect(x, y + high * v, long, high * 0.1);
+        drawGuilloche(ctx, inks, x, x + long, y + high / 2, high * 0.2, 8, Math.max(1.5, high * 0.06));
+      });
+    }
   });
 }
 
@@ -899,50 +763,6 @@ function sitara(size: number, detail: boolean): Painted {
       drawRosette(ctx, inks, x + s / 2, y + s / 2, s * 0.32, 8);
     }
     drawGuilloche(ctx, inks, w * 0.12, w * 0.88, h * 0.93, h * 0.012, 8, line * 0.6);
-  });
-}
-
-/** A corner panel (kardashiyya): a square frame enclosing a circular medallion. Abstract. */
-function kardashiyya(size: number, detail: boolean): Painted {
-  const s = Math.min(size, 512);
-  return embroidered(s, s, detail, (ctx, inks) => {
-    ctx.fillStyle = inks.ground;
-    ctx.fillRect(0, 0, s, s);
-    const line = Math.max(2, s * 0.014);
-    drawBeadedBorder(ctx, inks, s * 0.04, s * 0.04, s * 0.92, s * 0.92, s * 0.02, line);
-    const c = s / 2;
-    ctx.lineWidth = line * 1.2;
-    ctx.strokeStyle = inks.gold;
-    for (const r of [0.36, 0.31]) {
-      ctx.beginPath();
-      ctx.arc(c, c, s * r, 0, TAU);
-      ctx.stroke();
-    }
-    ctx.fillStyle = inks.silver;
-    for (let k = 0; k < 36; k++) {
-      const a = (k / 36) * TAU;
-      ctx.beginPath();
-      ctx.arc(c + Math.cos(a) * s * 0.335, c + Math.sin(a) * s * 0.335, s * 0.008, 0, TAU);
-      ctx.fill();
-    }
-    // Petals radiating from a central twelve-point star.
-    ctx.fillStyle = inks.gold;
-    for (let k = 0; k < 12; k++) {
-      const a = (k / 12) * TAU;
-      ctx.beginPath();
-      ctx.ellipse(c + Math.cos(a) * s * 0.19, c + Math.sin(a) * s * 0.19, s * 0.07, s * 0.025, a, 0, TAU);
-      ctx.fill();
-    }
-    drawRosette(ctx, inks, c, c, s * 0.12, 12);
-    // Quarter rosettes in the corners of the square.
-    for (const [x, y] of [
-      [0.12, 0.12],
-      [0.88, 0.12],
-      [0.12, 0.88],
-      [0.88, 0.88],
-    ]) {
-      drawRosette(ctx, inks, s * x, s * y, s * 0.05, 8);
-    }
   });
 }
 
@@ -1044,34 +864,143 @@ function ceiling(size: number, detail: boolean): Painted {
   return { color: colour.canvas, normal: normalCanvas(readChannel(relief.canvas), s, s, 3), normalStrength: 0.8 };
 }
 
+/**
+ * Carved plaster for the arches in the halls. The lower half is the band that follows an arch: an
+ * eight-pointed star in each square between two gilded lines, repeated along u. The upper half is
+ * plain, with a faint grain.
+ */
+function plaster(size: number, detail: boolean): Painted {
+  const s = Math.min(size, 512);
+  const draw = (ctx: CanvasRenderingContext2D, pass: Pass) => {
+    const colour = pass === 'color';
+    ctx.fillStyle = colour ? '#efe6d4' : '#fff';
+    ctx.fillRect(0, 0, s, s);
+    const top = s / 2;
+    const band = s / 2;
+    ctx.fillStyle = colour ? '#dccdb0' : '#666';
+    ctx.fillRect(0, top + band * 0.1, s, band * 0.8);
+    ctx.fillStyle = colour ? '#c9a24b' : '#fff';
+    for (const y of [0.1, 0.86]) ctx.fillRect(0, top + band * y, s, band * 0.045);
+    // Two squares of the pattern along the band, each with a star and half-stars at its joins.
+    const cell = s / 2;
+    const star = (cx: number, cy: number, r: number, fill: string) => {
+      ctx.fillStyle = fill;
+      for (const turn of [0, Math.PI / 4]) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(turn);
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+        ctx.restore();
+      }
+    };
+    const middle = top + band / 2;
+    for (let k = 0; k <= 2; k++) {
+      star(k * cell, middle, cell * 0.115, colour ? '#cdb98f' : '#aaa');
+      star(k * cell, middle, cell * 0.075, colour ? '#f4ecdb' : '#fff');
+    }
+    for (let k = 0; k < 2; k++) {
+      const cx = (k + 0.5) * cell;
+      star(cx, middle, cell * 0.2, colour ? '#c9a24b' : '#ccc');
+      star(cx, middle, cell * 0.182, colour ? '#f4ecdb' : '#fff');
+      star(cx, middle, cell * 0.105, colour ? '#8fa899' : '#777');
+      star(cx, middle, cell * 0.06, colour ? '#e2c98d' : '#fff');
+      ctx.strokeStyle = colour ? '#f4ecdb' : '#fff';
+      ctx.lineWidth = cell * 0.035;
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(cx - cell / 2, middle + side * band * 0.3);
+        ctx.lineTo(cx, middle + side * band * 0.36);
+        ctx.lineTo(cx + cell / 2, middle + side * band * 0.3);
+        ctx.stroke();
+      }
+    }
+    if (colour) {
+      const random = mulberry32(91);
+      for (let i = 0; i < 2600; i++) {
+        ctx.fillStyle = random() < 0.5 ? 'rgba(255,255,255,0.10)' : 'rgba(120,100,70,0.05)';
+        ctx.fillRect(random() * s, random() * top, 1 + random() * 5, 1 + random() * 2);
+      }
+    }
+  };
+  const colour = makeCanvas(s, s);
+  draw(colour.ctx, 'color');
+  if (!detail) return { color: colour.canvas, normalStrength: 1 };
+  const relief = makeCanvas(s, s);
+  draw(relief.ctx, 'height');
+  return { color: colour.canvas, normal: normalCanvas(readChannel(relief.canvas), s, s, 3), normalStrength: 0.7 };
+}
+
 /** City façades: rows of windows by day; at night some of them are lit (emissive map). */
-function city(): Painted {
-  const s = 256;
-  const cols = 6;
-  const rows = 10;
-  const day = makeCanvas(s, s);
-  const night = makeCanvas(s, s);
-  day.ctx.fillStyle = '#e4dccd';
-  day.ctx.fillRect(0, 0, s, s);
+/** Rows of windows, `cols` × `rows` to 40 m, by day and lit at night. `front` paints one bay's front by day. */
+function windows(size: number, cols: number, rows: number, seed: number, ground: string, bay: (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) => [number, number, number, number]): Painted {
+  const day = makeCanvas(size, size);
+  const night = makeCanvas(size, size);
+  day.ctx.fillStyle = ground;
+  day.ctx.fillRect(0, 0, size, size);
   night.ctx.fillStyle = '#000';
-  night.ctx.fillRect(0, 0, s, s);
-  const random = mulberry32(77);
+  night.ctx.fillRect(0, 0, size, size);
+  const random = mulberry32(seed);
+  const w = size / cols;
+  const h = size / rows;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const x = (c + 0.22) * (s / cols);
-      const y = (r + 0.25) * (s / rows);
-      const w = (s / cols) * 0.56;
-      const h = (s / rows) * 0.5;
-      day.ctx.fillStyle = '#6a665f';
-      day.ctx.fillRect(x, y, w, h);
+      const glass = bay(day.ctx, c * w, r * h, w, h);
       const lit = random();
-      if (lit < 0.3) {
-        night.ctx.fillStyle = lit < 0.08 ? '#fff1d2' : '#ffc77a';
-        night.ctx.fillRect(x, y, w, h);
+      if (lit < 0.34) {
+        night.ctx.fillStyle = lit < 0.08 ? '#fff1d2' : '#ffbe6e';
+        night.ctx.fillRect(...glass);
       }
     }
   }
   return { color: day.canvas, emissive: night.canvas, normalStrength: 1 };
+}
+
+/** Makkah's hotels and houses: pale stone, blue-green windows, a band at every floor. */
+function city(): Painted {
+  return windows(512, 7, 10, 77, '#eadcc6', (ctx, x, y, w, h) => {
+    ctx.fillStyle = '#f6ecda';
+    ctx.fillRect(x, y, w, h * 0.12);
+    ctx.fillStyle = 'rgba(110,86,60,0.35)';
+    ctx.fillRect(x, y + h * 0.12, w, h * 0.04);
+    ctx.fillStyle = '#d9c5a6';
+    ctx.fillRect(x + w * 0.16, y + h * 0.24, w * 0.68, h * 0.64);
+    const glass: [number, number, number, number] = [x + w * 0.22, y + h * 0.29, w * 0.56, h * 0.54];
+    const tone = ctx.createLinearGradient(0, glass[1], 0, glass[1] + glass[3]);
+    tone.addColorStop(0, '#4d6b74');
+    tone.addColorStop(1, '#8fb0b3');
+    ctx.fillStyle = tone;
+    ctx.fillRect(...glass);
+    ctx.fillStyle = '#efe4d0';
+    ctx.fillRect(x + w * 0.485, glass[1], w * 0.03, glass[3]);
+    ctx.fillRect(glass[0], y + h * 0.5, glass[2], h * 0.03);
+    return glass;
+  });
+}
+
+/** The Abraj al-Bait: walls of green-blue glass between piers of warm stone. */
+function tower(): Painted {
+  return windows(512, 8, 10, 91, '#c39a78', (ctx, x, y, w, h) => {
+    ctx.fillStyle = '#d3ae8c';
+    ctx.fillRect(x, y, w * 0.1, h);
+    ctx.fillStyle = '#9d7757';
+    ctx.fillRect(x + w * 0.2, y, w * 0.035, h);
+    const glass: [number, number, number, number] = [x + w * 0.26, y + h * 0.3, w * 0.7, h * 0.66];
+    // The lintel panel under each floor, then the panes.
+    ctx.fillStyle = '#7fa39a';
+    ctx.fillRect(glass[0], y, glass[2], h * 0.3);
+    ctx.fillStyle = '#b98f6c';
+    ctx.fillRect(glass[0], y + h * 0.04, glass[2], h * 0.07);
+    const tone = ctx.createLinearGradient(0, glass[1], 0, glass[1] + glass[3]);
+    tone.addColorStop(0, '#37605f');
+    tone.addColorStop(0.55, '#5f918b');
+    tone.addColorStop(1, '#93bdb4');
+    ctx.fillStyle = tone;
+    ctx.fillRect(...glass);
+    ctx.fillStyle = '#d8e0d2';
+    for (const u of [1 / 3, 2 / 3]) ctx.fillRect(glass[0] + glass[2] * u - w * 0.012, y, w * 0.024, h);
+    ctx.fillRect(glass[0], y + h * 0.3, glass[2], h * 0.03);
+    return glass;
+  });
 }
 
 // ---- assembly --------------------------------------------------------------------------------
@@ -1089,17 +1018,22 @@ const PAINTERS: Record<TextureKey, (size: number, detail: boolean) => Painted> =
   kiswah,
   hizam,
   sitara,
-  kardashiyya,
   rock,
   plaza,
   ceiling,
+  plaster,
   city: () => city(),
+  tower: () => tower(),
   blackStone,
   lattice,
+  masa: masaAtlas,
+  masaCeiling,
+  facade: facadeAtlas,
+  gatePattern,
 };
 
 /** Textures that repeat across surfaces (the embroidered pieces are placed once each). */
-const WRAPPED: ReadonlySet<TextureKey> = new Set<TextureKey>(['marble', 'stone', 'kiswah', 'rock', 'plaza', 'ceiling', 'city']);
+const WRAPPED: ReadonlySet<TextureKey> = new Set<TextureKey>(['marble', 'stone', 'kiswah', 'rock', 'plaza', 'ceiling', 'plaster', 'city', 'tower', 'masaCeiling', 'gatePattern']);
 
 function wrapTexture(canvas: HTMLCanvasElement, key: TextureKey, options: TextureOptions, colour: boolean): Texture {
   const texture = new CanvasTexture(canvas);
@@ -1141,11 +1075,16 @@ export const TEXTURE_KEYS: readonly TextureKey[] = [
   'kiswah',
   'hizam',
   'sitara',
-  'kardashiyya',
   'rock',
   'plaza',
   'ceiling',
+  'plaster',
   'city',
+  'tower',
   'blackStone',
   'lattice',
+  'masa',
+  'masaCeiling',
+  'facade',
+  'gatePattern',
 ];

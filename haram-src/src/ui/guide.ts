@@ -5,6 +5,7 @@
 // Masjid al-Haram move the 3D view to the place and can draw and walk the route; steps in
 // Mina, Arafat and Muzdalifah are marked as outside the model.
 
+import { JOURNEY_TEXTS } from '../data/journey';
 import { GUIDES, GUIDE_ORDER, type Guide, type GuideId, type GuideRoute, type RiteStep } from '../data/rites';
 import { getSource } from '../data/sources';
 import { getLocale, localize, type Locale } from '../i18n/locale';
@@ -27,7 +28,7 @@ export interface GuideActions {
 export class GuideChooser {
   readonly dialog: Dialog;
 
-  constructor(parent: HTMLElement, background: () => HTMLElement[], onChoose: (id: GuideId) => void) {
+  constructor(parent: HTMLElement, background: () => HTMLElement[], onChoose: (id: GuideId) => void, onJourney: () => void) {
     this.dialog = new Dialog(parent, {
       id: 'guide-chooser',
       title: t('guide.heading'),
@@ -35,7 +36,24 @@ export class GuideChooser {
       background,
     });
     const body = this.dialog.body;
-    body.append(el('p', { className: 'dialog__intro', text: t('guide.chooserIntro') }));
+    // First the Umrah to live through in 3D, from the miqat to the end (ui/journey-panel.ts)…
+    const journey = el(
+      'button',
+      { className: 'journey-card', attrs: { type: 'button' } },
+      el('span', { className: 'journey-card__icon' }, icon('walk')),
+      el(
+        'span',
+        { className: 'journey-card__text' },
+        el('span', { className: 'journey-card__name', text: localize(JOURNEY_TEXTS.title) }),
+        el('span', { className: 'journey-card__summary', text: localize(JOURNEY_TEXTS.summary) })
+      )
+    );
+    journey.addEventListener('click', () => {
+      this.dialog.close();
+      onJourney();
+    });
+    // … then the guides to read, step by step.
+    body.append(journey, el('p', { className: 'dialog__intro', text: t('guide.chooserIntro') }));
     const list = el('ul', { className: 'places-list' });
     for (const id of GUIDE_ORDER) {
       const guide = GUIDES[id];

@@ -6,6 +6,7 @@
 // them (see quran.ts); hadith references use the Sunnah.com numbering. Descriptions paraphrase
 // these sources rather than quoting translations at length.
 
+import { t } from '../i18n/strings';
 import { ayatUrl, quranReference } from './quran';
 
 export interface SourceRef {
@@ -15,7 +16,7 @@ export interface SourceRef {
 }
 
 interface SourceEntry {
-  /** The label in English (Quran references are named in the visitor's language when shown). */
+  /** The label in English (Quran references and hadith collections are named in the visitor's language when shown). */
   label: string;
   url: string;
   quran?: { surat: number; verses: string };
@@ -40,12 +41,23 @@ export const SOURCES = {
   'quran-3-97': quran(3, '97'),
   'quran-5-95': quran(5, '95'),
   'quran-48-27': quran(48, '27'),
+  'bukhari-426': { label: 'Sahih al-Bukhari 426', url: 'https://sunnah.com/bukhari:426' },
+  'bukhari-1524': { label: 'Sahih al-Bukhari 1524', url: 'https://sunnah.com/bukhari:1524' },
+  'bukhari-1531': { label: 'Sahih al-Bukhari 1531', url: 'https://sunnah.com/bukhari:1531' },
+  'bukhari-1539': { label: 'Sahih al-Bukhari 1539', url: 'https://sunnah.com/bukhari:1539' },
   'bukhari-1542': { label: 'Sahih al-Bukhari 1542', url: 'https://sunnah.com/bukhari:1542' },
   'bukhari-1549': { label: 'Sahih al-Bukhari 1549', url: 'https://sunnah.com/bukhari:1549' },
   'bukhari-1612': { label: 'Sahih al-Bukhari 1612', url: 'https://sunnah.com/bukhari:1612' },
+  'bukhari-1613': { label: 'Sahih al-Bukhari 1613', url: 'https://sunnah.com/bukhari:1613' },
+  'bukhari-1614': { label: 'Sahih al-Bukhari 1614', url: 'https://sunnah.com/bukhari:1614' },
+  'bukhari-1728': { label: 'Sahih al-Bukhari 1728', url: 'https://sunnah.com/bukhari:1728' },
   'bukhari-1751': { label: 'Sahih al-Bukhari 1751', url: 'https://sunnah.com/bukhari:1751' },
   'bukhari-1755': { label: 'Sahih al-Bukhari 1755', url: 'https://sunnah.com/bukhari:1755' },
+  'bukhari-1773': { label: 'Sahih al-Bukhari 1773', url: 'https://sunnah.com/bukhari:1773' },
   'bukhari-1838': { label: 'Sahih al-Bukhari 1838', url: 'https://sunnah.com/bukhari:1838' },
+  'bukhari-1840': { label: 'Sahih al-Bukhari 1840', url: 'https://sunnah.com/bukhari:1840' },
+  'abudawud-1884': { label: 'Sunan Abi Dawud 1884', url: 'https://sunnah.com/abudawud:1884' },
+  'abudawud-1892': { label: 'Sunan Abi Dawud 1892', url: 'https://sunnah.com/abudawud:1892' },
   'abudawud-1984': { label: 'Sunan Abi Dawud 1984', url: 'https://sunnah.com/abudawud:1984' },
   'haj-hajj': { label: 'Ministry of Hajj and Umrah — Hajj', url: 'https://haj.gov.sa/en/Hajj' },
   'haj-miqat': {
@@ -61,6 +73,15 @@ export const SOURCES = {
   'bukhari-1609': { label: 'Sahih al-Bukhari 1609', url: 'https://sunnah.com/bukhari:1609' },
   'bukhari-3364': { label: 'Sahih al-Bukhari 3364', url: 'https://sunnah.com/bukhari:3364' },
   'muslim-1218': { label: 'Sahih Muslim 1218', url: 'https://sunnah.com/muslim:1218a' },
+  'muslim-713': { label: 'Sahih Muslim 713', url: 'https://sunnah.com/muslim:713a' },
+  'muslim-1232': { label: 'Sahih Muslim 1232', url: 'https://sunnah.com/muslim:1232a' },
+  'muslim-1298': { label: 'Sahih Muslim 1298', url: 'https://sunnah.com/muslim:1298a' },
+  'muslim-1409': { label: 'Sahih Muslim 1409', url: 'https://sunnah.com/muslim:1409a' },
+  'muslim-1780': { label: 'Sahih Muslim 1780', url: 'https://sunnah.com/muslim:1780a' },
+  'muslim-2473': { label: 'Sahih Muslim 2473', url: 'https://sunnah.com/muslim:2473a' },
+  'tirmidhi-869': { label: 'Jami’ at-Tirmidhi 869', url: 'https://sunnah.com/tirmidhi:869' },
+  'tirmidhi-919': { label: 'Jami’ at-Tirmidhi 919', url: 'https://sunnah.com/tirmidhi:919' },
+  'tirmidhi-960': { label: 'Jami’ at-Tirmidhi 960', url: 'https://sunnah.com/tirmidhi:960' },
   'britannica-kaaba': {
     label: 'Encyclopaedia Britannica — Kaaba',
     url: 'https://www.britannica.com/topic/Kaaba-shrine-Mecca-Saudi-Arabia',
@@ -89,6 +110,8 @@ export const SOURCES = {
   },
   'wikipedia-kaaba': { label: 'Wikipedia — Kaaba', url: 'https://en.wikipedia.org/wiki/Kaaba' },
   'wikipedia-kiswah': { label: 'Wikipedia — Kiswah', url: 'https://en.wikipedia.org/wiki/Kiswah' },
+  'wikipedia-ar-kiswah': { label: 'ويكيبيديا — كسوة الكعبة', url: 'https://ar.wikipedia.org/wiki/كسوة_الكعبة' },
+  'okaz-kiswah': { label: 'عكاظ — كسوة الكعبة', url: 'https://www.okaz.com.sa/local/na/1746051' },
   'wikipedia-black-stone': { label: 'Wikipedia — Black Stone', url: 'https://en.wikipedia.org/wiki/Black_Stone' },
   'wikipedia-hijr': { label: 'Wikipedia — Hijr Ismail', url: 'https://en.wikipedia.org/wiki/Hijr_Ismail' },
   'wikipedia-maqam': { label: 'Wikipedia — Maqam Ibrahim', url: 'https://en.wikipedia.org/wiki/Maqam_Ibrahim' },
@@ -127,8 +150,14 @@ export const SOURCES = {
 
 export type SourceId = keyof typeof SOURCES;
 
+/** "bukhari-1612": the collection and the hadith's number in it. */
+const HADITH = /^(bukhari|muslim|abudawud|tirmidhi)-(\d+)$/;
+
 export function getSource(id: SourceId): SourceRef {
   const entry: SourceEntry = SOURCES[id];
-  const label = entry.quran ? quranReference(entry.quran.surat, entry.quran.verses) : entry.label;
+  const hadith = HADITH.exec(id);
+  let { label } = entry;
+  if (entry.quran) label = quranReference(entry.quran.surat, entry.quran.verses);
+  else if (hadith) label = `${t(`collection.${hadith[1] as 'bukhari' | 'muslim' | 'abudawud' | 'tirmidhi'}`)} ${hadith[2]}`;
   return { id, label, url: entry.url };
 }

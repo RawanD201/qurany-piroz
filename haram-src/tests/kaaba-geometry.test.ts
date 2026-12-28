@@ -1,43 +1,30 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { KAABA, KAABA_HALF_D, KAABA_HALF_W } from '../src/data/layout';
-import { blackStoneParts, cornerPanel } from '../src/world/kaaba';
+import { blackStoneParts, shadharwan } from '../src/world/kaaba';
 
-describe('kiswah corner panels', () => {
-  it('face outwards on every corner (visible, not back-face culled)', () => {
-    for (const [sx, sz] of [
-      [1, 1],
-      [1, -1],
-      [-1, 1],
-      [-1, -1],
-    ]) {
-      const geometry = cornerPanel(sx, sz);
-      const position = geometry.getAttribute('position');
-      const normal = geometry.getAttribute('normal');
-      const index = geometry.getIndex();
-      expect(index).not.toBeNull();
-      const a = new Vector3();
-      const b = new Vector3();
-      const c = new Vector3();
-      for (let i = 0; i < (index?.count ?? 0); i += 3) {
-        a.fromBufferAttribute(position, index!.getX(i));
-        b.fromBufferAttribute(position, index!.getX(i + 1));
-        c.fromBufferAttribute(position, index!.getX(i + 2));
-        // Anticlockwise winding gives a face normal pointing at the viewer.
-        const faceNormal = new Vector3().subVectors(b, a).cross(new Vector3().subVectors(c, a)).normalize();
-        const vertexNormal = new Vector3().fromBufferAttribute(normal, index!.getX(i));
-        expect(faceNormal.dot(vertexNormal)).toBeGreaterThan(0.99);
-        // And that normal points away from the Kaaba's centre.
-        const centre = new Vector3().add(a).add(b).add(c).divideScalar(3).setY(0);
-        expect(faceNormal.dot(centre)).toBeGreaterThan(0);
-      }
-      // The medallion's centre (u = 0.5) sits on the corner edge.
-      const uv = geometry.getAttribute('uv');
-      const corner = [...Array(uv.count).keys()].filter((k) => Math.abs(uv.getX(k) - 0.5) < 1e-6);
-      for (const k of corner) {
-        expect(Math.sign(position.getX(k))).toBe(sx);
-        expect(Math.sign(position.getZ(k))).toBe(sz);
-      }
+describe('the marble skirting', () => {
+  it('slopes from the wall down to the floor, and never reaches past its overhang', () => {
+    const position = shadharwan().getAttribute('position');
+    const { overhang, height } = KAABA.base;
+    for (let i = 0; i < position.count; i++) {
+      expect(Math.abs(position.getX(i))).toBeLessThanOrEqual(KAABA_HALF_W + overhang + 1e-6);
+      expect(Math.abs(position.getZ(i))).toBeLessThanOrEqual(KAABA_HALF_D + overhang + 1e-6);
+      expect(position.getY(i)).toBeLessThanOrEqual(height + 1e-6);
+    }
+  });
+
+  it('faces outwards or upwards everywhere', () => {
+    const geometry = shadharwan();
+    const position = geometry.getAttribute('position');
+    const [a, b, c] = [new Vector3(), new Vector3(), new Vector3()];
+    for (let i = 0; i < position.count; i += 3) {
+      [a, b, c].forEach((v, k) => v.fromBufferAttribute(position, i + k));
+      const face = new Vector3().subVectors(b, a).cross(new Vector3().subVectors(c, a)).normalize();
+      // The sloping sides only (the Hijr's step is a box, with a hidden back and foot).
+      if (a.x > KAABA_HALF_W + 0.01 || b.x > KAABA_HALF_W + 0.01 || c.x > KAABA_HALF_W + 0.01) continue;
+      if (Math.abs(face.x) > 0.99) continue;
+      expect(face.y > 0.5 || face.dot(new Vector3(a.x, 0, a.z)) > 0).toBe(true);
     }
   });
 });

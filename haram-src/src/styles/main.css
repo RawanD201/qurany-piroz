@@ -706,6 +706,17 @@ body.has-level-button .toast {
   opacity: 0;
 }
 
+/* In a narrow window the hint stands beside the button at the bottom right, not over it. */
+@media (max-width: 1000px) {
+  .hud__hint {
+    left: calc(16px + var(--safe-left));
+    max-width: calc(100% - 280px);
+    transform: none;
+    border-radius: 16px;
+    white-space: normal;
+  }
+}
+
 .hud-zoom {
   display: flex;
   flex-direction: column;
@@ -1583,4 +1594,652 @@ body.has-compass-below.has-level-button .toast {
 
 .marker__label {
   unicode-bidi: plaintext;
+}
+
+/* ---- the guided Umrah (ui/journey-panel.ts) ---------------------------------------------- */
+
+/* The way in: the first card in the guide's chooser, and a second button on the start screen. */
+.journey-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid rgba(226, 189, 55, 0.55);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(226, 189, 55, 0.2), rgba(226, 189, 55, 0.05));
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.journey-card:hover {
+  border-color: var(--brand-strong);
+  background: linear-gradient(120deg, rgba(226, 189, 55, 0.3), rgba(226, 189, 55, 0.08));
+}
+
+.journey-card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.journey-card__icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.journey-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.journey-card__name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.journey-card__summary {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.loading__other {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+/* Starting: man or woman, and which miqat. */
+.journey-setup.dialog {
+  max-width: 860px;
+}
+
+.journey-setup__resume {
+  margin: 0 0 16px;
+}
+
+.journey-choice {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.journey-choice legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.journey-choice--who {
+  grid-template-columns: 1fr 1fr;
+}
+
+.journey-choice__item {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.journey-choice__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.journey-choice__box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.journey-choice--who .journey-choice__box {
+  align-items: center;
+  text-align: center;
+  padding: 16px 12px;
+}
+
+.journey-choice--who .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.journey-choice__item input:hover + .journey-choice__box {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.journey-choice__item input:checked + .journey-choice__box {
+  border-color: var(--brand);
+  background: rgba(226, 189, 55, 0.16);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.journey-choice__item input:focus-visible + .journey-choice__box {
+  outline: 3px solid var(--brand-strong);
+  outline-offset: 2px;
+}
+
+.journey-choice__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.journey-choice__name {
+  font-weight: 700;
+}
+
+.journey-choice__arabic {
+  font-family: Vazirmatn, 'Geeza Pro', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+  color: #e9dcb4;
+  text-align: start;
+}
+
+.journey-choice__line {
+  font-size: 13.5px;
+  color: #d8d5cb;
+}
+
+.journey-choice__line--faint {
+  color: var(--muted);
+}
+
+.journey-setup__miqat {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .journey-setup__miqat {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    align-items: start;
+  }
+}
+
+.journey-setup .dialog__intro {
+  margin-bottom: 16px;
+}
+
+/* Stays in sight below the list, over the body's own padding too. */
+.journey-setup__actions {
+  position: sticky;
+  bottom: -22px;
+  margin-bottom: -22px;
+  padding: 28px 0 20px;
+  background: linear-gradient(transparent, var(--surface-solid) 26%);
+}
+
+.journey-setup__begin {
+  min-width: 180px;
+  justify-content: center;
+}
+
+/* The map of the miqats: always north up, so the same way round in every language. */
+.miqat-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  direction: ltr;
+}
+
+.miqat-map__land { fill: #3a3428; }
+.miqat-map__sea { fill: #173645; stroke: #2f6178; stroke-width: 1.2; }
+.miqat-map__ring { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-dasharray: 3 4; }
+.miqat-map__road { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.miqat-map__walked { fill: none; stroke: var(--brand-strong); stroke-width: 3; stroke-linecap: round; }
+.miqat-map__miqat circle { fill: #1b1a16; stroke: #cfc7b0; stroke-width: 2; }
+.miqat-map__miqat.is-chosen circle { fill: var(--brand); stroke: #fff; }
+.miqat-map__label {
+  fill: #d8d3c4;
+  font-size: 11.5px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(20, 18, 14, 0.75);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.miqat-map__miqat.is-chosen .miqat-map__label { fill: var(--brand-strong); font-size: 13px; }
+.miqat-map__label--makkah { fill: #fff; font-size: 13.5px; font-weight: 700; }
+.miqat-map__makkah rect { fill: #0c0c0c; stroke: var(--brand); stroke-width: 1; }
+.miqat-map__makkah .miqat-map__belt { fill: var(--brand); stroke: none; }
+.miqat-map__coach circle { fill: var(--brand-strong); }
+.miqat-map__coach .miqat-map__halo { fill: rgba(240, 207, 85, 0.3); }
+
+/* The card with the present task. */
+.journey-panel {
+  z-index: 9;
+}
+
+.journey-panel.is-covered {
+  visibility: hidden;
+}
+
+.journey__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+[dir='rtl'] .journey__bar {
+  padding: 10px 16px 8px 10px;
+}
+
+.journey__stages {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.journey__stage {
+  position: relative;
+  flex: 1;
+  max-width: 34px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.journey__stage.is-done { background: var(--brand); }
+.journey__stage.is-current { background: linear-gradient(90deg, var(--brand-strong), rgba(240, 207, 85, 0.45)); box-shadow: 0 0 0 2px rgba(240, 207, 85, 0.25); }
+
+.journey__tool {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.journey__speed {
+  font-size: 14px;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.journey__scroll {
+  flex: 1;
+  min-height: 0;
+  padding-top: 14px;
+}
+
+.journey__content .place__header {
+  padding-right: 0;
+}
+
+.journey__content .place__title {
+  margin-bottom: 10px;
+}
+
+.journey__body p {
+  margin: 0 0 12px;
+}
+
+.journey__recitation .guide__arabic {
+  line-height: 2;
+}
+
+.journey__phrase {
+  border-radius: 8px;
+  padding: 2px 4px;
+  transition: color 0.35s, background-color 0.35s;
+}
+
+.is-reciting .journey__phrase { color: rgba(233, 220, 180, 0.5); }
+.is-reciting .journey__phrase.is-said { color: #e9dcb4; }
+.is-reciting .journey__phrase.is-now { color: #fff; background: rgba(226, 189, 55, 0.3); }
+
+.journey__note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border-inline-start: 3px solid var(--brand);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.journey__more {
+  margin: 4px 0 12px;
+  border-top: 1px solid var(--border);
+}
+
+.journey__more summary {
+  padding: 12px 0;
+  font-weight: 600;
+  color: var(--brand-strong);
+  cursor: pointer;
+}
+
+.journey__foot {
+  padding: 10px 16px calc(12px + var(--safe-bottom));
+  border-top: 1px solid var(--border);
+}
+
+.journey__distance {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--brand-strong);
+}
+
+.journey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.journey__actions:empty {
+  display: none;
+}
+
+.journey__actions .pill-button {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.journey__stats {
+  font-weight: 700;
+  color: var(--brand-strong);
+}
+
+.journey-panel.is-collapsed {
+  max-height: none;
+}
+
+.journey-panel.is-collapsed .journey__scroll {
+  flex: none;
+  max-height: none;
+  overflow: hidden;
+  padding: 10px 16px 6px;
+}
+
+.journey-panel.is-collapsed .journey__body {
+  display: none;
+}
+
+.journey-panel.is-collapsed .place__title {
+  font-size: 18px;
+}
+
+@media (min-width: 720px) {
+  .journey-panel {
+    bottom: auto;
+    max-height: calc(100% - 86px - var(--safe-top) - var(--safe-bottom) - 14px);
+  }
+
+  .journey__foot {
+    padding-bottom: 14px;
+  }
+
+  /* Notices and the zoom keep clear of the card. */
+  body.has-journey .toast {
+    left: calc((100% - min(400px, 42vw)) / 2);
+    max-width: calc(100% - min(400px, 42vw) - 48px);
+  }
+
+  body.has-journey .hud__bottom-right {
+    right: calc(28px + min(400px, 42vw) + var(--safe-right));
+  }
+
+  body.has-journey-counter .toast {
+    top: calc(168px + var(--safe-top));
+  }
+}
+
+@media (max-width: 719px) {
+  body.has-journey {
+    --lift: var(--journey-height, 0px);
+  }
+
+  .journey-panel {
+    max-height: 52%;
+  }
+
+  .journey__scroll {
+    padding: 12px 16px 10px;
+  }
+
+  .journey__content .place__title {
+    font-size: 20px;
+  }
+
+  body.has-journey .hud__bottom-left,
+  body.has-journey .hud__bottom-right {
+    bottom: calc(var(--lift) + 10px);
+  }
+
+  body.has-journey .hud__hint {
+    display: none;
+  }
+
+  body.has-journey-counter .toast {
+    top: calc(140px + var(--safe-top));
+  }
+}
+
+/* The seven circuits and the seven laps. */
+.journey-counter {
+  position: absolute;
+  z-index: 5;
+  top: calc(76px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(330px, calc(100% - 28px));
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+[dir='rtl'] .journey-counter {
+  padding: 8px 8px 8px 16px;
+}
+
+.journey-counter__ring {
+  flex: none;
+  width: 66px;
+  height: 66px;
+}
+
+.journey-counter__track { stroke: rgba(255, 255, 255, 0.16); stroke-width: 8; }
+.journey-counter__arc { stroke: var(--brand); stroke-width: 8; stroke-linecap: butt; }
+.journey-counter__arc.is-empty { visibility: hidden; }
+.journey-counter__number { fill: #fff; font-size: 34px; font-weight: 700; }
+.journey-counter__title { margin: 0; font-weight: 700; }
+.journey-counter__caption { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.journey-counter.is-warning { border-color: #ff9d6b; }
+.journey-counter.is-warning .journey-counter__caption { color: #ffb893; font-weight: 600; }
+
+@media (max-width: 719px) {
+  .journey-counter {
+    top: calc(66px + var(--safe-top));
+  }
+
+  .journey-counter__ring {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* The counter takes the compass's place under the bar. */
+  body.has-compass-below.has-journey-counter .compass {
+    display: none;
+  }
+
+  body.has-compass-below .journey-counter {
+    max-width: calc(100% - 96px);
+  }
+}
+
+@media (max-width: 420px) {
+  body.has-journey-counter .compass {
+    display: none;
+  }
+}
+
+/* The questions about ihram. */
+.journey-quiz {
+  margin: 4px 0 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.journey-quiz__dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.journey-quiz__dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.journey-quiz__dots .is-done { background: var(--brand); }
+.journey-quiz__dots .is-now { background: #fff; }
+
+.journey-quiz__question {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.journey-quiz__answers {
+  display: flex;
+  gap: 8px;
+}
+
+.journey-quiz__answer {
+  flex: 1;
+  justify-content: center;
+}
+
+.journey-quiz__answer:disabled { opacity: 0.55; cursor: default; }
+.journey-quiz__answer.is-right { opacity: 1; border-color: #6fcf8f; background: rgba(76, 175, 110, 0.28); }
+.journey-quiz__answer.is-wrong { opacity: 1; border-color: #ff9d6b; background: rgba(230, 110, 60, 0.24); }
+.journey-quiz__result { margin-top: 12px; }
+.journey-quiz__verdict { font-weight: 700; }
+.journey-quiz__result.is-right .journey-quiz__verdict { color: #8fe0aa; }
+.journey-quiz__result.is-wrong .journey-quiz__verdict { color: #ffb893; }
+.journey-quiz__score { font-size: 22px; font-weight: 700; color: var(--brand-strong); direction: ltr; text-align: center; }
+
+.journey-quiz__line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.journey-quiz__line .icon { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+.journey-quiz__line.is-right .icon { color: #8fe0aa; }
+.journey-quiz__line.is-wrong .icon { color: #ffb893; }
+
+/* The road from the miqat to Makkah. */
+.journey-road {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: calc(20px + var(--safe-top)) 24px calc(20px + var(--safe-bottom));
+  overflow-y: auto;
+  background: radial-gradient(circle at 30% 30%, #2b271e, #12110d 75%);
+}
+
+.journey-road[hidden] {
+  display: none;
+}
+
+.journey-road__map {
+  flex: 0 1 auto;
+  height: min(78vh, 720px);
+}
+
+.journey-road__map .miqat-map {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.journey-road__text {
+  flex: 0 1 420px;
+}
+
+.journey-road__route {
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+@media (max-width: 719px) {
+  .journey-road {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .journey-road__map {
+    flex: none;
+    height: 42vh;
+  }
+
+  .journey-road__text {
+    flex: none;
+    width: 100%;
+  }
+}
+
+[dir='rtl'] .icon--skip {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__phrase {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .journey__stage.is-done,
+  .journey__stage.is-current,
+  .journey-choice__item input:checked + .journey-choice__box {
+    outline: 2px solid Highlight;
+  }
 }

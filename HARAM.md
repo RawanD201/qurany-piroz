@@ -2,8 +2,9 @@
 
 An educational, first-person 3D exploration of Masjid al-Haram, served at
 **<https://qurany-piroz.com/haram>** (and `/haram/`). Visitors walk around the Kaaba, the
-Mataf, Safa, Marwah and the Mas'a, and tap or click important places to read short, sourced
-descriptions. It runs in the browser on desktops, phones and tablets — no app, plug-in,
+Mataf, Safa, Marwah and the Mas'a, tap or click important places to read short, sourced
+descriptions, and can be led through a **whole Umrah**, from the miqat to the cutting of the hair
+(see [The guided Umrah](#the-guided-umrah)). It runs in the browser on desktops, phones and tablets — no app, plug-in,
 keyboard, mouse, Pointer Lock or full screen is required.
 
 It can be viewed by day or by night (the moon button in the top bar; the choice is
@@ -25,7 +26,7 @@ Related documents: [`SOURCES.md`](SOURCES.md) (where every description comes fro
 4. [How the world and its assets are loaded](#how-the-world-and-its-assets-are-loaded)
 5. [Adding a place](#adding-a-place) · [Adding an object](#adding-an-object) · [Writing descriptions](#writing-descriptions)
 6. [Languages and translations](#languages-and-translations)
-7. [The real plan](#the-real-plan) · [Day and night](#day-and-night) · [The sun of Kurdistan](#the-sun-of-kurdistan) · [The kiswah](#the-kiswah) · [The Mataf floor, Zamzam and the clock](#the-mataf-floor-zamzam-and-the-clock) · [The Black Stone, Maqam Ibrahim and the inside of the Kaaba](#the-black-stone-maqam-ibrahim-and-the-inside-of-the-kaaba) · [The stairs and the open door](#the-stairs-and-the-open-door) · [People praying and going round the Kaaba](#people-praying-and-going-round-the-kaaba) · [Hajj and Umrah guide](#hajj-and-umrah-guide) · [Quran references](#quran-references)
+7. [The real plan](#the-real-plan) · [Day and night](#day-and-night) · [The sun of Kurdistan](#the-sun-of-kurdistan) · [The kiswah](#the-kiswah) · [The Mataf floor, Zamzam and the clock](#the-mataf-floor-zamzam-and-the-clock) · [The Black Stone, Maqam Ibrahim and the inside of the Kaaba](#the-black-stone-maqam-ibrahim-and-the-inside-of-the-kaaba) · [The stairs and the open door](#the-stairs-and-the-open-door) · [People praying and going round the Kaaba](#people-praying-and-going-round-the-kaaba) · [Hajj and Umrah guide](#hajj-and-umrah-guide) · [The guided Umrah](#the-guided-umrah) · [Quran references](#quran-references)
 8. [Movement, camera and controls](#movement-camera-and-controls)
 9. [Graphics quality and performance](#graphics-quality-and-performance)
 10. [Deployment](#deployment)
@@ -106,6 +107,8 @@ haram-src/src/
 │   ├── loading-screen.ts    Progress bar, status, "Start exploring"
 │   └── fatal-error.ts       Error screens with retry / text version / home
 ├── app/explorer.ts          Orchestrates everything; render-on-demand frame loop
+├── app/journey.ts           The guided Umrah: goes from task to task, leads the pilgrim, acts the rites
+├── journey/                 progress.ts (counts circuits and laps), saved.ts (remembers how far)
 ├── data/                    Pure data and maths — no three.js, unit-tested
 │   ├── layout.ts            ALL world dimensions and positions (approximate, documented)
 │   ├── structure.ts         Derived pier/column/wall/dome positions (shared by 3D + collision)
@@ -117,6 +120,12 @@ haram-src/src/
 │   ├── sources.ts           Reference list cited by the descriptions
 │   ├── praying-people.ts    Where the people praying are, their postures, dress and footprints
 │   ├── tawaf-crowd.ts       The lanes and paces of the people going round the Kaaba
+│   ├── kiswah-plan.ts       Every embroidered piece of the kiswah: its words, its place, its size
+│   ├── journey.ts           The Umrah's tasks in order, their texts, words to say and sources; the miqats
+│   ├── journey-places.ts    Where each task is done; the Zamzam coolers; the barber's chair
+│   ├── miqat-plan.ts        The miqat's plan, and how each of the five looks
+│   ├── hall-furniture.ts    Carpets and Quran shelves in the halls
+│   ├── sai-crowd.ts         The people walking between Safa and Marwah
 │   ├── quran.ts             Surat names, "Al-Baqarah (2): 125" references, the app's verse links
 │   └── sun-emblem.ts        The sun from the flag of Kurdistan (its outline and colour)
 ├── engine/
@@ -127,14 +136,26 @@ haram-src/src/
 │   ├── textures.ts          Canvas-painted texture sets: colour + relief/polish/metal maps
 │   ├── materials.ts         Material library
 │   ├── geometry.ts          Static batcher (merging), arches, UVs
-│   ├── kaaba.ts             Kaaba, kiswah band, doorway, Black Stone, Mizab, Hijr, Maqam
+│   ├── kaaba.ts             Kaaba, skirting (shadharwan), doorway, Black Stone, Mizab, Hijr, Maqam
+│   ├── kiswah-embroidery.ts The kiswah's belt, the row beneath it and the edged openings
+│   ├── cloth.ts             How the kiswah hangs: folds and sheen
 │   ├── kaaba-door.ts        Door curtain (down or lifted) and the stairs on wheels
 │   ├── kaaba-interior.ts    The room inside the Kaaba (shown while the visitor is in it or the door is open)
 │   ├── sun-emblem.ts        The sun in the sky, drawn as the sun of Kurdistan
 │   ├── figures.ts           People's figures: bodies, faces, dress, postures, colours
 │   ├── praying-people.ts    The people praying (detailed near the visitor, simple far away)
 │   ├── tawaf-crowd.ts       The people going round the Kaaba, walking on the graphics card
-│   ├── mosque.ts            Floors, porticoes, halls, columns, walls, gates, Mas'a, minarets
+│   ├── mosque.ts            Floors, porticoes, halls, columns, walls, gates, minarets
+│   ├── masa.ts              The Mas'a with Safa and Marwah (masa-textures.ts paints them)
+│   ├── gate-details.ts, facade-textures.ts, arches.ts, interiors.ts, sheet.ts, painted.ts, canvas.ts
+│   │                        The façades, gates and halls, painted side by side in shared textures
+│   ├── miqat.ts             The miqat, built only when a journey starts there
+│   ├── pilgrim.ts, pilgrim-pose.ts, upper-sheet.ts
+│   │                        The visitor's pilgrim: movements, and ihram as two unsewn sheets
+│   ├── journey-props.ts     The way marked on the floor, the barber
+│   ├── floor-shadow.ts      The pilgrim's own moving shadow
+│   ├── interior-light.ts    Light under the roofs: lamps, daylight from the arches, the green section
+│   ├── walkers.ts, sai-crowd.ts, birds.ts   The people walking, and the pigeons
 │   ├── surroundings.ts      City blocks, hills, clock tower (schematic backdrop)
 │   └── environment.ts       Sky (stars at night), sun/floodlight, static shadow map,
 │                            day/night reflection maps, fog
@@ -155,6 +176,7 @@ haram-src/src/
 │   ├── info-panel.ts        Place panel (side panel / bottom sheet)
 │   ├── places-menu.ts       Places / Explore menu
 │   ├── settings-panel.ts    Quality, speed, sensitivity, markers
+│   ├── journey-panel.ts     The guided Umrah: its start, its card, the road's map, the counters
 │   ├── help-panel.ts        Controls, about the model, credits
 │   ├── about-panel.ts       "Made in Kurdistan" under the flag, opened from the sun
 │   ├── dialog.ts            Accessible modal (focus trap, Esc, focus return)
@@ -176,7 +198,7 @@ Key design decisions:
 
 ## How the world and its assets are loaded
 
-There are no model or texture files. At load time:
+There are no model files, and no texture files but the kiswah's (see [The kiswah](#the-kiswah)). At load time:
 
 1. **Textures** are painted onto canvases from seeded, tileable noise and drawing code
    (`world/textures.ts`), one per frame so the progress bar keeps moving. Each is a *set*: a
@@ -187,8 +209,7 @@ There are no model or texture files. At load time:
    slabs with a different tone per slab, so the floor does not look tiled. If a texture fails,
    its materials fall back to a plain colour and loading continues with a notice.
 2. **Geometry** is generated from the layout data, transformed into world space and merged per
-   material and per 110 m patch (`StaticBatcher`): about 50–80 draw calls and ~100k triangles
-   for the whole mosque, while frustum culling still works.
+   material and per 110 m patch (`StaticBatcher`), so that frustum culling still works.
 3. **Lighting**: a sky shader, a hemisphere light and a fixed sun. The shadow map is rendered
    **once** (the sun never moves), then reused. Reflections come from a small prefiltered
    environment map of the sky.
@@ -298,9 +319,10 @@ the centre of the Kaaba (`src/data/plan-data.ts`, generated):
   façade, columns, roof and **every mapped entrance** on the outer walls (the named gates —
   King Abdulaziz, King Fahd, Bab al-Umrah, Bab al-Fath, Bab al-Salam — as large portals, the
   rest as doorways);
-- the **Mas'a**, along its true axis from Safa to Marwah (about 380 m between their centres),
-  with the domes over the two hills on its roof and the green-lit section about a third of the
-  way along;
+- the **Mas'a**, along its true axis from Safa to Marwah (about 380 m between their centres), as it is
+  today: two lanes between rows of marble piers under a coffered ceiling, Safa's bare rock behind its railing
+  under a great dome, Marwah's rock behind glass, the signs over the way, and the green-lit
+  section about a third of the way along;
 - the **King Abdullah expansion** (with King Abdullah Gate) and the **northern building**,
   shown from outside only;
 - the **thirteen minarets** at their mapped positions and heights;
@@ -398,19 +420,31 @@ The kiswah follows the real cloth (Wikipedia — Kiswah, see `SOURCES.md`) and i
   wall, so the calligraphy — the name of Allah above all — is never mirrored.
 - **The door curtain** from a 2016 public-domain photograph (the golden door shows through its
   opening).
-- **The belt** from three real panels — two historical belt panels from the Khalili Collection
-  and the modern dedication panel, which sits where it does on the real belt (door wall, right
-  of the curtain). With only three panels available they repeat, so the verses are not in
-  their true order. One of the historical panels is embroidered in silver; all three are
-  graded to gold on black (`gildBelt`), as the belt is today.
+- **The embroidery: two rows, as on today's kiswah** (`data/kiswah-plan.ts` lists every piece with its
+  words and its place; the sources are in `SOURCES.md`, "The kiswah"):
+  - *the belt*, sixteen pieces, four on each side, each side beginning at its right-hand end with
+    the basmala and its verses running in their true order;
+  - *the row beneath it*: panels with verses, lanterns with short praises between them, the
+    dedication panel right of the door, and a square with Surat al-Ikhlas folded round each corner;
+  - *five* «الله أكبر», one under the other, down the corner of the Black Stone;
+  - gold edging round the openings at the Black Stone and the Yemeni Corner, and the piece under the Mizab.
 
-The photographs load **after** the explorer starts (about 770 KB of WebP); until then, or if
-they fail, the Kaaba shows plain black silk (fine twill and soft folds, no invented pattern),
-generated belt and curtain designs. Relief, sheen and metal maps are derived from the
-photographs, so the real thread glints under light.
+`scripts/make-kiswah-embroidery.sh` draws all of it into one picture, `embroidery.webp` (macOS only: it
+sets the words in the system's Diwan Thuluth, two levels to a line, right to left, and shades the
+stitches). Change a word or a place in `kiswah-plan.ts`, run the script, and the picture and the geometry
+(`world/kiswah-embroidery.ts`) follow the same plan. The words, their order and their places are the real ones; the
+**lettering is not the calligrapher's own composition**, sizes other than the belt's height are
+estimated, and the dedication panel is a photograph of the 2016 one. The dedication panel and
+the curtain are the only embroidery taken from photographs.
 
-The square corner panels (kardashiyyat) have no suitable open-licensed photograph, so they
-remain generated, abstract designs (a star rosette in a medallion on each corner edge).
+The pictures load **after** the explorer starts (about 1.4 MB of WebP); until then, or if
+they fail, the Kaaba shows plain black silk (fine twill and soft folds, no invented pattern) and
+gold ornament without words in the same places. Relief, sheen and metal maps are derived from the
+pictures, so the thread glints under light. In the shade and at night the gold gives back a little of
+its own colour (`applyTimeOfDay`).
+
+Below the cloth runs the sloping marble skirting (shadharwan) with the brass rings the kiswah is tied
+to; on the Hijr side it is a flat step. The stones show in the openings and under the door, where the cloth is cut away.
 
 ## The Mataf floor, Zamzam and the clock
 
@@ -616,6 +650,31 @@ differ between the schools of law, and pilgrims should follow qualified scholars
 official instructions. Tests check that every step cites known sources and that both routes
 are walkable.
 
+## The guided Umrah
+
+**Umrah from start to finish** (on the start screen, at the top of the Hajj & Umrah panel, or straight
+from `/haram?journey=umrah`) leads the visitor through a whole Umrah as a pilgrim. They choose to go as a man
+or a woman, and one of the five miqats, and then do twenty-one tasks in seven stages (`data/journey.ts`):
+
+1. **Ihram**: arrive at the miqat, wash, put on the clothes of ihram, answer what is allowed in
+   ihram, make the intention, say the talbiyah.
+2. **Entering**: the road on a map with the talbiyah, the gate and its words, the first sight of the Kaaba.
+3. **Tawaf**: bare the right shoulder (men), stand in line with the Black Stone, point to it, seven circuits.
+4. **Maqam Ibrahim**: two rak'ahs behind it. 5. **Zamzam**. 6. **Sa'i**: Safa, its words three times, seven laps.
+7. **The hair**: shaved or shortened; then the restrictions end.
+
+- **Walking** can be done by hand (the way is marked on the floor), led ("Walk for me"), sped up (1×, 2×, 4×) or
+  skipped. `journey/progress.ts` counts circuits and laps from where the pilgrim really is: it notices walking the wrong
+  way, and a circuit cut short through Hijr Ismail does not count.
+- **The camera** follows behind the pilgrim or looks through their eyes (`CameraRig`). On narrow screens the middle of
+  the view moves up out of the card's way, as it does for the cards of the places (`rig.covered`, set in `explorer.ts`). With reduced motion, walks become a short fade.
+- **What is said** lights up phrase by phrase, in Arabic with transliteration and meaning; there is no sound.
+- **Progress** is kept in `localStorage` (`qp-haram-journey-v1`), checked when read, and cleared at the end.
+- **The miqat** is a scene of its own, built only when needed: one plan with the look of the mosque chosen
+  (`MIQAT_LOOKS`). While it is shown, the Haram is hidden.
+- Rulings on which the schools differ are left out or named as such; every task lists its sources. A woman's
+  hair is never shown, bathing is not shown, and the barber's chair beside Marwah exists only in the model (its card says so).
+
 ## Quran references
 
 Quran references are written the way the Qurany Piroz app writes them, the surat's name, its
@@ -714,10 +773,10 @@ Presets are in `haram-src/src/engine/quality.ts`:
 Main optimisations: two-stage loading with code splitting; no model or texture downloads;
 merged static geometry (~50–80 draw calls); instanced city; static shadow map rendered once;
 pixel-ratio caps; render-on-demand; paused when the tab is hidden; adaptive quality; marker
-line-of-sight checks spread over frames. Measured on a desktop at 2× pixel ratio: a steady
-60 fps while walking, by day and by night (p95 frame ≈ 17.5 ms), ~66 draw calls,
-~90k triangles, ~28 MB JS heap. Texture memory is roughly 50 MB on high/medium and 10 MB on
-low.
+line-of-sight checks spread over frames. Measured in the busiest view, going round the Kaaba in the guided
+Umrah at 1280 × 800 and 2× pixel ratio on the high tier: about 390 draw calls and 1.5 million triangles, a median of
+33 ms a frame on a computer that was busy with other work; on the low tier about 320 calls, 0.9 million
+triangles and 18 ms. These have not been measured on phones.
 
 ## Deployment
 
@@ -860,11 +919,11 @@ impossible, and nothing here claims otherwise.
 
 ## What is approximate
 
-- **The Kaaba** uses published approximate dimensions; its surfaces are simplified. The
-  kiswah's woven calligraphy, belt and door curtain come from photographs of real kiswah (the
-  belt's panels repeat, so its verses are not in their true order); the corner panels are
-  abstract designs (see [The kiswah](#the-kiswah)). The door is shown behind its curtain, or open
-  with the curtain lifted when the stairs are brought; the marble base is a plain plinth.
+- **The Kaaba** uses published approximate dimensions; its surfaces are simplified. On the
+  kiswah the words, their order and their places are real, but the lettering is a computer's, and
+  sizes are estimated (see [The kiswah](#the-kiswah)). The ornament, the Mizab's piece, the shape of the corner
+  openings and the stones under the door are likenesses. The door is shown behind its curtain, or open
+  with the curtain lifted when the stairs are brought.
 - **The stairs at the door** are drawn after photographs; their size, steps and decoration are
   approximate, and the curtain's lifting and the door's opening are simplified.
 - **The people** praying and going round the Kaaba are illustrative: how many there are, where,
@@ -885,10 +944,14 @@ impossible, and nothing here claims otherwise.
   a simplified drawing.
 - **The mosque's plan** follows OpenStreetMap (simplified to within about a metre), but its
   **heights, interiors and details are simplified**: one walkable ground floor, a regular grid
-  of hall columns, generic arcades and window rows, and gates as single arches. The upper
+  of hall columns, and façades, gates and ceilings that are likenesses from photographs. King Abdulaziz
+  Gate's look since 2025 could not be confirmed. The upper
   floors, the roofs' prayer areas and the multi-level Mataf structure are not modelled. The King
   Abdullah expansion and the northern building are shown from outside only.
-- **The green-lit section** of the Mas'a is approximately placed.
+- **The Mas'a**: published lengths differ (375 m is used); the green-lit section's place and length, the
+  piers' spacing and the rocks' exact shapes are approximate.
+- **The miqats** share one plan and one landscape, dressed as each mosque looks; no photograph of Dhat
+  Irq's mosque was found, so its look is a guess.
 - **The buildings around** are their mapped outlines raised to their mapped heights, with a
   generic window texture; the clock tower is modelled separately at its real position. The city
   beyond them and the mountains around the valley are generic, not a map.
@@ -901,7 +964,7 @@ impossible, and nothing here claims otherwise.
   Mataf/Mas'a are not walkable; the King Abdullah expansion cannot be entered.
 - Six gates are described as places; the other mapped entrances are plain doorways.
 - The people are figures built in code, not photographic; the crowds are lighter than the real
-  ones, women are shown only in the tawaf, and nobody prays in the halls. No sound. Day and night
+  ones, women are not shown among the people praying. No sound. Day and night
   are two fixed lighting states, not a moving sun.
 - The translations of the religious content still need review by qualified native speakers (see [Languages and translations](#languages-and-translations)).
 - Texture size and antialiasing cannot change without reloading.
@@ -912,13 +975,13 @@ impossible, and nothing here claims otherwise.
 Automated (`npm run check` — all passing at release):
 
 - **Type checking** (TypeScript, strict) and **linting** (ESLint + typescript-eslint).
-- **86 unit tests** (Vitest): collision (push-out, sliding, no tunnelling, bounds, line of
+- **More than 120 unit tests** (Vitest): the guided Umrah (its tasks, their sources and places, counting circuits and
+  laps, saved progress); the kiswah's plan (verses in order, pieces clear of each other, readable from outside); collision (push-out, sliding, no tunnelling, bounds, line of
   sight); player movement (smooth acceleration/deceleration, speed setting, gravity,
   turning, reduced motion); place data (complete English text, valid sources, every place has
   a location); **walkability** (spawn and every "Go there" viewpoint are on free ground on its
   own level and reachable on foot by flood-fill, on the ground and inside the Kaaba); settings validation; localisation fallback; quality-tier
-  detection and adaptive step-down; the time-of-day setting; the kiswah's folded corner
-  panels; the Black Stone's frame (outside the walls, the stone facing out); route finding and automatic walking (around walls, unreachable places, stopping on
+  detection and adaptive step-down; the time-of-day setting; the Black Stone's frame (outside the walls, the stone facing out); route finding and automatic walking (around walls, unreachable places, stopping on
   input or when blocked); the guides' content and sources, the order of the rites, and the
   tawaf (anticlockwise, from the Black Stone) and sa’i routes being walkable; the full sa’i
   (seven laps, ending at Marwah, hastening only between the green markers); paced routes that

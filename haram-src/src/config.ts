@@ -32,6 +32,8 @@ export const CAMERA = {
   maxFov: 92,
   near: 0.15,
   far: 3200,
+  /** Behind the pilgrim in the guided Umrah: how far back, and how far above their eyes. */
+  follow: { distance: 3.7, above: 0.42 },
   /** How far up/down the visitor can look, radians from level. */
   maxPitch: (80 * Math.PI) / 180,
   /** Radians of turn per CSS pixel of drag (before the user's sensitivity setting). */

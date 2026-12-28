@@ -54,8 +54,9 @@ export class LoadingScreen {
     this.warnings.hidden = false;
   }
 
-  /** Shows the "Start exploring" step with the controls for this device. */
-  showReady(hints: string[], onStart: () => void): void {
+  /** Shows the "Start exploring" step with the controls for this device, and another way to start below it. */
+  /** `label`: what the main button says, if not simply to start; `other`: a second way to start. */
+  showReady(hints: string[], onStart: () => void, { label, other }: { label?: string; other?: { label: string; onStart: () => void } } = {}): void {
     this.set(1, t('loading.ready'));
     if (!this.ready) {
       onStart();
@@ -75,8 +76,16 @@ export class LoadingScreen {
     this.element.classList.add('is-ready');
     this.ready.hidden = false;
     if (start) {
-      start.textContent = t('loading.start');
+      start.textContent = label ?? t('loading.start');
       start.addEventListener('click', onStart, { once: true });
+      if (other) {
+        const second = document.createElement('button');
+        second.type = 'button';
+        second.className = 'loading__other pill-button';
+        second.textContent = other.label;
+        second.addEventListener('click', other.onStart, { once: true });
+        start.after(second);
+      }
       start.focus({ preventScroll: true });
     }
   }

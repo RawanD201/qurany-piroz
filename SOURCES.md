@@ -47,6 +47,8 @@ search listings (the site does not allow automated page fetches).
 | `ctbuh-clock-tower` | [CTBUH Skyscraper Center — Makkah Royal Clock Tower](https://www.skyscrapercenter.com/building/makkah-royal-clock-tower/84) | Height (601 m) and completion (2012) |
 | `wikipedia-kaaba` | [Wikipedia — Kaaba](https://en.wikipedia.org/wiki/Kaaba) | Door on the north-eastern wall about 2 m above the ground; Mizab; approximate dimensions (see modelling references) |
 | `wikipedia-kiswah` | [Wikipedia — Kiswah](https://en.wikipedia.org/wiki/Kiswah) | Black silk woven with inscriptions; Quranic verses embroidered in gold and silver thread; the belt two-thirds of the way up (about 95 cm wide, four pieces per side); square corner panels (kardashiyyat) with circular medallions below the belt; the door curtain (sitara, about 7.75 m × 3.5 m, the most elaborately decorated part); replaced annually |
+| `wikipedia-ar-kiswah` | [ويكيبيديا — كسوة الكعبة](https://ar.wikipedia.org/wiki/كسوة_الكعبة) | The pieces of the kiswah's belt and of the row beneath it (read together with the photographs and lists under [The kiswah](#the-kiswah)) |
+| `okaz-kiswah` | [عكاظ — كسوة الكعبة](https://www.okaz.com.sa/local/na/1746051) | As above, for today's kiswah |
 | `wikipedia-black-stone` | [Wikipedia — Black Stone](https://en.wikipedia.org/wiki/Black_Stone) | Height of about 1.5 m; the exposed face about 20 × 16 cm; fragments cemented together in a silver frame fastened by silver nails |
 | `wikipedia-hijr` | [Wikipedia — Hijr Ismail](https://en.wikipedia.org/wiki/Hijr_Ismail) | Hijr Ismail / al-Hatim; the Mizab drains into it |
 | `wikipedia-maqam` | [Wikipedia — Maqam Ibrahim](https://en.wikipedia.org/wiki/Maqam_Ibrahim) | The enclosure; impressions traditionally identified as footprints; the stone about 40 cm square |
@@ -92,6 +94,28 @@ checked against Sunnah.com listings.
 Deliberately left out: fixed supplications for each circuit, detailed rulings on omissions or
 penalties, and anything on which the schools differ significantly. The guide tells readers so.
 
+### The guided Umrah
+
+The walk through the Umrah (`haram-src/src/data/journey.ts`) uses the sources above plus these.
+
+| Id | Source | Used for |
+| --- | --- | --- |
+| `bukhari-1524` | [Sahih al-Bukhari 1524](https://sunnah.com/bukhari:1524) | The miqats, and for whom each is |
+| `bukhari-1531` | [Sahih al-Bukhari 1531](https://sunnah.com/bukhari:1531) | Dhat Irq |
+| `bukhari-1539` | [Sahih al-Bukhari 1539](https://sunnah.com/bukhari:1539) | Perfume before ihram, not after |
+| `bukhari-1840` | [Sahih al-Bukhari 1840](https://sunnah.com/bukhari:1840) | Washing in ihram |
+| `muslim-1298` | [Sahih Muslim 1298](https://sunnah.com/muslim:1298a) | Shade in ihram |
+| `muslim-1409` | [Sahih Muslim 1409](https://sunnah.com/muslim:1409a) | No marriage contract in ihram |
+| `muslim-1232` | [Sahih Muslim 1232](https://sunnah.com/muslim:1232a) | Naming the rite in the talbiyah |
+| `muslim-713` · `bukhari-426` | [Sahih Muslim 713](https://sunnah.com/muslim:713a) · [Sahih al-Bukhari 426](https://sunnah.com/bukhari:426) | The words on entering a mosque; beginning with the right |
+| `bukhari-1614` · `abudawud-1884` | [Sahih al-Bukhari 1614](https://sunnah.com/bukhari:1614) · [Sunan Abi Dawud 1884](https://sunnah.com/abudawud:1884) | Wudu before tawaf; baring the right shoulder |
+| `bukhari-1613` · `tirmidhi-919` | [Sahih al-Bukhari 1613](https://sunnah.com/bukhari:1613) · [Jami’ at-Tirmidhi 919](https://sunnah.com/tirmidhi:919) | Takbir at the Black Stone; ending the talbiyah there |
+| `abudawud-1892` · `tirmidhi-960` | [Sunan Abi Dawud 1892](https://sunnah.com/abudawud:1892) · [Jami’ at-Tirmidhi 960](https://sunnah.com/tirmidhi:960) | The supplication between the two corners; tawaf is like prayer |
+| `tirmidhi-869` | [Jami’ at-Tirmidhi 869](https://sunnah.com/tirmidhi:869) | What is recited in the two rak'ahs |
+| `muslim-2473` | [Sahih Muslim 2473](https://sunnah.com/muslim:2473a) | Zamzam |
+| `muslim-1780` | [Sahih Muslim 1780](https://sunnah.com/muslim:1780a) | Raising the hands on Safa |
+| `bukhari-1728` · `bukhari-1773` | [Sahih al-Bukhari 1728](https://sunnah.com/bukhari:1728) · [Sahih al-Bukhari 1773](https://sunnah.com/bukhari:1773) | Shaving and shortening; one Umrah after another |
+
 ## Deliberate omissions
 
 Where sources disagreed or could not be confirmed, the explorer leaves the detail out rather
@@ -101,8 +125,8 @@ than guess:
   mosque it is on.
 - **Gate numbers** are given only where consistent (Gate 1, Gate 100). Bab al-Umrah's number
   differs between sources and is omitted.
-- No lengths are stated for the Mas'a or the green-lit section, and no dates for the Mataf
-  expansions.
+- No lengths are stated in the descriptions for the Mas'a or the green-lit section (published lengths
+  of the Mas'a differ: 375 m in Saudipedia, 394.5 m elsewhere), and no dates for the Mataf expansions.
 - No **Multazam** entry: it was left out rather than describe its associated practices without
   a source that was reviewed for this project. It can be added once one is.
 
@@ -115,9 +139,8 @@ few dimensions it uses come from:
   points, Black Stone in the eastern corner about 1.5 m up, door on the north-eastern wall about
   2 m up, marble base about 25 cm high projecting about 35 cm (Wikipedia — Kaaba; Wikipedia —
   Black Stone).
-- Kiswah layout: belt about two-thirds of the way up, about 95 cm wide, four pieces per side;
-  a square medallion panel below the belt at each corner; door curtain about 7.75 m × 3.5 m
-  (Wikipedia — Kiswah). Panel sizes and the curtain's exact extent are approximate.
+- Kiswah layout: belt about two-thirds of the way up, about 95 cm wide, four pieces per side; door
+  curtain about 7.75 m × 3.5 m (Wikipedia — Kiswah). The pieces under it: see "The kiswah" below.
 - Zamzam about 21 m east of the Kaaba, towards Maqam Ibrahim, in line with the Multazam
   (Saudipedia; IslamicLandmarks.com; Wikipedia — Zamzam Well). The exact spot is approximate.
 - Gate sides (Madain Project); clock tower height (CTBUH); clock faces 43 m across, with the
@@ -150,3 +173,39 @@ few dimensions it uses come from:
 Everything else — Hijr Ismail's exact curve, the exact sizes of the Maqam's enclosure and the
 Black Stone's frame, the room inside the Kaaba, heights and interiors of the halls, the generic
 city and the mountains — is approximate or schematic and was not taken from a survey.
+
+### The kiswah
+
+What is embroidered where (`haram-src/src/data/kiswah-plan.ts`) follows photographs of today's kiswah
+([Saudi Press Agency](https://portalcdn.spa.gov.sa/backend/original/202603/xtPSbdcZKcydiXdtwFCgmlqDmGLJ0xZL9xOXuCcD.jpg);
+the General Authority for the Two Holy Mosques, [the Black Stone's corner](https://pbs.twimg.com/media/GpYEfSyWUAAs29f.jpg)
+and [the door's side](https://pbs.twimg.com/media/F1PMRA5XoAErYcM.jpg)), read against written lists
+([sotor.com](https://sotor.com/الآيات-المكتوبة-على-ستار-الكعبة/), [Arabic Wikipedia](https://ar.wikipedia.org/wiki/كسوة_الكعبة),
+[Okaz](https://www.okaz.com.sa/local/na/1746051), [Al-Ain](https://al-ain.com/article/ksa-haj-kaapa),
+[El-Balad](https://www.elbalad.news/4894679), [Al Jazeera](https://www.aljazeera.com/features/2026/5/25/whats-inside-the-kaaba-and-what-covers-it-the-story-of-the-kiswah),
+[Madain Project](https://madainproject.com/kiswa)):
+
+- **The belt**, sixteen pieces: door side Quran 2:125, 127, 128; Hijr side 2:197–199; south-western side
+  22:26–29; south-eastern side 3:95–97.
+- **The row beneath**: panels with 15:49 and 2:186 (Hijr side), 33:47 and 4:110 (south-western), 22:32 and
+  20:82 (south-eastern), the dedication panel on the door side; twelve lanterns between them (some lists
+  count eleven); a square with Surat al-Ikhlas at each corner; five «الله أكبر» down the Black Stone's corner.
+- The Quran's text is Tanzil's simple text. Sizes other than the belt's height are estimated from
+  the photographs.
+
+### The mosque as it is today
+
+Shapes, colours and materials come from looking at photographs; positions from OpenStreetMap.
+
+- **Safa, Marwah and the Mas'a**: Madain Project ([Safa](https://madainproject.com/al_safa),
+  [Marwah](https://madainproject.com/al_marwah), [the Mas'a](https://madainproject.com/al_masaa)); [Wikipedia](https://en.wikipedia.org/wiki/Safa_and_Marwa).
+  Its length: [Saudipedia](https://saudipedia.com/en/article/3929/religion/the-grand-mosque/what-is-the-length-of-al-masaa) (375 m, used here);
+  [Slaati](https://slaati.com/2022/01/14/p1974916.html) gives 394.5 m.
+- **Gates and façades**: Madain Project ([King Abdulaziz Gate](https://madainproject.com/abdul_aziz_gate),
+  [the gates](https://madainproject.com/gates_of_masjid_al_haram)). King Abdulaziz Gate has been changing; its look since 2025 could not be confirmed.
+- **Minarets**: thirteen, as in the map and in photographs up to 2023 ([umrah.guide](https://umrah.guide/the-minarets-of-masjid-al-haram)); more were being built.
+- **The clock tower**: Wikipedia ([The Clock Towers](https://en.wikipedia.org/wiki/The_Clock_Towers)).
+- **The miqats**: Madain Project ([Dhul-Hulayfah's mosque](https://madainproject.com/miqat_dhul_hulaifah_mosque));
+  [Saudipedia](https://saudipedia.com/en/miqat-dhu-al-hulayfah); Wikipedia ([Miqat](https://en.wikipedia.org/wiki/Miqat),
+  [Dhu al-Hulayfah](https://en.wikipedia.org/wiki/Miqat_Dhu_al-Hulayfah)). One plan stands for all five,
+  dressed as each mosque looks; no photograph of Dhat Irq's mosque was found.

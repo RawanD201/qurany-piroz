@@ -4,7 +4,7 @@ import { PLACE_LOCATIONS } from '../src/data/place-locations';
 import { GUIDES, GUIDE_ORDER } from '../src/data/rites';
 import { SOURCES } from '../src/data/sources';
 import { buildCollisionWorld } from '../src/physics/build-colliders';
-import { SAI_HASTEN_PACE, SAI_LAPS, saiLaps, saiPace, saiPath, tawafPath, tawafStart } from '../src/world/guide-overlays';
+import { SAI_HASTEN_PACE, SAI_LAPS, SAI_LAP_POINTS, saiLaps, saiPace, saiPath, tawafPath, tawafStart } from '../src/world/guide-overlays';
 
 describe('Hajj and Umrah guides', () => {
   it('have complete English text and only known sources', () => {
@@ -62,11 +62,16 @@ describe('guide routes', () => {
   it("the sa'i route runs clear from Safa to Marwah", () => {
     const { start, end } = saiPath();
     expect(start.z).toBeGreaterThan(end.z); // Safa is south, Marwah north
-    const steps = 300;
-    for (let i = 0; i <= steps; i++) {
-      const x = start.x + ((end.x - start.x) * i) / steps;
-      const z = start.z + ((end.z - start.z) * i) / steps;
-      expect(world.isFree(x, z, PLAYER.radius), `(${x.toFixed(1)}, ${z.toFixed(1)})`).toBe(true);
+    // There and back: each on its own side of the piers down the middle.
+    let from = start;
+    for (const to of saiLaps().slice(0, SAI_LAP_POINTS * 2)) {
+      const steps = Math.ceil(Math.hypot(to.x - from.x, to.z - from.z));
+      for (let i = 0; i <= steps; i++) {
+        const x = from.x + ((to.x - from.x) * i) / steps;
+        const z = from.z + ((to.z - from.z) * i) / steps;
+        expect(world.isFree(x, z, PLAYER.radius), `(${x.toFixed(1)}, ${z.toFixed(1)})`).toBe(true);
+      }
+      from = to;
     }
   });
 
@@ -74,8 +79,8 @@ describe('guide routes', () => {
     const { start, end } = saiPath();
     const laps = saiLaps();
     expect(SAI_LAPS).toBe(7);
-    expect(laps).toHaveLength(7);
-    laps.forEach((point, i) => expect(point).toEqual(i % 2 === 0 ? end : start));
+    expect(laps).toHaveLength(7 * SAI_LAP_POINTS);
+    for (let lap = 1; lap <= 7; lap++) expect(laps[lap * SAI_LAP_POINTS - 1]).toEqual(lap % 2 === 1 ? end : start);
     expect(laps[laps.length - 1]).toEqual(end);
     const at = (t: number) => masaPoint(t);
     const middle = at((MASA.greenFrom + MASA.greenTo) / 2);

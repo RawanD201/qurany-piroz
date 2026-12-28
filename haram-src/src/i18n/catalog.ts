@@ -4,6 +4,7 @@
 //   category.<id>                              place categories
 //   place.<id>.name | .summary | .description.<n> | .modelNote
 //   guide.<id>.title | .summary | .intro.<n>
+//   journey.<key>                              the guided Umrah's own texts (journey.ts)
 //   guide.<id>.step.<step>.title | .when | .where | .summary | .points.<n> | .recitation
 //
 // src/i18n/locales/en.json is the English catalog, written by `npm run i18n:export` and kept in
@@ -12,6 +13,7 @@
 // reads, so nothing else needs to know about it.
 
 import { CATEGORY_LABELS, PLACES } from '../data/places';
+import { JOURNEY_TEXTS } from '../data/journey';
 import { GUIDES, GUIDE_ORDER } from '../data/rites';
 import type { Locale, LocalizedText } from './locale';
 import { UI_STRINGS } from './strings';
@@ -44,6 +46,7 @@ export function catalogEntries(): Map<string, LocalizedText> {
       if (step.recitation) entries.set(`${s}.recitation`, step.recitation.meaning);
     }
   }
+  for (const [key, text] of Object.entries(JOURNEY_TEXTS)) entries.set(`journey.${key}`, text);
   return entries;
 }
 

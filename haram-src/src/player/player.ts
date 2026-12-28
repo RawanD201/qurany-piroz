@@ -26,8 +26,10 @@ export interface WalkOptions {
    * fast there (the sa'i hastens between the green lights this way).
    */
   paceAt?: (x: number, z: number) => number;
-  /** Seconds to stand at each waypoint before the last, turning to face the next leg. */
-  pause?: number;
+  /** Seconds to stand at each waypoint before the last, turning to face the next leg (or how long at each). */
+  pause?: number | ((index: number) => number);
+  /** Look this far to the left of the way while walking, radians (the tawaf keeps the Kaaba in view). */
+  viewOffset?: number;
   /** Called on reaching each waypoint, with its index (the last one included). */
   onWaypoint?: (index: number) => void;
 }
@@ -294,7 +296,8 @@ export class Player {
   private followPath(step: number, speed: number): { vx: number; vz: number } | null {
     const path = this.path;
     if (!path) return null;
-    const pause = path.options.pause ?? 0;
+    const { pause: stop = 0 } = path.options;
+    let pause = typeof stop === 'number' ? stop : stop(path.index);
     let target = path.points[path.index];
     let dx = target.x - this.x;
     let dz = target.z - this.z;
@@ -323,6 +326,7 @@ export class Player {
         path.autoTurn = true;
         return { vx: 0, vz: 0 };
       }
+      if (typeof stop !== 'number') pause = stop(path.index);
     }
     const last = path.index === path.points.length - 1;
     if (last && distance < 0.25) {
@@ -339,7 +343,7 @@ export class Player {
       this.path = null;
       return null;
     }
-    if (path.autoTurn && distance > 0.3) this.faceTowards(dx, dz, step);
+    if (path.autoTurn && distance > 0.3) this.faceTowards(dx, dz, step, path.options.viewOffset);
     const pace = path.options.paceAt?.(this.x, this.z) ?? 1;
     const cruise = Math.max(speed, MOVEMENT.walkSpeed * pace * this.speedMultiplier);
     // Slow down for the last couple of metres, and before a stop.
@@ -348,8 +352,8 @@ export class Player {
   }
 
   /** Turns smoothly towards a horizontal direction. */
-  private faceTowards(dx: number, dz: number, step: number): void {
-    const desired = Math.atan2(-dx, -dz);
+  private faceTowards(dx: number, dz: number, step: number, offset = 0): void {
+    const desired = Math.atan2(-dx, -dz) + offset;
     this.yaw = wrapAngle(this.yaw + wrapAngle(desired - this.yaw) * (1 - Math.exp(-4.5 * step)));
   }
 

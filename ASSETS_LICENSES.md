@@ -4,7 +4,7 @@
 
 The 3D model and almost every texture are generated in code by this project (see
 `haram-src/src/world/`). The exceptions are **photographs of the real kiswah** used for its
-belt (hizam) and door curtain (sitara), and the **plan of the mosque and the buildings around
+woven silk, its door curtain (sitara) and its dedication panel, and the **plan of the mosque and the buildings around
 it**, derived from OpenStreetMap data — both listed below with their licences — and one
 font, **Vazirmatn**, for Arabic-script text (also used by the main pages), and the **flag of
 Kurdistan** in the "Made in Kurdistan" dialog. No third-party 3D models are used, and
@@ -20,25 +20,30 @@ only external code shipped to visitors is three.js.
 ## Photographs of the kiswah
 
 All were obtained from Wikimedia Commons (October 2026), with the site owner's approval, and
-processed by `haram-src/scripts/process-kiswah-photos.swift` (crop, scale, combine; WebP).
+processed by `haram-src/scripts/process-kiswah-photos.swift` (crop, scale; WebP).
 
 | File in the explorer | Source image | Creator | Licence | Attribution / conditions | Changes made | Where used |
 | --- | --- | --- | --- | --- | --- | --- |
 | `haram-src/src/assets/kiswah/weave.webp` | [Kiswah fragment, Rarities of Muslim culture (2021-07-06) 01](https://commons.wikimedia.org/wiki/File:Kiswah_fragment,_Rarities_of_Muslim_culture_(2021-07-06)_01.jpg) | Vyacheslav Kirillin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Credit the author, link the licence, indicate changes; adaptations under the same licence | The woven letters extracted by local contrast, one repeat of the pattern sampled along its lattice (the two chevrons averaged), grayscale, 768 × 1205 (`scripts/process-kiswah-weave.py`) | The calligraphy woven into the kiswah's black silk |
 | `haram-src/src/assets/kiswah/sitara.webp` | [Kiswah of the Golden Door of Kaaba - 2016](https://commons.wikimedia.org/wiki/File:Kiswah_of_the_Golden_Door_of_Kaaba_-_2016.jpg) (originally from Pixabay) | Abdullah Shakoor | CC0 1.0 (public domain) | None required; credited anyway | Cropped to the curtain, scaled to 768 × 1500 | The door curtain (sitara) texture |
-| `haram-src/src/assets/kiswah/hizam-atlas.webp`, row 3 | [Kiswah, Kaaba - 7 May 2016 (cropped-01)](https://commons.wikimedia.org/wiki/File:Kiswah,_Kaaba_-_7_May_2016_(cropped-01).jpg) | Abdullah Shakoor | CC0 1.0 (public domain) | None required; credited anyway | Scaled; combined into the belt atlas | The belt's dedication panel (door wall) |
-| `haram-src/src/assets/kiswah/hizam-atlas.webp`, row 1 | [Khalili Collection Hajj and Arts of Pilgrimage txt 0039a](https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_txt_0039a.jpg) — "Panel from the Hizam (or Belt) of the Ka'bah" | Khalili Collections | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) | Credit "© Khalili Collections", link the licence, indicate changes; adaptations under the same licence | Cropped to the panel, scaled, combined | Belt panels |
-| `haram-src/src/assets/kiswah/hizam-atlas.webp`, row 2 | [Khalili Collection Hajj and Arts of Pilgrimage txt 0251pan](https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_txt_0251pan.jpg) — "Section from the Hizam (or Belt) of the Ka'bah" | Khalili Collections | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) | As above | Cropped, scaled, combined | Belt panels |
+| `haram-src/scripts/kiswah-dedication.webp`, drawn into `haram-src/src/assets/kiswah/embroidery.webp` | [Kiswah, Kaaba - 7 May 2016 (cropped-01)](https://commons.wikimedia.org/wiki/File:Kiswah,_Kaaba_-_7_May_2016_(cropped-01).jpg) | Abdullah Shakoor | CC0 1.0 (public domain) | None required; credited anyway | Cropped, scaled; placed among the pieces made for this project | The dedication panel under the belt (door wall) |
 
-**ShareAlike:** because the belt atlas (`hizam-atlas.webp`) is an adaptation including CC BY-SA
-images, that file is itself licensed **CC BY-SA 3.0 IGO**; likewise the weave tile
-(`weave.webp`), an adaptation of a CC BY-SA 4.0 photograph, is licensed **CC BY-SA 4.0**.
-A second photograph of the same fragment ("… 02.jpg", same author and licence) was used only
-to measure the pattern's proportions. It cannot be treated as protected
+**The rest of the embroidery** (`embroidery.webp`: the belt's sixteen pieces, the verse panels, the
+lanterns, the corner squares, the «الله أكبر» pieces, the edgings and the Mizab's piece) is **made for
+this project** by `haram-src/scripts/make-kiswah-embroidery.sh`. The words are verses of the Quran and
+short praises of Allah; their arrangement and the ornament are drawn by the script. The letters are set in *Diwan Thuluth*, a font
+installed with macOS (its embedding permission is "installable"); only the finished picture is
+shipped, never the font. Photographs of today's kiswah were looked at to see which words stand
+where; nothing was copied from them. Two historical belt panels from the Khalili Collection
+(CC BY-SA 3.0 IGO), which the first version used, are **no longer used**.
+
+**ShareAlike:** the weave tile (`weave.webp`), an adaptation of a CC BY-SA 4.0 photograph, is itself
+licensed **CC BY-SA 4.0**. A second photograph of the same fragment ("… 02.jpg", same author and
+licence) was used only to measure the pattern's proportions. The tile cannot be treated as protected
 content; anyone may reuse it under that licence. This does not affect the rest of the explorer.
 
 **Attribution in the explorer:** the Help panel lists each photograph with a link to its source
-page (and to the licence for the CC BY-SA images). Keep these credits if the files are kept.
+page (and to the licence for the CC BY-SA image). Keep these credits if the files are kept.
 
 A fifth image, "Door of the Kaaba, Makkah" (CC BY-SA 3.0), was downloaded for evaluation but
 **not used**: the CC0 photograph shows the whole curtain and made it unnecessary.
@@ -85,10 +90,11 @@ Build-time tools (Vite, TypeScript, ESLint, Vitest) are not shipped to visitors.
 | --- | --- | --- |
 | Qurany Piroz app icon (`apple-touch-icon.png`, copied to `haram-src/src/assets/logo-180.png`) | Qurany Piroz | Loading screen |
 | Site favicons and `logo.png` (Open Graph image) | Qurany Piroz | Page metadata |
-| All procedural geometry and textures (`haram-src/src/world/*`), including the abstract corner panels of the kiswah and its plain-silk fallback, the Black Stone's fragments, Maqam Ibrahim's grille, and everything inside the Kaaba (marble, cloth, carved plaques, gilded doors and bands, the matcaps for wood and metal) | Created for Qurany Piroz | The 3D environment |
+| All procedural geometry and textures (`haram-src/src/world/*`), including the kiswah's embroidery and its plain stand-in, the mosque's façades, gates, minarets, the Mas'a with Safa and Marwah, the miqats, the pilgrim and the cloths of ihram, the Black Stone's fragments, Maqam Ibrahim's grille, and everything inside the Kaaba (marble, cloth, carved plaques, gilded doors and bands, the matcaps for wood and metal) | Created for Qurany Piroz | The 3D environment |
 
 Apart from Vazirmatn (above), typography uses the visitor's system fonts. The photographs of
-the inside of the Kaaba, of the Black Stone and of Maqam Ibrahim that the models follow were
+the inside of the Kaaba, the Black Stone, Maqam Ibrahim, the kiswah, the gates, the Mas'a, the
+minarets, the clock tower and the miqats that the models follow were
 used only as visual references; none of them is copied or shipped.
 
 ## External assets that were evaluated and not used
@@ -111,8 +117,8 @@ Why generated geometry was chosen instead:
 - **Accuracy can be controlled.** The Kaaba and the features around it are built from the
   published approximate dimensions in `SOURCES.md`, instead of inheriting someone else's
   unknown approximations.
-- **Performance.** The whole environment is about 100,000 triangles and needs no model download
-  at all.
+- **Performance.** The environment needs no model download at all, and its detail follows the
+  device's quality tier.
 - **Harder to lift.** There is no ready-made model file to download (see `HARAM.md`, "Security
   and copy protection").
 

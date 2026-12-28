@@ -6,11 +6,13 @@ import {
   KAABA,
   KAABA_HALF_D,
   KAABA_HALF_W,
+  MASA,
   WALL_THICKNESS,
   WORLD_BOUNDS,
   hijrCenterline,
   kaabaToWorld,
   MAQAM,
+  masaAxis,
   maqamPosition,
   worldToKaaba,
   type Vec2,
@@ -25,17 +27,24 @@ import {
   hallColumns,
   hallFacadePiers,
   masaColumns,
+  masaPiers,
+  masaRails,
   minarets,
   northBlock,
+  portalOf,
   porticoColumns,
   porticoPiers,
 } from '../data/structure';
 import { KAABA_INTERIOR, DOOR_LEAVES, doorLeaves } from '../data/kaaba-interior';
 import { DOORWAY, KAABA_STAIRS, stairsHeight } from '../data/kaaba-stairs';
+import { COOLER_GAP, COOLER_ROWS } from '../data/journey-places';
+import { SHELF, shelves } from '../data/hall-furniture';
 import { footprint, placePrayingPeople, type PrayingPerson } from '../data/praying-people';
 import { CollisionWorld } from './collision';
 
 export const ROCK_RADIUS = 7;
+/** The rail round the exposed rock of Safa, and the glass before Marwah's. */
+export const ROCK_FENCE = 7.5;
 export const PORTAL_DEPTH = 2.6;
 
 /**
@@ -184,11 +193,14 @@ export function buildCollisionWorld(options: GroundOptions = {}): CollisionWorld
   }
 
   for (const column of hallColumns()) world.addCircle(column.x, column.z, 0.5);
-  for (const column of masaColumns()) world.addCircle(column.x, column.z, 0.5);
+  // The Mas'a's square piers, and the balustrades between those down the middle.
+  const { angle } = masaAxis();
+  for (const pier of [...masaColumns(), ...masaPiers()]) world.addBox(pier.x, pier.z, MASA.pier / 2, MASA.pier / 2, angle);
+  for (const { a, b } of masaRails()) world.addSegment(a.x, a.z, b.x, b.z, 0.14);
 
   // Safa and Marwah: the visible rock is fenced off.
-  world.addCircle(SAFA_CENTER.x, SAFA_CENTER.z, ROCK_RADIUS);
-  world.addCircle(MARWAH_CENTER.x, MARWAH_CENTER.z, ROCK_RADIUS);
+  world.addCircle(SAFA_CENTER.x, SAFA_CENTER.z, ROCK_FENCE);
+  world.addCircle(MARWAH_CENTER.x, MARWAH_CENTER.z, ROCK_FENCE);
 
   // Outer walls (tall) with the doorways left clear; the expansions' walls have none.
   for (const wall of exteriorWalls()) {
@@ -206,7 +218,19 @@ export function buildCollisionWorld(options: GroundOptions = {}): CollisionWorld
       const sideZ = center.z + tangent.z * sign * (gate.width / 2 + 1.5);
       world.addSegment(sideX, sideZ, sideX + outward.x * PORTAL_DEPTH, sideZ + outward.z * PORTAL_DEPTH, 1.5);
     }
+    // The slim columns between a great gate's arches: a pair of them, one behind the other.
+    for (const u of portalOf(frame).columns) {
+      const x = center.x + tangent.x * u;
+      const z = center.z + tangent.z * u;
+      world.addSegment(x, z, x + outward.x * PORTAL_DEPTH, z + outward.z * PORTAL_DEPTH, 0.45);
+    }
   }
+
+  // The rows of Zamzam coolers.
+  for (const r of COOLER_ROWS) world.addBox(r.x, r.z, (r.count * COOLER_GAP) / 2, 0.34, r.rotationY);
+
+  // The shelves of copies of the Quran against the columns.
+  for (const s of shelves()) world.addBox(s.x, s.z, SHELF.halfWidth, SHELF.halfDepth, s.rotationY);
 
   for (const m of minarets()) world.addCircle(m.x, m.z, MINARET_BASE_HALF * 1.2 * (m.height / 104));
 

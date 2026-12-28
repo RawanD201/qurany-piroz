@@ -1,30 +1,36 @@
-// Photographs of the real kiswah: its woven calligraphy, its belt and its door curtain.
+// The kiswah as it is: its woven calligraphy, its gold embroidery and its door curtain.
 //
-// The explorer first shows its abstract, generated kiswah (so nothing waits on these files);
-// once the explorer is running, the photographs are loaded and swapped in. If they cannot be
-// loaded, the generated version simply stays.
+// The explorer first shows a generated kiswah (so nothing waits on these files); once it is running,
+// these pictures are loaded and swapped in. If they cannot be loaded, the generated one stays.
 //
 // Sources and licences (see ASSETS_LICENSES.md):
+//   - embroidery.webp: the belt and the pieces beneath it, drawn for this explorer with their own
+//     verses, piece by piece, by scripts/make-kiswah-embroidery.sh from data/kiswah-plan.ts. The
+//     dedication panel in it is from a photograph of the real one: "Kiswah, Kaaba - 7 May 2016
+//     (cropped-01)" by Abdullah Shakoor (Wikimedia Commons, CC0).
 //   - sitara.webp: the door curtain, from "Kiswah of the Golden Door of Kaaba - 2016" by
 //     Abdullah Shakoor (Wikimedia Commons, CC0), cropped to the curtain and scaled.
 //   - weave.webp: one repeat of the calligraphy woven into the black silk, from "Kiswah
 //     fragment, Rarities of Muslim culture (2021-07-06) 01.jpg" by Vyacheslav Kirillin
 //     (Wikimedia Commons, CC BY-SA 4.0), made with scripts/process-kiswah-weave.py; this
 //     adaptation is shared under CC BY-SA 4.0.
-//   - hizam-atlas.webp: three belt panels, one per row — two historical panels photographed by
-//     the Khalili Collections (CC BY-SA 3.0 IGO) and the modern dedication panel, from
-//     "Kiswah, Kaaba - 7 May 2016 (cropped-01)" by Abdullah Shakoor (CC0). Cropped, scaled and
-//     combined; this combined file is therefore shared under CC BY-SA 3.0 IGO.
-// The processing is reproducible with scripts/process-kiswah-photos.swift.
 
 import { RepeatWrapping, SRGBColorSpace, Texture } from 'three';
-import beltUrl from '../assets/kiswah/hizam-atlas.webp?url';
+import embroideryUrl from '../assets/kiswah/embroidery.webp?url';
 import sitaraUrl from '../assets/kiswah/sitara.webp?url';
 import weaveUrl from '../assets/kiswah/weave.webp?url';
-import { BELT_ATLAS, normalCanvas, surfaceCanvas, type TextureSet } from './textures';
+import { normalCanvas, surfaceCanvas } from './canvas';
+import type { TextureSet } from './textures';
+
+export interface KiswahPhotoOptions {
+  anisotropy: number;
+  detailMaps: boolean;
+  /** The widest the embroidery's picture may be, pixels. */
+  embroideryWidth: number;
+}
 
 export interface KiswahPhotos {
-  belt: TextureSet;
+  embroidery: TextureSet;
   sitara: TextureSet;
   weave: TextureSet;
 }
@@ -39,15 +45,28 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
+/** How the thread and the cloth of a picture take the light. */
+interface Look {
+  /** How metallic the thread is, and the black cloth. (Black as a metal reflects nothing, so the
+   *  cloth of the embroidery stays as black as the silk it lies on instead of mirroring the sky.) */
+  metal: number;
+  cloth: number;
+  /** How rough the cloth is, and how much smoother the thread. */
+  dull: number;
+  polish: number;
+  /** How strongly the relief shows. */
+  relief: number;
+}
+
 /**
  * Relief and metal maps from the photograph itself: the gold and silver thread is the bright
  * part of the image, so brightness gives both where the embroidery is raised and where it is
  * metal. Computed at a reduced size; these maps only need to be approximate.
  */
-function detailFrom(image: HTMLImageElement | HTMLCanvasElement): { normal: HTMLCanvasElement; surface: HTMLCanvasElement } {
+function detailFrom(image: HTMLImageElement | HTMLCanvasElement, most: number, look: Look): { normal: HTMLCanvasElement; surface: HTMLCanvasElement } {
   const sourceWidth = image instanceof HTMLImageElement ? image.naturalWidth : image.width;
   const sourceHeight = image instanceof HTMLImageElement ? image.naturalHeight : image.height;
-  const width = Math.min(512, sourceWidth);
+  const width = Math.min(most, sourceWidth);
   const height = Math.round((sourceHeight / sourceWidth) * width);
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -66,68 +85,22 @@ function detailFrom(image: HTMLImageElement | HTMLCanvasElement): { normal: HTML
     const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     const thread = Math.min(1, Math.max(0, (luminance - 0.22) / 0.25));
     heightMap[i] = luminance;
-    metal[i] = thread;
-    rough[i] = 0.66 - thread * 0.36;
+    metal[i] = look.cloth + (look.metal - look.cloth) * thread;
+    rough[i] = look.dull - thread * look.polish;
   }
-  return { normal: normalCanvas(heightMap, width, height, 2.2), surface: surfaceCanvas(width, height, rough, metal) };
+  return { normal: normalCanvas(heightMap, width, height, look.relief), surface: surfaceCanvas(width, height, rough, metal) };
 }
 
-/** Gold thread (sRGB): dark old gold in the shadows of the stitching, pale bright gold on top. */
-const GOLD_DARK = [0.55, 0.4, 0.13];
-const GOLD_BRIGHT = [0.99, 0.88, 0.58];
-const CLOTH = [0.04, 0.04, 0.045];
-
-/**
- * The belt as it is today, gold on black. One of the historical panels in the atlas is
- * embroidered in silver, which beside the gold ones (and as metal reflecting the sky) read as
- * a blue-grey band on one side of the Kaaba; the modern belt is gold all round. Every panel is
- * therefore graded by brightness alone: the cloth becomes black and the thread gold, so the
- * three panels match while keeping all their detail. Each row (panel) is measured on its own,
- * as the photographs differ in exposure and in the colour of their cloth.
- */
-export function gildBelt(image: HTMLImageElement): HTMLCanvasElement {
+/** The picture no wider than `width` (smaller graphics cards are spared the full size). */
+function atMost(image: HTMLImageElement, width: number): HTMLImageElement | HTMLCanvasElement {
+  if (image.naturalWidth <= width) return image;
   const canvas = document.createElement('canvas');
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) throw new Error('2D canvas unavailable');
-  ctx.drawImage(image, 0, 0);
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = pixels.data;
-  const width = canvas.width;
-  const scaleY = canvas.height / BELT_ATLAS.height;
-  const toSrgb = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v)));
-  const smooth = (a: number, b: number, x: number) => {
-    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  };
-  for (let row = 0; row < BELT_ATLAS.rows; row++) {
-    const top = Math.round(row * (BELT_ATLAS.rowHeight + BELT_ATLAS.gap) * scaleY);
-    const bottom = Math.min(canvas.height, Math.round((row * (BELT_ATLAS.rowHeight + BELT_ATLAS.gap) + BELT_ATLAS.rowHeight) * scaleY));
-    // This panel's brightness range: its cloth (a low percentile) and its brightest thread.
-    const histogram = new Uint32Array(256);
-    for (let i = top * width * 4; i < bottom * width * 4; i += 4) {
-      histogram[Math.round(0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2])]++;
-    }
-    const total = (bottom - top) * width;
-    const percentile = (p: number) => {
-      let sum = 0;
-      for (let v = 0; v < 256; v++) if ((sum += histogram[v]) >= total * p) return v;
-      return 255;
-    };
-    const cloth = percentile(0.3);
-    const range = Math.max(24, percentile(0.98) - cloth);
-    for (let i = top * width * 4; i < bottom * width * 4; i += 4) {
-      const y = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
-      const thread = smooth(cloth + range * 0.16, cloth + range * 0.5, y);
-      const shine = smooth(cloth + range * 0.3, cloth + range, y);
-      for (let c = 0; c < 3; c++) {
-        const gold = GOLD_DARK[c] + (GOLD_BRIGHT[c] - GOLD_DARK[c]) * shine;
-        data[i + c] = toSrgb(CLOTH[c] + (gold - CLOTH[c]) * thread);
-      }
-    }
-  }
-  ctx.putImageData(pixels, 0, 0);
+  canvas.width = width;
+  canvas.height = Math.round((image.naturalHeight / image.naturalWidth) * width);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return image;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas;
 }
 
@@ -142,14 +115,14 @@ function toTexture(source: HTMLImageElement | HTMLCanvasElement, colour: boolean
 
 async function loadSet(
   url: string,
-  options: { anisotropy: number; detailMaps: boolean },
-  grade?: (image: HTMLImageElement) => HTMLCanvasElement
+  options: KiswahPhotoOptions,
+  size: { width: number; detail: number },
+  look: Look
 ): Promise<TextureSet> {
-  const loaded = await loadImage(url);
-  const image = grade ? grade(loaded) : loaded;
+  const image = atMost(await loadImage(url), size.width);
   const set: TextureSet = { map: toTexture(image, true, options.anisotropy), normalStrength: 0.9 };
   if (options.detailMaps) {
-    const detail = detailFrom(image);
+    const detail = detailFrom(image, size.detail, look);
     set.normalMap = toTexture(detail.normal, false, options.anisotropy);
     const surface = toTexture(detail.surface, false, options.anisotropy);
     set.roughnessMap = surface;
@@ -208,11 +181,11 @@ async function loadWeave(options: { anisotropy: number; detailMaps: boolean }): 
   return set;
 }
 
-export async function loadKiswahPhotos(options: { anisotropy: number; detailMaps: boolean }): Promise<KiswahPhotos> {
-  const [belt, sitara, weave] = await Promise.all([
-    loadSet(beltUrl, options, gildBelt),
-    loadSet(sitaraUrl, options),
+export async function loadKiswahPhotos(options: KiswahPhotoOptions): Promise<KiswahPhotos> {
+  const [embroidery, sitara, weave] = await Promise.all([
+    loadSet(embroideryUrl, options, { width: options.embroideryWidth, detail: 2048 }, { metal: 0.45, cloth: 1, dull: 0.92, polish: 0.5, relief: 1.1 }),
+    loadSet(sitaraUrl, options, { width: 4096, detail: 512 }, { metal: 1, cloth: 0, dull: 0.66, polish: 0.36, relief: 2.2 }),
     loadWeave(options),
   ]);
-  return { belt, sitara, weave };
+  return { embroidery, sitara, weave };
 }

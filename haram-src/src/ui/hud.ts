@@ -230,9 +230,9 @@ export class Hud {
     this.zoomOut.disabled = zoom <= 1.01;
   }
 
-  /** Shows the way back for the current level (none on the Haram's ground). */
+  /** Shows the way back for the current level (none on the Haram's ground, nor at the miqat, which the journey leaves). */
   setLevel(level: Level): void {
-    const off = level !== 'ground';
+    const off = level === 'balcony' || level === 'kaaba';
     this.levelButton.hidden = !off;
     if (off) {
       const label = t(level === 'balcony' ? 'hud.backDown' : 'hud.leaveKaaba');

@@ -24,6 +24,9 @@ import { localize, rememberLocale } from '../i18n/locale';
 import { t } from '../i18n/strings';
 import { MarkerLayer } from '../interaction/markers';
 import { Picker } from '../interaction/picking';
+import { UmrahJourney } from './journey';
+import { JOURNEY_TEXTS, type MiqatId } from '../data/journey';
+import { buildMiqatWorld } from '../physics/miqat-colliders';
 import { buildBalconyWorld, buildCollisionWorld, buildKaabaInteriorWorld, prayingPeople } from '../physics/build-colliders';
 import type { CollisionWorld } from '../physics/collision';
 import { NavGrid } from '../physics/navigation';
@@ -42,7 +45,7 @@ import { InfoPanel } from '../ui/info-panel';
 import { PlacesMenu } from '../ui/places-menu';
 import { SettingsPanel } from '../ui/settings-panel';
 import { BALCONY_LAYER, buildWorld } from '../world/build-world';
-import { GuideOverlays, SAI_LAPS, saiLaps, saiPace, saiPath, tawafOverview, tawafPath, tawafStart } from '../world/guide-overlays';
+import { GuideOverlays, SAI_LAPS, SAI_LAP_POINTS, saiLaps, saiPace, saiPath, tawafOverview, tawafPath, tawafStart } from '../world/guide-overlays';
 import { GuideChooser, GuidePanel } from '../ui/guide';
 import type { GuideRoute, RiteStep } from '../data/rites';
 import type { TimeOfDay } from '../world/materials';
@@ -105,6 +108,9 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   // of their own.
   const balconyWorld = buildBalconyWorld();
   const kaabaWorld = buildKaabaInteriorWorld();
+  /** The miqat of the journey, and the collision worlds of those seen so far (their gates and minarets differ). */
+  let miqatPlace: MiqatId = 'dhulHulayfah';
+  const miqatWorlds = new Map<MiqatId, CollisionWorld>();
   // The stairs at the Kaaba's door and the door itself (from its panels): the ground's and the
   // room's worlds follow them — the stairs to climb, the doorway to walk through while the stairs
   // stand at the open door. The people praying in the courtyard (Settings) are in the ground's world
@@ -222,7 +228,16 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   destinationRing.renderOrder = 1;
   scene.add(destinationRing);
 
+  /** The way on foot from where the visitor is, on the Haram's ground or at the miqat. */
+  function findPath(target: Vec2): Vec2[] | null {
+    const ground = levelWorld(level);
+    let grid = navGrids.get(ground);
+    if (!grid) navGrids.set(ground, (grid = NavGrid.fromWorld(ground)));
+    return grid.findPath({ x: player.x, z: player.z }, target);
+  }
+
   function walkTo(x: number, y: number): void {
+    if (journey.locked) return;
     if (level === 'balcony') {
       toast.show(t('toast.balconyWalk'));
       return;
@@ -230,11 +245,8 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
     const target = picker.pickGround(x, y, canvas);
     if (!target) return; // a wall, an object or the sky — nothing to walk to
     let route: Vec2[] | null;
-    if (level === 'ground') {
-      const ground = levelWorld('ground');
-      let grid = navGrids.get(ground);
-      if (!grid) navGrids.set(ground, (grid = NavGrid.fromWorld(ground)));
-      route = grid.findPath({ x: player.x, z: player.z }, target);
+    if (level === 'ground' || level === 'miqat') {
+      route = findPath(target);
     } else {
       // Inside the Kaaba: straight there, sliding round anything in the way.
       route = levelWorld(level).isFree(target.x, target.z, 0.3) ? [target] : null;
@@ -259,7 +271,7 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
     invalidate();
   }
 
-  const background = () => [stage, markerLayer, hud.root, infoPanel.element, guidePanel.element];
+  const background = () => [stage, markerLayer, hud.root, infoPanel.element, guidePanel.element, ...journey.elements];
 
   const markers = new MarkerLayer(markerLayer, PLACES, PLACE_LOCATIONS, levelWorld('ground'), (id, opener) =>
     selectPlace(id, { opener, turn: false })
@@ -286,6 +298,7 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
     },
     onClose: () => {
       markers.setActive(null);
+      journey.setCovered(false);
       invalidate();
     },
   });
@@ -320,6 +333,11 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   // ---- levels: the Haram's ground, the balcony, inside the Kaaba ------------------------------
   function levelWorld(which: Level): CollisionWorld {
     if (which === 'balcony') return balconyWorld;
+    if (which === 'miqat') {
+      let miqat = miqatWorlds.get(miqatPlace);
+      if (!miqat) miqatWorlds.set(miqatPlace, (miqat = buildMiqatWorld(miqatPlace)));
+      return miqat;
+    }
     const exit = stairs && doorOpen;
     if (which === 'kaaba') {
       const key = `${doorOpen ? 'open' : ''}${exit ? 'exit' : ''}`;
@@ -337,6 +355,10 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   function setLevel(next: Level, keepWalking = false): void {
     if (next === level) return;
     level = next;
+    if (next !== 'miqat') {
+      world.showMiqat(null);
+      picker.useScene(null);
+    }
     useLevelWorld(keepWalking);
     rig.setClip(next === 'balcony' ? CAMERA.balconyFarNear : CAMERA.near, CAMERA.far);
     hud.setLevel(next);
@@ -356,11 +378,12 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
    * ground into the room, or back out, just where they are (data/kaaba-stairs.ts).
    */
   function passDoorway(): void {
-    if (!stairs || !doorOpen || level === 'balcony') return;
+    if (!stairs || !doorOpen || level === 'balcony' || level === 'miqat') return;
     const side = sideOfDoorway(player.x, player.z, level);
     if (side === level) return;
     // A focused marker is never hidden, and one from the other side would stay in view.
     if (document.activeElement instanceof HTMLElement && markerLayer.contains(document.activeElement)) stage.focus({ preventScroll: true });
+    leaveJourneyFor(side);
     setLevel(side, true);
     if (side === 'kaaba') toast.show(t('toast.insideKaaba'), 6500);
     invalidate();
@@ -441,6 +464,7 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
 
   /** Remembers where the visitor stands on the Haram's ground, when they are about to leave it. */
   function rememberDeparture(target: Level): void {
+    leaveJourneyFor(target);
     if (level === 'ground' && target !== 'ground') beforeLeaving = { x: player.x, z: player.z, yaw: player.yaw, pitch: player.pitch };
   }
 
@@ -538,9 +562,11 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
         placeOnGround(start, { x: end.x, y: eyeY, z: end.z });
         player.walkPath(saiLaps(), {
           paceAt: saiPace,
-          pause: 1.6,
+          pause: (index) => (index % SAI_LAP_POINTS === SAI_LAP_POINTS - 1 ? 1.6 : 0),
           onWaypoint: (index) => {
-            const lap = index + 2;
+            // Only the hills count.
+            if (index % SAI_LAP_POINTS !== SAI_LAP_POINTS - 1) return;
+            const lap = (index + 1) / SAI_LAP_POINTS + 1;
             if (lap <= SAI_LAPS) toast.show(t('toast.saiLap', { n: lap, total: SAI_LAPS, place: placeName(lap) }), 4000);
             else toast.show(t('toast.saiDone'), 5000);
           },
@@ -567,10 +593,75 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
     },
   });
 
-  const guideChooser = new GuideChooser(ui, background, (id) => {
-    infoPanel.close();
-    guidePanel.open(id);
+  const guideChooser = new GuideChooser(
+    ui,
+    background,
+    (id) => {
+      infoPanel.close();
+      journey.leave();
+      guidePanel.open(id);
+    },
+    () => journey.open(hud.root.querySelector('.hud-button--guide'))
+  );
+
+  // ---- the guided Umrah (journey.ts) -----------------------------------------------------------
+  const journey: UmrahJourney = new UmrahJourney({
+    ui,
+    scene,
+    world,
+    player,
+    rig,
+    overlays,
+    reducedMotion,
+    background: () => [stage, markerLayer, hud.root, infoPanel.element, guidePanel.element],
+    collision: () => levelWorld(level),
+    place: (next, position, lookAt, miqat) => {
+      if (next === 'miqat') {
+        world.showMiqat(miqat);
+        picker.useScene(world.miqat);
+        const moved = level === 'miqat' && miqatPlace !== miqat;
+        miqatPlace = miqat;
+        if (moved) useLevelWorld();
+      }
+      setLevel(next);
+      player.teleport(position, lookAt);
+      invalidate();
+    },
+    fade: (change) => fade.run(change, reducedMotion),
+    path: findPath,
+    toast: (text, ms) => toast.show(text, ms),
+    invalidate,
+    onActive: (active) => {
+      if (active) {
+        infoPanel.close();
+        guidePanel.close();
+        hud.dismissHint();
+        beforeLeaving = null;
+      }
+      destinationRing.visible = false;
+      zoomBy(0);
+    },
+    returnToHaram: () => placeOnGround(SPAWN, KAABA_VIEW),
   });
+
+  // On narrow screens the cards lie over the lower part of the view. Its middle then moves up out of
+  // their way, so that the place, or the pilgrim, is seen above the card.
+  const cards = [infoPanel.element, guidePanel.element, journey.sheet];
+  const clearCards = () => {
+    const whole = stage.clientHeight;
+    const narrow = whole > 0 && window.matchMedia('(max-width: 719px)').matches;
+    rig.covered = narrow ? Math.min(0.6, Math.max(...cards.map((card) => card.offsetHeight)) / whole) : 0;
+    invalidate();
+  };
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(clearCards);
+    for (const element of [stage, ...cards]) observer.observe(element);
+  }
+
+  /** Going up to the balcony or into the Kaaba, or off from the miqat, leaves the journey (it can be taken up again). */
+  function leaveJourneyFor(target: Level): void {
+    if (journey.active && (target !== 'ground' || level !== 'ground')) journey.leave(false);
+  }
 
   const placesMenu = new PlacesMenu(ui, background, (id) => selectPlace(id, { turn: true, opener: hud.root.querySelector('.hud-button--places') }));
 
@@ -584,7 +675,6 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
         const qualityChanged = next.quality !== settings.quality;
         settings = next;
         saveSettings(next);
-        player.speedMultiplier = next.speed;
         look.sensitivity = next.sensitivity;
         look.reverse = next.reverseDrag;
         markers.setEnabled(next.showMarkers);
@@ -603,11 +693,17 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
         }
         invalidate();
       },
-      onResetPosition: () => void fade.run(() => {
-        setLevel('ground');
-        player.resetToSpawn(KAABA_VIEW);
-        invalidate();
-      }, reducedMotion),
+      onResetPosition: () => {
+        if (journey.active) {
+          journey.goBackToTask();
+          return;
+        }
+        void fade.run(() => {
+          setLevel('ground');
+          player.resetToSpawn(KAABA_VIEW);
+          invalidate();
+        }, reducedMotion);
+      },
       onToggleFullscreen: profile.fullscreen ? toggleFullscreen : undefined,
       onLanguage: (locale) => {
         rememberLocale(locale);
@@ -749,7 +845,7 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   }
 
   function currentIntent(): MoveIntent {
-    if (isModalOpen()) return { x: 0, y: 0, fast: false };
+    if (isModalOpen() || journey.locked) return { x: 0, y: 0, fast: false };
     const k = keyboard.intent();
     const jx = joystick?.x ?? 0;
     const jy = joystick?.y ?? 0;
@@ -778,6 +874,7 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   function openPlace(id: PlaceId, opener: HTMLElement | null, turn: boolean): void {
     // Both panels use the same space; reading about a place leaves the guide.
     if (guidePanel.isOpen) guidePanel.close();
+    journey.setCovered(true);
     infoPanel.show(id, opener ?? markers.buttonFor(id), true);
     markers.setActive(id);
     if (turn) player.turnTowards(PLACE_LOCATIONS[id].lookAt, reducedMotion ? 0 : CAMERA.turnDuration);
@@ -854,6 +951,8 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   let lastTime = 0;
   let lastRenderTime = 0;
   let renderedPreviousFrame = false;
+  /** How long the people going round the Kaaba have walked (faster while the journey is sped up). */
+  let crowdSeconds = performance.now() / 1000;
 
   const overlay = el('div', { className: 'overlay-message', hidden: true, attrs: { role: 'alert' } });
   ui.append(overlay);
@@ -881,10 +980,13 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
       if (world.updateKaabaDoor(dt)) needsRender = true;
       // The people going round the Kaaba keep walking while they are in view (not from inside the
       // Kaaba with its door shut).
-      if (world.animateTawaf(camera, now / 1000) && (level !== 'kaaba' || doorOpen)) needsRender = true;
+      crowdSeconds += Math.min(dt, 0.25) * journey.timeScale;
+      if (world.animateTawaf(camera, crowdSeconds) && (level !== 'kaaba' || doorOpen)) needsRender = true;
       // A dialog over the view stops any automatic walk.
       if (isModalOpen() && player.isWalkingPath) player.cancelWalk();
+      player.speedMultiplier = settings.speed * journey.pace;
       if (player.update(dt, currentIntent())) needsRender = true;
+      if (journey.update(dt)) needsRender = true;
       passDoorway();
       if (destinationRing.visible && !player.isWalkingPath) {
         destinationRing.visible = false;
@@ -960,7 +1062,8 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
   }
 
   let loadingDone = false;
-  loading.showReady(controlHints(profile.isTouch, profile.hasFinePointer), () => {
+  const start = (then?: () => void) => {
+    if (loadingDone) return;
     loadingDone = true;
     loading.hide();
     document.body.classList.add('is-exploring');
@@ -971,10 +1074,17 @@ export async function startExplorer({ root, loading, profile, homeHref }: StartO
     void world.loadKiswahPhotos().then((shown) => {
       if (shown) invalidate();
     });
-  });
+    then?.();
+  };
+  // /haram?journey=umrah goes straight to the guided Umrah.
+  const toJourney = () => start(() => journey.open(null));
+  const hints = controlHints(profile.isTouch, profile.hasFinePointer);
+  const title = localize(JOURNEY_TEXTS.title);
+  if (params.get('journey') === 'umrah') loading.showReady(hints, toJourney, { label: title });
+  else loading.showReady(hints, () => start(), { other: { label: title, onStart: toJourney } });
 
   if (import.meta.env.DEV) {
     // Development-only inspection hook (removed from production builds).
-    (window as unknown as Record<string, unknown>).__haram = { renderer, scene, camera, player, world, collision, invalidate };
+    (window as unknown as Record<string, unknown>).__haram = { renderer, scene, camera, player, world, collision, invalidate, journey, rig };
   }
 }

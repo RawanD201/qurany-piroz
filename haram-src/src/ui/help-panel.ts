@@ -29,16 +29,6 @@ const CREDITS: { key: StringKey; url: string; license?: string }[] = [
     url: 'https://commons.wikimedia.org/wiki/File:Kiswah,_Kaaba_-_7_May_2016_(cropped-01).jpg',
   },
   {
-    key: 'credits.khalili0039',
-    url: 'https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_txt_0039a.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
-  },
-  {
-    key: 'credits.khalili0251',
-    url: 'https://commons.wikimedia.org/wiki/File:Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_txt_0251pan.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
-  },
-  {
     key: 'credits.osm',
     url: 'https://www.openstreetmap.org/copyright',
     license: 'https://opendatacommons.org/licenses/odbl/',

@@ -194,6 +194,23 @@ export class CollisionWorld {
   }
 
   /**
+   * How far a ray from (x, z) along the unit direction (dx, dz) goes before it meets anything tall,
+   * up to `reach` metres (the camera behind the pilgrim is kept on this side of walls with it).
+   */
+  castRay(x: number, z: number, dx: number, dz: number, reach: number): number {
+    let nearest = 1;
+    const bx = x + dx * reach;
+    const bz = z + dz * reach;
+    this.traverse(x, z, bx, bz, (shape) => {
+      if (!shape.tall) return;
+      const t = shape.kind === 0 ? rayCircle(x, z, bx, bz, shape) : raySegment(x, z, bx, bz, shape);
+      if (t < 0) return;
+      nearest = Math.min(nearest, Math.max(0, t - (shape.kind === 0 ? 0 : shape.r / reach)));
+    });
+    return nearest * reach;
+  }
+
+  /**
    * A grid of blocked cells for route finding: a cell is blocked when its centre is within
    * `clearance` of any shape (or of the world's edge). Built by stamping each shape onto the
    * grid, which is far quicker than testing every cell against the world.

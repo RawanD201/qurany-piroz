@@ -1,10 +1,10 @@
-// The Kaaba and the features immediately around it: the kiswah with its band and corner panels,
-// the doorway, the Black Stone, the Mizab, Hijr Ismail and Maqam Ibrahim. (The door curtain and
-// the stairs, which change when the door is opened, are in kaaba-door.ts.)
+// The Kaaba and the features immediately around it: the kiswah, the marble skirting at its foot, the
+// doorway, the Black Stone, the Mizab, Hijr Ismail and Maqam Ibrahim. (The kiswah's embroidery is in
+// kiswah-embroidery.ts; the door curtain and the stairs, which change when the door is opened, are in
+// kaaba-door.ts.)
 //
 // Everything is modelled in the Kaaba's local frame (see layout.ts) and then turned into place.
-// Proportions follow published approximate dimensions; details are deliberately simplified,
-// and the kiswah's calligraphy is NOT reproduced (see textures.ts).
+// Proportions follow published approximate dimensions, and the finer shapes follow photographs.
 
 import {
   BoxGeometry,
@@ -24,10 +24,10 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { KAABA_INTERIOR } from '../data/kaaba-interior';
-import { HIJR, KAABA, KAABA_HALF_D, KAABA_HALF_W, MAQAM, maqamPosition } from '../data/layout';
+import { HIJR, KAABA, KAABA_HALF_D, KAABA_HALF_W, MAQAM, hijrCenterline, maqamPosition } from '../data/layout';
 import { applyBoxUVs, normalizeGeometry, placeRotY, translation, type StaticBatcher } from './geometry';
 import { MATERIAL_UV } from './materials';
-import { BELT_ATLAS } from './textures';
+import { kiswahEmbroidery, openingStones } from './kiswah-embroidery';
 
 export const KAABA_MATRIX = placeRotY(0, 0, 0, KAABA.rotationY);
 
@@ -43,116 +43,127 @@ export function local(geometry: BufferGeometry, matrix: Matrix4, uvWorldSize?: n
 }
 
 /**
- * Which belt-atlas row each half of each side shows, left then right as seen from outside.
- * Rows (see BELT_ATLAS): 0 and 1 are historical belt panels, 2 is the modern dedication panel,
- * which on the real kiswah sits on the door wall, to the right of the door curtain.
+ * The shadharwan: the marble skirting that slopes from the foot of the walls to the floor, on every
+ * side but the Hijr's, where a low flat step takes its place (Wikipedia, "Kaaba": 11 cm high on the
+ * Hijr's side, 22 to 28 cm on the others, about 40 cm deep).
  */
-const BELT_ROWS: { normal: [number, number]; rows: [number, number] }[] = [
-  { normal: [0, 1], rows: [1, 2] }, // north-east (door) wall
-  { normal: [1, 0], rows: [0, 1] }, // north-west (Hijr) wall
-  { normal: [0, -1], rows: [0, 1] }, // south-west wall
-  { normal: [-1, 0], rows: [1, 0] }, // south-east wall
-];
-
-/**
- * The belt: two quads per side, each showing one row of the belt atlas (photographic once
- * loaded, abstract until then). Built in the Kaaba's local frame.
- */
-export function beltGeometry(): BufferGeometry {
-  const offset = 0.02;
-  const bottom = KAABA.hizam.bottom;
-  const top = bottom + KAABA.hizam.height;
-  const { height: atlasH, rowHeight, gap } = BELT_ATLAS;
+export function shadharwan(): BufferGeometry {
+  const { overhang, height, step, lip } = KAABA.base;
+  // Its section, from the floor up to the wall: distance off the wall, and height.
+  const section = [
+    [overhang, 0],
+    [overhang, lip],
+    [0.03, height],
+    [-0.02, height],
+  ];
   const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const index: number[] = [];
-  for (const { normal, rows } of BELT_ROWS) {
-    const [nx, nz] = normal;
-    // Seen from outside, "right" along this wall is (nz, -nx).
-    const rx = nz;
-    const rz = -nx;
-    const halfLength = (nx !== 0 ? KAABA_HALF_D : KAABA_HALF_W) + offset;
-    const reach = (nx !== 0 ? KAABA_HALF_W : KAABA_HALF_D) + offset;
-    const cx = nx * reach;
-    const cz = nz * reach;
-    for (let half = 0; half < 2; half++) {
-      const a = -halfLength + half * halfLength; // from the left end, or the middle
-      const b = a + halfLength;
-      const row = rows[half];
-      const vTop = 1 - (row * (rowHeight + gap)) / atlasH;
-      const vBottom = 1 - (row * (rowHeight + gap) + rowHeight) / atlasH;
-      const base = positions.length / 3;
-      for (const [along, y, u, v] of [
-        [a, bottom, 0, vBottom],
-        [b, bottom, 1, vBottom],
-        [b, top, 1, vTop],
-        [a, top, 0, vTop],
-      ]) {
-        positions.push(cx + rx * along, y, cz + rz * along);
-        normals.push(nx, 0, nz);
-        uvs.push(u, v);
-      }
-      index.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  const quad = (a: number[], b: number[], c: number[], d: number[]) => positions.push(...a, ...b, ...c, ...a, ...c, ...d);
+  // Each side: its normal, half its length, its distance from the middle, and whether its left- and
+  // right-hand ends (seen from outside) turn a corner; the others end flat, against the Hijr's step.
+  for (const [nx, nz, half, reach, leftTurns, rightTurns] of [
+    [0, 1, KAABA_HALF_W, KAABA_HALF_D, true, false],
+    [-1, 0, KAABA_HALF_D, KAABA_HALF_W, true, true],
+    [0, -1, KAABA_HALF_W, KAABA_HALF_D, false, true],
+  ] as const) {
+    const at = (along: number, out: number, y: number) => [nx * (reach + out) + nz * along, y, nz * (reach + out) - nx * along];
+    const left = section.map(([out, y]) => at(-half - (leftTurns ? out : 0), out, y));
+    const right = section.map(([out, y]) => at(half + (rightTurns ? out : 0), out, y));
+    for (let k = 0; k + 1 < section.length; k++) quad(left[k], right[k], right[k + 1], left[k + 1]);
+    const foot = (along: number) => at(along, 0, 0);
+    if (!leftTurns) positions.push(...foot(-half), ...left[0], ...left[1], ...foot(-half), ...left[1], ...left[2]);
+    if (!rightTurns) positions.push(...foot(half), ...right[1], ...right[0], ...foot(half), ...right[2], ...right[1]);
+  }
+  const slopes = new BufferGeometry();
+  slopes.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  slopes.setAttribute('uv', new Float32BufferAttribute(new Float32Array((positions.length / 3) * 2), 2));
+  slopes.computeVertexNormals();
+  const hijrStep = new BoxGeometry(overhang + 0.02, step, KAABA.depth + overhang * 2).translate(KAABA_HALF_W + (overhang - 0.02) / 2, step / 2, 0).toNonIndexed();
+  const merged = mergeGeometries([slopes, hijrStep], false);
+  if (!merged) throw new Error('Could not build the shadharwan');
+  return merged;
+}
+
+/** The brass rings set in the shadharwan, to which the kiswah's hem is tied. */
+function shadharwanRings(): BufferGeometry {
+  const { overhang, height, step, lip } = KAABA.base;
+  const rings: BufferGeometry[] = [];
+  for (const [nx, nz, half, reach] of [
+    [0, 1, KAABA_HALF_W, KAABA_HALF_D],
+    [-1, 0, KAABA_HALF_D, KAABA_HALF_W],
+    [0, -1, KAABA_HALF_W, KAABA_HALF_D],
+    [1, 0, KAABA_HALF_D, KAABA_HALF_W],
+  ]) {
+    const out = 0.12;
+    const y = nx === 1 ? step : lip + ((height - lip) * (overhang - out)) / overhang;
+    const count = Math.round((half * 2) / 0.9);
+    for (let k = 0; k < count; k++) {
+      const along = -half + ((k + 0.5) * half * 2) / count;
+      const x = nx * (reach + out) + nz * along;
+      const z = nz * (reach + out) - nx * along;
+      // On the door's side the stone under the door carries none.
+      if (nz === 1 && Math.abs(x - KAABA.door.centerX) < KAABA.door.width / 2) continue;
+      const ring = new TorusGeometry(0.038, 0.007, 6, 14);
+      ring.rotateY(Math.atan2(nx, nz)).translate(x, y + 0.036, z);
+      rings.push(ring);
     }
   }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(index);
-  return geometry;
+  const merged = mergeGeometries(rings, false);
+  if (!merged) throw new Error('Could not build the rings');
+  return merged;
 }
 
 /**
- * One corner panel (kardashiyya), folded around a corner of the Kaaba so its medallion sits
- * on the corner edge, half on each wall. `sx`, `sz` (±1) pick the corner in the local frame.
+ * Under the door the kiswah is cut away and the Kaaba's own wall shows: courses of grey stone set in
+ * white mortar (as photographed; the stones' sizes are estimated).
  */
-export function cornerPanel(sx: number, sz: number): BufferGeometry {
-  const { size, gapBelowBand } = KAABA.cornerPanel;
-  const offset = 0.035; // just proud of the cloth
-  const top = KAABA.hizam.bottom - gapBelowBand;
-  const bottom = top - size;
-  const half = size / 2;
-  const corner = new Vector3(sx * (KAABA_HALF_W + offset), 0, sz * (KAABA_HALF_D + offset));
-  // Directions along each wall, away from the corner, and those walls' normals.
-  const alongZWall = new Vector3(-sx, 0, 0);
-  const zWallNormal = new Vector3(0, 0, sz);
-  const alongXWall = new Vector3(0, 0, -sz);
-  const xWallNormal = new Vector3(sx, 0, 0);
-  // Seen from outside the corner, which wall is on the left?
-  const right = new Vector3(sz, 0, -sx);
-  const zWallOnLeft = alongZWall.dot(right) < 0;
-  const [leftDir, leftNormal, rightDir, rightNormal] = zWallOnLeft
-    ? [alongZWall, zWallNormal, alongXWall, xWallNormal]
-    : [alongXWall, xWallNormal, alongZWall, zWallNormal];
-
-  const left = corner.clone().addScaledVector(leftDir, half);
-  const rightPoint = corner.clone().addScaledVector(rightDir, half);
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const quad = (a: Vector3, b: Vector3, n: Vector3, u0: number, u1: number) => {
-    // a → b runs left to right as seen from outside; wound anticlockwise to face the viewer.
-    for (const [p, y, u, v] of [
-      [a, bottom, u0, 0],
-      [b, bottom, u1, 0],
-      [b, top, u1, 1],
-      [a, top, u0, 1],
-    ] as [Vector3, number, number, number][]) {
-      positions.push(p.x, y, p.z);
-      normals.push(n.x, n.y, n.z);
-      uvs.push(u, v);
+function stoneUnderDoor(): { mortar: BufferGeometry; stones: BufferGeometry } {
+  const { door } = KAABA;
+  const x0 = door.centerX - door.width / 2;
+  const y0 = KAABA.base.height;
+  const high = door.bottom - y0;
+  const mortar = new PlaneGeometry(door.width, high).translate(door.centerX, y0 + high / 2, KAABA_HALF_D + 0.006);
+  const courses = [0.36, 0.3, 0.38, 0.32, 0.34, 0.25].map((h, i, all) => ({ h: (h / all.reduce((a, b) => a + b, 0)) * high, cuts: [[0.42, 0.78], [0.24, 0.63], [0.5], [0.3, 0.72], [0.18, 0.56], [0.38, 0.8]][i] }));
+  const stones: BufferGeometry[] = [];
+  let y = y0;
+  for (const { h, cuts } of courses) {
+    const ends = [0, ...cuts, 1];
+    for (let k = 0; k + 1 < ends.length; k++) {
+      const w = (ends[k + 1] - ends[k]) * door.width - 0.02;
+      stones.push(new BoxGeometry(w, h - 0.02, 0.02).translate(x0 + ((ends[k] + ends[k + 1]) / 2) * door.width, y + h / 2, KAABA_HALF_D + 0.008));
     }
-  };
-  quad(left, corner, leftNormal, 0, 0.5);
-  quad(corner, rightPoint, rightNormal, 0.5, 1);
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
-  geometry.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]);
-  return geometry;
+    y += h;
+  }
+  const merged = mergeGeometries(stones, false);
+  if (!merged) throw new Error('Could not build the stones');
+  return { mortar, stones: merged };
+}
+
+/**
+ * The Mizab al-Rahmah: an open gold channel sloping a little outwards from the roof, a rolled edge
+ * along each side, and a rounded tongue hanging from its mouth. In its own frame: x outwards from
+ * the wall, y up.
+ */
+function mizab(): BufferGeometry {
+  const long = 1.95;
+  const wide = 0.27;
+  const deep = 0.23;
+  const sheet = 0.022;
+  const parts: BufferGeometry[] = [new BoxGeometry(long, sheet, wide).translate(long / 2, 0, 0)];
+  for (const side of [-1, 1]) {
+    parts.push(new BoxGeometry(long, deep, sheet).translate(long / 2, deep / 2, (side * wide) / 2));
+    parts.push(new CylinderGeometry(0.022, 0.022, long, 8).rotateZ(Math.PI / 2).translate(long / 2, deep, (side * wide) / 2));
+  }
+  const tongue = new Shape();
+  tongue.moveTo(-wide / 2, 0);
+  tongue.lineTo(wide / 2, 0);
+  tongue.lineTo(wide / 2, -0.2);
+  tongue.absarc(0, -0.2, wide / 2, 0, -Math.PI, true);
+  tongue.closePath();
+  parts.push(new ExtrudeGeometry(tongue, { depth: sheet, bevelEnabled: false, curveSegments: 12 }).rotateY(Math.PI / 2).translate(long - sheet, sheet / 2, 0));
+  const flat = parts.map((part) => (part.getIndex() ? part.toNonIndexed() : part));
+  const merged = mergeGeometries(flat, false);
+  if (!merged) throw new Error('Could not build the Mizab');
+  return merged;
 }
 
 function hijrWall(): BufferGeometry {
@@ -251,42 +262,26 @@ function addDoorway(batch: StaticBatcher, marbleSize: number): void {
 }
 
 export function buildKaaba(batch: StaticBatcher): void {
-  const { width, depth, height } = KAABA;
+  const { height } = KAABA;
   const marbleSize = MATERIAL_UV.marbleWhite?.worldSize ?? 4;
 
   // Body, covered by the kiswah.
   batch.add(local(kiswahBody(), translation(0, height / 2, 0)), 'kiswah', { uv: 'keep' });
 
-  // The embroidered belt, two-thirds of the way up.
-  const band = beltGeometry();
-  band.applyMatrix4(KAABA_MATRIX);
-  batch.add(band, 'hizam', { uv: 'keep', castShadow: false });
+  // The gold embroidery on it: the belt, the row beneath, and the pieces on the corners.
+  batch.add(local(kiswahEmbroidery(), new Matrix4()), 'hizam', { uv: 'keep', castShadow: false });
+  // The bare stone in the openings at the Black Stone's corner and the Yamani, and under the door.
+  batch.add(local(openingStones(), new Matrix4()), 'stoneShadow', { uv: 'keep', castShadow: false });
+  const underDoor = stoneUnderDoor();
+  batch.add(local(underDoor.mortar, new Matrix4(), marbleSize), 'marbleWhite', { uv: 'keep', castShadow: false });
+  batch.add(local(underDoor.stones, new Matrix4()), 'stoneShadow', { uv: 'keep', castShadow: false });
 
-  // Marble base (shadharwan), simplified to a low plinth.
-  batch.add(
-    local(
-      new BoxGeometry(width + KAABA.base.overhang * 2, KAABA.base.height, depth + KAABA.base.overhang * 2),
-      translation(0, KAABA.base.height / 2, 0),
-      marbleSize
-    ),
-    'marbleWhite',
-    { uv: 'keep' }
-  );
+  // The marble skirting (shadharwan) round its foot, with the rings that hold the cloth down.
+  batch.add(local(shadharwan(), new Matrix4(), marbleSize), 'marbleWhite', { uv: 'keep' });
+  batch.add(local(shadharwanRings(), new Matrix4()), 'brass', { uv: 'keep', castShadow: false });
 
   // The doorway on the north-eastern wall (local +Z); its curtain and the door are in kaaba-door.ts.
   addDoorway(batch, marbleSize);
-
-  // The embroidered panels under the band at the four corners.
-  for (const [sx, sz] of [
-    [1, 1],
-    [1, -1],
-    [-1, 1],
-    [-1, -1],
-  ]) {
-    const panel = cornerPanel(sx, sz);
-    panel.applyMatrix4(KAABA_MATRIX);
-    batch.add(panel, 'kardashiyya', { uv: 'keep', castShadow: false });
-  }
 
   // The Black Stone in its silver frame, set into the eastern corner.
   const blackStone = blackStoneParts();
@@ -294,16 +289,38 @@ export function buildKaaba(batch: StaticBatcher): void {
   batch.add(blackStone.frame, 'silver', { uv: 'keep', castShadow: false });
   batch.add(blackStone.stone, 'blackStone', { uv: 'keep', castShadow: false });
 
-  // Mizab al-Rahmah: the gold spout on the roof edge over Hijr Ismail (local +X).
-  const mizab = new Matrix4()
-    .makeRotationZ(-0.12)
-    .setPosition(KAABA_HALF_W + 0.55, height - 0.3, 0);
-  batch.add(local(new BoxGeometry(1.8, 0.22, 0.34), mizab), 'gold', { uv: 'keep' });
+  // Mizab al-Rahmah: the gold spout at the roof's edge over Hijr Ismail (local +X).
+  batch.add(local(mizab(), new Matrix4().makeRotationZ(-0.1).setPosition(KAABA_HALF_W - 0.05, height - 0.34, 0)), 'gold', { uv: 'keep' });
 
   // Hijr Ismail's semicircular marble wall.
   batch.add(local(hijrWall(), new Matrix4(), marbleSize), 'marbleWhite', { uv: 'keep' });
 
+  // The three gilded lanterns that stand on it: at its two ends and in its middle.
+  const wall = hijrCenterline(24);
+  for (const p of [wall[1], wall[12], wall[wall.length - 2]]) hijrLantern(batch, p.x, p.z);
+
   buildMaqam(batch);
+}
+
+/** A lantern on the Hijr's wall: green glass in a gilded cage under a small dome, on a foot (as photographed). */
+function hijrLantern(batch: StaticBatcher, x: number, z: number): void {
+  const at = (y: number) => KAABA_MATRIX.clone().multiply(new Matrix4().makeTranslation(x, HIJR.height + y, z));
+  const add = (geometry: BufferGeometry, y: number, key: 'gold' | 'granite' | 'nightLamp') => batch.add(geometry, key, { matrix: at(y), uv: 'keep' });
+  add(new CylinderGeometry(0.12, 0.24, 0.22, 8), 0.11, 'gold');
+  add(new CylinderGeometry(0.06, 0.06, 0.2, 8), 0.3, 'gold');
+  add(new CylinderGeometry(0.27, 0.1, 0.16, 8), 0.46, 'gold');
+  add(new CylinderGeometry(0.22, 0.22, 0.62, 8), 0.85, 'granite');
+  for (let k = 0; k < 8; k++) {
+    const a = ((k + 0.5) / 8) * Math.PI * 2;
+    const post = new BoxGeometry(0.035, 0.66, 0.035);
+    post.translate(Math.cos(a) * 0.235, 0, Math.sin(a) * 0.235);
+    add(post, 0.85, 'gold');
+  }
+  add(new CylinderGeometry(0.255, 0.255, 0.04, 8), 0.72, 'gold');
+  add(new CylinderGeometry(0.255, 0.255, 0.04, 8), 0.98, 'gold');
+  add(new CylinderGeometry(0.3, 0.3, 0.07, 8), 1.19, 'gold');
+  add(new SphereGeometry(0.22, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), 1.22, 'gold');
+  add(new CylinderGeometry(0.012, 0.03, 0.24, 6), 1.54, 'gold');
 }
 
 // ---- the Black Stone ---------------------------------------------------------------------------

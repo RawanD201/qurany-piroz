@@ -105,14 +105,14 @@ export const PLACES: readonly PlaceContent[] = [
         en: 'The kiswah is the black silk cloth that covers the Kaaba. Inscriptions, including the Shahada, are woven into the silk itself, black on black. Verses of the Quran are embroidered on it in gold and silver thread, including a broad band that runs around the Kaaba about two-thirds of the way up.',
       },
       {
-        en: 'The band is made of four embroidered pieces on each side. Below it, square panels with circular medallions mark the four corners, and the most elaborately decorated part, a curtain called the sitara, hangs over the door.',
+        en: 'The band is made of four embroidered pieces on each side. Under it hangs a second row: panels with verses, lantern shapes, and at each corner a square with Surat al-Ikhlas. Five pieces reading “Allahu akbar” run down the corner of the Black Stone, and the most elaborately decorated part, a curtain called the sitara, hangs over the door.',
       },
       { en: 'A new kiswah is made and placed on the Kaaba each year.' },
     ],
     modelNote: {
-      en: 'The cloth, the door curtain and the band are shown with photographs of real kiswah: the woven calligraphy from a photograph of a kiswah fragment in a museum, the curtain from a 2016 photograph, and the band from photographs of two historical band panels (Khalili Collection) and the modern dedication panel. Because only three band panels are available, they repeat, and the verses do not appear in their true order. The corner panels are represented by abstract designs.',
+      en: 'The words of the band and of the row beneath it, their order and their places follow photographs of the real kiswah. The lettering itself is set by computer, so its composition differs from the calligrapher’s, and the sizes are estimated from photographs. The dedication panel and the door curtain are shown with photographs from 2016, and the calligraphy woven into the silk with a photograph of a kiswah fragment in a museum.',
     },
-    sources: ['britannica-kiswah', 'wikipedia-kiswah', 'britannica-kaaba'],
+    sources: ['britannica-kiswah', 'wikipedia-kiswah', 'wikipedia-ar-kiswah', 'okaz-kiswah', 'britannica-kaaba'],
   },
   {
     id: 'kaabaDoor',
@@ -367,7 +367,7 @@ export const PLACES: readonly PlaceContent[] = [
         en: 'King Fahd Gate (Gate 79) is one of the principal gates of Masjid al-Haram. It leads into the wing added in the second Saudi expansion, under King Fahd, on the western side of the mosque. The gate has three portals and is flanked by two minarets.',
       },
     ],
-    modelNote: { en: 'Its position is as mapped in OpenStreetMap; it is shown as a single arch and its architecture is simplified.' },
+    modelNote: { en: 'Its position is as mapped in OpenStreetMap; its architecture is simplified.' },
     sources: ['wikipedia-haram', 'madain-gates', 'osm-haram'],
   },
   {
@@ -410,7 +410,7 @@ export const PLACES: readonly PlaceContent[] = [
       },
     ],
     modelNote: {
-      en: 'Its position is as mapped in OpenStreetMap. The King Abdullah expansion is shown from outside only, and the gate as a single closed arch; its architecture is simplified.',
+      en: 'Its position is as mapped in OpenStreetMap. The King Abdullah expansion is shown from outside only, with this gate closed; its architecture is simplified.',
     },
     sources: ['madain-gates', 'osm-haram'],
   },

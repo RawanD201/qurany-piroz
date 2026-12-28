@@ -44,7 +44,7 @@ import {
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { DOOR_LEAVES, KAABA_INTERIOR, KAABA_PLAQUES, TAWBAH_LOCAL, doorLeaves } from '../data/kaaba-interior';
 import { KAABA } from '../data/layout';
-import { normalCanvas } from './textures';
+import { normalCanvas } from './canvas';
 
 const { floorY, ceilingY, halfW, halfD, marbleTop, pillars, pillarBase, cupboard, stair, lampRodY, bands } = KAABA_INTERIOR;
 

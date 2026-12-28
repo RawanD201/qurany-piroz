@@ -59,15 +59,13 @@ export const KAABA = {
   /** The embroidered door curtain (sitara), about 7.75 m × 3.5 m: shown from just below the
    *  door up to the band (proportioned to match the photograph used for it). */
   sitara: { width: 3.5, bottom: 1.75 },
-  /** The embroidered square panels below the band at each corner (kardashiyyat). Size
-   *  approximate. */
-  cornerPanel: { size: 1.15, gapBelowBand: 0.12 },
   /** The door, measured along the north-east wall from the wall's centre (local X). */
   door: { centerX: -3.6, bottom: 2.2, width: 1.9, height: 3.1 },
   /** Height of the Black Stone's centre above the floor. */
   blackStoneHeight: 1.5,
-  /** The marble base (shadharwan) — simplified to a low plinth. */
-  base: { height: 0.25, overhang: 0.35 },
+  /** The marble skirting round its foot (shadharwan): its height at the wall, how far it reaches out,
+   *  the height of its outer edge, and of the flat step that replaces it on the Hijr's side. */
+  base: { height: 0.27, overhang: 0.35, lip: 0.06, step: 0.11 },
   /**
    * One repeat of the calligraphy woven into the black silk: two chevrons span the 98 cm width
    * of a kiswah panel, so one is 49 cm wide; the repeat is 77 cm tall.
@@ -147,17 +145,30 @@ export const HALL = {
 
 /**
  * The Mas'a: the gallery from Safa to Marwah, along the east side of the mosque (outline and
- * the two hills' positions in plan-data.ts). Interior heights are simplified.
+ * the two hills' positions in plan-data.ts). Published: the way between the hills is 375–394.5 m,
+ * the building about 40 m wide on four floors, the ground floor 11.75 m high (Saudipedia; slaati).
+ * As photographed: square marble piers in rows, each half of the way one direction, under deep
+ * beams and coffers.
  */
 export const MASA = {
-  ceiling: 13,
+  ceiling: 10.9,
+  /** Underside of the beams between the coffers. */
+  beam: 9.5,
   /** Roof height (the domes over Safa and Marwah sit on the roof). */
   height: 28,
-  columnSpacing: 8,
+  /** A row of piers and a beam across the way every `bay` metres, from `firstBay` metres after Safa. */
+  bay: 8,
+  firstBay: 26,
+  /** The square piers, and how far from the middle row the rows along the sides stand. */
+  pier: 1.3,
+  halfWidth: 21.6,
+  /** The bell lamps between the beams, and the green tubes along the way: this far apart across it. */
+  lampSpacing: 5.4,
+  greenSpacing: 4,
   /** The green-lit section, as fractions of the way from Safa to Marwah (approximate). */
   greenFrom: 0.33,
   greenTo: 0.47,
-  /** Radius of the domed spaces over Safa and Marwah. */
+  /** Radius of the round opening over Safa, and of the domes on the roof. */
   domeRadius: 11,
 } as const;
 
@@ -221,8 +232,8 @@ const NAMED_GATES: { id: GateId; match: (g: { ref: string; name: string }) => bo
   { id: 'kingFahdGate', match: (g) => g.ref === '79', width: 14, height: 15 },
   { id: 'babAlUmrah', match: (g) => g.ref === '40', width: 12, height: 13 },
   { id: 'babAlFath', match: (g) => /Fat/.test(g.name), width: 12, height: 13 },
-  { id: 'babAlSalam', match: (g) => /Salam/.test(g.name), width: 9, height: 11 },
-  { id: 'kingAbdullahGate', match: (g) => /King Abdullah Gate/.test(g.name), width: 14, height: 16 },
+  { id: 'babAlSalam', match: (g) => /Salam/.test(g.name), width: 9, height: 9.4 },
+  { id: 'kingAbdullahGate', match: (g) => /King Abdullah Gate/.test(g.name), width: 25, height: 25 },
 ];
 
 /**

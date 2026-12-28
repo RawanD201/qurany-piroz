@@ -1,6 +1,6 @@
 // Route markings drawn on the floor for the Hajj and Umrah guide: the tawaf circuit around the
 // Kaaba (with its direction and its starting line in line with the Black Stone) and the sa'i
-// route between Safa and Marwah. They are guide markings for learning, not part of the
+// route between Safa and Marwah, there on one side of the middle piers and back on the other. They are guide markings for learning, not part of the
 // building, and are shown only while a guide step that uses them is open.
 
 import {
@@ -64,10 +64,20 @@ export const SAI_LAPS = 7;
 /** Pace between the green lights, as a multiple of walking speed (men hasten there). */
 export const SAI_HASTEN_PACE = 1.75;
 
-/** The waypoints of the full sa'i after starting at Safa: Marwah, Safa, … Marwah. */
+/** How far to the right of the middle row of piers the way runs, metres: each direction keeps to its own half. */
+export const SAI_SIDE = 2.6;
+/** Waypoints of one lap: onto its own side of the Mas'a, along it, and to the hill. */
+export const SAI_LAP_POINTS = 3;
+
+/** The waypoints of the full sa'i after starting at Safa: to Marwah, back to Safa, … ending at Marwah. */
 export function saiLaps(): Vec2[] {
   const { start, end } = saiPath();
-  return Array.from({ length: SAI_LAPS }, (_, i) => (i % 2 === 0 ? end : start));
+  const { length } = masaAxis();
+  return Array.from({ length: SAI_LAPS }, (_, i) => {
+    const out = i % 2 === 0;
+    const at = (metres: number) => masaPoint((out ? metres : length - metres) / length, out ? SAI_SIDE : -SAI_SIDE);
+    return [at(20), at(length - 20), out ? end : start];
+  }).flat();
 }
 
 /** The sa'i's pace at a position: hastening between the green lights, walking elsewhere. */
@@ -148,14 +158,16 @@ export class GuideOverlays {
       mesh.position.set(at.x, FLOOR_Y + lift, at.z);
       this.sai.add(mesh);
     };
-    strip(0.5, length, { x: (start.x + end.x) / 2, z: (start.z + end.z) / 2 }, gold, 0);
-    strip(0.9, (MASA.greenTo - MASA.greenFrom) * axis.length, masaPoint((MASA.greenFrom + MASA.greenTo) / 2), green, 0.004);
+    for (const side of [SAI_SIDE, -SAI_SIDE]) {
+      strip(0.4, length - 14, masaPoint(0.5, side), gold, 0);
+      strip(0.8, (MASA.greenTo - MASA.greenFrom) * axis.length, masaPoint((MASA.greenFrom + MASA.greenTo) / 2, side), green, 0.004);
+    }
     // Arrows both ways, as the sa'i goes back and forth: towards Marwah on one side of the
-    // line, back towards Safa on the other.
+    // piers, back towards Safa on the other.
     for (let s = 6; s < length - 4; s += 12) {
       for (const [side, turn, offset] of [
-        [-0.9, 0, 0],
-        [0.9, Math.PI, 6],
+        [SAI_SIDE + 0.9, 0, 0],
+        [-SAI_SIDE - 0.9, Math.PI, 6],
       ] as const) {
         const along = s + offset;
         if (along > length - 4) continue;

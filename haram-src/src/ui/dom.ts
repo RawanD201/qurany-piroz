@@ -72,7 +72,12 @@ export type IconName =
   | 'down'
   | 'back'
   | 'stairs'
-  | 'door';
+  | 'door'
+  | 'pause'
+  | 'skip'
+  | 'check'
+  | 'person'
+  | 'personVeiled';
 
 const ICON_PATHS: Record<IconName, string[]> = {
   places: ['M4 6h16', 'M4 12h16', 'M4 18h10'],
@@ -98,6 +103,12 @@ const ICON_PATHS: Record<IconName, string[]> = {
   book: ['M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z', 'M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5', 'M8 7h8'],
   stairs: ['M3 20h5v-5h5v-5h5V5h3'],
   door: ['M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17', 'M3 21h18', 'M12 3v18', 'M9.5 12h.01', 'M14.5 12h.01'],
+  pause: ['M9 5v14', 'M15 5v14'],
+  // Mirrored for right-to-left languages, like "back".
+  skip: ['M5 5l9 7-9 7z', 'M18.5 5v14'],
+  check: ['M4.5 12.5l5 5 10-11'],
+  person: ['M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4.5 21a7.5 7.5 0 0 1 15 0'],
+  personVeiled: ['M12 2.5a5.2 5.2 0 0 0-5.2 5.2c0 3-1.6 5.2-2.8 6.3h16c-1.2-1.1-2.8-3.3-2.8-6.3A5.2 5.2 0 0 0 12 2.5z', 'M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M5 21a7 7 0 0 1 14 0'],
 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -107,7 +118,7 @@ export function icon(name: IconName): SVGSVGElement {
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
-  svg.setAttribute('class', 'icon');
+  svg.setAttribute('class', `icon icon--${name}`);
   for (const d of ICON_PATHS[name]) {
     const path = document.createElementNS(SVG_NS, 'path');
     path.setAttribute('d', d);

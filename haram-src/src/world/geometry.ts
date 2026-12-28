@@ -8,11 +8,14 @@
 import {
   BufferAttribute,
   BufferGeometry,
+  Color,
   ExtrudeGeometry,
   Float32BufferAttribute,
   Matrix4,
   Mesh,
+  Path,
   Shape,
+  ShapeGeometry,
   Vector2,
   Vector3,
   type Material,
@@ -21,7 +24,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { Vec2 } from '../data/layout';
 import { MATERIAL_UV, type MaterialKey, type MaterialLibrary } from './materials';
 
-const CHUNK_SIZE = 110;
+export const CHUNK_SIZE = 110;
 
 // ---- normalising and UVs -------------------------------------------------------------------
 
@@ -116,6 +119,44 @@ export function extrudeAlong(
   const flipped = across.x * side.x + across.z * side.z < 0;
   if (flipped) matrix.premultiply(_m.makeTranslation(side.x * thickness, 0, side.z * thickness));
   geometry.applyMatrix4(matrix);
+  return geometry;
+}
+
+// ---- outlines of the plan, laid flat ------------------------------------------------------------
+
+// Outlines are drawn in (x, -z): turning the result upright (rotateX(-90°)) maps them back
+// onto (x, z) in the world.
+const toPlan = (points: Vec2[]) => points.map((p) => new Vector2(p.x, -p.z));
+
+function planShape(outline: Vec2[], holes: Vec2[][]): Shape {
+  const shape = new Shape(toPlan(outline));
+  for (const hole of holes) shape.holes.push(new Path(toPlan(hole)));
+  return shape;
+}
+
+/** A flat slab between y and y + thickness from an outline drawn in (x, z), with holes. */
+export function slab(outline: Vec2[], holes: Vec2[][], y: number, thickness: number): BufferGeometry {
+  const geometry = new ExtrudeGeometry(planShape(outline, holes), { depth: thickness, bevelEnabled: false, curveSegments: 24 });
+  geometry.rotateX(-Math.PI / 2);
+  geometry.translate(0, y, 0);
+  return geometry;
+}
+
+export function flat(outline: Vec2[], holes: Vec2[][], y: number): BufferGeometry {
+  const geometry = new ShapeGeometry(planShape(outline, holes), 24);
+  geometry.rotateX(-Math.PI / 2);
+  geometry.translate(0, y, 0);
+  return geometry;
+}
+
+/** The same outline facing down, for ceilings: drawn in (x, z) and turned the other way. */
+export function flatCeiling(outline: Vec2[], holes: Vec2[][], y: number): BufferGeometry {
+  const toCeiling = (points: Vec2[]) => points.map((p) => new Vector2(p.x, p.z));
+  const shape = new Shape(toCeiling(outline));
+  for (const hole of holes) shape.holes.push(new Path(toCeiling(hole)));
+  const geometry = new ShapeGeometry(shape, 24);
+  geometry.rotateX(Math.PI / 2);
+  geometry.translate(0, y, 0);
   return geometry;
 }
 
@@ -218,13 +259,24 @@ export interface BatchOptions {
   uv?: 'box' | 'keep';
   castShadow?: boolean;
   receiveShadow?: boolean;
+  /** One plain colour, kept in the vertices (for materials that take their colour from there). */
+  tint?: string;
 }
 
 interface Bucket {
   material: MaterialKey;
   castShadow: boolean;
   receiveShadow: boolean;
+  /** Its patch of the map. */
+  cell: string;
   geometries: BufferGeometry[];
+}
+
+function paintAll(geometry: BufferGeometry, color: string): void {
+  const { r, g, b } = new Color(color);
+  const colors = new Float32Array(geometry.getAttribute('position').count * 3);
+  for (let i = 0; i < colors.length; i += 3) colors.set([r, g, b], i);
+  geometry.setAttribute('color', new BufferAttribute(colors, 3));
 }
 
 export class StaticBatcher {
@@ -233,6 +285,7 @@ export class StaticBatcher {
 
   add(geometry: BufferGeometry, material: MaterialKey, options: BatchOptions = {}): void {
     const g = normalizeGeometry(geometry);
+    if (options.tint) paintAll(g, options.tint);
     if (options.matrix) g.applyMatrix4(options.matrix);
     if ((options.uv ?? 'box') === 'box') {
       const uv = MATERIAL_UV[material];
@@ -247,7 +300,7 @@ export class StaticBatcher {
     const key = `${material}|${castShadow ? 1 : 0}${receiveShadow ? 1 : 0}|${cx},${cz}`;
     let bucket = this.buckets.get(key);
     if (!bucket) {
-      bucket = { material, castShadow, receiveShadow, geometries: [] };
+      bucket = { material, castShadow, receiveShadow, cell: `${cx},${cz}`, geometries: [] };
       this.buckets.set(key, bucket);
     }
     bucket.geometries.push(g);
@@ -267,9 +320,69 @@ export class StaticBatcher {
       mesh.matrixAutoUpdate = false;
       mesh.updateMatrix();
       mesh.userData.materialKey = bucket.material;
+      mesh.userData.cell = bucket.cell;
       meshes.push(mesh);
     }
     this.buckets.clear();
     return meshes;
+  }
+}
+
+/** A crescent of radius `radius`, its horns up, thick in the middle and pointed at the ends. */
+export function crescent(radius: number, depth: number): BufferGeometry {
+  const lift = radius * 0.3;
+  const inner = radius * 0.8;
+  const y = (radius * radius - inner * inner + lift * lift) / (2 * lift);
+  const x = Math.sqrt(radius * radius - y * y);
+  const shape = new Shape();
+  shape.absarc(0, 0, radius, Math.atan2(y, x), Math.atan2(y, -x), true);
+  shape.absarc(0, lift, inner, Math.atan2(y - lift, -x), Math.atan2(y - lift, x) , false);
+  const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 28 });
+  geometry.translate(0, 0, -depth / 2);
+  return geometry;
+}
+
+// ---- painted pieces -------------------------------------------------------------------------------
+
+/**
+ * Small things in many plain colours (furniture, signs, coolers, palm trees) as one mesh: each piece
+ * keeps its colour in its vertices, so a hundred of them cost one draw call.
+ */
+export class PaintBatch {
+  private readonly pieces: BufferGeometry[] = [];
+  private readonly tint = new Color();
+
+  /** `shade` darkens towards the piece's lowest point (1 = not at all), grounding it a little. */
+  add(geometry: BufferGeometry, color: string, matrix?: Matrix4, shade = 0.82): void {
+    const g = normalizeGeometry(geometry);
+    g.deleteAttribute('uv');
+    g.computeBoundingBox();
+    const box = g.boundingBox;
+    const position = g.getAttribute('position');
+    const colors = new Float32Array(position.count * 3);
+    this.tint.set(color);
+    const low = box?.min.y ?? 0;
+    const height = Math.max(1e-6, (box?.max.y ?? 1) - low);
+    for (let i = 0; i < position.count; i++) {
+      const k = shade + (1 - shade) * Math.min(1, ((position.getY(i) - low) / height) * 1.6);
+      colors.set([this.tint.r * k, this.tint.g * k, this.tint.b * k], i * 3);
+    }
+    g.setAttribute('color', new BufferAttribute(colors, 3));
+    if (matrix) g.applyMatrix4(matrix);
+    this.pieces.push(g);
+  }
+
+  get empty(): boolean {
+    return this.pieces.length === 0;
+  }
+
+  /** Merges the pieces into one geometry. The batch is empty afterwards. */
+  build(): BufferGeometry {
+    const merged = mergeGeometries(this.pieces, false);
+    for (const g of this.pieces) g.dispose();
+    this.pieces.length = 0;
+    if (!merged) throw new Error('Nothing painted');
+    merged.computeBoundingSphere();
+    return merged;
   }
 }

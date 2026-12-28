@@ -179,10 +179,8 @@ const STRINGS = {
   },
   'credits.sitara': { en: 'Door curtain: “Kiswah of the Golden Door of Kaaba – 2016”, Abdullah Shakoor — CC0 (public domain)' },
   'credits.dedication': { en: 'Band dedication panel: “Kiswah, Kaaba – 7 May 2016”, Abdullah Shakoor — CC0 (public domain)' },
-  'credits.khalili0039': { en: 'Band panel: Khalili Collection TXT 0039a, © Khalili Collections — CC BY-SA 3.0 IGO' },
   'credits.licence': { en: 'licence' },
   'credits.osm': { en: 'Plan of the mosque and the buildings around it: map data © OpenStreetMap contributors — ODbL' },
-  'credits.khalili0251': { en: 'Band panel: Khalili Collection TXT 0251, © Khalili Collections — CC BY-SA 3.0 IGO' },
   'help.controls': { en: 'Controls' },
   'help.textVersion': { en: 'Read about every place without 3D' },
 
@@ -217,6 +215,12 @@ const STRINGS = {
   'error.softwareRendering': {
     en: 'Your device is drawing 3D graphics without hardware acceleration, so the explorer is running at low quality.',
   },
+
+  // The hadith collections, as cited in the texts (sources.ts adds the number).
+  'collection.bukhari': { en: 'Sahih al-Bukhari' },
+  'collection.muslim': { en: 'Sahih Muslim' },
+  'collection.abudawud': { en: 'Sunan Abi Dawud' },
+  'collection.tirmidhi': { en: 'Jami’ at-Tirmidhi' },
 
   'text.heading': { en: 'Places in Masjid al-Haram' },
   'text.intro': {

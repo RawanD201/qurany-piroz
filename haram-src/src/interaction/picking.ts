@@ -16,6 +16,7 @@ export class Picker {
   private readonly ndc = new Vector2();
 
   private readonly surfaces: Mesh[];
+  private scene: { walkables: Mesh[]; occluders: Mesh[]; surfaces: Mesh[] } | null = null;
 
   constructor(
     private readonly camera: Camera,
@@ -24,6 +25,11 @@ export class Picker {
     private readonly walkables: Mesh[] = []
   ) {
     this.surfaces = [...occluders, ...walkables];
+  }
+
+  /** Picks on another scene's surfaces (the miqat's) instead of the Haram's, or on the Haram's again. */
+  useScene(scene: { walkables: Mesh[]; occluders: Mesh[] } | null): void {
+    this.scene = scene ? { ...scene, surfaces: [...scene.occluders, ...scene.walkables] } : null;
   }
 
   /** Adds surfaces built later (the Kaaba's interior): floors to walk on, or solid. */
@@ -40,8 +46,8 @@ export class Picker {
     if (!this.setRay(clientX, clientY, canvas)) return null;
     this.raycaster.near = 0;
     this.raycaster.far = MAX_WALK_DISTANCE;
-    const hit = this.raycaster.intersectObjects(this.surfaces, false)[0];
-    if (!hit || !this.walkables.includes(hit.object as Mesh)) return null;
+    const hit = this.raycaster.intersectObjects(this.scene?.surfaces ?? this.surfaces, false)[0];
+    if (!hit || !(this.scene?.walkables ?? this.walkables).includes(hit.object as Mesh)) return null;
     // Floors only: never the side of a step or kerb.
     if (!hit.face || hit.face.normal.y < 0.7) return null;
     return { x: hit.point.x, z: hit.point.z };
@@ -57,7 +63,7 @@ export class Picker {
 
   /** The place under a point on the canvas, or null. */
   pick(clientX: number, clientY: number, canvas: HTMLElement): PlaceId | null {
-    if (!this.setRay(clientX, clientY, canvas)) return null;
+    if (this.scene || !this.setRay(clientX, clientY, canvas)) return null;
     this.raycaster.near = 0;
     this.raycaster.far = MAX_PICK_DISTANCE;
     const hits = this.raycaster.intersectObjects(this.pickables.children, false);
@@ -90,6 +96,6 @@ export class Picker {
     if (this.raycaster.ray.direction.angleTo(sun.direction) > sun.angularRadius * 1.1) return false;
     this.raycaster.near = 0;
     this.raycaster.far = sun.distance;
-    return this.raycaster.intersectObjects(this.surfaces, false).length === 0;
+    return this.raycaster.intersectObjects(this.scene?.surfaces ?? this.surfaces, false).length === 0;
   }
 }

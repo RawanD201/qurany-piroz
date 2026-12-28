@@ -5,7 +5,7 @@
 // always the same thing. Pure functions with no three.js dependency, so the tests can use them.
 // Results are computed once and cached: the plan never changes while the explorer runs.
 
-import { BUILDING_HEIGHT, EXPANSIONS, GATES, HALL, MASA, PORTICO, type GateSpec, type Vec2 } from './layout';
+import { BUILDING_HEIGHT, EXPANSIONS, GATES, HALL, MASA, PORTICO, masaAxis, masaPoint, type GateSpec, type Vec2 } from './layout';
 import {
   ABDULLAH_OUTLINE,
   MAIN_INNER,
@@ -49,7 +49,8 @@ export const MINARET_BASE_HALF = 3.6;
 /** Columns and walls keep this far from a gate's opening. */
 const GATE_CLEARANCE = 6;
 
-function once<T>(compute: () => T): () => T {
+/** A value worked out the first time it is asked for, and kept. */
+export function once<T>(compute: () => T): () => T {
   let value: T | undefined;
   return () => (value ??= compute());
 }
@@ -279,17 +280,82 @@ export const masaSharedEdges = once((): Edge[] =>
   edgesOf(MASA_OUTLINE, true, (x, z) => pointInPolygon(x, z, MASA_OUTLINE)).filter((e) => shared(e, MAIN_OUTER))
 );
 
-/** The open colonnade along those shared edges. */
+/** A point of the plan in the Mas'a's own terms: metres from Safa along the way, and to the right of it. */
+export function toMasa(p: Vec2): { along: number; side: number } {
+  const { start, dir } = masaAxis();
+  const dx = p.x - start.x;
+  const dz = p.z - start.z;
+  return { along: dx * dir.x + dz * dir.z, side: -dx * dir.z + dz * dir.x };
+}
+
+/** Where the Mas'a's rows of piers and beams cross the way, metres from Safa. */
+export const masaBays = once((): number[] => {
+  const { length } = masaAxis();
+  const bays: number[] = [];
+  for (let u: number = MASA.firstBay; u <= length - MASA.firstBay + 0.01; u += MASA.bay) bays.push(u);
+  return bays;
+});
+
+/** The open row of piers where the halls meet the Mas'a: in step with its beams along the straight part. */
 export const masaColumns = once((): Vec2[] => {
   const columns: Vec2[] = [];
+  const { length } = masaAxis();
   for (const edge of masaSharedEdges()) {
-    const count = Math.floor((edge.length - 4) / MASA.columnSpacing);
-    for (let k = 0; k <= count; k++) {
-      const u = 2 + k * MASA.columnSpacing + (edge.length - 4 - count * MASA.columnSpacing) / 2;
-      columns.push({ x: edge.a.x + edge.dir.x * u, z: edge.a.z + edge.dir.z * u });
+    if (edge.length > 60) {
+      const a = toMasa(edge.a).along;
+      const b = toMasa(edge.b).along;
+      for (const bay of masaBays()) {
+        const t = (bay - a) / (b - a);
+        if (t * edge.length < 1.5 || (1 - t) * edge.length < 1.5) continue;
+        columns.push({ x: edge.a.x + (edge.b.x - edge.a.x) * t, z: edge.a.z + (edge.b.z - edge.a.z) * t });
+      }
+      continue;
+    }
+    const count = Math.max(1, Math.round(edge.length / 7));
+    for (let k = 0; k < count; k++) {
+      const u = ((k + 0.5) / count) * edge.length;
+      const p = { x: edge.a.x + edge.dir.x * u, z: edge.a.z + edge.dir.z * u };
+      if (toMasa(p).along < length) columns.push(p);
     }
   }
   return columns;
+});
+
+export interface MasaPier extends Vec2 {
+  along: number;
+  row: 'middle' | 'right' | 'left';
+}
+
+/** The square piers standing free in the Mas'a: a row down the middle, and one along each side where
+ *  the building goes on beyond it (elsewhere the side rows are part of the walls or masaColumns). */
+export const masaPiers = once((): MasaPier[] => {
+  const piers: MasaPier[] = [];
+  const { length } = masaAxis();
+  for (const along of masaBays()) {
+    for (const [row, side] of [
+      ['middle', 0],
+      ['right', MASA.halfWidth],
+      ['left', -MASA.halfWidth],
+    ] as const) {
+      const p = masaPoint(along / length, side);
+      if (row !== 'middle' && (!pointInPolygon(p.x, p.z, MASA_OUTLINE) || distanceToOutline(p.x, p.z, MASA_OUTLINE) < 2.2)) continue;
+      piers.push({ ...p, along, row });
+    }
+  }
+  return piers;
+});
+
+export interface MasaRail {
+  a: Vec2;
+  b: Vec2;
+}
+
+/** The balustrades between the piers of the middle row, with a way through every fifth bay. */
+export const masaRails = once((): MasaRail[] => {
+  const middle = masaPiers().filter((p) => p.row === 'middle');
+  const rails: MasaRail[] = [];
+  for (let k = 0; k + 1 < middle.length; k++) if (k % 5 !== 2) rails.push({ a: middle[k], b: middle[k + 1] });
+  return rails;
 });
 
 export interface GateFrame {
@@ -303,6 +369,39 @@ export interface GateFrame {
   /** False for the expansions' gates, shown as closed portals. */
   open: boolean;
 }
+
+/** How a gate's portal is divided: the great ones into three arches on slim columns. */
+export interface Portal {
+  /** Width of each arch, and their middles along the wall from the gate's. */
+  span: number;
+  arches: number[];
+  /** Where the slim columns between them stand. */
+  columns: number[];
+  /** Height of the arches' points, and of the whole portal; its width. */
+  archTop: number;
+  top: number;
+  width: number;
+}
+
+export const PORTAL_COLUMN = 0.9;
+
+export function portalOf({ gate, building }: Pick<GateFrame, 'gate' | 'building'>): Portal {
+  const great = gate.id !== null;
+  const count = great && gate.width >= 11 ? 3 : 1;
+  const span = (gate.width - PORTAL_COLUMN * (count - 1)) / count;
+  const arches = Array.from({ length: count }, (_, k) => (k - (count - 1) / 2) * (span + PORTAL_COLUMN));
+  const wall = buildingHeight(building);
+  return {
+    span,
+    arches,
+    columns: arches.slice(1).map((c) => c - (span + PORTAL_COLUMN) / 2),
+    archTop: count > 1 ? gate.height - 1.4 : gate.height,
+    top: Math.min(wall + (great ? 4 : 0.5), gate.height + (great ? 11 : 3)),
+    width: gate.width + (great ? 6 : 2.4),
+  };
+}
+
+export const buildingHeight = (building: BuildingId): number => (building === 'masa' ? MASA.height : building === 'abdullah' ? EXPANSIONS.abdullahHeight : BUILDING_HEIGHT);
 
 /** Each gate placed on the nearest outer wall, its opening kept within that wall. */
 export const gateFrames = once((): GateFrame[] => {
