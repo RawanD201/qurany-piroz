@@ -267,6 +267,8 @@ English, Arabic, Turkish, Persian, Urdu, Modern and Classical Syriac (`syr`, `sy
 German, French, Spanish, Swedish, Russian, Hindi, Bengali, Malay, Simplified Chinese and
 Japanese (`src/i18n/locale.ts`, with each language's writing direction, `lang` tag and digits).
 
+**Kurdish style.** No mark (، ؛ : . — …) before the conjunction «و», and «تەنیا», not «تەنها»; a test checks both.
+
 **Choosing the language.** `?lang=<code>`, then the language the visitor picked anywhere on
 qurany-piroz.com (`localStorage` key `qp-lang`, shared with the main pages' `i18n.js`), then
 the browser's languages, then English. Settings has a language list; choosing one remembers it

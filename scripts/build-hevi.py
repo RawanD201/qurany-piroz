@@ -60,6 +60,41 @@ def href(root):
     return '/hevi/' + urllib.parse.quote(unicodedata.normalize('NFC', root)) + '/'
 
 
+# ---------------------------------------------------------------- no mark before «و»
+
+# The site's Kurdish has no mark before the conjunction «و»: a comma there goes, and after a mark that must stay
+# (؛ … ؟ !) the sentence goes on with «هەروەها». The books may still have some, so the pages and the search
+# data are put right here. Arabic quotations keep theirs. These read better in words of their own:
+WAW = [
+    ('بە دەستبردنە بۆی … و جاری وایە بە زاڵبوونە', 'بە دەستبردنە بۆی … جاری وایشە بە زاڵبوونە'),
+    ('بە واتای توانا بەکار دێت … و جارێکیش', 'بە واتای توانا بەکار دێت … جارێکیش'),
+    ('بکەن: دەججال و ... و ', 'بکەن: دەججال … هەروەها '),
+    ('گوتی: تۆ گەمژەیت! و جێی هێشتم', 'گوتی: تۆ گەمژەیت! پاشان جێی هێشتم'),
+    ('بۆ یووسف! و چاوەکانی لە خەفەتدا', 'بۆ یووسف! چاوەکانیشی لە خەفەتدا'),
+    ('تا زۆر بە پاکت ڕابگرین ۝ و زۆر', 'تا زۆر بە پاکت ڕابگرین و زۆر'),
+    ('بێزاری؛ و بە واتای کەمیش دێت', 'بێزاری؛ بە واتای کەمیش دێت'),
+    ('«فصاعدًا»: و زیاتر', '«فصاعدًا»: بەرەو زیاتر'),
+    ('واتە «کە دەیخۆنەوە»؟ و دواتر باسی', 'واتە «کە دەیخۆنەوە»؟ دواتریش باسی'),
+]
+WAW_MARK = re.compile(r'([،؛…؟!])((?:\s*<sup\b(?:(?!</sup>).)*</sup>)*)(\s+)و(?=\s)')
+KURDISH = re.compile('[ڕڵۆێەڤ]')
+
+
+def waw(s):
+    for old, new in WAW:
+        s = s.replace(old, new)
+
+    def one(m):
+        before = re.sub(r'<[^>]*>', '', s[max(0, m.start() - 300):m.start()])[-22:]
+        after = re.sub(r'<[^>]*>', '', s[m.end():m.end() + 300])[:18]
+        after = re.sub(r'^([^«»]*)».*', r'\1', after, flags=re.S)  # up to the end of the quotation it is in
+        if not KURDISH.search(before + after):  # an Arabic quotation
+            return m.group(0)
+        mark, note, space = m.group(1), m.group(2), m.group(3)
+        return f'{note}{space}و' if mark == '،' else f'{mark}{note}{space}هەروەها'
+    return WAW_MARK.sub(one, s)
+
+
 # ---------------------------------------------------------------- the search data, from the entries
 
 def plain(s):
@@ -283,6 +318,7 @@ def main():
                 continue
             vol = volumes[vol_i]['vol']
             gloss, quran, heads, text = entry(ep)
+            gloss, heads, text = waw(gloss), [waw(h) for h in heads], waw(text)
             sp = os.path.join(H, 'src', r + '.json')
             src = json.loads(read(sp)) if os.path.exists(sp) else {}
             n = len(rows) + 1
@@ -320,7 +356,7 @@ def main():
         slugs.add(slug)
         page = article(x, parts[x['r']], notes, names, rows[i - 1] if i else None,
                        rows[i + 1] if i + 1 < len(rows) else None, ver)
-        write(os.path.join(OUT, slug, 'index.html'), page)
+        write(os.path.join(OUT, slug, 'index.html'), waw(page))
 
     # Remove what this script wrote before and no longer writes: articles of roots that are gone,
     # and the per-volume copies of the books (v<n>/) that earlier versions published.

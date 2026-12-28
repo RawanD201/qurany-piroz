@@ -34,4 +34,13 @@ describe('translation catalog', () => {
       }
     }
   });
+
+  it('keeps the house style in Kurdish: no mark before «و», and «تەنیا»', () => {
+    for (const locale of ['ckb', 'kmr', 'sdh']) {
+      for (const [key, text] of Object.entries(byLocale.get(locale) ?? {})) {
+        expect(text, `${locale}: ${key}`).not.toMatch(/[،؛:.!?؟,;…–—-]\s*و(?=\s)/);
+        expect(text, `${locale}: ${key}`).not.toMatch(/تەنها/);
+      }
+    }
+  });
 });

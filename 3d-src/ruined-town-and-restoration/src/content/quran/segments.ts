@@ -95,7 +95,7 @@ export const SEGMENTS: readonly SegmentDef[] = [
     id: 'token',
     words: [50, 54],
     english: 'And, that We may make thee a token unto mankind,',
-    hevi: 'و تا بتکەینە نیشانەیەک بۆ خەڵک —',
+    hevi: 'هەروەها تا بتکەینە نیشانەیەک بۆ خەڵک —',
     muyassar: 'وقال له: ولنجعلك آية للناس، أي: دلالة ظاهرة على قدرة الله على البعث بعد الموت،',
   },
   {

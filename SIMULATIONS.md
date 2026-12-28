@@ -37,6 +37,10 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   show the verses alone, because they are told from the Quran only). The sheet opens them with
   `?lang=` set from this page's language: `ckb`, `ar` and `en` as they are, Badini and Hawrami
   as Central Kurdish, and every other language as English.
+- **Kurdish style:** no mark (، ؛ : . — …) before the conjunction «و», and «تەنیا», not «تەنها». A sentence that
+  must go on after a mark goes on with «هەروەها». The verses are the Hevi translation as it
+  stands, but for 2:259, where the translator chose «— هەروەها تا بتکەینە» for «— و تا بتکەینە» (2026-12-28); until
+  the database has it too, `fetch-locale-quran.mjs` brings the old wording back.
 - **The story of Abraham:** `/3d/story-of-abraham/` tells the whole story in 16 chapters, from the
   Quran alone. Abraham is shown with light in place of his face; `IBRAHIM_SHOWN` in the project's
   `src/figures/ibrahim.ts` leaves him out.
