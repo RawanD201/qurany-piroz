@@ -1,4 +1,4 @@
-/* The step-by-step flowcharts of «میرات» and «تەڵاق» (fiqh.css has their look). A chart is written in the
+/* The step-by-step flowcharts of «میرات» and «تەڵاق» (pages.css has their look). A chart is written in the
    page as plain HTML, so it can be read and followed without JavaScript:
 
      <section class="flow" id="idda" data-start="idda-1">
@@ -18,11 +18,12 @@
        </div>
      </section>
 
-   With JavaScript the chart starts at its first step and grows one step at a time, the steps joined by
-   arrows. The answer taken is lit, the others fade but can still be picked, which cuts the chart back to
-   that step. «نەخشەی تەواو» shows every branch at once; a step picked there is opened in the chart. The
-   address keeps the answers (#idda=0.1.2), so a result can be shared; a link to a step's id
-   (#idda-r1) opens the chart on that step. An answer whose link leaves the chart stays a plain link. */
+   With JavaScript the chart asks one question at a time. An answered question folds to a line with the
+   answer taken and, if there is one, the reason under it; pressing the line asks that question again.
+   «نەخشەی تەواو», under the chart, shows every branch at once, and a step picked there is opened; a chart
+   with data-map="off" goes without it. The address keeps the answers (#idda=0.1.2), so a result can be
+   shared; a link to a step's id (#idda-r1) opens the chart on that step. An answer whose link leaves the
+   chart stays a plain link. The title is optional: a chart alone under its section's heading has none. */
 (function () {
   'use strict';
 
@@ -43,31 +44,25 @@
     this.start = root.getAttribute('data-start') || box.querySelector('.flow__node').id;
     this.box = box;
 
-    // The tools beside the title.
-    var head = root.querySelector('.flow__head');
-    if (!head) {
-      head = document.createElement('div');
-      head.className = 'flow__head';
-      root.insertBefore(head, root.firstChild);
-    }
-    var tools = document.createElement('div');
-    tools.className = 'flow__tools';
-    this.restartBtn = this.tool('دەستپێکردنەوە', function () { self.go([]); self.focusLast(); });
-    this.mapBtn = this.tool('نەخشەی تەواو', function () { self.toggleMap(); });
-    this.mapBtn.setAttribute('aria-pressed', 'false');
-    tools.append(this.restartBtn, this.mapBtn);
-    head.appendChild(tools);
+    this.track = document.createElement('ol');
+    this.track.className = 'flow__track';
 
+    // Under the chart, the button that shows every branch.
+    this.foot = document.createElement('div');
+    this.foot.className = 'acts';
     this.map = document.createElement('nav');
     this.map.className = 'flow__map';
     this.map.hidden = true;
     this.map.setAttribute('aria-label', 'هەموو لقەکانی نەخشەکە');
+    this.hasMap = root.getAttribute('data-map') !== 'off';
+    if (this.hasMap) {
+      this.mapBtn = this.tool('نەخشەی تەواو', function () { self.toggleMap(); });
+      this.mapBtn.setAttribute('aria-expanded', 'false');
+      this.foot.append(this.mapBtn);
+    }
 
-    this.track = document.createElement('ol');
-    this.track.className = 'flow__track';
-    this.track.setAttribute('aria-live', 'polite');
-
-    box.after(this.map, this.track);
+    box.after(this.track);
+    if (this.hasMap) this.track.after(this.foot, this.map);
     box.hidden = true;
     root.classList.add('is-live');
 
@@ -80,7 +75,7 @@
   Flow.prototype.tool = function (label, fn) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'flow__tool';
+    b.className = 'act';
     b.textContent = label;
     b.addEventListener('click', fn);
     return b;
@@ -111,10 +106,10 @@
     return ids;
   };
 
-  Flow.prototype.go = function (choices, keepFrom) {
+  Flow.prototype.go = function (choices) {
     var ids = this.walk(choices);
     this.choices = choices.slice(0, ids.length - 1);
-    this.render(keepFrom);
+    this.render();
     this.save();
   };
 
@@ -124,86 +119,80 @@
     try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) { /* file:// */ }
   };
 
-  // Renders the chart along this.choices. Steps before keepFrom are kept as they are (so they do not
-  // replay their entrance), the rest are drawn again.
-  Flow.prototype.render = function (keepFrom) {
+  // Renders the chart along this.choices: the answered questions, folded, then the step they lead to.
+  Flow.prototype.render = function () {
     var self = this;
     var ids = this.walk(this.choices);
-    var keep = typeof keepFrom === 'number' ? keepFrom : 0;
-    while (this.track.children.length > keep) this.track.removeChild(this.track.lastChild);
-    for (var i = 0; i < ids.length; i++) {
-      if (i < keep) {
-        this.mark(this.track.children[i], this.choices[i]);
-        continue;
-      }
-      this.track.appendChild(this.step(ids[i], i, ids.length));
-    }
+    this.track.textContent = '';
+    ids.forEach(function (id, i) {
+      self.track.appendChild(i < ids.length - 1 ? self.answered(id, i) : self.step(id, i));
+    });
     this.highlightMap();
   };
 
-  Flow.prototype.step = function (id, index, total) {
+  function copyOf(el) {
+    var copy = el.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+    return copy;
+  }
+
+  // An answered question: the question, the answer taken, and the reason that goes with it.
+  Flow.prototype.answered = function (id, index) {
+    var self = this;
+    var node = this.nodes[id];
+    var taken = this.options(node)[this.choices[index]].el;
+    var li = document.createElement('li');
+    li.className = 'past';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'past__btn';
+    var text = document.createElement('span');
+    var q = document.createElement('span');
+    q.className = 'past__q';
+    q.innerHTML = node.querySelector('.flow__q').innerHTML;
+    var a = document.createElement('span');
+    a.innerHTML = taken.innerHTML;
+    text.append(q, a);
+    var edit = document.createElement('span');
+    edit.className = 'past__edit';
+    edit.textContent = 'گۆڕین';
+    b.append(text, edit);
+    b.addEventListener('click', function () { self.go(self.choices.slice(0, index)); self.focusLast(); });
+    li.appendChild(b);
+    var why = taken.parentNode.querySelector('.flow__why');
+    if (why) li.appendChild(copyOf(why));
+    return li;
+  };
+
+  // The step the answers lead to: a question with its answers, or a result.
+  Flow.prototype.step = function (id, index) {
     var self = this;
     var node = this.nodes[id];
     var li = document.createElement('li');
-    var copy = node.cloneNode(true);
-    copy.removeAttribute('id');
-    copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    var copy = copyOf(node);
     copy.setAttribute('data-node', id);
     copy.tabIndex = -1;
     if (this.isQuestion(node)) {
-      var q = copy.querySelector('.flow__q');
-      if (q) {
-        var n = document.createElement('span');
-        n.className = 'flow__step';
-        n.textContent = 'هەنگاوی ' + kd(index + 1);
-        q.appendChild(n);
-      }
       var opts = this.options(node);
+      copy.querySelectorAll('.flow__why').forEach(function (w) { w.remove(); });
       copy.querySelectorAll('.flow__opt').forEach(function (a, k) {
         if (!opts[k] || !opts[k].next) return; // leaves the chart: a plain link
         var b = document.createElement('button');
         b.type = 'button';
         b.className = a.className;
-        b.innerHTML = a.innerHTML;
-        b.setAttribute('aria-pressed', 'false');
+        var label = document.createElement('span');
+        label.innerHTML = a.innerHTML;
+        b.appendChild(label);
         b.addEventListener('click', function () {
-          var at = Array.prototype.indexOf.call(self.track.children, li);
-          var next = self.choices.slice(0, at);
-          next.push(k);
-          self.go(next, at + 1);
+          self.go(self.choices.slice(0, index).concat(k));
           self.focusLast();
         });
         a.replaceWith(b);
       });
-      this.mark(li, this.choices[index], copy);
-    } else {
-      var again = document.createElement('div');
-      again.className = 'flow__again';
-      var back = this.tool('گۆڕینی دوایین وەڵام', function () {
-        self.go(self.choices.slice(0, -1), Math.max(0, self.track.children.length - 1));
-        self.focusLast();
-      });
-      var restart = this.tool('دەستپێکردنەوە', function () { self.go([]); self.focusLast(); });
-      if (index > 0) again.appendChild(back);
-      again.appendChild(restart);
-      copy.appendChild(again);
     }
     li.appendChild(copy);
     return li;
-  };
-
-  // Lights the answer taken in a question step, and fades the others.
-  Flow.prototype.mark = function (li, choice, node) {
-    node = node || li.firstChild;
-    var list = node.querySelector('.flow__opts');
-    if (!list) return;
-    var buttons = list.querySelectorAll('button.flow__opt');
-    list.classList.toggle('has-choice', typeof choice === 'number');
-    buttons.forEach(function (b, k) {
-      var on = k === choice;
-      b.classList.toggle('is-chosen', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
   };
 
   Flow.prototype.focusLast = function () {
@@ -269,7 +258,7 @@
   Flow.prototype.toggleMap = function () {
     var open = this.map.hidden;
     this.map.hidden = !open;
-    this.mapBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.mapBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) this.highlightMap();
   };
 

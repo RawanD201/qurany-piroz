@@ -4,8 +4,12 @@
    excluded, …). Every answer can be changed later; the result follows at once. The engine is
    faraid.js (window.QPFaraid); this file only asks, explains and draws.
 
+   One step is asked at a time. The answers so far are one line above it, whose «گۆڕین» lists every step to be
+   changed; with the result showing, the estate has a line of its own.
+
    The address keeps the family (?f=wife:1,daughter:2,fU:1&s=hanafi&e=…), so a case can be shared, and
-   the other chapters link to their worked examples this way. */
+   the other chapters link to their worked examples this way. With only the deceased (?d=f), as the
+   section's first page links to it, the calculator goes on from the next question. */
 (function () {
   'use strict';
 
@@ -19,7 +23,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function frac(f) {
     if (f.n === 0) return '٠';
-    if (f.d === 1) return kd(f.n);
+    if (f.d === 1) return 'هەموو'; // the whole estate: a bare «١» could be read as a count
     return '<span class="fr"><span>' + kd(f.n) + '</span><span>' + kd(f.d) + '</span></span>';
   }
   function parseNum(s) {
@@ -50,17 +54,16 @@
     pN: 'کوڕی برای باوکی', fU: 'مامی دایک و باوکی', pU: 'مامی باوکی', fC: 'کوڕی مامی دایک و باوکی',
     pC: 'کوڕی مامی باوکی'
   };
-  // Each heir who receives something gets the next of the eight colours, in the table's order.
-  var COLOR = {};
   var SCHOOLS = [['hanafi', 'حەنەفی'], ['maliki', 'مالیکی'], ['shafii', 'شافیعی'], ['hanbali', 'حەنبەلی']];
   function schoolName(s) { return SCHOOLS.filter(function (x) { return x[0] === s; })[0][1]; }
 
   // ---------- the state ----------
-  var state = { deceased: null, school: 'shafii', estate: '', funeral: '', debts: '', bequest: '', consent: false, currency: 'دینار' };
+  var state = { deceased: null, school: 'shafii', estate: '', funeral: '', debts: '', bequest: '', consent: false };
   E.KEYS.forEach(function (k) { state[k] = 0; });
   var revealed = 0;
   var showResult = false;
-  var fresh = -1; // the step that has just appeared (it alone plays its entrance)
+  var open = 0;       // the step being asked, or -1
+  var listed = false; // every step listed, to be changed, in place of the one line that sums them up
 
   function anyDesc() { return state.son + state.daughter + (state.son ? 0 : state.sonSon + state.sonDaughter) > 0; }
   function femDesc() { return state.daughter > 0 || (!state.son && state.sonDaughter > 0); }
@@ -86,8 +89,7 @@
       id: 'deceased',
       title: 'کێ کۆچی دوایی کردووە؟',
       help: 'ئەمە تەنیا بۆ ئەوە گرنگە کە هاوسەرەکەی مێردە یان ژن. هەموو پرسیارەکانی دواتر لەبارەی خزمانی ئەو کەسەن.',
-      seg: { key: 'deceased', opts: [['m', 'پیاوێک'], ['f', 'ئافرەتێک']] },
-      done: function () { return !!state.deceased; }
+      seg: { key: 'deceased', opts: [['m', 'پیاوێک'], ['f', 'ئافرەتێک']] }
     },
     {
       id: 'spouse',
@@ -207,7 +209,7 @@
     {
       id: 'estate',
       title: 'میراتەکە چەندە؟ (ئارەزوومەندانە)',
-      help: 'پێش دابەشکردن بە ڕیز ئەمانە لە تەرکەکە دەردەکرێن: خەرجیی کفن و ناشتن، پاشان قەرزەکان، پاشان وەسیەت تا سێ یەکی ئەوەی دەمێنێتەوە: «مِن بَعْدِ وَصِيَّةٍ يُوصِي بِهَا أَوْ دَيْنٍ» [النساء: ١١]، «الثُّلُثُ وَالثُّلُثُ كَثِيرٌ» (بوخاری ٢٧٤٢، موسلیم ١٦٢٨). وەسیەت بۆ میراتگر دروست نییە مەگەر میراتگرەکانی تر ڕازی بن: «لَا وَصِيَّةَ لِوَارِثٍ» (ئەبوو داود ٢٨٧٠، تیرمیزی ٢١٢٠). بێ بڕی پارە، ئەنجامەکە تەنیا بە کەرت دەردەکەوێت.',
+      help: 'بێ بڕی پارە، ئەنجامەکە بە کەرت دەردەکەوێت. خەرجیی ناشتن، قەرز و وەسیەت پێش میرات دەردەکرێن (<a href="/inheritance/#estate">بۆچی؟</a>).',
       money: true
     }
   ];
@@ -223,134 +225,208 @@
     var active = document.activeElement;
     var focusKey = active && root.contains(active) ? active.getAttribute('data-fkey') : null;
     wiz.textContent = '';
-    var n = 0;
-    for (var i = 0; i <= revealed && i < STEPS.length; i++) {
-      var s = STEPS[i];
-      var li = document.createElement('li');
-      if (!rel(s)) {
-        li.className = 'is-skip';
-        li.innerHTML = '<div class="skip"><b>' + esc(s.title) + '</b> ' + txt(s.skip) + '</div>';
+    var last = STEPS.length - 1;
+    if (listed) {
+      for (var i = 0; i <= revealed && i <= last; i++) wiz.appendChild(item(STEPS[i], i));
+    } else {
+      if (state.deceased) wiz.appendChild(summary());
+      if (showResult) {
+        wiz.appendChild(open === last ? item(STEPS[last], last)
+          : past('بڕی میراتەکە', estateText(), parseNum(state.estate) ? 'گۆڕین' : 'زیادکردن', 'edit:estate', function () { edit(last); }));
       } else {
-        n++;
-        li.appendChild(card(s, i, n));
+        var why = passedOver();
+        if (why) wiz.appendChild(why);
+        wiz.appendChild(item(STEPS[open], open));
       }
-      wiz.appendChild(li);
     }
-    fresh = -1;
-    if (focusKey) {
-      var f = root.querySelector('[data-fkey="' + focusKey + '"]');
-      if (f && !f.disabled) f.focus({ preventScroll: true });
-    }
+    if (focusKey) focusOn(focusKey);
     renderResult();
     saveUrl();
   }
 
-  function card(s, i, n) {
+  function focusOn(key) {
+    var f = root.querySelector('[data-fkey="' + key + '"]');
+    if (f && !f.disabled) f.focus({ preventScroll: true });
+  }
+
+  // The family so far, on one line; «گۆڕین» lists the steps.
+  function summary() {
+    var who = state.deceased === 'f' ? 'ئافرەتێک' : 'پیاوێک';
+    var alive = family();
+    return past(alive ? who + ' کۆچی دوایی کردووە؛ ئەمانە لە ژیاندان' : STEPS[0].title, alive || who, 'گۆڕین', 'edit:family', function () {
+      listed = true;
+      render();
+      focusOn('edit:' + STEPS[0].id);
+    });
+  }
+
+  // Why the questions just before this one were not asked: said at once if it was one, folded if more.
+  function passedOver() {
+    var notes = [];
+    for (var i = open - 1; i > 0 && !rel(STEPS[i]); i--) notes.unshift('<p>' + txt(STEPS[i].skip) + '</p>');
+    if (!notes.length) return null;
+    var li = document.createElement('li');
+    li.className = 'past past--why';
+    li.innerHTML = notes.length < 2 ? notes.join('')
+      : '<details><summary>بۆچی ' + kd(notes.length) + ' پرسیار نەکران؟</summary>' + notes.join('') + '</details>';
+    return li;
+  }
+
+  // A step: asked, answered, or not needed because of an earlier answer.
+  function item(s, i) {
+    if (!rel(s)) {
+      var li = document.createElement('li');
+      li.className = 'past';
+      li.innerHTML = '<span class="past__q">' + esc(s.title) + '</span><p class="past__note">' + txt(s.skip) + '</p>';
+      return li;
+    }
+    if (i === open) {
+      var now = document.createElement('li');
+      now.className = 'now';
+      now.appendChild(card(s, i));
+      return now;
+    }
+    return past(s.title, answer(s), 'گۆڕین', 'edit:' + s.id, function () { edit(i); });
+  }
+
+  // An answered step, folded to a line that opens it again.
+  function past(question, given, action, key, fn) {
+    var li = document.createElement('li');
+    li.className = 'past';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'past__btn';
+    b.setAttribute('data-fkey', key);
+    b.innerHTML = '<span><span class="past__q">' + esc(question) + '</span>' + esc(given) + '</span><span class="past__edit">' + action + '</span>';
+    b.addEventListener('click', fn);
+    li.appendChild(b);
+    return li;
+  }
+
+  function people(list) {
+    return list.map(function (r) { return r.label + (r.n > 1 ? ' (' + kd(r.n) + ')' : ''); }).join('، ');
+  }
+  function estateText() {
+    var est = parseNum(state.estate);
+    return est ? money(est) : 'دیاری نەکراوە';
+  }
+  function answer(s) {
+    if (s.seg) return s.seg.opts.filter(function (o) { return o[0] === state[s.seg.key]; }).map(function (o) { return o[1]; }).join('');
+    if (s.money) return estateText();
+    return people(s.rows().filter(function (r) { return state[r.key] > 0; }).map(function (r) { return { label: r.label, n: state[r.key] }; })) || 'نییە';
+  }
+  // The relatives given, without those of the step being asked, which would move as they are counted.
+  function family() {
+    var given = inputs();
+    var now = !showResult && STEPS[open] && STEPS[open].rows ? STEPS[open].rows().map(function (r) { return r.key; }) : [];
+    return people(E.KEYS.filter(function (k) { return given[k] > 0 && now.indexOf(k) < 0; }).map(function (k) { return { label: NAME[k], n: given[k] }; }));
+  }
+
+  // Opens an answered step, and folds it again.
+  function edit(i) {
+    open = i;
+    render();
+    showStep();
+  }
+  function closeEdit() {
+    var was = open;
+    open = showResult ? -1 : revealed;
+    listed = false;
+    render();
+    focusOn(was < STEPS.length - 1 ? 'edit:family' : 'edit:estate');
+  }
+
+  function card(s, i) {
     var box = document.createElement('div');
-    box.className = 'step';
-    if (i !== fresh) box.style.animation = 'none';
-    var html = '<p class="step__q">' + esc(s.title) + '<span class="step__n">هەنگاوی ' + kd(n) + '</span></p>';
-    html += '<div class="step__help">' + txt(s.help) + '</div>';
-    box.innerHTML = html;
+    box.innerHTML = '<p class="ask">' + esc(s.title) + '</p><div class="help">' + txt(s.help) + '</div>';
+    var asking = i === revealed && !showResult;
 
     if (s.seg) {
-      var seg = document.createElement('div');
-      seg.className = 'seg';
+      var list = document.createElement('ul');
+      list.className = 'opts';
       s.seg.opts.forEach(function (o) {
+        var li = document.createElement('li');
         var b = document.createElement('button');
         b.type = 'button';
-        b.textContent = o[1];
-        b.setAttribute('aria-pressed', state[s.seg.key] === o[0] ? 'true' : 'false');
+        b.className = 'flow__opt';
+        b.innerHTML = '<span>' + esc(o[1]) + '</span>';
         b.setAttribute('data-fkey', s.id + ':' + o[0]);
         b.addEventListener('click', function () {
           var changed = state.deceased !== o[0];
           state.deceased = o[0];
           if (changed) { state.husband = 0; state.wife = 0; }
-          if (revealed === i) advance(i); else render();
+          if (asking) advance(i);
+          else if (changed) edit(1); // the husband or the wife is asked for again
+          else closeEdit();
         });
-        seg.appendChild(b);
+        li.appendChild(b);
+        list.appendChild(li);
       });
-      box.appendChild(seg);
+      box.appendChild(list);
+      return box;
     }
 
     if (s.rows) {
       var rows = document.createElement('div');
-      rows.className = 'step__rows';
       s.rows().forEach(function (r) { rows.appendChild(row(r)); });
       box.appendChild(rows);
     }
-
     if (s.money) box.appendChild(moneyBox());
 
-    if (i === revealed && !showResult) {
-      var next = document.createElement('div');
-      next.className = 'step__next';
-      var last = nextIndex(i) >= STEPS.length;
-      var go = document.createElement('button');
-      go.type = 'button';
-      go.className = 'btn';
-      go.textContent = last ? 'ئەنجامەکە پیشان بدە' : 'هەنگاوی دواتر';
-      go.disabled = s.done ? !s.done() : false;
-      go.setAttribute('data-fkey', 'next:' + s.id);
-      go.addEventListener('click', function () { advance(i); });
-      next.appendChild(go);
-      if (!last && i >= 2) {
-        var skip = document.createElement('button');
-        skip.type = 'button';
-        skip.className = 'btn btn--ghost';
-        skip.textContent = 'کەسی تر نییە: ئەنجام';
-        skip.addEventListener('click', function () { revealed = STEPS.length - 1; showResult = true; render(); scrollToResult(); });
-        next.appendChild(skip);
-      }
-      box.appendChild(next);
+    var next = document.createElement('div');
+    next.className = 'step__next';
+    var last = nextIndex(i) >= STEPS.length;
+    var go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'btn';
+    go.textContent = !asking ? 'تەواو' : last ? 'ئەنجامەکە پیشان بدە' : 'دواتر';
+    go.setAttribute('data-fkey', 'next:' + s.id);
+    go.addEventListener('click', function () { if (asking) advance(i); else closeEdit(); });
+    next.appendChild(go);
+    if (asking && !last && i >= 2) {
+      var skip = document.createElement('button');
+      skip.type = 'button';
+      skip.className = 'act';
+      skip.textContent = 'کەسی تر نییە: ئەنجام';
+      skip.addEventListener('click', finish);
+      next.appendChild(skip);
     }
+    box.appendChild(next);
     return box;
   }
 
+  // A relative: a box to tick for one person, a count for those who can be more.
   function row(r) {
-    var d = document.createElement('div');
+    var d = document.createElement(r.bool ? 'label' : 'div');
     d.className = 'row' + (r.out ? ' is-out' : '');
-    var l = document.createElement('div');
-    l.className = 'row__l';
+    var l = document.createElement('span');
     l.innerHTML = esc(r.label) + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '');
     d.appendChild(l);
     if (r.bool) {
-      var seg = document.createElement('div');
-      seg.className = 'seg';
-      [[1, 'لە ژیاندایە'], [0, 'نییە']].forEach(function (o) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = o[1];
-        b.setAttribute('aria-pressed', state[r.key] === o[0] ? 'true' : 'false');
-        b.setAttribute('aria-label', r.label + ': ' + o[1]);
-        b.setAttribute('data-fkey', r.key + ':' + o[0]);
-        b.addEventListener('click', function () { state[r.key] = o[0]; render(); });
-        seg.appendChild(b);
-      });
-      d.appendChild(seg);
-    } else {
-      var st = document.createElement('div');
-      st.className = 'stepper';
-      var minus = document.createElement('button');
-      minus.type = 'button';
-      minus.textContent = '−';
-      minus.setAttribute('aria-label', r.label + ': کەمتر');
-      minus.setAttribute('data-fkey', r.key + ':-');
-      minus.disabled = state[r.key] <= 0;
-      var out = document.createElement('output');
-      out.textContent = kd(state[r.key]);
-      out.setAttribute('aria-live', 'polite');
-      var plus = document.createElement('button');
-      plus.type = 'button';
-      plus.textContent = '+';
-      plus.setAttribute('aria-label', r.label + ': زیاتر');
-      plus.setAttribute('data-fkey', r.key + ':+');
-      plus.disabled = state[r.key] >= r.max;
-      minus.addEventListener('click', function () { state[r.key] = Math.max(0, state[r.key] - 1); render(); });
-      plus.addEventListener('click', function () { state[r.key] = Math.min(r.max, state[r.key] + 1); render(); });
-      st.append(plus, out, minus);
-      d.appendChild(st);
+      var c = document.createElement('input');
+      c.type = 'checkbox';
+      c.checked = state[r.key] > 0;
+      c.setAttribute('data-fkey', r.key);
+      c.addEventListener('change', function () { state[r.key] = c.checked ? 1 : 0; render(); });
+      d.appendChild(c);
+      return d;
     }
+    var st = document.createElement('div');
+    st.className = 'stepper' + (state[r.key] ? ' is-on' : '');
+    function button(sign, word, by, off) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = sign;
+      b.setAttribute('aria-label', r.label + ': ' + word);
+      b.setAttribute('data-fkey', r.key + ':' + by);
+      b.disabled = off;
+      b.addEventListener('click', function () { state[r.key] = Math.max(0, Math.min(r.max, state[r.key] + by)); render(); });
+      return b;
+    }
+    var out = document.createElement('output');
+    out.textContent = kd(state[r.key]);
+    st.append(button('+', 'زیاتر', 1, state[r.key] >= r.max), out, button('−', 'کەمتر', -1, state[r.key] <= 0));
+    d.appendChild(st);
     return d;
   }
 
@@ -364,30 +440,22 @@
     inp.placeholder = placeholder || '٠';
     inp.value = state[key];
     inp.setAttribute('data-fkey', 'money:' + key);
-    inp.addEventListener('input', function () { state[key] = inp.value; renderResult(); saveUrl(); });
+    inp.addEventListener('input', function () { state[key] = inp.value; if (key === 'bequest') askConsent(); renderResult(); saveUrl(); });
     l.appendChild(inp);
     return l;
   }
 
+  var askConsent = function () {};
   function moneyBox() {
     var wrap = document.createElement('div');
     var g = document.createElement('div');
     g.className = 'money';
     g.append(
-      field('کۆی تەرکە (هەموو ماڵ و سامانەکە)', 'estate', 'بۆ نموونە ١٢٠٠٠٠٠٠٠'),
+      field('هەموو ماڵ و سامانەکە', 'estate', 'بۆ نموونە ١٢٠٠٠٠٠٠٠'),
       field('خەرجیی کفن و ناشتن', 'funeral'),
       field('قەرزەکان', 'debts'),
       field('وەسیەت (بۆ کەسێک کە میراتگر نییە)', 'bequest')
     );
-    var cur = document.createElement('label');
-    cur.textContent = 'دراو';
-    var ci = document.createElement('input');
-    ci.type = 'text';
-    ci.value = state.currency;
-    ci.setAttribute('data-fkey', 'money:currency');
-    ci.addEventListener('input', function () { state.currency = ci.value; renderResult(); });
-    cur.appendChild(ci);
-    g.appendChild(cur);
     wrap.appendChild(g);
     var c = document.createElement('label');
     c.className = 'check';
@@ -396,6 +464,8 @@
     cb.checked = state.consent;
     cb.addEventListener('change', function () { state.consent = cb.checked; renderResult(); saveUrl(); });
     c.append(cb, document.createTextNode('میراتگرەکان ڕازین وەسیەت لە سێ یەک زیاتر بێت'));
+    askConsent = function () { c.hidden = !parseNum(state.bequest); }; // asked only where there is a bequest
+    askConsent();
     wrap.appendChild(c);
     return wrap;
   }
@@ -408,26 +478,30 @@
 
   function advance(i) {
     var j = nextIndex(i);
-    if (j >= STEPS.length) {
-      revealed = STEPS.length - 1;
-      showResult = true;
-      render();
-      scrollToResult();
-      return;
-    }
-    revealed = j;
-    fresh = j;
+    if (j >= STEPS.length) { finish(); return; }
+    revealed = open = j;
+    listed = false;
     render();
-    var li = wiz.children[j];
-    if (li) {
-      var first = li.querySelector('button, input');
-      var stepEl = li.querySelector('.step');
-      if (stepEl) {
-        var r = stepEl.getBoundingClientRect();
-        if (r.bottom > window.innerHeight || r.top < 70) stepEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (first) first.focus({ preventScroll: true });
-    }
+    showStep();
+  }
+
+  function finish() {
+    revealed = STEPS.length - 1;
+    showResult = true;
+    open = -1;
+    listed = false;
+    render();
+    scrollToResult();
+  }
+
+  // Brings the step being asked into view and puts the focus on its first control.
+  function showStep() {
+    var li = wiz.querySelector('.now');
+    if (!li) return;
+    var r = li.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 70) li.scrollIntoView({ behavior: 'smooth', block: r.height > window.innerHeight - 90 ? 'start' : 'nearest' });
+    var first = li.querySelector('button, input');
+    if (first) first.focus({ preventScroll: true });
   }
 
   function scrollToResult() {
@@ -528,7 +602,6 @@
     muaddaNothingLeft: function (h) { return [NAME[h.key] + ' هیچی بۆ نەماوە: خوشکی دایک و باوکی تا بەشی خۆی بردی و هیچ نەما.', 'ڕێبازی زەید کوڕی سابت']; }
   };
 
-  var KIND = { fard: 'فەرز', asaba: 'عەسەبە', 'fard+asaba': 'فەرز و عەسەبە', zero: 'هیچی نەما', out: 'بێبەش' };
 
   function inputs() {
     var o = {};
@@ -587,50 +660,44 @@
   // ---------- the result ----------
   function renderResult() {
     if (!showResult) { resBox.hidden = true; return; }
+    // the parts the reader has opened stay open when an answer changes the result
+    var opened = {};
+    resBox.querySelectorAll('details[open][data-k]').forEach(function (d) { opened[d.getAttribute('data-k')] = true; });
+    function details(k) { return '<details data-k="' + k + '"' + (opened[k] ? ' open' : '') + '>'; }
+
     resBox.hidden = false;
-    var input = inputs();
     var r;
-    try { r = E.compute(input, state.school); } catch (e) { resBox.innerHTML = '<p class="warn">' + esc(e.message) + '</p>'; return; }
     var others = {};
-    SCHOOLS.forEach(function (s) { others[s[0]] = E.compute(input, s[0]); });
-    var live = r.heirs.filter(function (h) { return h.kind !== 'out' && h.share.n > 0; });
-    COLOR = {};
-    live.forEach(function (h, i) { COLOR[h.key] = 'var(--h' + (i % 8 + 1) + ')'; });
-    var html = '';
-
-    html += '<div class="result__head"><h2 id="result-title">ئەنجام</h2>' +
-      '<div class="seg seg--school" role="group" aria-label="مەزهەب">' + SCHOOLS.map(function (s) {
-        return '<button type="button" class="' + s[0] + '" data-school="' + s[0] + '" aria-pressed="' + (state.school === s[0]) + '">' + s[1] + '</button>';
-      }).join('') + '</div></div>';
-
-    // flags
-    var flags = r.notes.map(function (n) { return noteHtml(n, r); }).filter(Boolean);
+    try {
+      r = E.compute(inputs(), state.school);
+      SCHOOLS.forEach(function (s) { others[s[0]] = E.compute(inputs(), s[0]); });
+    } catch (e) { resBox.innerHTML = '<p class="warn">' + esc(e.message) + '</p>'; return; }
     var differs = differences(others);
-    if (flags.length || differs.length) {
-      html += '<div class="flags">' + flags.map(function (f) { return '<span class="badge">' + f[0] + '</span>'; }).join('') +
-        (differs.length ? '<span class="badge maybe">مەزهەبەکان جیاوازن</span>' : '') + '</div>';
-    }
+    var live = r.heirs.filter(function (h) { return h.kind !== 'out' && h.share.n > 0; });
+    var ordered = live.concat(r.heirs.filter(function (h) { return live.indexOf(h) < 0; }));
+    var html = '<h2 id="result-title" tabindex="-1">بەشی هەر میراتگرێک</h2>';
 
     if (!r.heirs.length) {
-      html += '<p>هیچ میراتگرێک دیاری نەکراوە. میراتەکە بۆ خزمانی دوورە (ذوو الأرحام) ئەگەر هەبن، ئەگەرنا بۆ بەیتولمال. <a href="/inheritance/special/#arham">زیاتر</a></p>';
-      resBox.innerHTML = html;
-      wireResult();
+      resBox.innerHTML = html + '<p>هیچ میراتگرێک دیاری نەکراوە. میراتەکە بۆ خزمانی دوورە (ذوو الأرحام) ئەگەر هەبن، ئەگەرنا بۆ بەیتولمال. <a href="/inheritance/special/#arham">زیاتر</a></p>';
       return;
     }
 
-    // money
+    // the school is a choice only where it changes the answer
+    if (differs.length) {
+      html += '<p class="help">لەم حاڵەتەدا مەزهەبەکان یەک ئەنجامیان نییە.</p><div class="tabs" role="group" aria-label="مەزهەب">' + SCHOOLS.map(function (s) {
+        return '<button type="button" data-school="' + s[0] + '" aria-pressed="' + (state.school === s[0]) + '">' + s[1] + '</button>';
+      }).join('') + '</div>';
+    } else {
+      html += '<p class="help">چوار مەزهەبەکە لەم حاڵەتەدا هەمان ئەنجامیان هەیە.</p>';
+    }
+
+    // the money: what is left for the heirs, and how it came to that where something is taken out first
     var est = parseNum(state.estate);
     var net = 0;
-    var moneyHtml = '';
+    var warn = '';
     if (est > 0) {
       var fun = parseNum(state.funeral), debt = parseNum(state.debts), beq = parseNum(state.bequest);
       var after = est - fun - debt;
-      var cur = esc(state.currency || '');
-      moneyHtml += '<div class="tbl"><table class="cmp"><tbody>';
-      moneyHtml += '<tr><td>کۆی تەرکە</td><td class="num">' + money(est) + ' ' + cur + '</td></tr>';
-      if (fun) moneyHtml += '<tr><td>کفن و ناشتن</td><td class="num">− ' + money(fun) + '</td></tr>';
-      if (debt) moneyHtml += '<tr><td>قەرزەکان</td><td class="num">− ' + money(debt) + '</td></tr>';
-      var warn = '';
       if (after <= 0) {
         warn = '<p class="warn">خەرجی و قەرزەکان هەموو تەرکەکە دەبەن: هیچ بۆ وەسیەت و میرات نامێنێتەوە. قەرز پێش میرات دەدرێتەوە.</p>';
         after = 0;
@@ -642,94 +709,72 @@
         warn += '<p class="warn">وەسیەت لە سێ یەکی ئەوەی دوای قەرز دەمێنێتەوە (' + money(cap) + ') زیاترە: تەنیا ئەو سێ یەکە جێبەجێ دەکرێت، مەگەر میراتگرەکان ڕازی بن.</p>';
       }
       if (beqUsed > after) beqUsed = after;
-      if (beqUsed) moneyHtml += '<tr><td>وەسیەت</td><td class="num">− ' + money(beqUsed) + '</td></tr>';
       net = after - beqUsed;
-      moneyHtml += '<tr><th>بۆ میراتگران</th><th class="num">' + money(net) + ' ' + cur + '</th></tr>';
-      moneyHtml += '</tbody></table></div>' + warn;
+      if (fun || debt || beqUsed) {
+        html += '<table class="sum"><tbody>' + [['هەموو ماڵ و سامانەکە', est], ['خەرجیی کفن و ناشتن', -fun], ['قەرزەکان', -debt], ['وەسیەت', -beqUsed], ['بۆ میراتگران', net]]
+          .filter(function (x, i) { return x[1] || i === 4; })
+          .map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + money(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+      }
+      html += warn;
     }
-
-    // the share bar
-    html += '<div class="sharebar" aria-hidden="true">' + live.map(function (h) {
-      var p = h.share.n / h.share.d * 100;
-      return '<span style="--c:' + COLOR[h.key] + ';width:' + p.toFixed(3) + '%" title="' + esc(NAME[h.key]) + '">' + (p >= 9 ? kd(Math.round(p)) + '٪' : '') + '</span>';
-    }).join('') + (r.rest.n ? '<span class="rest" style="width:' + (r.rest.n / r.rest.d * 100).toFixed(3) + '%">' + 'پاشماوە' + '</span>' : '') + '</div>';
-    html += '<ul class="legend">' + live.map(function (h) { return '<li style="--c:' + COLOR[h.key] + '">' + esc(NAME[h.key]) + '</li>'; }).join('') + '</ul>';
-
-    html += moneyHtml;
-
-    // the table
     var withMoney = est > 0 && net > 0;
-    var cur2 = esc(state.currency || '');
-    html += '<div class="tbl"><table class="cmp res"><thead><tr><th>میراتگر</th><th class="num c-count">ژمارە</th><th class="c-kind">جۆر</th><th class="num">بەشی گروپەکە</th><th class="num">بەشی هەر کەسێک</th>' +
-      (withMoney ? '<th class="num">بڕی هەر کەسێک</th>' : '') + '</tr></thead><tbody>';
-    r.heirs.forEach(function (h) {
-      var o = h.kind === 'out' || h.share.n === 0;
-      html += '<tr' + (o ? ' class="out"' : '') + '><td><span class="dot" style="--c:' + (o ? 'transparent' : COLOR[h.key]) + '"></span>' + esc(NAME[h.key]) + (h.count > 1 ? '<span class="res__n"> (' + kd(h.count) + ')</span>' : '') + '</td>' +
-        '<td class="num c-count">' + kd(h.count) + '</td><td class="c-kind">' + KIND[h.kind] + '</td>' +
-        '<td class="num">' + frac(h.share) + '</td><td class="num">' + (h.count > 1 ? frac(h.each) : '') + '</td>' +
-        (withMoney ? '<td class="num amount">' + (o ? '٠' : money(net * h.each.n / h.each.d)) + '</td>' : '') + '</tr>';
-    });
-    if (r.rest.n) {
-      html += '<tr><td>پاشماوە (خزمانی دوور یان بەیتولمال)</td><td class="c-count"></td><td class="c-kind"></td><td class="num">' + frac(r.rest) + '</td><td></td>' +
-        (withMoney ? '<td class="num amount">' + money(net * r.rest.n / r.rest.d) + '</td>' : '') + '</tr>';
-    }
-    html += '</tbody></table></div>';
-    if (withMoney) html += '<p class="step__help">بڕەکان بە ' + cur2 + ' و نزیک کراونەتەوە.</p>';
-
-    // the masʾala, the classical way
-    html += '<h3>مەسەلەکە بە ڕێگای زانایانی فەرائیز</h3><div class="mas">';
-    if (r.asl && r.asl > 1) html += '<div><b>' + kd(r.asl) + '</b><span>بنەمای مەسەلە (ئەسڵ)</span></div>';
-    if (r.awlTo) html += '<div><b>' + kd(r.awlTo) + '</b><span>بە عەول بەرز بووەوە بۆ</span></div>';
-    if (r.base > 1 && r.base !== r.asl && r.base !== r.awlTo) html += '<div><b>' + kd(r.base) + '</b><span>بنەمای کۆتایی (تەصحیح)</span></div>';
-    html += '</div><p class="step__help">میراتەکە دەکرێتە ' + kd(r.base) + ' بەش: ' + live.map(function (h) {
-      var s = h.share.n * (r.base / h.share.d);
-      return esc(NAME[h.key]) + ' ' + kd(s) + (h.count > 1 ? ' (هەر یەکە ' + kd(s / h.count) + ')' : '');
-    }).join('، ') + (r.rest.n ? '، پاشماوە ' + kd(r.rest.n * (r.base / r.rest.d)) : '') + '.</p>';
-
-    // why
-    html += '<h3>بۆچی؟ بەڵگەی هەر بەشێک</h3><ul class="why-list">';
-    var ordered = live.concat(r.heirs.filter(function (h) { return live.indexOf(h) < 0; }));
-    ordered.forEach(function (h) {
-      var f = RULE[h.rule];
-      if (!f) return;
-      var t = f(h);
-      var o = h.kind === 'out' || h.share.n === 0;
-      html += '<li style="--c:' + (o ? 'var(--weak)' : COLOR[h.key]) + '"><b>' + esc(NAME[h.key]) + (h.count > 1 ? ' (' + kd(h.count) + ')' : '') + ':</b> ' + t[0] +
-        ' <span class="share-word">' + (o ? '' : frac(h.share)) + '</span><span class="src">' + t[1] + '</span></li>';
-    });
-    html += '</ul>';
-
-    // the notes on this case
-    if (flags.length) {
-      html += '<h3>تێبینی لەسەر ئەم حاڵەتە</h3><ul class="why-list">' + flags.map(function (f) {
-        return '<li><b>' + f[0] + ':</b> ' + f[1] + '</li>';
-      }).join('') + '</ul>';
+    var rounded = false;
+    function amount(f) {
+      var v = net * f.n / f.d;
+      if (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6) rounded = true;
+      return money(v);
     }
 
-    // the four schools
-    html += '<h3>چوار مەزهەبەکە</h3>';
+    function share(h) { return h.kind === 'out' ? 'بێبەش' : h.share.n === 0 ? 'هیچی نەما' : frac(h.share); }
+
+    // the heirs: the share, what each person takes, and the reason with its evidence under the name
+    if (withMoney) html += '<div class="heirs__cols" aria-hidden="true"><span>میراتگر</span><span>بەش</span><span>بۆ هەر کەسێک</span></div>';
+    html += '<ul class="heirs' + (withMoney ? ' has-money' : '') + '">' + ordered.map(function (h) {
+      var out = h.kind === 'out' || h.share.n === 0;
+      var line = '<span class="heir__n">' + esc(NAME[h.key]) + (h.count > 1 ? '<small>' + kd(h.count) + ' کەس</small>' : '') + '</span>' +
+        '<span class="heir__s">' + share(h) + (h.count > 1 && !out && !withMoney ? '<small>هەر یەکە ' + frac(h.each) + '</small>' : '') + '</span>' +
+        (withMoney ? '<span class="heir__m">' + (out ? '' : amount(h.each)) + '</span>' : '');
+      var why = RULE[h.rule] ? RULE[h.rule](h) : null;
+      return '<li' + (out ? ' class="out"' : ' style="--p:' + (h.share.n / h.share.d * 100).toFixed(2) + '%"') + '>' +
+        (why ? details('h:' + h.key) + '<summary>' + line + '</summary><div class="heir__why">' + why[0] + ' <span class="src">' + why[1] + '</span></div></details>'
+          : '<div class="heir">' + line + '</div>') + '</li>';
+    }).join('') + (r.rest.n ? '<li style="--p:' + (r.rest.n / r.rest.d * 100).toFixed(2) + '%"><div class="heir"><span class="heir__n">پاشماوە<small>خزمانی دوور یان بەیتولمال</small></span><span class="heir__s">' + frac(r.rest) + '</span>' +
+      (withMoney ? '<span class="heir__m">' + amount(r.rest) + '</span>' : '') + '</div></li>' : '') + '</ul>';
+    if (rounded) html += '<p class="help">بڕەکان نزیک کراونەتەوە.</p>';
+
+    // what is special about this case
+    html += r.notes.map(function (n) { return noteHtml(n, r); }).filter(Boolean)
+      .map(function (f) { return '<p><strong>' + f[0] + ':</strong> ' + f[1] + '</p>'; }).join('');
+
+    // for those who want more
+    html += '<div class="result__more">';
     if (differs.length) {
-      html += '<p>لەم حاڵەتەدا مەزهەبەکان یەک ئەنجامیان نییە. بەشی هەر گروپێک لە هەر مەزهەبێکدا:</p><div class="tbl"><table class="cmp"><thead><tr><th>میراتگر</th>' +
-        SCHOOLS.map(function (s) { return '<th class="c ' + s[0] + '">' + s[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
-      r.heirs.forEach(function (h) {
-        var row = SCHOOLS.map(function (s) {
-          var x = others[s[0]].heirs.filter(function (y) { return y.key === h.key; })[0];
-          return '<td class="c">' + (x && x.kind !== 'out' ? frac(x.share) : '<span class="badge no">بێبەش</span>') + '</td>';
-        }).join('');
-        html += '<tr' + (differs.indexOf(h.key) >= 0 ? ' style="background:var(--brand-soft)"' : '') + '><td>' + esc(NAME[h.key]) + '</td>' + row + '</tr>';
-      });
-      html += '</tbody></table></div>';
-    } else {
-      html += '<p>چوار مەزهەبەکە لەم حاڵەتەدا هەمان ئەنجامیان هەیە.</p>';
+      html += details('schools') + '<summary>بەراوردی چوار مەزهەبەکە</summary><div class="tbl"><table><thead><tr><th>میراتگر</th>' +
+        SCHOOLS.map(function (s) { return '<th class="c">' + s[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        r.heirs.map(function (h) {
+          return '<tr><td>' + (differs.indexOf(h.key) >= 0 ? '<b>' + esc(NAME[h.key]) + '</b>' : esc(NAME[h.key])) + '</td>' + SCHOOLS.map(function (s) {
+            var x = others[s[0]].heirs.filter(function (y) { return y.key === h.key; })[0];
+            return '<td class="c">' + (x ? share(x) : 'بێبەش') + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div></details>';
     }
     var jn = jafariNotes(r);
     if (jn.length) {
-      html += '<div class="card jafari"><div class="label">فیقهی جەعفەری</div><p>ئەم ژمێرەرە بەپێی چوار مەزهەبی سوننەیە. فیقهی جەعفەری سیستەمێکی جیاوازی هەیە و لێرەدا:</p><ul>' +
-        jn.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><p><a href="/inheritance/special/#jafari">زیاتر لەبارەی فیقهی جەعفەری</a></p></div>';
+      html += details('jafari') + '<summary>لە فیقهی جەعفەریدا جیاوازە</summary><div><ul>' + jn.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
+        '</ul><a href="/inheritance/special/#jafari">زیاتر لەبارەی فیقهی جەعفەری</a></div></details>';
     }
+    // the masʾala, the classical way; nothing to work out if one heir takes it all
+    if (r.base > 1) html += details('masala') + '<summary>مەسەلەکە بە ڕێگای زانایانی فەرائیز</summary><div>' +
+      (r.asl && r.asl > 1 ? 'بنەمای مەسەلە (ئەسڵ) ' + kd(r.asl) + (r.awlTo ? '، بە عەول بەرز بووەوە بۆ ' + kd(r.awlTo) : '') +
+        (r.base > 1 && r.base !== r.asl && r.base !== r.awlTo ? '، بنەمای کۆتایی (تەصحیح) ' + kd(r.base) : '') + '. ' : '') +
+      'میراتەکە دەکرێتە ' + kd(r.base) + ' بەش: ' + live.map(function (h) {
+        var n = h.share.n * (r.base / h.share.d);
+        return esc(NAME[h.key]) + ' ' + kd(n) + (h.count > 1 ? ' (هەر یەکە ' + kd(n / h.count) + ')' : '');
+      }).join('، ') + (r.rest.n ? '، پاشماوە ' + kd(r.rest.n * (r.base / r.rest.d)) : '') + '.</div></details>';
+    html += '</div>';
 
-    html += '<div class="step__next"><button type="button" class="btn btn--ghost" data-act="link">لەبەرگرتنەوەی بەستەری ئەم حاڵەتە</button><button type="button" class="btn btn--ghost" data-act="print">چاپکردن</button></div>';
-    html += '<p class="caveat"><b>ئاگاداری:</b> ئەم ژمێرەرە بۆ تێگەیشتن و فێربوونە. بۆ دابەشکردنی ڕاستەقینە پرسیار بە زانایەکی شارەزا یان دادگای باری کەسێتیی وڵاتەکەت بکە، بە تایبەتی ئەگەر منداڵی لەدایکنەبوو، کەسی ونبوو، خزمانی دوور، وەسیەتی واجب یان یاسای وڵاتێکی دیاریکراو لە ئارادا بێت.</p>';
+    html += '<div class="acts"><button type="button" class="act" data-act="link">لەبەرگرتنەوەی بەستەر</button><button type="button" class="act" data-act="print">چاپکردن</button><button type="button" class="act" data-act="reset">حاڵەتێکی نوێ</button></div>';
+    html += '<p class="caveat"><b>ئاگاداری:</b> ئەمە ڕێنماییە، نەک فەتوا یان بڕیاری دادگا. بۆ دابەشکردنی ڕاستەقینە پرسیار بە زانایەکی شارەزا و دادگای باری کەسێتیی وڵاتەکەت بکە، بە تایبەتی ئەگەر یەکێک لە <a href="#limits">ئەو حاڵەتانەی ژمێرەرەکە نایانژمێرێت</a> لە ئارادا بێت.</p>';
 
     resBox.innerHTML = html;
     wireResult();
@@ -749,17 +794,25 @@
 
   function wireResult() {
     resBox.querySelectorAll('[data-school]').forEach(function (b) {
-      b.addEventListener('click', function () { state.school = b.getAttribute('data-school'); renderResult(); saveUrl(); });
+      b.addEventListener('click', function () {
+        state.school = b.getAttribute('data-school');
+        renderResult();
+        saveUrl();
+        var on = resBox.querySelector('[data-school][aria-pressed="true"]');
+        if (on) on.focus({ preventScroll: true });
+      });
     });
     var link = resBox.querySelector('[data-act="link"]');
     if (link) link.addEventListener('click', function () {
       saveUrl();
-      var done = function () { link.textContent = 'بەستەرەکە لەبەرگیرایەوە'; setTimeout(function () { link.textContent = 'لەبەرگرتنەوەی بەستەری ئەم حاڵەتە'; }, 2200); };
+      var done = function () { link.textContent = 'بەستەرەکە لەبەرگیرایەوە'; setTimeout(function () { link.textContent = 'لەبەرگرتنەوەی بەستەر'; }, 2200); };
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { prompt('بەستەر:', location.href); });
       else prompt('بەستەر:', location.href);
     });
     var pr = resBox.querySelector('[data-act="print"]');
     if (pr) pr.addEventListener('click', function () { window.print(); });
+    var again = resBox.querySelector('[data-act="reset"]');
+    if (again) again.addEventListener('click', reset);
   }
 
   // ---------- the address ----------
@@ -796,28 +849,37 @@
     if (state.deceased === 'f') state.wife = 0; else state.husband = 0;
     if (['hanafi', 'maliki', 'shafii', 'hanbali'].indexOf(q.s) >= 0) state.school = q.s;
     if (q.e) state.estate = kd(q.e);
+    listed = false;
+    if (!q.f && !q.r) { // only who died, as the section's first page asks: go on from the next question
+      revealed = open = 1;
+      showResult = false;
+      return true;
+    }
     revealed = STEPS.length - 1;
+    open = -1;
     showResult = true;
     return true;
   }
 
-  // ---------- the famous cases ----------
-  root.querySelectorAll('[data-case]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      load('?' + b.getAttribute('data-case'));
+  // ---------- the famous cases, listed under the calculator ----------
+  document.querySelectorAll('[data-case]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // a new tab: the link itself
+      e.preventDefault();
+      load('?' + a.getAttribute('data-case'));
       render();
       scrollToResult();
     });
   });
-  var reset = root.querySelector('[data-act="reset"]');
-  if (reset) reset.addEventListener('click', function () {
+
+  function reset() {
     var keep = state.school;
     Object.keys(state).forEach(function (k) { state[k] = typeof state[k] === 'number' ? 0 : state[k]; });
     state.deceased = null; state.estate = state.funeral = state.debts = state.bequest = ''; state.consent = false; state.school = keep;
-    revealed = 0; showResult = false; fresh = 0;
+    revealed = open = 0; showResult = listed = false;
     render();
-    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+    showStep();
+  }
 
   // A link from another chapter (?f=… without r=1) opens on the result; a reload of a shared or
   // saved address (r=1) stays where the reader was.
@@ -826,7 +888,6 @@
   root.classList.add('is-live');
   var nojs = root.querySelector('.calc__nojs');
   if (nojs) nojs.hidden = true;
-  fresh = loaded ? -1 : 0;
   render();
   if (loaded && arriving) setTimeout(scrollToResult, 80);
 })();

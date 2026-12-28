@@ -70,6 +70,9 @@
     })
     .catch(function () {});
 
+  // A page whose <html> says data-effects="off" goes without them.
+  if (document.documentElement.getAttribute('data-effects') === 'off') return;
+
   var seasons = document.createElement('script');
   seasons.src = '/seasons.js?v=' + SEASONS_V;
   seasons.async = true;

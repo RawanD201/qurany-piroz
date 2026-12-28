@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ckb" dir="rtl" data-effects="off">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,13 +13,13 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script src="/app-icon.js?v=20261126a"></script>
+    <script src="/app-icon.js?v=20261228a"></script>
     <script src="/fiqh/font-size.js?v=20261209a"></script>
-    <link rel="stylesheet" href="/fiqh/fiqh.css?v=20261219">
+    <link rel="stylesheet" href="/fiqh/pages.css?v=20261228a">
   </head>
   <body>
     <header class="bar">
-      <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="32" height="32"><span>قورئانی پیرۆز</span></a>
+      <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="28" height="28"><span>قورئانی پیرۆز</span></a>
       <a class="bar__sec" href="/inheritance/">میرات</a>
       <div class="fs" role="group" aria-label="قەبارەی نووسین" hidden>
         <button type="button" data-step="-1" aria-label="نووسینی بچووکتر" title="نووسینی بچووکتر"><span class="fs__a fs__a--s" aria-hidden="true">ئا</span><span aria-hidden="true">−</span></button>
@@ -28,40 +28,16 @@
       </div>
     </header>
     <main>
-      <nav class="crumbs" aria-label="شوێن"><a href="/">قورئانی پیرۆز</a><span aria-hidden="true">‹</span><a href="/inheritance/">میرات</a><span aria-hidden="true">‹</span><span>ژمێرەری میرات</span></nav>
-      <header class="head">
-        <p class="eyebrow">بەشی چوارەم · النساء ١١، ١٢، ١٧٦</p>
+      <header>
         <h1>ژمێرەری میرات</h1>
-        <p class="lede">هەنگاو بە هەنگاو بڵێ کێ کۆچی دوایی کردووە و کێ لە خزمانی لە ژیاندان. ژمێرەرەکە تەنیا ئەو پرسیارانە دەکات کە وەڵامەکەیان کار دەکاتە سەر ئەنجام و لە هەر هەنگاوێکدا دەڵێت بۆچی. لە کۆتاییدا بەشی هەر میراتگرێک بە کەرت و بە بڕی پارە دەردەکەوێت، لەگەڵ بەڵگەی هەر بەشێک لە قورئان و فەرموودە و بەراوردی چوار مەزهەبەکە.</p>
-        <ul class="meta"><li>بەشی ٤ لە ٤</li><li>کەرتی تەواو، بێ نزیککردنەوە</li><li>حەنەفی، مالیکی، شافیعی، حەنبەلی</li><li>تێبینیی جەعفەری</li></ul>
+        <p class="lede">ژمێرەرەکە تەنیا ئەو پرسیارانە دەکات کە وەڵامەکەیان کار دەکاتە سەر ئەنجام.</p>
       </header>
 
       <section class="calc" id="calc" aria-label="ژمێرەری میرات">
-        <div class="calc__intro">
-          <h2>خێزانەکە</h2>
-          <button type="button" class="btn btn--ghost" data-act="reset">دەستپێکردنەوە</button>
+        <div class="tool">
+          <p class="calc__nojs">ژمێرەرەکە پێویستی بە JavaScript هەیە. بەبێ ئەو دەتوانیت <a href="/inheritance/shares/">بەشە دیاریکراوەکان</a> و <a href="/inheritance/heirs/">ڕێساکانی بێبەشکردن</a> بخوێنیتەوە.</p>
+          <ol class="wiz" aria-label="هەنگاوەکان"></ol>
         </div>
-        <details class="proof cases">
-          <summary>حاڵەتە ناسراوەکان: بە یەک کرتە تاقییان بکەرەوە</summary>
-          <div class="proof__body">
-            <div class="presets">
-              <button type="button" data-case="f=wife:1,daughter:2,fB:1">کچانی سەعد کوڕی ڕەبیع</button>
-              <button type="button" data-case="f=daughter:1,sonDaughter:1,fS:1">حوکمی ئیبن مەسعود</button>
-              <button type="button" data-case="d=f&amp;f=husband:1,father:1,mother:1">عومەرییە (مێرد)</button>
-              <button type="button" data-case="f=wife:1,father:1,mother:1">عومەرییە (ژن)</button>
-              <button type="button" data-case="f=wife:1,daughter:2,father:1,mother:1">مینبەرییە (عەول)</button>
-              <button type="button" data-case="d=f&amp;f=husband:1,mother:1,fS:2,uB:2">ئوممولفورووخ (عەول بۆ ١٠)</button>
-              <button type="button" data-case="d=f&amp;f=husband:1,mother:1,uB:2,fB:1">موشتەرەکە</button>
-              <button type="button" data-case="d=f&amp;f=husband:1,mother:1,grandfather:1,fS:1">ئەکدەرییە</button>
-              <button type="button" data-case="f=grandfather:1,fS:1,pB:1">عەشرییە</button>
-              <button type="button" data-case="f=mother:1,daughter:1">ڕەد</button>
-              <button type="button" data-case="f=wife:1,mother:1,daughter:1">ڕەد لەگەڵ ژن</button>
-              <button type="button" data-case="f=son:2,daughter:1,wife:1,mother:1">کوڕ و کچ</button>
-            </div>
-          </div>
-        </details>
-        <p class="calc__nojs card weak">ژمێرەرەکە پێویستی بە JavaScript هەیە. بەبێ ئەو دەتوانیت <a href="/inheritance/shares/">بەشە دیاریکراوەکان</a> و <a href="/inheritance/heirs/">ڕێساکانی بێبەشکردن</a> بخوێنیتەوە.</p>
-        <ol class="wiz" aria-label="هەنگاوەکان"></ol>
         <section class="result" hidden aria-labelledby="result-title"></section>
       </section>
 
@@ -98,7 +74,23 @@
           <li><strong>وەسیەتی واجب و یاسای وڵاتان:</strong> هەندێک یاسای نوێ بەشێک بە ناوی «وەسیەتی واجب» دەدەنە منداڵی کوڕ یان کچێک کە پێش باوکی مردووە. ئەمە لە چوار مەزهەبەکەدا نییە و پشت بە ڕای ئیبن حەزم دەبەستێت کە وەسیەت بۆ خزمانی بێبەش لە میرات بە پێویست دەزانێت [البقرة: ١٨٠]؛ لێرەدا ناژمێردرێت.</li>
           <li><strong>عەسەبەی دوور کە لە لیستەکەدا نین:</strong> کوڕی کوڕی برا، کوڕی کوڕی مام، مامی باوک. ئەگەر لە حاڵەتەکەتدا ئەوانە نزیکترین عەسەبەن، پرسیار بکە.</li>
         </ul>
-        <p class="caveat"><b>ئاگاداری:</b> ئەم ژمێرەرە ڕێنماییە بۆ تێگەیشتن، نەک فەتوا یان بڕیاری دادگا. بۆ دابەشکردنی ڕاستەقینە پرسیار بە زانایەکی شارەزا و دادگای باری کەسێتیی وڵاتەکەت بکە.</p>
+
+        <h2 id="cases">حاڵەتە ناسراوەکان</h2>
+        <p>هەر یەکێکیان لە ژمێرەرەکەدا دەکرێتەوە.</p>
+        <ul class="cases">
+          <li><a href="?f=wife:1,daughter:2,fB:1" data-case="f=wife:1,daughter:2,fB:1">کچانی سەعد کوڕی ڕەبیع</a></li>
+          <li><a href="?f=daughter:1,sonDaughter:1,fS:1" data-case="f=daughter:1,sonDaughter:1,fS:1">حوکمی ئیبن مەسعود</a></li>
+          <li><a href="?d=f&amp;f=husband:1,father:1,mother:1" data-case="d=f&amp;f=husband:1,father:1,mother:1">عومەرییە (مێرد)</a></li>
+          <li><a href="?f=wife:1,father:1,mother:1" data-case="f=wife:1,father:1,mother:1">عومەرییە (ژن)</a></li>
+          <li><a href="?f=wife:1,daughter:2,father:1,mother:1" data-case="f=wife:1,daughter:2,father:1,mother:1">مینبەرییە (عەول)</a></li>
+          <li><a href="?d=f&amp;f=husband:1,mother:1,fS:2,uB:2" data-case="d=f&amp;f=husband:1,mother:1,fS:2,uB:2">ئوممولفورووخ (عەول بۆ ١٠)</a></li>
+          <li><a href="?d=f&amp;f=husband:1,mother:1,uB:2,fB:1" data-case="d=f&amp;f=husband:1,mother:1,uB:2,fB:1">موشتەرەکە</a></li>
+          <li><a href="?d=f&amp;f=husband:1,mother:1,grandfather:1,fS:1" data-case="d=f&amp;f=husband:1,mother:1,grandfather:1,fS:1">ئەکدەرییە</a></li>
+          <li><a href="?f=grandfather:1,fS:1,pB:1" data-case="f=grandfather:1,fS:1,pB:1">عەشرییە</a></li>
+          <li><a href="?f=mother:1,daughter:1" data-case="f=mother:1,daughter:1">ڕەد</a></li>
+          <li><a href="?f=wife:1,mother:1,daughter:1" data-case="f=wife:1,mother:1,daughter:1">ڕەد لەگەڵ ژن</a></li>
+          <li><a href="?f=son:2,daughter:1,wife:1,mother:1" data-case="f=son:2,daughter:1,wife:1,mother:1">کوڕ و کچ</a></li>
+        </ul>
       </article>
 
       <section class="sources">
@@ -115,13 +107,10 @@
         </ul>
       </section>
 
-      <nav class="pn" aria-label="بەشەکانی تر">
-        <a class="prev" href="/inheritance/special/" style="grid-column:1/-1"><small>بەشی پێشوو</small><b>حاڵەتە تایبەتەکان و جیاوازیی مەزهەبەکان</b></a>
-      </nav>
     </main>
     <footer>© قورئانی پیرۆز — پەڕتووکی خوا</footer>
-    <script src="/fiqh/fold.js?v=20261210b"></script>
+    <script src="/fiqh/fold.js?v=20261228a"></script>
     <script src="/inheritance/assets/faraid.js?v=20261209a"></script>
-    <script src="/inheritance/assets/calc.js?v=20261209a"></script>
+    <script src="/inheritance/assets/calc.js?v=20261228a"></script>
   </body>
 </html>

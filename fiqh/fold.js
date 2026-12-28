@@ -1,15 +1,15 @@
 /* The folding sections of the «میرات» and «تەڵاق» pages (/inheritance/, /divorce/), as on the
-   «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» articles; fiqh.css has their look.
+   «پرسیارە باوەکان لەبارەی ئایەتەکانەوە» articles; pages.css has their look.
    Each heading of the page's text (an h2 with an id, directly in .body) becomes a button that opens and
    closes the text under it, up to the next heading or the «how to read this section» box. The sources fold
    under their own heading. All start closed but a heading marked data-open, so a page opens on its title,
-   the short answer and the list of headings, which take the place of the table of contents. A button above
-   them opens or closes them all.
+   the short answer and the list of headings, which serve as the table of contents. Where there are six or
+   more, a button above them opens or closes them all.
    A link to a section, or to anything inside one, opens it first. So does an address that points into one:
    a section or a place in it (#s3, #awl), a step of a chart (#idda-r1) or a chart's answers (#idda=0.1.2),
    which flow.js then follows and scrolls to; this script is loaded before flow.js for that. Chrome's find
-   in page opens a folded section too (hidden="until-found"). Printing opens everything and puts it back
-   afterwards. Without JavaScript nothing folds. */
+   in page opens a folded section too (hidden="until-found"). Printing opens everything, every <details>
+   included, and puts it back afterwards. Without JavaScript nothing folds. */
 (function () {
   'use strict';
 
@@ -85,18 +85,19 @@
       secs.push(makeFold(h, panel));
     });
 
-    var tools = document.createElement('div');
-    tools.className = 'secs__tools';
-    tools.innerHTML = '<button class="tgl" type="button"></button>';
-    heads[0].before(tools);
-    secToggle = tools.firstChild;
-    secToggle.addEventListener('click', function () {
-      var open = secs.some(function (s) { return !s.open; });
-      secs.forEach(function (s) { setOpen(s, open); });
+    if (heads.length >= 6) {
+      var tools = document.createElement('div');
+      tools.className = 'secs__tools';
+      tools.innerHTML = '<button class="act" type="button"></button>';
+      heads[0].before(tools);
+      secToggle = tools.firstChild;
+      secToggle.addEventListener('click', function () {
+        var open = secs.some(function (s) { return !s.open; });
+        secs.forEach(function (s) { setOpen(s, open); });
+        syncToggle();
+      });
       syncToggle();
-    });
-    syncToggle();
-    document.documentElement.classList.add('secs-on');
+    }
 
     // ---------- the sources ----------
     var srcTitle = document.querySelector('section.sources > h2');
@@ -151,15 +152,18 @@
   }
 
   // ---------- printing ----------
-  var wasOpen = null;
+  var wasOpen = null, wasShut = [];
   window.addEventListener('beforeprint', function () {
     wasOpen = folds.map(function (f) { return f.open; });
     folds.forEach(function (f) { setOpen(f, true); });
+    wasShut = Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));
+    wasShut.forEach(function (d) { d.open = true; });
   });
   window.addEventListener('afterprint', function () {
     if (!wasOpen) return;
     folds.forEach(function (f, i) { setOpen(f, wasOpen[i]); });
     wasOpen = null;
+    wasShut.forEach(function (d) { d.open = false; });
     syncToggle();
   });
 })();
