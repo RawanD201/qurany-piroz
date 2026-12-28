@@ -1,0 +1,3314 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "ahmadiyya",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئەحمەدییە",
+    "orig": "الأحمدية",
+    "en": "Ahmadiyya",
+    "aka": [
+     "بزووتنەوەی ئەحمەدی",
+     "ئەحمەدییەکانی هیندستان"
+    ]
+   },
+   "begin": {
+    "t": "میرزا غوڵام ئەحمەد لە ٢٣ـی ٣ـی ١٨٨٩دا بەیعەتی لە لایەنگرانی وەرگرت و بەمە کۆمەڵەکەی دامەزراند. ئەو کاتە پەنجاب بەشێک بوو لە هیندستانی ژێر دەسەڵاتی بەریتانیا.",
+    "e": [
+     [
+      "w",
+      "established the Community on 23 March 1889 by formally accepting allegiance from his supporters"
+     ],
+     [
+      "er",
+      "founded in 1889 in the Indian province of the Panjāb"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامەزرێنەرەکەی میرزا غوڵام ئەحمەدە (١٨٣٥ ـ ١٩٠٨)، خەڵکی شاری قادیان.",
+    "e": [
+     [
+      "of",
+      "Mirza Ghulam Ahmad (peace be on him) (1835-1908) of Qadian"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سەرەتا لە هیندستان بوو و دوایی گەیشتە پاکستان. دوای بڕیارێکی ساڵی ١٩٨٤ی پاکستان، بارەگای سەرەکی لە ڕەبوەوە گوازرایەوە بۆ لەندەن.",
+    "e": [
+     [
+      "er",
+      "the headquarters of the Aḥmadī movement moved from Rabwah (in Pakistan) to London"
+     ],
+     [
+      "w",
+      "1984 Mirza Tahir Ahmad migrates to London, England"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کۆمەڵەکە خۆی دەڵێت لە زیاتر لە ٢٠٠ وڵاتدا ئەندامی هەیە و ژمارەیان دەیان ملیۆنە. ویکیپیدیا بە نێوان ١٥ و ٢٠ ملیۆن کەسی دادەنێت.",
+    "e": [
+     [
+      "of",
+      "spans over 200 nations with membership exceeding tens of millions"
+     ],
+     [
+      "w",
+      "estimated to number between 15 and 20 million worldwide"
+     ]
+    ]
+   },
+   "split": {
+    "t": "میرزا غوڵام ئەحمەد دەیگوت خوا ناوی پێغەمبەری لێ ناوە. موسڵمانان باوەڕیان وایە پێغەمبەرایەتی بە محەمەد ﷺ کۆتایی هاتووە، بۆیە زانایانی سوننە بە توندی دژی وەستان.",
+    "e": [
+     [
+      "er",
+      "Since this assertion is contrary to the Muslim belief that all prophecy came to an end"
+     ],
+     [
+      "er",
+      "the most vociferous denunciations of the Sunnī"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٧٤ پەرلەمانی پاکستان دەستووری گۆڕی و ئەحمەدییەکانی بە ناموسڵمان ناساند. ئەحمەدییەکان خۆیان بە توندی دژی ئەم بڕیارە وەستان.",
+     "e": [
+      [
+       "er",
+       "against the fierce opposition of the Aḥmadīs"
+      ],
+      [
+       "er",
+       "the Pakistani parliament adopted a constitutional amendment declaring them non-Muslims"
+      ],
+      [
+       "er",
+       "This objective was attained in 1974"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩٨٤ لە پاکستان بڕیارێکی سەرۆکایەتی زۆربەی ئەو کارە ئایینییانەی کە ئەحمەدییەکان دەیکەن کرد بە تاوان و سزاکەشی سێ ساڵ زیندانی بوو.",
+     "e": [
+      [
+       "er",
+       "transformed much of the religious observance of the Aḥmadiyah into a criminal offense, punishable by three years of imprisonment"
+      ],
+      [
+       "er",
+       "a presidential \"Ordinance no. XX of 1984\""
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩١٤ بزووتنەوەکە بوو بە دوو لق: قادیانی و لاهۆری.",
+     "e": [
+      [
+       "er",
+       "The Aḥmadī movement split in 1914 into two branches"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە میرزا غوڵام ئەحمەد هاتنەوەی مەجازیی عیسای مەسیح و ئەو مەهدییەیە کە محەمەد ﷺ هەواڵی هاتنی داوە.",
+     "e": [
+      [
+       "of",
+       "claimed to be the metaphorical second coming of Jesus Christ and the Mahdi"
+      ]
+     ]
+    },
+    {
+     "t": "غوڵام ئەحمەد دەیگوت قورئان دوایین کتێبە و شەریعەتی ئیسلام هەمیشە دەمێنێتەوە، بەڵام پێغەمبەرێک کە نە کتێبی نوێ و نە شەریعەتی نوێ بهێنێت، دەکرێت لەناو موسڵماناندا دەرکەوێت.",
+     "e": [
+      [
+       "er",
+       "the Qurʾān is the last book to be revealed and Muslim law will remain valid forever"
+      ],
+      [
+       "er",
+       "a prophet who does not bring a new book and does not promulgate a new law may appear in the Muslim community at any time"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن جیهاد بە شمشێر لەم سەردەمەدا جێی نییە و دەبێت بە «جیهادی قەڵەم» (واتە نووسین و گفتوگۆ) بەرگری لە ئیسلام بکرێت.",
+     "e": [
+      [
+       "of",
+       "bloodless, intellectual “jihad of the pen.”"
+      ]
+     ]
+    },
+    {
+     "t": "جێنشینی دامەزرێنەرەکەیان ناسناوی «خەلیفەی مەسیح»ی هەیە. پێنجەمینیان، میرزا مەسروور ئەحمەد، لە ٢٢ـی ٤ـی ٢٠٠٣ەوە ڕابەرییان دەکات.",
+     "e": [
+      [
+       "er",
+       "the fifth successor, assumed office on April 22, 2003"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک موسڵمان بە «قادیانی» یان «میرزایی» ناویان دەبەن. ئەم دوو ناوە بە سووکایەتی دادەنرێن و کۆمەڵەکە خۆی بەکاریان ناهێنێت.",
+    "e": [
+     [
+      "w",
+      "using the pejorative terms Qādiyānī or Mirzaī"
+     ],
+     [
+      "w",
+      "are never used by the Ahmadiyya Muslim Community itself"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ahmadiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahmadiyya"
+    },
+    "er": {
+     "title": "Aḥmadiyah — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/ahmadiyah"
+    },
+    "of": {
+     "title": "Ahmadiyya Muslim Community — alislam.org",
+     "url": "https://www.alislam.org/ahmadiyya-muslim-community/"
+    }
+   }
+  },
+  {
+   "id": "ahmadiyya-qadian",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "ahmadiyya",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "کۆمەڵەی موسڵمانانی ئەحمەدی (لقی قادیان)",
+    "orig": "الجماعة الإسلامية الأحمدية",
+    "en": "Ahmadiyya Muslim Community",
+    "aka": [
+     "ئەحمەدییەکانی قادیان",
+     "ئەحمەدییەکانی ڕەبوە"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩١٤، کاتێک میرزا بەشیرەددین مەحموود ئەحمەد بوو بە خەلیفەی دووەم، ئەم لقە وەک زۆرینەی ئەحمەدییەکان جیا بووەوە.",
+    "e": [
+     [
+      "w",
+      "Mirza Basheer-ud-Din Mahmood Ahmad is elected as the Second Caliph"
+     ],
+     [
+      "er",
+      "split in 1914 into two branches"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ساڵی ١٩٤٨ شاری ڕەبوەیان لە پاکستان کرد بە بارەگا. لە ساڵی ٢٠١٩ەوە بارەگایان لە ئیسلامئابادی تیلفۆردە، لە باشووری ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "establishes the city of Rabwah as the new headquarters of the Community"
+     ],
+     [
+      "w",
+      "moved from the Fazl Mosque in Southfields, London to Islamabad in Tilford, Surrey"
+     ],
+     [
+      "w",
+      "1948 Mirza Basheer-ud-Din Mahmood Ahmad establishes the city of Rabwah"
+     ],
+     [
+      "w",
+      "In 2019, the fifth caliph moved the headquarters to Islamabad, Tilford, England"
+     ]
+    ]
+   },
+   "split": {
+    "t": "جیاوازیی سەرەکییان لەگەڵ لقی لاهۆر ئەوەیە کە جەخت لەسەر پێغەمبەرایەتیی غوڵام ئەحمەد دەکەنەوە.",
+    "e": [
+     [
+      "er",
+      "branch stressed Ghulām Aḥmad's claim to prophethood"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵەکە دەڵێت زیاتر لە ١٦ هەزار مزگەوت و ٦٠٠ قوتابخانە و ٣٠ نەخۆشخانەی دروست کردووە و قورئانی وەرگێڕاوەتە سەر زیاتر لە ٧٠ زمان.",
+     "e": [
+      [
+       "of",
+       "has built over 16,000 mosques, 600 schools, and 30 hospitals"
+      ],
+      [
+       "of",
+       "translated the Holy Quran into over 70 languages"
+      ]
+     ]
+    },
+    {
+     "t": "مزگەوت و ناوەندی بانگخوازییان لە زۆر شاری ڕۆژاوا و ئەفریقا و ئاسیا هەیە.",
+     "e": [
+      [
+       "er",
+       "mosques and missionary centers have been established not only on the Indian subcontinent, but also in numerous cities of the Western world"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە خەلافەت هەیە: دوای غوڵام ئەحمەد پێنج خەلیفە هاتوون و خەلیفە سەرۆکی ڕۆحی و بەڕێوەبەریی کۆمەڵەکەیە.",
+     "e": [
+      [
+       "of",
+       "Five Khalifas have succeeded Mirza Ghulam Ahmad since his demise"
+      ],
+      [
+       "of",
+       "serves as the community’s spiritual and administrative head"
+      ]
+     ]
+    },
+    {
+     "t": "ئەوەی دەبێتە ئەندام، بەیعەت دەدات و پەیمان دەدات هەتا مردن خۆی لە هاوبەشدانان بۆ خوا بپارێزێت.",
+     "e": [
+      [
+       "bai",
+       "shall abstain from Shirk (association of any partner with God) right up to the day of"
+      ]
+     ]
+    },
+    {
+     "t": "بە فەرمی پشتگیریی جیاکردنەوەی مزگەوت و دەوڵەت دەکەن.",
+     "e": [
+      [
+       "of",
+       "endorse the separation of mosque and state"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ahmadiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahmadiyya"
+    },
+    "er": {
+     "title": "Aḥmadiyah — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/ahmadiyah"
+    },
+    "of": {
+     "title": "Ahmadiyya Muslim Community — alislam.org",
+     "url": "https://www.alislam.org/ahmadiyya-muslim-community/"
+    },
+    "bai": {
+     "title": "Conditions of Initiation (Bai’at) — alislam.org",
+     "url": "https://www.alislam.org/library/articles/conditions-initiation-baiat/"
+    }
+   }
+  },
+  {
+   "id": "ahmadiyya-lahore",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "ahmadiyya",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "بزووتنەوەی ئەحمەدیی لاهۆر",
+    "orig": "احمدیہ انجمن اشاعت اسلام لاہور",
+    "en": "Lahore Ahmadiyya Movement",
+    "aka": [
+     "ئەحمەدییەکانی لاهۆر"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩١٤، دوای مردنی یەکەم جێنشینی غوڵام ئەحمەد، دامەزرا.",
+    "e": [
+     [
+      "w",
+      "formed in 1914 as a result of ideological and administrative differences following the demise of Hakim Nur-ud-Din"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەکەم ڕابەری مەولانا محەمەد عەلی بوو کە لە ١٩١٤ەوە هەتا مردنی لە ساڵی ١٩٥١دا سەرۆکی بوو.",
+    "e": [
+     [
+      "w",
+      "led the Lahore Ahmadiyya Movement as Amīr (President) from 1914 until his death in 1951"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی خەمڵاندنی دەستەی کۆچبەرانی کەنەدا و نووسەر سایمۆن ڕۆس ڤالێنتاین، ٥ هەزار تا ١٠ هەزاریان لە پاکستانن و لە جیهاندا نزیکەی ٣٠ هەزارن.",
+    "e": [
+     [
+      "w",
+      "between 5,000 and 10,000 Lahori Ahmadis in Pakistan and as many as 30,000 worldwide"
+     ]
+    ]
+   },
+   "split": {
+    "t": "محەمەد عەلی و هاوڕێکانی بەیعەتیان بە خەلیفەی دووەم نەدا. ناکۆکییەکە لەسەر جۆری پێغەمبەرایەتیی غوڵام ئەحمەد و شێوەی بەڕێوەبردنی کۆمەڵەکە بوو، بۆیە شاری قادیانیان جێ هێشت و چوونە لاهۆر.",
+    "e": [
+     [
+      "w",
+      "refrained from pledging their allegiance to him, eventually leaving Qadian and relocating to Lahore"
+     ],
+     [
+      "w",
+      "centred mainly upon the nature of Ghulam Ahmad's prophethood"
+     ],
+     [
+      "er",
+      "should be considered merely as a renewer (mujaddid) of Islam"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەلیفەیان نییە. ئەنجومەنێک بەڕێوەیان دەبات کە سەرۆکەکەی «ئەمیر»ی پێ دەگوترێت.",
+     "e": [
+      [
+       "w",
+       "administered, instead, by a body of people called the Anjuman (Council), headed by an Amīr"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک زانای سوننە ئەندامانی ئەم لقە بە موسڵمان دادەنێن، بەڵام یاساکانی پاکستان ئەمانیشی گرتەوە.",
+     "e": [
+      [
+       "w",
+       "some Orthodox Sunni scholars considering the members of the Lahore Ahmadiyya Movement as Muslims"
+      ],
+      [
+       "w",
+       "the group was subsumed within Pakistan's anti-Ahmadi laws"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن دوای محەمەد ﷺ هیچ پێغەمبەرێک نایەت، نە کۆن وەک عیسا و نە نوێ.",
+     "e": [
+      [
+       "w",
+       "no prophet can appear after Muhammad, neither a past one like Jesus, nor a new one"
+      ]
+     ]
+    },
+    {
+     "t": "غوڵام ئەحمەد بە موجەدید (نوێکەرەوەی ئایین) و مەسیح و مەهدیی بەڵێنپێدراو دەزانن، بەڵام وشەی «پێغەمبەر» بۆ ئەو بە واتای سۆفییانە وەردەگرن، نەک واتای ڕاستەقینە.",
+     "e": [
+      [
+       "w",
+       "believe Ghulam Ahmad to be a Mujaddid (reformer) and also affirm his status as the promised Messiah and Mahdi"
+      ],
+      [
+       "w",
+       "understanding his prophetic status to be of a Sufistic or mystical rather than theologically technical nature"
+      ]
+     ]
+    },
+    {
+     "t": "ئەم قسەیەی غوڵام ئەحمەد دەکەنە بەڵگە: «هیچ کتێبێکمان نییە جگە لە قورئانی پیرۆز، هیچ پێغەمبەرێکمان نییە جگە لە محەمەد مستەفا ﷺ و هیچ ئایینێکمان نییە جگە لە ئیسلام.»",
+     "e": [
+      [
+       "of",
+       "We have no Book but the Holy Quran, no rasul but Muhammad Mustafa, and no religion but Islam"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Lahore Ahmadiyya Movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lahore_Ahmadiyya_Movement"
+    },
+    "of": {
+     "title": "The Lahore Ahmadiyya Movement — ahmadiyya.org",
+     "url": "https://ahmadiyya.org/"
+    },
+    "er": {
+     "title": "Aḥmadiyah — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/ahmadiyah"
+    }
+   }
+  },
+  {
+   "id": "quranists",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "قورئانییەکان",
+    "orig": "القرآنيون",
+    "en": "Quranism",
+    "aka": [
+     "ئەهلی قورئان",
+     "ئەوانەی تەنیا قورئان دەکەنە سەرچاوە"
+    ]
+   },
+   "begin": {
+    "t": "ئەم ڕەوتە بە شێوەی نوێ لە سەدەی نۆزدەیەم و بیستەمی زایینیدا لە هیندستان و میسر دەرکەوت.",
+    "e": [
+     [
+      "w",
+      "While modern Qur'anism emerged during the 19th and 20th centuries in regions such as India and Egypt"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. سەید ئەحمەد خان لە هیندستان ڕێگەی بۆ خۆش کرد و لە سەرەتای سەدەی بیستەمدا عەبدوڵڵا چەکڕالەوی (مردووی ١٩١٦) لە لاهۆر کۆمەڵەی «ئەهلی قورئان»ی دامەزراند.",
+    "e": [
+     [
+      "w",
+      "The movement introduced by Syed Ahmad Khan was the most influential"
+     ],
+     [
+      "w",
+      "Abdullah Chakralawi (d. 1916) founded the community"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یەک کۆمەڵەی یەکگرتوو نین. لە میسر و پاکستان و هیندستان و نەیجیریا و تورکیا و ئەمریکا و شوێنی تر گرووپ و نووسەریان هەیە.",
+    "e": [
+     [
+      "w",
+      "In Egypt, Quranists are a religious minority"
+     ],
+     [
+      "w",
+      "has followers in Pakistan and Europe, among other places"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان بە وردی دیار نییە. ویکیپیدیا بە دەیان هەزار کەس تا نزیکەی یەک ملیۆن دایدەنێت.",
+    "e": [
+     [
+      "w",
+      "estimated to encompass tens of thousands to potentially a million followers globally"
+     ]
+    ]
+   },
+   "split": {
+    "t": "جیاوازیی بنەڕەتییان لەگەڵ سوننە و شیعە ئەوەیە کە فەرموودە و سوننەت بە سەرچاوەی یاسای ئایینی نازانن.",
+    "e": [
+     [
+      "w",
+      "reject the authority of sources outside of the Qur'an like Hadith and Sunnah"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە میسر ناسراوترین دەنگیان ئەحمەد سوبحی مەنسوورە. مامۆستای زانکۆی ئەزهەر بوو، دەرکرا و زیندانی کرا و دوایی وەک پەنابەر چووە ئەمریکا.",
+     "e": [
+      [
+       "gn",
+       "was dismissed from the religious university in 1987 and jailed for two months"
+      ],
+      [
+       "gn",
+       "living as a political refugee in the US since 2001"
+      ]
+     ]
+    },
+    {
+     "t": "خوشکی ئەحمەد مەنسوور ساڵی ٢٠٠٧ گوتی: «ئێمە فیرقە نین، بەڵکوو قوتابخانەیەکی فکرین.»",
+     "e": [
+      [
+       "gn",
+       "We are not a sect, but an ideological school"
+      ],
+      [
+       "gn",
+       "Egypt to further probe Quranists Last updated: August 10, 2007"
+      ]
+     ]
+    },
+    {
+     "t": "ئەزهەر، گەورەترین دامەزراوەی سوننە، بە توندی ڕەخنەیان لێ دەگرێت. مامۆستایەکی شەریعەت لەوێ ڕای وابوو ئەوەی سوننەت ڕەت بکاتەوە، موسڵمان نییە.",
+     "e": [
+      [
+       "gn",
+       "The one who denies the Sunnah, which is a major source of legislation in Islam, is not a Muslim"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "قورئان بە تاکە سەرچاوەی تەواو و ڕوونی یاسا و ڕێنمایی دەزانن.",
+     "e": [
+      [
+       "w",
+       "holds the Qur'an to be the sole, complete, and self-explanatory source of religious law and guidance"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن ئەرکی محەمەد ﷺ تەنیا گەیاندنی قورئان بوو، نەک دانانی یاسای ئایینی لە خۆیەوە.",
+     "e": [
+      [
+       "w",
+       "his role was confined to conveying the Qur'anic revelation"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان بە قورئان لێک دەدەنەوە، واتە ئایەتێک بە ئایەتێکی تر ڕوون دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "explaining the Qur'an with the Qur'an"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ویکیپیدیا، ڕۆژی سێ جار نوێژ دەکەن، چونکە دەڵێن پێنج نوێژەکە لە فەرموودەوە هاتووە نەک لە قورئانەوە.",
+     "e": [
+      [
+       "w",
+       "Quranists pray three times a day; they do not recognise the Hadiths that specify five prayers per day"
+      ]
+     ]
+    },
+    {
+     "t": "بەردبارانی شەیتان و ماچکردنی بەردی ڕەش لە حەجدا ڕەت دەکەنەوە، چونکە لە قورئاندا نەهاتوون.",
+     "e": [
+      [
+       "w",
+       "such as kissing or hugging the Black Stone and the symbolic Stoning of the Devil are rejected"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێکیان لە میسر گیراون. لە مانگی ٥ـی ٢٠٠٧دا پێنج کەسیان بە تۆمەتی سووکایەتی بە ئیسلام دەستگیر کرا.",
+    "e": [
+     [
+      "gn",
+      "ordered that five members of a banned group be kept in detention"
+     ],
+     [
+      "gn",
+      "The detainees, arrested on May 29, face charges of contempt for Islam"
+     ],
+     [
+      "gv",
+      "Quranists Arrested"
+     ],
+     [
+      "gv",
+      "Posted 25 June 2007"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Quranism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quranism"
+    },
+    "gn": {
+     "title": "Egypt to further probe Quranists — Gulf News, 2007",
+     "url": "https://gulfnews.com/news/region/egypt/egypt-to-further-probe-quranists-1.194832"
+    },
+    "gv": {
+     "title": "Egypt: Quranists Arrested — Global Voices, 2007",
+     "url": "https://globalvoices.org/2007/06/25/egypt-quranists-arrested/"
+    }
+   }
+  },
+  {
+   "id": "submitters",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "quranists",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "موسڵمانانی تەسلیم (سەبمیتەرز)",
+    "orig": "United Submitters International",
+    "en": "United Submitters International",
+    "aka": [
+     "لایەنگرانی ڕەشاد خەلیفە",
+     "Submitters"
+    ]
+   },
+   "begin": {
+    "t": "ڕەشاد خەلیفە لە شاری توسانی ویلایەتی ئەریزۆنای ئەمریکا دایمەزراند. گۆڤاری مانگانەی کۆمەڵەکە لە ساڵی ١٩٨٥ەوە دەردەچێت.",
+    "e": [
+     [
+      "w",
+      "founded by Khalifa has its center in Tucson, Arizona"
+     ],
+     [
+      "w",
+      "has published a monthly newsletter with the title Submitter's Perspective since 1985"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕەشاد خەلیفە (١٩٣٥ ـ ١٩٩٠) کیمیازانێکی میسری ـ ئەمریکی بوو. لە ٣١ـی ١ـی ١٩٩٠ لەناو مزگەوتەکەی خۆیدا بە چەقۆ کوژرا.",
+    "e": [
+     [
+      "r",
+      "was an Egyptian-American biochemist"
+     ],
+     [
+      "r",
+      "On January 31, 1990, Khalifa was found stabbed to death inside the Mosque of Tucson"
+     ],
+     [
+      "r",
+      "Egyptian-American Quranist (1935–1990)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەبری وشەی «ئیسلام» وشەی ئینگلیزیی Submission (تەسلیمبوون بە خوا) بەکار دەهێنن و خۆیان بە «تەسلیمبوو» ناو دەبەن.",
+     "e": [
+      [
+       "of",
+       "Islam” is simply an Arabic word which means “submission to God"
+      ],
+      [
+       "r",
+       "used the English words “Submission” and “Submitter” instead of the Arabic words"
+      ]
+     ]
+    },
+    {
+     "t": "خەلیفە خۆی بە نێردراوی خوا (ڕەسوول) ناساند. لەبەر ئەمە موسڵمانانی تر دژی وەستان.",
+     "e": [
+      [
+       "r",
+       "declaring himself as a divine messenger who communicated with Gabriel, drew opposition from other Muslims"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دروشمیان ئەمەیە: «قورئان، هەموو قورئان و هیچ جگە لە قورئان.» فەرموودە و سوننەت ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "The Quran, the whole Quran, and nothing but the Quran"
+      ],
+      [
+       "r",
+       "accretions that found their way into Islam via hadith and sunnah"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «موعجیزەی ژمارە ١٩» هەیە: خەلیفە دەیگوت لە هەموو پێکهاتەی قورئاندا ڕێکخستنێکی ژمارەیی لەسەر ١٩ هەیە و ئەمە بەڵگەیە کە قورئان لە خواوەیە.",
+     "e": [
+      [
+       "w",
+       "a mathematical code in the Qur'an"
+      ],
+      [
+       "w",
+       "which according to Khalifa can be found everywhere in the structure of the Quran"
+      ],
+      [
+       "w",
+       "The number 19, which is mentioned in chapter 74 of the Qur'an"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن هەر کەسێک بەتەنیا خوا بپەرستێت، دەکرێت بە «موسڵمان» دابنرێت.",
+     "e": [
+      [
+       "of",
+       "Anyone can be a “Muslim” if he or she worships God Alone"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "United Submitters International — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/United_Submitters_International"
+    },
+    "r": {
+     "title": "Rashad Khalifa — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rashad_Khalifa"
+    },
+    "of": {
+     "title": "Submission (Islam) — masjidtucson.org",
+     "url": "https://www.masjidtucson.org/submission/"
+    }
+   }
+  },
+  {
+   "id": "tolu-e-islam",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "quranists",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "تولووعی ئیسلام",
+    "orig": "طلوع اسلام",
+    "en": "Tolu-e-Islam",
+    "aka": [
+     "لایەنگرانی غوڵام ئەحمەد پەروێز"
+    ]
+   },
+   "begin": {
+    "t": "غوڵام ئەحمەد پەروێز ساڵی ١٩٣٨ لە دەلهی دایمەزراند و دوایی گوازرایەوە بۆ لاهۆر.",
+    "e": [
+     [
+      "w",
+      "In 1938, he founded the organisation Tolu-e-Islam in Delhi, which was later relocated to Lahore"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "غوڵام ئەحمەد پەروێز (١٩٠٣ ـ ١٩٨٥) نووسەر و کارمەندێکی پاکستانی بوو. ناوی بزووتنەوەکە واتای «هەڵاتنی خۆری ئیسلام» دەدات و لە ناوی گۆڤارەکەیەوە هاتووە.",
+    "e": [
+     [
+      "p",
+      "(9 July 1903 – 24 February 1985) was a Pakistani Islamic scholar"
+     ],
+     [
+      "p",
+      "appointed to edit the magazine Tolu-e-Islam"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە پاکستان و ئەوروپا لایەنگری هەیە.",
+    "e": [
+     [
+      "w",
+      "has followers in Pakistan and Europe, among other places"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بۆچوونەکانی پەروێز لەبارەی فەرموودەوە ڕەخنەی زۆری لێ کەوتەوە. هەزار زانای نەریتخواز لە فەتوایەکدا بە بێباوەڕیان دانا.",
+     "e": [
+      [
+       "w",
+       "1000 traditionalist scholars declared him an infidel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پەروێز فەرموودەی تەنیا بە سەرچاوەیەکی مێژوویی دادەنا و دەیگوت دەبێت بە قورئان بپێورێت و پاک بکرێتەوە.",
+     "e": [
+      [
+       "w",
+       "Perwez regarded the Hadiths as a purely historical source"
+      ],
+      [
+       "w",
+       "the Hadiths would have to be compared with the Qur'an, selected and thus cleansed"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕی وا بوو وردەکارییەکانی یاسا دەبێت دەسەڵاتێکی ناوەندیی موسڵمانان، بۆ نموونە دەوڵەت، بەپێی سەردەم دیاری بکات.",
+     "e": [
+      [
+       "w",
+       "would have to be determined by a central Muslim authority"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Quranism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quranism"
+    },
+    "p": {
+     "title": "Ghulam Ahmed Perwez — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ghulam_Ahmed_Perwez"
+    }
+   }
+  },
+  {
+   "id": "mahdavia",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "مەهدەوییە",
+    "orig": "مہدویہ",
+    "en": "Mahdavia",
+    "aka": [
+     "مەهدەوییەکان",
+     "لایەنگرانی سەید محەمەدی جەونپووری"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی پازدەیەمی زایینیدا لە هیندستان دەستی پێ کرد. سەید محەمەد ساڵی ١٤٩٦ لە مەککە و لەبەردەم کەعبەدا خۆی بە مەهدی ناساند.",
+    "e": [
+     [
+      "w",
+      "in India in the late 15th century"
+     ],
+     [
+      "w",
+      "claimed to be Mahdi at the holy city of Mecca, in front of the Kaaba in 1496"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەید محەمەدی جەونپووری (١٤٤٣ ـ ١٥٠٥)، خەڵکی شاری جەونپووری هیندستان.",
+    "e": [
+     [
+      "er",
+      "Sayyid Muḥammad of Jaunpur (1443–1505) declared himself to be the Mahdī"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە هیندستانن، لە گوجەرات و مەهاراشترا و کارناتاکا و دەوروبەری حەیدەرئاباد.",
+    "e": [
+     [
+      "w",
+      "Large groups of Mahdavis resided in Gujarat, Rajasthan, Maharashtra, Tamil Nadu, Karnataka"
+     ],
+     [
+      "w",
+      "is a Mahdavia community center in Hyderabad"
+     ]
+    ]
+   },
+   "split": {
+    "t": "زانایانی مەککە گوێیان بە قسەکەی نەدا. لە هیندستان زانایانی سوننە بە توندی دژیان وەستان، چونکە مەهدییان بە مەترسی بۆ دەسەڵاتی خۆیان دەزانی.",
+    "e": [
+     [
+      "pu",
+      "announced himself to be the promised Mahdi but the Ulema of Mecca ignored him"
+     ],
+     [
+      "er",
+      "saw the Mahdī as a threat to their authority"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای مردنی دامەزرێنەرەکە لە ساڵی ١٥٠٥، بزووتنەوەکە بە قۆناغێکی خەباتگێڕانەدا تێپەڕی. خەلیفەی دووەمی لە ساڵی ١٥٢٣دا لەگەڵ سەدان موریدی بێچەک و ئاشتیخوازدا کوژرا.",
+     "e": [
+      [
+       "w",
+       "After Jaunpuri's demise in 1505, the Mahdavi movement went through a militant phase"
+      ],
+      [
+       "w",
+       "was killed in 1523 along with hundreds of unarmed and peaceful disciples"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەندی کۆمەڵەکانیان «دائیرە»ی پێ دەگوترێت.",
+     "e": [
+      [
+       "w",
+       "Mahdavi community centers are known as Da'iras"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مەهدی هاتووە و سەید محەمەدی جەونپوورییە. ئەم باوەڕە جیاوازیی سەرەکییانە لەگەڵ سوننەکانی تر.",
+     "e": [
+      [
+       "w",
+       "Mahdavis are followers of Syed Muhammad Jaunpuri who declared himself to be the Mahdi"
+      ]
+     ]
+    },
+    {
+     "t": "پێنج بنەمای ئیسلام و سوننەت و شەریعەت بە پێویست دەزانن و ڕێز لە هەر چوار مەزهەبی سوننە دەگرن.",
+     "e": [
+      [
+       "w",
+       "adhere to the Five Pillars of Islam, Sunnah, and Sharia"
+      ],
+      [
+       "w",
+       "respect all four schools of Islamic jurisprudence"
+      ]
+     ]
+    },
+    {
+     "t": "حەوت ئەرکیان هەیە، لەوانە: وازهێنان لە حەزی دنیا، خواستی بینینی خوا، گۆشەگیری، پشتبەستن بە خوا و زیکری خوا.",
+     "e": [
+      [
+       "w",
+       "Mahdavis follow the seven obligations of sainthood"
+      ],
+      [
+       "w",
+       "rejection of material lust (Tark-e-Dunya), quest for divine vision"
+      ]
+     ]
+    },
+    {
+     "t": "زیکری دوای نوێژی بەیانی و دوای نوێژی عەسر لایان زۆر گرنگە.",
+     "e": [
+      [
+       "w",
+       "attach great significance to Zikr (remembrance of Allah), after dawn Fajr prayers, and in the evening after Asr prayer"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Mahdavia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mahdavia"
+    },
+    "er": {
+     "title": "Islam in South Asia — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/islam-islam-south-asia"
+    },
+    "pu": {
+     "title": "Zikris of Baluchistan — University of the Punjab, JRSP (PDF)",
+     "url": "https://pu.edu.pk/images/journal/history/PDF-FILES/16_58_2_21.pdf"
+    }
+   }
+  },
+  {
+   "id": "zikri",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "living",
+   "names": {
+    "ku": "زیکری",
+    "orig": "ذکری",
+    "en": "Zikrism",
+    "aka": [
+     "زیگری",
+     "زیکرییەکانی بەلووچستان"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی شازدەیەمی زایینیدا لە ناوچەی مەکرانی بەلووچستان پەرەی سەند.",
+    "e": [
+     [
+      "w",
+      "developed within Makran in the late 16th-century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامەزرێنەرەکەی جێی ناکۆکییە. هەندێک دەڵێن سەید محەمەدی جەونپوورییە، هەندێک مەلا محەمەدی ئەتۆکی. زیکرییەکان خۆیان ناوی «نووری پاک» دەهێنن.",
+    "e": [
+     [
+      "pu",
+      "Some people believe that they are the followers of Syed Muhammad"
+     ],
+     [
+      "w",
+      "the founder of their sect to be a \"Mullah Attocki\""
+     ],
+     [
+      "pu",
+      "they are the followers of Noor Pak. Who was Noor Pak is not clear"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان بەلووچن و لە مەکران و گوادەر و ئاواران و خوزدار و کەراچیی پاکستانن. لە سیستان و بەلووچستانی ئێرانیش هەن.",
+    "e": [
+     [
+      "ft",
+      "they also have settlements in Awaran, Khuzdar, Lasbela, Karachi"
+     ],
+     [
+      "ft",
+      "even in Iran’s Sistan-Balochistan region"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی فەرمییان نییە. بەپێی هەندێک خەمڵاندن لە ساڵی ٢٠٢٠دا نێوان ٧٥٠ هەزار و ٨٠٠ هەزار کەس بوون.",
+    "e": [
+     [
+      "pu",
+      "between 750,000 to 800,000 at present"
+     ],
+     [
+      "pu",
+      "Vol. 58, No 2(April-June 2020)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناویان لە وشەی عەرەبیی «ذِكْر» (یادکردنەوەی خوا) هاتووە.",
+     "e": [
+      [
+       "pu",
+       "Zikris take their name from the Arabic word Zikr"
+      ]
+     ]
+    },
+    {
+     "t": "سەردەمێک لە مەکران دەوڵەتی خۆیان هەبوو. لە سەدەی هەژدەیەمدا نەسیر خان، فەرمانڕەوای کەلات، هێرشی کردە سەریان و دوایین فەرمانڕەوایانی کوشت.",
+     "e": [
+      [
+       "pu",
+       "there existed a Zikri state as well"
+      ],
+      [
+       "pu",
+       "He killed the last ruler of Zikri state, Malik Dinar"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان بە موسڵمان دەزانن، بەڵام زۆر موسڵمانی سوننە لەبەر داب و باوەڕەکانیان بە موسڵمانیان نازانن.",
+     "e": [
+      [
+       "pu",
+       "they claim to be Muslims, many orthodox Muslims do not consider them as such due to their customs"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مەهدی پێشتر هاتووە.",
+     "e": [
+      [
+       "w",
+       "to rid the world of evil and injustice) has already arrived"
+      ]
+     ]
+    },
+    {
+     "t": "لەجێی پێنج نوێژەکە، ڕۆژی پێنج جار زیکر دەکەن. شوێنی پەرستنیان «زیکرخانە»ی پێ دەگوترێت.",
+     "e": [
+      [
+       "pu",
+       "do not pray five times a day but perform Zikr five times a day instead"
+      ],
+      [
+       "pu",
+       "their prayer house is known as Zikrkhana"
+      ]
+     ]
+    },
+    {
+     "t": "لەجێی ڕۆژووی ڕەمەزان، مانگی حەوت ڕۆژ بەڕۆژوو دەبن.",
+     "e": [
+      [
+       "pu",
+       "the Zikris keep seven days fast each month of the year"
+      ]
+     ]
+    },
+    {
+     "t": "لە شەوی ٢٧ی ڕەمەزاندا زیارەتی «کۆهی موراد» دەکەن لە نزیک شاری توربەت، نەک حەجی مەککە.",
+     "e": [
+      [
+       "pu",
+       "Instead of going to Hajj the Zikris go to Koh-e-Murad"
+      ],
+      [
+       "pu",
+       "perform annual pilgrimage to Koh-i-Murad in Turbat, Baluchistan, on every 27th Ramadhan"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئاهەنگی «چۆگان»دا ژنێکی دەنگخۆش لە ناوەڕاستی بازنەکە دەوەستێت و گۆرانیی ئایینی دەڵێت و ئەوانی تر وەڵامی دەدەنەوە.",
+     "e": [
+      [
+       "ft",
+       "she stands in the middle of a circle called Choghan"
+      ],
+      [
+       "ft",
+       "All who are standing around in a circle repeat loudly after her"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زیکرییەکان دەڵێن هیچ پەیوەندییەکیان لەگەڵ مەهدەوییەکانی هیندستان نییە، هەرچەندە زۆر نووسەر ئەم دوو کۆمەڵەیە بە یەک دەزانن.",
+    "e": [
+     [
+      "w",
+      "Zikris state that there are no relations between Zikri and Mahdavi communities"
+     ],
+     [
+      "pu",
+      "in India and some other parts of the world 1 the same sect is known as Mahdawi"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Zikrism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zikri"
+    },
+    "pu": {
+     "title": "Zikris of Baluchistan — University of the Punjab, JRSP (PDF)",
+     "url": "https://pu.edu.pk/images/journal/history/PDF-FILES/16_58_2_21.pdf"
+    },
+    "ft": {
+     "title": "Who are the Zikris? — The Friday Times, 2016",
+     "url": "https://www.thefridaytimes.com/2016/09/29/who-are-the-zikris/"
+    }
+   }
+  },
+  {
+   "id": "roshaniyya",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "ڕۆشانییە",
+    "orig": "روښاني غورځنګ",
+    "en": "Roshani movement",
+    "aka": [
+     "بزووتنەوەی ڕووناکی",
+     "لایەنگرانی پیر ڕۆشان"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی شازدەیەمی زایینیدا لەناو هۆزە پەشتوونەکانی نێوان پاکستان و ئەفغانستانی ئەمڕۆ دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "was founded in the mid-16th century, in the Pashtunistan region of present-day Pakistan and Afghanistan"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بایەزید ئەنساری (١٥٢٥ ـ ١٥٧٢ یان ١٥٧٣) کە بە «پیر ڕۆشان» (پیری ڕووناک) ناسراوە.",
+    "e": [
+     [
+      "er",
+      "Bāyazīd Anṣārī (1525–1572/3)"
+     ],
+     [
+      "er",
+      "claimed to be a pīr-i raushan"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بزووتنەوەکە سێ قۆناغی بڕی و دوایین قۆناغی لە ١٦٠٥ەوە هەتا ١٦٣٢ بوو.",
+    "e": [
+     [
+      "w",
+      "the third phase from 1605 to 1632"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بایەزید لە پەشتوونەکان لایەنگری کۆ کردەوە و بوو بە سەرۆکی بزووتنەوەیەکی ئایینی و سیاسی کە لە باکووری ڕۆژاوای هیندستان بەرەنگاری دەسەڵاتی مەغۆلەکان بووەوە.",
+     "e": [
+      [
+       "er",
+       "became the head of a religio-political movement that seriously challenged Mughal authority in northwest India"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بایەزید دەیگوت ڕاستەوخۆ پەیوەندیی لەگەڵ خوا هەیە و ڕووناکیی خوا بەسەریدا دەدرەوشێتەوە.",
+     "e": [
+      [
+       "er",
+       "in direct communication with God, who shone his divine light upon him"
+      ]
+     ]
+    },
+    {
+     "t": "موریدەکان بە چەند پلەدا سەردەکەوتن. لە دوا پلەدا ڕێگەیان پێ دەدرا لە هەندێک ئەرکی شەریعەت ببەخشرێن.",
+     "e": [
+      [
+       "er",
+       "these disciples were allowed to exempt themselves from some of the obligations of the sharīʿah"
+      ]
+     ]
+    },
+    {
+     "t": "بانگەوازی بۆ یەکسانی و ژیانی سادە و زیکر و خۆئامادەکردن بۆ ڕۆژی دوایی دەکرد.",
+     "e": [
+      [
+       "w",
+       "preached a life of poverty, fasting, and remembrance of God"
+      ],
+      [
+       "w",
+       "propagated egalitarian principles"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "پیر ڕۆشان کتێبی «خیرالبیان»ی نووسی کە یەکێکە لە کۆنترین پەخشانەکانی زمانی پەشتوو.",
+     "e": [
+      [
+       "p",
+       "one of the earliest known books containing Pashto prose"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Roshani movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Roshani_movement"
+    },
+    "p": {
+     "title": "Pir Roshan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pir_Roshan"
+    },
+    "er": {
+     "title": "Islam in South Asia — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/islam-islam-south-asia"
+    }
+   }
+  },
+  {
+   "id": "din-i-ilahi",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "دینی ئیلاهی",
+    "orig": "دین الهی",
+    "en": "Din-i Ilahi",
+    "aka": [
+     "تەوحیدی ئیلاهی",
+     "ئایینی ئەکبەر"
+    ]
+   },
+   "begin": {
+    "t": "ئەکبەر، ئیمپراتۆری مەغۆلی هیندستان، ساڵی ١٥٨٢ ڕایگەیاند.",
+    "e": [
+     [
+      "er",
+      "promulgation in 1582 of the Dīn-i-ilāhī"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جەلالەددین محەمەد ئەکبەر (١٥٤٢ ـ ١٦٠٥).",
+    "e": [
+     [
+      "er",
+      "AKBAR (1542–1605), emperor of India in the Timurid, or Mughal, dynasty"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای مردنی ئەکبەر، جەهانگیری کوڕی وازی لێ هێنا و نەما.",
+    "e": [
+     [
+      "w",
+      "Following Akbar's death, Dīn-i Ilāhī was made defunct by Jahangir"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا تەنیا ١٩ پەیڕەوی ناسراو دەژمێرێت و ئینسایکلۆپیدیای ئایینیش دەڵێت بەڵگە نییە کە لە دەرەوەی دەوروبەری ئەکبەر کەسی هەبووبێت.",
+    "e": [
+     [
+      "w",
+      "not to have gained more than its 19 identified followers"
+     ],
+     [
+      "er",
+      "no evidence that it had any followers outside his immediate entourage"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٥٧٥ ئەکبەر لە فەتحپوور سیکری «عیبادەتخانە»ی کردەوە و زانایانی موسڵمان و مەسیحی و هیندوو و زەردەشتیی بۆ گفتوگۆ بانگ کرد.",
+     "e": [
+      [
+       "w",
+       "led to the creation of the Ibādat Khāna"
+      ],
+      [
+       "w",
+       "including Christians, Hindus, Jains, and Zoroastrians"
+      ],
+      [
+       "w",
+       "(\"House of Worship\") at Fatehpur Sikri in 1575"
+      ]
+     ]
+    },
+    {
+     "t": "پسپۆڕان لەسەری یەکدەنگ نین: هەندێک بە ئایینێکی نوێ و جیابوونەوە لە ئیسلامی دەزانن، بەڵام هەندێکی تر دەڵێن زیاتر وەک تەریقەتێکی سۆفییانەی بچووک بوو کە ئەکبەر پیرەکەی بوو.",
+     "e": [
+      [
+       "es",
+       "which some have declared to be an apostasy from Islam"
+      ],
+      [
+       "es",
+       "More of a mystical order with limited membership"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تێکەڵەیەک بوو لە سۆفیگەریی ئیسلامی و هیندوویی و زەردەشتی.",
+     "e": [
+      [
+       "er",
+       "owed much to the Ṣūfī tradition of Islam as well as to Hinduism and Zoroastrianism"
+      ]
+     ]
+    },
+    {
+     "t": "جەختی لەسەر یەکگرتنی ڕۆح لەگەڵ خوا، بەخشین، داوێنپاکی، گۆشتنەخواردن و میهرەبانی لەگەڵ هەموان دەکردەوە.",
+     "e": [
+      [
+       "er",
+       "Emphasizing the union of the soul with the divine, it insisted on such ethical precepts as almsgiving, chastity, vegetarianism, and kindness to all"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مێژوونووس موبارەک عەلی دەڵێت ناوی «دینی ئیلاهی» لە سەردەمی ئەکبەردا بەکار نەهاتووە و ئەو کاتە «توحید الهی»ی پێ دەگوترا.",
+    "e": [
+     [
+      "w",
+      "is not the name that was used for the religion in Akbar's time"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Din-i Ilahi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Din-i_Ilahi"
+    },
+    "er": {
+     "title": "Akbar — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/akbar"
+    },
+    "es": {
+     "title": "Islam in South Asia — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/islam-islam-south-asia"
+    }
+   }
+  },
+  {
+   "id": "ansar-sudan",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئەنسار (مەهدەوییەکانی سوودان)",
+    "orig": "الأنصار",
+    "en": "Ansar (Sudanese Mahdists)",
+    "aka": [
+     "بزووتنەوەی مەهدیی سوودان",
+     "ئەنساری مەهدی"
+    ]
+   },
+   "begin": {
+    "t": "محەمەد ئەحمەد لە ٢٩ـی ٦ـی ١٨٨١دا لە سوودان خۆی بە مەهدی ناساند.",
+    "e": [
+     [
+      "w",
+      "proclaimed himself Mahdi on 29 June 1881"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەد ئەحمەدی کوڕی عەبدوڵڵا (١٨٤٤ ـ ١٨٨٥)، زانایەکی ئایینیی سوودانی.",
+    "e": [
+     [
+      "w",
+      "disciples of Muhammad Ahmad (12 August 1844 – 22 June 1885)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە سوودانن، لە هۆزە کۆچەرەکانی ڕۆژاواوە هەتا هۆزەکانی کەناری نیلی سپی.",
+    "e": [
+     [
+      "cs",
+      "from the Baqqara cattle nomads to the largely sedentary tribes on the White Nile, supported this movement"
+     ]
+    ]
+   },
+   "split": {
+    "t": "مەهدی دژی تەریقەتەکان بوو و دەیویست هەمووان لەژێر یەک ناودا کۆ ببنەوە. وشەی «دەروێش»ی قەدەغە کرد و ناوی «ئەنسار»ی لە لایەنگرانی نا، وەک ئەو کەسانەی لە مەدینە پێشوازییان لە محەمەد ﷺ کرد.",
+    "e": [
+     [
+      "cs",
+      "in general were critical of the turuq"
+     ],
+     [
+      "w",
+      "forbade the use of the word dervish"
+     ],
+     [
+      "w",
+      "the term Muhammad used for the people of Medina"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە مانگی ١ـی ١٨٨٥دا خەرتوومیان گرت و دەوڵەتێکیان دامەزراند کە هەتا ساڵی ١٨٩٨ لەژێر دەسەڵاتی خەلیفە عەبدوڵڵادا ما.",
+     "e": [
+      [
+       "ms",
+       "Independent government formed in the northern Sudan from 1885 to 1898"
+      ],
+      [
+       "w",
+       "culminating in the capture of Khartoum in January 1885"
+      ]
+     ]
+    },
+    {
+     "t": "دوای ئەوە نەوەکانی مەهدی ڕابەرایەتییان کرد. سادق مەهدی ساڵی ٢٠٠٢ بە ئیمامی ئەنسار هەڵبژێردرا و سەرۆکی حیزبی ئوممەش بوو.",
+     "e": [
+      [
+       "w",
+       "in 2002 was elected Imam of the Ansar"
+      ],
+      [
+       "w",
+       "has generally been associated with the Ansar movement"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە محەمەد ئەحمەد «المهدي المنتظر» بوو، واتە مەهدیی چاوەڕوانکراو.",
+     "e": [
+      [
+       "cs",
+       "proclaimed himself to be Al Mahdi al Muntazar"
+      ]
+     ]
+    },
+    {
+     "t": "مەهدی دەیگوت نێردراوە ڕێگە بۆ هاتنەوەی عیسای پێغەمبەر و کۆتاییی دنیا خۆش بکات، بۆیە خەڵک دەبێت بگەڕێنەوە بۆ ئیسلامێکی سادە و توند.",
+     "e": [
+      [
+       "cs",
+       "to prepare the way for the second coming of the Prophet Isa"
+      ],
+      [
+       "cs",
+       "return to a simple and rigorous, even puritanical Islam"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نووسەرانی کتێبخانەی کۆنگرێسی ئەمریکا دەڵێن لە تەریقەتی سۆفی دەچێت، بەڵام بە واتا باوەکەی تەریقەت نییە.",
+    "e": [
+     [
+      "cs",
+      "It has been likened to a religious order, but it is not a tariqa in the traditional sense"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ansar (Sudan) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ansar_(Sudan)"
+    },
+    "cs": {
+     "title": "Islamic Movements and Religious Orders — Library of Congress country study: Sudan",
+     "url": "https://countrystudies.us/sudan/48.htm"
+    },
+    "ms": {
+     "title": "Mahdist State — Encyclopedia of the Modern Middle East",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/mahdist-state"
+    }
+   }
+  },
+  {
+   "id": "republican-brothers",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "برایانی کۆماری",
+    "orig": "الإخوان الجمهوريون",
+    "en": "Republican Brothers",
+    "aka": [
+     "بزووتنەوەی پەیامی دووەمی ئیسلام"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٤٥ وەک حیزبێکی سیاسی لە سوودان دامەزرا. لە ساڵی ١٩٥١ەوە ورد وردە بوو بە کۆمەڵەیەکی چاکسازیی ئایینی.",
+    "e": [
+     [
+      "em",
+      "originally established a small political party advocating Sudanese independence in 1945"
+     ],
+     [
+      "em",
+      "following a profound religious experience in 1951"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مەحموود محەمەد تەها (١٩٠٩ ـ ١٩٨٥)، ئەندازیار و بیرمەندی سوودانی.",
+    "e": [
+     [
+      "t",
+      "was a Sudanese religious thinker, leader, and trained engineer"
+     ],
+     [
+      "t",
+      "(1909 – 18 January 1985"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ١٩٨٧ یەکێک لە ڕابەرانیان گوتی ژمارەی ئەندامە سەرەکییەکان نزیکەی هەزار کەسە.",
+    "e": [
+     [
+      "me",
+      "about 1000, although no precise records are kept"
+     ],
+     [
+      "me",
+      "Judith Pierce July 24, 1987"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەها ساڵی ١٩٨٣ دژی ئەو جۆرە یاسا ئیسلامییە وەستایەوە کە سەرۆک نومەیری دەیسەپاند. بە هەڵگەڕانەوە لە ئایین تۆمەتبار کرا و لە ١٨ـی ١ـی ١٩٨٥دا لە سێدارە درا.",
+     "e": [
+      [
+       "w",
+       "Taha was charged with apostasy, convicted, sentenced to death, and then executed on 18 January 1985"
+      ],
+      [
+       "em",
+       "in 1983 Taha opposed the imposition of a form of Islamic law"
+      ]
+     ]
+    },
+    {
+     "t": "دوای ئەوە ڕێکخراوەکە لاواز بوو، بەڵام خوێندکارێکی، عەبدوڵڵا ئەحمەد نەعیم، بیرەکانی لە جیهاندا بڵاو کردەوە.",
+     "e": [
+      [
+       "em",
+       "became organizationally weak following the execution of their leader"
+      ],
+      [
+       "em",
+       "The leading representative of this school of thought is Abdullahi An-Na"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ئایەتە مەدەنییەکان بۆ سەردەمی خۆیان گونجاو بوون، بەڵام ئایەتە مەککییەکان ئایینی نموونەیی و جیهانین و دەبێت یاسای ئەمڕۆیان لەسەر دابنرێت.",
+     "e": [
+      [
+       "t",
+       "the verses revealed in Mecca represented the ideal and universal religion"
+      ],
+      [
+       "me",
+       "Muslims should go back to the Mecca stage of the Quran"
+      ]
+     ]
+    },
+    {
+     "t": "داوای یەکسانیی تەواوی ژن و پیاو و موسڵمان و ناموسڵمان دەکەن.",
+     "e": [
+      [
+       "me",
+       "advocate equality for women and for non-Muslims"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی سەرەکییان «الرسالة الثانية من الإسلام» (پەیامی دووەمی ئیسلام)ی تەهایە.",
+     "e": [
+      [
+       "em",
+       "This vision came to be called \"The Second Message of Islam.\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Republican Brotherhood — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Republican_Brotherhood"
+    },
+    "em": {
+     "title": "Republican Brothers — Encyclopedia of Islam and the Muslim World",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/republican-brothers"
+    },
+    "me": {
+     "title": "Sudan's Republican Brothers — MERIP, 1987",
+     "url": "https://www.merip.org/1987/07/sudans-republican-brothers"
+    },
+    "t": {
+     "title": "Mahmoud Mohammed Taha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mahmoud_Mohammed_Taha"
+    }
+   }
+  },
+  {
+   "id": "kala-kato",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "quranists",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "کالا کاتۆ",
+    "orig": "Kala Kato",
+    "en": "Kala Kato",
+    "aka": [
+     "یان کالا کاتۆ"
+    ]
+   },
+   "begin": {
+    "t": "سەرچاوەکان ڕێکەوتی دامەزراندنەکەی نانووسن. لە ١٥ـی ٨ـی ٢٠٠٩دا ڕۆژنامەی «دەیلی ترەست» لەبارەیانەوە نووسی و ڕابەرێکی نیشتمانییانی لە شاری زاریای باکووری نەیجیریا ناساند.",
+    "e": [
+     [
+      "dt",
+      "knows Malam Isiyaka as the national leader of the"
+     ],
+     [
+      "dt",
+      "Sat, 15 Aug 2009"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە باکووری نەیجیریان و هەندێکیشیان لە نیجەر دەژین.",
+    "e": [
+     [
+      "w",
+      "adherents reside mostly in northern Nigeria, with some adherents residing in Niger"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە بە زمانی هاوسا واتای «پیاوێک دەڵێت» دەدات و مەبەست لێی فەرموودەکانە، بەرانبەر بە «کالا ئەللا» کە واتای «خوا دەڵێت»ە.",
+     "e": [
+      [
+       "w",
+       "means a \"man says\" in the Hausa language"
+      ],
+      [
+       "w",
+       "which means what \"God says\" in the Hausa language"
+      ]
+     ]
+    },
+    {
+     "t": "ڕابەرەکەیان گوتی بە ئاشتی بانگەواز دەکەن و هیچ پەیوەندییەکیان لەگەڵ بۆکۆ حەرام نییە.",
+     "e": [
+      [
+       "dt",
+       "preaching its mission through peaceful means, explaining that his group has no link with the Boko-Haram followers"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا قورئان دەکەنە ڕێنمای پەرستن. دەڵێن هەر پێغەمبەرێک یەک کتێبی بۆ هاتووە، کەواتە قورئانیش بەسە.",
+     "e": [
+      [
+       "dt",
+       "it is only the Holy Qur’an that guides their way of worshiping Allah"
+      ],
+      [
+       "dt",
+       "all prophets of Allah were given only one revelation or book"
+      ]
+     ]
+    },
+    {
+     "t": "ئەندامێکیان گوتی ماسی ناخۆن هەتا سەر نەبڕدرێت و مردووەکانیان بەبێ شۆردن و کفن و نوێژی مردوو دەنێژن.",
+     "e": [
+      [
+       "dt",
+       "his group doesn’t eat fish unless after being slaughtered"
+      ],
+      [
+       "dt",
+       "the group doesn’t believe in ritual bath, funeral prayers or putting a shroud for their dead ones"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Kala Kato — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kalo_Kato"
+    },
+    "dt": {
+     "title": "Kala-Kato: Meet group with yet another perception of Islam — Daily Trust, 2009",
+     "url": "https://dailytrust.com/kala-kato-meet-group-with-yet-another-perception-of-islam/"
+    }
+   }
+  },
+  {
+   "id": "yan-tatsine",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "یان تاتسینێ (مەیتاتسینێ)",
+    "orig": "Yan Tatsine",
+    "en": "Yan Tatsine (Maitatsine)",
+    "aka": [
+     "بزووتنەوەی مەیتاتسینێ"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای ساڵانی ١٩٧٠ی زایینیدا لە باکووری نەیجیریا دەرکەوت.",
+    "e": [
+     [
+      "w",
+      "first appeared around the early 1970s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەد مەڕوا، مامۆستایەکی قورئانی خەڵکی کامێروون بوو و بە «مەیتاتسینێ» ناسرابوو. لە شەڕەکانی ١٩٨٠دا کوژرا.",
+    "e": [
+     [
+      "em",
+      "teacher from Cameroon in West Africa"
+     ],
+     [
+      "em",
+      "Marwa was among those killed in the 1980 riots"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای شەڕەکانی کانۆ لە ١٩٨٠ و کادونا و مایدوگوری لە ١٩٨٢، حکوومەت بزووتنەوەکەی سەرکوت کرد.",
+    "e": [
+     [
+      "em",
+      "again in 1982 in Kaduna and Maiduguri, after which the movement was suppressed"
+     ],
+     [
+      "w",
+      "The group was responsible for the 1980 Kano riot"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە مانگی ١٢ـی ١٩٨٠دا لایەنگرانی لە شاری کانۆ هێرشیان کردە سەر موسڵمانانی تر و پۆلیس، سوپاش هاتە ناو شەڕەکەوە. زیاتر لە چوار هەزار کەس کوژران.",
+     "e": [
+      [
+       "em",
+       "in December 1980 in Kano (resulting in 4,177 deaths)"
+      ],
+      [
+       "w",
+       "forced the Nigerian army to become involved"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی لایەنگرانی گەنجی هەژار بوون کە لە گوندەوە هاتبوونە شار و جێگەیەکیان بۆ خۆیان نەدەدۆزییەوە.",
+     "e": [
+      [
+       "em",
+       "attracting mostly the urban poor, young men who had moved to the city"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جگە لە قورئان هیچ کتێبێکیان قبووڵ نەبوو، تەنانەت فەرموودەش.",
+     "e": [
+      [
+       "em",
+       "rejecting the authority of all books aside from the Qur"
+      ],
+      [
+       "em",
+       "including the hadiths"
+      ]
+     ]
+    },
+    {
+     "t": "مەڕوا دەیگوت سرووشی بۆ دێت و وا دیارە ساڵی ١٩٧٩ خۆی بە پێغەمبەر ناساندبێت.",
+     "e": [
+      [
+       "em",
+       "claimed revelatory knowledge"
+      ],
+      [
+       "em",
+       "In 1979, he apparently declared himself a prophet"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "«مەیتاتسینێ» ناسناوە و لە زمانی هاوسادا واتای «ئەوەی نەفرەت دەکات» دەدات، چونکە مەڕوا لە وتارەکانیدا زۆر نەفرەتی لە دەوڵەت دەکرد.",
+    "e": [
+     [
+      "m",
+      "a Hausa word meaning \"the one who damns\" and refers to his curse-laden public speeches"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Yan Tatsine — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yan_Tatsine"
+    },
+    "em": {
+     "title": "Marwa, Muhammad — Encyclopedia of Islam and the Muslim World",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/marwa-muhammad-d-1980"
+    },
+    "m": {
+     "title": "Maitatsine — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maitatsine"
+    }
+   }
+  },
+  {
+   "id": "moorish-science-temple",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "پەرستگای زانستی موورییەکانی ئەمریکا",
+    "orig": "Moorish Science Temple of America",
+    "en": "Moorish Science Temple of America",
+    "aka": [
+     "ئەمریکییە موورییەکان"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩١٣ لە شاری نیوئارکی ویلایەتی نیوجێرزیی ئەمریکا دامەزرا و دوایی بارەگاکەی چووە شیکاگۆ.",
+    "e": [
+     [
+      "er",
+      "founded the first Moorish Science Temple in Newark, New Jersey"
+     ],
+     [
+      "er",
+      "moved his headquarters to Chicago"
+     ],
+     [
+      "w",
+      "founded by Noble Drew Ali (born Timothy Drew) in 1913, in Newark, New Jersey"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نۆبڵ درو عەلی (تیمۆسی درو، ١٨٨٦ ـ ١٩٢٩).",
+    "e": [
+     [
+      "er",
+      "Timothy Drew (1886–1929)"
+     ],
+     [
+      "w",
+      "founded by Noble Drew Ali (born Timothy Drew)"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ٢٠٠٢ وەزارەتی دادی ئەمریکا بە کەمتر لە یەک ملیۆن ئەندامی دانا، لە ٢٦٠ پەرستگادا. ژمارەی ڕاستەقینە دیار نییە.",
+    "e": [
+     [
+      "w",
+      "estimated by the U.S. Department of Justice at under 1 million in 260 temples across the United States"
+     ],
+     [
+      "w",
+      "In 2002, membership was uncertain but estimated"
+     ]
+    ]
+   },
+   "split": {
+    "t": "درو عەلی دەیگوت مەسیحییەت ئایینی سپیپێستەکانە و ئایینی ڕاستەقینەی ڕەشپێستەکان ئیسلامە.",
+    "e": [
+     [
+      "er",
+      "The true religion of black people, he announced, was Islam"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای مردنی درو عەلی لە ساڵی ١٩٢٩ بوون بە چەند لقێک. هەندێک لە سەرۆکەکان دەیانگوت گیانی درو عەلی لە جەستەی ئەواندا گەڕاوەتەوە.",
+     "e": [
+      [
+       "er",
+       "His movement split into several factions"
+      ],
+      [
+       "er",
+       "claimed to be \"reincarnations\" of Noble Drew Ali"
+      ],
+      [
+       "w",
+       "especially after 1929 the death of the charismatic Ali"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن ڕەشپێستەکانی ئەمریکا «ئاسیایی»ن و ڕەچەڵەکیان لە مەغریبەوە هاتووە، کەواتە «مووری»ن.",
+     "e": [
+      [
+       "er",
+       "Their original home was Morocco and their true identity was Moorish-American"
+      ]
+     ]
+    },
+    {
+     "t": "خۆناسین بە ڕێگەی ڕزگاری دەزانن. دەڵێن پەرستگا شوێنێکە کە مرۆڤ تێیدا فێر دەبێت لەجێی ڕق، خۆشەویستی بکات و خۆی بەرزتری بناسێت.",
+     "e": [
+      [
+       "er",
+       "Knowledge of self was the key to salvation"
+      ],
+      [
+       "of",
+       "to learn to love instead of hate, and know of their higher self"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبێکیان هەیە بە ناوی «قورئانی پیرۆزی پەرستگای زانستی مووری» و هیچ پەیوەندییەکی لەگەڵ قورئانی موسڵمانان نییە و زۆربەی لە دوو کتێبی ئەمریکیی سەرەتای سەدەی بیستەمەوە وەرگیراوە.",
+     "e": [
+      [
+       "er",
+       "a sixty-page booklet that bore no resemblance to the Qurʾān of Islam"
+      ],
+      [
+       "w",
+       "The first 19 chapters are from The Aquarian Gospel of Jesus the Christ"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Moorish Science Temple of America — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Moorish_Science_Temple_of_America"
+    },
+    "er": {
+     "title": "African American Religions: Muslim Movements — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/african-american-religions-muslim-movements"
+    },
+    "of": {
+     "title": "Moorish Science Temple of America — msta1913.org",
+     "url": "https://msta1913.org/"
+    }
+   }
+  },
+  {
+   "id": "nation-of-islam",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "نەتەوەی ئیسلام",
+    "orig": "Nation of Islam",
+    "en": "Nation of Islam",
+    "aka": [
+     "موسڵمانە ڕەشپێستەکان"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٣٠ لە شاری دیترۆیتی ئەمریکا دەستی پێ کرد.",
+    "e": [
+     [
+      "er",
+      "appeared in Detroit in 1930"
+     ],
+     [
+      "w",
+      "founded in the United States by Wallace Fard Muhammad in 1930"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "واڵەس فارد محەمەد کە ساڵی ١٩٣٤ دیار نەما. دوای ئەو، ئیلایجا محەمەد (١٨٩٧ ـ ١٩٧٥) هەتا مردنی ڕابەر بوو.",
+    "e": [
+     [
+      "bm",
+      "In 1934, Fard disappeared as mysteriously as he had come"
+     ],
+     [
+      "bm",
+      "Elijah Poole (1897–1975)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بارەگای لە مزگەوتی مەریەمە لە شیکاگۆ.",
+    "e": [
+     [
+      "w",
+      "Mosque Maryam, Chicago, Illinois"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ٢٠٠٧ بە نزیکەی ٥٠ هەزار ئەندام خەمڵێنرا.",
+    "e": [
+     [
+      "w",
+      "In 2007 it was estimated to have 50,000 members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مالکۆم ئێکس لە ساڵانی ١٩٥٠دا بوو بە ناسراوترین دەنگیان. ساڵی ١٩٦٤ دوای حەج لێیان جیا بووەوە و ڕووی کردە ئیسلامی گشتی.",
+     "e": [
+      [
+       "bm",
+       "rose to prominence as chief spokesman for Elijah Muhammad"
+      ],
+      [
+       "bm",
+       "concluded that the doctrine of the Nation of Islam was incompatible with his new understanding of the religion"
+      ],
+      [
+       "bm",
+       "In the 1950s, Malcolm Little (1925–1965), who had converted to the Nation of Islam in prison"
+      ],
+      [
+       "er",
+       "his conversion to Sunnī Islam in 1964"
+      ]
+     ]
+    },
+    {
+     "t": "دوای مردنی ئیلایجا محەمەد لە ١٩٧٥، کوڕەکەی زۆربەی ئەندامەکانی بەرەو ئیسلامی سوننە برد. ساڵی ١٩٧٨ لویس فەڕەخان بە باوەڕە کۆنەکانەوە ڕێکخراوەکەی لە نوێ دامەزراندەوە.",
+     "e": [
+      [
+       "bm",
+       "began to move the members of the Nation of Islam toward embracing orthodox Islam"
+      ],
+      [
+       "er",
+       "developed in 1978, when Minister Louis Farrakhan"
+      ],
+      [
+       "w",
+       "Following Elijah Muhammad's death in 1975, his son Wallace D. Muhammad took over"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیلایجا محەمەد فێری دەکردن کە فارد خۆی خوا بووە لە شێوەی مرۆڤدا و ئەویش نێردراوی فاردە. ئەمە جیاوازیی هەرە گەورەیانە لەگەڵ موسڵمانانی تر.",
+     "e": [
+      [
+       "bm",
+       "Wallace D. Fard was actually the incarnation of Allāh and that he, Elijah, was his messenger"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن مرۆڤایەتی لە بنەڕەتدا ڕەشپێست بووە و زانایەک بە ناوی یەعقووب ڕەگەزی سپیی دروست کردووە.",
+     "e": [
+      [
+       "bm",
+       "humankind was originally black, until an evil scientist created a race of white people"
+      ],
+      [
+       "w",
+       "a scientist named Yakub then created the white race"
+      ]
+     ]
+    },
+    {
+     "t": "داوای سەربەخۆیی ئابووری و دەوڵەتێکی جیا بۆ ڕەشپێستەکانی ئەمریکا دەکەن.",
+     "e": [
+      [
+       "w",
+       "campaigns for the creation of an independent African American nation-state"
+      ]
+     ]
+    },
+    {
+     "t": "مەی و ماددەی هۆشبەر و جگەرە و گۆشتی بەرازیان قەدەغە کردووە.",
+     "e": [
+      [
+       "bm",
+       "Alcohol, drugs, tobacco, sports, movies, and cosmetics were forbidden, along with pork"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "خۆیان بە موسڵمان دەزانن، بەڵام زانایانی ئایین وەک بزووتنەوەیەکی ئایینیی نوێ پۆلێنیان دەکەن و ڕەخنەگرە موسڵمانەکان دەڵێن باوەڕەکانیان لەگەڵ ئیسلامی ڕەسەن ناگونجێن.",
+    "e": [
+     [
+      "w",
+      "Scholars of religion classify the Nation of Islam (NOI) as a new religious movement"
+     ],
+     [
+      "w",
+      "Muslim critics accuse the NOI of promoting teachings that are not authentically Islamic"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Nation of Islam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nation_of_Islam"
+    },
+    "er": {
+     "title": "Nation of Islam — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/nation-islam"
+    },
+    "bm": {
+     "title": "African American Religions: Muslim Movements — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/african-american-religions-muslim-movements"
+    }
+   }
+  },
+  {
+   "id": "five-percent-nation",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "nation-of-islam",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "نەتەوەی پێنج لە سەد",
+    "orig": "Nation of Gods and Earths",
+    "en": "Five-Percent Nation (Nation of Gods and Earths)",
+    "aka": [
+     "نەتەوەی خواکان و زەوییەکان"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٦٤ لە گەڕەکی هارلێمی نیویۆرک دامەزرا.",
+    "e": [
+     [
+      "pp",
+      "was established by Clarence 13X in 1964"
+     ],
+     [
+      "w",
+      "founded in 1964 in the Harlem section"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کلارێنس ١٣ ئێکس (کلارێنس ئێدوارد سمیث) کە پێشتر ئەندامی «نەتەوەی ئیسلام» بوو.",
+    "e": [
+     [
+      "w",
+      "a former member of the Nation of Islam who was previously known as Clarence Edward Smith"
+     ],
+     [
+      "w",
+      "Clarence 13X, the founder of the Nation of Gods and Earths"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هۆی جیابوونەوەکەی ناکۆکی بوو لەسەر سروشتی خوا: ئەو باوەڕی نەبوو کە تەنیا فارد خوا بێت، بەڵکوو دەیگوت هەموو پیاوێکی ڕەشپێست خوایە.",
+    "e": [
+     [
+      "npr",
+      "Clarence split with the Nation because of disagreement over the nature of God"
+     ],
+     [
+      "npr",
+      "Clarence said man was God, and not just one black man, but the black man"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە فێرکارییەکی «نەتەوەی ئیسلام»ەوە هاتووە: ١٠ لە سەدی خەڵک ڕاستی دەزانن و دەیشارنەوە، ٨٥ لە سەد نایزانن و ٥ لە سەد دەیزانن و دەیانەوێت خەڵک ڕۆشن بکەنەوە.",
+     "e": [
+      [
+       "w",
+       "ten percent of the people in the world are elites"
+      ],
+      [
+       "w",
+       "the remaining five percent are those who know the truth and are determined to enlighten the eighty-five percent"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پیاوی ڕەشپێست بە «خوا» و ژنی ڕەشپێست بە «زەوی» دادەنێن.",
+     "e": [
+      [
+       "pp",
+       "Blackman is God, the Black woman Earth"
+      ]
+     ]
+    },
+    {
+     "t": "دوو سیستەمی «بیرکاریی باڵا» و «ئەلفبێی باڵا»یان هەیە و بە کلیلی تێگەیشتن لە گەردوونی دەزانن.",
+     "e": [
+      [
+       "w",
+       "Supreme Mathematics and Supreme Alphabet, two sets of principles created by Allah the Father"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "خۆیان بە ئایین نازانن.",
+    "e": [
+     [
+      "w",
+      "The NGE does not consider itself a religion"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Five-Percent Nation — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Five-Percent_Nation"
+    },
+    "pp": {
+     "title": "Five Percenters — The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/five-percenters"
+    },
+    "npr": {
+     "title": "God, the Black Man and the Five Percenters — NPR, 2006",
+     "url": "https://www.npr.org/transcripts/5614846"
+    }
+   }
+  },
+  {
+   "id": "american-society-of-muslims",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": "nation-of-islam",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی موسڵمانانی ئەمریکا",
+    "orig": "American Society of Muslims",
+    "en": "American Society of Muslims",
+    "aka": [
+     "لایەنگرانی واریسەددین محەمەد"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٧٥ واریسەددین محەمەد ڕابەرایەتیی «نەتەوەی ئیسلام»ی گرتە دەست و بەرەو سوننەی برد. کۆمەڵەکە بەم ناوە لە ساڵی ١٩٨٨ەوە کاری دەکرد.",
+    "e": [
+     [
+      "bm",
+      "Warithuddin (Wallace Deen) Muhammad succeeded to the leadership of the Nation of Islam"
+     ],
+     [
+      "w",
+      "operated between 1988 and the early 2000s"
+     ],
+     [
+      "w",
+      "After Elijah Muhammad died in 1975, Warith Deen Mohammad took control of the NOI"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "واریسەددین محەمەد (١٩٣٣ ـ ٢٠٠٨)، کوڕی ئیلایجا محەمەد.",
+    "e": [
+     [
+      "d",
+      "(born Wallace D. Muhammad; October 30, 1933 – September 9, 2008)"
+     ],
+     [
+      "d",
+      "He was the son of Elijah Muhammad"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ساڵی ٢٠٠٣ وازی لە سەرۆکایەتی هێنا و دوای ئەو کۆمەڵەکە بە کردەوە نەما.",
+    "e": [
+     [
+      "w",
+      "Without him, the ASM functionally ceased to exist"
+     ],
+     [
+      "w",
+      "retired as the leader of the association in 2003"
+     ]
+    ]
+   },
+   "split": {
+    "t": "خواییبوونی فارد و جیاکردنەوەی ڕەگەزەکانی ڕەت کردەوە و سپیپێستەکانیشی وەرگرت.",
+    "e": [
+     [
+      "w",
+      "including black separatism and belief in the divinity of Wallace Fard Muhammad"
+     ],
+     [
+      "bm",
+      "opened the Nation of Islam to white membership"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چەند جار ناوی گۆڕی. سەرەتا کرا بە «کۆمەڵگەی جیهانیی ئیسلام لە ڕۆژاوا» و دوایی بە «پەیامی موسڵمانی ئەمریکی» ناسرا.",
+     "e": [
+      [
+       "bm",
+       "became the World Community of Islam in the West and then the American Muslim Mission"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێنج بنەماکەی ئیسلامی خستە ناو باوەڕی گرووپەکەوە و لەگەڵ ئیسلامی سوننە یەکی خست.",
+     "e": [
+      [
+       "d",
+       "introduced the Five Pillars of Islam into his group's theology"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت قسەکانی فارد و باوکی دەبێت بە واتای مەجازی وەربگیرێن، نەک بە واتای ڕاستەوخۆ.",
+     "e": [
+      [
+       "bm",
+       "were to be understood allegorically, not literally"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "American Society of Muslims — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/American_Society_of_Muslims"
+    },
+    "bm": {
+     "title": "African American Religions: Muslim Movements — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/african-american-religions-muslim-movements"
+    },
+    "d": {
+     "title": "Warith Deen Mohammed — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Warith_Deen_Mohammed"
+    }
+   }
+  },
+  {
+   "id": "progressive-muslims",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "موسڵمانانی پێشکەوتنخواز و لیبراڵ",
+    "orig": "الإسلام التقدمي",
+    "en": "Progressive and liberal Islam",
+    "aka": [
+     "ئیسلامی لیبراڵ"
+    ]
+   },
+   "begin": {
+    "t": "ڕیشەی لە بزووتنەوەکانی نوێکردنەوەی ئیسلامیی سەدەی هەژدەیەم و نۆزدەیەمی زایینیدایە.",
+    "e": [
+     [
+      "w",
+      "Liberal Islam originally emerged from the Islamic revivalist movement of the 18th–19th centuries"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. ڕێکخراوی «موسڵمانان بۆ بەها پێشکەوتنخوازەکان» یەکێکە لە ڕێکخراوەکانیان و ساڵی ٢٠٠٧ لە ئەمریکا دامەزرا.",
+    "e": [
+     [
+      "mw",
+      "founded and incorporated by Zuriana (Ani) Zonneveld and Pamela K. Taylor in 2007"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەک کۆمەڵەی یەکگرتوو نییە، بەڵکوو ناوێکی گشتییە بۆ چەند جۆر لێکدانەوەی ئیسلام.",
+     "e": [
+      [
+       "w",
+       "refers to a range of interpretations of Islamic thought and practice"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک نووسەری وەک ئومید سەفی «پێشکەوتنخواز» و «لیبراڵ» بە دوو شت دەزانن: یەکەمیان ڕەخنە لە ڕۆژاوا و لە مۆدێرنیتە دەگرێت، دووەمیان کۆنترە و مۆدێرنیتە قبووڵ دەکات.",
+     "e": [
+      [
+       "w",
+       "differentiate between \"progressive Muslims\" (post-colonial, anti-imperialist, and critical of modernity and the West) versus \"liberal advocates of Islam\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە دەقەکانی قورئان و فەرموودە دەبێت بە ئیجتیهاد (هەوڵی تازەی لێکدانەوە) سەرلەنوێ لێک بدرێنەوە.",
+     "e": [
+      [
+       "w",
+       "rest on the re-interpretation of traditional Islamic sacred scriptures"
+      ]
+     ]
+    },
+    {
+     "t": "پشتگیریی دیموکراسی، یەکسانیی ژن و پیاو، مافەکانی مرۆڤ و ئازادیی ئایین دەکەن.",
+     "e": [
+      [
+       "w",
+       "promotion of progressive values such as democracy, gender equality, human rights"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێکخراوەکەی ئەمریکا دەڵێت هەرکەسێک خۆی بە موسڵمان بزانێت بە موسڵمانی دەزانن و داوای جیاکردنەوەی ئایین و دەوڵەت دەکات.",
+     "e": [
+      [
+       "mp",
+       "we accept as Muslim anyone who identifies as such"
+      ],
+      [
+       "mp",
+       "secular government is the only way to achieve the Islamic ideal of freedom from compulsion in matters of faith"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "موسڵمانانی نەریتخواز ڕەخنەیان لێ دەگرن و دەڵێن زۆر ڕۆژاوایین.",
+    "e": [
+     [
+      "w",
+      "criticize liberal Muslims on the grounds of being too Western and/or rationalistic"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Liberalism and progressivism within Islam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Liberalism_and_progressivism_within_Islam"
+    },
+    "mp": {
+     "title": "MPV Principles — Muslims for Progressive Values",
+     "url": "https://www.mpvusa.org/mpv-principles"
+    },
+    "mw": {
+     "title": "Muslims for Progressive Values — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muslims_for_Progressive_Values"
+    }
+   }
+  },
+  {
+   "id": "wetu-telu",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "وێتو تێلو",
+    "orig": "Wetu Telu",
+    "en": "Wetu Telu",
+    "aka": [
+     "وەکتو تێلو",
+     "ئیسلامی سێ کات"
+    ]
+   },
+   "begin": {
+    "t": "بەپێی گێڕانەوەی خۆجێیی، ئیسلام لە کۆتاییی سەدەی پازدەیەمدا لە جاواوە گەیشتە دوورگەی لۆمبۆک و هەر لە سەرەتاوە تێکەڵی باوەڕە کۆنەکان بوو.",
+    "e": [
+     [
+      "ec",
+      "in the late 15th century. It is claimed that Islam as initially introduced was already syncretic"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لەناو گەلی ساساک لە باکووری شاخاویی دوورگەی لۆمبۆکی ئیندۆنیسیان.",
+    "e": [
+     [
+      "ec",
+      "are concentrated in the mountainous northern part of the island"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی وردیان دیار نییە. ڕەنگە هەتا ٣٠ لە سەدی دانیشتووانی لۆمبۆک بن.",
+    "e": [
+     [
+      "ec",
+      "they may number as much as 30% of Lombok's inhabitants"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناوەکە واتای «سێ کات» دەدات، بەرانبەر بە «وێتو لیما» (پێنج کات) کە موسڵمانە سوننەکانی دوورگەکەن.",
+    "e": [
+     [
+      "w",
+      "lit. 'Three Times'"
+     ],
+     [
+      "ec",
+      "(\"Three Time\") Muslims and the latter as Wetu Lima (\"Five Time\") Muslims"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئاژاوەکانی ساڵانی ١٩٦٥ و ١٩٦٦ی ئیندۆنیسیادا چەوسێنرانەوە.",
+     "e": [
+      [
+       "ec",
+       "Because of persecution during the upheavals of 1965-66"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی سەرچاوەکان ڕۆژی سێ جار نوێژ دەکەن و تەنیا سێ ڕۆژ لە ڕەمەزان بەڕۆژوو دەبن.",
+     "e": [
+      [
+       "w",
+       "Practitioners pray three times a day"
+      ],
+      [
+       "ec",
+       "Wetu Telu observe only three days of Ramadan fasting"
+      ]
+     ]
+    },
+    {
+     "t": "سێ ئەرکی سەرەکییان هەیە: بۆ خوا، بۆ پیاوماقووڵانی کۆمەڵگە و بۆ دایک و باوک. ناچنە حەج.",
+     "e": [
+      [
+       "ec",
+       "recognize three cardinal duties (to God, to the community elders, and to one's parents), and do not go on the Hajj pilgrimage"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێز لە گیانی باوباپیران و گیانە خۆجێییەکان دەگرن و خوانی گوندیان بۆ ساز دەکەن.",
+     "e": [
+      [
+       "ec",
+       "stresses the veneration of ancestor and local spirits through village feasts"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Wetu Telu — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wetu_Telu"
+    },
+    "ec": {
+     "title": "Sasak — Worldmark Encyclopedia of Cultures",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/sasak"
+    }
+   }
+  },
+  {
+   "id": "abangan",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "ئابانگان (ئیسلامی جاوایی)",
+    "orig": "Agami Jawi",
+    "en": "Abangan (Agami Jawi)",
+    "aka": [
+     "ئاگامی جاوی",
+     "کێجاوێن"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی هەژدەیەمدا ئیسلام گەیشتە دڵی ناوەڕاستی جاوا، هەرچەندە هەمیشە بە ئاشتی نەبوو. لەوێ لەگەڵ شارستانیەتی هیندوویی ـ بوودایی تێکەڵ بوو و ئەم شێوەیەی لێ پەیدا بوو.",
+    "e": [
+     [
+      "er",
+      "Islam reached the heartland of the ancient Central Javanese civilization"
+     ],
+     [
+      "er",
+      "developed the syncretistic Agami Jawi variant of Javanese Islam"
+     ],
+     [
+      "er",
+      "During the second half of the eighteenth century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ناوەڕاست و ڕۆژهەڵاتی دوورگەی جاوای ئیندۆنیسیان.",
+    "e": [
+     [
+      "er",
+      "occupy the central and eastern parts of Java"
+     ]
+    ]
+   },
+   "split": {
+    "t": "خەڵکی جاوا خۆیان دوو جۆر ئیسلام دەناسن: ئاگامی جاوی کە تێکەڵە و لایەنگری زۆرترە، لەگەڵ سانتری کە توندتر پابەندی شەریعەتن.",
+    "e": [
+     [
+      "er",
+      "recognize two variants of Javanese Islam: The one with the greatest number of adherents is syncretistic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «ئابانگان» لە لێکۆڵینەوەی مرۆڤناس کلیفۆرد گیرتزەوە بڵاو بووەوە و لە وشەی «ئابانگ» (سوور) هاتووە.",
+     "e": [
+      [
+       "er",
+       "Clifford Geertz calls the first variant Abangan"
+      ],
+      [
+       "w",
+       "derived from the Javanese language word for red"
+      ]
+     ]
+    },
+    {
+     "t": "زۆریان لایەنگری حیزبی کۆمۆنیست بوون. بۆیە زۆربەی قوربانییەکانی کۆمەڵکوژییەکەی ١٩٦٥ ـ ١٩٦٦ی دژی کۆمۆنیستەکانی ئیندۆنیسیا لەوان بوون.",
+     "e": [
+      [
+       "w",
+       "made up most of the people who were slaughtered in the anti-Communist Indonesian mass killings of 1965–66"
+      ],
+      [
+       "w",
+       "Many Abangans were supporters of the Communist Party of Indonesia"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە یەک خوا و بە محەمەد ﷺ و پێغەمبەرانی تر هەیە.",
+     "e": [
+      [
+       "er",
+       "They believe that there is but one God"
+      ],
+      [
+       "er",
+       "the belief in the prophet Muḥammad"
+      ]
+     ]
+    },
+    {
+     "t": "پێنج نوێژەکە لایان گرنگ نییە و زۆر جار نایکەن. لەجێی ئەوە خوانی پیرۆزی بەکۆمەڵ (سلامەتان) ناوەندی ڕێوڕەسمەکانیانە.",
+     "e": [
+      [
+       "er",
+       "prayer performed five times daily, is considered unimportant and is often ignored"
+      ],
+      [
+       "er",
+       "sacred communal meals (slametan ) are central to its ceremonial system"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "توێژەر مارتین ڤان بروینێسن دەڵێت نەریتەکانی جاوا لە نەریتی کۆنی موسڵمانانی میسر دەچن.",
+    "e": [
+     [
+      "w",
+      "Martin van Bruinessen notes similarity between adat and historical practice among Muslims in Egypt"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Abangan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abangan"
+    },
+    "er": {
+     "title": "Javanese Religion — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/javanese-religion"
+    }
+   }
+  },
+  {
+   "id": "cham-bani",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "بانیی چام",
+    "orig": "Bani",
+    "en": "Cham Bani",
+    "aka": [
+     "بانی",
+     "چامە بانییەکان"
+    ]
+   },
+   "begin": {
+    "t": "سەرەتاکەی جێی ناکۆکیی توێژەرانە. لە سەدەی حەڤدەیەمی زایینیدا لە پاندورانگا، لە باشووری ڤێتنامی ئەمڕۆ، بوو بە ئایینی باڵادەست.",
+    "e": [
+     [
+      "w",
+      "The unspecified origin of Bani, as well as the coming of Islam to Champa, are still contested by researchers"
+     ],
+     [
+      "w",
+      "gained dominance in 17th-century Panduranga"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە پارێزگاکانی نین توان و بین توانی باشووری ڤێتنام دەژین.",
+    "e": [
+     [
+      "y",
+      "the Muslims living in Ninh Thuan and Binh Thuan provinces in south-central Vietnam"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەم دوو پارێزگایەدا نزیکەی ٤٤ هەزار کەس بە فەرمی «موسڵمان»ن. ئەمە بانی و چامە سوننەکانیش دەگرێتەوە و ئاماری جیا نییە.",
+    "e": [
+     [
+      "y",
+      "The total “Muslim” population in both provinces is approximately 44,000"
+     ],
+     [
+      "y",
+      "there are no statistics revealing the breakdown for each group"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پەیوەندییان لەگەڵ جیهانی ئیسلام نییە، بەڵام چامەکانی تر سوننەن و دەچنە حەج.",
+    "e": [
+     [
+      "y",
+      "They also have no contact with the wider Islamic world, while Cham Islam is Sunni Muslim"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چامەکان نەوەی شانشینی کۆنی چامپان. وشەی «بانی» لە «بني»ی عەرەبییەوە هاتووە کە واتای خەڵک دەدات.",
+     "e": [
+      [
+       "y",
+       "believed to be the descendants of Champa"
+      ],
+      [
+       "ch",
+       "is derived from Arabic term \"bani\" (بني) which means \"people\""
+      ]
+     ]
+    },
+    {
+     "t": "دەوڵەتی ڤێتنام بە «ئیسلام»یان تۆمار دەکات، بەڵام زۆریان دەڵێن موسڵمان نین و بە لقێکی «ئایینی چام» خۆیان دەناسێنن.",
+     "e": [
+      [
+       "y",
+       "see themselves as neither Muslim nor members of the Islam community"
+      ],
+      [
+       "y",
+       "they view Cham Bani as one branch of the “Cham religion,” rather than of Islam"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پەرستنی «پۆ ئاولواه» (واتە خوا) دەکەن، بەڵام خوای گوند و گیانی باوباپیرانیش دەپەرستن.",
+     "e": [
+      [
+       "y",
+       "worship of po Auluah (Allah), which has roots in Islam"
+      ]
+     ]
+    },
+    {
+     "t": "لە مانگی ڕەمەزاندا، کە «ڕاموان»ی پێ دەڵێن، تەنیا پیاوە ئایینییەکانیان بەڕۆژوو دەبن، نەک خەڵکی ئاسایی.",
+     "e": [
+      [
+       "y",
+       "during Ramadan, only monks fast"
+      ],
+      [
+       "y",
+       "rituals conducted during Ramadan, called Ramuwan"
+      ]
+     ]
+    },
+    {
+     "t": "قورئانیان بە شێوەی دەستنووسی کۆنە و بە «کورائان» ناوی دەبەن.",
+     "e": [
+      [
+       "y",
+       "drawing on his knowledge of manuscripts, generically called kura’an"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "y": {
+     "title": "Yasuko Yoshimoto, A Study of the Hồi giáo Religion in Vietnam — Kyoto University",
+     "url": "https://englishkyoto-seas.org/2014/02/vol-1-no-3-yasuko-yoshimoto"
+    },
+    "w": {
+     "title": "Islam in Vietnam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Islam_in_Vietnam"
+    },
+    "ch": {
+     "title": "Chams — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chams"
+    }
+   }
+  },
+  {
+   "id": "millah-abraham",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئایینی ئیبراهیم (گافاتار)",
+    "orig": "Millah Abraham",
+    "en": "Millah Abraham (Gafatar)",
+    "aka": [
+     "گافاتار",
+     "بزووتنەوەی بەرەبەیانی نوسانتارا"
+    ]
+   },
+   "begin": {
+    "t": "گافاتار بە فەرمی لە مانگی ١ـی ٢٠١٢ لە جاکارتا دامەزرا، بەڵام بیرەکەی لە ساڵانی ١٩٩٠ەوە هاتووە.",
+    "e": [
+     [
+      "h",
+      "officially founded in January 2012 and headquartered in Jakarta"
+     ],
+     [
+      "w",
+      "who in the 1990s began to believe that he was receiving messages from God"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەحمەد موشاددیق، کە خۆی بە مەسیح ناساندووە. ساڵی ٢٠٠٨ دادگا بە تۆمەتی سووکایەتی بە ئایین چوار ساڵ زیندانیی بۆ بڕییەوە.",
+    "e": [
+     [
+      "h",
+      "a four-year prison term for blasphemy in 2008"
+     ],
+     [
+      "h",
+      "a Muslim mystic and a self-declared messiah"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "گوتەبێژەکەیان ساڵی ٢٠١٦ گوتی نزیکەی ٥٥ هەزار ئەندامیان هەیە.",
+    "e": [
+     [
+      "h",
+      "an estimated 55,000 members"
+     ],
+     [
+      "h",
+      "March 29, 2016 3:41PM EDT"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەرەتای ٢٠١٦دا زیاتر لە ٧ هەزار ئەندامیان بە زۆر لە دوورگەی کالیمانتان دەرکران.",
+     "e": [
+      [
+       "h",
+       "violent forced eviction of more than 7,000 members of the Gafatar religious community"
+      ],
+      [
+       "w",
+       "As of 2016 there were more than 7,000 members of Gafatar"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن یەهوودییەت و مەسیحییەت و ئیسلام بە دەستی مرۆڤ گۆڕاون، بۆیە پێویست بە پێغەمبەری نوێ هەیە.",
+     "e": [
+      [
+       "w",
+       "have been corrupted by humans, necessitating a sequence of new prophets"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Millah Abraham — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gafatar"
+    },
+    "h": {
+     "title": "Indonesia: Persecution of Gafatar Religious Group — Human Rights Watch, 2016",
+     "url": "https://www.hrw.org/news/2016/03/29/indonesia-persecution-gafatar-religious-group"
+    }
+   }
+  },
+  {
+   "id": "ahmadi-religion-peace-light",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئایینی ئەحمەدیی ئاشتی و ڕووناکی",
+    "orig": "دين السلام والنور الأحمدي",
+    "en": "Ahmadi Religion of Peace and Light",
+    "aka": [
+     "ئاڵا ڕەشەکان",
+     "AROPL"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ٢٠١٥ عەبدوڵڵا هاشم کۆمەڵەکەی دامەزراند. ئەو خۆی بە «قائیم» دەناسێنێت، واتە ئەو مەهدییەی کە شیعە چاوەڕێی دەکەن.",
+    "e": [
+     [
+      "w",
+      "founded in 2015"
+     ],
+     [
+      "c",
+      "He claimed that he, Hashem, was the promised Qaim or Riser of the Family of Muhammad"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەبدوڵڵا هاشم، ئەمریکییەکی میسریڕەچەڵەک. پێشتر لایەنگری ئەحمەد ئەلحەسەنی عێراقی بوو کە خۆی بە «یەمانی» ناساندبوو.",
+    "e": [
+     [
+      "c",
+      "a U.S. citizen with an Egyptian father and an American mother"
+     ],
+     [
+      "w",
+      "was a follower of Ahmed al-Hasan"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بارەگای سەرەکییان لە شاری کروی ئینگلتەرایە.",
+    "e": [
+     [
+      "w",
+      "headquartered at Webb House in Crewe"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە شیعەی دوازدە ئیمامییەوە سەری هەڵداوە. هەندێک پسپۆڕ بە ئایینێکی نوێ و سەربەخۆی دەزانن، بەڵام خۆیان دەڵێن ئیسلامی ڕاستەقینەن.",
+    "e": [
+     [
+      "w",
+      "derived from Twelver Shia Islam"
+     ],
+     [
+      "c",
+      "yet the AROPL is a different and autonomous religion"
+     ],
+     [
+      "c",
+      "they represent the true Islam, in fact the true universal religion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هیچ پەیوەندییەکی لەگەڵ ئەحمەدییەی میرزا غوڵام ئەحمەد نییە، تەنیا ناوەکانیان لە یەک دەچن.",
+     "e": [
+      [
+       "w",
+       "Not to be confused with Ahmadiyya Muslim Jama'at"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوا شەش پەیمانی لەگەڵ مرۆڤ بەستووە: لەگەڵ ئادەم و نووح و ئیبراهیم و مووسا و عیسا و محەمەد ﷺ. دەڵێن حەوتەمیان ئێستایە.",
+     "e": [
+      [
+       "c",
+       "God entered into six covenants with humanity, centered respectively on Adam, Noah"
+      ],
+      [
+       "c",
+       "inaugurated the seventh covenant"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە دۆنادۆن هەیە، واتە گەڕانەوەی گیان بۆ جەستەیەکی تر.",
+     "e": [
+      [
+       "w",
+       "Belief in the transmigration of the soul or reincarnation"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن کەعبەی ڕاستەقینە لە پێترای ئوردنە. نوێژی هەینی و حیجاب بە فەرز نازانن.",
+     "e": [
+      [
+       "w",
+       "The actual Ka'aba is in Petra, Jordan"
+      ],
+      [
+       "w",
+       "The Friday prayer is not obligatory"
+      ],
+      [
+       "w",
+       "Religious head coverings (such as hijabs) are not mandatory"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ahmadi Religion of Peace and Light — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahmadi_Religion_of_Peace_and_Light"
+    },
+    "c": {
+     "title": "M. Introvigne & K. M. Kotkowska, The Ahmadi Religion of Peace and Light — The Journal of CESNUR (PDF)",
+     "url": "https://cesnur.net/wp-content/uploads/2024/05/tjoc_8_3_2_introvigne.pdf"
+    }
+   }
+  },
+  {
+   "id": "ansaaru-allah",
+   "religion": "islam",
+   "group": "islam-modern",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "ئەنساروڵڵا (نووابی)",
+    "orig": "أنصار الله",
+    "en": "Ansaaru Allah Community (Nuwaubian)",
+    "aka": [
+     "Nuwaubian Nation",
+     "Nubian Islamic Hebrews"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٩٦٧ لە نیویۆرک دامەزرا. ساڵی ١٩٧٣ ناوی خۆی نا «کۆمەڵەی ئەنساروڵڵا».",
+    "e": [
+     [
+      "w",
+      "American religious organization founded by Dwight York circa 1967"
+     ],
+     [
+      "w",
+      "In 1973, York's group again changed its name, this time to the Ansaaru Allah Community"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دوایت یۆرک. ساڵی ٢٠٠٤ دادگایەکی ئەمریکا بە دەستدرێژی بۆ سەر منداڵان و فێڵ و تاوانی ڕێکخراو تاوانباری کرد و ١٣٥ ساڵ زیندانیی بۆ بڕییەوە.",
+    "e": [
+     [
+      "w",
+      "founded by Dwight York circa 1967"
+     ],
+     [
+      "w",
+      "In 2004, York was convicted of child molestation, racketeering and fraud, receiving 135 years in federal prison"
+     ],
+     [
+      "wr",
+      "York was convicted on ten federal counts and was sentenced to 135 years"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا: سەرەتا نیویۆرک، دوایی ویلایەتی جۆرجیا.",
+    "e": [
+     [
+      "w",
+      "Establishing a commune in Brooklyn"
+     ],
+     [
+      "w",
+      "it became the United Nuwaubian Nation of Moors and relocated to Georgia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەرەتا خۆیان بە گرووپێکی ئیسلامی دەناساند، بەڵام ڕێکخراوە موسڵمانەکانی شارەکە دژیان بوون.",
+     "e": [
+      [
+       "w",
+       "the group presented itself as being Islamic but faced much opposition from other Muslim organizations"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٩٢ەوە لە ئیسلام دوور کەوتنەوە و زیاتر بیری جوولەکەیی، میسری کۆن و بوونەوەرانی ئاسمانییان تێکەڵ کرد. ئێستا توێژەران بە ئایینێکی نوێ دایدەنێن.",
+     "e": [
+      [
+       "w",
+       "In 1992 York transformed his movement into the Holy Tabernacle Ministries, increasingly foregrounding Jewish themes"
+      ],
+      [
+       "w",
+       "Scholars of religion have characterized it as a new religious movement and a black nationalist group"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیری سەرەکییان ناسیۆنالیزمی ڕەشپێستەکانە. یۆرک خۆی بە نەوەی مەهدیی سوودان دەناساند.",
+     "e": [
+      [
+       "w",
+       "Race is a key part of its black nationalist worldview"
+      ],
+      [
+       "wr",
+       "York announced that he was the great grandson of the famous Sudanese Mahdi"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە جیهانێکی گیانیی جیا لە جیهانی ماددی نییە.",
+     "e": [
+      [
+       "w",
+       "They reject the notion of a transcendental spiritual realm separate from the material one"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Nuwaubian Nation — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nuwaubian_Nation"
+    },
+    "wr": {
+     "title": "United Nuwaubian Nation of Moors — World Religions and Spirituality Project",
+     "url": "https://wrldrels.org/2026/05/11/united-nuwaubian-nation-of-moors/"
+    }
+   }
+  }
+ ]
+}

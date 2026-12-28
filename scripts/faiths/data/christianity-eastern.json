@@ -1,0 +1,5724 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "church-of-the-east",
+   "religion": "christianity",
+   "group": "christianity-church-of-east",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ڕۆژهەڵات",
+    "orig": "ܥܕܬܐ ܕܡܕܢܚܐ",
+    "en": "Church of the East",
+    "aka": [
+     "کڵێسای فارس",
+     "کڵێسای سریانیی ڕۆژهەڵات",
+     "نەستۆری (ناوێکە کە نەیارەکانی لێیان ناوە)"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ٤١٠ی زایینی لە کۆڕی سلووقیە و تەیسەفوون وەک کڵێسای نیشتمانیی ئیمپراتۆریەتی ساسانی ڕێک خرا. ساڵی ٤٢٤ سەربەخۆیی خۆی لە کڵێسای ئیمپراتۆریەتی ڕۆما ڕاگەیاند.",
+    "e": [
+     [
+      "w",
+      "organized itself initially in the year 410 as the national church of the Sasanian Empire"
+     ],
+     [
+      "w",
+      "In 424, it declared itself independent of the state church of the Roman Empire"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە میزۆپۆتامیاوە تا هیندستان، ئاسیای ناوەڕاست و چین بڵاو بووەوە. لە ناوچەکانی کوردستانیشدا هەولێر (ئاربێلا) و کەرکووک دوو ناوەندی گەورەی بوون.",
+    "e": [
+     [
+      "w",
+      "to India, the Mongol kingdoms and Turkic tribes in Central Asia, and China during the Tang dynasty"
+     ],
+     [
+      "w",
+      "Arbela (Erbil, North Iraq), and Karka de Beth Slokh (Kirkuk, northeastern Iraq)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کۆڕی ئەفەسۆس لە ساڵی ٤٣١دا نەستۆریۆسی مەحکووم کرد. کڵێسای ڕۆژهەڵات ئەو مەحکوومکردنەی قبووڵ نەکرد، بۆیە لایەنەکەی تر ناوی «نەستۆری» لێ نا.",
+    "e": [
+     [
+      "w",
+      "The Church of the East refused to condemn Nestorius and was therefore called the"
+     ],
+     [
+      "w",
+      "until the Council of Ephesus condemned Nestorius in 431"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بناغەی ئەم کڵێسایە بۆ یەکەم مەسیحییەکانی ناو ئیمپراتۆریەتی فارس دەگەڕێتەوە. لە دەرەوەی ئیمپراتۆریەتی ڕۆما گەشەی کرد، ئەمەش بەشێک لە جیاوازییەکانی ڕوون دەکاتەوە.",
+     "e": [
+      [
+       "g",
+       "traces its history to the earliest planting of Christianity in the Persian Empire"
+      ],
+      [
+       "g",
+       "the church developed outside the Roman Empire and its conciliar process partly explains its particular doctrinal tradition"
+      ]
+     ]
+    },
+    {
+     "t": "لەنێوان سەدەی نۆیەم و چواردەیەمدا بەپێی فراوانیی جوگرافی گەورەترین کڵێسای مەسیحیی جیهان بوو.",
+     "e": [
+      [
+       "w",
+       "Between the 9th and 14th centuries, it represented the world's largest Christian denomination in terms of geographical extent"
+      ]
+     ]
+    },
+    {
+     "t": "بەردێکی نووسراو، کە ساڵی ١٦٢٥ لە چین دۆزرایەوە، بە چینی و سریانی باسی گەیشتنی ئەم کڵێسایە دەکات بۆ ئەوێ لە ساڵی ٦٣٦دا.",
+     "e": [
+      [
+       "b",
+       "sets out in Chinese and Syriac an abstract of Christian doctrine"
+      ],
+      [
+       "b",
+       "Early evidence of Nestorian missions in China is extant in the tablet found in 1625"
+      ],
+      [
+       "b",
+       "beginning with the favourable reception of Olopan, who came from Judaea in 636"
+      ]
+     ]
+    },
+    {
+     "t": "هەولێر بۆ ماوەیەک ناوەندی مەترانی ناوچەی ئەدیابێنە بوو (مەتران: سەرۆکی چەند ئەسقەفێک). ساڵی ١٢٩٥ هێرشێکی مەغۆل کڵێساکانی شاری وێران کرد و مەسیحییە ڕزگاربووەکانی بەرەو ناوچەکانی تر ڕاو نا.",
+     "e": [
+      [
+       "a",
+       "Arbela was for some time the metropolitan seat of the region of Adiabene"
+      ],
+      [
+       "a",
+       "In 1295, a second Mongol invasion destroyed the Christian churches, killed many Christians, and drove the surviving Christians into other regions"
+      ]
+     ]
+    },
+    {
+     "t": "تەیموور نزیکەی هەموو کۆمەڵە مەسیحییە گەورەکانی ڕۆژهەڵاتی ناوەڕاستی لەناو برد. ئەوانەی لە دەستی دەرچوون، پەنایان بۆ چیاکانی کوردستان برد.",
+     "e": [
+      [
+       "w",
+       "nearly eradicated the hitherto large Christian communities in the Middle East"
+      ],
+      [
+       "b",
+       "Those who escaped capture by Timur fled to the mountains of Kurdistan"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٥٥٢ بەشێکی لەگەڵ ڕۆما یەکی گرت و دواتر بوو بە کڵێسای کلدانی. بەشەکەی تریش لە ساڵی ١٩٦٨دا بوو بە دوو کڵێسا: کڵێسای ئاشووریی ڕۆژهەڵات و کڵێسای کۆنی ڕۆژهەڵات.",
+     "e": [
+      [
+       "w",
+       "leading to the formation of the Chaldean Catholic Church"
+      ],
+      [
+       "w",
+       "The church faced a major schism in 1552 following the consecration of monk Yohannan Sulaqa by Pope Julius III"
+      ],
+      [
+       "w",
+       "while the other sect split further in 1968 into the Assyrian Church of the East and the Ancient Church of the East"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە لە عیسادا دوو سروشت (خوایی و مرۆیی) هەن و هەر یەکەیان تایبەتمەندیی خۆی دەپارێزێت. ئەمە فێرکاریی تیۆدۆری مۆپسویستیایە.",
+     "e": [
+      [
+       "w",
+       "the dyophysite doctrine of Theodore of Mopsuestia that emphasised the \"distinctiveness\" of the divine and the human natures of Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "بڕیارەکانی هەردوو کۆڕی نیقیە (٣٢٥) و قوستەنتینییە (٣٨١) قبووڵ دەکەن، بەڵام کۆڕی ئەفەسۆس (٤٣١) و کۆڕەکانی دوای ئەو بە کاری ناوخۆیی کڵێساکانی ڕۆما دادەنێن.",
+     "e": [
+      [
+       "w",
+       "seeing them as concerning only the patriarchates of the Roman Empire"
+      ],
+      [
+       "w",
+       "The Church of the East accepted the teaching of these two councils but ignored the 431 Council and those that followed"
+      ],
+      [
+       "w",
+       "in which an Assyrian bishop took part, in 325, and the First Council of Constantinople in 381"
+      ]
+     ]
+    },
+    {
+     "t": "وێنە لە کڵێساکانیاندا هیچ کات بە ئەندازەی کڵێسای بیزەنتی باو نەبووە. بەڵگەی کۆن هەیە کە لە سەدەکانی ناوەڕاستدا وێنەیان هەبووە، بەڵام دواتر وازیان لێ هێناوە.",
+     "e": [
+      [
+       "w",
+       "also shows that the Church of the East used figurative representations"
+      ],
+      [
+       "w",
+       "visiting a local church and seeing an image of Christ and the Magi"
+      ],
+      [
+       "w",
+       "The use of the images was never as strong in the Syriac churches as it was in the Byzantine Church"
+      ],
+      [
+       "w",
+       "Opposition to religious images eventually became the norm"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "لە نوێژی نانی پیرۆزدا (ئەو نان و شەرابەی بە یادی عیسا دەخورێن) دەقی «ئەدای و ماری» بە زمانی سریانی بەکار دەهێنن. نەستۆریۆس و تیۆدۆریش هەر یەکەیان دەقێکی نوێژیان بە ناوەوە هەیە.",
+     "e": [
+      [
+       "w",
+       "the East Syrian rite that employs the Liturgy of Addai and Mari"
+      ],
+      [
+       "b",
+       "There are three liturgies—of the Holy Apostles, of Theodore and of Nestorius"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "توێژەران دەڵێن ناوی «نەستۆری» هەڵەیە و لە ڕووی ئایینییەوە ورد نییە. فێرکاریی کڵێساکە لە تیۆدۆری مۆپسویستیاوە هاتووە، نەک لە نەستۆریۆسەوە.",
+    "e": [
+     [
+      "w",
+      "has been called \"a lamentable misnomer\", and theologically incorrect by scholars"
+     ],
+     [
+      "b",
+      "The church traced its doctrines to Theodore of Mopsuestia rather than to Nestorius"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Church of the East — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_the_East"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Church of the East",
+     "url": "https://gedsh.bethmardutho.org/Church-of-the-East"
+    },
+    "a": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Arbela",
+     "url": "https://gedsh.bethmardutho.org/Arbela"
+    },
+    "b": {
+     "title": "Encyclopædia Britannica (1911): Nestorians",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Nestorians"
+    }
+   }
+  },
+  {
+   "id": "assyrian-church-of-the-east",
+   "religion": "christianity",
+   "group": "christianity-church-of-east",
+   "parent": "church-of-the-east",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئاشووریی ڕۆژهەڵات",
+    "orig": "ܥܕܬܐ ܕܡܕܢܚܐ ܕܐܬܘܪܝܐ",
+    "en": "Assyrian Church of the East",
+    "aka": [
+     "کڵێسای پیرۆزی کاسۆلیکی و نێردراویی ئاشووریی ڕۆژهەڵات"
+    ]
+   },
+   "begin": {
+    "t": "خۆی بە درێژەی ڕاستەوخۆی کڵێسای ڕۆژهەڵات دادەنێت. تا ساڵی ١٩٧٦ هەر بە «کڵێسای ڕۆژهەڵات» ناسرابوو، پاشان وشەی «ئاشووری» خرایە سەر ناوەکەی.",
+    "e": [
+     [
+      "w",
+      "considers itself as the continuation of the Church of the East"
+     ],
+     [
+      "w",
+      "Officially known as the Church of the East until 1976, it was then renamed"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندی پاتریارک ئێستا لە شاری هەولێرە لە باشووری کوردستان. ئەسقەفگەی دهۆکیشی هەیە و لە سووریا، لوبنان، ئەوروپا، ئەمریکا، ئوسترالیا و هیندستانیش کڵێسای هەن.",
+    "e": [
+     [
+      "w",
+      "throughout West Asia, India, North America, Australia, and Europe"
+     ],
+     [
+      "w",
+      "headed by the catholicos-patriarch headquartered in Erbil, Iraq"
+     ],
+     [
+      "g",
+      "There are dioceses in Iraq ( Baghdad , Duhok), Syria (al-Ḥasake), Lebanon"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئینسایکلۆپیدیای جیهانیی مەسیحییەت (٢٠٢٠) ژمارەیان بە نزیکەی ٤١٣ هەزار کەس دادەنێت.",
+    "e": [
+     [
+      "w",
+      "As of 2020, according to the World Christian Encyclopedia, published by Edinburgh University Press, the Assyrian Church of the East has an estimated 413,000 members"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە سەدەی شازدەیەمەوە تا سەرەتای سەدەی نۆزدەیەم کڵێساکە لەسەر یەکگرتن لەگەڵ ڕۆما چەند جار دابەش بوو. ئەوانەی لەگەڵ ڕۆما یەکیان گرت، بوونە کڵێسای کلدانی؛ لایەنە نەریتییەکەش ئەم کڵێسایەیە.",
+    "e": [
+     [
+      "w",
+      "started in the middle of the 16th century, and lasted until the beginning of the 19th century"
+     ],
+     [
+      "w",
+      "one of the main questions of dispute was the union with the Catholic Church"
+     ],
+     [
+      "w",
+      "the traditional branches were consolidated as the Assyrian Church of the East"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تا سەدەی نۆزدەیەم زێدی کڵێساکە بە کردەوە تەنیا چیاکانی هەکاری لە باکووری کوردستان و دەشتی ورمێ لە ڕۆژهەڵاتی کوردستان مابوو.",
+     "e": [
+      [
+       "g",
+       "practically limited to the highlands of Hakkari in Turkey and the plain around the city of Urmia in Iran"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی مەزەندە سێیەکی خەڵکەکەی لە کۆمەڵکوژییەکانی دەوروبەری جەنگی یەکەمی جیهانیدا کوژران. ڕزگاربووان ناچار بوون وەک پەنابەر لە عێراق نیشتەجێ ببن.",
+     "e": [
+      [
+       "g",
+       "An estimated third of its people were victims of the massacres just before, during, and in the aftermath of the First World War"
+      ],
+      [
+       "g",
+       "The remnant of the Church were forced to settle in Iraq as refugees"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩٣٣ سوپای عێراق لە سێمێل خەڵکی مەدەنیی ئاشووریی کوشت و پاتریارکیش لە عێراق دەرکرا.",
+     "e": [
+      [
+       "g",
+       "Following the killing of Assyrian civilians by the Iraqi army at Semele in 1933"
+      ],
+      [
+       "g",
+       "was expelled from Iraq"
+      ]
+     ]
+    },
+    {
+     "t": "بۆ چەند سەدەیەک پلەی پاتریارک لە مامەوە بۆ برازا دەمایەوە. ئەم نەریتە لە ساڵی ١٩٧٥دا بە کوژرانی پاتریارک شەمعوون لە کالیفۆرنیا کۆتایی هات.",
+     "e": [
+      [
+       "w",
+       "with the murder of Shimun XXI Eshai in San Jose, California"
+      ],
+      [
+       "w",
+       "hereditary succession from uncle to nephew to the patriarchate until 1975, with the murder of Shimun XXI Eshai"
+      ]
+     ]
+    },
+    {
+     "t": "پاتریارکی ئێستا، مار ئاوای سێیەم، لە مانگی ٩ـی ٢٠٢١دا دەستبەکار بوو.",
+     "e": [
+      [
+       "w",
+       "Mar Awa III, was consecrated in September 2021"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە ڕاگەیاندنی هاوبەشی ساڵی ١٩٩٤دا لەگەڵ پاپا یۆحەنا پۆڵسی دووەم دەڵێن خوایەتی و مرۆڤایەتیی عیسا لە یەک کەسدا، واتە کوڕی خوادا، یەکگرتوون.",
+     "e": [
+      [
+       "v",
+       "the divinity and humanity are united in the person of the same and unique Son of God and Lord Jesus Christ"
+      ],
+      [
+       "g",
+       "in 1994 Mar Denḥa IV and Pope John Paul II issued a historic common statement"
+      ]
+     ]
+    },
+    {
+     "t": "لە نوێژەکانیاندا مەریەم بە «دایکی مەسیح، خوا و ڕزگارکەرمان» ناو دەبەن. کاسۆلیکەکان پێی دەڵێن «دایکی خوا» و «دایکی مەسیح» پێکەوە. هەردوو کڵێسا لە ساڵی ١٩٩٤دا دانیان بەوەدا نا کە هەردوو دەربڕینەکە ڕاستن.",
+     "e": [
+      [
+       "v",
+       "the Assyrian Church of the East is praying the Virgin Mary as \"the Mother of Christ our God and Saviour\""
+      ],
+      [
+       "v",
+       "We both recognize the legitimacy and rightness of these expressions of the same faith"
+      ],
+      [
+       "v",
+       "Given at Saint Peter’s, on 11 November 1994"
+      ]
+     ]
+    },
+    {
+     "t": "کڵێساکە دەڵێت باوەڕی بەو فێرکارییانە نییە کە بە «نەستۆری» ناو دەبرێن. لەگەڵ ئەوەشدا ڕێزی نەستۆریۆس وەک پیاوچاک و باوکی کڵێسا دەگرێت.",
+     "e": [
+      [
+       "w",
+       "it does not maintain the Christological doctrines that this label refers to, despite its veneration of Nestorius as a saint"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی پیرۆزەکەیان وەرگێڕانە سریانییەکەیە کە ناوی پشیتتایە. پەیمانی نوێی تێدا ٢٢ کتێبە و نامەی دووەمی پەترۆس، نامەی دووەم و سێیەمی یۆحەنا، نامەی یەهوودا و کتێبی ئاشکراکردنی تێدا نییە.",
+     "e": [
+      [
+       "w",
+       "only uses 22 books in the New Testament"
+      ],
+      [
+       "w",
+       "rejects as canonical the books of 2 Peter, 2 John, 3 John, Jude and Revelation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Assyrian Church of the East — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Assyrian_Church_of_the_East"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Church of the East",
+     "url": "https://gedsh.bethmardutho.org/Church-of-the-East"
+    },
+    "v": {
+     "title": "Common Christological Declaration (1994) — vatican.va",
+     "url": "https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html"
+    }
+   }
+  },
+  {
+   "id": "ancient-church-of-the-east",
+   "religion": "christianity",
+   "group": "christianity-church-of-east",
+   "parent": "assyrian-church-of-the-east",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کۆنی ڕۆژهەڵات",
+    "orig": "ܥܕܬܐ ܥܬܝܩܬܐ ܕܡܕܢܚܐ",
+    "en": "Ancient Church of the East"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٦٤ کڵێساکە لەسەر گۆڕینی ڕۆژژمێر دابەش بوو. ساڵی ١٩٦٨ لایەنە جیابووەکە پاتریارکی خۆی دانا: مار تۆما دەرمۆ.",
+    "e": [
+     [
+      "w",
+      "to switch over from the traditional Julian calendar to the Gregorian calendar led part of the Church of the East, to split off"
+     ],
+     [
+      "w",
+      "in 1968 consecrated their own patriarch, Mar Toma Darmo"
+     ],
+     [
+      "w",
+      "It separated from the Assyrian Church of the East in 1964 to establish an independent ecclesial communion"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مار تۆما دەرمۆ، کە دژی ئەوە بوو پلەی پاتریارک بە میرات بمێنێتەوە.",
+    "e": [
+     [
+      "w",
+      "strongly opposed the system of hereditary succession of the position of patriarch"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە بەغدایە و ئەسقەفگەی لە کەرکووک، نەینەوا، سووریا، لوبنان، ڕۆژاوای ئەوروپا، ئەمریکا و کەنەداش هەن.",
+    "e": [
+     [
+      "w",
+      "Metropolitan of the Archdiocese of Canada and the United States"
+     ],
+     [
+      "g",
+      "Outside Baghdad there are dioceses of Kirkuk, Nineveh ( Mosul ), Syria and Lebanon (residing in al-Ḥasake), Western Europe"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کڵێساکە ساڵی ١٩٩٩ ژمارەی خۆی بە ٧٥ هەزار کەس دانا. بنکەی زانیاریی جیهانیی مەسیحییەت لە ساڵی ٢٠٢٠دا تەنیا نزیکەی ١١٬٨٩٠ کەسی تۆمار کردووە.",
+    "e": [
+     [
+      "w",
+      "In 1999, the church reported 75,000 members"
+     ],
+     [
+      "w",
+      "the Ancient Church of the East has approximately 11,890 members"
+     ],
+     [
+      "w",
+      "As of 2020, according to the World Christian Database"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هۆکاری ڕاستەوخۆ گۆڕینی ڕۆژژمێر بوو، بەڵام کێشەی میراتیی پلەی پاتریارکیشی لەگەڵدا بوو. حکوومەتی عێراق پشتیوانیی لایەنە جیابووەکەی کرد.",
+    "e": [
+     [
+      "g",
+      "the immediate cause of which was the adoption of the New Calendar mandated by Mar Shemʿon in California"
+     ],
+     [
+      "g",
+      "The government of Iraq favored the anti-Mar Shemʿon party"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «کڵێسای کۆنی ڕۆژهەڵات»یان هەڵبژارد بۆ ئەوەی لە کڵێسا «ئاشووری»یە گەورەکە جیا بکرێنەوە.",
+     "e": [
+      [
+       "g",
+       "adopted the name ‘Ancient Church of the East’, to difference itself from the larger ‘Assyrian’ Church"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ٢٠١٠ بڕیاریان دا جەژنی لەدایکبوونی عیسا بەپێی ڕۆژژمێری نوێ بگێڕن. ئەمە بە هەنگاوێک بەرەو یەکگرتنەوە دانرا.",
+     "e": [
+      [
+       "w",
+       "declaration made in June 2010 stating that the Ancient Church of the East would now celebrate Christmas in accordance with the Gregorian calendar"
+      ]
+     ]
+    },
+    {
+     "t": "مار گیوەرگیسی سێیەم لە مانگی ٦ـی ٢٠٢٣دا بوو بە پاتریارک.",
+     "e": [
+      [
+       "w",
+       "Mar Gewargis III Younan was consecrated as the 110th Patriarch of the Ancient Church of The East"
+      ],
+      [
+       "w",
+       "was scheduled to take place in Baghdad in June 2023"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئەم کڵێسایە و کڵێسای ئاشووری هەمان بیروباوەڕ و نوێژی کۆنی کڵێسای ڕۆژهەڵاتیان پاراستووە. ئەوەی جیایان دەکاتەوە ڕۆژژمێر و کێشە مێژووییەکانە.",
+     "e": [
+      [
+       "c",
+       "which continue to follow the traditional theology and liturgy of the mother church"
+      ],
+      [
+       "g",
+       "other historical issues (of which the calendar is only one) and animosities continue to do so"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ancient Church of the East — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ancient_Church_of_the_East"
+    },
+    "c": {
+     "title": "Church of the East — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_the_East"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Church of the East",
+     "url": "https://gedsh.bethmardutho.org/Church-of-the-East"
+    }
+   }
+  },
+  {
+   "id": "saint-thomas-christians",
+   "religion": "christianity",
+   "group": "christianity-church-of-east",
+   "parent": "church-of-the-east",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "مەسیحییەکانی تۆماسی پیرۆز",
+    "orig": "നസ്രാണികൾ (Nasrani)",
+    "en": "Saint Thomas Christians",
+    "aka": [
+     "نەسرانییەکانی مالابار",
+     "مەسیحییە سریانییەکانی هیندستان"
+    ]
+   },
+   "begin": {
+    "t": "بەپێی نەریتی خۆیان، تۆماسی حەواری ساڵی ٥٢ی زایینی گەیشتووەتە باشووری هیندستان و ئایینەکەی بڵاو کردووەتەوە.",
+    "e": [
+     [
+      "g",
+      "according to tradition, arrived in South India in 52"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە کێراڵای باشووری ڕۆژاوای هیندستان و بە زمانی مالایالام دەدوێن.",
+    "e": [
+     [
+      "w",
+      "They are based in Kerala and they speak Malayalam"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پۆرتوگالییەکان لە کۆڕی دیامپەر (١٥٩٩)دا ناچاریان کردن بچنە ژێر دەسەڵاتی کڵێسای کاسۆلیک. ساڵی ١٦٥٣ خەڵکەکە لە «سوێندی خاچی کوونان»دا لە دژی ڕاپەڕین و دواتر بوون بە چەند کڵێسایەک.",
+    "e": [
+     [
+      "w",
+      "The attempts of the Portuguese culminated in the Synod of Diamper"
+     ],
+     [
+      "w",
+      "that took expression in the Coonan Cross Oath protest in 1653"
+     ],
+     [
+      "w",
+      "the Synod of Diamper enforced by the Portuguese Inquisition in 1599"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێش هاتنی ئەوروپییەکان لە سەدەی شازدەیەمدا هەموویان بەشێک بوون لە کڵێسای ڕۆژهەڵات. ئەسقەفەکانیان لە ڕۆژهەڵاتی ناوەڕاستەوە بۆ دەهات.",
+     "e": [
+      [
+       "g",
+       "Prior to the arrival of Europeans in the 16th cent. the Thomas Christians were all part of the Ch. of E."
+      ],
+      [
+       "g",
+       "supplied with bishops (and from Timotheos’s time, metropolitans) from the Middle East"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٤٩٠ دوو هیندی گەشتیان کرد بۆ جزیرە لە باکووری کوردستان و لە پاتریارکیان داوا کرد ئەسقەفیان بۆ بنێرێت. پاتریارکیش دوو ئەسقەفی بۆ ناردن.",
+     "e": [
+      [
+       "g",
+       "tells how in 1490 two Indians travelled to Gazarta (modern Cizre) to ask the cath. for bishops; two bishops were consecrated and sent to India"
+      ]
+     ]
+    },
+    {
+     "t": "ئەمڕۆ لە کێراڵا حەوت کڵێسا هەن کە نەریتی سریانییان هەیە. هەندێکیان کاسۆلیکن، هەندێکیان ئۆرتۆدۆکس و یەکێکیان چاکسازیکراوە، واتە لە پرۆتستانتەکانەوە نزیکە.",
+     "e": [
+      [
+       "g",
+       "today in Kerala there are seven different Churches of Syriac tradition"
+      ],
+      [
+       "w",
+       "divided into several different Eastern Catholic, Oriental Orthodox, Protestant, and independent bodies"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تاکە بیروباوەڕێکیان نییە، چونکە بەسەر چەند کڵێسادا دابەش بوون. ئەوەی کۆیان دەکاتەوە بڕوابوونە بە تۆماس وەک دامەزرێنەر، لەگەڵ نوێژی سریانی.",
+     "e": [
+      [
+       "w",
+       "each with their own liturgies and traditions"
+      ],
+      [
+       "w",
+       "employ the Eastern and Western liturgical rites of Syriac Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "ئەوانەی نوێژی سریانیی ڕۆژهەڵاتییان پاراست، ئەمڕۆ کڵێسای سریانیی مالاباری کاسۆلیک و کڵێسای کلدانیی سریانین. ئەوانەی تر لەگەڵ کڵێسای سریانیی ئۆرتۆدۆکسدا یەکیان گرت و نوێژی ڕۆژاواییان وەرگرت.",
+     "e": [
+      [
+       "w",
+       "comprise the present day Syro-Malabar Church and Chaldean Syrian Church which continue to employ the original East Syriac Rite"
+      ],
+      [
+       "w",
+       "entered into a new communion with the Syriac Orthodox Church of Antioch, inheriting from them the West Syriac Rite"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بەڵگەی نووسراوی پێش هاتنی پۆرتوگالییەکان زۆر کەمە، چونکە کتێبە ناوخۆییەکان لە کۆڕی دیامپەردا لەناو بران. توێژەران هاتنی تۆماس بۆ باشووری هیندستان بە مومکین دادەنێن، بەڵام نەسەلمێنراوە.",
+    "e": [
+     [
+      "g",
+      "Written and archaeological sources for the pre-Portuguese period are minimal, local written ones having been destroyed at the Synod of Diamper"
+     ],
+     [
+      "g",
+      "there is nothing impossible in the strong local oral and written traditions that St. Thomas came to south India"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Saint Thomas Christians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Saint_Thomas_Christians"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Thomas Christians",
+     "url": "https://gedsh.bethmardutho.org/Thomas-Christians"
+    }
+   }
+  },
+  {
+   "id": "chaldean-syrian-church",
+   "religion": "christianity",
+   "group": "christianity-church-of-east",
+   "parent": "saint-thomas-christians",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کلدانیی سریانی لە هیندستان",
+    "orig": "കൽദായ സുറിയാനി സഭ",
+    "en": "Chaldean Syrian Church"
+   },
+   "begin": {
+    "t": "پەیوەندیی مەسیحییەکانی هیندستان لەگەڵ کڵێسای ڕۆژهەڵات بۆ ماوەیەکی درێژ پچڕابوو. لە کۆتاییی سەدەی نۆزدەیەمدا زیندوو کرایەوە، کاتێک ساڵی ١٨٦٢ پاتریارک مار شەمعوون پیاوێکی هیندیی کرد بە ئەسقەف.",
+    "e": [
+     [
+      "g",
+      "it was only in the late 19th cent. that links with the Ch. of E. were successfully revived"
+     ],
+     [
+      "g",
+      "Thondanatta was consecrated later that year as Mar ʿAbdishoʿ by Mar Shemʿon Rubel, the patr. of the Ch. of E., thus reviving the long-broken link"
+     ],
+     [
+      "w",
+      "In 1862, an attempt was made to reestablish direct ties"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی شاری تریسوورە لە ویلایەتی کێراڵای هیندستان.",
+    "e": [
+     [
+      "w",
+      "based in Thrissur, in India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سەرچاوەکان جیاوازن: فەرهەنگی گۆرگیاس باسی نزیکەی ٣٠ هەزار کەس دەکات و ویکیپیدیا باسی نزیکەی ١٥ هەزار.",
+    "e": [
+     [
+      "g",
+      "The Chaldean Syrian Church is said to have ca. 30,000 adherents"
+     ],
+     [
+      "w",
+      "numbering some 15,000 members in the region"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەشێکە لە کڵێسای ئاشووریی ڕۆژهەڵات و ئەسقەفگەی هیندستانی پێک دەهێنێت. ناوی «کلدانی» لێرەدا پەیوەندیی بە کڵێسای کلدانیی کاسۆلیکەوە نییە.",
+     "e": [
+      [
+       "w",
+       "It is part of the greater Assyrian Church of the East"
+      ],
+      [
+       "g",
+       "the term used for the Church in India (see Thomas Christians) which is part of the Ch. of E."
+      ]
+     ]
+    },
+    {
+     "t": "دابەشبوونی ساڵی ١٩٦٨ هیندستانیشی گرتەوە. ساڵی ١٩٩٥ لایەنەکان یەکیان گرتەوە.",
+     "e": [
+      [
+       "g",
+       "it was only in 1995 that unity was achieved as far as the Indian situation was concerned"
+      ],
+      [
+       "g",
+       "in 1968 Darmo was elected as rival patr"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نوێژەکانیان بەپێی نەریتی سریانیی ڕۆژهەڵاتە و دەقی «ئەدای و ماری» دەخوێننەوە.",
+     "e": [
+      [
+       "w",
+       "The church uses the East Syriac Rite, and employs the Divine Liturgy of Saints Addai and Mari"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان بە درێژەی ئەو پارێزگا کۆنەی کڵێسای ڕۆژهەڵات دادەنێن کە تا سەدەی شازدەیەم لە هیندستان هەبوو.",
+     "e": [
+      [
+       "w",
+       "a modern-day continuation of the historical ecclesiastical province of India, that was active in continuity until the 16th century"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "چاپخانەی مار نەرسای لە تریسوور ساڵی ١٩٢٦ دامەزرا. کتێبی نوێژی ساڵانە کە ناوی حودرایە، لە سێ بەرگدا لەوێ چاپ کراوە.",
+     "e": [
+      [
+       "g",
+       "the Mar Narsai Press was established in Trichur, in order to print Syriac liturgical texts"
+      ],
+      [
+       "g",
+       "the Ḥudrā (3 vols.; 1960–62)"
+      ],
+      [
+       "g",
+       "but it was only in 1926, after Yawsep had left"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Chaldean Syrian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chaldean_Syrian_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Chaldean Syrian Church",
+     "url": "https://gedsh.bethmardutho.org/Chaldean-Syrian-Church"
+    }
+   }
+  },
+  {
+   "id": "oriental-orthodox",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": null,
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسا ئۆرتۆدۆکسە ڕۆژهەڵاتییەکان (میافیزی)",
+    "en": "Oriental Orthodox Churches",
+    "aka": [
+     "ناخەلقیدۆنییەکان",
+     "مۆنۆفیزی (ناوێکە کە خۆیان ڕەتی دەکەنەوە)"
+    ]
+   },
+   "begin": {
+    "t": "دوای کۆڕی خەلقیدۆن (٤٥١) جیا بوونەوە، چونکە بڕیارەکانی ئەو کۆڕەیان قبووڵ نەکرد.",
+    "e": [
+     [
+      "c",
+      "It is the group of Churches that rejected the Council of Chalcedon and its decisions"
+     ],
+     [
+      "w",
+      "shared communion with the imperial Roman church before the Council of Chalcedon in AD 451"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە میسر، ئیتیۆپیا، ئێریتریا، هیندستان، سووریا، تورکیا و ئەرمینیا دەژین.",
+    "e": [
+     [
+      "w",
+      "The majority of Oriental Orthodox Christians live in Egypt, Ethiopia, Eritrea, India, Syria, Turkey and Armenia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "مەزەندەی ساڵی ٢٠٢٠ باسی نزیکەی ٧٢ ملیۆن کەس دەکات. ناوەندی توێژینەوەی پیو لە ساڵی ٢٠١٧دا گوتی نزیکەی ٢٠٪ی هەموو ئۆرتۆدۆکسەکانی جیهانن.",
+    "e": [
+     [
+      "w",
+      "In 2020, it was estimated that the Oriental Orthodox Churches had 72 million members"
+     ],
+     [
+      "p",
+      "it accounts for roughly 20% of the worldwide Orthodox population"
+     ],
+     [
+      "p",
+      "Pew-Templeton Global Religious Futures Project Report | November 8, 2017"
+     ]
+    ]
+   },
+   "split": {
+    "t": "خەلقیدۆن گوتی مەسیح یەک کەسە و دوو سروشتی هەیە. سەرکردەکانی ئەم لایەنە پێیان وابوو ئەمە گەڕانەوەیە بۆ بیرۆکەکانی نەستۆریۆس کە پێشتر مەحکووم کرابوون.",
+    "e": [
+     [
+      "w",
+      "the description of Christ as \"one person in two natures\" was tantamount to accepting the once-condemned Nestorianism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەش کڵێسای سەربەخۆن و دان بە یەکتردا دەنێن: قیبتی، سریانی، ئەرمەنی، مالانکارای هیندی، ئیتیۆپی و ئێریتری.",
+     "e": [
+      [
+       "w",
+       "The Oriental Orthodox communion is composed of six autocephalous national churches"
+      ]
+     ]
+    },
+    {
+     "t": "ناوی «ئۆرتۆدۆکسی ڕۆژهەڵاتی» (Oriental) بە فەرمی لە کۆنگرەی ئەدیسئەبابا لە ساڵی ١٩٦٥دا هەڵبژێردرا.",
+     "e": [
+      [
+       "w",
+       "The name \"Oriental Orthodox Churches\" was formally adopted at the Conference of Addis Ababa in 1965"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوایەتی و مرۆڤایەتی لە مەسیحدا لە یەک سروشتدا یەکیان گرتووە. ناوی ئەم فێرکارییە «میافیزی»یە کە واتای یەک سروشتی یەکگرتووە.",
+     "e": [
+      [
+       "p",
+       "teaches that Christ’s divine and human natures are unified, not separated"
+      ],
+      [
+       "w",
+       "adhering to Miaphysite Christology"
+      ]
+     ]
+    },
+    {
+     "t": "لە کۆڕە گشتییەکانی مەسیحییەت تەنیا سێ کۆڕی یەکەم قبووڵ دەکەن.",
+     "e": [
+      [
+       "w",
+       "Their doctrines recognize only the first three ecumenical councils as valid"
+      ]
+     ]
+    },
+    {
+     "t": "لێژنەیەکی هاوبەشی زانایانی ئۆرتۆدۆکسە میافیزی و بیزەنتییەکان ساڵی ١٩٨٩ گوتی فێرکاریی نەستۆریۆس و ئەوتیخێس هەردووکیان بە هەڵە دەزانێت. ئەوتیخێس دەیگوت مرۆڤایەتیی مەسیح لەناو خوایەتییەکەیدا تواوەتەوە.",
+     "e": [
+      [
+       "u",
+       "We agree in condemning the Nestorian and the Eutychian heresies"
+      ],
+      [
+       "u",
+       "nor do we think that the former was absorbed in the latter and thus ceased to exist"
+      ],
+      [
+       "u",
+       "Anba Bishoy Monastery, Wadi-El-Natroun, Egypt June 20–24, 1989"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "پێیان ناخۆشە بە «مۆنۆفیزی» ناو ببرێن، چونکە ئەو ناوە بە فێرکاریی ئەوتیخێسەوە بەستراوەتەوە. خۆیان وشەی «میافیزی» بەکار دەهێنن.",
+    "e": [
+     [
+      "w",
+      "although they continually reject this label—as it is associated with Eutychian monophysitism"
+     ],
+     [
+      "w",
+      "they prefer the term \"miaphysite.\""
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Oriental Orthodox Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Oriental_Orthodox_Churches"
+    },
+    "p": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    },
+    "c": {
+     "title": "The Ecclesiastical Families - Coptic Orthodox Church",
+     "url": "https://copticorthodox.church/en/holy-synod/ecclesiastical-families/"
+    },
+    "u": {
+     "title": "First Agreed Statement (1989) – Ecumenical Patriarchate Permanent Delegation to the World Council of Churches",
+     "url": "https://www.ecupatria.org/?p=226"
+    }
+   }
+  },
+  {
+   "id": "coptic-orthodox",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "oriental-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای قیبتیی ئۆرتۆدۆکس",
+    "orig": "Ϯⲉⲕⲕⲗⲏⲥⲓⲁ ⲛ̀ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ ⲛ̀ⲟⲣⲑⲟⲇⲟⲝⲟⲥ",
+    "en": "Coptic Orthodox Church",
+    "aka": [
+     "الكنيسة القبطية الأرثوذكسية",
+     "پاتریارکگەی قیبتیی ئەسکەندەرییە"
+    ]
+   },
+   "begin": {
+    "t": "بەپێی نەریتی خۆیان، مەرقۆسی ئینجیلنووس لە ناوەڕاستی سەدەی یەکەمی زایینیدا (نزیکەی ساڵی ٤٢) لە میسر دایمەزراندووە.",
+    "e": [
+     [
+      "w",
+      "According to Coptic tradition, the Coptic Orthodox Church was established by Mark the"
+     ],
+     [
+      "w",
+      "Evangelist, a companion of the Apostles, during the middle of the 1st century"
+     ],
+     [
+      "w",
+      "the Coptic Church was founded by St. Mark the Evangelist in c. AD 42"
+     ]
+    ]
+   },
+   "place": {
+    "t": "میسر. ناوەندی پاپاکەی کاتیدرائیەی مەرقۆسی پیرۆزە لە گەڕەکی عەبباسییە لە قاهیرە.",
+    "e": [
+     [
+      "w",
+      "The Coptic pope presides from Saint Mark's Coptic Orthodox Cathedral in the Abbassia district in Cairo"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ناوەندی پیو لە ساڵی ٢٠١٧دا ئۆرتۆدۆکسەکانی میسری بە نزیکەی ٤ ملیۆن (٥٪ی دانیشتووان) مەزەندە کرد و زۆربەیان قیبتین. سەرچاوەکانی تر باسی ٤٫٧ بۆ ٧٫١ ملیۆن یان تەنانەت ١٠ ملیۆن دەکەن.",
+    "e": [
+     [
+      "w",
+      "Estimates of their numbers vary, but generally range between 4.7 and 7.1 million"
+     ],
+     [
+      "w",
+      "at 10% of the Egyptian population or 10 million people"
+     ],
+     [
+      "p",
+      "Egypt has the Middle East’s largest Orthodox population (an estimated 4 million Egyptians, or 5% of the population), mainly members of the Coptic Orthodox Church"
+     ],
+     [
+      "w",
+      "They make up the largest share of the approximately 5.3 million Christians in Egypt"
+     ],
+     [
+      "p",
+      "Pew-Templeton Global Religious Futures Project Report | November 8, 2017"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای کۆڕی خەلقیدۆن (٤٥١) لەگەڵ کڵێسای ئیمپراتۆریەتدا جیا بوونەوە، بەهۆی ناکۆکی لەسەر سروشتی مەسیح.",
+    "e": [
+     [
+      "w",
+      "Due to disputes concerning the nature of Christ, a schism occurred between the Oriental"
+     ],
+     [
+      "w",
+      "Orthodox Churches and the Imperial Church after the Council of Chalcedon in AD 451"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەرۆکەکەیان ناسناوی «پاپای ئەسکەندەرییە»ی هەیە. پاپای ئێستا تەوازرۆسی دووەمە.",
+     "e": [
+      [
+       "w",
+       "The current pope of the Coptic Orthodox Church is Pope Tawadros II"
+      ]
+     ]
+    },
+    {
+     "t": "ڕاهیبایەتیی مەسیحی لە میسر سەری هەڵدا. ئەنتۆنیۆسی گەورە (٢٥١ ـ ٣٥٦) بە باوکی ڕاهیبەکان دادەنرێت.",
+     "e": [
+      [
+       "m",
+       "is regarded as the Father of Monasticism and one of the foremost founders of the monastic life"
+      ],
+      [
+       "m",
+       "St. Anthony the Great (c. 251–356 AD) is regarded as the Father of Monasticism"
+      ],
+      [
+       "m",
+       "From the land of Egypt emerged a monastic movement that would have a profound influence on Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩٥٩ سەربەخۆیی بە کڵێسای ئیتیۆپیا دا، ساڵی ١٩٩٨یش بە کڵێسای ئێریتریا.",
+     "e": [
+      [
+       "w",
+       "In 1959, the Ethiopian Orthodox Tewahedo Church was granted autocephaly. This was extended to the Eritrean Orthodox Tewahedo Church in 1998"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن مەسیح «یەک سروشت»ی هەیە: وشەی خوا کە بوو بە مرۆڤ و خوایەتی و مرۆڤایەتیی هەردووکیان تەواون.",
+     "e": [
+      [
+       "w",
+       "Christ is \"One Nature—the Logos Incarnate\", of the full humanity and full divinity"
+      ]
+     ]
+    },
+    {
+     "t": "یەکێکە لەو کڵێسایانەی کۆڕی خەلقیدۆن قبووڵ ناکەن. خەلقیدۆنییەکان بە «مەلکی» ناو دەبەن، چونکە لەگەڵ پاشا، واتە ئیمپراتۆردا مانەوە.",
+     "e": [
+      [
+       "f",
+       "They are called the Chalcedonian Churches or the Melkite Churches, meaning those who were affiliated with the king/emperor after the Chalcedonian schism"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژوویان زۆرە. ڕۆژانی ڕۆژوو لە ساڵێکدا دەگەنە ٢١٠ بۆ ٢٤٠ ڕۆژ.",
+     "e": [
+      [
+       "w",
+       "fast days in a year for Coptic Orthodox Christians numbers between 210 and 240"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "زمانی قیبتی (شێوەزاری بوحەیری)، کە دوا قۆناغی زمانی کۆنی میسرە، ئێستا بەتایبەتی لە نوێژەکاندا بەکار دەهێنرێت.",
+     "e": [
+      [
+       "w",
+       "Today, the Bohairic dialect of Coptic is used primarily for liturgical purposes"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Coptic Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church"
+    },
+    "m": {
+     "title": "Coptic Monasticism - Coptic Orthodox Church",
+     "url": "https://copticorthodox.church/en/coptic-church/coptic-monasticism/"
+    },
+    "p": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    },
+    "f": {
+     "title": "The Ecclesiastical Families - Coptic Orthodox Church",
+     "url": "https://copticorthodox.church/en/holy-synod/ecclesiastical-families/"
+    }
+   }
+  },
+  {
+   "id": "armenian-apostolic",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "oriental-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای نێردراویی ئەرمەنی",
+    "orig": "Հայ Առաքելական Եկեղեցի",
+    "en": "Armenian Apostolic Church",
+    "aka": [
+     "کڵێسای گریگۆری",
+     "کڵێسای ئێچمیادزین"
+    ]
+   },
+   "begin": {
+    "t": "بەپێی نەریتی خۆیان، تەدداوس و بەرتۆلۆماوسی حەواری لە سەدەی یەکەمدا دایانمەزراندووە. لە سەرەتای سەدەی چوارەمدا (٣٠١ یان ٣١٤) مەسیحییەت بوو بە ئایینی فەرمیی ئەرمینیا، پێش هەر دەوڵەتێکی تر.",
+    "e": [
+     [
+      "o",
+      "founded in the 1st century through the preaching of two Apostles of Jesus Christ, St. Thaddeus and St. Bartholomew"
+     ],
+     [
+      "w",
+      "was the first state to adopt Christianity as its official religion during the rule of King Tiridates III"
+     ],
+     [
+      "w",
+      "in the early 4th century (301 or 314 AD)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "گریگۆری ڕووناککەرەوە، یەکەم سەرۆکی فەرمیی کڵێساکە بوو و پاشا تیرداتی سێیەمی کرد بە مەسیحی.",
+    "e": [
+     [
+      "w",
+      "Gregory the Illuminator was the first official primate of the church"
+     ],
+     [
+      "w",
+      "the last of whom was converted to Christianity by Gregory the Illuminator"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندە سەرەکییەکەی لە ئێچمیادزینە لە ئەرمینیا. ناوەندێکی تری لە ئەنتیلیاسی لوبنانە.",
+    "e": [
+     [
+      "o",
+      "The spiritual and administrative center of the Armenian Church is the Mother See of Holy Etchmiadzin"
+     ],
+     [
+      "w",
+      "headquartered since 1930 in Antelias, Lebanon"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئەرمەنییەکان لە کاتی کۆڕی خەلقیدۆندا لە جەنگدا بوون لەگەڵ فارسەکان. دواتر بڕیارەکانی کۆڕەکەیان ڕەت کردەوە و لە کۆڕی سێیەمی دڤین (٦١٠)دا بە فەرمی لە ڕۆما و قوستەنتینییە جیا بوونەوە.",
+    "e": [
+     [
+      "n",
+      "was held while the Armenians were fighting against the Persians' endeavour to crush out Christianity"
+     ],
+     [
+      "w",
+      "The Armenian Church officially severed ties with Rome and Constantinople in 610, during the Third Council of Dvin"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٤٤١ەوە دوو کاسۆلیکۆسیان هەیە (کاسۆلیکۆس: سەرۆکی باڵای کڵێسا): یەکێک لە ئێچمیادزین و یەکێک بۆ کیلیکیا. دوو پاتریارکگەشیان لە ئەستەمبووڵ و ئۆرشەلیم هەیە.",
+     "e": [
+      [
+       "h",
+       "since 1441, there have been two catholicosates in the Armenian Apostolic Church"
+      ],
+      [
+       "l",
+       "Armenian Patriarchate of Jerusalem"
+      ],
+      [
+       "l",
+       "Armenian Patriarchate of Constantinople"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سێ کۆڕی یەکەم قبووڵ دەکەن: نیقیە (٣٢٥)، قوستەنتینییە (٣٨١) و ئەفەسۆس (٤٣١).",
+     "e": [
+      [
+       "o",
+       "accepting the decisions of Nicaea in 325 AD, Constantinople in 381 and Ephesus Ecumenical Councils in 431 AD"
+      ]
+     ]
+    },
+    {
+     "t": "شوێنی فێرکاریی کوریلۆسی ئەسکەندەرییە دەکەون: خوایەتی و مرۆڤایەتیی مەسیح لە یەک سروشتدا یەکیان گرتووە. ڕای ئەوتیخێسیش بە هەڵە دەزانن، کە دەیگوت مرۆڤایەتیی مەسیح لەناو خوایەتییەکەیدا تواوەتەوە.",
+     "e": [
+      [
+       "w",
+       "who described Christ as being of two natures united into one theanthropic nature"
+      ],
+      [
+       "w",
+       "It considers the doctrine as taught by Eutyches and condemned at Chalcedon a heresy"
+      ],
+      [
+       "u",
+       "nor do we think that the former was absorbed in the latter and thus ceased to exist"
+      ]
+     ]
+    },
+    {
+     "t": "لە نوێژی نانی پیرۆزدا نانی بێ هەوێن بەکار دەهێنن. لەناو نەریتە مەسیحییەکاندا تەنیا ئەوان ئاو ناکەنە ناو شەرابەکەوە.",
+     "e": [
+      [
+       "r",
+       "The Armenian Rite uses the unleavened bread for the Eucharist"
+      ],
+      [
+       "r",
+       "The Armenians are the only liturgical tradition using wine without added water"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Armenian Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Apostolic_Church"
+    },
+    "o": {
+     "title": "Mother See of Holy Etchmiadzin — Overview (official site)",
+     "url": "https://www.armenianchurch.org/en/Overview"
+    },
+    "r": {
+     "title": "Armenian Rite — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Rite"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Armenia",
+     "url": "https://www.newadvent.org/cathen/01736b.htm"
+    },
+    "h": {
+     "title": "Holy See of Cilicia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Holy_See_of_Cilicia"
+    },
+    "l": {
+     "title": "List of Christian denominations — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Christian_denominations"
+    },
+    "u": {
+     "title": "First Agreed Statement (1989) – Ecumenical Patriarchate Permanent Delegation to the World Council of Churches",
+     "url": "https://www.ecupatria.org/?p=226"
+    }
+   }
+  },
+  {
+   "id": "holy-see-of-cilicia",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "armenian-apostolic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کاسۆلیکۆسگەی ئەرمەنیی کیلیکیا",
+    "orig": "Կաթողիկոսութիւն Հայոց Մեծի Տանն Կիլիկիոյ",
+    "en": "Armenian Catholicosate of the Great House of Cilicia"
+   },
+   "begin": {
+    "t": "ساڵی ١٢٩٣ ناوەندی کڵێسای ئەرمەنی گوازرایەوە شاری سیس لە کیلیکیا. ساڵی ١٤٤١ کاسۆلیکۆسێکی تازە لە ئێچمیادزین هەڵبژێردرا، بەڵام ئەوەی سیسیش مایەوە و بەم شێوەیە بوون بە دوو.",
+    "e": [
+     [
+      "w",
+      "starting in 1293 when the Catholicosate moved from Hromgla to Sis"
+     ],
+     [
+      "w",
+      "since 1441, there have been two catholicosates in the Armenian Apostolic Church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ساڵی ١٩٣٠ەوە ناوەندەکەی لە ئەنتیلیاسی لوبنانە.",
+    "e": [
+     [
+      "w",
+      "Since 1930, the Catholicosate of the Great House of Cilicia has been headquartered in Antelias, Lebanon"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە جینۆسایدی ساڵی ١٩١٥دا زۆربەی ئەرمەنییەکانی کیلیکیا لەناو بران. ناوەندەکەش لە سیسەوە گوازرایەوە لوبنان.",
+     "e": [
+      [
+       "w",
+       "During the Armenian genocide, in 1915, the Armenian population in Cilicia was mostly destroyed"
+      ],
+      [
+       "w",
+       "having transferred there from Sis in Cilicia in the aftermath of the Armenian genocide"
+      ]
+     ]
+    },
+    {
+     "t": "ئارامی یەکەم لە ساڵی ١٩٩٥ەوە کاسۆلیکۆسی کیلیکیایە.",
+     "e": [
+      [
+       "w",
+       "Aram I is the Catholicos of Cilicia since 1995"
+      ]
+     ]
+    },
+    {
+     "t": "ناکۆکیی سیاسیی ناو ئەرمەنییەکانی ئەمریکا وای کرد لە کۆتاییی پەنجاکانی سەدەی بیستەمدا کڵێساکانیان لەوێ ببن بە دوو بەش: بەشێک سەر بە ئێچمیادزین و بەشێک سەر بە کیلیکیا.",
+     "e": [
+      [
+       "a",
+       "by the late 1950s Armenian Apostolic parishes in the United States had organized into two separate church jurisdictions"
+      ],
+      [
+       "w",
+       "These disputes were political"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕەکەی هەمان بیروباوەڕی کڵێسای ئەرمەنییە و هەردوو ناوەندەکە بە یەک کڵێسا دادەنرێن. جیاوازییەکە لە بەڕێوەبردندایە.",
+     "e": [
+      [
+       "a",
+       "Second, there is the Holy See of Cilicia, led by the Catholicos of Cilicia"
+      ],
+      [
+       "c",
+       "the Armenian Church (Seat of Antelias and the Etchmiadzin Seat in Armenia)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Holy See of Cilicia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Holy_See_of_Cilicia"
+    },
+    "a": {
+     "title": "Armenian Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Apostolic_Church"
+    },
+    "c": {
+     "title": "The Ecclesiastical Families - Coptic Orthodox Church",
+     "url": "https://copticorthodox.church/en/holy-synod/ecclesiastical-families/"
+    }
+   }
+  },
+  {
+   "id": "syriac-orthodox",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "oriental-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سریانیی ئۆرتۆدۆکس",
+    "orig": "ܥܺܕܬܳܐ ܣܽܘܪܝܳܝܬܳܐ ܬܪܺܝܨܰܬ ܫܽܘܒܚܳܐ",
+    "en": "Syriac Orthodox Church of Antioch",
+    "aka": [
+     "یەعقووبی (ناوێکی کۆنە کە کڵێساکە قبووڵی ناکات)"
+    ]
+   },
+   "begin": {
+    "t": "ڕەگی خۆی بۆ کڵێسای کۆنی ئەنتاکیا دەگەڕێنێتەوە. ساڵی ٥١٢ جیا بووەوە، کاتێک سیڤیرۆس، کە دژی کۆڕی خەلقیدۆن بوو، کرا بە پاتریارک. لە سەدەی شەشەمدا زنجیرەیەکی تایبەت بە خۆی لە پاتریارکەکان هەبوو.",
+    "e": [
+     [
+      "w",
+      "became distinct in 512 when Severus, a leader who opposed the Council of Chalcedon, was chosen as patriarch"
+     ],
+     [
+      "g",
+      "In the 6th cent., it had a distinct line of patriarchs who resided outside of Antioch"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یاقوب بارادایۆس، ئەسقەفی ئورفە (ڕوها)، لە سەدەی شەشەمدا لەژێر چەوساندنەوەدا زۆربەی قەشە و ئەسقەفەکانی دامەزراند. ناوی «یەعقووبی» لە ناوی ئەوەوە هاتووە.",
+    "e": [
+     [
+      "w",
+      "Jacob Baradaeus, bishop of Edessa, is credited for ordaining most of the Miaphysite hierarchy while facing heavy persecution in the sixth century"
+     ],
+     [
+      "w",
+      "leading to the Syriac Orthodox Church becoming popularly known as the Jacobite Church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندی پاتریارک چەند سەدە لە دێری زەعفەران لە نزیک ماردین لە باکووری کوردستان بوو. ساڵی ١٩٣٣ گوازرایەوە حیمس و ساڵانی پەنجاش بۆ دیمەشق.",
+    "e": [
+     [
+      "g",
+      "until they settled, more or less, in Dayr al-Zaʿfarān near Mardin during the 13th cent."
+     ],
+     [
+      "g",
+      "the patriarchate was transferred to Ḥimṣ in 1933, and later to Damascus in 1957"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "فەرهەنگی گۆرگیاس باسی ٤٠٠ بۆ ٥٠٠ هەزار کەس لە ڕۆژهەڵاتی ناوەڕاست، ئەوروپا، ئەمریکا و ئوسترالیا دەکات، لەگەڵ نزیکەی ملیۆنێک لە هیندستان.",
+    "e": [
+     [
+      "g",
+      "There are 400,000 to 500,000 adherents dispersed in the Middle East, Europe, the Americas, and Australia, in addition to ca. one million in India"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هۆکاری جیابوونەوەکە ڕەتکردنەوەی کۆڕی خەلقیدۆن بوو. لایەنە خەلقیدۆنییەکە بە پشتیوانیی بیزەنتییەکان پاتریارکی خۆی لە ئەنتاکیا هەبوو.",
+    "e": [
+     [
+      "g",
+      "accept the councils of Nicea, Constantinople, and Ephesus, but reject Chalcedon"
+     ],
+     [
+      "w",
+      "This was done in opposition to the Byzantine-backed patriarchate of Antioch held by the pro-Chalcedonian believers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە جەنگی یەکەمی جیهانیدا کۆمەڵکوژی کران. لەنێوان ساڵانی ١٩١٥ و ١٩١٦دا سریانییە ئۆرتۆدۆکسەکانی پارێزگای دیاربەکر ٧٢٪ و هی ماردین ٥٨٪ کەم بوونەوە.",
+     "e": [
+      [
+       "w",
+       "Between 1915 and 1916, the Orthodox Syriac population in Diyarbakır province declined by 72%, and in the Mardin province by 58%"
+      ],
+      [
+       "w",
+       "the Syriac Orthodox were hit the hardest by the genocide"
+      ]
+     ]
+    },
+    {
+     "t": "پاتریارکی ئێستا، ئیگناتیۆس ئەفرامی دووەم، لە ساڵی ٢٠١٤ەوە سەرۆکی کڵێساکەیە.",
+     "e": [
+      [
+       "w",
+       "Since 2014, Ignatius Aphrem II has served as the Syriac Orthodox Antiochian patriarch"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە «میافیزی»یە: مەسیح یەک سروشتی یەکگرتووی خوایی و مرۆیی هەیە.",
+     "e": [
+      [
+       "w",
+       "The church upholds the Miaphysite doctrine in Christology"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژەکەیان بە زمانی سریانییە و دەقی «یاقوبی پیرۆز» بەکار دەهێنن، بەڵام وەرگێڕانیش بۆ زمانە ناوخۆییەکان ڕێگەپێدراوە.",
+     "e": [
+      [
+       "w",
+       "employs the Liturgy of Saint James"
+      ],
+      [
+       "g",
+       "Its liturgical language is Syriac, though translations of liturgical texts into local languages are permitted"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوەکانی «یەعقووبی» و «مۆنۆفیزی» بە چەواشەکەر دەزانن و قبووڵیان ناکەن، بەڵام «میافیزی» قبووڵ دەکەن.",
+    "e": [
+     [
+      "g",
+      "The Church is sometimes known by the misleading and not acceptable names Jacobite and Monophysite (the term Miaphysite is acceptable)"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Syriac Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syriac_Orthodox_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Syriac Orthodox Church",
+     "url": "https://gedsh.bethmardutho.org/Syriac-Orthodox-Church"
+    }
+   }
+  },
+  {
+   "id": "malankara-orthodox-syrian",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "syriac-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سریانیی ئۆرتۆدۆکسی مالانکارا",
+    "orig": "മലങ്കര ഓർത്തഡോക്സ് സുറിയാനി സഭ",
+    "en": "Malankara Orthodox Syrian Church",
+    "aka": [
+     "کڵێسای ئۆرتۆدۆکسی هیندی"
+    ]
+   },
+   "begin": {
+    "t": "خۆی بۆ تۆماسی حەواری دەگەڕێنێتەوە (نزیکەی ساڵی ٥٢). وەک کڵێسایەکی سەربەخۆ لە ساڵی ١٩١٢دا دەرکەوت، کاتێک یەکەم کاسۆلیکۆسی خۆی بۆ دانرا.",
+    "e": [
+     [
+      "w",
+      "these communities originated in the missions of Thomas the Apostle in the first century (c. 52 AD)"
+     ],
+     [
+      "g",
+      "In 1912, he consecrated Baselios Pawlos I (d. 1914), the first cath. of the Malankara Orthodox Church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هیندستان. ناوەندەکەی لە دێڤالۆکامە لە نزیک شاری کۆتایام.",
+    "e": [
+     [
+      "w",
+      "headquartered in Devalokam near Kottayam, India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی یەک ملیۆن کەس و ١١٠٠ کڵێسای هەیە (بەپێی فەرهەنگی گۆرگیاس).",
+    "e": [
+     [
+      "g",
+      "The Malankara Orthodox Church has a membership of about 1 million, 1100 parishes"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لەسەر ئەوە دابەش بوون کە پاتریارکی ئەنتاکیا چەند دەسەڵاتی بەسەر کڵێسای هیندستان و موڵکەکانیدا هەبێت. بەشێک دەسەڵاتی ڕەهای ئەوی قبووڵ کرد و بەشێک نا.",
+    "e": [
+     [
+      "g",
+      "one accepting the supreme authority of the patriarch and the other rejecting it"
+     ],
+     [
+      "w",
+      "differences regarding the extent of authority of the patriarch of Antioch led to a division"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای «سوێندی خاچی کوونان» (١٦٥٣) ئەم کۆمەڵەیە داوای یارمەتیی لە پاتریارکەکانی ڕۆژهەڵات کرد و ساڵی ١٦٦٥ ئەسقەفێکی سریانیی ئۆرتۆدۆکس گەیشتە لایان.",
+     "e": [
+      [
+       "g",
+       "they wrote letters to various Eastern patriarchates requesting to send them a bp"
+      ],
+      [
+       "g",
+       "in 1665, in a Dutch vessel Mar Gregorios, the Syr. Orth. bp. of ‘Jerusalem’ reached Kerala"
+      ],
+      [
+       "w",
+       "took the Coonan Cross Oath on 3 January 1653"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٦٤دا هەردوو لایەن یەکیان گرتەوە، بەڵام لە ساڵی ١٩٧٥دا دووبارە دابەش بوون.",
+     "e": [
+      [
+       "g",
+       "Unfortunately the unity did not last for more than 12 years"
+      ],
+      [
+       "g",
+       "finally in 1975, a Cath. (‘Maphrian’) for the group which accepted his authority"
+      ],
+      [
+       "g",
+       "In 1964, Patriarch Yaʿqub III presided over the consecration of the Catholicos"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک کڵێسا ئۆرتۆدۆکسە ڕۆژهەڵاتییەکانی تر میافیزییە و لەگەڵیان یەکگرتووە.",
+     "e": [
+      [
+       "w",
+       "The Malankara Orthodox Syrian Church is in communion with the other Oriental Orthodox Churches"
+      ]
+     ]
+    },
+    {
+     "t": "دەستووری ساڵی ١٩٣٤ دەسەڵاتی پاتریارکی سنووردار کرد و بەڕێوەبردنی کڵێساکەی خستە دەست کاسۆلیکۆسی هیندستان.",
+     "e": [
+      [
+       "w",
+       "It defined the conditional authority of the patriarch of Antioch, and vested the powers of temporal and spiritual administration in the supreme hierarch"
+      ],
+      [
+       "g",
+       "In 1934, the General Assembly of the Malankara Orthodox Church adopted a Constitut"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Malankara Orthodox Syrian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Malankara_Orthodox_Syrian_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Malankara Orthodox Syrian Church",
+     "url": "https://gedsh.bethmardutho.org/Malankara-Orthodox-Syrian-Church"
+    }
+   }
+  },
+  {
+   "id": "jacobite-syrian-christian-church",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "syriac-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مەسیحیی سریانیی یەعقووبی لە هیندستان",
+    "orig": "യാക്കോബായ സുറിയാനി ക്രിസ്ത്യാനി സഭ",
+    "en": "Jacobite Syrian Christian Church",
+    "aka": [
+     "Malankara Syriac Orthodox Church"
+    ]
+   },
+   "begin": {
+    "t": "خۆی بۆ تۆماسی حەواری (ساڵی ٥٢) دەگەڕێنێتەوە. ئەو بەشەیە کە لە دابەشبوونی ساڵانی ١٩١١ و ١٩١٢دا لەژێر دەسەڵاتی پاتریارکی ئەنتاکیادا مایەوە.",
+    "e": [
+     [
+      "w",
+      "According to tradition, the community traces its origin to Thomas the Apostle's mission to South India in AD 52"
+     ],
+     [
+      "w",
+      "the patriarchal faction (Bava Kakshi) that accepted the deposition"
+     ],
+     [
+      "w",
+      "who deposed Mor Dionysius VI in May 1911"
+     ],
+     [
+      "w",
+      "inviting him to Kerala in 1912 to annul the excommunication and establish the Catholicate of the East"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کێراڵای هیندستان. ناوەندەکەی لە پوتنکروزە.",
+    "e": [
+     [
+      "w",
+      "Headquartered at the patriarchal centre in Puthencruz, Kerala"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان بە زیاتر لە ملیۆنێک مەزەندە کراوە.",
+    "e": [
+     [
+      "g",
+      "The number of faithful is estimated to be over a million"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەشێکی جیانەکراوەی کڵێسای سریانیی ئۆرتۆدۆکسە. پاتریارکی ئەنتاکیا سەرۆکی ڕۆحیی ئەوانە و کاسۆلیکۆسی هیندستان سەرۆکی ناوچەییە.",
+     "e": [
+      [
+       "g",
+       "an integral part of the Syr. Orth. Church"
+      ],
+      [
+       "g",
+       "The Syr. Orth. patr. of Antioch is its spiritual head, and the cath. of India (Maphrian) is the regional head"
+      ]
+     ]
+    },
+    {
+     "t": "دادگای باڵای هیندستان لە ٣ـی ٧ـی ٢٠١٧ بڕیاری دا دەستووری ساڵی ١٩٣٤ی لایەنەکەی تر بەسەر هەموو کڵێسا ناوخۆییەکاندا جێبەجێ بکرێت. بەمە ئەم کڵێسایە دەسەڵاتی یاسایی بەسەر ئەو کڵێسایانەدا لەدەست دا کە ناکۆکییان لەسەر بوو.",
+     "e": [
+      [
+       "w",
+       "the Supreme Court of India ruled that the 1934 Constitution of the Malankara Orthodox Syrian Church applied to all parish churches"
+      ],
+      [
+       "w",
+       "This conflict reached a major turning point on 3 July 2017"
+      ]
+     ]
+    },
+    {
+     "t": "لە مانگی ٣ـی ٢٠٢٥دا مۆر باسێلیۆس جۆزێف بوو بە کاسۆلیکۆسی هیندستان.",
+     "e": [
+      [
+       "w",
+       "was installed as Mor Baselios Joseph, catholicos of India in March 2025"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە پاتریارکی ئەنتاکیا لە کۆنەوە دەسەڵاتی بەسەر مەسیحییەکانی ڕۆژهەڵات و هیندستانیشدا هەبووە. زۆربەی توێژەران پێیان وایە پێشتر سەر بە کڵێسای ڕۆژهەڵات بوون.",
+     "e": [
+      [
+       "g",
+       "held in great esteem the ecclesiastical authority of the patr. of Antioch over the ‘East’"
+      ],
+      [
+       "g",
+       "While the dominant view is that the Thomas Christians were continually in communion with the Ch. of E."
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Jacobite Syrian Christian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jacobite_Syrian_Christian_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Malankara Syriac Orthodox Church",
+     "url": "https://gedsh.bethmardutho.org/Malankara-Syriac-Orthodox-Church"
+    }
+   }
+  },
+  {
+   "id": "malabar-independent-syrian",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "syriac-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سەربەخۆی سریانیی مالابار",
+    "en": "Malabar Independent Syrian Church",
+    "aka": [
+     "کڵێسای تۆزیوور (Thozhiyur)"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٧٧٢ لە کێراڵای هیندستان جیا بووەوە و لە ساڵی ١٨٦٢دا دادگا سەربەخۆییەکەی پەسەند کرد.",
+    "e": [
+     [
+      "w",
+      "split off from the main body of India's Malankara Church in 1772 and was confirmed"
+     ],
+     [
+      "w",
+      "as an independent church with its current name after a high court verdict in 1862"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مار کوریلۆس، کە ئەسقەفێکی سریانی کردی بە مەتران و دواتر لە دەستی ڕکابەرەکەی هەڵهات.",
+    "e": [
+     [
+      "g",
+      "in 1772 raised Mar Koorilose to the rank of Metropolitan"
+     ],
+     [
+      "g",
+      "Mar Dionysios managed to imprison his rival, who eventually escaped and fled to the village of Anjur"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کڵێساکە خۆی باسی نزیکەی ٣٥ هەزار ئەندام دەکات (ساڵی ٢٠٢٦).",
+    "e": [
+     [
+      "w",
+      "As of 2026, Malar Independent Syrian Church claimed about 35,000 members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زەویی کاتیدرائیەکەیان دیاریی موسڵمانێکی ناوداری ناوچەکە بوو، چونکە مار کوریلۆس کوڕەکەی چاک کردبووەوە.",
+     "e": [
+      [
+       "g",
+       "A gift of land from a prominent Muslim, whose son Mar Koorilose had healed, enabled a Cathedral Church to be built"
+      ]
+     ]
+    },
+    {
+     "t": "کڵێسایەکی بچووکە: نزیکەی ١٥ کڵێسا و قەشە و چەند قوتابخانەیەکی هەیە.",
+     "e": [
+      [
+       "g",
+       "It has about 15 churches and priests, and several schools"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕ و نەریتەکانیان لە هی ئۆرتۆدۆکسە میافیزییەکان دەچن و نوێژیان سریانیی ڕۆژاواییە، بەڵام سەر بە هیچ پاتریارکێک نین.",
+     "e": [
+      [
+       "w",
+       "the church's doctrines and traditions are similar to Oriental Orthodox theology, adhering to the West Syriac Rite"
+      ],
+      [
+       "g",
+       "established the independence of the Thozhiyur Church from either the patr. of Antioch or the Malankara Metropolitan"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Malabar Independent Syrian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Malabar_Independent_Syrian_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Malabar Independent Syrian Church",
+     "url": "https://gedsh.bethmardutho.org/Malabar-Independent-Syrian-Church"
+    }
+   }
+  },
+  {
+   "id": "ethiopian-orthodox-tewahedo",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "coptic-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئیتیۆپیی ئۆرتۆدۆکسی تەواحیدۆ",
+    "orig": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን",
+    "en": "Ethiopian Orthodox Tewahedo Church",
+    "aka": [
+     "کڵێسای حەبەشە"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی چوارەمدا لە سەردەمی پاشا ئیزانا، مەسیحییەت بوو بە ئایینی فەرمیی شانشینی ئەکسووم لە حەبەشە.",
+    "e": [
+     [
+      "w",
+      "became the established church of the Ethiopian Axumite Kingdom under King Ezana in the 4th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فرومینتیۆس، کە ئەتاناسیۆسی ئەسکەندەرییە کردی بە یەکەم ئەسقەفی حەبەشە.",
+    "e": [
+     [
+      "e",
+      "Christianity was introduced into the country by Frumentius"
+     ],
+     [
+      "e",
+      "who was consecrated first bishop of Ethiopia by St Athanasius of Alexandria"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیتیۆپیا. ناوەندەکەی لە ئەدیسئەبابایە.",
+    "e": [
+     [
+      "w",
+      "Holy Trinity Cathedral in Addis Ababa, the seat of the Ethiopian Orthodox Tewahedo Church"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ناوەندی پیو (٢٠١٧) ژمارەیان بە نزیکەی ٣٦ ملیۆن دادەنێت؛ سەرچاوەکانی تر باسی ٣٨ بۆ ٥١ ملیۆن لەناو ئیتیۆپیادا دەکەن. گەورەترین کڵێسای ئۆرتۆدۆکسە ڕۆژهەڵاتییەکانە.",
+    "e": [
+     [
+      "p",
+      "The centuries-old Ethiopian Orthodox Tewahedo Church has an estimated 36 million adherents"
+     ],
+     [
+      "w",
+      "it has between 38 million and 51 million adherents in Ethiopia"
+     ],
+     [
+      "w",
+      "is the largest of the Oriental Orthodox Churches"
+     ],
+     [
+      "p",
+      "Pew-Templeton Global Religious Futures Project Report | November 8, 2017"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە سەدەی چوارەمەوە تا ساڵی ١٩٥٩ سەر بە کڵێسای قیبتیی ئەسکەندەرییە بوو. لەو ساڵەدا پاپای قیبتی سەربەخۆیی پێ دا و پاتریارکی تایبەتی خۆی هەبوو.",
+    "e": [
+     [
+      "w",
+      "from the first half of the 4th century until 1959, when it was granted autocephaly with its own patriarch by Cyril VI of Alexandria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم پاتریارکی ئەبوونە باسیلیۆس بوو. پێشتر، بەپێی ڕێککەوتنێکی ساڵی ١٩٤٨، پاپای قیبتی پێنج ئەسقەفی بۆ دانابوو تا بتوانن پاتریارکی خۆیان هەڵبژێرن.",
+     "e": [
+      [
+       "w",
+       "In 1959 Pope Cyril VI of Alexandria further crowned Basilios as the first patriarch of Ethiopia"
+      ],
+      [
+       "w",
+       "reached an agreement on 13 July 1948 that led to complete autocephaly for the Ethiopian Church"
+      ],
+      [
+       "w",
+       "Five bishops were immediately consecrated by the pope of the Coptic Orthodox Church, empowered to elect a new patriarch"
+      ]
+     ]
+    },
+    {
+     "t": "ئەندامی دامەزرێنەری ئەنجومەنی جیهانیی کڵێساکانە و لەگەڵ کڵێسا میافیزییەکانی تردا یەکگرتووە.",
+     "e": [
+      [
+       "w",
+       "It is a founding member of the World Council of Churches"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وشەی «تەواحیدۆ» لە زمانی گیعزیدا واتای یەکگرتوو دەدات. مەبەست ئەوەیە کە سروشتی خوایی و مرۆیی لە مەسیحدا بە تەواوی یەکیان گرتووە.",
+     "e": [
+      [
+       "w",
+       "is a Geʽez word meaning \"united as one\""
+      ],
+      [
+       "w",
+       "one perfectly unified nature of Christ"
+      ]
+     ]
+    },
+    {
+     "t": "هەم شەممە و هەم یەکشەممە بە ڕۆژی پیرۆز دادەنێن، بەڵام گرنگیی زیاتر بە یەکشەممە دەدەن.",
+     "e": [
+      [
+       "w",
+       "is known to observe the seventh-day Sabbath (Saturday, or the lesser Sabbath), in addition to the Lord's Day"
+      ]
+     ]
+    },
+    {
+     "t": "لە ناوجەرگەی هەر کڵێسایەکدا «تابۆت» هەیە کە نوێنەری سندووقی پەیمانی مووسایە. بەبێ ئەو نوێژ لە کڵێساکەدا ناکرێت.",
+     "e": [
+      [
+       "o",
+       "The Tabot represents the Ark of the Covenant, believed to have been brought to Ethiopia by Menelik I, the son of King Solomon"
+      ],
+      [
+       "o",
+       "The sanctity of a church depends upon the presence of the Tabot and without it services cannot be held"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵانە نزیکەی ٢٥٠ ڕۆژی ڕۆژوویان هەیە. ١٨٠ ڕۆژیان بۆ خەڵکی ئاسایی پێویستە و تیایاندا گۆشت و شیرەمەنی ناخورێن.",
+     "e": [
+      [
+       "w",
+       "The Ethiopian Orthodox Church has 250 fasting days, 180 of which are obligatory for lay people"
+      ],
+      [
+       "w",
+       "during which adherents abstain from consuming meat and animal products"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی پیرۆزیان ٨١ کتێبە: ٤٦ لە پەیمانی کۆن و ٣٥ لە پەیمانی نوێ. کتێبی ئەنۆخیشی تێدایە.",
+     "e": [
+      [
+       "b",
+       "The Ethiopian Orthodox Church has 46 books of the Old Testament and 35 books of the"
+      ],
+      [
+       "b",
+       "New Testament that will bring the total of canonized books of the Bible to 81"
+      ],
+      [
+       "b",
+       "It includes the book of Enoch, Baruch, and the third and fourth Esdras"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ethiopian Orthodox Tewahedo Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ethiopian_Orthodox_Tewahedo_Church"
+    },
+    "b": {
+     "title": "The Ethiopian Orthodox Tewahedo Church — Canonical Books (official site)",
+     "url": "https://ethiopianorthodox.org/english/canonical/books.html"
+    },
+    "o": {
+     "title": "The Ethiopian Orthodox Tewahedo Church — Worship (official site)",
+     "url": "https://www.ethiopianorthodox.org/english/ethiopian/worship.html"
+    },
+    "p": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    },
+    "e": {
+     "title": "Encyclopædia Britannica (1911): Abyssinia",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Abyssinia"
+    }
+   }
+  },
+  {
+   "id": "eritrean-orthodox-tewahedo",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "ethiopian-orthodox-tewahedo",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئێریتریی ئۆرتۆدۆکسی تەواحیدۆ",
+    "orig": "ናይ ኤርትራ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስትያን",
+    "en": "Eritrean Orthodox Tewahedo Church"
+   },
+   "begin": {
+    "t": "پێشتر بەشێک بوو لە کڵێسای ئیتیۆپی. دوای سەربەخۆیی ئێریتریا (١٩٩٣) پاپای قیبتی سەربەخۆیی پێ دا.",
+    "e": [
+     [
+      "c",
+      "initially part of the Ethiopian Orthodox Unity Church"
+     ],
+     [
+      "w",
+      "It was given autocephaly by Shenouda III of Alexandria, pope of the Coptic Orthodox Church, after Eritrea gained its independence from Ethiopia in 1993"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پاپا شەنوودەی سێیەم ساڵی ١٩٩٨ یەکەم پاتریارکی دانا: ئەبوونە فیلیپۆس.",
+    "e": [
+     [
+      "c",
+      "ordained the first patriarch of the Eritrean Church, under the name of Abune Phillipos"
+     ],
+     [
+      "c",
+      "I, after signing the official protocol with this Church in Cairo in May 1998"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئێریتریا. ناوەندەکەی لە ئەسمەرایە.",
+    "e": [
+     [
+      "w",
+      "with its headquarters in Asmara, Eritrea"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی نیوەی خەڵکی ئێریتریا مەسیحین و نزیکەی ٩٠٪یان سەر بە ئۆرتۆدۆکسی ڕۆژهەڵاتین.",
+    "e": [
+     [
+      "w",
+      "Sources differ on the percentage of Christians in the Eritrean population, with most figures being close to one-half"
+     ],
+     [
+      "w",
+      "Almost 90% of Eritrean Christians are followers of Oriental Orthodoxy"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێیەم پاتریارکیان، ئەبوونە ئەنتۆنیۆس، ساڵی ٢٠٠٦ لەسەر کار لابرا و لە ماڵی خۆیدا دەستبەسەر کرا. دەگوترێت حکوومەت فشاری خستبووە سەر کڵێساکە.",
+     "e": [
+      [
+       "w",
+       "Abune Antonios was deposed by the Eritrean Holy Synod supposedly under pressure from the Eritrean government"
+      ],
+      [
+       "w",
+       "as of 2006 he is under house arrest"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕیان هەمان بیروباوەڕی میافیزیی کڵێساکانی ئیتیۆپیا و میسرە و ڕێزی تایبەت بۆ کڵێسای قیبتی دادەنێن.",
+     "e": [
+      [
+       "w",
+       "These churches themselves describe their Christology as miaphysite"
+      ],
+      [
+       "w",
+       "the Eritrean Church accords a primacy of honor to the Coptic Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Eritrean Orthodox Tewahedo Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eritrean_Orthodox_Tewahedo_Church"
+    },
+    "c": {
+     "title": "Relations with the Oriental Orthodox Churches - Coptic Orthodox Church",
+     "url": "https://copticorthodox.church/en/holy-synod/relations-with-the-oriental-orthodox-churches/"
+    }
+   }
+  },
+  {
+   "id": "tigrayan-orthodox-tewahedo",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "ethiopian-orthodox-tewahedo",
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "کڵێسای تیگرایی ئۆرتۆدۆکسی تەواحیدۆ",
+    "en": "Tigrayan Orthodox Tewahedo Church"
+   },
+   "begin": {
+    "t": "لە ٧ـی ٥ـی ٢٠٢١ لە کاتی جەنگی تیگرایدا لە کڵێسای ئیتیۆپیا جیا بووەوە. لە مانگی ١٠ـی ٢٠٢٤دا سینۆدی (ئەنجومەنی باڵای) خۆی ڕاگەیاند.",
+    "e": [
+     [
+      "w",
+      "broke away from the Ethiopian Orthodox Tewahedo Church on the 7th May 2021"
+     ],
+     [
+      "w",
+      "announced the establishment of the synod of the Tigray Orthodox Tewahedo Church on Wednesday, October 23, 2024"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ٩ـی ١٢ـی ٢٠٢٦ بڕیاری دەرکردنی چوار سەرە ئەسقەفەکە هەڵوەشێنرایەوە و بە فەرمی گەڕانەوە ناو کڵێسای ئیتیۆپیا.",
+    "e": [
+     [
+      "w",
+      "On December 9th, 2026, the excommunications on the 4 archbishops were lifted and the archbishops officially rejoined the Ethiopian Orthodox Tewahedo Church"
+     ],
+     [
+      "z",
+      "the excommunication imposed on four Tigrayan archbishops in 2023 had been lifted with immediate effect following the reconciliation"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هەرێمی تیگرای لە باکووری ئیتیۆپیا. ناوەندەکەی کاتیدرائیەی مەریەمی سەهیۆنە لە ئەکسووم.",
+    "e": [
+     [
+      "w",
+      "Church of Our Lady Mary of Zion Cathedral in Axum, the seat of the Tigrayan Orthodox Tewahedo Church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کڵێسا ئۆرتۆدۆکسە ڕۆژهەڵاتییەکانی تر دانیان بە سەربەخۆییەکەیدا نەنا.",
+     "e": [
+      [
+       "w",
+       "the church has not been officially granted an autocephalous status from the officially recognized Oriental Orthodox Churches"
+      ],
+      [
+       "e",
+       "the status of the Tigrayan Orthodox Tewahedo Church is still disputed by the broader Oriental Orthodox communion"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە بیروباوەڕ و نوێژدا هیچ جیاوازییەکی ڕانەگەیاند. نەریتەکانی لە کڵێسای ئیتیۆپیاوە وەرگیراون.",
+     "e": [
+      [
+       "w",
+       "derives its traditions and liturgical structure from the Ethiopian Orthodox Tewahedo Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Tigrayan Orthodox Tewahedo Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tigrayan_Orthodox_Tewahedo_Church"
+    },
+    "e": {
+     "title": "Ethiopian Orthodox Tewahedo Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ethiopian_Orthodox_Tewahedo_Church"
+    },
+    "z": {
+     "title": "Ethiopian Orthodox Church and Breakaway Tigrayan Clergy Reach Reconciliation Agreement (Wazema Radio)",
+     "url": "https://wazema.substack.com/p/ethiopian-orthodox-church-and-breakaway"
+    }
+   }
+  },
+  {
+   "id": "ewostathians",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "ethiopian-orthodox-tewahedo",
+   "type": "بزووتنەوە",
+   "status": "unknown",
+   "names": {
+    "ku": "ئێوۆستاتییەکان (ماڵی ئێوۆستاتێوۆس)",
+    "orig": "ኤዎስጣቴዎስ",
+    "en": "Ewostathians (House of Ewostatewos)"
+   },
+   "begin": {
+    "t": "لە سەدەی چواردەیەمدا لە باکووری حەبەشە (ئێریتریای ئێستا) دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "Ewostatewos left the community and founded his own monastery in Serae, in what is now Eritrea"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕاهیب ئێوۆستاتێوۆس (١٢٧٣ ـ ١٣٥٢).",
+    "e": [
+     [
+      "w",
+      "22 July 1273 – 23 September 1352"
+     ]
+    ]
+   },
+   "split": {
+    "t": "داکۆکییان لە پیرۆزڕاگرتنی ڕۆژی شەممە و سەربەخۆیی دێرەکان دەکرد. ئەمەش ناکۆکیی لەگەڵ سەرکردایەتیی کڵێسا و کڵێسای قیبتیدا دروست کرد.",
+    "e": [
+     [
+      "e",
+      "which emphasized strict Sabbath observance and monastic independence, leading to tensions with the ecclesiastical hierarchy and the Coptic Orthodox Church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە کۆڕی دەبرە میتماق (١٤٥٠)دا داواکەیان سەرکەوت: پیرۆزڕاگرتنی هەردوو ڕۆژی شەممە و یەکشەممە لە حەبەشە بە فەرمی قبووڵ کرا.",
+     "e": [
+      [
+       "w",
+       "led to their success in 1450 at the Council of Debre Mitmaq in Tegulet"
+      ],
+      [
+       "e",
+       "in the mid-15th century, his disciples secured recognition from the Alexandrian patriarchate, and the"
+      ],
+      [
+       "e",
+       "practice of observing both Saturday and Sunday as Sabbaths was officially accepted in Ethiopia"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێیان وابوو دەبێت هەردوو ڕۆژ پیرۆز ڕابگیرێن: شەممە وەک شەممەی پەیمانی کۆن و یەکشەممە بۆ یادی هەستانەوەی مەسیح.",
+     "e": [
+      [
+       "w",
+       "Saturday for the original Sabbath of the Old Testament and Sunday in honor of the resurrection of Christ"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ewostatewos — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ewostatewos"
+    },
+    "e": {
+     "title": "Ethiopian Orthodox Tewahedo Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ethiopian_Orthodox_Tewahedo_Church"
+    }
+   }
+  },
+  {
+   "id": "stephanites",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "ethiopian-orthodox-tewahedo",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "ستیفانییەکان (ئیستیفانیتەکان)",
+    "orig": "ደቂቀ እስጢፋኖስ",
+    "en": "Stephanites"
+   },
+   "begin": {
+    "t": "لە سەدەی پازدەیەمدا لە تیگرای لە باکووری حەبەشە دروست بوو و ناوەندەکەی دێری گوندا گوندێ بوو.",
+    "e": [
+     [
+      "w",
+      "a 15th–16th century monastic reform current within the Ethiopian Orthodox Tewahedo Church, centred on the monastery of Gunda Gunde in Tigray"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕاهیب ئەبا ئیستیفانۆس، کە نزیکەی ساڵی ١٤٥٠ لە زینداندا مرد.",
+    "e": [
+     [
+      "d",
+      "Abba Estifanos died in prison around 1450 and his followers were severely persecuted"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ناوەڕاستی سەدەی شازدەیەمەوە چەوساندنەوە کەم بووەوە و دێرەکانیان وردە وردە لەناو کڵێسا گشتییەکەدا توانەوە.",
+    "e": [
+     [
+      "w",
+      "After the mid-16th century, direct persecution declined, and the Stephanite network adapted into a looser confederation of monasteries"
+     ],
+     [
+      "w",
+      "preserved elements of Stephanite teaching while integrating into the wider Orthodox monastic world"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئیمپراتۆر زەرئە یەعقووب بە توندی چەوساندنییەوە، چونکە ئامادە نەبوون کڕنووشی بۆ ببەن.",
+    "e": [
+     [
+      "w",
+      "deprived of food for refusing to bow to the emperor"
+     ],
+     [
+      "w",
+      "It faced severe repression under Emperor Zär’a Yaʿqob"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ژیان لە دێرەکانیاندا لەسەر خوێندنەوەی کتێبی پیرۆز و گفتوگۆ بوو. قوتابییە تازەکان هان دەدران پرسیار بکەن و مشتومڕ لەسەر باوەڕ بکەن.",
+     "e": [
+      [
+       "w",
+       "novices were encouraged to question and debate points of doctrine"
+      ]
+     ]
+    },
+    {
+     "t": "دێرەکانیان، بەتایبەتی گوندا گوندێ، تا ئەمڕۆ ماون و دەستنووسەکانیان لەوێ پارێزراون.",
+     "e": [
+      [
+       "w",
+       "especially Gunda Gunde, remain sites of pilgrimage and Stephanite manuscript preservation"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت پەرستن و کڕنووش تەنیا بۆ خوایە. بۆیە کڕنووشیان بۆ ئیمپراتۆر نەدەبرد و ڕێزگرتنی زیادەڕۆیانەیان لە خاچ و مەریەمیش ڕەت دەکردەوە.",
+     "e": [
+      [
+       "w",
+       "including prostration before the emperor, veneration of the cross and of Mary beyond what they deemed biblical"
+      ],
+      [
+       "w",
+       "Worship, they held, should be directed to God alone"
+      ]
+     ]
+    },
+    {
+     "t": "دەسەڵاتی ئایینییان لە کتێبی پیرۆز و ئەنجومەنی ڕاهیبەکاندا دەبینی، نەک لە تاجی پاشا.",
+     "e": [
+      [
+       "w",
+       "spiritual authority rested in Scripture and in the collective discernment of monastic councils, not the crown"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Stephanites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Stephanites"
+    },
+    "d": {
+     "title": "Estifanos — Dictionary of African Christian Biography",
+     "url": "https://dacb.org/stories/ethiopia/estifanos/"
+    }
+   }
+  },
+  {
+   "id": "british-orthodox",
+   "religion": "christianity",
+   "group": "christianity-oriental",
+   "parent": "coptic-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی بەریتانی",
+    "en": "British Orthodox Church"
+   },
+   "begin": {
+    "t": "خۆی بە درێژەی کڵێسایەک دادەنێت کە ژوول فێڕێت لە بەریتانیا دایمەزراند. ساڵی ١٩٩٤ چووە ناو کڵێسای قیبتی و ناوی ئێستای هەڵبژارد.",
+    "e": [
+     [
+      "w",
+      "The church claims to be the continuation of the Ancient British Church of Jules Ferrette"
+     ],
+     [
+      "w",
+      "joined the Coptic Orthodox Church and changed its name to British Orthodox Church"
+     ],
+     [
+      "w",
+      "On 6 April 1994, a protocol enacting the merge"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەریتانیا.",
+    "e": [
+     [
+      "w",
+      "an independent Christian church originating in the United Kingdom"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ٤ـی ١٠ـی ٢٠١٥ بە ڕەزامەندیی هەردوو لا لە کڵێسای قیبتی جیا بووەوە و سەربەخۆ بووەوە.",
+    "e": [
+     [
+      "w",
+      "On 4 October 2015 the Coptic Orthodox Church, in response to a request from the British Orthodox Church"
+     ],
+     [
+      "o",
+      "are independent Oriental Orthodox churches, having formerly been part of one of the mainstream Oriental Orthodox churches"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئێستا لەگەڵ هیچ کڵێسایەکی ئۆرتۆدۆکسی ڕۆژهەڵاتیدا یەکگرتوو نییە.",
+     "e": [
+      [
+       "w",
+       "has not been in communion with any of the mainstream Oriental Orthodox churches since a 2015 decision"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "میراتی کڵێسایی خۆی بۆ کڵێسای سریانیی ئۆرتۆدۆکس و کڵێسای قیبتی دەگەڕێنێتەوە.",
+     "e": [
+      [
+       "w",
+       "Its ecclesiastical heritage descended from the Syriac Orthodox Church of Antioch and the Coptic Orthodox Church of Alexandria"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "British Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/British_Orthodox_Church"
+    },
+    "o": {
+     "title": "Oriental Orthodox Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Oriental_Orthodox_Churches"
+    }
+   }
+  },
+  {
+   "id": "eastern-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": null,
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ڕۆژهەڵات",
+    "orig": "Ὀρθόδοξη Ἐκκλησία",
+    "en": "Eastern Orthodox Church",
+    "aka": [
+     "کڵێسای ئۆرتۆدۆکسی کاسۆلیک (ناوی فەرمی)",
+     "ڕۆمی ئۆرتۆدۆکس"
+    ]
+   },
+   "begin": {
+    "t": "خۆی بە هەمان کڵێسای سەرەتا دادەنێت کە عیسا دایمەزراند. ڕێکەوتی باوی جیابوونەوەی لە کڵێسای ڕۆما ساڵی ١٠٥٤ـە، بەڵام توێژەران ساڵانی ١٠٠٩، ١٢٠٤، ١٢٧٧ و ١٤٨٤یشیان پێشنیار کردووە.",
+    "e": [
+     [
+      "w",
+      "The church teaches that it is the one, holy, catholic and apostolic church established by Jesus Christ"
+     ],
+     [
+      "s",
+      "Although 1054 has become conventional, various scholars have proposed different dates for the Great Schism, including 1009, 1204, 1277, and 1484"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەتایبەتی ڕۆژهەڵات و باشووری ڕۆژهەڵاتی ئەوروپا، باکووری ئاسیا، قەوقاز و ڕۆژهەڵاتی نزیک.",
+    "e": [
+     [
+      "w",
+      "primarily Eastern Europe, Southeastern Europe, Northern Asia, the Caucasus, the Near East"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٢٠ ملیۆن کەس. دوای کڵێسای کاسۆلیک دووەم گەورەترین کۆمەڵەی مەسیحیی جیهانە.",
+    "e": [
+     [
+      "w",
+      "is the second-largest Christian body in the world after the Catholic Church"
+     ],
+     [
+      "w",
+      "The most reliable estimates currently available number Eastern Orthodox adherents at around 220 million"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هۆکارەکان ئەمانە بوون: وشەی «فیلیۆک» (واتە «لە کوڕیشەوە») لە باوەڕنامەدا، نانی بێ هەوێن لە نوێژدا، دەسەڵاتی پاپا و جیاوازیی سیاسی و زمان و کولتوور.",
+    "e": [
+     [
+      "s",
+      "the pope's claim to universal jurisdiction"
+     ],
+     [
+      "s",
+      "Prominent among these were the Filioque clause of the Nicene Creed, whether leavened or unleavened bread should be used in the Eucharist"
+     ],
+     [
+      "w",
+      "but these were greatly exacerbated by political factors of both Church and state, and by cultural and linguistic differences between Latins and Greeks"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٠٥٤ نوێنەرەکانی پاپا میخائیل سێرولاریۆسیان، کە پاتریارکی قوستەنتینییە بوو، لە کڵێسا دەرکرد و ئەویش ئەوانی دەرکرد. ئەمە دەرکردنی چەند کەسێک بوو، نەک هەموو کڵێساکە.",
+     "e": [
+      [
+       "s",
+       "he excommunicated him, and in response Cerularius excommunicated Humbert and the other legates"
+      ],
+      [
+       "c",
+       "But still there was no idea of a general excommunication of the Byzantine Church, still less of all the East"
+      ],
+      [
+       "c",
+       "the Roman legates excommunicated him (16 July, 1054)"
+      ]
+     ]
+    },
+    {
+     "t": "جیابوونەوەکە وردە وردە قووڵ بووەوە. تاڵانکردنی قوستەنتینییە لە جەنگی چوارەمی خاچدروشماندا لوتکەی دوورکەوتنەوەکە بوو.",
+     "e": [
+      [
+       "s",
+       "the schism culminated in the sack and pillage of Constantinople during the Fourth Crusade"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩٦٥ پاپا پۆڵسی شەشەم و پاتریارک ئەسیناگۆراس بڕیارەکانی دەرکردنی ١٠٥٤یان هەڵوەشاندەوە، بەڵام کڵێساکان یەکیان نەگرتەوە.",
+     "e": [
+      [
+       "s",
+       "nullified the anathemas of 1054, although this was merely a gesture of goodwill and did not constitute a reunion"
+      ],
+      [
+       "s",
+       "In 1965, Pope Paul VI and Ecumenical Patriarch Athenagoras I"
+      ]
+     ]
+    },
+    {
+     "t": "لە چەند کڵێسایەکی سەربەخۆ پێک دێت و پاپایەکی نییە. پاتریارکی قوستەنتینییە تەنیا پلەی یەکەمی ڕێزلێنانی هەیە لەناو کەسانی هاوتادا.",
+     "e": [
+      [
+       "w",
+       "operates as a communion of autocephalous churches, each governed by its bishops via local synods"
+      ],
+      [
+       "w",
+       "is recognised by them as primus inter pares ('first among equals')"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بناغەی باوەڕیان کتێبی پیرۆز، نەریتی کڵێسا، بڕیارەکانی حەوت کۆڕی گشتیی یەکەم و وتەی باوکانی کڵێسایە.",
+     "e": [
+      [
+       "w",
+       "based on the Scriptures and holy tradition, which incorporates the dogmatic decrees of the seven ecumenical councils"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە ڕۆحی پیرۆز تەنیا لە باوکەوە دەردەچێت. ڕۆژاواییەکان وشەی «فیلیۆک»یان خستووەتە سەر باوەڕنامەکە کە دەڵێت ڕۆحەکە لە باوک و کوڕەوە دەردەچێت. ئۆرتۆدۆکسەکان ئەمە ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "s",
+       "in the one God there can only be one source of divinity, which is the Father hypostasis of the Trinity"
+      ],
+      [
+       "f",
+       "it expresses the Procession of the Holy Ghost from both Father and Son as one Principle"
+      ]
+     ]
+    },
+    {
+     "t": "دەسەڵاتی ڕاستەوخۆ و گشتیی پاپا بەسەر هەموو کڵێساکاندا قبووڵ ناکەن.",
+     "e": [
+      [
+       "w",
+       "Those churches are negatively defined by their rejection of papal immediate and universal supremacy"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێز لە وێنەی پیرۆزەکان (ئایکۆن) دەگرن، بەڵام پەرستنیان قەدەغەیە.",
+     "e": [
+      [
+       "w",
+       "It supports the veneration of icons while forbidding their worship"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «پاکبوونەوەگە» (پورگاتۆریۆم) نییە، واتە ئەو شوێنەی کە کاسۆلیکەکان دەڵێن ڕۆحەکان دوای مردن تێیدا پاک دەبنەوە.",
+     "e": [
+      [
+       "w",
+       "Orthodox do not accept the doctrine of Purgatory, which is held by Catholicism"
+      ]
+     ]
+    },
+    {
+     "t": "پیاوی ژندار دەتوانێت ببێت بە قەشە. ئەسقەفەکان دەبێت بێ ژن بن و زۆربەیان لە ڕاهیبەکان هەڵدەبژێردرێن.",
+     "e": [
+      [
+       "p",
+       "current practice of allowing married men to become priests, which contrasts with the Catholic Church’s general requirement of celibacy for priests"
+      ],
+      [
+       "w",
+       "Bishops are almost always chosen from the monastic ranks and must remain unmarried"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Eastern Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Orthodox_Church"
+    },
+    "s": {
+     "title": "The Great Schism (1054) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/East–West_Schism"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Eastern Schism",
+     "url": "https://www.newadvent.org/cathen/13535a.htm"
+    },
+    "f": {
+     "title": "Catholic Encyclopedia: Filioque",
+     "url": "https://www.newadvent.org/cathen/06073a.htm"
+    },
+    "p": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    }
+   }
+  },
+  {
+   "id": "patriarchate-of-constantinople",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "eastern-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "پاتریارکگەی گشتیی قوستەنتینییە",
+    "orig": "Οἰκουμενικὸν Πατριαρχεῖον Κωνσταντινουπόλεως",
+    "en": "Ecumenical Patriarchate of Constantinople",
+    "aka": [
+     "پاتریارکگەی فەنەر"
+    ]
+   },
+   "begin": {
+    "t": "شارەکە پایتەختی ئیمپراتۆریەتی ڕۆمای ڕۆژهەڵات بوو و کڵێساکەشی بە دایکی زۆربەی کڵێسا ئۆرتۆدۆکسەکانی ئەمڕۆ دادەنرێت. لەبەر ئەمە لەناویاندا پلەی یەکەمی هەیە.",
+    "e": [
+     [
+      "w",
+      "Because of its historical location as the capital of the former Eastern Roman Empire, as"
+     ],
+     [
+      "w",
+      "well as its role as the mother church of most modern Eastern Orthodox churches"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە ئەستەمبووڵە. دەسەڵاتی بەسەر ئۆرتۆدۆکسەکانی تورکیا، بەشێکی یۆنان، چیای ئاتۆس و زۆر لە ڕەوەندەکاندا هەیە.",
+    "e": [
+     [
+      "w",
+      "Turkey (Eastern Thrace and Anatolia), parts of Greece (Crete, the Dodecanese, and parts of Northern Greece, including Mount Athos)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پاتریارکەکەی، کە ئێستا بەرتۆلۆمیۆسی یەکەمە، لەناو ئەسقەفە ئۆرتۆدۆکسەکانی جیهاندا پلەی یەکەمی هەیە، بەڵام فەرمانیان بەسەردا نادات.",
+     "e": [
+      [
+       "o",
+       "who has the status of primus inter pares (\"first among equals\") among the world's Orthodox bishops"
+      ],
+      [
+       "w",
+       "presided over by His All-Holiness Ecumenical Patriarch Bartholomew I"
+      ]
+     ]
+    },
+    {
+     "t": "یاسای تورکیا دەڵێت دەبێت پاتریارک هاووڵاتیی تورکیا بێت. قوتابخانەی ئایینیی هەلکی، کە قەشەی تێدا پەروەردە دەکرا، ساڵی ١٩٧١ لەلایەن دەسەڵاتدارانی تورکیاوە داخرا.",
+     "e": [
+      [
+       "w",
+       "Turkish law requires that the Patriarch be a Turkish citizen by birth"
+      ],
+      [
+       "w",
+       "the reopening of the Theological School of Halki, which was closed by Turkish authorities in 1971"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی هەمان بیروباوەڕی گشتیی ئۆرتۆدۆکسە. لە ساڵی ١٩٢٣ەوە پشتیوانی لە ڕۆژژمێری نوێ («یۆلیۆسیی چاککراو») دەکات.",
+     "e": [
+      [
+       "w",
+       "is one of the autocephalous churches of the Eastern Orthodox Church"
+      ],
+      [
+       "c",
+       "The Revised Julian calendar has been adopted for ecclesiastical use by the Ecumenical Patriarchate of Constantinople"
+      ],
+      [
+       "g",
+       "In May 1923, the Pan-Orthodox Council of Constantinople, called by Patriarch Meletius IV of Constantinople, adopted the Revised Julian calendar"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ecumenical Patriarchate of Constantinople — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ecumenical_Patriarchate_of_Constantinople"
+    },
+    "o": {
+     "title": "Church of Constantinople - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Constantinople"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    },
+    "g": {
+     "title": "Old Calendarists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Old_Calendarists"
+    }
+   }
+  },
+  {
+   "id": "patriarchate-of-alexandria",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "eastern-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "پاتریارکگەی ڕۆمی ئۆرتۆدۆکسی ئەسکەندەرییە و هەموو ئەفریقا",
+    "orig": "Πατριαρχεῖον Ἀλεξανδρείας καὶ πάσης Ἀφρικῆς",
+    "en": "Greek Orthodox Patriarchate of Alexandria and All Africa"
+   },
+   "begin": {
+    "t": "خۆی بۆ مەرقۆسی ئینجیلنووس لە سەدەی یەکەمدا دەگەڕێنێتەوە. یەکێکە لە پێنج پاتریارکگە کۆنەکەی مەسیحییەت.",
+    "e": [
+     [
+      "w",
+      "was established by Saint Mark the Evangelist, a companion of the Apostles, in the middle of the 1st century"
+     ],
+     [
+      "o",
+      "It is one of the five ancient patriarchates of the early Church, called the Pentarchy"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە ئەسکەندەرییەی میسرە و سەرپەرشتیی هەموو کیشوەری ئەفریقا دەکات.",
+    "e": [
+     [
+      "w",
+      "Its seat is in Alexandria, Egypt, and it has canonical jurisdiction over the entire African continent"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای کۆڕی خەلقیدۆن (٤٥١) ئەو کەمینەیەی کۆڕەکەی قبووڵ کرد لەم کڵێسایەدا مایەوە. زۆربەی میسرییەکان بوونە کڵێسای قیبتی.",
+    "e": [
+     [
+      "o",
+      "the majority of its native (i.e., Coptic) population and their modern descendents becoming a part of the Coptic Orthodox Church"
+     ],
+     [
+      "w",
+      "Following the Council of Chalcedon in 451, disagreements over the nature of Christ led to a division"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەرەتای سەدەی حەوتەمدا لە شەش ملیۆن دانیشتووی میسر تەنیا نزیکەی ٣٠٠ هەزار کەس سەر بەم کڵێسایە بوون.",
+     "e": [
+      [
+       "w",
+       "By the early 7th century, only about 300,000 of Egypt’s six million inhabitants belonged to the Greek Orthodox Church"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی بیستەمدا لە ئۆگاندا، کینیا و تەنزانیا بڵاو بووەوە و قەشەی ئەفریقیی زۆر بوون.",
+     "e": [
+      [
+       "w",
+       "with an ever increasing number of native clergy, are spreading in Uganda, Kenya, and Tanzania"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەمان بیروباوەڕی ئۆرتۆدۆکسی هەیە: مەسیح یەک کەسە و دوو سروشتی هەیە، بەپێی خەلقیدۆن.",
+     "e": [
+      [
+       "o",
+       "the portion of the Church of Alexandria loyal to Chalcedonian Christology"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Greek Orthodox Patriarchate of Alexandria — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Orthodox_Patriarchate_of_Alexandria"
+    },
+    "o": {
+     "title": "Church of Alexandria - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Alexandria"
+    }
+   }
+  },
+  {
+   "id": "patriarchate-of-antioch",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "eastern-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "پاتریارکگەی ڕۆمی ئۆرتۆدۆکسی ئەنتاکیا",
+    "orig": "بطريركية أنطاكية وسائر المشرق للروم الأرثوذكس",
+    "en": "Greek Orthodox Patriarchate of Antioch",
+    "aka": [
+     "ڕۆمی ئۆرتۆدۆکس"
+    ]
+   },
+   "begin": {
+    "t": "خۆی بە میراتگری ئەو کۆمەڵە مەسیحییە دادەنێت کە پەترۆس و پۆڵس لە ئەنتاکیا دایانمەزراند.",
+    "e": [
+     [
+      "w",
+      "it considers itself the successor to the Christian community founded in Antioch by the Apostles Peter and Paul"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە ساڵی ١٣٤٢ەوە لە دیمەشقە. سووریا، لوبنان، عێراق، ئێران و وڵاتانی کەنداو دەگرێتەوە.",
+    "e": [
+     [
+      "w",
+      "headquarters of the Greek Orthodox Church of Antioch since 1342"
+     ],
+     [
+      "w",
+      "Syria, Lebanon, part of Turkey, Iraq, Iran, Kuwait, Bahrain, Qatar, UAE, Oman, Yemen and Saudi Arabia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان بە نزیکەی ٤٫٣ ملیۆن کەس مەزەندە دەکرێت.",
+    "e": [
+     [
+      "w",
+      "The number of Antiochian Orthodox Christians is estimated to be approximately 4.3 million"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەڵکەکە بەخۆیان دەڵێن ڕۆم. ئەم وشەیە لێرەدا واتای ڕۆمانە ڕۆژهەڵاتییەکان، واتە بیزەنتییەکان دەدات و بۆ عەرەب و یۆنانی وەک یەک بەکار دێت.",
+     "e": [
+      [
+       "w",
+       "still call themselves Rūm (روم), which means Eastern Romans or Asian Greeks in Arabic"
+      ],
+      [
+       "o",
+       "who belong to the Greek Orthodox Church (both Arabs and Greeks) as Rüm"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی هەمان بیروباوەڕی کڵێسا ئۆرتۆدۆکسەکانی ترە و لەگەڵیان یەکگرتووە. ڕۆژژمێری نوێی وەرگرتووە.",
+     "e": [
+      [
+       "w",
+       "is an autocephalous Eastern Orthodox church in full communion with the other autocephalous Eastern Orthodox churches"
+      ],
+      [
+       "c",
+       "the Greek Orthodox Patriarchate of Alexandria, the Greek Orthodox Patriarchate of Antioch, the Bulgarian Orthodox Church, the Romanian Orthodox Church, the Cypriot Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Greek Orthodox Patriarchate of Antioch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Orthodox_Patriarchate_of_Antioch"
+    },
+    "o": {
+     "title": "Church of Antioch - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Antioch"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "patriarchate-of-jerusalem",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "eastern-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "پاتریارکگەی ڕۆمی ئۆرتۆدۆکسی ئۆرشەلیم",
+    "orig": "Πατριαρχεῖον Ἱεροσολύμων",
+    "en": "Greek Orthodox Patriarchate of Jerusalem"
+   },
+   "begin": {
+    "t": "خۆی بۆ ڕۆژی پەنجاهەم (پەنتیکۆست) دەگەڕێنێتەوە، کە بەپێی باوەڕی مەسیحی ڕۆحی پیرۆز بۆ سەر قوتابییەکانی عیسا هاتە خوارەوە. ساڵی ٤٥١ لە خەلقیدۆن کرا بە پاتریارکگە.",
+    "e": [
+     [
+      "w",
+      "The church traces its foundation in Jerusalem to the day of Pentecost"
+     ],
+     [
+      "w",
+      "in 451 the bishop of Jerusalem was elevated to the rank of patriarch"
+     ]
+    ]
+   },
+   "place": {
+    "t": "فەلەستین، ئیسرائیل و ئوردن. ناوەندەکەی کڵێسای قیامەتە لە قودس (ئۆرشەلیم).",
+    "e": [
+     [
+      "w",
+      "across the Holy Land in Palestine, Jordan and Israel"
+     ],
+     [
+      "w",
+      "it is headquartered in the Church of the Holy Sepulchre in Jerusalem"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٠٠ هەزار بۆ ٥٠٠ هەزار کەس.",
+    "e": [
+     [
+      "w",
+      "includes roughly 200,000 to 500,000 Orthodox Christians across the Holy Land"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پارێزەری زۆر لە شوێنە پیرۆزەکانە، هەندێکیان پێکەوە لەگەڵ کاسۆلیک، قیبتی و ئەرمەنییەکان.",
+     "e": [
+      [
+       "o",
+       "remains the custodian of many of the holy sites in Jerusalem and environs, sometimes jointly with Roman Catholic or Coptic or Armenian Christians"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی نۆزدەیەمەوە بزووتنەوەیەک لەناو عەرەبە ئۆرتۆدۆکسەکاندا هەیە، داوا دەکات بەڕێوەبردنی کڵێساکە عەرەبی بکرێت.",
+     "e": [
+      [
+       "w",
+       "A political and social movement aiming for the Arabization of the Greek Orthodox Patriarchate of Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی ئۆرتۆدۆکسی هەیە و هێشتا ڕۆژژمێری کۆنی یۆلیۆسی بەکار دەهێنێت.",
+     "e": [
+      [
+       "w",
+       "follows its own liturgical year under the Julian calendar"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Greek Orthodox Patriarchate of Jerusalem — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Orthodox_Patriarchate_of_Jerusalem"
+    },
+    "o": {
+     "title": "Church of Jerusalem - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Jerusalem"
+    }
+   }
+  },
+  {
+   "id": "russian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ڕووسیا",
+    "orig": "Русская православная церковь",
+    "en": "Russian Orthodox Church",
+    "aka": [
+     "پاتریارکگەی مۆسکۆ"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ٩٨٨ لە کیێڤ دەستی پێ کرد، کاتێک شازادە ڤلادیمیر و خەڵکەکەی بەدەستی قەشەکانی قوستەنتینییە بوون بە مەسیحی. ساڵی ١٤٤٨ سەربەخۆیی خۆی ڕاگەیاند.",
+    "e": [
+     [
+      "w",
+      "commenced in 988 with the baptism of Vladimir the Great and his subjects by the clergy of the Ecumenical Patriarch of Constantinople"
+     ],
+     [
+      "w",
+      "declared autocephaly in 1448 when it elected its own metropolitan without Constantinople's blessing"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕووسیا و زۆربەی وڵاتەکانی یەکێتیی سۆڤیەتی پێشوو.",
+    "e": [
+     [
+      "w",
+      "claims canonical jurisdiction over Eastern Orthodox Christians in most of the former Soviet republics, excluding Georgia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "گەورەترین کڵێسای ئۆرتۆدۆکسە. ناوەندی پیو (٢٠١٧) دەڵێت ئۆرتۆدۆکسەکانی ڕووسیا لە ١٠٠ ملیۆن زیاترن.",
+    "e": [
+     [
+      "w",
+      "It is the largest of the Eastern Orthodox churches by number of adherents"
+     ],
+     [
+      "p",
+      "In Russia alone, it has surpassed 100 million"
+     ],
+     [
+      "p",
+      "Pew-Templeton Global Religious Futures Project Report | November 8, 2017"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٥٨٩ بوو بە پاتریارکگە. قەیسەر پیتەری گەورە ساڵی ١٧٢١ پاتریارکی هەڵوەشاندەوە و سینۆدێکی (ئەنجومەنی ئەسقەفەکان) لە جێی دانا، تا ساڵی ١٩١٧.",
+     "e": [
+      [
+       "w",
+       "In 1589, the metropolitan see was elevated to a patriarchate with the consent of Constantinople"
+      ],
+      [
+       "w",
+       "In 1721, Peter the Great abolished the patriarchate and established the Most Holy Synod, which governed the church until the patriarchate was restored in 1917"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەردەمی سۆڤیەتدا بە توندی چەوسێنرایەوە و لە کۆتاییی هەشتاکانی سەدەی بیستەمەوە زیندوو بووەوە.",
+     "e": [
+      [
+       "w",
+       "Under Soviet state atheism, the church was heavily persecuted, but it experienced a major revival beginning in the late 1980s"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ٢٠١٨ پەیوەندیی لەگەڵ قوستەنتینییە پچڕاند، چونکە قوستەنتینییە دانی بە سەربەخۆیی کڵێسای ئۆکرانیادا نا.",
+     "e": [
+      [
+       "w",
+       "in 2018, the ROC severed communion with the Ecumenical Patriarchate of Constantinople after the latter recognized the autocephaly of the Orthodox Church of Ukraine"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە. ڕۆژژمێری کۆنی یۆلیۆسی و زمانی سلاڤیی کڵێسایی لە نوێژدا بەکار دەهێنێت.",
+     "e": [
+      [
+       "c",
+       "It has not been adopted by the Russian Orthodox Church, the Serbian Orthodox Church"
+      ],
+      [
+       "w",
+       "Church Slavonic (worship), Russian (sermon and paperwork)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Russian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Orthodox_Church"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    },
+    "p": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    }
+   }
+  },
+  {
+   "id": "russian-orthodox-outside-russia",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ڕووسی لە دەرەوەی ڕووسیا",
+    "orig": "Русская православная церковь заграницей",
+    "en": "Russian Orthodox Church Outside of Russia (ROCOR)"
+   },
+   "begin": {
+    "t": "لە سەرەتای بیستەکانی سەدەی بیستەمدا ئەو ئەسقەفانە دایانمەزراند کە دوای جەنگی ناوخۆی ڕووسیا ئاوارە بوون. سینۆدەکەیان لە ١٣ـی ٩ـی ١٩٢٢ لە سربیا دانرا.",
+    "e": [
+     [
+      "w",
+      "The ROCOR was established in the early 1920s as a de facto independent ecclesiastical jurisdiction"
+     ],
+     [
+      "o",
+      "On September 13, 1922, Russian Orthodox hierarchs in Serbia gave their blessing to the"
+     ],
+     [
+      "o",
+      "establishment, in Serbia, of a Synod of Bishops of the Russian Church Abroad"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پەیوەندییان لەگەڵ مۆسکۆ پچڕا، چونکە سۆڤیەت کڵێسای چەوساندبووەوە و سەرکردایەتیی مۆسکۆ لە ساڵی ١٩٢٧دا داوای دڵسۆزیی بۆ دەوڵەت کرد.",
+    "e": [
+     [
+      "o",
+      "originally formed in response against the policy of Bolsheviks with respect to religion in the Soviet Union"
+     ],
+     [
+      "j",
+      "in which Sergius called for loyalty toward the Soviet government"
+     ],
+     [
+      "j",
+      "originated in the USSR at the end of 1927"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ٢٠٠٧ لەگەڵ مۆسکۆ ئاشت بووەوە و وەک بەشێکی خۆبەڕێوەبەری ئەو کڵێسایە گەڕایەوە.",
+     "e": [
+      [
+       "r",
+       "established by émigrés in the 1920s, reconciled with Moscow in 2007 as a self-governing body"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی هەمان کڵێسای ڕووسیایە. دەیانگوت هەڵبژاردنی پاتریارکەکانی سەردەمی سۆڤیەت ڕەوا نەبوو، چونکە ئازاد نەبوو.",
+     "e": [
+      [
+       "o",
+       "considers itself an inseparable, spiritually united branch of the Great Russian Church"
+      ],
+      [
+       "o",
+       "were invalid because they were not conducted freely"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Russian Orthodox Church Outside of Russia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Orthodox_Church_Outside_of_Russia"
+    },
+    "o": {
+     "title": "Russian Orthodox Church Outside Russia - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/ROCOR"
+    },
+    "r": {
+     "title": "Russian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Orthodox_Church"
+    },
+    "j": {
+     "title": "Josephite movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Josephite_movement"
+    }
+   }
+  },
+  {
+   "id": "serbian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی سربیا",
+    "orig": "Српска православна црква",
+    "en": "Serbian Orthodox Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٢١٩ لەسەر دەستی ساڤای پیرۆز، یەکەم سەرە ئەسقەفی سربیا، سەربەخۆ بوو. ساڵی ١٣٤٦ بوو بە پاتریارکگە.",
+    "e": [
+     [
+      "w",
+      "attained autocephalous status as an archbishopric in 1219 under Saint Sava, its first archbishop"
+     ],
+     [
+      "w",
+      "In 1346, it was elevated to the rank of a patriarchate"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ساڤای پیرۆز.",
+    "e": [
+     [
+      "w",
+      "under Saint Sava, its first archbishop"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سربیا، بۆسنیا و هەرزەگۆڤینا، مۆنتینیگرۆ، کرواتیا، کۆسۆڤۆ و سلۆڤینیا.",
+    "e": [
+     [
+      "w",
+      "exercises exclusive jurisdiction over Orthodox Christians in Serbia, Bosnia and Herzegovina, Montenegro, Croatia, Kosovo, and Slovenia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عوسمانییەکان ساڵی ١٧٦٦ پاتریارکگەکەیان هەڵوەشاندەوە. ساڵی ١٩٢٠ بە یەکخستنی چەند مەترانگەیەک دووبارە دامەزرا.",
+     "e": [
+      [
+       "w",
+       "It was finally abolished by the Ottoman Empire in 1766"
+      ],
+      [
+       "w",
+       "the modern Serbian Orthodox Church was constituted in 1920"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ٢٠٢١ەوە پۆرفیرییە پاتریارکەکەیەتی.",
+     "e": [
+      [
+       "o",
+       "was elected by members of the Serbian Church's Assembly of Bishops on February 18, 2021"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لەگەڵ کڵێسا ئۆرتۆدۆکسەکانی تردا یەک بیروباوەڕی هەیە و ڕۆژژمێری نوێی وەرنەگرتووە.",
+     "e": [
+      [
+       "w",
+       "is an autocephalous Eastern Orthodox church in full communion with other Eastern Orthodox churches"
+      ],
+      [
+       "c",
+       "It has not been adopted by the Russian Orthodox Church, the Serbian Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Serbian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Serbian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of Serbia - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Serbia"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "romanian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ڕۆمانیا",
+    "orig": "Biserica Ortodoxă Română",
+    "en": "Romanian Orthodox Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٨٧٢ هەردوو کڵێسای ڤالاکیا و مۆڵداڤیا یەکیان گرت. ساڵی ١٨٨٥ قوستەنتینییە دانی بە سەربەخۆییەکەیدا نا و ساڵی ١٩٢٥ بوو بە پاتریارکگە.",
+    "e": [
+     [
+      "w",
+      "In 1872, the Orthodox churches in the principalities, the Metropolis of Ungro-Wallachia and the Metropolis of Moldavia, merged to form the ROC"
+     ],
+     [
+      "w",
+      "granted recognition to the autocephalous Metropolis of Romania in 1885, which was raised to the rank of patriarchate in 1925"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆمانیا و مۆڵدۆڤا، لەگەڵ ڕەوەندی ڕۆمانی لە ئەوروپا و ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "as well as for diaspora communities in Central and Western Europe, North America and Oceania"
+     ],
+     [
+      "w",
+      "Its jurisdiction covers the territories of Romania and Moldova"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرژمێریی ساڵی ٢٠٢١دا زیاتر لە ١٤ ملیۆن کەس (٧٣٫٤٢٪ی دانیشتووانی ڕۆمانیا) خۆیان بە ئەندامی ئەم کڵێسایە ناساند.",
+    "e": [
+     [
+      "w",
+      "According to the 2021 Romanian census, 14,025,064 people (73.42% of the population) declared affiliation with the Romanian Orthodox Church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی ژمارە دوای کڵێسای ڕووسیا دووەم گەورەترینە.",
+     "e": [
+      [
+       "o",
+       "In terms of population, the Church of Romania is second in size only to the Church of Russia"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تاکە کڵێسای سەربەخۆی ئۆرتۆدۆکسە کە بە زمانێکی ڕۆمانسی (لە لاتینییەوە هاتوو) نوێژ دەکات. ڕۆژژمێری نوێی وەرگرتووە.",
+     "e": [
+      [
+       "w",
+       "It is the only autocephalous church within Eastern Orthodoxy to have a Romance language for liturgical use"
+      ],
+      [
+       "c",
+       "the Bulgarian Orthodox Church, the Romanian Orthodox Church, the Cypriot Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Romanian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Romanian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of Romania - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Romania"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "bulgarian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی بولگاریا",
+    "orig": "Българска православна църква",
+    "en": "Bulgarian Orthodox Church"
+   },
+   "begin": {
+    "t": "ساڵی ٨٧٠ کۆڕێک لە قوستەنتینییە سەرە ئەسقەفگەیەکی نیمچە سەربەخۆی پێ دا. ساڵی ٩٢٧ قوستەنتینییە دانی بە سەربەخۆیی و پاتریارکییەکەیدا نا.",
+    "e": [
+     [
+      "w",
+      "granted the Bulgarians an autonomous Bulgarian archbishopric"
+     ],
+     [
+      "w",
+      "the patriarchate of Constantinople recognised the autocephalous status of the Bulgarian Orthodox Church and acknowledged its patriarchal dignity"
+     ],
+     [
+      "w",
+      "in 870 AD, the Fourth Council of Constantinople granted the Bulgarians"
+     ],
+     [
+      "w",
+      "After Bulgaria and the Byzantine Empire signed a peace treaty in 927"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بولگاریا و ڕەوەندی بولگاری لە ئەوروپا، ئەمریکا و ئوسترالیا.",
+    "e": [
+     [
+      "w",
+      "United States, Canada, Australia, European Union, Argentina, Russia, Greece, Turkey"
+     ],
+     [
+      "o",
+      "whose territory consists of the Republic of Bulgaria"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٦ ملیۆن ئەندامی لە بولگاریا هەیە و ملیۆن و نیوێک بۆ دوو ملیۆن لە دەرەوەی وڵات.",
+    "e": [
+     [
+      "w",
+      "with some 6 million members in Bulgaria and between 1.5 and 2 million members in a number of other European countries"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆنترین کڵێسای ئۆرتۆدۆکسی سلاڤییە.",
+     "e": [
+      [
+       "w",
+       "the oldest Slavic Orthodox church"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەردەمی عوسمانیدا سەربەخۆیی لەدەست دا. سوڵتان ساڵی ١٨٧٠ بە فەرمانێک زیندووی کردەوە و ساڵی ١٩٤٥ قوستەنتینییە دووبارە دانی پێدا نا.",
+     "e": [
+      [
+       "w",
+       "by a decree (firman) of the Sultan promulgated on February 28, 1870"
+      ],
+      [
+       "w",
+       "It was recognized as autocephalous in 1945 by the Ecumenical Patriarchate of Constantinople"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لەگەڵ کڵێسا ئۆرتۆدۆکسەکانی تردا یەک بیروباوەڕی هەیە و ڕۆژژمێری نوێی وەرگرتووە.",
+     "e": [
+      [
+       "w",
+       "is an autocephalous Eastern Orthodox church in full communion with the other Eastern Orthodox churches"
+      ],
+      [
+       "c",
+       "the Bulgarian Orthodox Church, the Romanian Orthodox Church, the Cypriot Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Bulgarian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bulgarian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of Bulgaria - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Bulgaria"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "georgian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-antioch",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی جۆرجیا (گورجستان)",
+    "orig": "საქართველოს სამოციქულო ავტოკეფალური მართლმადიდებელი ეკლესია",
+    "en": "Georgian Orthodox Church"
+   },
+   "begin": {
+    "t": "بەپێی نەریت، ئەندراوسی حەواری لە سەدەی یەکەمدا بناغەی دانا. لە سەرەتای سەدەی چوارەمدا نینۆی پیرۆز، کە ژنێک بوو لە کاپادۆکیاوە هات، شانشینەکەی کرد بە مەسیحی.",
+    "e": [
+     [
+      "w",
+      "by Andrew the Apostle in the 1st century AD and by Saint Nino in the 4th century AD, respectively"
+     ],
+     [
+      "o",
+      "is traced to the missionary efforts of St. Nino of Cappadocia beginning in early fourth century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "جۆرجیا.",
+    "e": [
+     [
+      "w",
+      "It is Georgia's dominant religious institution, and a majority of Georgian people are members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پاتریارکی ئەنتاکیا سەربەخۆیی پێ دا. سەرچاوەکان لەسەر ڕێکەوتەکەی ناکۆکن: هەندێک دەڵێن لە سەدەی پێنجەمدا و هەندێک دەڵێن ساڵی ١٠١٠.",
+     "e": [
+      [
+       "w",
+       "Autocephaly was granted by the Patriarchate of Antioch, with sources variously dating it to between 467–491 or to 1010"
+      ]
+     ]
+    },
+    {
+     "t": "ڕووسیا ساڵی ١٨١١ سەربەخۆییەکەی هەڵوەشاندەوە. ساڵی ١٩١٧ گەڕێنرایەوە و ساڵی ١٩٩٠ قوستەنتینییە دانی پێدا نا.",
+     "e": [
+      [
+       "w",
+       "It was abolished by the Russian Orthodox Church in 1811, restored de facto in 1917 and"
+      ],
+      [
+       "w",
+       "de jure in 1943, and formally recognized by the Ecumenical Patriarchate of Constantinople in 1990"
+      ]
+     ]
+    },
+    {
+     "t": "شیۆی سێیەم لە ١١ـی ٥ـی ٢٠٢٦دا بە پاتریارکی هەموو جۆرجیا هەڵبژێردرا.",
+     "e": [
+      [
+       "w",
+       "The church is headed by the patriarch of All Georgia, Shio III, who was elected in 2026"
+      ],
+      [
+       "v",
+       "On 11 May 2026, the Holy Synod of the Georgian Orthodox Church elected the new Catholicos-Patriarch of All Georgia"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە سەرەتای سەدەی حەوتەمدا لە کڵێسای ئەرمەنی جیا بوونەوە، چونکە فێرکاریی خەلقیدۆنیان قبووڵ کرد. تا ئێستا ڕۆژژمێری کۆنیان بەکار دەهێنن.",
+     "e": [
+      [
+       "a",
+       "In 609–610, the Third Council of Dvin was convened"
+      ],
+      [
+       "a",
+       "The Georgian Church disagreed with the Armenian Church, having approved the Christology of Chalcedon"
+      ],
+      [
+       "c",
+       "the Macedonian Orthodox Church, the Georgian Orthodox Church, the Polish Orthodox Church, and the Greek Orthodox Patriarchate of Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Georgian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Georgian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of Georgia - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Georgia"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    },
+    "a": {
+     "title": "Armenian Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Apostolic_Church"
+    },
+    "v": {
+     "title": "Election of the Catholicos-Patriarch of All Georgia, 11 May 2026 (Dicastery for Promoting Christian Unity)",
+     "url": "https://www.christianunity.va/content/unitacristiani/en/news/2026/2026-05-11-election-of-the-catholicos-patriarch-of-all-georgia.html"
+    }
+   }
+  },
+  {
+   "id": "church-of-cyprus",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-antioch",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای قوبرس",
+    "orig": "Ἐκκλησία τῆς Κύπρου",
+    "en": "Church of Cyprus"
+   },
+   "begin": {
+    "t": "بەرنابای حەواری بە یەکەم ئەسقەفی قوبرس دادەنێن. کۆڕی ئەفەسۆس لە ساڵی ٤٣١دا سەربەخۆییەکەی لە ئەنتاکیا پەسەند کرد.",
+    "e": [
+     [
+      "o",
+      "Apostle Barnabas is considered to be the first bishop of Cyprus"
+     ],
+     [
+      "o",
+      "Its autocephaly was established at the Council of Ephesus in 431, overriding the claims of the Patriarch of Antioch"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دوورگەی قوبرس.",
+    "e": [
+     [
+      "o",
+      "whose territory consists of the island of Cyprus in the Mediterranean Sea"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی نەریت، ساڵی ٤٧٨ گۆڕی بەرنابا دۆزرایەوە و دانەیەکی ئینجیلی مەتا لەسەر تەرمەکەی بوو. دوای ئەوە ئیمپراتۆر زینۆ مافی تایبەتی بە سەرە ئەسقەفی قوبرس دا.",
+     "e": [
+      [
+       "o",
+       "In 478, the grave of St. Barnabas was found, with a copy of the Gospel of Matthew on his relics"
+      ],
+      [
+       "o",
+       "granted its Archbishop \"three privileges,\""
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩٦٠ سەرە ئەسقەف ماکاریۆسی سێیەم بوو بە یەکەم سەرۆککۆماری قوبرس.",
+     "e": [
+      [
+       "w",
+       "In 1960, Makarios III was elected president of the newly established Republic of Cyprus"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە و ڕۆژژمێری نوێی وەرگرتووە.",
+     "e": [
+      [
+       "w",
+       "one of the churches within the communion of the Eastern Orthodox Church"
+      ],
+      [
+       "c",
+       "the Bulgarian Orthodox Church, the Romanian Orthodox Church, the Cypriot Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Church of Cyprus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_Cyprus"
+    },
+    "o": {
+     "title": "Church of Cyprus - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Cyprus"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "church-of-greece",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنان",
+    "orig": "Ἐκκλησία τῆς Ἑλλάδος",
+    "en": "Church of Greece"
+   },
+   "begin": {
+    "t": "مەسیحییەت لە ڕێگەی پۆڵسەوە گەیشتە یۆنان. ساڵی ١٨٣٣ پاشا ئۆتۆ سەربەخۆیی کڵێساکەی ڕاگەیاند و ساڵی ١٨٥٠ قوستەنتینییە پەسەندی کرد.",
+    "e": [
+     [
+      "w",
+      "Christianity was first brought to the geographical area corresponding to modern Greece by the Apostle Paul"
+     ],
+     [
+      "w",
+      "On 25 July 1833, King Otto ratified the royal decree entitled \"Declaration on the Independence of the Church of Greece\""
+     ],
+     [
+      "w",
+      "the Patriarchate issued a Tomos in 1850 formally recognizing the autocephaly of the Church of Greece"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یۆنان، جگە لە کرێت و دوورگەکانی دۆدێکانیز کە سەر بە قوستەنتینییەن.",
+    "e": [
+     [
+      "o",
+      "whose territory consists of the whole of Greece except for those parts which belong to the Patriarchate of Constantinople, such as the Dodecanese and Crete"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەرۆکەکەی سەرە ئەسقەفی ئەسینا و هەموو یۆنانە.",
+     "e": [
+      [
+       "w",
+       "The primate of the Church of Greece is the archbishop of Athens and All Greece"
+      ]
+     ]
+    },
+    {
+     "t": "دەستووری یۆنان ئۆرتۆدۆکسی بە ئایینی باڵادەستی وڵات دادەنێت.",
+     "e": [
+      [
+       "w",
+       "According to the Constitution, Greek Orthodoxy is the prevailing religion of Greece"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە. وەرگرتنی ڕۆژژمێری نوێ لە ساڵی ١٩٢٤دا بووە هۆی جیابوونەوەی لایەنگرانی ڕۆژژمێری کۆن.",
+     "e": [
+      [
+       "t",
+       "The reformed church calendar was adopted by the mainstream Eastern Orthodox churches of Greece and Romania in 1924"
+      ],
+      [
+       "t",
+       "At the moment of this adoption, True Orthodoxy began as Old Calendarism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Church of Greece — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_Greece"
+    },
+    "o": {
+     "title": "Church of Greece - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Greece"
+    },
+    "t": {
+     "title": "True Orthodox church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/True_Orthodoxy"
+    }
+   }
+  },
+  {
+   "id": "polish-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی پۆڵەندا",
+    "orig": "Polski Autokefaliczny Kościół Prawosławny",
+    "en": "Polish Orthodox Church"
+   },
+   "begin": {
+    "t": "دوای سەربەخۆبوونی پۆڵەندا، لە ١٣ـی ١١ـی ١٩٢٤ قوستەنتینییە سەربەخۆیی پێ دا. ساڵی ١٩٤٨ کڵێسای ڕووسیاش دانی پێدا نا.",
+    "e": [
+     [
+      "w",
+      "which was finally granted by the Ecumenical Patriarch of Constantinople in his Tomos of 13 November 1924"
+     ],
+     [
+      "w",
+      "and in 1948 by the Russian Orthodox Church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پۆڵەندا، کە زۆربەی خەڵکەکەی کاسۆلیکن.",
+    "e": [
+     [
+      "o",
+      "While the majority of people in Poland are Roman Catholic, Orthodox Christians have resided in the area"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی مەزەندە (٢٠٢١) نزیکەی ٥٠٠ هەزار کەسە، بەڵام لە سەرژمێریی ساڵی ٢٠١١دا تەنیا ١٥٦ هەزار کەس خۆیان بە ئەندام ناساند.",
+    "e": [
+     [
+      "w",
+      "it has approximately 500,000 adherents (2021)"
+     ],
+     [
+      "w",
+      "In the Polish census of 2011, 156,000 citizens declared themselves as members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە یەکگرتنی بریست (١٥٩٦)دا زۆربەی ئۆرتۆدۆکسەکانی ناوچەکە خرانە ژێر دەسەڵاتی پاپا.",
+     "e": [
+      [
+       "o",
+       "Under the Union of Brest in 1596 the vast majority of these Orthodox believers were brought under the spiritual leadership of the Bishop of Rome"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە و ڕۆژژمێری کۆنی یۆلیۆسی دەپارێزێت.",
+     "e": [
+      [
+       "w",
+       "in full communion with the other Eastern Orthodox churches"
+      ],
+      [
+       "c",
+       "the Georgian Orthodox Church, the Polish Orthodox Church, and the Greek Orthodox Patriarchate of Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Polish Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Polish_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of Poland - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Poland"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "albanian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ئەلبانیا",
+    "orig": "Kisha Ortodokse Autoqefale e Shqipërisë",
+    "en": "Albanian Orthodox Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٢٢ لە کۆنگرەیەکدا سەربەخۆیی ڕاگەیاند و ساڵی ١٩٣٧ قوستەنتینییە دانی پێدا نا.",
+    "e": [
+     [
+      "w",
+      "It declared its autocephaly in 1922 through its Congress of 1922, and gained recognition from the Patriarch of Constantinople in 1937"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشە فان نۆلی، کە لە ساڵی ١٩٠٨دا لە ئەمریکاوە دەستی کرد بە بەکارهێنانی وەرگێڕانی ئەلبانیی نوێژەکان.",
+    "e": [
+     [
+      "o",
+      "began using the Albanian translations among Albanian communities both in America and Europe. This was Fr. Theophan (Fan) Noli in 1908"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەلبانیا.",
+    "e": [
+     [
+      "o",
+      "whose territory consists of the Republic of Albania"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٥٠٠ بۆ ٥٥٠ هەزار کەس. هەندێک سەرچاوەی ئۆرتۆدۆکس دەڵێن ٧٠٠ هەزارن.",
+    "e": [
+     [
+      "w",
+      "around 500,000 to 550,000 faithful. The number is claimed to be as high as 700,000 by some Eastern Orthodox sources"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٦٧ ئەلبانیا خۆی وەک دەوڵەتی بێ ئایین ناساند و هەموو پەرستنێک قەدەغە کرا. لە ساڵی ١٩٩١ەوە زیاتر لە ٢٥٠ کڵێسا نۆژەن کراونەتەوە یان بنیات نراونەتەوە.",
+     "e": [
+      [
+       "w",
+       "especially after 1967 when Albania was declared an atheist state, and no public or private expression of religion was allowed"
+      ],
+      [
+       "w",
+       "with more than 250 churches restored or rebuilt"
+      ],
+      [
+       "w",
+       "seen a revival since religious freedom was restored in 1991"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە. ئەوەی جیای دەکاتەوە نوێژکردنە بە زمانی ئەلبانی، چونکە پێشتر نوێژەکان بە یۆنانی بوون.",
+     "e": [
+      [
+       "w",
+       "in full communion with the other Eastern Orthodox churches"
+      ],
+      [
+       "o",
+       "the Orthodox church would use Albanian as its liturgical language"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Albanian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Albanian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of Albania - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_Albania"
+    }
+   }
+  },
+  {
+   "id": "czech-slovak-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "serbian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی چیک و سلۆڤاکیا",
+    "orig": "Pravoslavná církev v českých zemích a na Slovensku",
+    "en": "Orthodox Church of the Czech Lands and Slovakia"
+   },
+   "begin": {
+    "t": "ڕەگی خۆی بۆ کوریلۆس و میسۆدیۆس لە سەدەی نۆیەمدا دەگەڕێنێتەوە. ساڵی ١٩٥١ مۆسکۆ و ساڵی ١٩٩٨ قوستەنتینییە دانیان بە سەربەخۆییەکەیدا نا.",
+    "e": [
+     [
+      "o",
+      "occupies the land of Moravia, where the brothers Ss. Cyril and Methodius began their mission to the Slavs"
+     ],
+     [
+      "w",
+      "Autocephaly recognised in 1951 by the Russian Orthodox Church and in 1998 by the Ecumenical Patriarchate of Constantinople"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کۆماری چیک و سلۆڤاکیا.",
+    "e": [
+     [
+      "o",
+      "territorially covers the countries of the Czech Republic and the Republic of Slovakia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرژمێرییەکانی ساڵی ٢٠٢١دا ٤٩٬١٣٣ کەس لە چیک و ٥٠٬٦٧٧ کەس لە سلۆڤاکیا خۆیان بە ئۆرتۆدۆکس ناساند.",
+    "e": [
+     [
+      "w",
+      "According to the 2021 censuses, 49,133 Czechs in the Czech Republic and 50,677 Slovaks in Slovakia identified as Eastern Orthodox"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەدەی بیستەمدا گۆرازد پاڤلیک، قەشەیەکی کاسۆلیکی پێشوو، لە ڕێگەی کڵێسای سربیاوە بوو بە یەکەم ئەسقەفی ئۆرتۆدۆکسی چیکۆسلۆڤاکیا.",
+     "e": [
+      [
+       "w",
+       "Gorazd Pavlík, the first bishop of the Orthodox Church in Czechoslovakia and an Eastern Orthodox saint"
+      ],
+      [
+       "w",
+       "The Serbian Orthodox Church thus consented to receive him in full communion"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە و نوێژی سلاڤیی کۆنی کوریلۆس و میسۆدیۆس بە میراتی خۆی دەزانێت.",
+     "e": [
+      [
+       "w",
+       "is an autocephalous Eastern Orthodox church that territorially covers"
+      ],
+      [
+       "o",
+       "introducing the liturgical and canonical order of the Orthodox Church, translated into the Church Slavonic language"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Orthodox Church of the Czech Lands and Slovakia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Czech_and_Slovak_Orthodox_Church"
+    },
+    "o": {
+     "title": "Church of the Czech Lands and Slovakia - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Church_of_the_Czech_Lands_and_Slovakia"
+    }
+   }
+  },
+  {
+   "id": "orthodox-church-of-ukraine",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ئۆکرانیا",
+    "orig": "Православна церква України",
+    "en": "Orthodox Church of Ukraine (OCU)"
+   },
+   "begin": {
+    "t": "لە ١٥ـی ١٢ـی ٢٠١٨ کۆڕێکی یەکگرتن لە کیێڤ دایمەزراند. لە ٦ـی ١ـی ٢٠١٩ قوستەنتینییە سەربەخۆیی پێ دا.",
+    "e": [
+     [
+      "o",
+      "took place in the St. Sophia's Cathedral on 15 December 2018"
+     ],
+     [
+      "w",
+      "It was granted autocephaly by the Ecumenical Patriarch of Constantinople on 6 January 2019"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئۆکرانیا.",
+    "e": [
+     [
+      "o",
+      "whose terittory consists of Ukraine"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرەتای ساڵی ٢٠٢١دا ٦٬٩٨١ کڵێسای گەڕەک، ٧٩ دێر و ٤٬٥٧٢ قەشەی هەبوو.",
+    "e": [
+     [
+      "o",
+      "As of 1 January 2021, there were 6981 parishes, 79 monasteries and 4572 priests"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە یەکگرتنی دوو کڵێسای سەربەخۆی پێشوو (پاتریارکگەی کیێڤ و کڵێسای ئۆتۆسەفال) دروست بوو، بۆ جیابوونەوە لە مۆسکۆ.",
+    "e": [
+     [
+      "o",
+      "The council succeeded to unite the Ukrainian Orthodox Church – Kyiv Patriarchate, the Ukrainian Autocephalous Orthodox Church and two bishops"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەموو کڵێسا ئۆرتۆدۆکسەکان دانیان پێدا نەناوە. مۆسکۆ لەبەر ئەمە پەیوەندیی لەگەڵ قوستەنتینییە و یۆنان پچڕاند.",
+     "e": [
+      [
+       "r",
+       "the ROC severed communion with the Ecumenical Patriarchate of Constantinople after the latter recognized the autocephaly"
+      ],
+      [
+       "w",
+       "is a partially recognized Eastern Orthodox church in Ukraine"
+      ],
+      [
+       "w",
+       "the Moscow Patriarchate severed communion with the Church of Greece in retaliation to the latter's recognition of the OCU"
+      ]
+     ]
+    },
+    {
+     "t": "سەرۆکەکەی ئەپیفانیۆسە، مەترانی کیێڤ و هەموو ئۆکرانیا.",
+     "e": [
+      [
+       "w",
+       "elected the Metropolitan of Pereiaslav-Khmelnytskyi and Bila Tserkva, Epiphanius Dumenko, as its primate"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە بیروباوەڕدا هیچ جیاوازییەکی لەگەڵ ئۆرتۆدۆکسەکانی تر نییە. ناکۆکییەکە لەسەر ئەوەیە کێ مافی هەیە سەربەخۆیی بدات و کام کڵێسا ڕەوایە لە ئۆکرانیا.",
+     "e": [
+      [
+       "o",
+       "is an autocephalous member of the Eastern Orthodox Church"
+      ],
+      [
+       "w",
+       "Some of the Eastern Orthodox churches recognize the Orthodox Church of Ukraine as the only canonical successor of the Metropolis of Kyiv"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Orthodox Church of Ukraine — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Orthodox_Church_of_Ukraine"
+    },
+    "r": {
+     "title": "Russian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Orthodox Church of Ukraine - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Orthodox_Church_of_Ukraine"
+    }
+   }
+  },
+  {
+   "id": "ukrainian-orthodox-moscow",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ئۆکرانی (پێشتر سەر بە مۆسکۆ)",
+    "orig": "Українська православна церква",
+    "en": "Ukrainian Orthodox Church (UOC)"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٩٠ وەک لقی ئۆکرانیای کڵێسای ڕووسیا دامەزرا.",
+    "e": [
+     [
+      "w",
+      "was officially formed in 1990"
+     ],
+     [
+      "w",
+      "as the Ukrainian branch of the ROC"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئۆکرانیا.",
+    "e": [
+     [
+      "w",
+      "is an Eastern Orthodox church in Ukraine"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "پێش ساڵی ٢٠١٩ زیاتر لە ١٠ هەزار کڵێسای گەڕەکی هەبوو و بە گەورەترین دەزگای ئایینیی ئۆکرانیا دادەنرا. لە مانگی ٥ـی ٢٠٢٤دا ٨٬٠٩٧ی مابوون.",
+    "e": [
+     [
+      "w",
+      "was believed to be the largest religious body in Ukraine with the greatest number of parish"
+     ],
+     [
+      "w",
+      "churches and communities counting up to half of the total in Ukraine and totaling over 10,000"
+     ],
+     [
+      "w",
+      "In May 2024 of the 8,097 UOC parishes"
+     ],
+     [
+      "w",
+      "The UOC-MP, prior to 2019, was believed to be"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بەشداریی کۆڕی یەکگرتنی ٢٠١٨ی نەکرد. لە ٢٧ـی ٥ـی ٢٠٢٢ لە دژی هێرشی ڕووسیا سەربەخۆیی خۆی لە مۆسکۆ ڕاگەیاند، بەڵام نەیگوت بووە بە کڵێسایەکی «ئۆتۆسەفال»، واتە کڵێسایەکی بە تەواوی جیا.",
+    "e": [
+     [
+      "o",
+      "The rest of the Ukrainian Orthodox Church of the Moscow Patriarchate rejected the unification council"
+     ],
+     [
+      "w",
+      "announced its full independence and autonomy from the Moscow Patriarchate"
+     ],
+     [
+      "w",
+      "Still, the UOC did not declare full autocephaly from the Russian Orthodox Church"
+     ],
+     [
+      "w",
+      "On 27 May 2022, following a church-wide council in Kyiv"
+     ],
+     [
+      "o",
+      "took place in the St. Sophia's Cathedral on 15 December 2018"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ٢٠ـی ٨ـی ٢٠٢٤ پەرلەمانی ئۆکرانیا کڵێسای ڕووسیای بە یاسا قەدەغە کرد. ئەم یاسایە ئەو ڕێکخراوە ئایینییانەیش دەگرێتەوە کە بە ڕووسیاوە بەستراونەتەوە.",
+     "e": [
+      [
+       "w",
+       "On 20 August 2024, the Ukrainian parliament banned the Russian Orthodox Church by adopting the Law of Ukraine"
+      ],
+      [
+       "w",
+       "Outlawing of \"religious organizations to operate under the control of a state that carries out aggression against Ukraine\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی هەمان بیروباوەڕی گشتیی ئۆرتۆدۆکسە. خۆی دەڵێت لە ئایدیۆلۆژیای «جیهانی ڕووسی» دوورە.",
+     "e": [
+      [
+       "w",
+       "\"dissociates itself from the ideology of the Russian world.\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ukrainian Orthodox Church (Moscow Patriarchate) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Church_(Moscow_Patriarchate)"
+    },
+    "o": {
+     "title": "Orthodox Church of Ukraine - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Orthodox_Church_of_Ukraine"
+    }
+   }
+  },
+  {
+   "id": "macedonian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "serbian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی مەکدۆنیا (سەرە ئەسقەفگەی ئۆهرید)",
+    "orig": "Македонска православна црква – Охридска архиепископија",
+    "en": "Macedonian Orthodox Church – Archdiocese of Ohrid"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٥٩ کڵێسای سربیا خۆبەڕێوەبەریی پێ دا. ساڵی ١٩٦٧ تاکلایەنە سەربەخۆیی ڕاگەیاند، بەڵام هیچ کڵێسایەک دانی پێدا نەنا.",
+    "e": [
+     [
+      "w",
+      "In 1959, the Holy Synod of the Serbian Orthodox Church granted autonomy to the Macedonian Orthodox Church"
+     ],
+     [
+      "o",
+      "it had separated from the Church of Serbia in 1967 with a unilateral declaration of autocephaly, which was not recognized by other Orthodox churches"
+     ]
+    ]
+   },
+   "place": {
+    "t": "مەکدۆنیای باکوور و ڕەوەندی مەکدۆنی.",
+    "e": [
+     [
+      "w",
+      "claims ecclesiastical jurisdiction over North Macedonia, and is also represented in the Macedonian diaspora"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ٥ـی ٦ـی ٢٠٢٢ پاتریارکی سربیا دانی بە سەربەخۆیی تەواویدا نا و دابڕانی ٥٥ ساڵە کۆتایی هات.",
+     "e": [
+      [
+       "o",
+       "on 5 June 2022 the Macedonian Orthodox Church was recognized as fully autocephalous by the Serbian patriarch"
+      ],
+      [
+       "w",
+       "had remained unrecognised by all mainstream Eastern Orthodox churches for 55 years"
+      ]
+     ]
+    },
+    {
+     "t": "خۆی بە زیندووکەرەوەی سەرە ئەسقەفگەی کۆنی ئۆهرید دەزانێت.",
+     "e": [
+      [
+       "w",
+       "as the restoration of the historic Archbishopric of Ohrid"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە و ڕۆژژمێری کۆن بەکار دەهێنێت. ناکۆکییەکەی لەسەر بەڕێوەبردن بوو، نەک باوەڕ.",
+     "e": [
+      [
+       "w",
+       "is an autocephalous Eastern Orthodox church in North Macedonia"
+      ],
+      [
+       "c",
+       "the Macedonian Orthodox Church, the Georgian Orthodox Church, the Polish Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Macedonian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Macedonian_Orthodox_Church"
+    },
+    "o": {
+     "title": "Macedonian Orthodox Church - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Macedonian_Orthodox_Church"
+    },
+    "c": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "orthodox-church-in-america",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکس لە ئەمریکا",
+    "en": "Orthodox Church in America (OCA)"
+   },
+   "begin": {
+    "t": "ساڵی ١٧٩٤ هەشت ڕاهیبی ڕووسی لە ئالاسکا دەستیان بە بانگەواز کرد. ساڵی ١٩٧٠ کڵێسای ڕووسیا سەربەخۆیی پێ دا.",
+    "e": [
+     [
+      "w",
+      "The OCA has its origins in a mission established by eight Russian Orthodox monks in Alaska, then part of Russian America, in 1794"
+     ],
+     [
+      "w",
+      "was granted autocephaly by the Russian Orthodox Church in 1970, and renamed the Orthodox Church in America"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا و کەنەدا، لەگەڵ چەند کڵێسایەک لە مەکسیک.",
+    "e": [
+     [
+      "o",
+      "with parishes mainly in the United States and Canada (though with a few parishes also in Mexico"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سەرچاوەکان زۆر جیاوازن: مەزەندەی ساڵی ٢٠٢٠ باسی ٧٤٬٤١٥ ئەندام دەکات، بەڵام کڵێساکە لە ساڵی ٢٠١٥دا باسی ٩٠٠ هەزار کەسی دەکرد.",
+    "e": [
+     [
+      "w",
+      "In 2020, it had an estimated 74,415 members in the United States. In 2015, the OCA claimed 900,000 baptized members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای شۆڕشی ڕووسیا (١٩١٧) ئۆرتۆدۆکسەکانی ئەمریکا بەپێی نەتەوە دابەش بوون. ئەم بەشە لە ساڵی ١٩٢٤ەوە خۆی خۆی بەڕێوە برد.",
+     "e": [
+      [
+       "o",
+       "organized itself into a de facto self-governing Church in 1924"
+      ],
+      [
+       "o",
+       "was severely disrupted by the Russian Revolution of 1917, leading the Russian Orthodox diocese to splinter"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا هەندێک کڵێسا دانیان بە سەربەخۆییەکەیدا ناوە، وەک ڕووسیا، بولگاریا، جۆرجیا، پۆڵەندا، سربیا و چیک و سلۆڤاکیا.",
+     "e": [
+      [
+       "w",
+       "Autocephaly recognized by the Russian, Bulgarian, Georgian, Polish, Serbian, and Czech and Slovak Churches"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی گشتیی ئۆرتۆدۆکسی هەیە و خۆی بە کڵێسای ناوخۆیی هەموو ئۆرتۆدۆکسەکانی ئەمریکا دەناسێنێت، نەک هی یەک نەتەوە.",
+     "e": [
+      [
+       "a",
+       "The Mission of The Orthodox Church in America (OCA), the local autocephalous Orthodox Christian Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Orthodox Church in America — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Orthodox_Church_in_America"
+    },
+    "o": {
+     "title": "Orthodox Church in America - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Orthodox_Church_in_America"
+    },
+    "a": {
+     "title": "History & Archives - Orthodox Church in America",
+     "url": "https://www.oca.org/history-archives"
+    }
+   }
+  },
+  {
+   "id": "old-calendarists",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "church-of-greece",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "لایەنگرانی ڕۆژژمێری کۆن (ئۆرتۆدۆکسە ڕاستەقینەکان)",
+    "orig": "Γνήσιοι Ορθόδοξοι Χριστιανοί",
+    "en": "Old Calendarists (Genuine Orthodox Christians)",
+    "aka": [
+     "پالیۆئیمێرۆلۆگیتێس",
+     "True Orthodox"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٢٤ دەستی پێ کرد، کاتێک کڵێساکانی یۆنان و ڕۆمانیا ڕۆژژمێری نوێیان وەرگرت.",
+    "e": [
+     [
+      "t",
+      "The reformed church calendar was adopted by the mainstream Eastern Orthodox churches of Greece and Romania in 1924"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەرەتا تەنیا خەڵکی ئاسایی و ڕاهیب بوون. ساڵی ١٩٣٥ سێ ئەسقەف هاتنە پاڵیان و کریسۆستۆمۆسی فلۆرینا بوو بە سەرکردەیان.",
+    "e": [
+     [
+      "t",
+      "True Orthodox were only laypeople and monks until 1935, when three bishops of the Church of Greece joined the movement"
+     ],
+     [
+      "w",
+      "became the leader of the Greek Old Calendarist movement"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یۆنان، قوبرس، ڕۆمانیا و بولگاریا. لە سربیاش کۆمەڵەیەکی بچووکی چەند سەد کەسی هەیە کە ساڵی ١٩٩٦ جیا بووەوە.",
+    "e": [
+     [
+      "w",
+      "another name for the True Orthodox movement in Romania, Bulgaria, Greece and Cyprus"
+     ],
+     [
+      "z",
+      "is a denomination that separated from the larger Serbian Orthodox Church in 1996"
+     ],
+     [
+      "z",
+      "As of 2014, the number of followers of the church is estimated to be several hundred"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دەیانگوت گۆڕینی ڕۆژژمێر دژی بڕیارە کۆنەکانی کڵێسایە و هەنگاوێکە بەرەو تێکەڵبوون لەگەڵ کڵێساکانی تر. بۆیە پەیوەندییان لەگەڵ کڵێسا فەرمییەکان پچڕاند.",
+    "e": [
+     [
+      "o",
+      "which is seen as the ultimate cause of the calendar revision"
+     ],
+     [
+      "o",
+      "Citing the 16th-century anathemas against the Gregorian calendar"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە یۆنان لە سەرەتادا ڕەنگە ژمارەیان گەیشتبێتە ملیۆنێک، بەڵام دەوڵەت بە توندی دەیچەوساندنەوە.",
+     "e": [
+      [
+       "w",
+       "\"[o]riginally perhaps a million strong\", they were severely persecuted by the State of Greece"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٩٣٧ خۆیان بوون بە دوو، چونکە ناکۆک بوون لەسەر ئەوەی نوێژ و ڕێوڕەسمی کڵێسا فەرمییەکان بایەخی ئایینیی ماوە یان نا.",
+     "e": [
+      [
+       "w",
+       "The Greek Old Calendarists experienced schism in 1937, due to a disagreement on the validity of the sacraments"
+      ]
+     ]
+    },
+    {
+     "t": "لە ڕۆمانیا بزووتنەوەکە یەکگرتوو مایەوە و کڵێسای سەربەخۆی هەیە. لە بولگاریا کڵێساکەیان ساڵی ١٩٩٣ دامەزرا.",
+     "e": [
+      [
+       "t",
+       "The True Orthodox movement remained united in Romania"
+      ],
+      [
+       "b",
+       "From its creation in 1993 it was led by Metropolitan bishop Photius of Triaditsa"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەموو بیروباوەڕی ئۆرتۆدۆکسییان هەیە، بەڵام ڕۆژژمێری یۆلیۆسی بە بەشێک لە نەریتی پیرۆز دادەنێن و دژی «ئیکیومێنیزم»ن، واتە بزووتنەوەی نزیککردنەوەی کڵێساکان.",
+     "e": [
+      [
+       "b",
+       "which follows the traditional Eastern Orthodox liturgical calendar, the Julian Calendar, and rejects ecumenism"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مەرج نییە هەر کڵێسایەک ڕۆژژمێری کۆن بەکار بهێنێت، سەر بەم بزووتنەوەیە بێت. کڵێسای ڕووسیا ڕۆژژمێری کۆنی هەیە، بەڵام لەگەڵ کڵێساکانی تردا یەکگرتووە.",
+    "e": [
+     [
+      "w",
+      "The Russian Orthodox Church, for instance, is not Old Calendarist, but follows the old (Julian) calendar"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Old Calendarists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Old_Calendarists"
+    },
+    "t": {
+     "title": "True Orthodox church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/True_Orthodoxy"
+    },
+    "o": {
+     "title": "Old Calendarists - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Old_Calendarists"
+    },
+    "b": {
+     "title": "Old Calendar Bulgarian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Calendar_Bulgarian_Orthodox_Church"
+    },
+    "z": {
+     "title": "Serbian True Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Serbian_True_Orthodox_Church"
+    }
+   }
+  },
+  {
+   "id": "catacomb-church",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "بزووتنەوە",
+   "status": "unknown",
+   "names": {
+    "ku": "کڵێسای ژێرزەمینیی ڕووسیا (کاتاکۆمب)",
+    "orig": "Катакомбная церковь",
+    "en": "Catacomb Church (True Orthodox Church in the USSR)",
+    "aka": [
+     "جۆزێفییەکان (Josephites)"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٢٧دا دەستی پێ کرد، کاتێک مەتران سێرگی داوای دڵسۆزیی بۆ حکوومەتی سۆڤیەت کرد و بەشێک لە قەشە و خەڵک ڕەتیان کردەوە.",
+    "e": [
+     [
+      "w",
+      "communities that rejected subordination to the acting patriarchal locum tenens Metropolitan Sergius (Stragorodsky) after 1927"
+     ],
+     [
+      "j",
+      "in which Sergius called for loyalty toward the Soviet government"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "گەورەترین لقیان، جۆزێفییەکان، بە ناوی مەتران جۆزێفی پێترۆگراد ناو نراون.",
+    "e": [
+     [
+      "j",
+      "The name is derived from the name of Metropolitan Joseph (Petrovykh) of Petrograd"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یەکێتیی سۆڤیەت. ناوەندی جۆزێفییەکان لێنینگراد بوو.",
+    "e": [
+     [
+      "j",
+      "Leningrad became the center of the movement"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی مێژوونووسان نزیکەی ٢٬٥٠٠ کڵێسای گەڕەک چوونە پاڵ جۆزێفییەکان.",
+    "e": [
+     [
+      "j",
+      "the number of parishes that joined Josephism reached about 2.5 thousand"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە نایاسایی و نهێنی کاریان دەکرد. لە نەوەدەکانی سەدەی بیستەمەوە هەندێکیان ئاشکرا بوون.",
+     "e": [
+      [
+       "w",
+       "moved to an illegal position from the 1920s onwards"
+      ],
+      [
+       "w",
+       "From the 1990s some (though not all) Catacomb Church groups began to emerge from the \"underground\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە نوێژەکانیاندا ناوی مەتران سێرگییان نەدەهێنا، چونکە پێیان وابوو کڵێسا نابێت ملکەچی دەسەڵاتێکی دژە ئایین بێت.",
+     "e": [
+      [
+       "j",
+       "who refused to mention Patriarch Sergius of Moscow during liturgical services"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مێژوونووس شکارۆڤسکی دەڵێت هەموو کۆمەڵە نهێنییەکان دژی کڵێسای فەرمی نەبوون. ناوەکە هەموو چالاکییەکی ئایینی دەگرێتەوە کە لە دەرەوەی چاودێریی دەوڵەت بووبێت.",
+    "e": [
+     [
+      "w",
+      "This term covers all unofficial and therefore not state-controlled church activities"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Catacomb Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catacomb_Church"
+    },
+    "j": {
+     "title": "Josephite movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Josephite_movement"
+    }
+   }
+  },
+  {
+   "id": "renovationism",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "نوێکەرەوەکان (کڵێسای زیندوو)",
+    "orig": "Обновленчество",
+    "en": "Renovationism (Living Church)"
+   },
+   "begin": {
+    "t": "لە مانگی ٥ـی ١٩٢٢دا بە پشتیوانیی حکوومەتی سۆڤیەت لە کڵێسای ڕووسیا جیا بووەوە.",
+    "e": [
+     [
+      "o",
+      "in May of 1922, the Soviet government proclaimed its own \"Living Church\" as a \"reform\" of the Russian Orthodox Church"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بە مردنی سەرکردەکەیان، ئەلێکساندەر ڤڤێدێنسکی، لە ساڵی ١٩٤٦دا کۆتایی هات.",
+    "e": [
+     [
+      "w",
+      "The movement is considered to have ended with the death of its leader, Alexander Vvedensky, in 1946"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سەرەتا قەشە چاکسازیخوازەکان دەستیان پێ کرد. دەزگا نهێنییەکانی سۆڤیەت پشتیوانییان کردن، بۆ ئەوەی کڵێساکە لاواز بکەن.",
+    "e": [
+     [
+      "w",
+      "which had hoped to split and weaken the Russian Church by instigating schismatic movements within it"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چەند باڵی جیاوازیان هەبوو. «کڵێسای زیندوو»ی کراسنیتسکی داکۆکیی لە مافی قەشە ژندارەکان دەکرد.",
+     "e": [
+      [
+       "w",
+       "The Living Church of Vladimir Krasnitsky lobbied for the interests of married clergy"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "داوای چاکسازیی کڵێسایان دەکرد و لایەنگریی دەسەڵاتی سۆڤیەت بوون. کڵێسای فەرمی ئەوانی بە جیاخواز دادەنا.",
+     "e": [
+      [
+       "w",
+       "a grassroots movement among the Russian Orthodox clergy for the reformation of the Church"
+      ],
+      [
+       "w",
+       "was the schism in the Russian Orthodox Church, sanctioned by the Soviet authorities"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Renovationism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Renovationism"
+    },
+    "o": {
+     "title": "Russian Orthodox Church Outside Russia - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/ROCOR"
+    }
+   }
+  },
+  {
+   "id": "turkish-orthodox-patriarchate",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "پاتریارکگەی سەربەخۆی تورکیی ئۆرتۆدۆکس",
+    "orig": "Bağımsız Türk Ortodoks Patrikhanesi",
+    "en": "Autocephalous Turkish Orthodox Patriarchate"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٢٢ لە کاتی جەنگی یۆنان و تورکیادا لە قەیسەری دامەزرا.",
+    "e": [
+     [
+      "w",
+      "The start of the Patriarchate can be traced to the Greco-Turkish War (1919–1922)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پاڤلۆس کاراحیساریسیس، کە ناوی «پاپا ئەفتیمی یەکەم»ی لە خۆی نا.",
+    "e": [
+     [
+      "w",
+      "It was founded in Kayseri by Pavlos Karahisarithis, who became the patriarch and took the name of Papa Eftim I, in 1922"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە ئەستەمبووڵە.",
+    "e": [
+     [
+      "w",
+      "The church is headquartered in Istanbul"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هیچ کڵێسایەکی ئۆرتۆدۆکس دانی پێدا نانێت. دوای مردنی دامەزرێنەرەکەی لە ساڵی ١٩٦٨دا، ئەندامەکانی تەنیا خێزانەکەی خۆی بوون.",
+     "e": [
+      [
+       "w",
+       "The Patriarchate is unrecognized by other Orthodox Churches and is considered non-canonical"
+      ],
+      [
+       "w",
+       "after his death in 1968 it consisted of his family members only"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جیاوازییەکەی نەتەوەییە، نەک باوەڕ: دەیویست ئۆرتۆدۆکسەکانی ئەنەدۆڵ تورک بن و سەر بە پاتریارکگەی یۆنانی نەبن. ئێستا زیاتر لێدوانی سیاسی دەدات.",
+     "e": [
+      [
+       "w",
+       "In 1922 a pro-Turkish Eastern Orthodox group, the General Congregation of the Anatolian Turkish Orthodox"
+      ],
+      [
+       "w",
+       "only makes political declarations in the Turkish press and does not engage in expected church functions"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Autocephalous Turkish Orthodox Patriarchate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Autocephalous_Turkish_Orthodox_Patriarchate"
+    }
+   }
+  },
+  {
+   "id": "montenegrin-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "serbian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی مۆنتینیگرۆ",
+    "orig": "Црногорска православна црква",
+    "en": "Montenegrin Orthodox Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٩٣ دامەزرا. خۆی بە درێژەی کڵێسایەکی سەربەخۆی کۆنتر دەزانێت کە نەماوە.",
+    "e": [
+     [
+      "w",
+      "Formed in 1993 and registered as a non-governmental organization, Antonije Abramović was appointed as its first metropolitan"
+     ],
+     [
+      "w",
+      "It claims succession to an older autocephalous Montenegrin Church"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ڕاپرسییەکی ساڵی ٢٠٢٠دا نزیکەی ١٠٪ی ئۆرتۆدۆکسەکانی مۆنتینیگرۆ لەگەڵ ئەم کڵێسایە بوون و نزیکەی ٩٠٪ لەگەڵ کڵێسای سربیا.",
+    "e": [
+     [
+      "w",
+      "According to a 2020 poll conducted by CEDEM, approximately 10 percent of Montenegro's Eastern Orthodox Christians"
+     ],
+     [
+      "w",
+      "approximately 90 percent have opted to stay with the Serbian Orthodox Church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "حکوومەتی مۆنتینیگرۆ لە ساڵی ٢٠٠١ەوە وەک ڕێکخراوێکی ئایینی دانی پێدا ناوە، بەڵام کڵێسا ئۆرتۆدۆکسەکانی جیهان نا.",
+     "e": [
+      [
+       "w",
+       "has been recognized as a religious organization by the Government of Montenegro since 2001"
+      ],
+      [
+       "w",
+       "is a canonically unrecognized Eastern Orthodox church"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە بیروباوەڕدا ئۆرتۆدۆکسە. ناکۆکییەکە لەسەر ئەوەیە مۆنتینیگرۆ کڵێسای نیشتمانیی خۆی هەبێت یان سەر بە سربیا بێت.",
+     "e": [
+      [
+       "w",
+       "canonically unrecognized Eastern Orthodox church. Formed in 1993"
+      ],
+      [
+       "z",
+       "exercises exclusive jurisdiction over Orthodox Christians in Serbia, Bosnia and Herzegovina, Montenegro"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Montenegrin Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Montenegrin_Orthodox_Church_(1993)"
+    },
+    "z": {
+     "title": "Serbian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Serbian_Orthodox_Church"
+    }
+   }
+  },
+  {
+   "id": "ukrainian-autocephalous-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "کڵێسای ئۆتۆسەفالی ئۆکرانی و پاتریارکگەی کیێڤ",
+    "orig": "Українська автокефальна православна церква",
+    "en": "Ukrainian Autocephalous Orthodox Church and Kyiv Patriarchate"
+   },
+   "begin": {
+    "t": "کڵێسای ئۆتۆسەفال (سەربەخۆ) ساڵی ١٩٢١ لەگەڵ بزووتنەوەی سەربەخۆیی ئۆکرانیا دەستی پێ کرد. پاتریارکگەی کیێڤیش ساڵی ١٩٩٢ سەربەخۆیی ڕاگەیاند.",
+    "e": [
+     [
+      "w",
+      "It began in 1921 during the dissolution of the Russian Empire as part of the Ukrainian independence movement"
+     ],
+     [
+      "k",
+      "After its unilateral declaration of autocephaly in 1992, the UOC-KP was not recognised by the other Eastern Orthodox churches"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامەزرێنەری پاتریارکگەی کیێڤ فیلاریت دێنیسێنکۆ بوو. کڵێسای ڕووسیا ساڵی ١٩٩٧ دەری کرد.",
+    "e": [
+     [
+      "k",
+      "founded by Filaret (Denysenko)"
+     ],
+     [
+      "k",
+      "excommunicated by the Russian Orthodox Church in 1997"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە مانگی ١٢ـی ٢٠١٨دا هەردووکیان یەکیان گرت و بوون بە کڵێسای ئۆرتۆدۆکسی ئۆکرانیا.",
+    "e": [
+     [
+      "w",
+      "The UAOC came to an end in December 2018 as it united with the UOC-KP into the newly formed Orthodox Church of Ukraine"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ٢٠١٩دا فیلاریت ناکۆک بوو لەگەڵ سەرکردایەتیی کڵێسا نوێیەکە و بەشێک لە پاتریارکگەکەی زیندوو کردەوە.",
+     "e": [
+      [
+       "c",
+       "Parts of the Ukrainian Orthodox Church – Kyiv Patriarchate on 20 June 2019 (see Conflict between Filaret and Epiphanius)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا ئۆرتۆدۆکسی ئاسایی بوون. ئامانجیان ئەوە بوو کڵێسای ئۆکرانیا سەربەخۆ بێت لە مۆسکۆ.",
+     "e": [
+      [
+       "w",
+       "in order to restore the Ukrainian Orthodox Church that existed in the Polish–Lithuanian Commonwealth in 1620–1685 and was annexed by the Moscow Patriarchate"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ukrainian Autocephalous Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ukrainian_Autocephalous_Orthodox_Church"
+    },
+    "k": {
+     "title": "Ukrainian Orthodox Church – Kyiv Patriarchate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Church_–_Kyiv_Patriarchate"
+    },
+    "c": {
+     "title": "Orthodox Church of Ukraine — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Orthodox_Church_of_Ukraine"
+    }
+   }
+  },
+  {
+   "id": "hesychasts",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "eastern-orthodox",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "هێسیخاستەکان (ڕێبازی پالاماس)",
+    "orig": "Ἡσυχασταί",
+    "en": "Hesychasts (Palamites)"
+   },
+   "begin": {
+    "t": "وەک شێوازی نوێژ لانی کەم لە سەدەی پێنجەمەوە هەیە. لە سەدەکانی سێزدەیەم و چواردەیەمدا بڵاو بووەوە.",
+    "e": [
+     [
+      "e",
+      "The earliest descriptions of the hesychastic method of contemplation go back at least to the fifth century"
+     ],
+     [
+      "e",
+      "it was popularized in the 13th and 14th centuries and became identified with Palamism"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "گریگۆریۆس پالاماس (ساڵی ١٣٥٩ مرد) بناغەی تیۆریی بۆ دانا.",
+    "e": [
+     [
+      "e",
+      "Gregory palamas (d. 1359) gave hesychasm its full theological foundation"
+     ]
+    ]
+   },
+   "place": {
+    "t": "چیای ئاتۆس، یۆنان و دواتر هەموو کڵێسا ئۆرتۆدۆکسەکان.",
+    "e": [
+     [
+      "w",
+      "Gregory Palamas, afterwards Archbishop of Thessalonica, was asked by his fellow monks on Mt Athos to defend hesychasm"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەکە لە «هێمنی»یەوە هاتووە. ڕاهیبەکان بە هێمنی و کۆنترۆڵی جەستە، نوێژی کورتی عیسا دووبارە دەکەنەوە.",
+     "e": [
+      [
+       "b",
+       "from ἥσυχος, quiet, also called ὀμφαλόψυχοι"
+      ],
+      [
+       "e",
+       "A method of prayer in the Oriental Church that depended on the control of physical faculties"
+      ],
+      [
+       "e",
+       "and concentration on the jesus prayer to achieve peace of soul and union with God"
+      ]
+     ]
+    },
+    {
+     "t": "ڕاهیبێک بە ناوی بارلام ڕەخنەی لێ گرتن. دوای شەش کۆڕ لە قوستەنتینییە، لە ساڵی ١٣٥١دا بیری پالاماس بوو بە باوەڕی فەرمیی ئۆرتۆدۆکس.",
+     "e": [
+      [
+       "w",
+       "Over the course of eleven years, a total of six synods were held in Constantinople"
+      ],
+      [
+       "w",
+       "in 1351, at a synod under the presidency of Emperor John VI Kantakouzenos,"
+      ],
+      [
+       "w",
+       "Palamas' real Essence-Energies distinction was established as the doctrine of the Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ناخی خوا لە کار و نیعمەتەکانی خوا (کە پێی دەڵێن «وزە») جیا دەکەنەوە. دەڵێن مرۆڤ لە نوێژدا هەست بە نیعمەتی خوا دەکات، بەڵام ناخی خوا نابینێت.",
+     "e": [
+      [
+       "w",
+       "nor did they claim to physically see the essence of God with their eyes"
+      ],
+      [
+       "e",
+       "that was experienced in the mystical realization of the presence of grace in the form of the light"
+      ],
+      [
+       "e",
+       "Palamas made a real distinction between the Being and the energy or outward activity of God"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن ڕاهیب لە نوێژدا دەتوانێت ئەو ڕووناکییە دروستنەکراوە ببینێت، کە لە شاخی تابۆر لە دەوری عیسا دەرکەوت.",
+     "e": [
+      [
+       "w",
+       "the uncreated light, identical to that light which had been manifested to Jesus' disciples at the Transfiguration on Mount Tabor"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بارلام تۆمەتباری دەکردن کە وەک بۆگۆمیلەکانن و باوەڕیان بە زیاتر لە خوایەک هەیە. کڵێسای ئۆرتۆدۆکس ئەم تۆمەتەی ڕەت کردەوە.",
+    "e": [
+     [
+      "w",
+      "Barlaam held the concept to be polytheistic"
+     ],
+     [
+      "w",
+      "He accused hesychasm to be a variant of Bogomilism"
+     ],
+     [
+      "w",
+      "condemned Barlaam, who recanted and almost immediately returned to Calabria"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Hesychast controversy — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hesychast_controversy"
+    },
+    "e": {
+     "title": "Hesychasm — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hesychasm"
+    },
+    "b": {
+     "title": "Encyclopædia Britannica (1911): Hesychasts",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Hesychasts"
+    }
+   }
+  },
+  {
+   "id": "non-possessors",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "بێموڵکەکان (نێستیاژاتێلی)",
+    "orig": "Нестяжатели",
+    "en": "Non-Possessors"
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی شازدەیەمدا لە ڕووسیا.",
+    "e": [
+     [
+      "w",
+      "belonged to a movement in the Russian Orthodox Church in the early 16th century that opposed ecclesiastical land-ownership"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نیلی سۆرا (١٤٣٣ تا ١٥٠٨) و دواتر ڤاسیان و ماکسیمی یۆنانی.",
+    "e": [
+     [
+      "w",
+      "It was led by Nilus of Sora (1433–1508) and later Maximus the Greek (c. 1475–1556) and others"
+     ],
+     [
+      "e",
+      "Vassian Patrikeyev (active from 1505 to 1531 and personally influential from 1511 to 1522)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە کۆڕی ستۆگلاڤ (١٥٥١) شکستیان هێنا.",
+    "e": [
+     [
+      "w",
+      "The non-possessors were finally defeated at the Stoglav Synod in 1551"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دێرەکانی باکووری ڕووسیا.",
+    "e": [
+     [
+      "e",
+      "who patronized the northern Trans-Volgan hermitages"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لایەنی بەرانبەریان جۆزێفی ڤۆلۆکۆلامسک بوو. ئەو دەیگوت دێر پێویستی بە زەوی هەیە بۆ یارمەتیدانی خەڵک. کڵێسا نیل و جۆزێفی هەردووکیانی بە پیرۆز ناساند.",
+     "e": [
+      [
+       "w",
+       "stressed the importance of the monasteries receiving sufficient endowments to fulfil social responsibilities"
+      ],
+      [
+       "w",
+       "Both Nilus and Joseph were canonized"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت زەوی و سامان کڵێسای تێکداوە و ڕاهیب دەبێت بە هەژاری بژی.",
+     "e": [
+      [
+       "w",
+       "they believed that ownership of land and the Church's possession of wealth in general had corrupted the church"
+      ]
+     ]
+    },
+    {
+     "t": "دژی ئەوە بوون کڵێسا «لادەر» و بتپەرستەکان بچەوسێنێتەوە یان بە زۆر باوەڕیان پێ بگۆڕێت.",
+     "e": [
+      [
+       "w",
+       "the Church should not forcibly convert or persecute heretics or pagans"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک توێژەر دەڵێن دابەشکردنەکە سادە کراوەتەوە و ئەمانە گرووپێکی ڕێکخراو نەبوون.",
+    "e": [
+     [
+      "e",
+      "as a group they carried little weight"
+     ],
+     [
+      "e",
+      "\"Non-possessor\" in the literature) is misleading"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Non-possessors — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Non-possessors"
+    },
+    "e": {
+     "title": "Possessors and Non-Possessors — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/possessors-and-non-possessors"
+    }
+   }
+  },
+  {
+   "id": "kollyvades",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "eastern-orthodox",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆلیڤادێس",
+    "orig": "Κολλυβάδες",
+    "en": "Kollyvades"
+   },
+   "begin": {
+    "t": "ساڵی ١٧٥٤ لە دێرەکانی چیای ئاتۆس.",
+    "e": [
+     [
+      "w",
+      "The movement arose in 1754 out of a dispute within the Skete of St. Anne at Mount Athos"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نیۆفیتۆس، ماکاریۆسی کۆرنتس، نیکۆدیمۆس و ئەتاناسیۆس پاریۆس.",
+    "e": [
+     [
+      "w",
+      "The leaders of the movement were Neophytos Kafsokalyvitis (1713–1784), Saint Makarios (Notaras) of Corinth (1731–1805), Saint Nicodemus of the Holy Mountain"
+     ]
+    ]
+   },
+   "place": {
+    "t": "چیای ئاتۆس، یۆنان.",
+    "e": [
+     [
+      "o",
+      "was a movement among some monks of Mount Athos that began in the middle of the eighteenth century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لە «کۆلیڤا»ی گەنمی کوڵاوەوە هاتووە، کە لە یادی مردوواندا بەکار دێت. لە سەرەتادا ناوێکی گاڵتەپێکردن بوو.",
+     "e": [
+      [
+       "w",
+       "The movement derived its name from the Kollyva (boiled wheat) which is used during memorial services"
+      ],
+      [
+       "w",
+       "were epithets which were originally meant sarcastically as bitter insults"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١٧٧٦ ئەتاناسیۆس پاریۆس وەک لادەر مەحکووم کرا، بەڵام ساڵی ١٧٨١ سینۆد تۆمەتەکانی هەڵوەشاندەوە. دواتر هەندێک لە سەرکردەکانیان بە پیرۆز ناسێنران.",
+     "e": [
+      [
+       "o",
+       "In 1776, during this conflict, Fr. Athanasius Parios was condemned as a heretic"
+      ],
+      [
+       "o",
+       "in 1781, found the charges against him absurd and unfounded and lifted his suspension"
+      ],
+      [
+       "o",
+       "St. Nikodemus of the Holy Mountain, St. Makarius (Notaras) of Corinth"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت یادی مردووان دەبێت شەممە بێت، نەک یەکشەممە، چونکە یەکشەممە ڕۆژی هەستانەوەی عیسایە.",
+     "e": [
+      [
+       "o",
+       "They insisted that memorial services should not be performed on Sundays, because that is the day of the Lord's Resurrection"
+      ]
+     ]
+    },
+    {
+     "t": "داوایان دەکرد خەڵک زوو زوو نان و شەرابی پیرۆز وەربگرن، بگەڕێنەوە بۆ نووسینی باوکانی کڵێسا و بەردەوام لە دڵەوە نوێژ بکەن.",
+     "e": [
+      [
+       "w",
+       "strove for a rediscovery of patristic theology and a liturgical life that included frequent communion"
+      ],
+      [
+       "w",
+       "They were also in favor of frequent reception of Holy Communion, and practiced unceasing prayer of the heart"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Kollyvades — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kollyvades"
+    },
+    "o": {
+     "title": "Kollyvades Movement - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Kollyvades_Movement"
+    }
+   }
+  },
+  {
+   "id": "belarusian-autocephalous",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "russian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆتۆسەفالی ئۆرتۆدۆکسی بێلاڕووس",
+    "orig": "Беларуская аўтакефальная праваслаўная царква",
+    "en": "Belarusian Autocephalous Orthodox Church"
+   },
+   "begin": {
+    "t": "لە ٢٣ـی ٧ـی ١٩٢٢دا سەربەخۆیی لە کڵێسای ڕووسیا ڕاگەیاند. ساڵی ١٩٤٢ لەژێر داگیرکاریی ئەڵمانیادا دووبارە دامەزرایەوە.",
+    "e": [
+     [
+      "w",
+      "The church separated from the Russian Orthodox Church on 23 July 1922"
+     ],
+     [
+      "w",
+      "Following the German occupation of Byelorussia, the church was re-established on 30 August 1942"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە بڕووکلینی نیویۆرکە. زیاتر لەناو کۆچبەراندا کار دەکات.",
+    "e": [
+     [
+      "w",
+      "The church is currently based in Brooklyn, New York City and is mainly active within the Belarusian diaspora"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نۆ کڵێسای هەیە، لە ئەمریکا، ئوسترالیا، کەنەدا، بەریتانیا و لە ساڵی ٢٠١٠ەوە یەکێک لە بێلاڕووس.",
+    "e": [
+     [
+      "w",
+      "it has two (previously four) churches in the United States, three in Australia"
+     ],
+     [
+      "w",
+      "It currently has nine (previously eleven) parishes"
+     ],
+     [
+      "w",
+      "one in Canada, one in the United Kingdom and, since 2010, one in Belarus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای گەڕانەوەی سۆڤیەت ئەسقەفەکانی هەڵهاتن. زۆربەیان چوونە ناو کڵێسای ئۆرتۆدۆکسی ڕووسی لە دەرەوەی ڕووسیا و گرووپێکی بچووک ئەم کڵێسایەی پاراست.",
+     "e": [
+      [
+       "o",
+       "fled into the Diaspora, where they joined the Russian Orthodox Church Outside Russia"
+      ],
+      [
+       "o",
+       "a small group of nationalists in Germany opposed the dissolution of the BAOC"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی هەمان باوەڕی ئۆرتۆدۆکسە. جیاوازییەکە لەوەدایە کە کڵێسایەکی نیشتمانیی سەربەخۆیان دەوێت. کڵێسا ئۆرتۆدۆکسەکانی تر دانی پێدا نانێن.",
+     "e": [
+      [
+       "w",
+       "is an independent Eastern Orthodox church, unrecognized by the mainstream Eastern Orthodox communion"
+      ],
+      [
+       "w",
+       "in an attempt to revive a national church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Belarusian Autocephalous Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Belarusian_Autocephalous_Orthodox_Church"
+    },
+    "o": {
+     "title": "Belarusian Autocephalous Orthodox Church - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Belarusian_Autocephalous_Orthodox_Church"
+    }
+   }
+  },
+  {
+   "id": "abkhazian-orthodox",
+   "religion": "christianity",
+   "group": "christianity-eastern-orthodox",
+   "parent": "georgian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئۆرتۆدۆکسی ئەبخازیا",
+    "orig": "Аԥсны Аиашахаҵаратә ауахәама",
+    "en": "Abkhazian Orthodox Church"
+   },
+   "begin": {
+    "t": "لە ١٥ـی ٩ـی ٢٠٠٩دا جیابوونەوەی لە کڵێسای جۆرجیا ڕاگەیاند.",
+    "e": [
+     [
+      "w",
+      "declared on 15 September 2009 that it no longer considered itself part of the Georgian Orthodox Church"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشە ڤیساریۆن ئاپلیا.",
+    "e": [
+     [
+      "w",
+      "Vissarion Aplaa is the Primate of the Abkhazian Orthodox Church since 2009"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەبخازیا، بە ناوەندەکانی سوخومی و پیتسوندا.",
+    "e": [
+     [
+      "w",
+      "It has two eparchies (dioceses) in Pitsunda and Sukhumi"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ٢٠١١ حکوومەتی ئەبخازیا ٣٨ کڵێسا و دێری بۆ هەمیشە پێ سپارد.",
+     "e": [
+      [
+       "w",
+       "On 9 February 2011, the Abkhazian government transferred 38 churches, cathedrals and monasteries perpetually into the care of the Abkhazian Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا ئۆرتۆدۆکسی ئاساییە. خۆی بە درێژەپێدەری کاسۆلیکۆسگەی کۆنی ئەبخازیا دەزانێت.",
+     "e": [
+      [
+       "w",
+       "The Abkhazian Orthodox Church considers itself to be the continuation of the Catholicate of Abkhazia"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەموو پاتریارکگەکان، تەنانەت ڕووسیاش، ئەم ناوچەیە بە بەشێک لە کڵێسای جۆرجیا دەزانن.",
+    "e": [
+     [
+      "w",
+      "is considered as part of Georgian Orthodox Church by every Orthodox patriarchate including Russian"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Abkhazian Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abkhazian_Orthodox_Church"
+    }
+   }
+  }
+ ]
+}

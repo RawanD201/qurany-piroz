@@ -1,0 +1,3059 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "ismailiyya",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "shia",
+   "type": "لقی سەرەکیی شیعە",
+   "status": "living",
+   "names": {
+    "ku": "ئیسماعیلی",
+    "orig": "الإسماعيلية",
+    "en": "Ismaili Shia (Isma‘iliyya)",
+    "aka": [
+     "Ismailism",
+     "Seveners",
+     "السبعية"
+    ]
+   },
+   "begin": {
+    "t": "دوای مردنی ئیمام جەعفەری سادق لە ساڵی ٧٦٥دا، کۆمەڵێک ئیسماعیلی کوڕی و پاشان محەمەدی کوڕی ئیسماعیلیان بە ئیمام دانا.",
+    "e": [
+     [
+      "e-ism",
+      "The Isma?ilis recognized a line of imams in the progeny of Isma?il, son of Imam Ja?far al-Sadiq (d. 765)"
+     ],
+     [
+      "sh198",
+      "فالإمام بعد إسماعيل: محمد بن إسماعيل"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە ئیسماعیلی کوڕی جەعفەری سادقەوە هاتووە.",
+    "e": [
+     [
+      "e-ism",
+      "son of Imam Ja?far al-Sadiq (d. 765), hence their designation as Isma?ili"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە زیاتر لە بیست و پێنج وڵاتی ئاسیا، ڕۆژهەڵاتی ناوەڕاست، ئەفریقا، ئەوروپا و ئەمریکای باکووردا بڵاون.",
+    "e": [
+     [
+      "e-ism",
+      "are scattered in more than twenty-five countries in Asia, the Middle East, Africa, Europe, and North America"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "دووەم گەورەترین کۆمەڵی شیعەن. ویکیپیدیا ژمارەیان بە ١٢ بۆ ١٥ ملیۆن دادەنێت.",
+    "e": [
+     [
+      "e-ism",
+      "represent the second most important Shi?ite community after the Twelver"
+     ],
+     [
+      "w-ism",
+      "12–15 million"
+     ]
+    ]
+   },
+   "split": {
+    "t": "شیعەی دوازدە ئیمامی دوای جەعفەری سادق مووسای کازمی کوڕیان بە ئیمام دانا. ئیسماعیلییەکان ئیسماعیلیان هەڵبژارد.",
+    "e": [
+     [
+      "wa-ism",
+      "وبقاء السواد الأعظم من الشيعة على إمامة ابنه موسى بن جعفر"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە دەوروبەری ساڵانی ٨٧٠دا بزووتنەوەیەکی شۆڕشگێڕیان دژی خەلیفەی عەبباسی ڕێک خست. بە بانگەوازکارەکانیان دەگوترا «داعی».",
+     "e": [
+      [
+       "e-ism",
+       "By the 870s, the Isma?ilis had organized a revolutionary movement against the Abbasid caliph in Baghdad"
+      ],
+      [
+       "e-ism",
+       "The message of the movement was disseminated by a network of da?is or missionaries"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ٩٠٩دا خەلافەتی فاتیمییان لە باکووری ئەفریقا دامەزراند.",
+     "e": [
+      [
+       "e-ism",
+       "culminated in the foundation of the Fatimid caliphate in North Africa in 909"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٠٩٤دا بوون بە نیزاری و موستەعلی. هەردووکیان تا ئەمڕۆ ماون.",
+     "e": [
+      [
+       "e-ism",
+       "The Fatimid Isma?ilis themselves experienced a major schism in 1094"
+      ],
+      [
+       "w-mus",
+       "The Nizari the other living branch of Ismailism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە دەقی پیرۆز و ئەحکامەکان ڕوویەکی دەرەکی (زاهیر) و ڕوویەکی ناوەکی (باتین) هەیە.",
+     "e": [
+      [
+       "e-ism",
+       "based on a distinction between the exoteric (zahir) and esoteric (batin) aspects of the sacred scriptures"
+      ]
+     ]
+    },
+    {
+     "t": "خوا لە سیفەتەکانی دروستکراوان بە دوور دەزانن. دەڵێن ئەقڵ ناتوانێت لە ڕاستیی ئەو تێ بگات.",
+     "e": [
+      [
+       "wa-ism",
+       "لقد نزّه الإسماعيليون المولى تعالى عن صفات الممكنات، وقالوا بأن العقول لا يمكن أن تدرك كنه حقيقته"
+      ]
+     ]
+    },
+    {
+     "t": "پێیان وایە مێژووی ئایین چەند خولێکە. محەمەدیان ﷺ بە دوایەمین پێغەمبەر و باشترینی دروستکراوان دەزانن.",
+     "e": [
+      [
+       "e-ism",
+       "They also developed a cyclical view of religious history and a cosmological doctrine"
+      ],
+      [
+       "wa-ism",
+       "ترى الإسماعيلية أنّ خاتم الرسل هو النبي محمد ويسمونه الناطق، وأنّه أفضل الخلق جميعا"
+      ]
+     ]
+    },
+    {
+     "t": "جگە لە پێنج کۆڵەکەی ئیسلام، دوو کۆڵەکەی تریشیان هەیە. یەکێکیان پاکیی جەستە و ڕۆحە.",
+     "e": [
+      [
+       "w-ism",
+       "Isma'ilis observe an additional two pillars, the first being taharah"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "قازی نوعمان (مردووی ٩٧٤) یاساکەیانی کۆ کردەوە و ڕێکی خست.",
+     "e": [
+      [
+       "e-ism",
+       "Isma?ili law was codified through the efforts of al-Qadi al-Nu?man (d. 974)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "sh198": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص168 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/198"
+    },
+    "w-ism": {
+     "title": "Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Isma%27ilism"
+    },
+    "wa-ism": {
+     "title": "الإسماعيلية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الإسماعيلية"
+    },
+    "w-mus": {
+     "title": "Musta‘li Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musta%27li_Ismailism"
+    }
+   }
+  },
+  {
+   "id": "batiniyya",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "ناوێکی گشتی",
+   "status": "unknown",
+   "names": {
+    "ku": "باتینییە",
+    "orig": "الباطنية",
+    "en": "Batiniyya",
+    "aka": [
+     "التعليمية",
+     "الملاحدة"
+    ]
+   },
+   "begin": {
+    "t": "ناوێکە بۆ ئەو کۆمەڵانەی جیاوازی لەنێوان واتای دەرەکی و واتای ناوەکیی دەقدا دەکەن. بە زۆری بۆ ئیسماعیلییەکان بەکار هاتووە.",
+    "e": [
+     [
+      "w-batin",
+      "refers to groups that distinguish between an outer, exoteric"
+     ],
+     [
+      "w-batin",
+      "Batiniyya is a common epithet used to designate Isma'ili Islam"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت لە عێراق بە باتینی و قەرمەتی، لە خوراسانیش بە تەعلیمی و مولحید (بێباوەڕ) ناویان دەبردن. خۆیان ناوی ئیسماعیلییان هەڵدەبژارد.",
+     "e": [
+      [
+       "sh223",
+       "فبالعراق يسمون: الباطنية، والقرامطة، والمزدكية. وبخراسان: التعليمية، والملحدة"
+      ],
+      [
+       "sh223",
+       "وهم يقولون نحن الإسماعيلية لأنا تميزنا عن فرق الشيعة بهذا الاسم"
+      ]
+     ]
+    },
+    {
+     "t": "زانایانی سوننە، وەک غەزالی، ئەم ناوەیان بۆ ڕەخنەگرتن بەکار هێناوە.",
+     "e": [
+      [
+       "w-batin",
+       "Al-Ghazali, a medieval Sunni theologian, used the term batiniyya pejoratively for the adherents of Isma'ilism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەهرستانی هۆی ناوەکە دەگێڕێتەوە بۆ وتەیەکیان: هەموو ڕووکارێک ناوەڕۆکێکی هەیە و هەموو دەقێک تەئویلێکی (لێکدانەوەیەکی ناوەکی) هەیە.",
+     "e": [
+      [
+       "sh223",
+       "وإنما لزمهم هذا اللقب لحكمهم بأن لكل ظاهر باطنا، ولكل تنزيل تأويلا"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "فیرقەیەکی سەربەخۆ نییە. ناوێکە کە زۆر جار نەیارەکان لە کۆمەڵی جیاوازیان ناوە.",
+    "e": [
+     [
+      "w-batin",
+      "Sunni writers have used the term batiniyya polemically"
+     ]
+    ]
+   },
+   "sources": {
+    "w-batin": {
+     "title": "Batiniyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Batiniyya"
+    },
+    "sh223": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص192 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/223"
+    }
+   }
+  },
+  {
+   "id": "sabiyya",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "فیرقەی کۆن",
+   "status": "extinct",
+   "names": {
+    "ku": "ئیسماعیلییەی واقیفە (حەوت ئیمامی)",
+    "orig": "الإسماعيلية الواقفة (السبعية)",
+    "en": "Seveners (al-Isma‘iliyya al-Waqifa)",
+    "aka": [
+     "الإسماعيلية الخالصة",
+     "السبعية"
+    ]
+   },
+   "begin": {
+    "t": "دوای مردنی جەعفەری سادق لە ساڵی ٧٦٥دا جیا بوونەوە.",
+    "e": [
+     [
+      "w-sev",
+      "They broke off from the more numerous Twelvers after the death of Jafar al-Sadiq in 765 AD"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەوبەختی بە ناوی «ئیسماعیلییەی خالیسە»وە ناویان دەبات.",
+     "e": [
+      [
+       "naw",
+       "وهذه الفرقة هي الإسماعيلية الخالصة"
+      ]
+     ]
+    },
+    {
+     "t": "ناوی «حەوت ئیمامی» لەوەوە هاتووە کە ئیسماعیلیان بە حەوتەم و دوایەمین ئیمام دادەنا.",
+     "e": [
+      [
+       "w-sev",
+       "because they believed that Isma'il ibn Ja'far was the seventh and last Imam"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ئیسماعیل نەمردووە و باوکی لە ترسی کوژرانی شاردوویەتییەوە. چاوەڕێی گەڕانەوەی بوون.",
+     "e": [
+      [
+       "wa-ism",
+       "لم يمت، بل غاب عن النّاس بعد أن أخفاه أبوه مخافة أن يُقتل"
+      ],
+      [
+       "ash",
+       "وقالوا: لا يموت حتى يملك"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-sev": {
+     "title": "Sevener — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Seveners"
+    },
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "wa-ism": {
+     "title": "الإسماعيلية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الإسماعيلية"
+    },
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    }
+   }
+  },
+  {
+   "id": "mubarakiyya",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "فیرقەی کۆن",
+   "status": "extinct",
+   "names": {
+    "ku": "موبارەکییە",
+    "orig": "المباركية",
+    "en": "Mubarakiyya"
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی هەشتەمی زایینیدا، دوای مردنی جەعفەری سادق (٧٦٥)، دەرکەوتن.",
+    "e": [
+     [
+      "naw",
+      "وأصحاب هذا القول يسمون المباركية"
+     ],
+     [
+      "e-ism",
+      "son of Imam Ja?far al-Sadiq (d. 765)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "موبارەک، کە مەولا (خزمەتکاری ئازادکراو)ی ئیسماعیلی کوڕی جەعفەر بوو.",
+    "e": [
+     [
+      "naw",
+      "يسمون المباركية برئيس لهم كان يسمى المبارك مولى إسماعيل بن جعفر"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی نەوبەختی، قەرمەتییەکان لەناو ئەمانەوە جیا بوونەوە.",
+     "e": [
+      [
+       "naw",
+       "وتشعبت منهم فرقة من المباركية ممن قال بهذه المقالة تسمى القرامطة"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دانیان بەوەدا نا کە ئیسماعیل لە ژیانی باوکیدا مردووە. بۆیە ئیمامەتیان بۆ محەمەدی کوڕی دانا.",
+     "e": [
+      [
+       "sh198",
+       "فالإمام بعد إسماعيل: محمد بن إسماعيل؛ وهؤلاء يقال لهم المباركية"
+      ],
+      [
+       "ash",
+       "فلما مات إسماعيل في حياة أبيه صارت في ابنه محمد بن إسماعيل وهذا الصنف يدعون المباركية"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "sh198": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص168 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/198"
+    },
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    }
+   }
+  },
+  {
+   "id": "qarmatians",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "بزووتنەوەی ئایینی و سیاسی",
+   "status": "extinct",
+   "names": {
+    "ku": "قەرمەتییەکان",
+    "orig": "القرامطة",
+    "en": "Qarmatians (Qaramita)",
+    "aka": [
+     "Carmathians",
+     "قەرامیتە"
+    ]
+   },
+   "begin": {
+    "t": "لە دەوروبەری ساڵی ٨٧٣دا لە لادێکانی کووفە دەستیان پێ کرد. لە ساڵی ٨٩٩دا لە سەرکردایەتیی ئیسماعیلی جیا بوونەوە.",
+    "e": [
+     [
+      "e-qar",
+      "who was converted to the Ismāʿīlī cause by the dāʿī Ahwazi, began around 873"
+     ],
+     [
+      "e-ism",
+      "The early Isma?ili movement had been rent by a schism in 899"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "حەمدانی قەرمەت لە عێراق. دەوڵەتەکەیان لە بەحرەین ئەبو سەعیدی جەننابی دایمەزراند.",
+    "e": [
+     [
+      "e-qar",
+      "the followers of Ḥamdān al-Qarmaṭ, an Ismāʿīlī dāʿī (missionary) in the rural district of Kufa"
+     ],
+     [
+      "e-qar",
+      "Abū Saʿid al-Jannābī, the founder of the Qarmaṭī state in Bahrein"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دەوڵەتەکەیان لە ساڵی ١٠٧٧دا ڕووخا.",
+    "e": [
+     [
+      "e-ism",
+      "The Qarmati state collapsed in 1077"
+     ]
+    ]
+   },
+   "place": {
+    "t": "عێراق، سووریا، ئێران و بەتایبەتی بەحرەینی کۆن (ڕۆژهەڵاتی نیمچەدوورگەی عەرەبی).",
+    "e": [
+     [
+      "e-ism",
+      "founded a powerful state in Bahrayn, eastern Arabia"
+     ],
+     [
+      "e-qar",
+      "The daʿwah in Syria-Mesopotamia and western Persia refused to recognize the Fatimid claims"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نەوبەختی لە سەردەمی خۆیدا بە نزیکەی سەد هەزار کەسیان دادەنێت.",
+    "e": [
+     [
+      "naw",
+      "ولعلهم أن يكونوا زهاء مائة ألف"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئیمامەتی فاتیمییەکانیان قبووڵ نەکرد. چاوەڕێی گەڕانەوەی محەمەدی کوڕی ئیسماعیل بوون وەک مەهدی.",
+    "e": [
+     [
+      "e-ism",
+      "retained an earlier belief in the Mahdiship of the seventh Isma?ili imam, Muhammad ibn Isma?il"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ٩٣٠دا لە وەرزی حەجدا هێرشیان کردە سەر مەککە، خەڵکیان کوشت و بەردە ڕەشەکەی کەعبەیان برد. لە ساڵی ٩٥١دا بەرانبەر پارەیەکی زۆر گێڕایانەوە.",
+     "e": [
+      [
+       "e-qar",
+       "In 930 he attacked the holy city of Mecca during the pilgrimage season, committed slaughter, and carried away the Black Stone"
+      ],
+      [
+       "e-qar",
+       "in 951 they returned the Black Stone for a high sum paid by the Abbasids"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو محەمەدی کوڕی ئیسماعیل دەگەڕێتەوە، شەریعەت هەڵدەوەشێنێتەوە و ڕاستیی ناوەکیی ئایین ئاشکرا دەکات.",
+     "e": [
+      [
+       "e-qar",
+       "The basic tenet of Qarmaṭī doctrine was the appearance of Muḥammad ibn Ismāʿīl as the seventh nāṭiq"
+      ],
+      [
+       "e-qar",
+       "who would abrogate the sharīʿah (Muslim canon law) and promulgate the bāṭin (inner truth of religion)"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێوڕەسم و یاسای ئیسلامییان لابردبوو. بەپێی توێژینەوەی نوێ، ئەو تۆمەتە ڕاست نییە کە ژن و ماڵیان لای هەمووان هاوبەش بووبێت.",
+     "e": [
+      [
+       "e-qar",
+       "The reports of historians that the Qarāmiṭah dispensed with Islamic ritual and law are therefore correct"
+      ],
+      [
+       "e-qar",
+       "The general accusation against them that they practiced communism of goods and women is false"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی گێڕانەوەکان لەبارەیانەوە لە نووسەرانی نەیارەوەن، کە بە کۆمەڵێکی لادەریان دەزانین.",
+    "e": [
+     [
+      "e-qar",
+      "Sunnī Muslim authors considered them a heretic group"
+     ]
+    ]
+   },
+   "sources": {
+    "e-qar": {
+     "title": "Qarāmiṭah — Encyclopedia of Religion (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/qaramitah"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    }
+   }
+  },
+  {
+   "id": "fatimid-ismailism",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "ئیسماعیلیی فاتیمی",
+   "status": "extinct",
+   "names": {
+    "ku": "ئیسماعیلیی فاتیمی",
+    "orig": "الإسماعيلية الفاطمية",
+    "en": "Fatimid Ismailism",
+    "aka": [
+     "Fatimid Caliphate"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٩٠٩دا بە دامەزراندنی خەلافەتی فاتیمی دەستی پێ کرد.",
+    "e": [
+     [
+      "e-ism",
+      "culminated in the foundation of the Fatimid caliphate in North Africa in 909"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەبدوڵڵای مەهدی (مردووی ٩٣٤)، یەکەم خەلیفەی فاتیمی.",
+    "e": [
+     [
+      "e-ism",
+      "Abdallah al-Mahdi (d. 934) and his successors in the Isma?ili imamate ruled as Fatimid caliphs"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ساڵی ١٠٩٤دا بوون بە نیزاری و موستەعلی. دەوڵەتەکە لە ساڵی ١١٧١دا بە دەستی سەلاحەددینی ئەییووبی کۆتایی هات.",
+    "e": [
+     [
+      "e-ism",
+      "were split into rival Nizari and Musta?li factions"
+     ],
+     [
+      "e-ism",
+      "themselves experienced a major schism in 1094"
+     ],
+     [
+      "e-ism",
+      "dynasty was uprooted in 1171 by Saladin"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باکووری ئەفریقا، میسر، فەلەستین و سووریا.",
+    "e": [
+     [
+      "e-ism",
+      "grew into an empire stretching from North Africa to Egypt, Palestine, and Syria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەم سەردەمە بە «سەردەمی زێڕین»ی ئیسماعیلی دادەنرێت.",
+     "e": [
+      [
+       "e-ism",
+       "The Fatimid period was the \"golden age\" of Isma?ilism"
+      ]
+     ]
+    },
+    {
+     "t": "شاری قاهیرەیان لە ساڵی ٩٦٩دا دامەزراند.",
+     "e": [
+      [
+       "e-ism",
+       "itself founded in 969 by the Fatimids"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان بە نەوەی فاتیمە و عەلی دەزانی. سەرچاوە نەیارەکانی سوننە تەنیا بە «عوبەیدی» ناویان دەبردن.",
+     "e": [
+      [
+       "w-fat",
+       "The dynasty legitimised its claim through descent from Muhammad by way of his daughter and her husband Ali"
+      ],
+      [
+       "w-fat",
+       "many hostile Sunni sources only refer to them as the Ubaydids"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خەلیفە لە هەمان کاتدا ئیمامی زیندووی ئیسماعیلییەکانیش بوو.",
+     "e": [
+      [
+       "e-ism",
+       "Abdallah al-Mahdi (d. 934) and his successors in the Isma?ili imamate ruled as Fatimid caliphs"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "یاسای ئیسماعیلی بە دەستی قازی نوعمان (مردووی ٩٧٤) داڕێژرا.",
+     "e": [
+      [
+       "e-ism",
+       "Isma?ili law was codified through the efforts of al-Qadi al-Nu?man (d. 974)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "w-fat": {
+     "title": "Fatimid Caliphate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fatimid_Caliphate"
+    }
+   }
+  },
+  {
+   "id": "nizari",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "گەورەترین لقی ئیسماعیلی",
+   "status": "living",
+   "names": {
+    "ku": "نیزاری",
+    "orig": "النزارية",
+    "en": "Nizari Isma‘ilis",
+    "aka": [
+     "Aga Khanis",
+     "ئاغاخانی"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٠٩٤دا، دوای مردنی خەلیفە موستەنسیر، لە موستەعلی جیا بوونەوە.",
+    "e": [
+     [
+      "e-niz",
+      "death of Imam al-Mustansir Billah in 1094, one group of Isma?ilis continued to give allegiance to the previously designated imam, al-Nizar"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکە لە نیزاری کوڕی موستەنسیرەوە هاتووە. حەسەنی سەباح (مردووی ١١٢٤) لە ئێران ڕێکی خستن.",
+    "e": [
+     [
+      "e-niz",
+      "the previously designated imam, al-Nizar (hence their name)"
+     ],
+     [
+      "e-ism",
+      "who were then under the leadership of Hasan Sabbah (d. 1124)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە نزیکەی سی وڵاتی پێنج کیشوەردا هەن. ئێران، سووریا، ئاسیای ناوەڕاست و نیمچەکیشوەری هیندستان ناوچە کۆنەکانیانن.",
+    "e": [
+     [
+      "e-niz",
+      "in all five continents and some thirty countries"
+     ],
+     [
+      "e-niz",
+      "community traditions in Iran, Syria, Central Asia, and the Indian subcontinent"
+     ]
+    ]
+   },
+   "split": {
+    "t": "نیزار جێنشینی دیاریکراو بوو، بەڵام وەزیر ئەفزەل موستەعلیی برای لەسەر تەختی خەلافەت دانا.",
+    "e": [
+     [
+      "e-ism",
+      "who was installed to the Fatimid throne through the machinations of the Fatimid wazir al-Afdal"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە قەڵای ئەلەمووتەوە، کە لە ساڵی ١٠٩٠دا گیرا، دەوڵەتێکیان لە ئێران و سووریا هەبوو. مەغۆلەکان لە ساڵی ١٢٥٦دا لەناویان برد.",
+     "e": [
+      [
+       "e-ism",
+       "Hasan Sabbah's seizure of the mountain fortress of Alamut, in northern Iran, in 1090"
+      ],
+      [
+       "e-ism",
+       "until their state in Iran was destroyed by the all-conquering Mongols in 1256"
+      ]
+     ]
+    },
+    {
+     "t": "دوای ئەوە لەژێر پەردەی سۆفیگەریدا خۆیان پاراست.",
+     "e": [
+      [
+       "e-ism",
+       "also adopting Sufi guises to safeguard themselves against persecution"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی نۆزدەیەمدا ئیمامەکەیان لە ئێرانەوە چوو بۆ هیندستان، پاشان بۆ ئەوروپا.",
+     "e": [
+      [
+       "e-niz",
+       "In the nineteenth century, the Nizari Isma?ili imamat moved from Iran to India and then to Europe"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە ئیمامێکی زیندوو و ئامادە هەیە کە ئیمامی پێشوو دیاریی دەکات.",
+     "e": [
+      [
+       "e-niz",
+       "on the basis of the principle of designation (nass) by the imam of the time"
+      ]
+     ]
+    },
+    {
+     "t": "جەخت لە «تەعلیم» دەکەنەوە، واتە فێربوون لە ئیمامەوە.",
+     "e": [
+      [
+       "e-ass",
+       "laid particular emphasis on the principle of taʿlīm, authoritative teaching"
+      ]
+     ]
+    },
+    {
+     "t": "پەرستنی بەکۆمەڵیان لە «جەماعەتخانە»دا دەکەن.",
+     "e": [
+      [
+       "e-niz",
+       "Spiritual and devotional life is maintained in the Jamaatkhana"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژێکی تایبەتیان هەیە کە ناوی «دوعا»یە.",
+     "e": [
+      [
+       "w-ism",
+       "The Nizari Ismaili Muslims are strongly encouraged to pray what is known as the Du'a"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-niz": {
+     "title": "Nizari — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nizari"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "e-ass": {
+     "title": "Assassins — Encyclopedia of Religion (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/assassins"
+    },
+    "w-ism": {
+     "title": "Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Isma%27ilism"
+    }
+   }
+  },
+  {
+   "id": "qasim-shahi",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "nizari",
+   "type": "لقی نیزاری",
+   "status": "living",
+   "names": {
+    "ku": "نیزاریی قاسمشاهی (ئاغاخانی)",
+    "orig": "النزارية القاسمية (الآغاخانية)",
+    "en": "Qasim-Shahi Nizaris (followers of the Aga Khan)",
+    "aka": [
+     "Aga Khani Isma‘ilis",
+     "القاسمية"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی چواردەیەمدا، دوای مردنی ئیمام شەمسەددین محەمەد (نزیکەی ١٣١٠)، جیا بوونەوە.",
+    "e": [
+     [
+      "w-ism",
+      "follow the elder son of Shams al-Din (Nizari) Muḥammad d. 1310"
+     ],
+     [
+      "wf-niz",
+      "انشقاق مومن شاهی – قاسم شاهی بین اسماعیله ایجاد شد"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە قاسم شای کوڕی شەمسەددینەوە هاتووە.",
+    "e": [
+     [
+      "w-niz",
+      "Qasim-Shahi Nizari) who consider his younger son Qasim Shah to be the next Imam"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "زۆربەی نیزارییەکانی ئەمڕۆ لەمانن.",
+    "e": [
+     [
+      "w-ism",
+      "the majority of whom are Qasimi Nizari recognising Aga Khan V as the 50th hereditary Imam"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەدەی پازدەیەمەوە ئیمامەکانیان لە ئەنجودانی ناوەڕاستی ئێران دەرکەوتن و بانگەوازەکەیان زیندوو کردەوە.",
+     "e": [
+      [
+       "e-ism",
+       "from the middle of the fifteenth century, the Nizari imams emerged at Anjudan, in central Iran"
+      ]
+     ]
+    },
+    {
+     "t": "ناسناوی ئیمامەکەیان ئاغا خانە. ئاغا خانی چوارەم، کەریم، لە ساڵی ٢٠٢٥دا مرد و ڕەحیمی کوڕی بوو بە ئیمامی پەنجایەم.",
+     "e": [
+      [
+       "w-niz",
+       "who was Imām until his death in 2025"
+      ],
+      [
+       "w-niz",
+       "The current Imām as of 4 February 2025 is Karim's son, Aga Khan V (Rahim al-Hussaini)"
+      ],
+      [
+       "w-ism",
+       "today accept Prince Rahim Aga Khan V as their 50th Imām"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیمام بە «ئیمامی زەمان» دەزانن. دەبێت هاوسەنگی لەنێوان ژیانی ڕۆحی و ژیانی دنیادا بپارێزرێت.",
+     "e": [
+      [
+       "w-niz",
+       "accept the Aga Khan as their Imām-i-Zaman"
+      ],
+      [
+       "w-niz",
+       "maintaining a balance between the spiritual well-being of the individual and the quality of his life"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-ism": {
+     "title": "Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Isma%27ilism"
+    },
+    "wf-niz": {
+     "title": "نزاریان — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/نزاریه"
+    },
+    "w-niz": {
+     "title": "Nizari Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nizari_Isma%27ilism"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    }
+   }
+  },
+  {
+   "id": "muhammad-shahi",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "nizari",
+   "type": "لقی نیزاری",
+   "status": "living",
+   "names": {
+    "ku": "نیزاریی موئمینی (محەمەدشاهی)",
+    "orig": "النزارية المؤمنية",
+    "en": "Mu’mini (Muhammad-Shahi) Nizaris",
+    "aka": [
+     "المؤمنية",
+     "مومن‌شاهی"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی چواردەیەمدا، دوای مردنی ئیمام شەمسەددین محەمەد (نزیکەی ١٣١٠)، جیا بوونەوە.",
+    "e": [
+     [
+      "w-ism",
+      "follow the elder son of Shams al-Din (Nizari) Muḥammad d. 1310"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە موئمین شا و محەمەد شای کوڕییەوە هاتووە.",
+    "e": [
+     [
+      "w-niz",
+      "who considered his elder son Ala al-Din Mu'min Shah to be the next Imam followed by his son Muhammad Shah"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سووریا.",
+    "e": [
+     [
+      "w-ism",
+      "while smaller communities of Mumini Nizari continue to exist in Syria"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "چەند هەزار کەسێک ماون. وتارێکی تری ویکیپیدیا بە ١٥ هەزار کەسیان دادەنێت.",
+    "e": [
+     [
+      "w-niz",
+      "The Mu'mini line has diminished today to a few thousand followers in Syria"
+     ],
+     [
+      "w-ism",
+      "There are 15,000 followers of this line of Nizari Ima"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوایەمین ئیمامی ناسراویان، ئیمامی چلەم، لە ساڵی ١٧٩٦دا دیار نەما.",
+     "e": [
+      [
+       "w-niz",
+       "Amir Muhammad al-Baqir ibn Haydar al-Mutahhar disappeared in 1796"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٨٧دا زۆربەیان چوونە پاڵ ئاغا خانی سێیەم.",
+     "e": [
+      [
+       "w-ism",
+       "In 1887 the bulk of this group joined the Qasim-Shahi Nizaris led by Aga Khan III"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیمامەتیان بە مافی کوڕە گەورەکەی شەمسەددین دەزانی، نەک قاسم شا.",
+     "e": [
+      [
+       "wf-niz",
+       "عده‌ای طرفدار امامت برادرش مومن شاه شدند و گروه بیشتری امامت فرزند محمد، قاسم شاه را پذیرفتند"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکان لەسەر کۆتاییەکەیان جیاوازن. ویکیشیعەی فارسی دەڵێت دوایەمین ئیمامیان نزیکەی ساڵی ٩٥٠ی کۆچی مرد.",
+    "e": [
+     [
+      "wf-niz",
+      "طرفداران مومن شاه، تا سال ۹۵۰ به حیات خود ادامه دادند و امام آخرشان، طاهر شاه بود"
+     ]
+    ]
+   },
+   "sources": {
+    "w-ism": {
+     "title": "Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Isma%27ilism"
+    },
+    "w-niz": {
+     "title": "Nizari Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nizari_Isma%27ilism"
+    },
+    "wf-niz": {
+     "title": "نزاریان — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/نزاریه"
+    }
+   }
+  },
+  {
+   "id": "assassins",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "nizari",
+   "type": "ناوێکی سووکایەتیئامێز",
+   "status": "extinct",
+   "names": {
+    "ku": "«حەشاشین» (ناوی نیزارییەکانی ئەلەمووت)",
+    "orig": "الحشاشون",
+    "en": "“Assassins” (a label for the Nizaris of Alamut)",
+    "aka": [
+     "Hashshashin",
+     "Order of Assassins"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی لە سەدەی دوازدەیەمەوە، نەیارانی ئیسماعیلییەکانی سووریا ئەم ناوەیان بۆ ئەوان بەکار هێنا.",
+    "e": [
+     [
+      "e-ass",
+      "from about the twelfth century onward, the name was used by those hostile to the movement"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەو کۆمەڵەیەی ناوەکەی لێ نراوە نیزارییەکانی ئەلەمووتن، کە حەسەنی سەباح سەرکردەیان بوو.",
+    "e": [
+     [
+      "e-ass",
+      "This fortress, captured by the famous Ismāʿīlī leader Ḥasan-i Ṣabbāḥ in 1090"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دەوڵەتی ئەلەمووت لە ساڵی ١٢٥٦دا بە دەستی مەغۆلەکان لەناو چوو.",
+    "e": [
+     [
+      "e-ism",
+      "until their state in Iran was destroyed by the all-conquering Mongols in 1256"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی عەرەبیی «حەشیشی»یەوە هاتووە و ناوێکی سووکایەتیئامێزە. وشەی ئینگلیزیی assassin، واتە بکوژی نهێنی، لەوەوە هاتووە.",
+     "e": [
+      [
+       "e-ass",
+       "The disparaging term assassins, originating in the Arabic ḥashīshīyah"
+      ],
+      [
+       "w-ass",
+       "The English word assassin is derived from the Arabic word hashshashin"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک لە فیداییەکانیان نەیارە سیاسی و سەربازییەکانیان دەکوشت.",
+     "e": [
+      [
+       "wf-niz",
+       "در دوره سلجوقیان، تعداد زیادی از مخالفان سیاسی و نظامی"
+      ],
+      [
+       "w-ass",
+       "they conducted several high-profile assassinations throughout the Levant during the Crusades"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چیرۆکی حەشیش و «پیرەمێردی چیا» و بەهەشتی ساختە ئەفسانەیە. توێژینەوەی نوێ ڕەتی کردووەتەوە.",
+     "e": [
+      [
+       "e-ass",
+       "incited them to murder through the use of drugs and the creation of an illusory sense of paradise"
+      ],
+      [
+       "e-ass",
+       "became general, until disproved by modern research"
+      ],
+      [
+       "e-niz",
+       "modern scholarship has shown these stories to be largely fabrications"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نەیارەکانیان ئەفسانەکەیان داهێنا و مارکۆ پۆلۆ ڕازاندییەوە. لێرەدا تەنیا بۆ ڕوونکردنەوەی ناوەکە هاتووە.",
+    "e": [
+     [
+      "e-niz",
+      "which was developed by their enemies and embellished by Marco Polo"
+     ]
+    ]
+   },
+   "sources": {
+    "e-ass": {
+     "title": "Assassins — Encyclopedia of Religion (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/assassins"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "w-ass": {
+     "title": "Order of Assassins — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Order_of_Assassins"
+    },
+    "wf-niz": {
+     "title": "نزاریان — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/نزاریه"
+    },
+    "e-niz": {
+     "title": "Nizari — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nizari"
+    }
+   }
+  },
+  {
+   "id": "mustali",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "لقی ئیسماعیلی",
+   "status": "living",
+   "names": {
+    "ku": "موستەعلی",
+    "orig": "المستعلية",
+    "en": "Musta‘li Isma‘ilism"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٠٩٤دا، دوای مردنی خەلیفە موستەنسیر، لە نیزارییەکان جیا بوونەوە.",
+    "e": [
+     [
+      "e-ism",
+      "themselves experienced a major schism in 1094, on the death of al-Mustansir"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە موستەعلییەوە هاتووە، کە لە ساڵانی ١٠٩٤ ـ ١١٠١دا خەلیفەی فاتیمی بوو.",
+    "e": [
+     [
+      "e-ism",
+      "al-Musta?li (1094–1101), who was installed to the Fatimid throne"
+     ],
+     [
+      "w-mus",
+      "named for their acceptance of al-Musta'li as the legitimate ninth Fatimid caliph"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سەرەتا لە میسر بوون. ناوەندەکەیان چوو بۆ یەمەن و لە ڕۆژاوای هیندستانیش بڵاو بوونەوە.",
+    "e": [
+     [
+      "w-mus",
+      "originated in Fatimid-ruled Egypt, later moved its religious center to Yemen, and gained a foothold in 11th-century Western India through missionaries"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی خەلیفە ئامیر لە ساڵی ١١٣٠دا ئەوانیش بوون بە حافیزی و تەییبی.",
+    "e": [
+     [
+      "e-ism",
+      "On the death of the Fatimid caliph-imam al-Amir (1101–1130), the Musta?li Isma?ilis themselves subdivided into Hafizi and Tayyibi branches"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەمڕۆ هەموو موستەعلییەکان تەییبین. حافیزییەکان لەگەڵ ڕووخانی خەلافەتی فاتیمیدا پشتیوانیی خۆیان لەدەست دا.",
+     "e": [
+      [
+       "w-mus",
+       "The Hafizi view lost all support following the downfall of the Fatimid Caliphate: later Musta'lis are all Tayyibi"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "موستەعلی بە ئیمامی ڕەوای دوای موستەنسیر دەزانن، نەک نیزاری برا گەورەی.",
+     "e": [
+      [
+       "w-mus",
+       "believe the ninth caliph was al-Musta'li's elder brother, Nizar"
+      ],
+      [
+       "wf-boh",
+       "و گروهی دیگر «مُستَعلی» فرزند کوچک، را پذیرفتند"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "w-mus": {
+     "title": "Musta‘li Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musta%27li_Ismailism"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    }
+   }
+  },
+  {
+   "id": "hafizi",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "mustali",
+   "type": "لقی موستەعلی",
+   "status": "extinct",
+   "names": {
+    "ku": "حافیزی",
+    "orig": "الحافظية (المجيدية)",
+    "en": "Hafizi (Majidi) Isma‘ilism",
+    "aka": [
+     "المجيدية"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١١٣٢دا جیا بوونەوە.",
+    "e": [
+     [
+      "w-haf",
+      "emerged as a result of a split in 1132"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خەلیفەی فاتیمی حافیز، کە ناوی عەبدولمەجید بوو.",
+    "e": [
+     [
+      "w-haf",
+      "The Hafizis accepted the Fatimid caliph Abd al-Majid al-Hafiz li-Din Allah"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای نەمانی خەلافەتی فاتیمی لە ساڵی ١١٧١دا لاواز بوون. لە سەدەی چواردەیەمدا تەنیا پاشماوەیەکیان لە میسر و سووریا مابوو، هەتا سەدەی پازدەیەمیش نەمان.",
+    "e": [
+     [
+      "e-ism",
+      "dynasty was uprooted in 1171 by Saladin"
+     ],
+     [
+      "w-haf",
+      "The last remnants of the Hafizi sect are attested to in the 14th century in Egypt and Syria"
+     ],
+     [
+      "w-haf",
+      "the sect had disappeared by the 15th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "میسر، نووبە و شام.",
+    "e": [
+     [
+      "w-haf",
+      "Al-Hafiz was largely accepted by the Isma'ili faithful in the Fatimid-ruled domains in Egypt, Nubia, and the Levant"
+     ]
+    ]
+   },
+   "split": {
+    "t": "تەییبییەکان دەیانگوت ئیمامەت مافی تەییبی کوڕی ئامیرە، نەک حافیز.",
+    "e": [
+     [
+      "w-haf",
+      "while the rival Tayyibi branch rejected them as usurpers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە «مەجیدی»یش ناویان دەبردن، چونکە حافیز ناوی عەبدولمەجید بوو.",
+     "e": [
+      [
+       "w-haf",
+       "also known as Majidi Isma'ilism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "حافیز و خەلیفەکانی دوای ئەویان بە ئیمام دەزانی. ئەمە یەکەم جار بوو لەو بنەماڵەیەدا دەسەڵات لە باوکەوە بۆ کوڕ نەڕوات.",
+     "e": [
+      [
+       "w-haf",
+       "For the first time in the Fatimid dynasty, power was not passed from father to son"
+      ],
+      [
+       "wa-ism",
+       "المستعلية الحافظية"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-haf": {
+     "title": "Hafizi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hafizi_Isma%27ilism"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "wa-ism": {
+     "title": "الإسماعيلية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الإسماعيلية"
+    }
+   }
+  },
+  {
+   "id": "tayyibi",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "mustali",
+   "type": "لقی موستەعلی",
+   "status": "living",
+   "names": {
+    "ku": "تەییبی",
+    "orig": "الطيبية",
+    "en": "Tayyibi Isma‘ilism"
+   },
+   "begin": {
+    "t": "دوای مردنی خەلیفە ئامیر لە ساڵی ١١٣٠دا لە حافیزییەکان جیا بوونەوە.",
+    "e": [
+     [
+      "e-ism",
+      "On the death of the Fatimid caliph-imam al-Amir (1101–1130)"
+     ],
+     [
+      "w-tay",
+      "The Tayyibi originally split from the Fatimid Caliphate-supporting Hafizi branch"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە تەییبی کوڕی ئامیرەوە هاتووە. شاژنی یەمەن، ئەروای سولەیحی، پلەی «داعیی موتڵەق»ی داهێنا.",
+    "e": [
+     [
+      "w-tay",
+      "the Queen Arwa al-Sulayhi, his Hujjah or proof, established the office of the Da'i al-Mutlaq"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یەمەن، پاشان هیندستان.",
+    "e": [
+     [
+      "e-ism",
+      "Tayyibi Isma?ilis established their permanent stronghold in the Yemen"
+     ],
+     [
+      "e-ism",
+      "the Tayyibis of India, known locally as Bohras, had greatly outnumbered their Yemeni co-religionists"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ١٥٩٢دا لەسەر ئەوەی کێ داعیی بیست و حەوتەم بێت بوون بە داوودی و سلێمانی.",
+    "e": [
+     [
+      "w-tay",
+      "In 1592, the Tayyibi broke into two factions in a dispute over who should become the twenty-seventh Da'i al mutlaq"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تاکە لقی زیندووی موستەعلییە.",
+     "e": [
+      [
+       "w-tay",
+       "is the only surviving sect of the Musta'li branch of Isma'ilism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ئیمام تەییب نادیار بووە و زەوی هەرگیز بێ ئیمام نابێت.",
+     "e": [
+      [
+       "w-mus",
+       "Abu'l-Qasim al-Tayyib went into occultation so she instituted the office of Da'i al-Mutlaq"
+      ],
+      [
+       "w-daw",
+       "there will always be an imam present on earth, who is descended from Muhammad's grandson Imam Husain"
+      ]
+     ]
+    },
+    {
+     "t": "لە کاتی نادیاریی ئیمامدا «داعیی موتڵەق» بەناوی ئەوەوە سەرکردایەتییان دەکات.",
+     "e": [
+      [
+       "w-tay",
+       "The Da'i al-Mutlaq had now been given absolute authority and made independent from political activity"
+      ]
+     ]
+    },
+    {
+     "t": "پابەندی شەریعەت و فیقهن و ڕێوڕەسمە ئایینییەکانیان لەژێر چاودێریی زانایانیاندایە.",
+     "e": [
+      [
+       "wf-boh",
+       "طیبیان اعم از داوودی و سلیمانی بر خلاف نزاریان به شریعت و فقه پایبند بوده و اعمال عبادی آنها بوسیله بزرگان دینی انجام"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "w-tay": {
+     "title": "Tayyibi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tayyibi_Isma%27ilism"
+    },
+    "w-mus": {
+     "title": "Musta‘li Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musta%27li_Ismailism"
+    },
+    "w-daw": {
+     "title": "Dawoodi Bohra — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dawoodi_Bohra"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    }
+   }
+  },
+  {
+   "id": "dawoodi-bohra",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "tayyibi",
+   "type": "لقی تەییبی",
+   "status": "living",
+   "names": {
+    "ku": "بوهرەی داوودی",
+    "orig": "البهرة الداودية",
+    "en": "Dawoodi Bohras",
+    "aka": [
+     "Da’udi Bohras"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٩٢دا، دوای مردنی داعیی بیست و شەشەم، لە سلێمانییەکان (شوێنکەوتووانی سلێمانی کوڕی حەسەن) جیا بوونەوە.",
+    "e": [
+     [
+      "w-tay",
+      "In 1592, the Tayyibi broke into two factions"
+     ],
+     [
+      "e-ism",
+      "the twenty-sixth da?i mutlaq, Da?ud b. ?Ajabshah (1567–1589)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە داوود بورهانەددینی کوڕی قوتبشاوە هاتووە، کە لای ئەوان داعیی بیست و حەوتەمە.",
+    "e": [
+     [
+      "wf-boh",
+      "داود برهان الدین بن قطب شاه، به عنوان بیست و هفتمین داعی مطلق"
+     ],
+     [
+      "w-tay",
+      "The followers of the former, primarily in India, became the Dawoodi Bohra"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە هیندستانن. لە پاکستان، یەمەن، ڕۆژهەڵاتی ئەفریقا، ڕۆژهەڵاتی ناوەڕاست، ئەوروپا و ئەمریکاش هەن.",
+    "e": [
+     [
+      "w-daw",
+      "The majority of the Dawoodi Bohra community resides in India, with sizable congregations in Pakistan, Yemen, East Africa, and the Middle East"
+     ],
+     [
+      "w-daw",
+      "They also have a growing presence in Europe, North America, and Australia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان جێی ناکۆکییە: ویکیپیدیا ١٫٥ ملیۆن، ئینسایکلۆپیدیای ئیسلام و جیهانی موسڵمان نزیکەی ٨٠٠ هەزار، ویکیشیعە نزیکەی ٥٠٠ هەزاری نووسیوە.",
+    "e": [
+     [
+      "w-daw",
+      "They number approximately 1.5 million worldwide and have settled in over 40 countries"
+     ],
+     [
+      "e-ism",
+      "have split into a number of groupings, the largest numbering around 800,000"
+     ],
+     [
+      "wf-boh",
+      "اکنون حدود پانصد هزار نفر بهره (عمدتاً داودی) در جهان وجود دارند"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەی «بوهرە» لە گوجەراتیدا واتای بازرگانی دەدات.",
+     "e": [
+      [
+       "w-daw",
+       "The word \"Bohra\" comes from the Gujarati word vohrvu or vyavahar, meaning \"to trade\""
+      ],
+      [
+       "wf-boh",
+       "به معنای «تجارت کردن» یا «دادوستد کردن» است"
+      ]
+     ]
+    },
+    {
+     "t": "داعیی ئێستایان موفەددەل سەیفەددینە، داعیی پەنجا و سێیەم، کە لە مانگی ١ـی ٢٠١٤ەوە لەسەر کارە.",
+     "e": [
+      [
+       "w-daw",
+       "is the 53rd Da'i al-Mutlaq; he assumed office in January 2014"
+      ]
+     ]
+    },
+    {
+     "t": "زمانەکەیان «لیسانولدەعوە»یە: گوجەراتییەکە پڕ لە وشەی عەرەبی و فارسی و ئوردوو.",
+     "e": [
+      [
+       "w-daw",
+       "Lisan al-Da'wat is the language of the Bohras"
+      ],
+      [
+       "w-daw",
+       "incorporates a heavy amount of Arabic, Urdu, and Persian vocabulary"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەندی داعی لە سەدەی شازدەیەمدا لە یەمەنەوە گوازرایەوە بۆ گوجەرات.",
+     "e": [
+      [
+       "w-daw",
+       "the central headquarters of the Da’wah were transferred from Yemen to Gujarat by his Indian successor, Jalal bin Hasan"
+      ],
+      [
+       "w-daw",
+       "When Najmuddin died in CE 1567/H 974"
+      ]
+     ]
+    },
+    {
+     "t": "ویکیپیدیا دەڵێت خەتەنەکردنی کچان لە ناویاندا هەیە و زۆر ڕەخنەی لێ دەگیرێت. لە ڕاپرسییەکی ساڵی ٢٠١٦دا زیاتر لە ٨٠ لە سەدی ئەو ژنانەی پرسیاریان لێ کرابوو دەیانویست ئەم کارە نەمێنێت.",
+     "e": [
+      [
+       "w-daw",
+       "the only Muslim community of India to practice Female Genital Mutilation. Although the practice is widely criticised"
+      ],
+      [
+       "w-daw",
+       "In 2016, over 80% of surveyed women wanted the practice to end"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە یەک خوا، بە قورئان و بەوە هەیە کە محەمەد ﷺ دوایەمین پێغەمبەرە و عەلی وەسیی ئەوە.",
+     "e": [
+      [
+       "w-daw",
+       "there is only one God, that the Quran is the message of God, that the Islamic prophet Muhammad is the last of the prophets"
+      ]
+     ]
+    },
+    {
+     "t": "ئیمامەکەیان نادیارە. داعیی موتڵەق نوێنەریەتی تا دەگەڕێتەوە.",
+     "e": [
+      [
+       "w-daw",
+       "he is represented by the Da'i al-Mutlaq"
+      ]
+     ]
+    },
+    {
+     "t": "لە تەمەنی پازدە ساڵییەوە پەیمانێک (میساق) دەدەن و ساڵانە لە جەژنی غەدیردا نوێی دەکەنەوە.",
+     "e": [
+      [
+       "wf-boh",
+       "هر کودک داودی پس از رسیدن به سن پانزده سالگی، میثاق وفاداری"
+      ],
+      [
+       "wf-boh",
+       "این عهد را بزرگسالان داودی نیز هر سال در ۱۸ ذی‌الحجه (روز عیدغدیر) تجدید می‌کنند"
+      ]
+     ]
+    },
+    {
+     "t": "وەک هەموو تەییبییەکان حەوت کۆڵەکەیان هەیە: پاکی، نوێژ، زەکات، ڕۆژوو، حەج، جیهاد و ویلایەت (خۆشەویستی و گوێڕایەڵی بۆ ئیمام).",
+     "e": [
+      [
+       "w-atba",
+       "they have seven pillars of Islam, namely tahara, namaz, zakat, roza, Hajj, jihad and walaya"
+      ],
+      [
+       "w-atba",
+       "similar to all other Tayyibi Shi'as"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-tay": {
+     "title": "Tayyibi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tayyibi_Isma%27ilism"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    },
+    "w-daw": {
+     "title": "Dawoodi Bohra — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dawoodi_Bohra"
+    },
+    "w-atba": {
+     "title": "Atba-e-Malak — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Atba-e-Malak"
+    }
+   }
+  },
+  {
+   "id": "sulaymani-ismaili",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "tayyibi",
+   "type": "لقی تەییبی",
+   "status": "living",
+   "names": {
+    "ku": "ئیسماعیلیی سلێمانی (مەکرەمی)",
+    "orig": "السليمانية (المكارمة)",
+    "en": "Sulaymani Isma‘ilis (Makarima)",
+    "aka": [
+     "Sulaymani Bohras",
+     "المكارمة"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٩٢دا لەسەر جێنشینی داعیی بیست و شەشەم لە داوودییەکان جیا بوونەوە.",
+    "e": [
+     [
+      "w-sul",
+      "Founded in 1592, the Sulaymanis are mostly concentrated in Yemen"
+     ],
+     [
+      "w-sul",
+      "following a succession dispute upon the death of Dawood Bin Ajabshah"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سلێمانی کوڕی حەسەن، کە لای ئەوان داعیی بیست و حەوتەمە. ناوەکە لەوەوە هاتووە، نەک لە شاری سلێمانی.",
+    "e": [
+     [
+      "w-sul",
+      "The denomination is named after its 27th Daʻī, Sulayman bin Hassan"
+     ],
+     [
+      "wf-boh",
+      "سلیمان بن حسن را داعی خود دانستند و از آن پس سلیمانی خوانده شدند"
+     ]
+    ]
+   },
+   "place": {
+    "t": "نەجرانی سعوودیە و چیای حەرازی یەمەن. کۆمەڵی بچووکیش لە هیندستان و پاکستان هەن.",
+    "e": [
+     [
+      "w-sul",
+      "in the eastern district of Jabal Haraz in northwest Yemen and in Najran, Saudi Arabia"
+     ],
+     [
+      "w-sul",
+      "but are also found in Pakistan and India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا بە نزیکەی ٧٠٠ هەزار کەسیان دادەنێت، زۆربەیان لە نەجران.",
+    "e": [
+     [
+      "w-sul",
+      "The total number of Sulaymanis currently are around 700,000"
+     ],
+     [
+      "w-sul",
+      "around 200,000 members reside in Yemen and around 470,000 in Najran"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەجران ناوەندی داعییەکەیانە، لە ساڵی ١٦٤٠ەوە جگە لە چەند ماوەیەکی پچڕان.",
+     "e": [
+      [
+       "hrw",
+       "Najran is the seat of the religious leader of the Sulaimani Ismailis"
+      ],
+      [
+       "hrw",
+       "Its status as such, with some interruption, dates back to 1640"
+      ]
+     ]
+    },
+    {
+     "t": "داعییەکان لە ساڵی ١٦٧٧ەوە زۆربەی کات لە بنەماڵەی مەکرەمی بوون.",
+     "e": [
+      [
+       "w-sul",
+       "Starting from 1677, Sulayman's successors almost always came from the Makrami family"
+      ]
+     ]
+    },
+    {
+     "t": "هیومان ڕایتس واچ لە ڕاپۆرتێکدا دەڵێت ئیسماعیلییەکانی نەجران هەست بە جیاکارییەکی بەربڵاو دەکەن.",
+     "e": [
+      [
+       "hrw",
+       "The Ismaili sense of pervasive discrimination against them appears stronger today"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیسماعیلییەکانی نەجران فیقهی تایبەتی خۆیان هەیە، کە لەسەر کتێبەکانی قازی نوعمان دامەزراوە. جیاوازییان لەگەڵ داوودییەکان لە زنجیرەی داعییەکاندایە.",
+     "e": [
+      [
+       "hrw",
+       "since a series of legal treatises produced by the Fatimid high judge Nu’man"
+      ],
+      [
+       "e-ism",
+       "Da?udi and Sulaymani Tayyibis have followed different lines of da?is"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-sul": {
+     "title": "Sulaymani — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sulaymani"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    },
+    "hrw": {
+     "title": "The Ismailis of Najran (2008) — Human Rights Watch",
+     "url": "https://www.hrw.org/reports/2008/saudiarabia0908/2.htm"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    }
+   }
+  },
+  {
+   "id": "alavi-bohra",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "dawoodi-bohra",
+   "type": "لقی تەییبی",
+   "status": "living",
+   "names": {
+    "ku": "بوهرەی عەلەوی",
+    "orig": "البهرة العلوية",
+    "en": "Alavi Bohras",
+    "aka": [
+     "علیه"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٢١دا، دوای مردنی داعیی بیست و هەشتەم، لە داوودییەکان جیا بوونەوە.",
+    "e": [
+     [
+      "w-alb",
+      "After the death of the 28th Da'i, Sheikh Adam Safiuddin, in 1030 AH/1621 AD"
+     ],
+     [
+      "w-tay",
+      "In 1621, the Alavi Bohra split from the Dawoodi Bohra community"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەلیی کوڕی ئیبراهیم، کوڕەزای داعیی پێشوو.",
+    "e": [
+     [
+      "w-alb",
+      "recognized his grandson Ali bin Ibrahim"
+     ],
+     [
+      "wf-boh",
+      "علی بن ابراهیم مرجعیت بیست و نهمین داعی"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڤادۆدارای گوجەرات لە هیندستان.",
+    "e": [
+     [
+      "w-alb",
+      "a separate line of Du'aat residing mainly in Vadodara (Gujarat, India)"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەناو بوهرەکاندا بچووکترین کەمینەن.",
+    "e": [
+     [
+      "abo",
+      "Among Bohras, Alavis are the smallest minority"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان بازرگانن.",
+     "e": [
+      [
+       "abo",
+       "Alavi Bohras, who are mainly traders"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زنجیرەیەکی جیاوازی داعییان هەیە. دیاریکردنی داعیش بە «نەس» دەبێت، واتە داعیی پێشوو جێنشینەکەی ناو دەبات.",
+     "e": [
+      [
+       "abo",
+       "the appointment of a Da’i-e-Mutlaq known as the Propagation of “Nass”"
+      ]
+     ]
+    },
+    {
+     "t": "هاوسەرگیری لەگەڵ داوودییەکاندا ناکەن.",
+     "e": [
+      [
+       "wf-boh",
+       "علیه با بهره‌های داودی ازدواج نمی‌کنند"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-alb": {
+     "title": "Alavi Bohras — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Alavi_Bohras"
+    },
+    "w-tay": {
+     "title": "Tayyibi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tayyibi_Isma%27ilism"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    },
+    "abo": {
+     "title": "Alavi Bohras: Origin — alavibohra.org",
+     "url": "https://alavibohra.org/introduction%20files/intro%20-%20Origin.htm"
+    }
+   }
+  },
+  {
+   "id": "nagoshiyya",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "alavi-bohra",
+   "type": "لقی بچووکی بوهرە",
+   "status": "living",
+   "names": {
+    "ku": "ناگۆشییە (بوهرەی ڕووەکخۆر)",
+    "orig": "الناغوشية",
+    "en": "Nagoshias (vegetarian Bohras)",
+    "aka": [
+     "ناگوشیه"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٢٠٤ی کۆچیدا (نزیکەی ١٧٨٩) لە بوهرەی عەلەوی جیا بوونەوە.",
+    "e": [
+     [
+      "e-boh",
+      "are a very small schism founded around a.d. 1789"
+     ],
+     [
+      "wf-boh",
+      "گروه کوچکی از بهره‌ها در ۱۲۰۴، از فرقه علیه جدا شدند"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیەکی کەمیان ماوە.",
+    "e": [
+     [
+      "wf-boh",
+      "در حال حاضر تعداد کمی‌از آنان باقی‌مانده است"
+     ],
+     [
+      "e-boh",
+      "The Nagoshis have now almost disappeared"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان واتای «گۆشتنەخۆر» دەدات. دامەزرێنەرەکەیان لە کۆمەڵ دەرکرا، چونکە خواردنی گۆشتی بە گوناه دادەنا. ویکیشیعە ئەمە بە یەکێک لەو باوەڕانە دادەنێت کە لە هیندووەکانەوە وەریان گرتبوو.",
+     "e": [
+      [
+       "e-boh",
+       "The founder was excommunicated because he proposed a peculiar doctrine, the most noteworthy feature being that to eat animal flesh was sin"
+      ],
+      [
+       "wf-boh",
+       "آنان همچنین معتقد به برخی از باورهای هندوها بودند، از جمله حرام بودن گوشتخواری"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕایان گەیاند خولی ئیسلام کۆتایی هاتووە.",
+     "e": [
+      [
+       "wf-boh",
+       "و به پایان رسیدن دور اسلام را اعلام کردند"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-boh": {
+     "title": "Bohra — Encyclopedia.com (Encyclopedia of World Cultures)",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bohra"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    }
+   }
+  },
+  {
+   "id": "hebtiahs",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "dawoodi-bohra",
+   "type": "لقی بچووکی بوهرە",
+   "status": "living",
+   "names": {
+    "ku": "هیبتییە",
+    "orig": "الهبتية",
+    "en": "Hebtiahs Bohras",
+    "aka": [
+     "هبتیه"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی داعیی چلەمدا (١١٦٨ ـ ١١٩٣ی کۆچی) جیا بوونەوە. ویکیپیدیا ساڵی ١٧٥٤ دەنووسێت.",
+    "e": [
+     [
+      "wf-boh",
+      "در دوره داعی‌گری هبة الله المؤید فی الدین (۱۱۶۸-۱۱۹۳)"
+     ],
+     [
+      "w-tay",
+      "after the death of the 39th Da'i al-Mutlaq in 1754"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسماعیلی کوڕی عەبدوڕەسوولی مەجدووع و هیبەتوڵڵای کوڕی. ناوەکە لە هیبەتوڵڵاوە هاتووە.",
+    "e": [
+     [
+      "wf-boh",
+      "و پسرش هبة الله بودند که نهضت آنان به هبتیه مشهور شد"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئوجین لە هیندستان. تەنیا کۆمەڵێکی بچووکیان ماوە.",
+    "e": [
+     [
+      "wf-boh",
+      "امروزه، گروه کوچکی از‌این فرقه بهره هنوز در اوجین باقی‌اند"
+     ],
+     [
+      "w-heb",
+      "They were mostly concentrated in Ujjain in India"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیسماعیلی مەجدووع نووسەری «فیهریستولکوتوب»ە، کتێبناسییەکی ناسراوی ئیسماعیلی.",
+     "e": [
+      [
+       "wf-boh",
+       "اسماعیل بن عبدالرسول المجدوع، مؤلف کتابشناسی معروف اسماعیلی"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دژی دەسەڵاتی داعیی ئەو سەردەمە وەستانەوە.",
+     "e": [
+      [
+       "w-heb",
+       "a group of dissidents called Hebtiyas emerged led by Ismail bin Abdurrasool al-Ujjaini"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    },
+    "w-tay": {
+     "title": "Tayyibi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tayyibi_Isma%27ilism"
+    },
+    "w-heb": {
+     "title": "Hebtiahs Bohra — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hebtiahs_Bohra"
+    }
+   }
+  },
+  {
+   "id": "atba-i-malak-badar",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "dawoodi-bohra",
+   "type": "لقی بچووکی بوهرە",
+   "status": "living",
+   "names": {
+    "ku": "ئەتباعی مەلەک بەدر (شوێنکەوتووانی مەلەک، مەهدی باغ)",
+    "orig": "أتباع ملك بدر",
+    "en": "Atba-i-Malak Badar (Mahdi Bagh)",
+    "aka": [
+     "Mahdibagh Institution"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٩١دا لە بۆمبای دامەزرا. لە مانگی ٣ـی ١٨٩٢دا گوندەکەیان لە ناگپوور دروست کرا.",
+    "e": [
+     [
+      "week",
+      "The Mahdi Bagh Institution was founded in Bombay in 1891"
+     ],
+     [
+      "week",
+      "The Nagpur settlement was established in March 1892"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مەولانا مەلەک (عەبدولحوسێن جیواجی) و مەولانا بەدرەددین.",
+    "e": [
+     [
+      "week",
+      "by Maulana Malak Saheb (aka Abdul Hussain Jeeva Bhai) and Maulana Badaruddin Saheb"
+     ]
+    ]
+   },
+   "place": {
+    "t": "مەهدی باغ لە ناگپوور لە هیندستان. لە چەند شاری تریش هەن.",
+    "e": [
+     [
+      "week",
+      "More than half the community live in the main settlement at Mahdi Bagh"
+     ],
+     [
+      "week",
+      "The institution has branches in Ujjain, Madhya Pradesh"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی هەزار کەس لە ٣٠٠ خێزان.",
+    "e": [
+     [
+      "week",
+      "has only around 1,000 members from 300-odd families"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی داعیی چل و شەشەم لە بوهرەی داوودی جیا بوونەوە.",
+    "e": [
+     [
+      "w-atba",
+      "broke off from the mainstream Dawoodi Bohra after the death of the 46th Da'i al-Mutlaq"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای مردنی مەلەک لە ساڵی ١٨٩٩دا کۆمەڵەکە بوو بە دوو بەش: مەهدی باغ و چیمتاناوالا. مەهدی باغ شوێنی بەدرەددین کەوتن.",
+     "e": [
+      [
+       "npt",
+       "The Mahdi Bagh group followed Maulana Badruddin Ghulam Hussain Malak Saheb"
+      ],
+      [
+       "npt",
+       "Following Malak Saheb’s death in 1899, leadership differences caused another schism"
+      ]
+     ]
+    },
+    {
+     "t": "ناکۆکیی سەر موڵک لەنێوان هەردوو بەشدا زیاتر لە ١٢٥ ساڵی خایاند و لە ساڵی ٢٠٢٥دا چارەسەر کرا.",
+     "e": [
+      [
+       "npt",
+       "sectarian and property disputes that lasted for over 125 years"
+      ],
+      [
+       "npt",
+       "was officially issued on November 11, 2025"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "قورئان، نوێژ، ڕۆژوو، زەکات و حەج جێبەجێ دەکەن. بەڵام پێیان وایە ڕزگاری تەنیا لە ڕێی داعییەوە دەبێت.",
+     "e": [
+      [
+       "week",
+       "strictly adhere to all basic Islamic tenets and rituals"
+      ],
+      [
+       "week",
+       "One such key belief is that salvation is possible only through the daee"
+      ]
+     ]
+    },
+    {
+     "t": "ئەندامبوون بە لەدایکبوون نییە. منداڵ دوای گەورەبوون خۆی پەیمان دەدات، ئینجا دەبێتە ئەندام.",
+     "e": [
+      [
+       "week",
+       "has the opportunity to attain membership only as an adult"
+      ]
+     ]
+    },
+    {
+     "t": "ژن و پیاو بە یەکسان دەزانن. ژنان لە مزگەوتدا نوێژ دەکەن و پەچە ناپۆشن.",
+     "e": [
+      [
+       "week",
+       "Women are considered equal to men. They offer prayers in the mosque, do not wear burqa"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "week": {
+     "title": "Inside Mahdi Bagh, India’s smallest religious sect — The Week",
+     "url": "https://www.theweek.in/theweek/specials/2022/06/18/inside-mahdi-bagh-indias-smallest-religious-sect.html"
+    },
+    "w-atba": {
+     "title": "Atba-e-Malak — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Atba-e-Malak"
+    },
+    "npt": {
+     "title": "Nagpur Today: 125-year-old Dawoodi Jamaat dispute ends",
+     "url": "https://www.nagpurtoday.in/125-year-old-dawoodi-jamaat-dispute-ends-in-historic-reconciliation-in-nagpur/"
+    }
+   }
+  },
+  {
+   "id": "atba-i-malak-vakil",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "dawoodi-bohra",
+   "type": "لقی بچووکی بوهرە",
+   "status": "living",
+   "names": {
+    "ku": "ئەتباعی مەلەک وەکیل (شوێنکەوتووانی مەلەک، چیمتاناوالا)",
+    "orig": "أتباع ملك وكيل",
+    "en": "Atba-i-Malak Vakil (Chimthanawala)",
+    "aka": [
+     "Chimthanawala"
+    ]
+   },
+   "begin": {
+    "t": "دوای مردنی مەلەک لە ساڵی ١٨٩٩دا لە مەهدی باغ جیا بوونەوە.",
+    "e": [
+     [
+      "npt",
+      "Following Malak Saheb’s death in 1899, leadership differences caused another schism"
+     ],
+     [
+      "w-atba",
+      "under the leadership of Maulana Abdul Hussain Jivaji in 1890"
+     ],
+     [
+      "w-tay",
+      "They have further split into two more branches, the Atba-e-Malak Badar and Atba-e-Malak Vakil"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مەولانا عەبدولقادر چیمتاناوالا، لەگەڵ ١٣ شوێنکەوتوودا.",
+    "e": [
+     [
+      "npt",
+      "led by Maulana Abdul Qadir Chimthanawala Saheb, who, along with 13 followers, left Mahdi Bagh"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناگپوور لە هیندستان.",
+    "e": [
+     [
+      "w-atba",
+      "They are based in Nagpur in India"
+     ],
+     [
+      "npt",
+      "settled near Itwari Railway Station in Nagpur"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەرکردەکەیان ناسناوی «ساحبی ئەمر»ی هەیە.",
+     "e": [
+      [
+       "w-atba",
+       "The leader of the community is titled the Sahab-e-Amar (the one with authority)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن هیچ داعییەک بێ دیاریکردنی جێنشین نامرێت، چونکە جێنشینی تەنیا بە «نەس» دەبێت.",
+     "e": [
+      [
+       "w-atba",
+       "neither Imam nor da'i al-mutlaq can pass away without appointing their successor"
+      ]
+     ]
+    },
+    {
+     "t": "حەوت کۆڵەکەیان هەیە: پاکی، نوێژ، زەکات، ڕۆژوو، حەج، جیهاد و ویلایەت.",
+     "e": [
+      [
+       "w-atba",
+       "they have seven pillars of Islam, namely tahara, namaz, zakat, roza, Hajj, jihad and walaya"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "npt": {
+     "title": "Nagpur Today: 125-year-old Dawoodi Jamaat dispute ends",
+     "url": "https://www.nagpurtoday.in/125-year-old-dawoodi-jamaat-dispute-ends-in-historic-reconciliation-in-nagpur/"
+    },
+    "w-atba": {
+     "title": "Atba-e-Malak — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Atba-e-Malak"
+    },
+    "w-tay": {
+     "title": "Tayyibi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tayyibi_Isma%27ilism"
+    }
+   }
+  },
+  {
+   "id": "progressive-dawoodi",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "dawoodi-bohra",
+   "type": "بزووتنەوەی چاکسازی",
+   "status": "living",
+   "names": {
+    "ku": "بوهرەی داوودیی پێشکەوتوو",
+    "orig": "البهرة الداودية التقدمية",
+    "en": "Progressive Dawoodi Bohras",
+    "aka": [
+     "Bohra Youth"
+    ]
+   },
+   "begin": {
+    "t": "لە نزیکەی ساڵی ١٩٧٧دا جیا بوونەوە.",
+    "e": [
+     [
+      "w-prog",
+      "economic, and social issues and broke off c. 1977"
+     ],
+     [
+      "fpj",
+      "In the late 1970s, a group of Dawoodi Bohras who wanted the community to have more say"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەسغەر عەلی ئێنجینێر تا مردنی لە ساڵی ٢٠١٣دا سەرکردایەتیی دەکردن.",
+    "e": [
+     [
+      "w-prog",
+      "were led by Asghar Ali Engineer, until his death in 2013"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لەسەر پرسی ئایینی، دارایی و کۆمەڵایەتی لەگەڵ داعیدا ناکۆک بوون.",
+    "e": [
+     [
+      "w-prog",
+      "They disagree with mainstream Dawoodi Bohra, as led by the incumbent Da'i al-Mutlaq, on doctrinal, economic, and social issues"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە بەرانبەردا «بەرائەت»یان بەسەردا سەپێنراوە، واتە لە کۆمەڵ دەرکراون: ئەندامانی تر بۆیان نییە قسەیان لەگەڵ بکەن و خۆشیان ناتوانن بچنە مزگەوتەکان.",
+     "e": [
+      [
+       "w-prog",
+       "a form of excommunication that disallows other community members from speaking to them and bans them from mosques"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕەخنە لەوە دەگرن کە داعی خۆی بە بێهەڵە و خاوەنی هەموو موڵکی کۆمەڵ بزانێت.",
+     "e": [
+      [
+       "w-prog",
+       "claimed infallibility and issued new doctrines pronouncing that all properties owned by the Bohras"
+      ]
+     ]
+    },
+    {
+     "t": "داعییان نییە. دەستەیەکی هەڵبژێردراو کاروباری کۆمەڵەکەیان بەڕێوە دەبات.",
+     "e": [
+      [
+       "fpj",
+       "They have no Syedna and manage their community affairs through an elected body"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-prog": {
+     "title": "Progressive Dawoodi Bohra — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Progressive_Dawoodi_Bohra"
+    },
+    "fpj": {
+     "title": "Free Press Journal: History of splits in Bohra community",
+     "url": "https://www.freepressjournal.in/mumbai/history-of-splits-in-bohra-community-over-succession-to-spiritual-throne"
+    }
+   }
+  },
+  {
+   "id": "qutbi-bohra",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "dawoodi-bohra",
+   "type": "لقی نوێی بوهرە",
+   "status": "living",
+   "names": {
+    "ku": "بوهرەی قوتبی (شوێنکەوتووانی خوزەیمە قوتبەددین)",
+    "orig": "أتباع خزيمة قطب الدين",
+    "en": "Followers of Khuzaima Qutbuddin (Fatemi Dawat)",
+    "aka": [
+     "Qutbi Bohras",
+     "Fatemi Dawat"
+    ]
+   },
+   "begin": {
+    "t": "دوای مردنی داعیی پەنجا و دووەم لە مانگی ١ـی ٢٠١٤دا جیا بوونەوە.",
+    "e": [
+     [
+      "w-qutbi",
+      "The 52nd Da'i al-Mutlaq of the Dawoodi Bohras, Mohammed Burhanuddin died in January 2014"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خوزەیمە قوتبەددین، زڕبرای داعیی پێشوو. لە ساڵی ٢٠١٦دا مرد و تاهیر فەخرەددینی کوڕی جێی گرتەوە.",
+    "e": [
+     [
+      "fpj",
+      "was Khuzaima Qutbuddin, the late Syedna’s half-brother and Muffadal’s uncle"
+     ],
+     [
+      "fpj",
+      "Khuzaima Qutbuddin died in March, 2016, and his son Taher Fakhruddin is the head of the new group"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەیان لە تانەی نزیک بۆمبایە.",
+    "e": [
+     [
+      "fpj",
+      "They have their headquarters in Thane"
+     ]
+    ]
+   },
+   "split": {
+    "t": "زۆربەی بوهرەکان موفەددەل سەیفەددینیان بە داعی قبووڵ کرد. لە ساڵی ٢٠٢٤دا دادگای باڵای بۆمبای بڕیاری بە لایەنی ئەودا دا.",
+    "e": [
+     [
+      "w-qutbi",
+      "In 2024, the Bombay High Court ruled in favour of Syedna Mufaddal Saifuddin as Dawoodi Bohra community leader"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەڵێن داعیی پێشوو ٥٠ ساڵ پێش مردنی بە نهێنی قوتبەددینی بە جێنشین دیاری کردبوو.",
+     "e": [
+      [
+       "w-qutbi",
+       "Khuzaima Qutubuddin claiming to have been appointed heir 50 years earlier in secrecy"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "موفەددەل سەیفەددین بە جێنشینی داعیی پێشوو نازانن.",
+     "e": [
+      [
+       "fatemi",
+       "Syedna Burhanuddin RA Video Recording Shows Mufaddal is NOT his Successor"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-qutbi": {
+     "title": "Qutbi Bohra — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Qutbi_Bohra"
+    },
+    "fpj": {
+     "title": "Free Press Journal: History of splits in Bohra community",
+     "url": "https://www.freepressjournal.in/mumbai/history-of-splits-in-bohra-community-over-succession-to-spiritual-throne"
+    },
+    "fatemi": {
+     "title": "Fatemi Dawat",
+     "url": "https://fatemidawat.com/"
+    }
+   }
+  },
+  {
+   "id": "jafari-bohra",
+   "religion": "islam",
+   "group": "islam-sunni-movements",
+   "parent": "tayyibi",
+   "type": "بوهرەی سوننە",
+   "status": "living",
+   "names": {
+    "ku": "بوهرەی جەعفەری (بوهرەی سوننە)",
+    "orig": "البهرة الجعفرية",
+    "en": "Jafari (Patani, Sunni) Bohras",
+    "aka": [
+     "Patani Bohras",
+     "Sunni Bohras"
+    ]
+   },
+   "begin": {
+    "t": "لەسەر کاتی بوونیان بە سوننە سەرچاوەکان یەک نین: یەکێکیان دەڵێت لە سەردەمی موزەففەری حاکمی گوجەراتدا (١٣٩١)، یەکێکی تر دەڵێت لە سەدەی پازدەیەمدا. لە ساڵی ١٥٣٨دا پەیوەندیی کۆمەڵایەتییان لەگەڵ بوهرەی ئیسماعیلیدا پچڕی.",
+    "e": [
+     [
+      "e-boh",
+      "during the reign of Muzaffar I, governor of Gujarat in a.d. 1391"
+     ],
+     [
+      "w-tay",
+      "In the fifteenth century, there was a schism in the Bohra community of Patan in Gujarat"
+     ],
+     [
+      "w-jbo",
+      "In 1538, Syed Jafar Ahmad Shirazi, a missionary from Sindh, convinced Patani Bohras to cease social relations with Ismaili Bohras"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەید جەعفەر ئەحمەدی شیرازی سەرکردایەتیی گۆڕانەکەی کرد و ناوەکە لەوەوە هاتووە.",
+    "e": [
+     [
+      "w-tay",
+      "The leader of this conversion movement to Sunni was Syed Jafar Ahmad Shirazi"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پاتان لە گوجەراتی هیندستان.",
+    "e": [
+     [
+      "w-jbo",
+      "Patani Bohras or Jafari Bohras are converts of the Ismaili Bohras in Patan"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ویکیشیعەش باسی ئەم دابەشبوونە دەکات و دەڵێت لەژێر گوشاری حاکمانی گوجەراتدا ڕووی دا.",
+     "e": [
+      [
+       "wf-boh",
+       "از آن زمان، بهره‌های اسماعیلی و بهره‌های سنی از هم متمایز شدند"
+      ],
+      [
+       "wf-boh",
+       "بهره‌های اسماعیلی به شدت مورد تعقیب و آزار قرار گرفتند"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئێستا سوننەی حەنەفین و لە شیعە ناژمێردرێن. لێرەدا باسیان کراوە، چونکە لە بوهرەی ئیسماعیلییەوە جیا بوونەتەوە.",
+     "e": [
+      [
+       "w-tay",
+       "a large number of Bohras converting from Shia Ismaili fiqh to Sunni Hanafi fiqh"
+      ],
+      [
+       "e-boh",
+       "The Jaafari Bohras are Sunnis in faith"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-boh": {
+     "title": "Bohra — Encyclopedia.com (Encyclopedia of World Cultures)",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bohra"
+    },
+    "w-tay": {
+     "title": "Tayyibi Isma‘ilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tayyibi_Isma%27ilism"
+    },
+    "w-jbo": {
+     "title": "Jafari Bohras — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jafari_Bohras"
+    },
+    "wf-boh": {
+     "title": "بهره — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/بهره"
+    }
+   }
+  },
+  {
+   "id": "khoja",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "nizari",
+   "type": "کۆمەڵی ئایینی",
+   "status": "living",
+   "names": {
+    "ku": "خۆجە",
+    "orig": "الخوجة",
+    "en": "Khojas"
+   },
+   "begin": {
+    "t": "لە سەدەی سێزدەیەمەوە لە نیمچەکیشوەری هیندستان بوون بە نیزاری. ویکیشیعە دەڵێت لە سەدەی پازدەیەمدا بوون بە موسڵمان.",
+    "e": [
+     [
+      "e-khoja",
+      "in the Indian subcontinent from about the thirteenth century onward"
+     ],
+     [
+      "wf-khoj",
+      "در قرن پانزدهم میلادی به دین اسلام گرایش پیدا کردند"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پیر سەدرەددین بە بانگەوازکاری یەکەمیان دادەنرێت.",
+    "e": [
+     [
+      "wf-khoj",
+      "توسط شخصی به نام پیرصدرالدین به اسلام متمایل شدند"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هیندستان، پاکستان، ڕۆژهەڵاتی ئەفریقا، ئەوروپا و ئەمریکای باکوور.",
+    "e": [
+     [
+      "e-khoja",
+      "The Khojas live today in East Africa, the Indian subcontinent, Europe, and North America"
+     ]
+    ]
+   },
+   "split": {
+    "t": "زۆربەیان ئیسماعیلی مانەوە. بەشێکیان بوون بە دوازدە ئیمامی و بەشێکی کەمتریش بوون بە سوننە.",
+    "e": [
+     [
+      "e-khoja",
+      "While the majority of the Khojas remained Isma?ili, one group became Ithna? ?Ashari and a smaller number adopted Sunnism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی فارسیی «خواجە»وە هاتووە.",
+     "e": [
+      [
+       "e-khoja",
+       "Derived from the Persian khwajah, a term of honor"
+      ]
+     ]
+    },
+    {
+     "t": "خۆجەی دوازدە ئیمامی ڕێکخستنی تایبەتی خۆیان هەیە. زۆریان لە سەرەتای سەدەی بیستەمدا چوون بۆ ڕۆژهەڵاتی ئەفریقا.",
+     "e": [
+      [
+       "e-khoja",
+       "retain their own organizational framework"
+      ],
+      [
+       "wf-khoj",
+       "در اوایل قرن بیستم میلادی، بسیاری از خوجه‌های دوازده‌امامی به شرق آفریقا مهاجرت کردند"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕەکانیان لە سەرەتادا تێکەڵەیەک بوون لە ئیسلام و ئایینی هیندوو. لە سەدەی نۆزدەیەمدا، لە سەردەمی ئاغا خانی یەکەمدا، بە تەواوی بوون بە ئیسماعیلی.",
+     "e": [
+      [
+       "wf-khoj",
+       "آیین خوجه‌ها آمیزه‌ای از باورهای آیین هندو و دین اسلام بود؛ اما در قرن نوزدهم میلادی به وسیله آقاخان محلاتی"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-khoja": {
+     "title": "Khojas — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/khojas"
+    },
+    "wf-khoj": {
+     "title": "خوجه — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/خوجه"
+    }
+   }
+  },
+  {
+   "id": "satpanth",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "nizari",
+   "type": "تەریقەتی تێکەڵ",
+   "status": "living",
+   "names": {
+    "ku": "ساتپەنت",
+    "orig": "ساتبنث",
+    "en": "Satpanth (Imamshahi)",
+    "aka": [
+     "Imamshahis",
+     "Pirana Satpanth"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ٦٠٠ ساڵ لەمەوبەر لە گوجەرات دروست بوو.",
+    "e": [
+     [
+      "w-sat",
+      "who founded the Satpanth Tariqa around 600 years ago"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پیر سەدرەددین ئیمامشا باوا.",
+    "e": [
+     [
+      "w-sat",
+      "The founder of the Satpanth was Pir Sadardin Imamshah Bawa"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گوجەرات، بەتایبەتی پیرانا لە نزیک ئەحمەدئاباد.",
+    "e": [
+     [
+      "w-sat",
+      "There are villages in Gujarat which are totally Satpanthi such as Pirana near Ahmedabad"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئێستا دوو بەشن: هەندێکیان خۆیان بە هیندوو دەزانن و هەندێکیان بە موسڵمان.",
+    "e": [
+     [
+      "w-sat",
+      "The Satpanth then split into various groups that later identified as either Hindu or Muslim"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە واتای «ڕێگای ڕاست» دەدات. نیزارییەکانی هیندستان خۆشیان ئەم ناوەیان بۆ نەریتەکەیان بەکار هێناوە.",
+     "e": [
+      [
+       "e-ism",
+       "they developed an indigenous tradition, designated as the \"Satpanth\" or true path"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی ئیسماعیلی و ئایینی هیندوو تێکەڵ دەکەن: ناوی سانسکریتی و جەژنی هیندوویییان هەیە، دوعای عەرەبی و فارسیش دەخوێنن.",
+     "e": [
+      [
+       "w-sat",
+       "Satpanth can be described as a synthesis of Hinduism and Isma'ilism"
+      ],
+      [
+       "w-sat",
+       "while prayers can also include Persian and Arabic Duas"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "پەیوەندییان بە نیزارییەکانەوە جێی مشتومڕە. هەندێک دەڵێن دامەزرێنەرەکە جیا بووەتەوە، هەندێکی تر دەڵێن هەتا مردن دڵسۆزی ئیمامی ئیسماعیلییەکان بووە.",
+    "e": [
+     [
+      "w-sat",
+      "who broke with the Nizari Isma'ili Dawah in the 14th century"
+     ],
+     [
+      "w-sat",
+      "it appears that he remained ingrained in Ismailism"
+     ]
+    ]
+   },
+   "sources": {
+    "w-sat": {
+     "title": "Satpanth — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Satpanth"
+    },
+    "e-ism": {
+     "title": "Shi‘a: Isma‘ili — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-ismaili"
+    }
+   }
+  },
+  {
+   "id": "druze",
+   "religion": "islam",
+   "group": "islam-shia-ismaili",
+   "parent": "ismailiyya",
+   "type": "ئایینێکی سەربەخۆ کە لە ئیسماعیلییەوە هاتووە",
+   "status": "living",
+   "names": {
+    "ku": "دروز (موەحیدوون)",
+    "orig": "الموحدون الدروز",
+    "en": "Druze (al-Muwahhidun)",
+    "aka": [
+     "al-Muwahhidun",
+     "بنو معروف",
+     "Ahl al-Tawhid"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٠١٧دا لە قاهیرە، لە سەردەمی خەلیفەی فاتیمی حاکیمدا، دەستی پێ کرد.",
+    "e": [
+     [
+      "e-druze",
+      "in May 1017 al-Ḥākim officially conferred the title of imām on him"
+     ],
+     [
+      "e-druze",
+      "al-Ḥākim bi-Amr Allāh (r. 996–1021 ce)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "حەمزەی کوڕی عەلی سەرچاوەی سەرەکیی فێرکارییەکانیانە.",
+    "e": [
+     [
+      "e-druze",
+      "Ḥamzah ibn ʿAlī (b. 985), who is considered the main authority behind Druze teachings"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سووریا (٤٠–٥٠ لە سەد)، لوبنان (٣٠–٤٠ لە سەد)، ئیسرائیل (٦–٧ لە سەد) و ئوردن.",
+    "e": [
+     [
+      "e-druze",
+      "with the majority of them living in Syria (40–50%), Lebanon (30–40%), and Israel (6–7%)"
+     ],
+     [
+      "e-druze",
+      "There are also a few thousand Druzes living in Jordan"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەنێوان ٨٠٠ هەزار و یەک ملیۆن کەسدا دەبن.",
+    "e": [
+     [
+      "w-druze",
+      "with between 800,000 and a million adherents"
+     ],
+     [
+      "e-druze",
+      "There are approximately one million Druzes in the world today"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لەناو ئیسماعیلیی فاتیمیدا سەری هەڵدا، بەڵام ئەمڕۆ زۆربەیان خۆیان بە موسڵمان نازانن.",
+    "e": [
+     [
+      "w-druze",
+      "members of the Druze community do not identify as Muslims"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «موەحیدوون» ناو دەبەن، واتە یەکتاپەرستان. ناوی «دروز» خەڵکی تر لێیان ناون.",
+     "e": [
+      [
+       "e-druze",
+       "Druzes refer to themselves as Muwwaḥḥidūn (Unitarians) or Ahl al-Tawḥīd"
+      ],
+      [
+       "e-druze",
+       "was given to the community by outsiders"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە لە محەمەدی دەرەزییەوە هاتووە (مردووی ١٠١٩)، کە خۆیان بە لادەری دەزانن، نەک بە دامەزرێنەر.",
+     "e": [
+      [
+       "e-druze",
+       "who derived it from the name of Muḥammad ibn Ismāʿīl al-Darazī (d. 1019)"
+      ],
+      [
+       "e-druze",
+       "Al-Darazī is considered by Druzes to be the \"deviate\" or \"great heretic.\""
+      ]
+     ]
+    },
+    {
+     "t": "کۆمەڵەکەیان دوو چینە: زاناکان (عوقال) و ئەوانەی نهێنییەکانی ئایینەکە نازانن (جوهال). ژنان بە ئاسانتر دەبنە زانا.",
+     "e": [
+      [
+       "e-druze",
+       "the initiated or wise (ʿuqqāl) and the uninitiated or \"ignorant\" (juhhāl)"
+      ],
+      [
+       "e-druze",
+       "women therefore undergo a less rigorous initiation process"
+      ]
+     ]
+    },
+    {
+     "t": "کەس لە دەرەوە ناتوانێت ببێتە دروز.",
+     "e": [
+      [
+       "w-druze",
+       "conversion to their religion is not permitted for outsiders"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٥٩دا ئەزهەر بە فیرقەیەکی ئیسلامیی ناساندن. هەندێک زانا ئەم بڕیارەیان قبووڵ نەکرد.",
+     "e": [
+      [
+       "w-druze",
+       "Al Azhar of Egypt recognized them in 1959 as an Islamic sect"
+      ],
+      [
+       "w-druze",
+       "This fatwa was not accepted by all in the Islamic world"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی سەرەکییان یەکێتیی خوا، گواستنەوەی ڕۆح و نەمریی ڕۆحە.",
+     "e": [
+      [
+       "w-druze",
+       "whose main tenets assert the unity of God, reincarnation, and the eternity of the soul"
+      ]
+     ]
+    },
+    {
+     "t": "شوعەیب زۆر بەلایانەوە بەرزە. ئادەم، نووح، ئیبراهیم، مووسا، عیسا و محەمەدیش ﷺ بە پێغەمبەر دەزانن.",
+     "e": [
+      [
+       "w-druze",
+       "The Druze hold Shuaib in high regard, believing him to be the same person as the biblical Jethro"
+      ],
+      [
+       "w-druze",
+       "They regard Adam, Noah, Abraham, Moses, Jesus, Muhammad, and the Ismā‘īli Imam Muhammad ibn Isma'il as prophets"
+      ]
+     ]
+    },
+    {
+     "t": "فرەژنی لایان قەدەغەیە.",
+     "e": [
+      [
+       "e-druze",
+       "prohibited polygamy and the remarriage of one's divorcee"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ڕەسائیلولحیکمە» کتێبی بنەڕەتییانە.",
+     "e": [
+      [
+       "w-druze",
+       "The Epistles of Wisdom (Rasāʾil al-Ḥikma) is the foundational and central text of the Druze faith"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە سەرچاوەکاندا دەگوترێت حاکیمیان بە خوایی داناوە. ئینسایکلۆپیدیای ئایین دەڵێت ئەمە فێرکاریی دەرەزی بوو، نەک هی حەمزە.",
+    "e": [
+     [
+      "e-druze",
+      "began to falsify Ḥamzah's writings and teachings in order to present al-Ḥākim as divine"
+     ]
+    ]
+   },
+   "sources": {
+    "e-druze": {
+     "title": "Druze — Encyclopedia of Religion (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/druze"
+    },
+    "w-druze": {
+     "title": "Druze — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Druze"
+    }
+   }
+  }
+ ]
+}

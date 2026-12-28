@@ -1,0 +1,5908 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "christianity",
+   "religion": "christianity",
+   "group": "christianity",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "مەسیحییەت",
+    "orig": "Χριστιανισμός",
+    "en": "Christianity",
+    "aka": [
+     "ئایینی مەسیحی"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی یەکەمی زایینیدا وەک بزووتنەوەیەکی جوولەکە لە یەهودیا، لە فەلەستینی ئەو سەردەمە، دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "Christianity originated as a Jewish movement in Judaea during the 1st century AD"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لەسەر ژیان و فێرکردنی عیسا دامەزراوە، کە شوێنکەوتووانی بە «مەسیح»ی دەزانن. ناوی «مەسیحی» یەکەم جار لە شاری ئەنتاکیا لە شاگردەکانی نرا.",
+    "e": [
+     [
+      "w2",
+      "monotheistic religion based on the Bible and the teachings of Jesus"
+     ],
+     [
+      "biblegateway",
+      "The disciples were first called Christians in Antioch"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گەورەترین ئایینی جیهانە و لە هەموو ناوچەیەکدا زۆرینەیە، جگە لە ناوچەی ئاسیا و زەریای هێمن و ناوچەی ڕۆژهەڵاتی ناوەڕاست و باکووری ئەفریقا. زۆرترین ژمارەیان لە ئەفریقای خوارووی بیابانە.",
+    "e": [
+     [
+      "pewresearch",
+      "Christians are the world’s largest religious group"
+     ],
+     [
+      "pewresearch",
+      "majority in every region except the Asia-Pacific and Middle East-North Africa"
+     ],
+     [
+      "pewresearch",
+      "Sub-Saharan Africa has surpassed Europe as the region with the largest number of Christians"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ناوەندی توێژینەوەی پیو، ژمارەی مەسیحییەکان لە ٢٫١ ملیارەوە لە ساڵی ٢٠١٠ گەیشتە ٢٫٣ ملیار لە ساڵی ٢٠٢٠. بەڵام پشکیان لە دانیشتووانی جیهان لە ٣١٪ دابەزی بۆ ٢٩٪.",
+    "e": [
+     [
+      "pewresearch",
+      "from 2.1 billion in 2010 to 2.3 billion in 2020"
+     ],
+     [
+      "pewresearch",
+      "with their share falling from 31% to 29%"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێ لقی گەورەی هەیە: کاسۆلیک (١٫٣ ملیار)، پرۆتستانت (٨٠٠ ملیۆن) و ئۆرتۆدۆکسی ڕۆژهەڵات (٣٠٠ ملیۆن). ئۆرتۆدۆکسە میافیزییەکان، وەک قیبتی و ئەرمەنی و سریانی، نزیکەی ٦٠ ملیۆنن. ئەمانە مەزەندەن: سەرچاوەیەکی تر ئۆرتۆدۆکسی ڕۆژهەڵات بە ٢٢٠ ملیۆن دادەنێت.",
+     "e": [
+      [
+       "w2",
+       "Catholicism (1.3 billion people), Protestantism (800 million), and Eastern Orthodoxy (300 million)"
+      ],
+      [
+       "w2",
+       "Oriental Orthodoxy (60 million)"
+      ],
+      [
+       "eo",
+       "The most reliable estimates currently available number Eastern Orthodox adherents at around 220 million"
+      ]
+     ]
+    },
+    {
+     "t": "هەر لە سەدەی یەکەمەوە چەند جۆرێکی مەسیحییەت هەبوو. بارت ئێرمان دەڵێت ڕەوتی «ئۆرتۆدۆکسی سەرەتایی» و هەروەها مارسیۆنییەکان، گنۆسییەکان و شوێنکەوتووە جوولەکەکانی عیسا هەموویان لەو سەرەتایانەوە گەشەیان کرد.",
+     "e": [
+      [
+       "w",
+       "a number of early Christianities existed in the first century AD"
+      ]
+     ]
+    },
+    {
+     "t": "چەند «کڵێسا»ی مەسیحی لە جیهاندا هەیە؟ خشتەی ساڵانەی ئامارە مەسیحییەکان بۆ ساڵی ٢٠٢٤ ژمارەکە بە نزیکەی ٤٧ هەزار دادەنێت.",
+     "e": [
+      [
+       "omsc",
+       "the number of denominations in the world, this year estimated as a perhaps shocking 47,000"
+      ],
+      [
+       "omsc",
+       "The Annual Statistical Table for World Christianity 2024"
+      ]
+     ]
+    },
+    {
+     "t": "ئەم ژمارەیە جێی مشتومڕە، چونکە کۆی ژمارەی کڵێساکانی هەر وڵاتێکە: کڵێسایەک کە لە چەند وڵاتێکدا هەبێت، چەند جار دەژمێردرێت. ناوەندی پیو ئەم تێبینییەی لەسەر ژمارەی ٤١ هەزار نووسی.",
+     "e": [
+      [
+       "pewresearch2",
+       "This is the global sum of the total number of denominations in each country"
+      ],
+      [
+       "pewresearch2",
+       "There is overlap between countries because many"
+      ],
+      [
+       "pewresearch2",
+       "information from about 41,000 organizations worldwide"
+      ]
+     ]
+    },
+    {
+     "t": "ژمارەی کۆنتری «٣٣ هەزار کڵێسای پرۆتستانت»یش هەڵەتێگەیشتنە. لە سەرچاوە ڕەسەنەکەدا ئەو ژمارەیە هی هەموو مەسیحییەتە، نەک هی پرۆتستانتەکان بە تەنیا.",
+     "e": [
+      [
+       "ncregister",
+       "means the whole of Chris­tian­ity, not Protes­tantism specif­i­cally"
+      ],
+      [
+       "ncregister",
+       "that there are 33,000 Protes­tant denom­i­na­tions"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆربەی مەسیحییەکان باوەڕیان بە سێیەتی (الثالوث) هەیە: یەک خوا لە سێ کەسدا، واتە باوک و کوڕ و ڕۆحی پیرۆز. هەندێک کۆمەڵەی کۆن و نوێ ئەمە قبووڵ ناکەن.",
+     "e": [
+      [
+       "w2",
+       "Its central doctrines are those of the Trinity and God the Creator"
+      ],
+      [
+       "w2",
+       "We worship one God in Trinity, and Trinity in Unity"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان باوەڕیان وایە عیسا «خوای کوڕ»ە کە بوو بە مرۆڤ، لەسەر خاچ مرد و بۆ ڕزگاریی مرۆڤ لە مردن هەستایەوە.",
+     "e": [
+      [
+       "w2",
+       "generally hold in common the belief that Jesus is God the Son"
+      ],
+      [
+       "w2",
+       "rose from the dead for the salvation of humankind"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن مرۆڤی گوناهبار بە باوەڕهێنان بە مردن و هەستانەوەی عیسا لەگەڵ خوا ئاشت دەبێتەوە.",
+     "e": [
+      [
+       "w2",
+       "through belief in and acceptance of the death and resurrection of Jesus, sinful humans can be reconciled to God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Jewish Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_Christianity"
+    },
+    "w2": {
+     "title": "Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christianity"
+    },
+    "biblegateway": {
+     "title": "Acts 11:19–26 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Acts%2011%3A19-26&version=WEB"
+    },
+    "pewresearch": {
+     "title": "Countries with the most Christians & global Christian population change, 2010–2020 — Pew Research Center (2025)",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/christian-population-change/"
+    },
+    "omsc": {
+     "title": "The Annual Statistical Table for World Christianity 2024 — OMSC, Princeton Theological Seminary",
+     "url": "https://omsc.ptsem.edu/the-annual-statistical-table"
+    },
+    "pewresearch2": {
+     "title": "Global Christianity, Appendix B — Pew Research Center (2011)",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/7/2011/12/ChristianityAppendixB.pdf"
+    },
+    "ncregister": {
+     "title": "We Need to Stop Saying That There Are 33,000 Protestant Denominations — National Catholic Register",
+     "url": "https://www.ncregister.com/blog/we-need-to-stop-saying-that-there-are-33-000-protestant-denominations"
+    },
+    "eo": {
+     "title": "Eastern Orthodox Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Orthodox_Church"
+    }
+   }
+  },
+  {
+   "id": "jerusalem-church",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "christianity",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی ئۆرشەلیم (مەسیحییە جوولەکەکان)",
+    "orig": "ἡ ὁδός",
+    "en": "Jerusalem Church (earliest Jewish Christians)",
+    "aka": [
+     "Jewish Christians",
+     "The Way",
+     "مەسیحییە جوولەکەکان"
+    ]
+   },
+   "begin": {
+    "t": "یەکەم کۆمەڵەی شوێنکەوتووانی عیسا بوو کە لە سەدەی یەکەمی زایینیدا لە شاری ئۆرشەلیم دروست بوو. ئەندامەکانی جوولەکە بوون.",
+    "e": [
+     [
+      "w",
+      "The Jerusalem Church was an early Christian community located in Jerusalem"
+     ],
+     [
+      "w",
+      "The earliest followers of Jesus were Jews"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پەترۆس یەکەم سەرۆکی بوو، پاشان یاقوبی برای عیسا، کە بە «یاقوبی ڕاستکار» ناسراوە، جێی گرتەوە.",
+    "e": [
+     [
+      "w",
+      "Peter was the first leader of the Jerusalem"
+     ],
+     [
+      "w",
+      "He was soon eclipsed in this leadership by James the Just"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئەوسابیۆس دەڵێت پێش وێرانبوونی ئۆرشەلیم لە ساڵی ٧٠دا، کۆمەڵەکە بەهۆی وەحییەکەوە شاری بەجێ هێشت و ڕووی لە پێلا کرد، لە ڕۆژهەڵاتی ڕووباری ئوردن. توێژەران دەڵێن چارەنووسی کۆمەڵەکە بە ڕوونی نازانرێت.",
+    "e": [
+     [
+      "na",
+      "to dwell in a certain town of Perea called Pella"
+     ],
+     [
+      "w",
+      "What eventually became of this earliest Christ-following community remains unclear"
+     ],
+     [
+      "w2",
+      "fled to the city of Pella before the destruction of Jerusalem in AD 70"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئۆرشەلیم. ئەوسابیۆس ناوی پازدە ئەسقەفی ئەم شارە دەنووسێت کە هەموویان خەتەنەکراو، واتە جوولەکە، بوون. دوای شۆڕشی سەردەمی هادریان، کە جوولەکە لە شارەکە دەرکران، ئەسقەفەکان ناجوولەکە بوون.",
+    "e": [
+     [
+      "na2",
+      "all of them belonging to the circumcision"
+     ],
+     [
+      "na2",
+      "as the church there was now composed of Gentiles"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «ڕێگا» ناو دەبرد. مێژوونووسی جوولەکە یۆسیفۆس باسی کوژرانی یاقوب دەکات و بە «برای عیسا کە پێی دەگوترا مەسیح» ناوی دەبات.",
+     "e": [
+      [
+       "w",
+       "referred to themselves as followers of \"The Way\""
+      ],
+      [
+       "penelope",
+       "the brother of Jesus who was called Christ, whose name was James"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبی کرداری نێردراوان لە زمانی سەرۆکەکانیانەوە بە پۆڵس دەڵێت هەزاران جوولەکە باوەڕیان هێناوە و هەموویان بۆ شەریعەت گەرموگوڕن.",
+     "e": [
+      [
+       "biblegateway",
+       "they are all zealous for the law"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو عیسا مەسیحی چاوەڕوانکراوە و لە مردن هەستاوەتەوە. لە هەمان کاتدا لە ژیانی ئایینیی جوولەکەدا مانەوە و خۆیان بە ئایینێکی نوێ نەدەزانی.",
+     "e": [
+      [
+       "w",
+       "did not initially conceive of themselves as departing from Israel or founding a new faith"
+      ],
+      [
+       "w",
+       "their conviction that Jesus had been raised from the dead"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژی شەممە، خەتەنە و خواردنی حەڵاڵی تەوراتیان دەپاراست و دەچوونە کەنیشت.",
+     "e": [
+      [
+       "w",
+       "Jewish laws and customs, circumcision, kosher diet and synagogue attendance"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی کتێبی کردار، لە کۆبوونەوەیەکی ئۆرشەلیمدا یاقوب و پیرەکان بڕیاریان دا کە خەتەنە بەسەر باوەڕدارانی ناجوولەکەدا نەسەپێنرێت.",
+     "e": [
+      [
+       "biblegateway2",
+       "to whom we gave no commandment"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی دەیزانین لە کتێبی کردار، نامەکانی پۆڵس و نووسەرانی دواترەوە هاتووە. توێژەران لەسەر وردیی مێژوویی کتێبی کردار ڕای جیاوازیان هەیە.",
+    "e": [
+     [
+      "w",
+      "Current scholarship offers varying views on the historicity of Luke-Acts"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Jewish Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_Christianity"
+    },
+    "na": {
+     "title": "Church History, Book III (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250103.htm"
+    },
+    "na2": {
+     "title": "Church History, Book IV (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250104.htm"
+    },
+    "penelope": {
+     "title": "Josephus, Antiquities of the Jews, Book XX — University of Chicago",
+     "url": "https://penelope.uchicago.edu/josephus/ant-20.html"
+    },
+    "biblegateway": {
+     "title": "Acts 21:17–26 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Acts%2021%3A17-26&version=WEB"
+    },
+    "biblegateway2": {
+     "title": "Acts 15:1–29 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Acts%2015%3A1-29&version=WEB"
+    },
+    "w2": {
+     "title": "Flight to Pella — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Flight_to_Pella"
+    }
+   }
+  },
+  {
+   "id": "judaizers",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "jerusalem-church",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "لایەنگرانی شەریعەت (یەهوودیخوازەکان)",
+    "orig": "Ἰουδαΐζειν",
+    "en": "Judaizers",
+    "aka": [
+     "Judaizing Christians"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی یەکەمدا لەناو باوەڕدارە جوولەکەکاندا دەرکەوتن. کتێبی کردار باسی کەسانێک دەکات کە لە یەهودیاوە هاتن و دەیانگوت ئەگەر خەتەنە نەکرێن، ڕزگار نابن.",
+    "e": [
+     [
+      "biblegateway",
+      "Unless you are circumcised after the custom of Moses"
+     ],
+     [
+      "w2",
+      "held in Jerusalem c. AD 48–50"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ململانێکە لە ئۆرشەلیم و ئەنتاکیا گەرم بوو.",
+    "e": [
+     [
+      "w",
+      "notably at the Council of Jerusalem and the incident at Antioch"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پۆڵس لە نامەی گەلاتیادا دەڵێت پەترۆس لە ترسی لایەنگرانی خەتەنە لە نانخواردن لەگەڵ ناجوولەکەدا کشایەوە و پۆڵس خۆیشی ڕووبەڕووی وەستایەوە.",
+     "e": [
+      [
+       "biblegateway2",
+       "I resisted him to his face, because he stood condemned"
+      ],
+      [
+       "biblegateway2",
+       "fearing those who were of the circumcision"
+      ]
+     ]
+    },
+    {
+     "t": "ئینسایکلۆپیدیای مەکلینتۆک و سترۆنگ بە دوو دەستەیان دادەنێت: دەستەیەک شەریعەتی تەنیا بۆ باوەڕدارە جوولەکەکان بە پێویست دەزانی و دەستەیەک بۆ ناجوولەکەکانیش.",
+     "e": [
+      [
+       "ms",
+       "while others looked upon it as obligatory also for the heathen"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو باوەڕدارانی ناجوولەکەش دەبێت خەتەنە بکرێن و شەریعەتی مووسا بپارێزن.",
+     "e": [
+      [
+       "biblegateway",
+       "to command them to keep the law of Moses"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوەکە لە کردارێکی یۆنانییەوە هاتووە، واتە وەک جوولەکە ژیان، کە پۆڵس لە نامەی گەلاتیادا بەکاری دەهێنێت. زۆربەی زانیارییەکان لە نامەکانی پۆڵسەوە هاتوون، کە بە توندی دژیان بوو.",
+    "e": [
+     [
+      "w",
+      "used once in the Greek New Testament (Galatians 2:14)"
+     ],
+     [
+      "w",
+      "strenuously opposed and criticized for their behavior by the Apostle Paul"
+     ]
+    ]
+   },
+   "sources": {
+    "biblegateway": {
+     "title": "Acts 15:1–29 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Acts%2015%3A1-29&version=WEB"
+    },
+    "w": {
+     "title": "Judaizers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Judaizers"
+    },
+    "biblegateway2": {
+     "title": "Galatians 2:1–21 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Galatians%202%3A1-21&version=WEB"
+    },
+    "ms": {
+     "title": "Judaizing Christians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/J/judaizing-christians.html"
+    },
+    "w2": {
+     "title": "Council of Jerusalem — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Council_of_Jerusalem"
+    }
+   }
+  },
+  {
+   "id": "pauline-christianity",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "unknown",
+   "names": {
+    "ku": "مەسیحییەتی پۆڵسی",
+    "orig": "Paulinisches Christentum",
+    "en": "Pauline Christianity",
+    "aka": [
+     "Gentile Christianity",
+     "مەسیحییەتی ناجوولەکەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی یەکەمدا لەسەر فێرکردن و نامەکانی پۆڵسی نێردراو گەشەی کرد.",
+    "e": [
+     [
+      "w",
+      "the beliefs and doctrines espoused by the Hellenistic-Jewish Apostle Paul through his writings"
+     ],
+     [
+      "w2",
+      "became one of its most influential missionaries following his conversion"
+     ],
+     [
+      "w3",
+      "was a Christian apostle who spread the teachings of Jesus in the first century AD"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پۆڵس جوولەکەیەکی فەریسی بوو. سەرەتا باوەڕدارانی دەچەوساندەوە، پاشان باوەڕی هێنا و مزگێنییەکەی بۆ ناجوولەکەکان برد.",
+    "e": [
+     [
+      "w2",
+      "a Jew of the Pharisaic school who had initially persecuted the Jesus movement"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆی فیرقەیەکی سەربەخۆ نەبوو. ناوێکە کە توێژەران لە سەدەی بیستەمدا دایانناوە، بۆ ئەوەی ڕەوتەکانی سەرەتای مەسیحییەت لە یەک جیا بکەنەوە.",
+     "e": [
+      [
+       "w",
+       "first came into use in the 20th century among scholars who proposed different strands of thought within Early Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "ڕەوتی «ئۆرتۆدۆکسی سەرەتایی» کە کڵێسا گەورەکانی لێ پەیدا بوون زۆر پشتی بە نووسینەکانی پۆڵس بەستووە.",
+     "e": [
+      [
+       "w",
+       "relies heavily on Pauline theology and beliefs"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی سەرەکی ئەوەیە کە ناجوولەکەکان بە باوەڕ بە مەسیح دەچنە ناو پەیمانی خواوە و پێویستیان بە خەتەنە و هەموو تەورات نییە.",
+     "e": [
+      [
+       "w2",
+       "without full adherence to the Torah, including circumcision"
+      ],
+      [
+       "w",
+       "emphasis on inclusion of the Gentiles into God's New Covenant"
+      ]
+     ]
+    },
+    {
+     "t": "پۆڵس جەخت دەکاتەوە کە ڕزگاری بە بەخشندەیی خوا دێت.",
+     "e": [
+      [
+       "w",
+       "Paul insists that salvation is received by the grace of God"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک توێژەر دەڵێن پۆڵس لە فێرکردنی عیسا و یەکەم باوەڕدارە جوولەکەکان دوور کەوتەوە. بەڵام لەم دواییانەدا زیاتر وەک جوولەکەیەک دەبینرێت کە لەگەڵ شاگردەکانی ئۆرشەلیم هاوڕا بوو.",
+    "e": [
+     [
+      "w",
+      "Paul's writings contain teachings that are different from the original teachings of Jesus"
+     ],
+     [
+      "w",
+      "increasing acceptance of Paul as a fundamentally Jewish figure in line with the original disciples in Jerusalem"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Pauline Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pauline_Christianity"
+    },
+    "w2": {
+     "title": "Jewish Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_Christianity"
+    },
+    "w3": {
+     "title": "Paul the Apostle — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Paul_the_Apostle"
+    }
+   }
+  },
+  {
+   "id": "johannine-community",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "christianity",
+   "type": "کۆمەڵە",
+   "status": "unknown",
+   "names": {
+    "ku": "کۆمەڵەی یۆحەنا",
+    "orig": "Johannine community",
+    "en": "Johannine community",
+    "aka": [
+     "Johannine Christianity"
+    ]
+   },
+   "begin": {
+    "t": "بەپێی گریمانەکە، لە کۆتاییی سەدەی یەکەمدا کۆمەڵەیەکی مەسیحی بوو کە لەبەر باوەڕی بە مەسیحبوونی عیسا لە کەنیشتی جوولەکە دەرکرابوو.",
+    "e": [
+     [
+      "w",
+      "late-1st-century Christian community excommunicated from the Jewish synagogue"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئینجیلی یۆحەنادا سێ جار باسی دەرکردن لە کەنیشت هاتووە. توێژەران ئەمە بە ڕەنگدانەوەی ناکۆکیی کۆمەڵەکە لەگەڵ جوولەکە دەزانن.",
+     "e": [
+      [
+       "earlychristianwritings",
+       "The word aposynagogos is found three times in the gospel (9:22, 12:42, 16:2)"
+      ],
+      [
+       "earlychristianwritings",
+       "the Johannine community stood in opposition"
+      ]
+     ]
+    },
+    {
+     "t": "ئەمە گریمانەی توێژەرانە: دەڵێن کۆمەڵەیەک هەبووە کە بایەخێکی زۆری بە ئینجیلی یۆحەنا داوە.",
+     "e": [
+      [
+       "w",
+       "hypothesized ancient Christian community which placed great emphasis on the Gospel of John"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی توێژەر هارۆڵد ئەتریج، ناکۆکی کۆمەڵەکەی دابەش کرد: بەشێکی تێکەڵی «کڵێسای گەورە» بوو و بەشەکەی تری کاری کردە سەر ئەو بزووتنەوانەی کە دواتر بە «گنۆسی» ناو بران.",
+     "e": [
+      [
+       "w",
+       "Disputes eventually divided the community"
+      ],
+      [
+       "w",
+       "influenced various second-century movements, characterized by their opponents and much modern scholarship as"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئەتریج دەڵێت پێیان وابوو خوا ویستی خۆی بۆ ڕزگارکردنی مرۆڤ بە تەواوی لە عیسادا ئاشکرا کردووە و «فارقلیت»، واتە ڕۆحی پیرۆز، ڕێنماییان دەکات.",
+     "e": [
+      [
+       "w",
+       "an intense devotion to Jesus as the definitive revelation of God's salvific will"
+      ],
+      [
+       "w",
+       "under the guidance of the Spirit-Paraclete"
+      ],
+      [
+       "w",
+       "through the Holy Spirit (Paraclete)"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە سەدەی بیستەمدا ئەم گریمانەیە باڵادەست بوو، بەڵام ئەمڕۆ هێزی جارانی نەماوە. هەندێک توێژەر، وەک ئادێل ڕاینهارتز و ڕۆبەرت کایزار، دەڵێن بەڵگەیەک بۆ بوونی کۆمەڵەیەکی وا نییە.",
+    "e": [
+     [
+      "w",
+      "has lost its dominance in contemporary scholarship"
+     ],
+     [
+      "w",
+      "cite the lack of evidence for such a community"
+     ],
+     [
+      "w",
+      "The Johannine community hypothesis, which led scholarship for much of the twentieth century"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Johannine community — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Johannine_community"
+    },
+    "earlychristianwritings": {
+     "title": "Gospel of John – Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/john.html"
+    }
+   }
+  },
+  {
+   "id": "ebionites",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "jerusalem-church",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئیبیۆنییەکان",
+    "orig": "Ἐβιωναῖοι",
+    "en": "Ebionites",
+    "aka": [
+     "ئیبیۆنایت",
+     "هەژاران"
+    ]
+   },
+   "begin": {
+    "t": "ناویان یەکەم جار نزیکەی ساڵی ١٨٠ لای ئێرینایۆس دەردەکەوێت.",
+    "e": [
+     [
+      "w",
+      "first applied by Irenaeus in the second century"
+     ],
+     [
+      "w2",
+      "Due to its reference to Eleutherus as the current bishop of Rome, the work is usually dated c. 180"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نووسەرە کۆنەکانی وەک تێرتولیان و ئەپیفانیۆس دەڵێن دامەزرێنەرەکەیان کەسێک بوو بە ناوی ئیبیۆن. توێژەران ئەمە بە هەڵە دەزانن: ناوەکە لە وشەی عیبریی «هەژاران»ەوە هاتووە.",
+    "e": [
+     [
+      "ce",
+      "derive the name of the sect from a certain Ebion, its supposed founder"
+     ],
+     [
+      "ce",
+      "is probably only an invention to account for the name Ebionites"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئەپیفانیۆس لە ساڵی ٣٧٥دا باسی ئیبیۆنییەکانی قوبرس دەکات. لە سەدەی پێنجەمدا تیۆدۆرێت دەڵێت چیتر لەو ناوچەیە نەماون.",
+    "e": [
+     [
+      "w",
+      "Theodoret of Cyrrhus reported that they were no longer present in the region"
+     ],
+     [
+      "w",
+      "In 375, Epiphanius records the settlement of Ebionites on Cyprus"
+     ],
+     [
+      "ce2",
+      "Bishop of Cyrus in the Province of the Euphrates from 423 to 458"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژهەڵاتی ڕووباری ئوردن و سووریا.",
+    "e": [
+     [
+      "encyclopedia",
+      "emigrated from Palestine to Transjordan and Syria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "فیرقەیەکی مەسیحییە جوولەکەکان بوون. تەنیا ئینجیلی مەتایان بەکار دەهێنا و پۆڵسیان ڕەت دەکردەوە، چونکە پێیان وابوو لە شەریعەت هەڵگەڕاوەتەوە.",
+     "e": [
+      [
+       "na",
+       "They use the Gospel according to Matthew only, and repudiate the Apostle Paul"
+      ],
+      [
+       "na",
+       "maintaining that he was an apostate from the law"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئێرینایۆس دەڵێت خەتەنە دەکەن، نەریتەکانی شەریعەت دەپارێزن و ئۆرشەلیم وەک ماڵی خوا پیرۆز دەگرن.",
+     "e": [
+      [
+       "na",
+       "they practise circumcision, persevere in the observance of those customs which are enjoined by the law"
+      ],
+      [
+       "na",
+       "they even adore Jerusalem as if it were the house of God"
+      ]
+     ]
+    },
+    {
+     "t": "عیسایان بە مەسیح و مرۆڤێکی ڕاستکار دەزانی، نەک بە خوا. پێیان وابوو بەهۆی پاراستنی شەریعەتەوە، خوا لە کاتی تەعمیدەکەیدا هەڵی بژارد.",
+     "e": [
+      [
+       "w",
+       "was adopted by God at his baptism to fulfill the role of prophet and Jewish Messiah"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان دەیانگوت عیسا کوڕی سروشتیی یوسف و مەریەمە. کەمینەیەکیان لەدایکبوونی لە کچێنیان قبووڵ بوو.",
+     "e": [
+      [
+       "w",
+       "affirming that he was the natural son of Joseph and Mary, while a minority believed in the virgin birth"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا ئەپیفانیۆس دەڵێت دژی قوربانیی ئاژەڵ بوون و گۆشتیان نەدەخوارد. ڕستەیەکیش لە ئینجیلەکەیان دەگوازێتەوە: «هاتووم قوربانییەکان لەناو ببەم.»",
+     "e": [
+      [
+       "w",
+       "opposed animal sacrifice and embraced vegetarianism"
+      ],
+      [
+       "earlychristianwritings",
+       "I came to destroy the sacrifices"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "ئینجیلێکیان هەبوو کە تەنیا چەند پارچەیەکی لە کتێبەکەی ئەپیفانیۆسدا ماوەتەوە.",
+     "e": [
+      [
+       "earlychristianwritings",
+       "is known only by the quotations from Epiphanius"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نزیکەی هەموو زانیارییەکان لە دژەکانیانەوە هاتوون، واتە باوکانی کڵێسا، بۆیە پێویستە بە وریاییەوە وەربگیرێن.",
+    "e": [
+     [
+      "w",
+      "derives from the polemical reports by their proto-orthodox and later orthodox Christian opponents"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ebionites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ebionites"
+    },
+    "ce": {
+     "title": "Ebionites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05242c.htm"
+    },
+    "encyclopedia": {
+     "title": "Ebionites | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ebionites"
+    },
+    "na": {
+     "title": "Against Heresies, I.26 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103126.htm"
+    },
+    "earlychristianwritings": {
+     "title": "The Gospel of the Ebionites — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/text/gospelebionites.html"
+    },
+    "w2": {
+     "title": "Against Heresies — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Against_Heresies"
+    },
+    "ce2": {
+     "title": "Marcionites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/09645c.htm"
+    }
+   }
+  },
+  {
+   "id": "nazarenes",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "jerusalem-church",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "نازۆرییەکان",
+    "orig": "Ναζωραῖοι",
+    "en": "Nazarenes",
+    "aka": [
+     "Nazoreans"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی یەکەمدا «نازۆری» ناوێک بوو بۆ هەموو شوێنکەوتووانی عیسای ناسیرە. وەک ناوی فیرقەیەکی تایبەت لە سەدەی چوارەمدا لای ئەپیفانیۆس دەردەکەوێت.",
+    "e": [
+     [
+      "w",
+      "the term simply designated followers of Jesus of Nazareth"
+     ],
+     [
+      "w",
+      "does not occur until Epiphanius"
+     ],
+     [
+      "w",
+      "an early Jewish Christian sect in first-century Judaism or more likely a 2nd century sect or a Syrian sect from the 4th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سووریا و ڕۆژهەڵاتی ئوردن. ئەپیفانیۆس باسی حەڵەب (بیرۆیا)، پێلا و باسانیتیس دەکات.",
+    "e": [
+     [
+      "w",
+      "eventually spread outwards to Beroea (Aleppo) and Basanitis"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئەپیفانیۆس دەڵێت لە نەوەی ئەو باوەڕدارە جوولەکانەن کە پێش گەمارۆی ئۆرشەلیم بەرەو پێلا هەڵاتن.",
+    "e": [
+     [
+      "w",
+      "fled Jerusalem because of Jesus' prophecy of its coming siege"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جوولەکە بوون، تەوراتیان دەپاراست و باوەڕیان بە عیسا هەبوو. جیرۆم لە سەردەمی خۆیدا دەڵێت لە کەنیشتەکانی ڕۆژهەڵاتدا هەن و فەریسییەکان نەفرەتیان لێ دەکەن.",
+     "e": [
+      [
+       "w",
+       "a sect of Jewish Christians who continued to observe the Torah"
+      ],
+      [
+       "na",
+       "is even now condemned by the Pharisees"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جیرۆم دەڵێت باوەڕیان بە «مەسیح، کوڕی خوا» هەیە کە لە مەریەمی کچێن لەدایک بووە، ئازاری چەشتووە و هەستاوەتەوە.",
+     "e": [
+      [
+       "na",
+       "they believe in Christ the Son of God, born of the Virgin Mary"
+      ]
+     ]
+    },
+    {
+     "t": "بە پێچەوانەی ئیبیۆنییەکان، نێردرانی پۆڵسیان بۆ ناجوولەکەکان قبووڵ بوو.",
+     "e": [
+      [
+       "w",
+       "accepted Paul's mission to the gentiles"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "ئینجیلی مەتایان بە عیبری یان ئارامی هەبوو. پارچەکانی «ئینجیلی نازۆرییەکان» لە نووسینەکانی جیرۆمەوە کۆ کراونەتەوە.",
+     "e": [
+      [
+       "w",
+       "the Gospel of Matthew in Hebrew or Aramaic"
+      ],
+      [
+       "w",
+       "partially reconstructed from the writings of Jerome"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "وشەی قورئانیی «نصارى» لە هەمان ناوەوە دێت، بەڵام لە عەرەبیدا ناوی گشتیی مەسیحییەکانە، نەک تەنیا ناوی ئەم فیرقەیە.",
+    "e": [
+     [
+      "w",
+      "The name also exists in the Quran and modern Arabic"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Nazarene (sect) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nazarene_(sect)"
+    },
+    "na": {
+     "title": "Letter 75 (Augustine) or 112 (Jerome) — New Advent",
+     "url": "https://www.newadvent.org/fathers/1102075.htm"
+    }
+   }
+  },
+  {
+   "id": "elcesaites",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "jerusalem-church",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئێلخەساییەکان",
+    "orig": "Ἠλχασαΐ",
+    "en": "Elcesaites",
+    "aka": [
+     "Elkesaites",
+     "Elchasaites",
+     "المغتسلة",
+     "سەمپسییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی دووەمدا لە ڕۆژهەڵاتی ئوردن پەیدا بوون. کتێبەکەیان خۆی بە ساڵی سێیەمی ئیمپراتۆر تراجان (نزیکەی ساڵی ١٠٠) دەبەستێتەوە.",
+    "e": [
+     [
+      "w",
+      "originated in the Transjordan"
+     ],
+     [
+      "w",
+      "a new remission of sins had been proclaimed in the third year of Trajan (100 AD)"
+     ],
+     [
+      "w",
+      "was active between the early second century and the fifth century AD"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "باوکانی کڵێسا دەڵێن کەسێک بوو بە ناوی ئێلخەسای. هەندێک توێژەر پێیان وایە ئەمە ناوی کتێبەکە بووە، نەک ناوی کەسێک.",
+    "e": [
+     [
+      "w",
+      "derives from the alleged founder"
+     ],
+     [
+      "ms",
+      "is probably not the name of a person, but the name of a book"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژهەڵاتی ئوردن و پاشان خوارووی میزۆپۆتامیا، واتە باشووری عێراقی ئەمڕۆ، لە دەوڵەتی ساسانیدا.",
+    "e": [
+     [
+      "w",
+      "ancient Jewish Christian sect in Lower Mesopotamia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هیپۆلیتۆس دەڵێت لەنێوان ٢١٧ و ٢٢٢دا پیاوێک بە ناوی ئەلکیبیادیس لە ئەپامیای سووریاوە کتێبەکەیانی هێنا بۆ ڕۆما و گوتی ئێلخەسای لە پارتیا وەریگرتووە.",
+     "e": [
+      [
+       "na",
+       "he repaired to Rome; and he brought some book, alleging that a certain just man, Elchasai, had received this from Serae, a town of Parthia"
+      ],
+      [
+       "ce",
+       "under Callistus (217-222) a cunning individual called Alcibiades"
+      ]
+     ]
+    },
+    {
+     "t": "دەستنووسی مانیی کۆڵن دەڵێت دایک و باوکی مانی، دامەزرێنەری ئایینی مانەوی، شوێنکەوتووی «ئەلخەسایۆس»ی پێغەمبەر بوون.",
+     "e": [
+      [
+       "w",
+       "describes the parents of Mani, founder of Manichaeism, as"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن نەدیم لە «الفهرست»دا، نزیکەی ساڵی ٩٨٧، باسی «المغتسلة» دەکات: فیرقەیەک کە «الحسيح»یان بە دامەزرێنەری خۆیان دەزانی. زۆر کەس بە ئێلخەساییەکانیان دادەنێن.",
+     "e": [
+      [
+       "w",
+       "a sect of Sabians in the desert who counted al-Hasih"
+      ],
+      [
+       "w",
+       "the Arabic Muslim scholar ibn al-Nadim, c. 987, found Mogtasilah"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خەتەنە و شەریعەتیان بە پێویست دەزانی و لە نوێژدا ڕوویان لە ئۆرشەلیم دەکرد.",
+     "e": [
+      [
+       "na",
+       "believers ought to be circumcised and live according to the Law"
+      ],
+      [
+       "w",
+       "Prayer was to be made not to the East, but always towards Jerusalem"
+      ]
+     ]
+    },
+    {
+     "t": "غوسڵی دووبارەیان بۆ پاکبوونەوە و لێخۆشبوونی گوناه دەکرد، تەنانەت گوناهە گەورەکانیش.",
+     "e": [
+      [
+       "w",
+       "performed frequent baptisms for purification"
+      ],
+      [
+       "na",
+       "let him be baptized a second time in the name of the Great and Most High God"
+      ]
+     ]
+    },
+    {
+     "t": "لە کتێبەکەیاندا فریشتەیەکی زەبەلاح دەردەکەوێت کە کوڕی خوایە و خوشکەکەی ڕۆحی پیرۆزە.",
+     "e": [
+      [
+       "w",
+       "This giant angel was the Son of God, who was accompanied by his sister, the Holy Ghost"
+      ]
+     ]
+    },
+    {
+     "t": "قوربانیی ئاژەڵیان بە تەواوی ڕەت دەکردەوە.",
+     "e": [
+      [
+       "jewishencyclopedia",
+       "sacrificing had not been enjoined upon the Patriarchs, and condemned it altogether"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی ئێلخەسای: تەنیا چەند پارچەیەکی لە نووسینی باوکانی کڵێسادا ماوە.",
+     "e": [
+      [
+       "jewishencyclopedia",
+       "Fragments of this book, found in the works of the Church Fathers, have recently been collected"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکان زۆربەیان دژیان بوون: هیپۆلیتۆس، ئۆریگێن و ئەپیفانیۆس.",
+    "e": [
+     [
+      "w",
+      "Its existence is primarily known through the writings of early Church Fathers"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Elcesaites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Elcesaites"
+    },
+    "ms": {
+     "title": "Elkesaites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/E/elkesaites.html"
+    },
+    "na": {
+     "title": "Refutation of All Heresies, Book IX (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050109.htm"
+    },
+    "jewishencyclopedia": {
+     "title": "ELCESAITES - JewishEncyclopedia.com",
+     "url": "https://www.jewishencyclopedia.com/articles/5513-elcesaites"
+    },
+    "ce": {
+     "title": "Elcesaites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05372a.htm"
+    }
+   }
+  },
+  {
+   "id": "cerinthians",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "کێرینتۆسییەکان",
+    "orig": "Κήρινθος",
+    "en": "Cerinthians",
+    "aka": [
+     "شوێنکەوتووانی کێرینتۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی یەکەمدا لە ئاسیای بچووک.",
+    "e": [
+     [
+      "w",
+      "Cerinthus flourished during the second half of the first century"
+     ],
+     [
+      "ce",
+      "In Asia he founded a school and gathered disciples"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کێرینتۆس. ئێرینایۆس دەڵێت لە میسر خوێندبووی. نەریتی کۆن بە هاوچەرخ و دژی یۆحەنای نێردراوی دادەنێت.",
+    "e": [
+     [
+      "na",
+      "a man who was educated in the wisdom of the Egyptians"
+     ],
+     [
+      "w",
+      "a contemporary to and opponent of John the Evangelist"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکێکی کۆن دەڵێت یۆحەنا کاتێک زانی کێرینتۆس لە حەمامەکەدایە، لە حەمامەکە هاتە دەرەوە و گوتی: «با ڕابکەین، نەوەکو حەمامەکە بڕووخێت.»",
+     "e": [
+      [
+       "na2",
+       "Let us flee, lest the bath fall; for Cerinthus, the enemy of the truth, is within"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئێرینایۆس دەڵێت پێی وابوو جیهان بەدەستی خوای باڵا دروست نەکراوە، بەڵکوو بە هێزێکی نزمتر کە خوای باڵای نەدەناسی.",
+     "e": [
+      [
+       "na",
+       "the world was not made by the primary God, but by a certain Power far separated from him"
+      ]
+     ]
+    },
+    {
+     "t": "عیسای بە مرۆڤ و کوڕی یوسف و مەریەم دەزانی. دەیگوت «مەسیح» دوای تەعمید وەک کۆترێک هاتە سەری و پێش خاچدان بەجێی هێشت.",
+     "e": [
+      [
+       "na",
+       "as being the son of Joseph and Mary according to the ordinary course of human generation"
+      ],
+      [
+       "na",
+       "Christ descended upon him in the form of a dove from the Supreme Ruler"
+      ]
+     ]
+    },
+    {
+     "t": "ئەوسابیۆس، بە گێڕانەوە لە گایۆس، دەڵێت پێی وابوو دوای هەستانەوە پاشایەتیی مەسیح لەسەر زەوی و لە ئۆرشەلیم دادەمەزرێت.",
+     "e": [
+      [
+       "na2",
+       "after the resurrection the kingdom of Christ will be set up on earth"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیچ نووسینێکی نەماوەتەوە و هەموو زانیارییەکان لە دژەکانییەوە هاتوون.",
+    "e": [
+     [
+      "w",
+      "All that is known about Cerinthus comes from the writings of his theological opponents"
+     ],
+     [
+      "ce",
+      "No writings of any kind have come down to us"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Cerinthus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cerinthus"
+    },
+    "ce": {
+     "title": "Cerinthus — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/03539a.htm"
+    },
+    "na": {
+     "title": "Against Heresies, I.26 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103126.htm"
+    },
+    "na2": {
+     "title": "Church History, Book III (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250103.htm"
+    }
+   }
+  },
+  {
+   "id": "symmachians",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "ebionites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سیماخۆسییەکان",
+    "orig": "Symmachiani",
+    "en": "Symmachians",
+    "aka": [
+     "شوێنکەوتووانی سیماخۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی دووەمدا. ناوەکە دەگەڕێننەوە بۆ سیماخۆس، کە پەیمانی کۆنی بۆ یۆنانی وەرگێڕا.",
+    "e": [
+     [
+      "w",
+      "late 2nd century AD) was a writer who translated the Hebrew Bible into Greek"
+     ],
+     [
+      "ms",
+      "that the Symmachians were disciples of Symmachus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئۆگستین دەڵێت لە سەردەمی ئەودا ژمارەیان زۆر کەم بوو و هەم خەتەنەی جوولەکە و هەم تەعمیدی مەسیحییان دەکرد.",
+     "e": [
+      [
+       "ms",
+       "that they were but few in number in his time, and that they practiced both Jewish circumcision and Christian baptism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نووسەرێک کە بە ئەمبرۆز ناسراوە دەڵێت هەموو شەریعەتیان دەپاراست، خۆیان بە مەسیحی ناو دەبرد و پێیان وابوو مەسیح تەنیا مرۆڤێکە.",
+     "e": [
+      [
+       "ms",
+       "kept the whole law, called themselves Christians"
+      ],
+      [
+       "ms",
+       "in the belief that Christ was merely a man"
+      ]
+     ]
+    },
+    {
+     "t": "فیلاستریۆس بە جۆرێکی زۆر جیاواز باسیان دەکات و دەڵێت پێیان وابوو جەستەی مرۆڤ دروستکراوی شەیتانە. ئەم ڕاپۆرتە لەگەڵ سەرچاوەکانی تر ناگونجێت.",
+     "e": [
+      [
+       "ms",
+       "who taught that the human body was not created by God, but by the devil"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوسابیۆس سیماخۆسی بە ئیبیۆنی دەزانی، بەڵام ئەمڕۆ زۆربەی توێژەران ئەمە بە جێی متمانە نازانن.",
+    "e": [
+     [
+      "w",
+      "inferred that Symmachus was an Ebionite"
+     ],
+     [
+      "w",
+      "but this is now generally thought to be unreliable"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Symmachians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Symmachians"
+    },
+    "ms": {
+     "title": "Symmachians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/S/symmachians.html"
+    }
+   }
+  },
+  {
+   "id": "pseudo-clementine-community",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "ebionites",
+   "type": "کۆمەڵە",
+   "status": "unknown",
+   "names": {
+    "ku": "کۆمەڵەکانی پشت نووسراوە کلێمێنتییەکان",
+    "orig": "Κλημέντια",
+    "en": "Groups behind the Pseudo-Clementines",
+    "aka": [
+     "Pseudo-Clementines",
+     "Clementine Homilies"
+    ]
+   },
+   "begin": {
+    "t": "نووسراوەکە چیرۆکێکی مەسیحیی سەدەی سێیەمە لەبارەی کلێمێنتی ڕۆمی و پەترۆس. دوو دەقی لێ ماوەتەوە کە «وتارەکان» و «ناسینەوەکان»ن و لە سەدەی چوارەمدا دانراون.",
+    "e": [
+     [
+      "w",
+      "late antique third-century Christian romance"
+     ],
+     [
+      "w",
+      "Both were composed in the fourth-century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک توێژەر دەڵێن بەشێکی کۆنی ئەم نووسراوانە بەرهەمی گرووپێکی جوولەکە-مەسیحیی وەک ئیبیۆنییەکانە.",
+     "e": [
+      [
+       "encyclopedia",
+       "are thought by some scholars to have had an Ebionite origin"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو توێژەران هاوڕا نین. ئینسایکلۆپیدیای کاسۆلیک دەڵێت دەقەکان بۆ مەسیحییە تەعمیدکراوەکانی هیچ فیرقەیەک نەنووسراون.",
+     "e": [
+      [
+       "ce",
+       "the original writings were not intended for the use of baptized Christians of any sect"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "مەسیح بە «پێغەمبەری ڕاستەقینە» ناو دەبەن: بێ گوناهە و تاکە کەسێکە کە ڕاگەیاندنی ڕاستیی پێ سپێردراوە.",
+     "e": [
+      [
+       "ce",
+       "Christ is always spoken of as"
+      ],
+      [
+       "na",
+       "sinless, merciful, alone entrusted with the declaration of the truth"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن بەشی هەڵە و درۆ تێکەڵی کتێبە پیرۆزەکان کراوە، بۆ ئەوەی خەڵک تاقی بکرێنەوە.",
+     "e": [
+      [
+       "na2",
+       "even the falsehoods of Scripture are with good reason presented for a test"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«وتارە کلێمێنتییەکان» و «ناسینەوە کلێمێنتییەکان» کە بۆ سریانی، لاتینی، عەرەبی و چەند زمانێکی تر وەرگێڕدراون.",
+     "e": [
+      [
+       "w",
+       "translations and recensions of them appeared in Syriac, Greek, Latin, Ethiopic, Arabic"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوی کۆمەڵەکە لە هیچ سەرچاوەیەکی کۆندا نەهاتووە. بوونی لە دەقەکانەوە بە گریمانە دەرهێنراوە.",
+    "e": [
+     [
+      "ce",
+      "a good many modern critics accept the \"adjuration\" with the utmost gravity as the secret rite of an obscure and very early sect of Judaizers"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Clementine literature — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Clementine_literature"
+    },
+    "encyclopedia": {
+     "title": "Ebionites | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ebionites"
+    },
+    "ce": {
+     "title": "Clementines — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/04039b.htm"
+    },
+    "na": {
+     "title": "Clementine Homily 2 — New Advent",
+     "url": "https://www.newadvent.org/fathers/080802.htm"
+    },
+    "na2": {
+     "title": "Clementine Homily 3 — New Advent",
+     "url": "https://www.newadvent.org/fathers/080803.htm"
+    }
+   }
+  },
+  {
+   "id": "nicolaitans",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "نیکۆلایتییەکان",
+    "orig": "Νικολαΐται",
+    "en": "Nicolaitans",
+    "aka": [
+     "Nicolaites",
+     "Nicolaism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی نێردراواندا لە ئاسیای بچووک. کتێبی ئاشکراکردن (بینینەکانی یۆحەنا) لە نامەکانیدا بۆ ئەفەسۆس و پێرگامۆن دوو جار ناویان دەهێنێت.",
+    "e": [
+     [
+      "w",
+      "an early Christian sect mentioned twice in the Book of Revelation"
+     ],
+     [
+      "biblegateway",
+      "you hate the works of the Nicolaitans"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئێرینایۆس دەڵێت شوێنکەوتووی نیکۆلاسن، یەکێک لە حەوت شەمماسە یەکەمەکە. ئەوسابیۆس دەڵێت نیکۆلاس خۆی ژیانێکی پاکی هەبوو و ناوی ئەویان بە ناڕەوا بەکار هێناوە.",
+    "e": [
+     [
+      "na",
+      "followers of that Nicolas who was one of the seven first ordained to the diaconate"
+     ],
+     [
+      "na2",
+      "Nicolaus had to do with no other woman than her to whom he was married"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئەوسابیۆس دەڵێت زۆر کەم مانەوە.",
+    "e": [
+     [
+      "na2",
+      "made its appearance and lasted for a very short time"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئاشکراکردن ستایشی کڵێسای ئەفەسۆس دەکات کە ڕقی لە کردەوەکانیانە و ڕەخنە لە کڵێسای پێرگامۆن دەگرێت کە هەندێک شوێنکەوتوویان تێدایە.",
+     "e": [
+      [
+       "w",
+       "the church in Pergamos was rebuked"
+      ],
+      [
+       "w",
+       "So you also have some who hold to the teaching of the Nicolaitans"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دژەکانیان دەڵێن خواردنی گۆشتی قوربانیی بتەکان و داوێنپیسییان بە گوناه نەدەزانی.",
+     "e": [
+      [
+       "na",
+       "teaching that it is a matter of indifference to practise adultery, and to eat things sacrificed to idols"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیاریی دڵنیا لەبارەیانەوە زۆر کەمە. هەندێک پێیان وایە ناوەکە تەنیا ڕەمزە بۆ شوێنکەوتووانی «بەلعام» کە لە هەمان بەشدا هاتووە.",
+    "e": [
+     [
+      "ce",
+      "about the character and existence of which there is little certainty"
+     ],
+     [
+      "ce",
+      "merely a symbolic manner of reference"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Nicolaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nicolaism"
+    },
+    "biblegateway": {
+     "title": "Revelation 2:1–16 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Revelation%202%3A1-16&version=WEB"
+    },
+    "na": {
+     "title": "Against Heresies, I.26 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103126.htm"
+    },
+    "na2": {
+     "title": "Church History, Book III (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250103.htm"
+    },
+    "ce": {
+     "title": "Nicolaites Or Nicolaitans — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/11067a.htm"
+    }
+   }
+  },
+  {
+   "id": "gnosticism",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "خێزانی فیرقەکان",
+   "status": "extinct",
+   "names": {
+    "ku": "گنۆسییەکان",
+    "orig": "Γνωστικοί",
+    "en": "Gnosticism",
+    "aka": [
+     "غنوصية"
+    ]
+   },
+   "begin": {
+    "t": "سەرچاوەی ڕاستەقینەی نازانرێت. نووسینە گنۆسییەکان لە سەدەی دووەمدا لەناو کۆمەڵە مەسیحییەکانی دەوری دەریای ناوەڕاستدا گەشەیان کرد.",
+    "e": [
+     [
+      "w",
+      "Although the exact origins of Gnosticism cannot be traced, Gnostic writings flourished among certain Christian groups in the Mediterranean during the second century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی یەک فیرقە نییە. توێژەرانی نوێ ئەم ناوەیان بۆ کۆمەڵێک گرووپی جیاواز داناوە کە چەند باوەڕێکی هاوبەشیان هەیە.",
+     "e": [
+      [
+       "w",
+       "an umbrella term used by modern scholars to describe different groups and beliefs that shared certain characteristics"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە لە وشەی یۆنانیی «گنۆسیس»ەوە هاتووە کە واتای زانین یان ناسینە.",
+     "e": [
+      [
+       "w",
+       "a feminine Greek noun which means \"knowledge\" or \"awareness\""
+      ]
+     ]
+    },
+    {
+     "t": "تا ساڵی ١٩٤٥ زۆربەی زانیارییەکان تەنیا لە دژەکانیانەوە هاتبوون. لەو ساڵەدا کتێبخانەی نەجع حەمادی لە میسر دۆزرایەوە و دەقی خودی گنۆسییەکانی تێدا بوو.",
+     "e": [
+      [
+       "w",
+       "limited to the biased, anti-heretical, and often incomplete writings of early Christian figures"
+      ],
+      [
+       "w",
+       "since the 1945 discovery in Egypt of the Nag Hammadi library"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو ڕزگاری بەوەیە کە مرۆڤ خۆی ڕاستەوخۆ بزانێت ڕەچەڵەکی خواییە، نەک بە گوێڕایەڵیی دەسەڵاتی کڵێسا.",
+     "e": [
+      [
+       "w",
+       "direct knowledge of one's own divine origin"
+      ],
+      [
+       "w",
+       "above the authority, traditions, and proto-orthodox teachings of organized religious institutions"
+      ]
+     ]
+    },
+    {
+     "t": "جیاوازییان دەکرد لەنێوان خوایەکی باڵای شاراوە و دروستکەرێکی نزمتری جیهانی ماددی کە بە «دیمیۆرگ» ناسراوە. زۆر جار ئەمەیان بە خوای پەیمانی کۆن دەزانی.",
+     "e": [
+      [
+       "w",
+       "a hidden, uncorrupted supreme being and an inherently corrupt or flawed demiurge"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکەکانی تەوراتیان بە پێچەوانە دەخوێندەوە. بۆ نموونە مار لای هەندێکیان هەڵگری زانینی ڕاستەقینە بوو.",
+     "e": [
+      [
+       "encyclopedia",
+       "They interpreted the stories in the Bible in a way opposite to their meaning and intention"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "ئینجیلی تۆماس، ئینجیلی فیلیپ، کتێبی نهێنیی یۆحەنا و دەیان دەقی تر لە کتێبخانەی نەجع حەمادی.",
+     "e": [
+      [
+       "w",
+       "a collection of rare early Christian and Gnostic texts"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە ساڵانی ١٩٩٠ەوە توێژەران مشتومڕ دەکەن: ئایا «گنۆسیزم» جۆرێکی مەسیحییەتی سەرەتاییە، ئایینێکی جیایە، یان تەنیا ناوێکە کە نووسەرانی کڵێسا بۆ دژەکانیان دایانناوە؟",
+    "e": [
+     [
+      "w",
+      "an artificial category created by early orthodox Christians to label heresies"
+     ],
+     [
+      "w",
+      "modern scholars question the usefulness of"
+     ],
+     [
+      "w",
+      "Since the 1990s, scholars have debated whether \"Gnosticism\" is a form of early Christianity"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Gnosticism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gnosticism"
+    },
+    "encyclopedia": {
+     "title": "Gnosticism | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/gnosticism"
+    }
+   }
+  },
+  {
+   "id": "simonians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سیمۆنییەکان",
+    "orig": "Σιμωνιανοί",
+    "en": "Simonians",
+    "aka": [
+     "شوێنکەوتووانی سیمۆنی جادووگەر"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا وەک فیرقە لە سووریا، ئاسیای بچووک و ڕۆما هەبوون. خۆیان دەگەڕاندەوە بۆ سیمۆنی سامیری لە سەدەی یەکەم.",
+    "e": [
+     [
+      "w",
+      "a Gnostic sect of the 2nd century which regarded Simon Magus as its founder"
+     ],
+     [
+      "w",
+      "The sect flourished in Syria, in various districts of Asia Minor and at Rome"
+     ],
+     [
+      "w",
+      "the Simonians originated as a local Hebrew cult in the first century CE"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سیمۆنی جادووگەر، خەڵکی سامیرە. کتێبی کردار دەڵێت باوەڕی هێنا و تەعمید کرا، پاشان ویستی بە پارە هێزی ڕۆحی پیرۆز لە نێردراوان بکڕێت.",
+    "e": [
+     [
+      "encyclopedia",
+      "A magician of Samaria converted to Christianity by philip the deacon"
+     ],
+     [
+      "na",
+      "offering money to the apostles, thought he, too, might receive this power"
+     ]
+    ]
+   },
+   "end": {
+    "t": "پاشماوەکانیان تا سەدەی چوارەم مانەوە.",
+    "e": [
+     [
+      "w",
+      "which survived until the 4th century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئێرینایۆس سیمۆن بە سەرچاوەی هەموو لادانەکان دادەنێت.",
+     "e": [
+      [
+       "na",
+       "from whom all sorts of heresies derive their origin"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئێرینایۆس دەڵێت سیمۆن و هاوڕێکەی هێلێنایان دەپەرست و پەیکەریان بۆ دروست دەکردن.",
+     "e": [
+      [
+       "na",
+       "They also have an image of Simon fashioned after the likeness of Jupiter, and another of Helena"
+      ]
+     ]
+    },
+    {
+     "t": "لە کتێبێکدا کە دراوەتە پاڵ سیمۆن، ئاگر سەرچاوەی هەموو بوونە و هێزی بێسنوور لە هەموو شتێکدا هەیە.",
+     "e": [
+      [
+       "ms",
+       "The originating principle of the universe is fire"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ڕاگەیاندنی گەورە» کە هیپۆلیتۆس بەشێکی لێ گواستووەتەوە.",
+     "e": [
+      [
+       "ms",
+       "a summary of a work by Simon Magus, called The Great Announcement"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "توێژەر جۆن تێرنەر دەڵێت لە سەرەتادا کۆمەڵەیەکی ناوخۆیی بوو لەدەوری پیاوێکی پیرۆزی سامیری. دواتر، لەژێر کاریگەریی مەسیحییەتدا، سیمۆن کرا بە ڕزگارکەرێکی گنۆسی.",
+    "e": [
+     [
+      "w",
+      "the Simonians originated as a local Hebrew cult in the first century CE, which centered on a Samaritan holy man"
+     ],
+     [
+      "w",
+      "Simon was transformed into a Gnostic saviour"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Simonians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Simonians"
+    },
+    "encyclopedia": {
+     "title": "Simon Magus | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/simon-magus"
+    },
+    "na": {
+     "title": "Against Heresies, I.23 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103123.htm"
+    },
+    "ms": {
+     "title": "Simonians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/S/simonians.html"
+    }
+   }
+  },
+  {
+   "id": "menandrians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "simonians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مێناندرۆسییەکان",
+    "orig": "Μενανδριανοί",
+    "en": "Menandrians",
+    "aka": [
+     "شوێنکەوتووانی مێناندرۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی یەکەمدا لە ئەنتاکیا.",
+    "e": [
+     [
+      "w",
+      "a first-century AD Samaritan Gnostic and magician"
+     ],
+     [
+      "w",
+      "established a school in Antioch"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مێناندرۆسی سامیری. ئێرینایۆس بە جێنشینی سیمۆنی جادووگەری دادەنێت.",
+    "e": [
+     [
+      "na",
+      "The successor of this man was Menander, also a Samaritan by birth"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یوستینی شەهید، کە خۆی چەند کەسێکی لەم گرووپە بینیبوو، کۆنترین سەرچاوەیە لەبارەیانەوە.",
+     "e": [
+      [
+       "w",
+       "Justin Martyr is the oldest source of knowledge about Menander after he met some of the devoted Menandrians"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو جیهان بەدەستی فریشتەکان دروست کراوە و هێزی یەکەم لای کەس نەناسراوە.",
+     "e": [
+      [
+       "w",
+       "holding the belief that the world was made by angels"
+      ],
+      [
+       "w",
+       "the primary power continues unknown to all"
+      ]
+     ]
+    },
+    {
+     "t": "مێناندرۆس خۆی بە ڕزگارکەری نێردراو دەزانی. بەپێی ئێرینایۆس، دەیگوت ئەوەی تەعمیدی ئەو وەربگرێت پیر نابێت و نامرێت.",
+     "e": [
+      [
+       "w",
+       "those in receipt of Menander's water baptism no longer grew old and became immortal"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەموو زانیارییەکان لە دژەکانیانەوە هاتوون: یوستین، ئێرینایۆس و تێرتولیان.",
+    "e": [
+     [
+      "ms",
+      "according to the testimonies of Irenseus, Justin, and Tertullian"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Menander (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Menander_(gnostic)"
+    },
+    "na": {
+     "title": "Against Heresies, I.23 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103123.htm"
+    },
+    "ms": {
+     "title": "Menandrians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/M/menandrians.html"
+    }
+   }
+  },
+  {
+   "id": "saturnilians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "menandrians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ساتۆرنینۆسییەکان",
+    "orig": "Σατορνιλιανοί",
+    "en": "Saturnilians",
+    "aka": [
+     "Saturninians",
+     "Satornilus",
+     "ساتۆرنیلۆسییەکان"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵانی ١٠٠ تا ١٢٠ لە ئەنتاکیای سووریا.",
+    "e": [
+     [
+      "w",
+      "active 100–120 AD"
+     ],
+     [
+      "na",
+      "who was of that Antioch which is near Daphne"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ساتۆرنینۆس (ساتۆرنیلۆس)، کە دەگوترێت شاگردی مێناندرۆس بوو.",
+    "e": [
+     [
+      "w",
+      "supposed to be an apprentice of Menander"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئێرینایۆس دەڵێت ساتۆرنینۆس یەکەم کەس بوو کە مرۆڤی بە دوو جۆر دانا: خراپ و چاک.",
+     "e": [
+      [
+       "na",
+       "This heretic was the first to affirm that two kinds of men were formed by the angels"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو جیهان بەدەستی حەوت فریشتە دروست کراوە و خوای جوولەکە یەکێکە لەوان.",
+     "e": [
+      [
+       "na",
+       "were made by a certain company of seven angels"
+      ],
+      [
+       "na",
+       "he maintained that the God of the Jews was one of the angels"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت ڕزگارکەر جەستەی نەبوو و تەنیا بە ڕواڵەت مرۆڤ بوو. هات بۆ ڕزگارکردنی ئەوانەی «پریشکی ژیان»یان تێدایە.",
+     "e": [
+      [
+       "na",
+       "the Saviour was without birth, without body, and without figure, but was, by supposition, a visible man"
+      ],
+      [
+       "na",
+       "those who possess the spark of his life"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێبازێکی زاهیدانەی توندیان هەبوو: زۆربەیان گۆشتیان نەدەخوارد و هاوسەرگیرییان نەدەکرد.",
+     "e": [
+      [
+       "w",
+       "endorsed harsh asceticism, committing to vegetarianism and celibacy"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بیروڕاکانی تەنیا لە ڕێگەی ئێرینایۆسەوە ناسراون، کە دژی بوو.",
+    "e": [
+     [
+      "ms",
+      "The theories of Saturninus are only known through the work of Irenaeus"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Saturninus of Antioch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Saturninus_of_Antioch"
+    },
+    "na": {
+     "title": "Against Heresies, I.24 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103124.htm"
+    },
+    "ms": {
+     "title": "Saturninians, Saturnians, or Saturnines — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/S/saturninians-saturnians-or-saturnines.html"
+    }
+   }
+  },
+  {
+   "id": "basilideans",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "باسیلیدیسییەکان",
+    "orig": "Βασιλειδιανοί",
+    "en": "Basilideans",
+    "aka": [
+     "Basilidians",
+     "شوێنکەوتووانی باسیلیدیس"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی دووەمدا لە ئەسکەندەرییەی میسر.",
+    "e": [
+     [
+      "w",
+      "a Gnostic sect founded by Basilides of Alexandria in the 2nd century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "باسیلیدیس. خۆی دەیگوت وانەی لە گلاوکیاس وەرگرتووە، کە شاگردی پەترۆس بوو. سەرچاوەی تر بە شاگردی مێناندرۆسی دادەنێن.",
+    "e": [
+     [
+      "w",
+      "claimed to have been taught his doctrines by Glaucias, a disciple of St. Peter"
+     ]
+    ]
+   },
+   "end": {
+    "t": "تا کۆتاییی سەدەی چوارەم مانەوە. ئەپیفانیۆس هێشتا لە دەلتای نیل ناسیونی.",
+    "e": [
+     [
+      "w",
+      "survived until the end of the 4th century as Epiphanius knew of Basilidians living in the Nile Delta"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بە زۆری لە میسر.",
+    "e": [
+     [
+      "w",
+      "almost exclusively limited to Egypt"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕۆژی تەعمیدی عیسایان دەکردە جەژن و شەوی پێشی بە خوێندنەوە بەسەر دەبرد.",
+     "e": [
+      [
+       "w",
+       "They kept the anniversary of the day of the baptism of Jesus as a feast day"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو ٣٦٥ ئاسمان هەیە و هەر یەکەیان فریشتەی خۆی هەیە. بۆیە ساڵ ٣٦٥ ڕۆژە.",
+     "e": [
+      [
+       "na",
+       "three hundred and sixty-five heavens"
+      ],
+      [
+       "na",
+       "the year contains the same number of days in conformity with the number of the heavens"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ئێرینایۆس، دەیانگوت عیسا خۆی نەکوژرا: سیمۆنی قیرەوانی شێوەی عیسای وەرگرت و لە خاچ درا و عیسا لە لاوە ڕاوەستابوو.",
+     "e": [
+      [
+       "na",
+       "Wherefore he did not himself suffer death, but Simon, a certain man of Cyrene"
+      ]
+     ]
+    },
+    {
+     "t": "هیپۆلیتۆس و کلێمێنتی ئەسکەندەرییە ئەمە پشتڕاست ناکەنەوە. بەپێی ئەوان، باسیلیدیس دەیگوت عیسا بە ڕاستی ئازاری چەشت.",
+     "e": [
+      [
+       "w2",
+       "which is also confirmed by Clement of Alexandria"
+      ],
+      [
+       "w",
+       "this is starkly contradicted by Hippolytus' view of the Basilidians"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "باسیلیدیس ڕاڤەیەکی نووسی بە ناوی «ئێکسێگێتیکا» کە تەنیا چەند پارچەیەکی ماوە.",
+     "e": [
+      [
+       "w",
+       "drew their knowledge of the system directly from Basilides' own work, the Exegetica"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "وەسفەکانی ئێرینایۆس و هیپۆلیتۆس ئەوەندە جیاوازن کە زۆر کەس پێیان وایە پێکەوە ناگونجێن.",
+    "e": [
+     [
+      "w",
+      "are so strongly divergent that they seem to many quite irreconcilable"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Basilideans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Basilideans"
+    },
+    "na": {
+     "title": "Against Heresies, I.24 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103124.htm"
+    },
+    "w2": {
+     "title": "Basilides — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Basilides"
+    }
+   }
+  },
+  {
+   "id": "valentinians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ڤالێنتینۆسییەکان",
+    "orig": "Οὐαλεντινιανοί",
+    "en": "Valentinians",
+    "aka": [
+     "Valentinianism",
+     "شوێنکەوتووانی ڤالێنتینۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی دووەمدا لە ڕۆما و ئەسکەندەرییە.",
+    "e": [
+     [
+      "w",
+      "in the 2nd century, its influence spread widely within the Roman Empire"
+     ],
+     [
+      "w2",
+      "taught first in Alexandria and went to Rome during the pontificate of Pope Hyginus"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڤالێنتینۆس، خەڵکی میسر. دەیگوت وانەکەی لە تیۆداس وەرگرتووە، کە شاگردی پۆڵس بوو.",
+    "e": [
+     [
+      "ce",
+      "was born according to Epiphanius (Haer., XXXI) on the coast of Egypt"
+     ],
+     [
+      "w2",
+      "professed to have derived his ideas from Theodas or Theudas, a disciple of Paul"
+     ]
+    ]
+   },
+   "end": {
+    "t": "تا سەدەی چوارەم چالاک بوون. دوای ئەوەی ئیمپراتۆر تیۆدۆسیۆسی یەکەم لە ساڵی ٣٨٠دا مەسیحییەتی بەپێی باوەڕنامەی نیقیە کرد بە ئایینی دەوڵەت، کەم بوونەوە.",
+    "e": [
+     [
+      "w",
+      "remained active until the 4th century, declining after Emperor Theodosius I issued the Edict of Thessalonica in 380"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە باکووری ڕۆژاوای ئەفریقاوە تا میسر، ئاسیای بچووک و سووریا.",
+    "e": [
+     [
+      "w",
+      "from northwest Africa to Egypt through to Asia Minor and Syria in the east"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێک بوون لە بڵاوترین گرووپە گنۆسییەکان. تێرتولیان دەڵێت ڤالێنتینۆس چاوەڕێی ئەوە بوو ببێتە ئەسقەف.",
+     "e": [
+      [
+       "ce",
+       "his system was the most widely diffused of all the forms of Gnosticism"
+      ],
+      [
+       "w2",
+       "had expected to become a bishop, because he was an able man both in genius and eloquence"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر بوون بە دوو قوتابخانە: ڕۆژهەڵاتی و ڕۆژاوایی (ئیتاڵی).",
+     "e": [
+      [
+       "w",
+       "it broke into Eastern and Western schools"
+      ],
+      [
+       "na",
+       "one doctrine, according to them, is termed Oriental, and the other Italian"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی ئێرینایۆس، دەیانگوت لە سەرەتادا «پلیرۆما» (پڕی) هەبوو. باوکی یەکەم سی «ئیۆن»ی لێ دەرچوو، کە بوونەوەری هەتاهەتایین و جووت جووتن.",
+     "e": [
+      [
+       "w",
+       "emanated thirty Aeons, heavenly archetypes representing fifteen syzygies"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت سۆفیا، واتە حیکمەت، دوایینی ئیۆنەکانە و کەوتنی ئەو بوو بە هۆی دروستبوونی جیهان و مرۆڤ، کە هەردووکیان ناتەواون.",
+     "e": [
+      [
+       "w",
+       "Sophia's weakness, curiosity and passion led to her fall from the Pleroma and the creation of the world and man"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "زۆربەی توێژەران پێیان وایە «ئینجیلی ڕاستی» نووسینی ڤالێنتینۆسە.",
+     "e": [
+      [
+       "w",
+       "Most scholars also believe that Valentinus wrote the Gospel of Truth"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "فێرکردنی ڤالێنتینۆس خۆی بە تەواوی نازانرێت. ئەوەی ماوەتەوە شێوەی گۆڕاوی شاگردەکانیەتی و زۆربەی لە ڕێگەی دژەکانیانەوە گەیشتووە.",
+    "e": [
+     [
+      "w2",
+      "is known only in the developed and modified form given to it by his disciples"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Valentinianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Valentinianism"
+    },
+    "w2": {
+     "title": "Valentinus (Gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Valentinus_(Gnostic)"
+    },
+    "ce": {
+     "title": "Valentinus and Valentinians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/15256a.htm"
+    },
+    "na": {
+     "title": "Refutation of All Heresies, Book VI (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050106.htm"
+    }
+   }
+  },
+  {
+   "id": "valentinians-western",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "valentinians",
+   "type": "قوتابخانە",
+   "status": "extinct",
+   "names": {
+    "ku": "ڤالێنتینۆسییەکانی ڕۆژاوا (قوتابخانەی ئیتاڵیا)",
+    "orig": "Ἰταλιωτική",
+    "en": "Western (Italian) Valentinians",
+    "aka": [
+     "Italian school",
+     "Ptolemaeans",
+     "Heracleonites",
+     "پتۆلێمایۆسییەکان",
+     "هێراکلیۆنییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی دووەمدا لە ئیتاڵیا و باشووری گال (فەرەنسای ئەمڕۆ).",
+    "e": [
+     [
+      "w",
+      "the Italian or Western school of Valentinian Gnosticism, which was active in Italy and Southern Gaul"
+     ],
+     [
+      "w2",
+      "who flourished about AD 175, probably in the south of Italy"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پتۆلێمایۆس و هێراکلیۆن، هەردووکیان شاگردی ڤالێنتینۆس بوون.",
+    "e": [
+     [
+      "w",
+      "Ptolemy was, with Heracleon, the principal writer of the Italian or Western school"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هێراکلیۆن نووسەری کۆنترین ڕاڤەی ناسراوە لەسەر کتێبێکی پەیمانی نوێ، واتە ئینجیلی یۆحەنا. تەنیا چەند پارچەیەکی ماوە، کە ئۆریگێن پاراستوونی.",
+     "e": [
+      [
+       "w2",
+       "the author of the earliest known commentary on a book that would eventually be included in the Christian New Testament"
+      ],
+      [
+       "w2",
+       "has preserved fragments of Heracleon's commentary on the Gospel of John"
+      ]
+     ]
+    },
+    {
+     "t": "ئێرینایۆس شوێنکەوتووانی پتۆلێمایۆس بە «خونچەیەکی ڤالێنتینۆسییەکان» ناو دەبات.",
+     "e": [
+      [
+       "ms",
+       "described by Irenaeus as \"a bud from the Valentinians,\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پتۆلێمایۆس لە نامەیەکدا بۆ ژنێک بە ناوی فلۆرا دەڵێت شەریعەتی مووسا نە لە خوای باڵاوە هاتووە و نە لە شەیتانەوە، بەڵکوو لە چەند سەرچاوەیەکی جیاوازەوە.",
+     "e": [
+      [
+       "w",
+       "cannot be attributed to the Supreme God, nor to the devil"
+      ],
+      [
+       "w",
+       "does not even proceed from a single law-giver"
+      ]
+     ]
+    },
+    {
+     "t": "هێراکلیۆن دەیگوت دیمیۆرگ جیهانی ماددی دروست کردووە. دوای مردن ڕۆحە ئاسمانییەکەی مرۆڤ دەگەڕێتەوە بۆ پلیرۆما، کە لێوەی هاتووە.",
+     "e": [
+      [
+       "w2",
+       "returned to the Pleroma whence at first it issued"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«نامەیەک بۆ فلۆرا» کە ئەپیفانیۆس لە کتێبەکەیدا پاراستوویەتی.",
+     "e": [
+      [
+       "w",
+       "The epistle was found in the works of Epiphanius"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ptolemy (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ptolemy_(gnostic)"
+    },
+    "w2": {
+     "title": "Heracleon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Heracleon"
+    },
+    "ms": {
+     "title": "Ptolemaites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/ptolemaites.html"
+    }
+   }
+  },
+  {
+   "id": "valentinians-eastern",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "valentinians",
+   "type": "قوتابخانە",
+   "status": "extinct",
+   "names": {
+    "ku": "ڤالێنتینۆسییەکانی ڕۆژهەڵات",
+    "orig": "Ἀνατολική",
+    "en": "Eastern (Oriental) Valentinians",
+    "aka": [
+     "Oriental school",
+     "Anatolian school"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی دووەمدا، دوای دابەشبوونی شوێنکەوتووانی ڤالێنتینۆس.",
+    "e": [
+     [
+      "na",
+      "And hence the doctrine of these has become divided"
+     ],
+     [
+      "w2",
+      "so we know he lived around the late 2nd and early 3rd century CE"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هیپۆلیتۆس ناوی ئاکسیۆنیکۆس دەهێنێت و بەردەیسانیش لەگەڵیاندا دادەنێت. تیۆدۆتۆسیش یەکێکە لە ناسراوەکانی ڤالێنتینۆسییەکان.",
+    "e": [
+     [
+      "na",
+      "Opinion of the Orientals, that Is, Axionicus and Bardesanes"
+     ],
+     [
+      "w",
+      "Axionicus and Theodotus"
+     ]
+    ]
+   },
+   "place": {
+    "t": "میسر، سووریا و ئاسیای بچووک.",
+    "e": [
+     [
+      "ce",
+      "The former was spread through Egypt, Syria, and Asia Minor"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جیاوازیی سەرەکییان لەگەڵ قوتابخانەی ئیتاڵیا لەسەر سروشتی جەستەی عیسا بوو.",
+     "e": [
+      [
+       "na",
+       "assert that the body of the Saviour was spiritual"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت جەستەی ڕزگارکەر ڕۆحی بوو، چونکە ڕۆحی پیرۆز، واتە سۆفیا، هاتە سەر مەریەم.",
+     "e": [
+      [
+       "na",
+       "there came upon Mary the Holy Spirit— that is, Sophia and the power of the highest"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "na": {
+     "title": "Refutation of All Heresies, Book VI (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050106.htm"
+    },
+    "w": {
+     "title": "Valentinianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Valentinianism"
+    },
+    "ce": {
+     "title": "Valentinus and Valentinians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/15256a.htm"
+    },
+    "w2": {
+     "title": "Axionicus of Antioch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Axionicus_of_Antioch"
+    }
+   }
+  },
+  {
+   "id": "marcosians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "valentinians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مارکۆسییەکان",
+    "orig": "Μαρκώσιοι",
+    "en": "Marcosians",
+    "aka": [
+     "شوێنکەوتووانی مارکۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی دووەمدا لە باشووری گال (فەرەنسای ئەمڕۆ). تا سەدەی چوارەم مانەوە.",
+    "e": [
+     [
+      "w",
+      "a Gnostic sect founded by Marcus in Lyon, France, and active in southern Europe from the second to the fourth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مارکۆس، شوێنکەوتوویەکی ڤالێنتینۆس. ئێرینایۆس بە جادووگەر تۆمەتباری دەکات.",
+    "e": [
+     [
+      "w",
+      "The Marcosian system was a variation of Valentinus's"
+     ],
+     [
+      "na",
+      "He is a perfect adept in magical impostures"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ژنان پێگەیەکی تایبەتیان هەبوو: وەک پێغەمبەر دەبینران و لە ڕێوڕەسمی نان و شەرابدا بەشدار بوون.",
+     "e": [
+      [
+       "w",
+       "they were regarded as prophetesses and participated in administering the Eucharistic rites"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سی ئیۆنەکەی ڤالێنتینۆسیان هێشتەوە، بەڵام ژمارەیان دایە هەر یەکەیان.",
+     "e": [
+      [
+       "w",
+       "it retained the 30 Aeons, but it called them \"Greatnesses\" and gave them numerical values"
+      ]
+     ]
+    },
+    {
+     "t": "پێیان وابوو نهێنیی جیهان لە پیت و ژمارەکاندایە: هەر پیتێکی یۆنانی بەشێکی جەستەی «ڕاستی»یە.",
+     "e": [
+      [
+       "w",
+       "the adaptation of the Pythagorean number theory"
+      ],
+      [
+       "w",
+       "Such is the body of Truth, according to this magician"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی زانیارییەکان لە ئێرینایۆسەوەن، کە لە نزیکیانەوە دەژیا و بە توندی دژیان بوو.",
+    "e": [
+     [
+      "w",
+      "Irenaeus accused Marcus of seducing his followers"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Marcosians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Marcosians"
+    },
+    "na": {
+     "title": "Against Heresies, I.13 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103113.htm"
+    }
+   }
+  },
+  {
+   "id": "secundians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "valentinians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سێکوندۆسییەکان",
+    "orig": "Secundiani",
+    "en": "Secundians",
+    "aka": [
+     "شوێنکەوتووانی سێکوندۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا لەناو شوێنکەوتووانی ڤالێنتینۆسدا.",
+    "e": [
+     [
+      "ms",
+      "a Gnostic sect of the 2d century, owning for their leader Secundus"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سێکوندۆس، یەکێک لە یەکەم جێنشینەکانی ڤالێنتینۆس.",
+    "e": [
+     [
+      "dcb",
+      "a disciple of Valentinus, and apparently one of the earliest of that teacher's successors"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئێرینایۆس بە لقێکی قوتابخانەی ڤالێنتینۆسیان دادەنێت.",
+     "e": [
+      [
+       "ms",
+       "Irenaeus represents the Secundians as a branch of the Valentinian school"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەشت ئیۆنە سەرەکییەکەی کرد بە دوو چوارینە: لای ڕاست ڕووناکی و لای چەپ تاریکی.",
+     "e": [
+      [
+       "dcb",
+       "the one being called light, the other darkness"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەموو زانیارییەکی متمانەپێکراو لە تێبینییەکی کورتی ئێرینایۆسەوە هاتووە.",
+    "e": [
+     [
+      "dcb",
+      "The short notice in Irenaeus seems the ultimate source of all authentic information about Secundus"
+     ]
+    ]
+   },
+   "sources": {
+    "ms": {
+     "title": "Secundians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/S/secundians.html"
+    },
+    "dcb": {
+     "title": "Secundus, a Gnostic — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Secundus,_a_Gnostic"
+    }
+   }
+  },
+  {
+   "id": "colorbasians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "valentinians",
+   "type": "فیرقە",
+   "status": "unknown",
+   "names": {
+    "ku": "کۆلۆرباسییەکان",
+    "orig": "Κολόρβασος",
+    "en": "Colorbasians",
+    "aka": [
+     "Colarbasians"
+    ]
+   },
+   "begin": {
+    "t": "دەگوترێت لە سەدەی دووەمدا هەبوون.",
+    "e": [
+     [
+      "w",
+      "were a supposed sect of the 2nd century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کۆلۆرباسۆس، کە بە شاگردی ڤالێنتینۆس ناسراوە.",
+    "e": [
+     [
+      "w",
+      "so called from their leader Colarbasus, a disciple of Valentinus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە تەنیا بە ڕێکەوت لە یەک ڕستەی ئێرینایۆسدا هاتووە و توێژەران زۆر لەسەری ناکۆکن.",
+     "e": [
+      [
+       "w",
+       "that only incidentally, in a solitary passage of Irenaeus (i. 14, 1) which has been the subject of much discussion"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نووسەرە دواترەکان دەڵێن پێی وابوو هەموو ڕاستی و تەواویی ئایین لە پیتەکانی ئەلفبێی یۆنانیدایە.",
+     "e": [
+      [
+       "w",
+       "perfection of truth and religion, to be contained in the Greek alphabet"
+      ],
+      [
+       "na",
+       "composing a novel heresy out of the Greek alphabet"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Colorbasus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Colorbasus"
+    },
+    "na": {
+     "title": "Against All Heresies (Tertullian) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0319.htm"
+    }
+   }
+  },
+  {
+   "id": "sethians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "سێتییەکان",
+    "orig": "Σηθιανοί",
+    "en": "Sethians",
+    "aka": [
+     "Sethianism",
+     "Sethites"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا. بەپێی توێژەر جۆن تێرنەر، لە تێکەڵبوونی چەند بیرێکی جوولەکە و فەلسەفەی ئەفلاتوونیی ناوەڕاستەوە پەیدا بوو.",
+    "e": [
+     [
+      "w",
+      "it originated in the 2nd century AD as a fusion of two distinct Hellenistic Judaic philosophies and was influenced by Christianity and Middle Platonism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەپیفانیۆس (نزیکەی ٣٧٥) دەڵێت لە میسر و فەلەستیندا دەبینران و پێشتر تا ئەرمینیای گەورەش هەبوون.",
+    "e": [
+     [
+      "w",
+      "Sethians were in his time found only in Egypt and Palestine, but fifty years earlier, they had been found as far away as Greater Armenia"
+     ],
+     [
+      "w",
+      "According to Epiphanius of Salamis (c. 375)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێکە لە ڕەوتە سەرەکییەکانی گنۆسیزم، لە پاڵ ڤالێنتینۆسی و باسیلیدیسییەکاندا.",
+     "e": [
+      [
+       "w",
+       "one of the main currents of Gnosticism during the 2nd and 3rd century AD"
+      ]
+     ]
+    },
+    {
+     "t": "توێژەر هانس-مارتین شێنکە چەند دەقێکی کتێبخانەی نەجع حەمادیی بە سێتی دانا.",
+     "e": [
+      [
+       "w",
+       "one of the first scholars to categorize several texts in the Nag Hammadi library as Sethian"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سێت (شیس)، کوڕی ئادەم، لای ئەوان کەسایەتییەکی خواییە. دەیانگوت دایکی ئاسمانی لە جێی هابیل ناردی، بۆ ئەوەی نەوەیەکی پاک دروست ببێت.",
+     "e": [
+      [
+       "na",
+       "willed this Seth of theirs to be conceived and born in place of Abel"
+      ]
+     ]
+    },
+    {
+     "t": "عیسایان بە دەرکەوتنەوەی سێت دەزانی.",
+     "e": [
+      [
+       "ms",
+       "believing him to have reappeared in the person of Jesus Christ"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک توێژەر، وەک ڕوولۆف ڤان دێن برووک، دەڵێن لەوانەیە «سێتیزم» هەرگیز بزووتنەوەیەکی جیا نەبووبێت، بەڵکوو کۆمەڵێک بیرۆکەیە کە لە چەند دەقێکدا دەردەکەون.",
+    "e": [
+     [
+      "w",
+      "may never have been a separate religious movement but that the term rather refers to a set of mythological themes"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Sethianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sethianism"
+    },
+    "na": {
+     "title": "Against All Heresies (Tertullian) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0319.htm"
+    },
+    "ms": {
+     "title": "Sethians, or Sethites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/S/sethians-or-sethites.html"
+    }
+   }
+  },
+  {
+   "id": "barbeloites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "sethians",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "باربێلۆییەکان",
+    "orig": "Βαρβηλιῶται",
+    "en": "Barbeloites",
+    "aka": [
+     "Barbelo-Gnostics",
+     "Barbeliotae"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا. تێرنەر پێی وایە گرووپێکی جوولەکە بوون کە لە ناوەڕاستی سەدەکەدا تێکەڵی کۆمەڵەی مەسیحیی تەعمیدکەر بوون.",
+    "e": [
+     [
+      "w",
+      "The Barbeloites were a baptizing group that in the mid-2nd century fused with Christian baptizing groups"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناویان لە «باربێلۆ»وە هاتووە، کە لای ئەوان کەسایەتییەکی خواییە.",
+     "e": [
+      [
+       "w2",
+       "some schools were designated as Barbeliotae"
+      ],
+      [
+       "ms",
+       "taken from Barbelo, a personage in their mythology"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێیان وابوو باربێلۆ یەکەم دەرچووی خوای باڵایە. ئێرینایۆس دەڵێت لایان ئیۆنێکە، واتە بوونەوەرێکی هەتاهەتایی، کە هەرگیز پیر نابێت.",
+     "e": [
+      [
+       "na",
+       "a certain Æon who never grows old, and exists in a virgin spirit: him they style Barbelos"
+      ],
+      [
+       "w",
+       "Barbelo, the first emanation of the Highest God"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت باوکێک هەیە کە ناوی نابرێت و ویستوویەتی خۆی بۆ باربێلۆ ئاشکرا بکات.",
+     "e": [
+      [
+       "na",
+       "there exists a certain father who cannot be named, and that he was desirous to reveal himself to this Barbelos"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "دەقی ڕاستی ئێرینایۆس بە چەند شێوەیەک گەیشتووە و هەندێک گومانیان لەوە هەیە کە ئەمە ناوی فیرقەیەکی سەربەخۆ بێت.",
+    "e": [
+     [
+      "ms",
+      "reasonably suggests that Barbelo came in from the margin"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Sethianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sethianism"
+    },
+    "w2": {
+     "title": "Barbelo — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Barbelo"
+    },
+    "ms": {
+     "title": "Barbelites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/B/barbelites.html"
+    },
+    "na": {
+     "title": "Against Heresies, I.29 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103129.htm"
+    }
+   }
+  },
+  {
+   "id": "ophites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئۆفیتییەکان (لایەنگرانی مار)",
+    "orig": "Ὀφιανοί",
+    "en": "Ophites",
+    "aka": [
+     "Ophians"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا. ناوەکە لە وشەی یۆنانیی «ئۆفیس»ەوە هاتووە، واتە مار.",
+    "e": [
+     [
+      "w",
+      "from ὄφις ophis \"snake\"), were an early Gnostic sect"
+     ],
+     [
+      "ms",
+      "Egyptian sect of Christians who are regarded as a branch of the Gnostics"
+     ],
+     [
+      "w",
+      "Christian denominations established in the 2nd century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مار لە ڕەمزەکانیاندا جێگەیەکی سەرەکیی هەبوو.",
+     "e": [
+      [
+       "ms",
+       "distinguished by their peculiar doctrine and worship connected with the ophis, or serpent"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی دژەکانیان، مارەکەی بەهەشتیان بە چاکەکەری مرۆڤ دەزانی، چونکە زانینی چاکە و خراپەی پێ دا.",
+     "e": [
+      [
+       "na",
+       "who gave us the origin of the knowledge of good and of evil"
+      ],
+      [
+       "ms",
+       "to have been the great benefactor of the human race"
+      ]
+     ]
+    },
+    {
+     "t": "مارە مسینەکەی مووسایان بە نموونەی مەسیح دادەنا.",
+     "e": [
+      [
+       "na",
+       "Christ Himself (they say further) in His gospel imitates Moses' serpent's sacred power"
+      ]
+     ]
+    },
+    {
+     "t": "دروستکەری جیهان لایان «یالداباۆت» بوو. ڕزگاری واتە دەربازبوون لە دەسەڵاتی ئەو.",
+     "e": [
+      [
+       "ms",
+       "as they called him, Jaldabaoth"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەنیا لە ڕێگەی دژەکانیانەوە ناسراون. هەندێک توێژەر دەڵێن لەوانەیە هیپۆلیتۆس خۆی ناوی «ئۆفیتی» داهێنابێت وەک ناوێکی گشتی.",
+    "e": [
+     [
+      "w",
+      "known only from the accounts of their Christian opponents"
+     ],
+     [
+      "w",
+      "Hippolytus may have invented \"Ophite\" as a generic term"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ophites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ophites"
+    },
+    "ms": {
+     "title": "Ophites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/O/ophites.html"
+    },
+    "na": {
+     "title": "Against All Heresies (Tertullian) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0319.htm"
+    }
+   }
+  },
+  {
+   "id": "naassenes",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "ophites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "نەعاسییەکان",
+    "orig": "Ναασσηνοί",
+    "en": "Naassenes",
+    "aka": [
+     "Naasseni"
+    ]
+   },
+   "begin": {
+    "t": "پێش سەرەتای سەدەی سێیەم، کە کتێبەکەی هیپۆلیتۆس باسیان دەکات. ناویان لە وشەی عیبریی «ناحاش»ەوە هاتووە، واتە مار.",
+    "e": [
+     [
+      "na",
+      "from the Hebrew language, for the serpent is called naas (in Hebrew)"
+     ],
+     [
+      "w2",
+      "a compendious Christian polemical work of the early third century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خۆیان دەیانگوت وانەکانیان لە مەریامنێوە وەرگرتووە، کە شاگردی یاقوبی برای عیسا بوو.",
+    "e": [
+     [
+      "w",
+      "said to have been taught their doctrines by Mariamne, a disciple of James the Just"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «گنۆسی» ناو دەبرد. بەپێی کتێبەکەی هیپۆلیتۆس، دەیانگوت تەنیا ئەوان قووڵایی زانینیان ناسیوە.",
+     "e": [
+      [
+       "w",
+       "alleging that they alone have sounded the depths of knowledge"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سەرەتای هەموو شتێک لایان مرۆڤێک و کوڕی مرۆڤێک بوو، کە لە سروودەکانیاندا بە «ئەداماس» بانگی دەکەن.",
+     "e": [
+      [
+       "na",
+       "magnify, (as the originating cause) of all things else, a man and a son of man"
+      ],
+      [
+       "w",
+       "calling him in their hymns Adamas"
+      ]
+     ]
+    },
+    {
+     "t": "ئەو مرۆڤە یەکەمەیان بە هەم نێر و هەم مێ دەزانی.",
+     "e": [
+      [
+       "w",
+       "they represented their \"Man\" as androgynous"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەنیا لە کتێبی «ڕەتکردنەوەی هەموو لادانەکان»ەوە ناسراون، کە دراوەتە پاڵ هیپۆلیتۆس.",
+    "e": [
+     [
+      "w",
+      "known only through the accounts in the books known as the Philosophumena"
+     ]
+    ]
+   },
+   "sources": {
+    "na": {
+     "title": "Refutation of All Heresies, Book V (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050105.htm"
+    },
+    "w": {
+     "title": "Naassenes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Naassenes"
+    },
+    "w2": {
+     "title": "Refutation of All Heresies — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Refutation_of_All_Heresies"
+    }
+   }
+  },
+  {
+   "id": "cainites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "unknown",
+   "names": {
+    "ku": "قابیلییەکان",
+    "orig": "Καϊνοί",
+    "en": "Cainites",
+    "aka": [
+     "Cainians"
+    ]
+   },
+   "begin": {
+    "t": "ئێرینایۆس لە سەدەی دووەمدا باسیان دەکات. ساڵی دەستپێکیان نازانرێت.",
+    "e": [
+     [
+      "na",
+      "Others again declare that Cain derived his being from the Power above"
+     ],
+     [
+      "w2",
+      "Due to its reference to Eleutherus as the current bishop of Rome, the work is usually dated c. 180"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئێرینایۆس دەڵێت کتێبێکیان بە ناوی «ئینجیلی یەهوزا» هەیە.",
+     "e": [
+      [
+       "na",
+       "They produce a fictitious history of this kind, which they style the Gospel of Judas"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی ئێرینایۆس، دەیانگوت قابیل لە هێزی باڵاوە هاتووە و عیسۆ، قۆرەح و خەڵکی سەدۆمیان بە خزمی خۆیان دەزانی.",
+     "e": [
+      [
+       "na",
+       "acknowledge that Esau, Korah, the Sodomites, and all such persons, are related to themselves"
+      ]
+     ]
+    },
+    {
+     "t": "هەروەها دەیانگوت یەهوزا بە تەنیا ڕاستییەکەی زانیوە و بە ناپاکییەکەی نهێنییەکی جێبەجێ کردووە.",
+     "e": [
+      [
+       "na",
+       "he alone, knowing the truth as no others did, accomplished the mystery of the betrayal"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر توێژەر گومانیان لە بوونیان هەیە: لەو ئینجیلی یەهوزایەی کە دۆزراوەتەوە، باسی قابیل نەکراوە و لە هیچ دەقێکی گنۆسیدا قابیل بە چاکە باس نەکراوە.",
+    "e": [
+     [
+      "w",
+      "there is no reference to Cain in the sole extant manuscript of the Gospel of Judas"
+     ],
+     [
+      "w",
+      "did not exist outside the mind of heresiologists"
+     ]
+    ]
+   },
+   "sources": {
+    "na": {
+     "title": "Against Heresies, I.31 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103131.htm"
+    },
+    "w": {
+     "title": "Cainites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cainites"
+    },
+    "w2": {
+     "title": "Against Heresies — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Against_Heresies"
+    }
+   }
+  },
+  {
+   "id": "peratae",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "ophites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "پێراتییەکان",
+    "orig": "Περάται",
+    "en": "Peratae",
+    "aka": [
+     "Perates"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا.",
+    "e": [
+     [
+      "w",
+      "were a Gnostic sect from the 2nd century AD"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یوفراتیس و کێلبیس، بەپێی هیپۆلیتۆس.",
+    "e": [
+     [
+      "w",
+      "The founders of the school were a certain Euphrates"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە بە «ئەوانەی تێدەپەڕن» لێک دەدرێتەوە. کلێمێنتی ئەسکەندەرییە دەڵێت ناوەکە لە شوێنێکەوە هاتووە.",
+     "e": [
+      [
+       "w",
+       "to pass through"
+      ],
+      [
+       "w",
+       "is explained by Clement of Alexandria as one derived from place"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت گەردوون سێ بەشە: باوک، کوڕ و ماددە. کوڕ، کە «وشە» و «مار»یشە، لەنێوان باوک و ماددەدایە و شێوەکان لە باوکەوە بۆ ماددە دەگوازێتەوە.",
+     "e": [
+      [
+       "ms",
+       "They held that the universe is Father, Son, and Matter"
+      ],
+      [
+       "ms",
+       "intermediate between Matter and the Father sits the Son"
+      ]
+     ]
+    },
+    {
+     "t": "هیپۆلیتۆس دەڵێت بیروڕاکانیان لە ئەستێرەگەرییەوە وەرگیراون، نەک لە کتێبە پیرۆزەکانەوە.",
+     "e": [
+      [
+       "na",
+       "not framed by them out of the holy Scriptures, but from astrological art"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیپۆلیتۆس تاکە سەرچاوەی ڕاستەقینەیە لەبارەی باوەڕەکانیانەوە.",
+    "e": [
+     [
+      "w",
+      "is our only real source of information on their origin and beliefs"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Perates — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Perates"
+    },
+    "ms": {
+     "title": "Peratae — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/peratae.html"
+    },
+    "na": {
+     "title": "Refutation of All Heresies, Book V (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050105.htm"
+    }
+   }
+  },
+  {
+   "id": "carpocratians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "کارپۆکراتییەکان",
+    "orig": "Καρποκρατιανοί",
+    "en": "Carpocratians",
+    "aka": [
+     "Marcellians (of Marcellina)",
+     "شوێنکەوتووانی کارپۆکراتیس"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی دووەمدا لە ئەسکەندەرییە.",
+    "e": [
+     [
+      "w",
+      "the founder of an early Gnostic sect from the first half of the 2nd century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کارپۆکراتیس. کوڕەکەشی، ئێپیفانیس، دەڵێن کتێبێکی بە ناوی «لەبارەی دادپەروەری» نووسیوە و لە تەمەنی حەڤدە ساڵیدا مردووە.",
+    "e": [
+     [
+      "w2",
+      "reputedly the author of On Righteousness"
+     ],
+     [
+      "w2",
+      "died at the age of 17"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مارسێلینا، ژنێکی سەرۆکی ئەم گرووپە، لە ناوەڕاستی سەدەی دووەمدا چووە ڕۆما و شوێنکەوتوویەکی زۆری پەیدا کرد.",
+     "e": [
+      [
+       "w3",
+       "moved to Rome during the episcopate of Anicetus"
+      ],
+      [
+       "w3",
+       "She attracted large numbers of followers"
+      ],
+      [
+       "w3",
+       "Carpocratian religious leader in the mid-second century AD"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو جیهان بەدەستی چەند فریشتەیەک دروست کراوە کە زۆر نزمترن لە خوای باوک، کە لە کەس لەدایک نەبووە.",
+     "e": [
+      [
+       "na",
+       "were created by angels greatly inferior to the unbegotten Father"
+      ]
+     ]
+    },
+    {
+     "t": "عیسایان بە کوڕی یوسف و مرۆڤێکی وەک هەموو مرۆڤەکان دەزانی، تەنیا ڕۆحەکەی پاک و بەهێزتر بوو.",
+     "e": [
+      [
+       "na",
+       "Jesus was the son of Joseph, and was just like other men"
+      ]
+     ]
+    },
+    {
+     "t": "وێنەی عیسا و فەیلەسووفانی وەک فیساگۆرس، ئەفلاتوون و ئەرستۆیان ڕادەگرت.",
+     "e": [
+      [
+       "w3",
+       "venerated images of Jesus as well as Greek philosophers such as Pythagoras, Plato, and Aristotle"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەموو زانیارییەکان لە باوکانی کڵێساوە هاتوون. ئەوان تۆمەتی بەڕەڵایی دەدەنە پاڵیان، بەڵام ئەمە تۆمەتێکی باو بوو لەنێوان دژەکاندا.",
+    "e": [
+     [
+      "w",
+      "known only through the writings of the Church Fathers"
+     ],
+     [
+      "w",
+      "a charge commonly levied by pagans against Christians and conversely by Christians against pagans and heretics"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Carpocrates — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Carpocrates"
+    },
+    "w2": {
+     "title": "Epiphanes (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Epiphanes_(gnostic)"
+    },
+    "w3": {
+     "title": "Marcellina (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Marcellina_(gnostic)"
+    },
+    "na": {
+     "title": "Against Heresies, I.25 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103125.htm"
+    }
+   }
+  },
+  {
+   "id": "borborites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "sethians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بۆربۆرییەکان",
+    "orig": "Βορβοριανοί",
+    "en": "Borborites",
+    "aka": [
+     "Phibionites",
+     "Koddians",
+     "Stratiotics",
+     "Zacchaeans",
+     "فیبیۆنییەکان"
+    ]
+   },
+   "begin": {
+    "t": "ئەپیفانیۆس لە سەدەی چوارەمدا بە وردی باسیان دەکات.",
+    "e": [
+     [
+      "w",
+      "described in the Panarion of Epiphanius of Salamis"
+     ],
+     [
+      "w2",
+      "It was written in Koine Greek beginning in AD 374 or 375"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە میسر بە «فیبیۆنی» ناو دەبران و لە شوێنی تر ناوی تریان هەبوو.",
+    "e": [
+     [
+      "w",
+      "in Egypt, Phibionites; in other countries, Koddians"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەپیفانیۆس و تیۆدۆرێت تاکە سەرچاوەی کۆنن لەبارەیانەوە. هەردووکیان دژیان بوون و بە داوێنپیسی تۆمەتباریان دەکەن، بۆیە ڕاستیی قسەکانیان نازانرێت.",
+     "e": [
+      [
+       "w",
+       "the only extant sources on them from antiquity"
+      ],
+      [
+       "w",
+       "It is difficult to definitively know the practices of the group"
+      ],
+      [
+       "knanayology",
+       "who were suspected of shameful practices"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت هەشت ئاسمان هەیە و هەر یەکەیان دەسەڵاتدارێکی خۆی هەیە.",
+     "e": [
+      [
+       "w",
+       "They taught that there were eight heavens, each under a separate archon"
+      ]
+     ]
+    },
+    {
+     "t": "پەیمانی کۆن و نوێیان دەخوێندەوە، بەڵام خوای پەیمانی کۆنیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "w",
+       "they renounced the God of the Old Testament as an impostor deity"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "ئینجیلی حەوا، پرسیارەکانی مەریەم، وەحیی ئادەم و چەند کتێبێکی تر.",
+     "e": [
+      [
+       "w",
+       "a Gospel of Eve, The Apocalypse of Adam, and The Gospel of Perfection"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "«بۆربۆری» لە وشەیەکی یۆنانییەوە هاتووە بە واتای قوڕ. ناوێکی سووکایەتییە و دوورە خۆیان بەکاریان هێنابێت.",
+    "e": [
+     [
+      "w",
+      "is unlikely to be the term the sect used for themselves"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Borborites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Borborites"
+    },
+    "knanayology": {
+     "title": "Page 105 - Edessa, 'The Blessed City'-01, by J. B. Segal (Oxford, 1970). Chapters 1-3",
+     "url": "https://www.knanayology.org/2-community/2b-books/edessa/files/basic-html/page105.html"
+    },
+    "w2": {
+     "title": "Panarion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Panarion"
+    }
+   }
+  },
+  {
+   "id": "archontics",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "sethians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئارخۆنتییەکان",
+    "orig": "Ἀρχοντικοί",
+    "en": "Archontics",
+    "aka": [
+     "Archontici"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی چوارەمدا لە سووریا و ئەرمینیا دەرکەوتن.",
+    "e": [
+     [
+      "w",
+      "a Gnostic sect that existed in Syria and Armenia, who arose towards the mid 4th century CE"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زاهیدێک بە ناوی پەترۆس، کە لە ئەشکەوتێک لە نزیک ئۆرشەلیم دەژیا.",
+    "e": [
+     [
+      "w",
+      "he lived the life of an anchorite in a cave near Jerusalem"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی یۆنانیی «ئارخۆن»ەوە هاتووە، واتە دەسەڵاتدار.",
+     "e": [
+      [
+       "w",
+       "they held the world to have been created and ruled by malevolent Archons"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت حەوت ئاسمان هەیە و دەسەڵاتدارەکانیان زیندانەوانی ڕۆحی مرۆڤن. لە ئاسمانی هەشتەمدا «دایکی ڕووناکی» دەژی.",
+     "e": [
+      [
+       "w",
+       "there were Seven Heavens, ruled by the Demiurge"
+      ],
+      [
+       "w",
+       "In the eighth heaven dwells the supreme Mother of light"
+      ]
+     ]
+    },
+    {
+     "t": "تەعمید و نان و شەرابی پیرۆزیان ڕەت دەکردەوە، چونکە پێیان وابوو بە ناوی «سەباوت»ی خوای جوولەکەوە دەکرێن.",
+     "e": [
+      [
+       "ms",
+       "as they pretended that baptism was administered in the name of Sabaoth"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەپیفانیۆس سەرچاوەی سەرەکییانە.",
+    "e": [
+     [
+      "w",
+      "Epiphanius of Salamis seems to be the earliest Christian writer who speaks of this sect"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Archontics — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Archontics"
+    },
+    "ms": {
+     "title": "Archontici — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/archontici.html"
+    }
+   }
+  },
+  {
+   "id": "severians-encratite",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "encratites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سێڤێرۆسییەکان (زاهیدە گنۆسییەکان)",
+    "orig": "Σευηριανοί",
+    "en": "Severians (Encratite)",
+    "aka": [
+     "شوێنکەوتووانی سێڤێرۆس"
+    ]
+   },
+   "begin": {
+    "t": "دوای تاتیانۆس، وەک درێژەپێدەری ئێنکراتییەکان.",
+    "e": [
+     [
+      "ms",
+      "a sect of Encratite Gnostics, successors of the Tatianists"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سێڤێرۆس. لەگەڵ سێڤێرۆسی ئەنتاکیا، پاتریارکی سەرەتای سەدەی شەشەم، تێکەڵ نەکرێت.",
+    "e": [
+     [
+      "w",
+      "by the accession of a certain Severus, after whom Encratites were often called Severians"
+     ],
+     [
+      "dcb",
+      "Monophysite patriarch of Antioch a.d. 512–519"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەوسابیۆس دەڵێت تەورات، پێغەمبەران و ئینجیلەکانیان بەکار دەهێنا، بەڵام پۆڵس و کتێبی کرداریان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "ms",
+       "made use of the law and prophets and Gospels"
+      ],
+      [
+       "ms",
+       "abused the apostle Paul and rejected his epistles, as also the Acts of the Apostles"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی ئەپیفانیۆس، پێیان وابوو شەیتان لە شێوەی ماردا مێوی دروست کردووە، بۆیە شەرابیان نەدەخواردەوە.",
+     "e": [
+      [
+       "ms",
+       "in the form of a serpent, produced the vine"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Severians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/S/severians.html"
+    },
+    "w": {
+     "title": "Encratites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Encratites"
+    },
+    "dcb": {
+     "title": "Severus, patriarch of Antioch — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Severus,_patriarch_of_Antioch"
+    }
+   }
+  },
+  {
+   "id": "justin-baruch",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "شوێنکەوتووانی یوستینی گنۆسی",
+    "orig": "Ἰουστῖνος",
+    "en": "Justin the Gnostic and the Book of Baruch",
+    "aka": [
+     "Book of Baruch group"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا.",
+    "e": [
+     [
+      "w",
+      "an early Gnostic Christian from the 2nd century AD recorded by Hippolytus"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یوستینی گنۆسی. لەگەڵ یوستینی شەهید تێکەڵ نەکرێت.",
+    "e": [
+     [
+      "w",
+      "He is often confused in sources with Justin Martyr"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبەکەیان، «کتێبی باڕووخ» تێکەڵەیەکە لە مەسیحییەتی جوولەکە و ئەفسانەی یۆنانی. تەنیا لە ڕێگەی هیپۆلیتۆسەوە ناسراوە.",
+     "e": [
+      [
+       "w",
+       "a highly syncretic gnostic current that mixed Jewish Christianity with classical mythology"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت لە سەرەتادا سێ بوونی هەتاهەتایی هەبوون: «چاک»ی باڵا، ئێلۆهیمی نێر و ئێدێمی مێ.",
+     "e": [
+      [
+       "w",
+       "there were three primordial, eternal entities"
+      ]
+     ]
+    },
+    {
+     "t": "ئێلۆهیم و ئێدێم پێکەوە جیهانیان دروست کرد. بە پێچەوانەی زۆربەی گنۆسییەکان، دروستبوونی جیهانیان بە شتێکی باش دەزانی.",
+     "e": [
+      [
+       "na",
+       "And Justinus affirms that all things were made by Elohim and Edem"
+      ],
+      [
+       "w",
+       "presents the creation of the world in a positive light"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی باڕووخ.",
+     "e": [
+      [
+       "w",
+       "His teachings, synthesized in a gospel called Book of Baruch"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Justin (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Justin_(gnostic)"
+    },
+    "na": {
+     "title": "Refutation of All Heresies, Book X (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050110.htm"
+    }
+   }
+  },
+  {
+   "id": "docetists",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "دۆسێتییەکان",
+    "orig": "Δοκηταί",
+    "en": "Docetists",
+    "aka": [
+     "Docetism",
+     "دۆسێتیزم"
+    ]
+   },
+   "begin": {
+    "t": "بیرۆکەکە زۆر کۆنە. نامەی یەکەمی یۆحەنا (٤:٢) وا دیارە بەئاشکرا ڕەتی دەکاتەوە.",
+    "e": [
+     [
+      "w",
+      "Docetic opinions seem to have circulated from very early times, 1 John 4:2 appearing explicitly to reject them"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە کردارێکی یۆنانییەوە هاتووە کە واتای «وا دیار بوون» دەگەیەنێت. سێراپیۆن، ئەسقەفی ئەنتاکیا، لەنێوان ١٩٧ و ٢٠٣دا یەکەم کەس بوو بەکاری هێنا.",
+     "e": [
+      [
+       "w",
+       "first occurred in a letter by Bishop Serapion of Antioch (197–203)"
+      ]
+     ]
+    },
+    {
+     "t": "ڕەوتێکی بیر بوو کە لە چەند گرووپێکدا هەبوو، نەک یەک فیرقەی ڕێکخراو. هیپۆلیتۆس باسی گرووپێکی تایبەت دەکات کە خۆیان ناوی «دۆکێتای»یان لە خۆیان نابوو.",
+     "e": [
+      [
+       "w",
+       "The term docetic is rather nebulous"
+      ],
+      [
+       "na",
+       "Now these have styled themselves Docetae"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو جەستە و ژیانی مرۆیی عیسا تەنیا ڕواڵەت بوو و ڕاستەقینە نەبوو.",
+     "e": [
+      [
+       "w",
+       "was mere semblance without any true reality"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک نووسەر ئایەتی ١٥٧ی سوورەتی «النساء» بە دۆسێتیزمەوە دەبەستنەوە، بەڵام ئەو کاریگەرییە ناسەلمێنرێت.",
+    "e": [
+     [
+      "w",
+      "Some commentators have attempted to make a connection between Islam and docetism"
+     ],
+     [
+      "w",
+      "the influence can therefore not be proven"
+     ],
+     [
+      "w",
+      "[Quran 4:157-158 -Pickthall]"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Docetism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Docetism"
+    },
+    "na": {
+     "title": "Refutation of All Heresies, Book VIII (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050108.htm"
+    }
+   }
+  },
+  {
+   "id": "cerdonians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "کێردۆنییەکان",
+    "orig": "Κερδωνιανοί",
+    "en": "Cerdonians",
+    "aka": [
+     "شوێنکەوتووانی کێردۆن"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٣٨ لە ڕۆما.",
+    "e": [
+     [
+      "w",
+      "circa 138 AD"
+     ],
+     [
+      "na",
+      "came to live at Rome in the time of Hyginus"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کێردۆن، مامۆستایەکی خەڵکی سووریا.",
+    "e": [
+     [
+      "w",
+      "was a Syrian Gnostic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی ئێرینایۆس، مارسیۆن دوای ئەو هات و وانەکەی فراوانتر کرد.",
+     "e": [
+      [
+       "na",
+       "Marcion of Pontus succeeded him, and developed his doctrine"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت ئەو خوایەی شەریعەت و پێغەمبەران باسی دەکەن، باوکی عیسای مەسیح نییە: یەکێکیان ناسراوە و ئەوی تر نەناسراو، یەکێکیان دادپەروەرە و ئەوی تر چاکەکار.",
+     "e": [
+      [
+       "na",
+       "was not the Father of our Lord Jesus Christ. For the former was known, but the latter unknown"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Cerdo (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cerdo_(gnostic)"
+    },
+    "na": {
+     "title": "Against Heresies, I.27 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103127.htm"
+    }
+   }
+  },
+  {
+   "id": "marcionites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "مارسیۆنییەکان",
+    "orig": "Μαρκιωνισταί",
+    "en": "Marcionites",
+    "aka": [
+     "Marcionism",
+     "مەرقیۆنییەکان",
+     "المرقيونية"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٤٤، کاتێک مارسیۆن لە کڵێسای ڕۆما جیا بووەوە.",
+    "e": [
+     [
+      "ce",
+      "His final breach with the Roman Church occurred in the autumn of 144"
+     ],
+     [
+      "w",
+      "originating with the teachings of Marcion of Sinope in Rome around 144 AD"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مارسیۆن، خاوەن کەشتییەکی دەوڵەمەند لە شاری سینۆپ لەسەر دەریای ڕەش.",
+    "e": [
+     [
+      "encyclopedia",
+      "as a prosperous shipowner, left Pontus"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ڕۆژاوا نزیکەی سێ سەد ساڵ و لە ڕۆژهەڵات چەند سەدەیەکی زیاتر مانەوە.",
+    "e": [
+     [
+      "ce",
+      "continuing in the West for 300 years, but in the East some centuries longer"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە سەرانسەری ئیمپراتۆریەتی ڕۆمادا کڵێسایان هەبوو.",
+    "e": [
+     [
+      "w",
+      "Marcionites founded Churches across the Roman empire"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کڵێسایەکی ڕێکخراو بوون: لە شێوەی ڕێکخستندا جیاوازییان لەگەڵ کڵێسای گەورە نەبوو.",
+     "e": [
+      [
+       "dcb",
+       "appear to have had no difference with the orthodox as to the forms of church organization"
+      ]
+     ]
+    },
+    {
+     "t": "تیۆدۆرێت، ئەسقەفی کیرۆس لە سەدەی پێنجەمدا، دەڵێت لە ناوچەکەیدا هەزار مارسیۆنیی هێناوەتە سەر باوەڕی کڵێساکەی خۆی.",
+     "e": [
+      [
+       "ce",
+       "having converted one thousand Marcionites in his scattered diocese"
+      ],
+      [
+       "ce",
+       "Bishop of Cyrus in the Province of the Euphrates from 423 to 458"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوای پەیمانی کۆن، کە جیهانی دروست کردووە، جیاواز و نزمترە لەو خوا چاکەیەی کە عیسا ئاشکرای کرد.",
+     "e": [
+      [
+       "w",
+       "rejected the entire Old Testament"
+      ],
+      [
+       "na",
+       "that father who is above the God that made the world"
+      ]
+     ]
+    },
+    {
+     "t": "پۆڵسیان بە تاکە نێردراوی ڕاستەقینەی عیسا دەزانی.",
+     "e": [
+      [
+       "w",
+       "the only true apostle of Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "تەعمیدیان تەنیا بۆ ئەو کەسانە دەکرد کە لە هاوسەرگیریدا نەدەژیان.",
+     "e": [
+      [
+       "ce",
+       "he baptized only those who were not living in matrimony"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "یەکەم لیستی دیاریکراوی کتێبە پیرۆزە مەسیحییەکان هی ئەوان بوو: شێوەیەکی کورتتری ئینجیلی لۆقا و دە نامەی پۆڵس.",
+     "e": [
+      [
+       "w",
+       "a shorter version of the Gospel of Luke, and ten Pauline epistles"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نووسینەکانی مارسیۆن نەماون. زانیارییەکان لە دژەکانییەوەن، بەتایبەتی تێرتولیان.",
+    "e": [
+     [
+      "w",
+      "Marcion's writings are lost"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Marcionites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/09645c.htm"
+    },
+    "w": {
+     "title": "Marcionism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Marcionism"
+    },
+    "encyclopedia": {
+     "title": "Marcion | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/marcion"
+    },
+    "dcb": {
+     "title": "Marcion, a 2nd cent. heretic — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Marcion,_a_2nd_cent._heretic"
+    },
+    "na": {
+     "title": "Against Heresies, I.27 (St. Irenaeus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0103127.htm"
+    }
+   }
+  },
+  {
+   "id": "apelleans",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "marcionites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئاپێلیسییەکان",
+    "orig": "Ἀπελλῆς",
+    "en": "Apelleans",
+    "aka": [
+     "Apellites",
+     "شوێنکەوتووانی ئاپێلیس"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی دووەمدا.",
+    "e": [
+     [
+      "w",
+      "was a second-century Gnostic Christian thinker"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاپێلیس، شاگردی مارسیۆن کە دواتر لێی جیا بووەوە و چوو بۆ ئەسکەندەرییە.",
+    "e": [
+     [
+      "w",
+      "He began his ministry as a disciple of Marcion of Sinope, likely in Rome"
+     ],
+     [
+      "w",
+      "Apelles traveled to Alexandria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پەیوەندیی لەگەڵ فیلومێنا هەبوو، ژنێک کە دەیگوت فریشتەیەک وەحیی بۆ دەهێنێت.",
+     "e": [
+      [
+       "na",
+       "by the responses of a maiden by name Philumene"
+      ],
+      [
+       "w",
+       "a woman named Philumena, who claimed to be possessed by an angel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بە پێچەوانەی مارسیۆن، باوەڕی بە یەک خوای باڵا هەبوو.",
+     "e": [
+      [
+       "na",
+       "acknowledges one principle"
+      ],
+      [
+       "w",
+       "Apelles believed in a single Supreme God, as opposed to the two gods posited by Marcionism"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت زەوی بەدەستی فریشتەیەکی ئاگرین دروست کراوە، کە لەژێر دەسەڵاتی خوای باڵادایە.",
+     "e": [
+      [
+       "w",
+       "The Earth, however, was created by a fiery angel subordinate to the Supreme God"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت عیسا جەستەیەکی ڕاستەقینەی هەبوو، بەڵام لە مرۆڤ لەدایک نەبوو: جەستەکەی لە ئەستێرەکان و ماددەی جیهانی باڵاوە وەرگرت.",
+     "e": [
+      [
+       "w",
+       "Apelles taught that Jesus had true human flesh"
+      ],
+      [
+       "w",
+       "Jesus descended directly from heaven and that his body was formed from the"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Apelles (gnostic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apelles_(gnostic)"
+    },
+    "na": {
+     "title": "Church History, Book V (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250105.htm"
+    }
+   }
+  },
+  {
+   "id": "bardaisanites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "قوتابخانە",
+   "status": "extinct",
+   "names": {
+    "ku": "بەردەیسانییەکان (دەیسانییەکان)",
+    "orig": "ܒܪ ܕܝܨܢ",
+    "en": "Bardaisanites",
+    "aka": [
+     "Bardesanites",
+     "الديصانية",
+     "دەیسانییە"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی دووەمدا لە ئیدێسا (ڕوها، ئورفەی ئەمڕۆ).",
+    "e": [
+     [
+      "w",
+      "was a Syriac author born on 11 July 154 in Edessa"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بەردەیسان (١٥٤ - ٢٢٢)، شاعیر و فەیلەسووفێکی سریانی. ناوەکەی واتە «کوڕی دەیسان» کە ناوی ڕووباری شارەکەیە.",
+    "e": [
+     [
+      "w",
+      "\"Son of the Daysan\", the river on which Edessa was situated"
+     ],
+     [
+      "w",
+      "Syrian theologian and writer (154–222)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "یاقوبی ئیدێسایی لە سەدەی حەوتەمدا، مەسعوودی لە سەدەی دەیەم و تەنانەت شەهرستانیش لە سەدەی دوازدەیەمدا باسیان دەکەن.",
+    "e": [
+     [
+      "ce",
+      "in the tenth by the historian Masudi; and even in the twelfth by Shashrastani"
+     ],
+     [
+      "ce",
+      "Its existence in the seventh century is attested by Jacob of Edessa"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هاوڕێی ئەبگەری پاشای ئیدێسا بوو و لە دەرباری ئەودا دەژیا. هۆنراوە و سروودەکانی زۆر بڵاو بوون.",
+     "e": [
+      [
+       "ce",
+       "the friend of his youth, ascended the throne (179) he took his place at court"
+      ]
+     ]
+    },
+    {
+     "t": "موسڵمانان بە «الديصانية» ناویان دەبەن. بەپێی سەرچاوە ئیسلامییەکان لە سەردەمی عەبباسیدا لە عێراق هەبوون و مشتومڕیان لەگەڵ زانایانی کەلام دەکرد.",
+     "e": [
+      [
+       "ar",
+       "كانت منتشرة في العراق في العصر العباسي"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەردەیسان دەیگوت کرداری مرۆڤ بە تەواوی بە چارەنووس و ئەستێرەکان دیاری ناکرێت و مرۆڤ ئازادیی هەیە.",
+     "e": [
+      [
+       "ce",
+       "seeks to show that man's action are not entirely necessitated by Fate"
+      ]
+     ]
+    },
+    {
+     "t": "وا دەردەکەوێت هەستانەوەی جەستەی ڕەت کردبێتەوە.",
+     "e": [
+      [
+       "ce",
+       "He apparently denied the Resurrection of the Body"
+      ]
+     ]
+    },
+    {
+     "t": "سەرچاوە ئیسلامییەکان دەڵێن باوەڕیان بە دوو بنەما هەبوو: ڕووناکی، کە بە ویستی خۆی چاکە دەکات و تاریکی، کە بە سروشت خراپە دەکات.",
+     "e": [
+      [
+       "ar",
+       "أصحاب ديصان أثبتوا أصلين: نورا وظلاما"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«کتێبی یاساکانی وڵاتان» کە وتووێژێکە لەسەر چارەنووس.",
+     "e": [
+      [
+       "ce",
+       "Against a questioning disciple called Abida"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "توێژەران لەسەر ئەوە ناکۆکن کە بەردەیسان خۆی چەندە گنۆسی بوو. ئەوسابیۆس دەڵێت سەرەتا شوێنکەوتووی ڤالێنتینۆس بوو و دواتر دژی نووسی.",
+    "e": [
+     [
+      "w",
+      "later opposed Valentinian Gnosticism and also wrote against Marcionism"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Bardaisan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bardaisan"
+    },
+    "ce": {
+     "title": "Bardesanes and Bardesanites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/02293a.htm"
+    },
+    "ar": {
+     "title": "ديصانية – ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/%D8%AF%D9%8A%D8%B5%D8%A7%D9%86%D9%8A%D8%A9"
+    }
+   }
+  },
+  {
+   "id": "quqites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "قووقییەکان",
+    "en": "Quqites",
+    "aka": [
+     "شوێنکەوتووانی قووق"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا.",
+    "e": [
+     [
+      "w",
+      "The Quqite ideology arose in Edessa, Syria, in the 2nd century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قووق، کە بە «گۆزەکەر» ناسرابوو.",
+    "e": [
+     [
+      "w",
+      "The sect was named after their founder Quq"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویکیپیدیا هەولێر و دەوروبەری، لە باشووری کوردستان، بە شوێنی چالاکییان دادەنێت و دەڵێت بیرەکەیان لە ئیدێسا (ڕوها) سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "in 2nd-century AD Erbil and in the vicinity of what is today northern Iraq"
+     ],
+     [
+      "w",
+      "The Quqite ideology arose in Edessa, Syria, in the 2nd century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ماروتای مەیافارقین، ئەسقەفێک لە نزیک دیاربەکری ئەمڕۆ، لە ساڵی ٤١٠دا ناوی ئەوانی لە لیستی لادەرەکانیدا تۆمار کرد.",
+     "e": [
+      [
+       "w",
+       "included the Quqites in his catalog of heresies"
+      ],
+      [
+       "w",
+       "As late as 410, the Armenian bishop Marutha of Maipherkat"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بایەخیان بە کتێبی پیرۆزی عیبری دەدا و دوازدە پێغەمبەریان بە دوازدە نێردراوەوە دەبەستەوە.",
+     "e": [
+      [
+       "w",
+       "associated twelve prophets with twelve apostles"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕەکانیان تێکەڵەیەک دیارن لە یەهوودییەت، مەسیحییەت، ئەستێرەگەری و گنۆسیزم.",
+     "e": [
+      [
+       "w",
+       "with elements of Judaism, Christianity, paganism, astrology, and Gnosticism"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "شوێنی سەرهەڵدانیان جێی ناکۆکییە: مێژوونووس ج. ب. سیگاڵ دەڵێت هیچ بەڵگەیەکی قایلکەر نییە کە ئەم بیرە لە ئیدێسا سەری هەڵدابێت.",
+    "e": [
+     [
+      "knanayology",
+      "There is no convincing evidence to indicate"
+     ],
+     [
+      "knanayology",
+      "that the heresy of Quq was evolved at Edessa"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Quqites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quqites"
+    },
+    "knanayology": {
+     "title": "J. B. Segal, Edessa 'The Blessed City' (1970), p. 105",
+     "url": "https://www.knanayology.org/2-community/2b-books/edessa/files/basic-html/page105.html"
+    }
+   }
+  },
+  {
+   "id": "kentaeans",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": null,
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "کەنتاییەکان",
+    "en": "Kentaeans (Cantheans)",
+    "aka": [
+     "Kantaeans",
+     "الكنتوية",
+     "Kentāye"
+    ]
+   },
+   "begin": {
+    "t": "توێژەر کێڤن ڤان بلادڵ دەڵێت لەوانەیە لە ناوەڕاست یان کۆتاییی سەدەی پێنجەمدا، لە ئیمپراتۆریەتی ساسانیدا سەریان هەڵدابێت.",
+    "e": [
+     [
+      "w",
+      "likely originated during the mid or late 5th century in the Sasanian Empire"
+     ]
+    ]
+   },
+   "place": {
+    "t": "میزۆپۆتامیا.",
+    "e": [
+     [
+      "w",
+      "were a Gnostic religious group of Mesopotamia from around the 5th century AD"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نزیکی مەندائییەکان بوون، بەڵام لێیان جیاواز بوون. سەرچاوە سریانییەکان هەمیشە پێکەوە باسیان دەکەن.",
+     "e": [
+      [
+       "w",
+       "They were closely related to but distinct from the Mandaeans"
+      ]
+     ]
+    },
+    {
+     "t": "نەتەنیێلی شارەزوور (مردووە لە ٦١١ یان ٦١٢) کتێبێکی دژی یەعقووبی، مانەوی، کەنتایی و مەندائییەکان نووسیوە، کە ون بووە.",
+     "e": [
+      [
+       "w",
+       "Nathaniel of Šahrazur (d. 611 or 612), namely"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زانیاریی کەم ماوە. «گینزا ڕەببا»ی مەندائییەکان بە هەسارەی زوحەلیانەوە دەبەستێتەوە و لەسەر ڕۆژووگرتن ڕەخنەیان لێ دەگرێت.",
+     "e": [
+      [
+       "w",
+       "criticizes them for their fasting"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "فیرقەیەکی مەسیحی نەبوون، بەڵام نووسەرە مەسیحییەکان لە پاڵ مانەوی و مارسیۆنییەکاندا ناویان دەبەن. شەهرستانیش بە «الكنتوية» ناویان دەبات.",
+    "e": [
+     [
+      "w",
+      "while aš-Šahrastānī refers to them as the Kintawīya"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Kentaeans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kentaeans"
+    }
+   }
+  },
+  {
+   "id": "encratites",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "ئێنکراتییەکان",
+    "orig": "Ἐγκρατῖται",
+    "en": "Encratites",
+    "aka": [
+     "Encratism",
+     "Tatianists",
+     "خۆپارێزەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی دووەمدا. ناوەکە لە وشەی یۆنانیی «ئێنکراتێیا»وە هاتووە، واتە دەستگرتن بەسەر خۆدا.",
+    "e": [
+     [
+      "w",
+      "(\"self-controlled\") were an ascetic 2nd-century sect of Christians"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بەپێی ئێرینایۆس و ئەوسابیۆس، تاتیانۆس، شاگردی یوستینی شەهید کە خۆی بە خەڵکی خاکی ئاشوور دەزانی.",
+    "e": [
+     [
+      "w",
+      "Eusebius says that Tatian was the author of this heresy"
+     ],
+     [
+      "w2",
+      "that he was born in \"the land of the Assyrians\""
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تاتیانۆس نووسەری «دیاتێسارۆن»ـە، کە هەر چوار ئینجیلەکەی کردووە بە یەک چیرۆک و تا سەدەی پێنجەم دەقی فەرمیی کڵێسا سریانییەکان بوو.",
+     "e": [
+      [
+       "w2",
+       "became the standard text of the four gospels in the Syriac-speaking churches until the 5th-century"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هاوسەرگیرییان قەدەغە دەکرد و گۆشت و شەرابیان نەدەخوارد.",
+     "e": [
+      [
+       "w",
+       "forbade marriage and counselled abstinence from meat"
+      ],
+      [
+       "w",
+       "abstaining from animal food, being water-drinkers and forbidding to marry"
+      ]
+     ]
+    },
+    {
+     "t": "هیپۆلیتۆس دان بەوەدا دەنێت کە لەبارەی خوا و مەسیحەوە هەمان باوەڕی کڵێسایان هەیە و جیاوازییەکە لە شێوەی ژیاندایە.",
+     "e": [
+      [
+       "w",
+       "acknowledging what concerns God and Christ in like manner with the Church"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مەرج نییە هەموو ئەوانەی بەم ناوە بانگ کراون یەک فیرقەی یەکگرتوو بووبن.",
+    "e": [
+     [
+      "dcb",
+      "all who were known by the name formed a single united sect"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Encratites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Encratites"
+    },
+    "w2": {
+     "title": "Tatian — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tatian"
+    },
+    "dcb": {
+     "title": "Encratites — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Encratites"
+    }
+   }
+  },
+  {
+   "id": "audians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئاودییەکان",
+    "orig": "Audiani",
+    "en": "Audians",
+    "aka": [
+     "Audaeans",
+     "Audianism"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٣٤٠ لە سووریا.",
+    "e": [
+     [
+      "ms",
+      "followers of Audseus or Audius (A.D. 340 or 350), a native of Syria"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاودیۆس، زاهیدێک کە ڕەخنەی توندی لە ژیانی خۆشی پیاوانی کڵێسا دەگرت.",
+    "e": [
+     [
+      "ms",
+      "who boldly castigated the luxury and vice of the clergy, and who finally left the church"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی پێنجەمدا نەمان.",
+    "e": [
+     [
+      "ms",
+      "The sect died out in the fifth century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سووریا و سکیتیا، کە ئاودیۆس بۆی دوور خرایەوە.",
+    "e": [
+     [
+      "ms",
+      "was banished to Scythia"
+     ],
+     [
+      "w",
+      "in Syria and the Pontic–Caspian steppe"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی مێژوونووس سیگاڵ، دامەزرێنەرەکەیان شەمماسی گەورەی ناوچەی ئیدێسا (ڕوها) بوو و لە میزۆپۆتامیا، فەلەستین و عەرەبستانیش شوێنکەوتووی هەبوو.",
+     "e": [
+      [
+       "knanayology",
+       "whose founder was an archdeacon in the"
+      ],
+      [
+       "knanayology",
+       "herents in Mesopotamia, Palestine, and Arabia"
+      ]
+     ]
+    },
+    {
+     "t": "زۆرتر گرووپێکی زاهیدانە بوون تا گنۆسی. کێشەکەیان لەگەڵ کڵێسا سەرەتا لەسەر ژیانی قەشەکان بوو.",
+     "e": [
+      [
+       "ms",
+       "His personal character was remarkably pure"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا شێوەیەکی وەک مرۆڤی هەیە، چونکە لە تەوراتدا هاتووە مرۆڤی لەسەر وێنەی خۆی دروست کردووە.",
+     "e": [
+      [
+       "w",
+       "God created man in his image in a literal physical sense"
+      ]
+     ]
+    },
+    {
+     "t": "جەژنی پاسکایان لەگەڵ جوولەکە دەگێڕا، هەرچەندە کۆڕی نیقیە (٣٢٥) بڕیاری دابوو لە ڕۆژی یەکشەممەدا بێت.",
+     "e": [
+      [
+       "w",
+       "The Audians, however, continued the Quartodeciman practice"
+      ],
+      [
+       "w",
+       "In 325 at the First Council of Nicaea, it was decreed"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Audaeans, Audeans, or Audians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/audaeans-audeans-or-audians.html"
+    },
+    "w": {
+     "title": "Audianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Audianism"
+    },
+    "knanayology": {
+     "title": "J. B. Segal, Edessa 'The Blessed City' (1970), p. 105",
+     "url": "https://www.knanayology.org/2-community/2b-books/edessa/files/basic-html/page105.html"
+    }
+   }
+  },
+  {
+   "id": "lucanists",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "marcionites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "لوکانییەکان",
+    "orig": "Lucanus",
+    "en": "Lucanists",
+    "aka": [
+     "Lucianists"
+    ]
+   },
+   "begin": {
+    "t": "پێش سەرەتای سەدەی سێیەم، لە سەردەمی تێرتولیاندا یان کەمێک پێش ئەو.",
+    "e": [
+     [
+      "na",
+      "After him arose one Lucan by name, a follower and disciple of Marcion"
+     ],
+     [
+      "w",
+      "Roman Christian theologian and writer (c. 155 – c. 220)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لوکانۆس، شاگردی مارسیۆن.",
+    "e": [
+     [
+      "na",
+      "After him arose one Lucan by name, a follower and disciple of Marcion"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لەوانەیە تا کۆتاییی سەدەی سێیەم نەمابێتن.",
+    "e": [
+     [
+      "ce",
+      "it was therefore probably extinct toward the end of the third century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زانیاری لەبارەیانەوە زۆر کەمە. ئۆریگێن و ئەپیفانیۆس تەنیا بە بیستن ناسیویانن.",
+     "e": [
+      [
+       "ce",
+       "seem to know of Lucanus' sect only by hearsay"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی تێرتولیان، نەک تەنیا هەستانەوەی جەستە، بەڵکوو هەستانەوەی ڕۆحیشی ڕەت دەکردەوە.",
+     "e": [
+      [
+       "ce",
+       "denying the resurrection, not only of the body, but also of the soul"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "na": {
+     "title": "Against All Heresies (Tertullian) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0319.htm"
+    },
+    "ce": {
+     "title": "Marcionites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/09645c.htm"
+    },
+    "w": {
+     "title": "Tertullian — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tertullian"
+    }
+   }
+  },
+  {
+   "id": "prodicians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "پرۆدیکییەکان",
+    "orig": "Πρόδικος",
+    "en": "Prodicians",
+    "aka": [
+     "شوێنکەوتووانی پرۆدیکۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمدا.",
+    "e": [
+     [
+      "dcb",
+      "concerning whom trustworthy information is very scanty"
+     ],
+     [
+      "dcb",
+      "Prodicus, a Gnostic teacher of 2nd cent"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پرۆدیکۆس. لە سەردەمی کلێمێنتی ئەسکەندەرییەدا خۆی مردبوو، بەڵام فیرقەکەی هێشتا مابوو.",
+    "e": [
+     [
+      "dcb",
+      "Apparently in Clement's time Prodicus was dead, but a sect founded by him still in existence"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەیانگوت کتێبە نهێنییەکانی زەردەشتیان لایە.",
+     "e": [
+      [
+       "dcb",
+       "boasted of possessing secret books of Zoroaster"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان بە منداڵی سروشتیی خوای یەکەم و کوڕی پاشا دەزانی، بۆیە دەیانگوت یاسا ئەوان نابەستێتەوە.",
+     "e": [
+      [
+       "ms",
+       "were the sons of the most high God, a royal race"
+      ],
+      [
+       "dcb",
+       "as king's children above the law"
+      ]
+     ]
+    },
+    {
+     "t": "پێیان وابوو پێویست بە نوێژ و پاڕانەوە نییە.",
+     "e": [
+      [
+       "dcb",
+       "his followers objected to the practice of prayer"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەنیا تێرتولیان و کلێمێنت زانیاریی متمانەپێکراویان لەبارەیەوە داوە و هەردووکیان دژی بوون.",
+    "e": [
+     [
+      "dcb",
+      "Our only other trustworthy information about Prodicus is in three notices by Clement of Alexandria"
+     ]
+    ]
+   },
+   "sources": {
+    "dcb": {
+     "title": "Prodicus, a Gnostic teacher — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Prodicus,_a_Gnostic_teacher"
+    },
+    "ms": {
+     "title": "Prodicians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/prodicians.html"
+    }
+   }
+  },
+  {
+   "id": "antitactae",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "gnosticism",
+   "type": "گرووپ",
+   "status": "unknown",
+   "names": {
+    "ku": "ئانتیتاکتییەکان",
+    "orig": "Ἀντιτακταί",
+    "en": "Antitactae",
+    "aka": [
+     "Antitactici"
+    ]
+   },
+   "begin": {
+    "t": "کلێمێنتی ئەسکەندەرییە، کە نزیکەی ساڵی ٢١٥ مرد، باسیان دەکات.",
+    "e": [
+     [
+      "w",
+      "Clement of Alexandria argued that they sought"
+     ],
+     [
+      "w2",
+      "c. 147 – c. 215 AD), was a Christian theologian"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەیەکی یۆنانییەوە هاتووە کە واتای «دژ وەستانەوە» دەگەیەنێت.",
+     "e": [
+      [
+       "ms",
+       "to resist), the Antinomian branch of the Gnostics"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا چاکە، بەڵام یەکێک لە دروستکراوەکانی خراپەی هێناوەتە کایەوە. ئەرکی مرۆڤ ئەوەیە دژی ئەو و یاساکانی بوەستێتەوە.",
+     "e": [
+      [
+       "w",
+       "believed that God was good and just, but that one of his creatures had created evil"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ڕوون نییە هیچ فیرقەیەک بەڕاستی ئەم ناوەی هەڵگرتبێت.",
+    "e": [
+     [
+      "ms",
+      "Whether any particular sect ever bore the name Antitactae is still controverted"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Antitactae — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Antitactae"
+    },
+    "ms": {
+     "title": "Antitactae — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/antitactae.html"
+    },
+    "w2": {
+     "title": "Clement of Alexandria — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Clement_of_Alexandria"
+    }
+   }
+  },
+  {
+   "id": "hermogenians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "هێرمۆگینییەکان",
+    "orig": "Ἑρμογένης",
+    "en": "Hermogenians",
+    "aka": [
+     "شوێنکەوتووانی هێرمۆگینیس"
+    ]
+   },
+   "begin": {
+    "t": "پێش ساڵی ١٨٠. وا دیارە لە ئەنتاکیا یان نزیکی وانەی گوتووەتەوە.",
+    "e": [
+     [
+      "dcb",
+      "Hence 180 would be our latest date for the teaching of Hermogenes"
+     ],
+     [
+      "dcb",
+      "He probably had disciples at Antioch"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هێرمۆگینیس، کە تێرتولیان کتێبێکی دژی نووسی.",
+    "e": [
+     [
+      "na",
+      "Against Hermogenes (Tertullian)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەرچاوەی سەرەکی کتێبەکەی تێرتولیانە، کە وەڵامی نووسینێکی ونبووی هێرمۆگینیس دەداتەوە.",
+     "e": [
+      [
+       "dcb",
+       "is our chief source of information about Hermogenes"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت خوا جیهانی لە نەبوونەوە دروست نەکردووە، بەڵکوو لە ماددەیەکی هەتاهەتایی کە پێشتر هەبووە.",
+     "e": [
+      [
+       "na2",
+       "said that God made all things out of coeval and ungenerated matter"
+      ],
+      [
+       "dcb",
+       "not out of nothing, but out of previously existing uncreated matter"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "dcb": {
+     "title": "Hermogenes (1), teacher of heretical doctrine — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Hermogenes_(1),_teacher_of_heretical_doctrine"
+    },
+    "na": {
+     "title": "Against Hermogenes (Tertullian) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0313.htm"
+    },
+    "na2": {
+     "title": "Refutation of All Heresies, Book VIII (Hippolytus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/050108.htm"
+    }
+   }
+  },
+  {
+   "id": "florinians",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "valentinians",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "فلۆرینییەکان",
+    "orig": "Φλωρῖνος",
+    "en": "Florinians",
+    "aka": [
+     "شوێنکەوتووانی فلۆرینۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی دووەمدا لە ڕۆما.",
+    "e": [
+     [
+      "ms",
+      "a sect in the 2d century who inclined to the views of the Valentinians"
+     ],
+     [
+      "na",
+      "Others, of whom Florinus was chief, flourished at Rome"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فلۆرینۆس، قەشەیەکی ڕۆما کە لە پلەکەی لابرا. ئێرینایۆس دەڵێت لە منداڵیدا لای پۆلیکارپ بینیویەتی.",
+    "e": [
+     [
+      "ms",
+      "a Roman presbyter who was deposed by Eleutherius"
+     ],
+     [
+      "na",
+      "when I was a boy, I saw you in lower Asia with Polycarp"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئێرینایۆس دوو نووسینی بۆ ناردووە. یەکێکیان ناوی «لەبارەی ئەوەی خوا دروستکەری خراپە نییە» بوو.",
+     "e": [
+      [
+       "na",
+       "That God is not the Author of Evil"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی گێڕانەوەی دواتر، دەیگوت ڕووناکی و تاریکی دوو بنەمای هەتاهەتایین و هەموو چاکە و خراپەیەک لەوانەوە هاتووە.",
+     "e": [
+      [
+       "ms",
+       "light and darkness were two eternal principles"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Florinians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/F/florinians.html"
+    },
+    "na": {
+     "title": "Church History, Book V (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250105.htm"
+    }
+   }
+  },
+  {
+   "id": "thomasine-community",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "کۆمەڵە",
+   "status": "unknown",
+   "names": {
+    "ku": "کۆمەڵەی تۆماس (تۆماسییەکان)",
+    "en": "Thomasine community",
+    "aka": [
+     "Thomasines",
+     "School of St. Thomas"
+    ]
+   },
+   "begin": {
+    "t": "توێژەران دەڵێن لە سەدەی یەکەم یان دووەمدا لە سووریا.",
+    "e": [
+     [
+      "w",
+      "a Syrian Christian group that originated in the first or the second century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەم ناوە دانراوی توێژەرانە بۆ کۆمەڵەیەک کە بە تایبەتی ڕێزی لە تۆماسی نێردراو ناوە. هەندێک پێیان وایە ئینجیلی تۆماسیان نووسیوە.",
+     "e": [
+      [
+       "w",
+       "who especially revered the apostle Thomas and some scholars speculate to have written the gospel of Thomas"
+      ]
+     ]
+    },
+    {
+     "t": "بە سووریاوە دەبەسترێنەوە، چونکە لە کڵێسای سریانیدا تۆماس بە «یەهوزا»ش ناسراوە.",
+     "e": [
+      [
+       "earlychristianwritings",
+       "was identified with Judas in the Syriac"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئینجیلەکە کۆمەڵێک وتەی عیسایە و باسی لە خاچدان و هەستانەوە ناکات. تێیدا عیسا «ڕووناکی»یە و مرۆڤ دەتوانێت بگەڕێتەوە بۆ شوێنی ڕووناکی.",
+     "e": [
+      [
+       "w",
+       "Jesus was referred to as \"the Light\" who ascended to the \"place of light\""
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر توێژەر ئەمڕۆ گنۆسیبوونیان ڕەت دەکەنەوە، چونکە زۆر باوەڕی تایبەتیی گنۆسییان تێدا نییە.",
+    "e": [
+     [
+      "w",
+      "they lack many uniquely Gnostic beliefs"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Thomasines — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Thomasines"
+    },
+    "earlychristianwritings": {
+     "title": "The Gospel of Thomas – Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/thomas.html"
+    }
+   }
+  },
+  {
+   "id": "manichaeism",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": null,
+   "type": "ئایینی سەربەخۆ",
+   "status": "extinct",
+   "names": {
+    "ku": "مانەوییەکان",
+    "orig": "Μανιχαῖοι",
+    "en": "Manichaeans",
+    "aka": [
+     "Manichaeism",
+     "آیین مانی",
+     "المانوية",
+     "摩尼教"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی سێیەمدا لە میزۆپۆتامیا، لەژێر دەسەڵاتی ساسانییەکاندا.",
+    "e": [
+     [
+      "w",
+      "founded in the third century AD by the Parthian Iranian prophet Mani (216–274) in the Sasanian Empire"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مانی، کە لە ساڵی ٢١٦ لە نزیک تەیسەفوون (نزیک بەغدای ئەمڕۆ) لەدایک بوو و لەناو ئێلخەساییەکاندا گەورە بوو. لە زیندانی بەهرامی یەکەمدا مرد.",
+    "e": [
+     [
+      "w",
+      "Mani was an Iranian born in 216 CE in or near Ctesiphon"
+     ],
+     [
+      "w",
+      "the Gnostic sect of Jewish Christianity he was born into"
+     ],
+     [
+      "w",
+      "ultimately died awaiting execution by the Persian emperor Bahram I"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە خاکی ڕۆما تا کۆتاییی سەدەی شەشەم تا ڕادەیەکی زۆر نەما. لە سەدەی دەیەمدا عەبباسییەکان سەرکوتیان کرد و لە چین پێش کۆتاییی سەدەی چواردەیەم لەناو ئایینی بودایی و تاویدا توایەوە.",
+    "e": [
+     [
+      "w",
+      "largely disappearing from Roman lands by the end of the sixth century"
+     ],
+     [
+      "w",
+      "until being repressed by the latter Abbasid Caliphate rulers in the 10th century"
+     ],
+     [
+      "w",
+      "subsumed into Buddhism and Taoism before the end of the 14th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئیسپانیاوە تا چین.",
+    "e": [
+     [
+      "w",
+      "existed as far east as China and as far west as Roman Iberia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خانی ئۆیغوورەکان لە ساڵی ٧٦٢دا کردی بە ئایینی فەرمیی دەوڵەتەکەی.",
+     "e": [
+      [
+       "encyclopedia",
+       "in 762 accepted the Religion of Light as the official religion of his state"
+      ]
+     ]
+    },
+    {
+     "t": "ئۆگستین، پێش ئەوەی ببێتە مەسیحی، نۆ تا دە ساڵ «گوێگر»ی مانەوییەکان بوو و دواتر دژیان نووسی.",
+     "e": [
+      [
+       "w",
+       "after nine or ten years of adhering to the Manichaean faith as a member of the group of \"hearers\""
+      ],
+      [
+       "encyclopedia",
+       "from 373 to 383 augustine was a Manichaean hearer"
+      ]
+     ]
+    },
+    {
+     "t": "دوو چینیان هەبوو: «هەڵبژێردراوان»ی زاهید و «گوێگران»ی ئاسایی، کە خزمەتی هەڵبژێردراوەکانیان دەکرد.",
+     "e": [
+      [
+       "encyclopedia",
+       "the elect (electi, fideles, the perfect) and the auditors"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو دوو بنەمای هەتاهەتایی هەن: جیهانی ڕووناکیی چاک و جیهانی تاریکیی خراپ. دەیانگوت ئەم جیهانە تێکەڵەی هەردووکیانە.",
+     "e": [
+      [
+       "w",
+       "describing the struggle between a good spiritual world of light, and an evil material world of darkness"
+      ]
+     ]
+    },
+    {
+     "t": "پێیان وابوو مانی دوایین پێغەمبەرە، دوای زەردەشت، بودا و عیسا. مانی خۆی بە فارقلیت دەزانی، کە عیسا بەڵێنی پێ دابوو.",
+     "e": [
+      [
+       "w",
+       "the final prophet sent after succession of various prophets most prominently Zoroaster, The Buddha, and Jesus"
+      ],
+      [
+       "w",
+       "Mani claimed to be the Paraclete of the Truth promised by Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت ئەرکی مرۆڤ ئازادکردنی ڕووناکییە لە ماددە.",
+     "e": [
+      [
+       "w",
+       "light is gradually removed from the world of matter and returned to the world of the divine"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "مانی حەوت کتێبی نووسیوە: شەشیان بە سریانی و «شاپوورەگان» بە فارسیی ناوەڕاست.",
+     "e": [
+      [
+       "w",
+       "Mani composed seven works, six of which were written in the late-Aramaic Syriac language"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مانەوییەت ئایینێکی سەربەخۆ بوو، نەک فیرقەیەکی مەسیحی. لێرە باس کراوە چونکە لەناو مەسیحییەکانی ڕۆژاوادا شێوەی مەسیحیی وەرگرت و باوکانی کڵێسا وەک لادان باسیان کردووە.",
+    "e": [
+     [
+      "w",
+      "was a major world religion founded in the third century AD"
+     ],
+     [
+      "ce",
+      "some small and superficial, additions of Christian elements"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Manichaeism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Manichaeism"
+    },
+    "encyclopedia": {
+     "title": "Manichaeism | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/manichaeism"
+    },
+    "ce": {
+     "title": "Manichaeism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/09591a.htm"
+    }
+   }
+  },
+  {
+   "id": "mandaeans",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": null,
+   "type": "ئایینی سەربەخۆ",
+   "status": "living",
+   "names": {
+    "ku": "مەندائییەکان (سابیئە)",
+    "orig": "ࡌࡀࡍࡃࡀࡉࡉࡀ",
+    "en": "Mandaeans",
+    "aka": [
+     "Mandaeism",
+     "الصابئة المندائيون",
+     "صُبّە",
+     "Nasoraeans"
+    ]
+   },
+   "begin": {
+    "t": "جێی ناکۆکییە: خۆیان دەڵێن لە ئادەمەوە دەست پێ دەکات. یەکێک لە دەقە کۆنەکانیان دەڵێت باوانیان لە سەدەی یەکەمدا لە ئۆرشەلیمەوە کۆچیان کردووە. توێژەر ڤان بلادڵ دەڵێت لە سەدەی پێنجەمدا لە میزۆپۆتامیا سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "left Jerusalem and migrated to Media in the first century CE"
+     ],
+     [
+      "w2",
+      "argues that both the Mandaeans and Kentaeans likely originated during the mid or late 5th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باشووری عێراق و خووزستانی ئێران. دوای ساڵی ٢٠٠٣ زۆربەی مەندائییەکانی عێراق کۆچیان کرد بۆ ئێران، سووریا، ئوردن و دەرەوەی ڕۆژهەڵاتی ناوەڕاست.",
+    "e": [
+     [
+      "w",
+      "part of southern Iraq and Khuzestan province in Iran"
+     ],
+     [
+      "w3",
+      "collapsed with most of the community relocating to Iran, Syria and Jordan"
+     ],
+     [
+      "w3",
+      "After the invasion of Iraq by the United States and its allies in 2003"
+     ],
+     [
+      "w3",
+      "or forming diaspora communities beyond the Middle East"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە جیهاندا بە ٦٠ تا ١٠٠ هەزار کەس دەخەمڵێنرێن. لە عێراق پێش ٢٠٠٣ نزیکەی ٦٠ تا ٧٠ هەزار بوون و لە ٢٠٠٧دا نزیکەی پێنج هەزاریان مابوو.",
+    "e": [
+     [
+      "w3",
+      "there are estimated to be 60,000–100,000 Mandaeans worldwide"
+     ],
+     [
+      "w3",
+      "By 2007, the population of Mandaeans in Iraq had fallen to approximately 5,000"
+     ],
+     [
+      "w3",
+      "which before the war numbered 60,000–70,000 people"
+     ],
+     [
+      "w3",
+      "in 2003, the Mandaean community of Iraq, which before the war numbered"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەمڕۆ هێشتا دەژین و زۆر جار بە تاکە گرووپی گنۆسی دادەنرێن کە لە کۆنەوە مابێتەوە. «مەندا» لە زمانەکەیاندا واتە زانین.",
+     "e": [
+      [
+       "w",
+       "the only sect surviving from late antiquity to identify themselves explicitly as Gnostics"
+      ]
+     ]
+    },
+    {
+     "t": "لەناو موسڵمانان بە سابیئە ناسراون، کە ناوێکە لە قورئاندا هاتووە.",
+     "e": [
+      [
+       "w",
+       "known as the صُبَّة Ṣubba"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئادەم، شیس، نووح، سام و یەحیای تەعمیدکەر بە پێغەمبەر دەزانن. یەحیا لایان گەورەترین و دوایینیانە.",
+     "e": [
+      [
+       "w",
+       "with Adam being the founder of the religion and John being the greatest and final prophet"
+      ]
+     ]
+    },
+    {
+     "t": "خۆشوشتن لە ئاوی ڕووباردا ڕێوڕەسمی سەرەکییانە، بۆیە لە نزیک ڕووبارەکان دەژین.",
+     "e": [
+      [
+       "w",
+       "The two most important ceremonies in Mandaean worship are baptism (Masbuta)"
+      ],
+      [
+       "w",
+       "Baptism usually involves full immersion in flowing water"
+      ]
+     ]
+    },
+    {
+     "t": "مەندای ژیان (مەندا د-هەیێ) ڕزگارکەرە و لە جیهانی ڕووناکییەوە هاتووە.",
+     "e": [
+      [
+       "eb",
+       "the most important figure in the entire system, the mediator and redeemer"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "گینزا ڕەببا، قولەستا و کتێبی یەحیا.",
+     "e": [
+      [
+       "w",
+       "Ginza Rabba, Qulasta, Mandaean Book of John"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مەسیحی نین: عیسا بە پێغەمبەر نازانن. ناوی «مەسیحییەکانی یەحیای پیرۆز» هەڵەی گەشتیارە ئەوروپییەکان بوو. لێرە تەنیا لەبەر پەیوەندییان بە گنۆسیزمەوە باس کراون.",
+    "e": [
+     [
+      "w",
+      "indicates this to be a misnomer, as Mandaeans consider Jesus to be a false prophet"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Mandaeism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mandaeism"
+    },
+    "w2": {
+     "title": "Kentaeans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kentaeans"
+    },
+    "w3": {
+     "title": "Mandaeans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mandaeans"
+    },
+    "eb": {
+     "title": "Mandaeans — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Mandaeans"
+    }
+   }
+  },
+  {
+   "id": "priscillianists",
+   "religion": "christianity",
+   "group": "christianity-gnostic",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "پریسکیلیانییەکان",
+    "orig": "Priscilliani",
+    "en": "Priscillianists",
+    "aka": [
+     "Priscillianism"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٣٧٠ لە ئیسپانیا.",
+    "e": [
+     [
+      "dcb",
+      "The sect sprang up and flourished in Spain during the last third of the 4th cent"
+     ],
+     [
+      "w2",
+      "About 370, he initiated a movement in favour of asceticism"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پریسکیلیان، پیاوێکی دەوڵەمەند و ڕەوانبێژ کە بوو بە ئەسقەفی ئاڤیلا.",
+    "e": [
+     [
+      "w",
+      "was ordained to the priesthood and appointed Bishop of Avila"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای کۆڕی براگا (٥٦١) بەخێرایی نەما.",
+    "e": [
+     [
+      "w",
+      "After the First Council of Braga (561), which specifically targeted its doctrines, it soon died out"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیسپانیا، پاشان گالیسیا و باشووری گال (فەرەنسای ئەمڕۆ).",
+    "e": [
+     [
+      "encyclopedia",
+      "After 400 Priscillianism survived in Galicia"
+     ],
+     [
+      "dcb",
+      "it ramified into Aquitaine"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پریسکیلیان و چەند هاوڕێیەکی نزیکەی ساڵی ٣٨٥ بە فەرمانی ئیمپراتۆر ماکسیمۆس لە شاری تریێر لە سێدارە دران، بە تۆمەتی جادووگەری.",
+     "e": [
+      [
+       "w2",
+       "Around 385, Priscillian was charged with sorcery and executed by authority of the Emperor Maximus"
+      ],
+      [
+       "w",
+       "who ordered the execution of Priscillian and several of his followers"
+      ]
+     ]
+    },
+    {
+     "t": "مارتین، ئەسقەفی شاری توور، هەرچەندە باوەڕەکانیانی ڕەت دەکردەوە، دژی ئەوە بوو دادگای دەوڵەت کێشەیەکی کڵێسایی یەکلا بکاتەوە.",
+     "e": [
+      [
+       "ce",
+       "after expressing his disapproval of bringing an ecclesiastical case before a civil tribunal"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی دژەکانیان، باوەڕیان بە دوو پاشایەتی هەبوو: ڕووناکی و تاریکی. ڕۆحی مرۆڤ لە جەستەدا زیندانی کراوە.",
+     "e": [
+      [
+       "w",
+       "a belief in the existence of two kingdoms, one of Light and one of Darkness"
+      ]
+     ]
+    },
+    {
+     "t": "زاهید بوون: هاوسەرگیری، شەراب و گۆشتیان بە باش نەدەزانی.",
+     "e": [
+      [
+       "encyclopedia",
+       "filled with a spirit hostile to marriage, wine, and meat"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە ساڵی ١٨٨٥دا یازدە نووسین لە ڤورتسبورگ دۆزرایەوە، کە دراونەتە پاڵ پریسکیلیان. ئەوانەش کێشەکەیان کۆتایی پێ نەهێناوە کە ئایا بەڕاستی لادەر بووە یان نا.",
+    "e": [
+     [
+      "w2",
+      "were discovered in 1885 and published in 1889"
+     ],
+     [
+      "ce",
+      "has not put an end to a controversy still involved in considerable difficulty"
+     ]
+    ]
+   },
+   "sources": {
+    "dcb": {
+     "title": "Priscillianus and Priscillianism, Priscillian — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Priscillianus_and_Priscillianism,_Priscillian"
+    },
+    "w": {
+     "title": "Priscillianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Priscillianism"
+    },
+    "encyclopedia": {
+     "title": "Priscillianism | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/priscillianism"
+    },
+    "w2": {
+     "title": "Priscillian — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Priscillian"
+    },
+    "ce": {
+     "title": "Priscillianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/12429b.htm"
+    }
+   }
+  },
+  {
+   "id": "hegesippus-sects",
+   "religion": "christianity",
+   "group": "christianity-jewish",
+   "parent": "jerusalem-church",
+   "type": "ناوە تۆمارکراوەکان",
+   "status": "unknown",
+   "names": {
+    "ku": "پێنج فیرقەکەی هێگێسیپۆس",
+    "orig": "Κλεοβιηνοί، Δοσιθιανοί، Γορθηνοί، Μασβώθεοι",
+    "en": "The sects named by Hegesippus",
+    "aka": [
+     "Cleobians",
+     "Dositheans",
+     "Goratheni",
+     "Masbotheans",
+     "Gorthaeans"
+    ]
+   },
+   "begin": {
+    "t": "هێگێسیپۆس لە سەدەی دووەمدا دەڵێت ئەمانە دوای مردنی یاقوبی برای عیسا لە ئۆرشەلیم دەرکەوتن.",
+    "e": [
+     [
+      "na",
+      "He also was sprung from the seven sects among the people, like Simon, from whom came the Simonians"
+     ],
+     [
+      "w",
+      "Ἡγήσιππος; c. 107 – c. 180 AD"
+     ],
+     [
+      "na",
+      "And after James the Just had suffered martyrdom"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوی هەر گرووپێک لە ناوی کەسێکەوە هاتووە: سیمۆن، کلیۆبیۆس، دۆسیتیۆس، گۆرتێیۆس و ماسبۆتیۆس.",
+    "e": [
+     [
+      "na",
+      "and Cleobius, from whom came the Cleobians, and Dositheus, from whom came the Dositheans"
+     ],
+     [
+      "na",
+      "and Gorthæus, from whom came the Goratheni, and Masbotheus, from whom came the Masbothæans"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جگە لە سیمۆنییەکان، لەبارەی باوەڕی ئەوانی ترەوە لای هێگێسیپۆس تەنیا ناوەکە ماوە.",
+     "e": [
+      [
+       "ms",
+       "who is said by some of the ancients to have been a follower of Simon Magus"
+      ]
+     ]
+    },
+    {
+     "t": "دۆسیتیۆس سەرۆکێکی سامیری بوو، بۆیە بە زۆری لەگەڵ فیرقەکانی سامیرییەکاندا باس دەکرێت.",
+     "e": [
+      [
+       "w2",
+       "1st century AD Samaritan religious leader and founder of a gnostic Samaritan sect"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی هێگێسیپۆس لەمانەوە «مەسیحە درۆزنەکان و پێغەمبەرە درۆزنەکان» هاتن، کە یەکێتیی کڵێسایان تێک دا. باوەڕەکانیان ڕوون نین.",
+     "e": [
+      [
+       "na",
+       "From them came false Christs, false prophets, false apostles, who divided the unity of the Church"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "مەکلینتۆک و سترۆنگ کلیۆبییەکان بە لقێکی سیمۆنییەکان دەزانن، کە زوو نەما.",
+    "e": [
+     [
+      "ms2",
+      "a branch of the Simonians (q v.), in the first century, extinguished almost at its rise"
+     ]
+    ]
+   },
+   "sources": {
+    "na": {
+     "title": "Church History, Book IV (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250104.htm"
+    },
+    "w": {
+     "title": "Hegesippus (chronicler) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hegesippus_(chronicler)"
+    },
+    "ms": {
+     "title": "Masbotheans — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/M/masbotheans.html"
+    },
+    "w2": {
+     "title": "Dositheos (Samaritan) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dositheos_(Samaritan)"
+    },
+    "ms2": {
+     "title": "Cleobians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/C/cleobians.html"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,2904 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "protestantism",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": null,
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "پرۆتستانتی",
+    "orig": "Protestantism",
+    "en": "Protestantism",
+    "aka": [
+     "پرۆتستانتیزم",
+     "کڵێساکانی چاکسازی"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥١٧ی زایینی لە ئیمپراتۆریەتیی پیرۆزی ڕۆمانیدا (ئەڵمانیای ئێستا) دەستی پێ کرد، کاتێک مارتن لووتەر نەوەد و پێنج خاڵەکەی دژی فرۆشتنی «لێخۆشبوون» بڵاو کردەوە.",
+    "e": [
+     [
+      "w",
+      "The Reformation began in the Holy Roman Empire in 1517, when Martin Luther published his Ninety-five Theses"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مارتن لووتەر دەستپێکەری بزووتنەوەکە بوو؛ جۆن کاڵڤین، هوڵدریخ زوینگلی و جۆن نۆکس لە وڵاتانی تر سەرکردایەتییان کرد.",
+    "e": [
+     [
+      "w",
+      "when Martin Luther published his Ninety-five Theses as a reaction against abuses in the sale of indulgences"
+     ],
+     [
+      "w",
+      "led by Protestant Reformers such as John Calvin, Huldrych Zwingli and John Knox"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی خەمڵاندنێکی ساڵی ٢٠١١ی ناوەندی پیو، نزیکەی ٣٧٪ی مەسیحییەکانی جیهان پرۆتستانتن، بە واتا فراوانەکەی وشەکە.",
+    "e": [
+     [
+      "pewx",
+      "Protestants, broadly defined, make up 37%"
+     ],
+     [
+      "pew",
+      "December 19, 2011"
+     ]
+    ]
+   },
+   "split": {
+    "t": "چاکسازان دەیانویست کڵێسای کاسۆلیک لەو شتانە پاک بکەنەوە کە لای ئەوان هەڵە و خراپبەکارهێنان بوون. لە ئەنجامدا لێی جیا بوونەوە.",
+    "e": [
+     [
+      "w",
+      "with the goal of reforming the Catholic Church from perceived errors, abuses, and discrepancies"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «پرۆتستانت» لە ناڕەزاییی فەرمیی هەندێک میر و شاری ئەڵمانیاوە هاتووە، کە لە ساڵی ١٥٢٩ دژی بڕیاری ئەنجومەنی شپایەر دەریان بڕی.",
+     "e": [
+      [
+       "eb",
+       "against the recess of the diet of Spires (1529)"
+      ],
+      [
+       "eb",
+       "The name Protestant seems to have been first applied to the protesting princes by their opponents"
+      ]
+     ]
+    },
+    {
+     "t": "پرۆتستانتی یەک کڵێسا نییە. گەورەترین خێزانە جیاوازەکانی بەپێی پیو (٢٠١١): ئەنگلیکان نزیکەی ١١٪، لووتەری نزیکەی ١٠٪، باپتیست ٩٪ و ڕیفۆرمی/پریسبیتێری ٧٪.",
+     "e": [
+      [
+       "pew",
+       "the largest distinct denominational families are Anglican (about 11% of the broad Protestant category), Lutheran (about 10%), Baptist (9%) and Reformed/Presbyterian (7%)"
+      ],
+      [
+       "pew",
+       "December 19, 2011"
+      ]
+     ]
+    },
+    {
+     "t": "لووتەرییەکان لە ئەڵمانیاوە بەرەو دانمارک، نەرویج، سوید، فینلاند و ئایسلاند بڵاو بوونەوە؛ کڵێسا کاڵڤینییەکانیش لە سویسرا، هۆڵەندا، سکۆتلاند، فەرەنسا و هەنگاریا.",
+     "e": [
+      [
+       "w",
+       "Lutheranism spread from Germany into Denmark–Norway, Sweden, Finland, Livonia, and Iceland"
+      ],
+      [
+       "w",
+       "Calvinist churches spread in Germany, Hungary, the Netherlands, Scotland, Switzerland, France, Poland and Lithuania"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مرۆڤی گوناهبار تەنیا بە باوەڕ لای خوا بێتاوان دەکرێت و ڕزگاربوون بەخششێکی خوایە، نەک پاداشتی کار.",
+     "e": [
+      [
+       "w",
+       "It emphasizes justification of sinners through faith alone, the teaching that salvation comes by unmerited divine grace"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبی پیرۆز بە تاکە سەرچاوەی بێهەڵەی باوەڕ و کرداری مەسیحی دادەنێن.",
+     "e": [
+      [
+       "w",
+       "the Bible as the sole infallible source of authority for Christian faith and practice"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «کاهینێتیی هەموو باوەڕداران» هەیە: لای ئەوان پێویست نییە کاهین ببێتە نێوەندگیری خوا و خەڵک، هەموو باوەڕدارێکیش مافی خوێندنەوەی کتێبی پیرۆز و بەشداربوونی لە کاروباری کڵێسادا هەیە.",
+     "e": [
+      [
+       "w",
+       "the priesthood of all believers, and the Bible as the sole infallible source"
+      ],
+      [
+       "w",
+       "implies the right and duty of the Christian laity not only to read the Bible in the vernacular"
+      ]
+     ]
+    },
+    {
+     "t": "بنەماکانیان بە پێنج دروشم کورت دەکرێنەوە کە بە لاتینی پێیان دەگوترێت «سۆلا» (واتە «تەنیا»)، وەک «تەنیا بە کتێبی پیرۆز» و «تەنیا بە باوەڕ» و هی تر.",
+     "e": [
+      [
+       "w",
+       "The five solæ summarize the basic theological beliefs of mainstream Protestantism"
+      ],
+      [
+       "w",
+       "The Latin word sola means \"alone\", \"only\", or \"single\""
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «کڵێسای نەبینراو» هەیە، واتە کۆی هەموو ئەوانەی باوەڕیان بە مەسیح هەیە. ئەمەش لە کاسۆلیک و ئۆرتۆدۆکسەکان جیایان دەکاتەوە، کە خۆیان بە تاکە کڵێسای ڕاستەقینەی دامەزراوی مەسیح دەزانن.",
+     "e": [
+      [
+       "w",
+       "Protestants adhere to the concept of an invisible church, in contrast to the Catholic, the Eastern Orthodox Church"
+      ],
+      [
+       "w",
+       "the invisible church, which consists of all who profess faith in Jesus Christ"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Protestantism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Protestantism"
+    },
+    "pew": {
+     "title": "Christian Movements and Denominations — Pew Research Center (2011)",
+     "url": "https://www.pewresearch.org/religion/2011/12/19/global-christianity-movements-and-denominations/"
+    },
+    "pewx": {
+     "title": "The Size and Distribution of the World's Christian Population — Pew Research Center (2011)",
+     "url": "https://www.pewresearch.org/religion/2011/12/19/global-christianity-exec/"
+    },
+    "eb": {
+     "title": "Protestant — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Protestant"
+    }
+   }
+  },
+  {
+   "id": "lutheran",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "protestantism",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "لووتەری",
+    "orig": "Luthertum",
+    "en": "Lutheranism",
+    "aka": [
+     "کڵێسا ئینجیلییە لووتەرییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان ساڵانی ١٥٢٠ و ١٥٧٠ی زایینیدا لە ئەوروپا پێک هات.",
+    "e": [
+     [
+      "ec",
+      "Lutheranism came into being in Europe between 1520 and 1570"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مارتن لووتەر، ڕاهیبێکی ئەڵمانی و چاکسازی سەدەی شازدەیەم. خۆی حەزی لە ناوی «لووتەری» نەبوو و وشەی «ئینجیلی»ی پێ باشتر بوو.",
+    "e": [
+     [
+      "w",
+      "the 16th-century German friar and reformer whose efforts to reform the theology and practices of the Catholic Church"
+     ],
+     [
+      "wp",
+      "Martin Luther always disliked the term Lutheran, preferring the term evangelical"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "یەکێتیی جیهانیی لووتەری دەڵێت ١٥٣ کڵێسای ئەندامی هەیە و نوێنەرایەتیی زیاتر لە ٧٨ ملیۆن مەسیحی لە ٩٩ وڵات دەکات.",
+    "e": [
+     [
+      "lwf",
+      "LWF membership represents over 78 million Christians in the Lutheran tradition in 99 countries across the globe. It has 153 member churches"
+     ]
+    ]
+   },
+   "split": {
+    "t": "جیابوونەوەکەی لە کڵێسای کاسۆلیک بە فەرمانی ڤۆرمس لە ساڵی ١٥٢١ فەرمی بوو. ناکۆکییەکە لەسەر دوو شت بوو: سەرچاوەی دەسەڵات لە کڵێسادا و چۆنیەتیی بێتاوانکردنی مرۆڤ لای خوا.",
+    "e": [
+     [
+      "w",
+      "The schism between Roman Catholicism and Lutheranism, which was formalized in the Edict of Worms of 1521, centered on two points"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێتیی جیهانیی لووتەری کڵێسا پێشکەوتنخواز و میانڕەوەکان کۆ دەکاتەوە؛ کڵێسا پارێزگارەکان ڕێکخراوی تری خۆیان هەیە، وەک ئەنجومەنی نێودەوڵەتیی لووتەری.",
+     "e": [
+      [
+       "w",
+       "The Lutheran World Federation (78 million members) brings together progressive and moderate churches"
+      ],
+      [
+       "w",
+       "Conservative churches have founded the International Lutheran Council"
+      ]
+     ]
+    },
+    {
+     "t": "پاش مردنی لووتەر، زاناکانی بەسەر دوو باڵدا دابەش بوون. لە ساڵی ١٥٨٠ «داڕشتەی ڕێککەوتن» یەکی خستنەوە.",
+     "e": [
+      [
+       "ec",
+       "the Lutheran theologians were divided into two camps, those of the University of Jena"
+      ],
+      [
+       "ec",
+       "Agreement on the Formula of Concord in 1580 effected both a cohesion of the parties previously at odds"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مرۆڤ تەنیا بە میهرەبانیی خوا، تەنیا لە ڕێگەی باوەڕەوە و لەسەر بنەمای تەنیا کتێبی پیرۆز بێتاوان دەکرێت.",
+     "e": [
+      [
+       "w",
+       "justification \"by Grace alone through faith alone on the basis of Scripture alone\""
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە مەسیح بەڕاستی لە نان و شەرابی «شێوی خواوەند»دا ئامادەیە. ئەمە لای ئەوان بنەڕەتییە.",
+     "e": [
+      [
+       "w",
+       "The doctrine of the real presence of Christ in the Eucharist via a sacramental union is central to the Lutheran faith"
+      ]
+     ]
+    },
+    {
+     "t": "لەبارەی ژمارەی نهێنییە پیرۆزەکانەوە (ڕێوڕەسمە بنەڕەتییەکانی کڵێسا) توند نین، بەڵام بەگشتی سێیان دەناسن: لەئاوهەڵکێشان، دانپێدانان و شێوی خواوەند.",
+     "e": [
+      [
+       "w",
+       "three Lutheran sacraments are generally recognized including baptism, confession, and the eucharist"
+      ]
+     ]
+    },
+    {
+     "t": "نەریتی کڵێسایان لەلا بەڕێزە، بەڵام لە خوار کتێبی پیرۆزەوە دایدەنێن.",
+     "e": [
+      [
+       "w",
+       "In Lutheranism, tradition is subordinate to Scripture but is cherished for its role in the proclamation of the Gospel"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەڕۆکی کتێبی پیرۆز بە دوو جۆر دەبینن کە «شەریعەت» و «ئینجیل»یان پێ دەڵێن.",
+     "e": [
+      [
+       "w",
+       "Lutherans understand the Bible as containing two distinct types of content, termed Law and Gospel"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«کتێبی ڕێککەوتن» کۆی باوەڕنامەکانیانە. لە ناویاندا تەنیا سێ باوەڕنامە کۆنەکە و «باوەڕنامەی ئاوگسبورگ» لای هەموو لووتەرییەکان پەسەندن.",
+     "e": [
+      [
+       "w",
+       "with Lutheran doctrine being explicated in the Book of Concord"
+      ],
+      [
+       "eb",
+       "only the three early creeds and the Augsburg Confession are recognized by all Lutherans"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Lutheranism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lutheranism"
+    },
+    "lwf": {
+     "title": "Who We Are — The Lutheran World Federation",
+     "url": "https://lutheranworld.org/who-we-are"
+    },
+    "ec": {
+     "title": "Lutheranism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/lutheranism"
+    },
+    "eb": {
+     "title": "Lutherans — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Lutherans"
+    },
+    "wp": {
+     "title": "Protestantism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Protestantism"
+    }
+   }
+  },
+  {
+   "id": "pietism",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "lutheran",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "پیەتیزم (بزووتنەوەی پارێزگاری)",
+    "orig": "Pietismus",
+    "en": "Pietism",
+    "aka": [
+     "بزووتنەوەی پارێزگاریی ناو لووتەرییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی حەڤدەیەمی زایینیدا لە ئەڵمانیا لەناو کڵێسای لووتەریدا سەری هەڵدا.",
+    "e": [
+     [
+      "eb",
+      "a movement in the Lutheran Church, which arose towards the end of the 17th and continued during the first half of the following century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فیلیپ یاکۆب شپێنەر (١٦٣٥ ـ ١٧٠٥) کە بە «باوکی پیەتیزم» ناسراوە.",
+    "e": [
+     [
+      "w",
+      "Philipp Spener (1635–1705), the \"Father of Pietism\", is considered the founder of the movement"
+     ]
+    ]
+   },
+   "end": {
+    "t": "وەک بزووتنەوەیەکی سەربەخۆ پێش ناوەڕاستی سەدەی هەژدەیەم کۆتایی هات، بەڵام کاریگەرییەکەی لەسەر پرۆتستانتەکانی ئەوروپا و ئەمریکا ماوە.",
+    "e": [
+     [
+      "eb",
+      "As a distinct movement Pietism had run its course before the middle of the 18th century"
+     ],
+     [
+      "w",
+      "it has had a tremendous impact on Protestantism worldwide, particularly in North America and Europe"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئەڵمانیاوە بەرەو سویسرا، سکەندیناڤیا و وڵاتانی بەڵتیک بڵاو بووەوە.",
+    "e": [
+     [
+      "w",
+      "Pietism spread from Germany to Switzerland, the rest of German-speaking Europe, and Scandinavia and the Baltics"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شپێنەر لە ماڵەکەی خۆیدا کۆبوونەوەی ئایینیی دادەنا. لەوێدا بەشێکی پەیمانی نوێی ڕوون دەکردەوە و ئامادەبوانیش گفتوگۆیان دەکرد.",
+     "e": [
+      [
+       "eb",
+       "by religious meetings at his house (collegia pietatis), at which he repeated his sermons, expounded passages of the New Testament"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە لە سەرەتادا گاڵتەپێکردن بوو و نەیارەکانیان لێیان نا.",
+     "e": [
+      [
+       "eb",
+       "The name of Pietists was given to the adherents of the movement by its enemies as a term of ridicule"
+      ]
+     ]
+    },
+    {
+     "t": "فرانکە و هاوڕێکانی بە یارمەتیی شپێنەر زانکۆی هالەیان دامەزراند.",
+     "e": [
+      [
+       "eb",
+       "Francke and his friends left the city, and with the aid of Christian Thomasius and Spener founded the new university of Halle"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەختیان لەسەر پارێزگاریی تاکەکەسی و ژیانێکی پاکی مەسیحییانە دەکرد، نەک تەنیا لەسەر باوەڕی ڕاست.",
+     "e": [
+      [
+       "w",
+       "combines its emphasis on biblical doctrine with an emphasis on individual piety and living a holy Christian life"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە گۆڕانی ناخی مرۆڤ هەبوو، لە ڕێگەی لەدایکبوونەوەیەکی ڕۆحییەوە.",
+     "e": [
+      [
+       "w",
+       "emphasis on personal transformation through spiritual rebirth and renewal, individual devotion, and piety"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبە بنەڕەتییەکەیان «پیا دێسیدێریا» (ئارەزووە پیرۆزەکان)ی شپێنەرە، کە ساڵی ١٦٧٥ بڵاو بووەوە.",
+     "e": [
+      [
+       "eb",
+       "In 1675 Spener published his Pia desideria, or Earnest Desires for a Reform of the True Evangelical Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Pietism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pietism"
+    },
+    "eb": {
+     "title": "Pietism — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Pietism"
+    }
+   }
+  },
+  {
+   "id": "haugean",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "pietism",
+   "type": "بزووتنەوە",
+   "status": "unknown",
+   "names": {
+    "ku": "بزووتنەوەی هاوگە",
+    "orig": "Haugianere",
+    "en": "Haugean movement",
+    "aka": [
+     "هاوگییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی هەژدەیەم و سەرەتای سەدەی نۆزدەیەمدا لەناو کڵێسای نەرویجدا دروست بوو، بۆ ئەوەی گیانێکی نوێی بەبەردا بکات.",
+    "e": [
+     [
+      "w",
+      "a Pietistic state church reform movement intended to bring new life and vitality into the Church of Norway"
+     ],
+     [
+      "w",
+      "He was imprisoned no less than fourteen times between 1794 and 1811"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هانس نیلسن هاوگە (١٧٧١ ـ ١٨٢٤)، بانگخوازێک کە قەشە نەبوو.",
+    "e": [
+     [
+      "w",
+      "The Haugean movement took its name from the lay evangelist Hans Nielsen Hauge (1771–1824)"
+     ],
+     [
+      "m",
+      "Hans Nielsen Hauge was born in Norway April 3, 1771"
+     ],
+     [
+      "m",
+      "After this he lived in retirement till his death in 1824"
+     ]
+    ]
+   },
+   "place": {
+    "t": "نەرویج.",
+    "e": [
+     [
+      "w",
+      "Hauge traveled, mostly by foot, throughout much of Norway"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هاوگە بەپێ بە نەرویجدا دەگەڕا و لە ماوەی هەژدە ساڵدا سی و سێ کتێبی بڵاو کردەوە. بەهۆی بانگەوازەکەیەوە لانی کەم چواردە جار گیرا و بە هەمووی نۆ ساڵ لە زینداندا بوو.",
+     "e": [
+      [
+       "w",
+       "Over a period of 18 years, Hauge published 33 books"
+      ],
+      [
+       "w",
+       "imprisoned no less than fourteen times between 1794 and 1811, spending a total of nine years in prison"
+      ]
+     ]
+    },
+    {
+     "t": "سێ کەسیان لە ساڵی ١٨١٤ ئەندامی ئەو کۆڕە نیشتمانییە بوون کە لە ئێیدسڤۆڵ کۆ بووەوە.",
+     "e": [
+      [
+       "w",
+       "were in attendance at the National Assembly at Eidsvoll in 1814"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەختیان لەسەر کارکردن، دەستپێشخەری و دەستپێوەگرتن دەکرد.",
+     "e": [
+      [
+       "w",
+       "The movement emphasized personal diligence, enterprise and frugality"
+      ]
+     ]
+    },
+    {
+     "t": "هاوگە لە سەرەتاوە جەختی لەسەر یەکسانیی ژن و پیاو دەکرد، بۆیە ژنانیش وتاری ئایینییان دەدا.",
+     "e": [
+      [
+       "w",
+       "Hauge's emphasis on equality between men and women was a key aspect; women such as Sara Oust served as lay preachers"
+      ]
+     ]
+    },
+    {
+     "t": "هاوگە پێی وابوو وتاردان ئەرکی هەموو باوەڕدارێکە و پێویست بە قەشەی تایبەت نییە.",
+     "e": [
+      [
+       "m",
+       "he held that the ministry is a common duty, and that specially ordained and separated ministers are unnecessary"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Haugean movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Haugean_movement"
+    },
+    "m": {
+     "title": "Haugeans — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/H/haugeans.html"
+    }
+   }
+  },
+  {
+   "id": "laestadian",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "pietism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "لیستادی",
+    "orig": "Læstadianism",
+    "en": "Laestadianism",
+    "aka": [
+     "لووتەرییە ڕەسوولییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٨٤٠ی زایینیدا لە لاپلاند، لە باکووری سوید، دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "Laestadius started the movement when working as a pastor for the Church of Sweden in northern Sweden in the 1840s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لارس لیڤی لیستادیوس، قەشەیەکی کڵێسای سوید.",
+    "e": [
+     [
+      "w",
+      "Laestadius started the movement when working as a pastor for the Church of Sweden"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە فینلاند، ئەمریکای باکوور، نەرویج، ڕووسیا و سویدن.",
+    "e": [
+     [
+      "w",
+      "It has members mainly in Finland, Northern America, Norway, Russia, and Sweden"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی بووژانەوەی لووتەرییە و لقێکە لە نەریتی پیەتیزم. لە فینلاند بەشێکیان هێشتا لەناو کڵێسای نیشتمانیدان و دوو کەسیان بوونەتە ئەسقەف.",
+     "e": [
+      [
+       "w",
+       "a pietistic Lutheran revival movement started in Lapland in the 19th century"
+      ],
+      [
+       "w",
+       "two members have been elected bishops of Oulu"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە کەسێک گوناهێک بکات، با لە بیریشیدا بێت، دەبێت لای باوەڕدارێکی تر دانی پێدا بنێت بۆ ئەوەی لێخۆشبوون وەربگرێت.",
+     "e": [
+      [
+       "w",
+       "when a Christian has committed a sin, whether in thought or deed, they should confess it to another believer"
+      ]
+     ]
+    },
+    {
+     "t": "ئەم دانپێدانانە پێویستی بە قەشە نییە و زۆرجار بە ئاشکرا دەکرێت.",
+     "e": [
+      [
+       "w",
+       "the request for forgiveness need not be, and most often is not, to the minister; the confession is often made openly"
+      ]
+     ]
+    },
+    {
+     "t": "باڵە پارێزگارەکەیان سەما، تەلەڤیزیۆن، ڕێگریی سکپڕی، خۆجوانکردن و جنێودان بە ناپەسەند دەزانن.",
+     "e": [
+      [
+       "w",
+       "Conservative Laestadians frown upon worldly vices such as dancing, television, birth control, rhythmic music, cosmetics"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Laestadianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Laestadianism"
+    }
+   }
+  },
+  {
+   "id": "old-lutherans",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "lutheran",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "لووتەرییە کۆنەکان",
+    "orig": "Old Lutherans",
+    "en": "Old Lutherans"
+   },
+   "begin": {
+    "t": "لە سییەکان و چلەکانی سەدەی نۆزدەیەمی زایینیدا لە شانشینی پرووسیا دروست بوون.",
+    "e": [
+     [
+      "w",
+      "who refused to join the Prussian Union of churches in the 1830s and 1840s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆهان شایبل، مامۆستای لاهووت لە برێسلاو (ڤرۆتسواڤی ئێستا)، سەرکردەیەکی دیاریان بوو.",
+    "e": [
+     [
+      "w",
+      "Scheibel came to prominence as a leader of the Old Lutherans in their dissent against the Prussian Union"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەهۆی گوشاری حکوومەتەوە زۆریان کۆچیان کرد بۆ ئوسترالیا، کەنەدا و ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "w",
+      "The attempted suppression of the Old Lutherans led many to emigrate to Australia, Canada, and the United States"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پاشای پرووسیا دەیویست کڵێسا لووتەری و ڕیفۆرمییەکان بکات بە یەک و یەک کتێبی نوێژیان بۆ دابنێت؛ ئەوان ڕەتیان کردەوە.",
+    "e": [
+     [
+      "w",
+      "was determined to unify the Protestant churches and homogenise their liturgy, organisation, and architecture"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "میراتەکەیان لە ئەڵمانیای ئەمڕۆدا لە «کڵێسای ئینجیلیی لووتەریی سەربەخۆ»دا ماوە.",
+     "e": [
+      [
+       "w",
+       "The legacy of Old Lutherans also survives in the Independent Evangelical Lutheran Church in modern Germany"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێیان وابوو کتێبە نوێژە هاوبەشەکە سازشی لەسەر باوەڕێکی بنەڕەتییان کردووە: ئامادەبوونی ڕاستەقینەی مەسیح لە شێوی خواوەنددا.",
+     "e": [
+      [
+       "w",
+       "to the point where the Real Presence of Christ in the Eucharist was not proclaimed"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "یەکگرتنەکەی پرووسیا، کە ئەوان ڕەتیان کردەوە، لە ساڵی ١٨١٧ دەستی پێ کرد و بە یەکێک لە کۆنترین کڵێسا یەکگرتووە فەرمییەکان دادەنرێت.",
+    "e": [
+     [
+      "u",
+      "the oldest official united church is found in Germany"
+     ],
+     [
+      "u",
+      "a union dating back to 1817"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Old Lutherans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Lutherans"
+    },
+    "u": {
+     "title": "United and uniting churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/United_and_uniting_churches"
+    }
+   }
+  },
+  {
+   "id": "reformed",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "protestantism",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "ڕیفۆرمی (کاڵڤینی)",
+    "orig": "Reformed Christianity",
+    "en": "Reformed Christianity (Calvinism)",
+    "aka": [
+     "کاڵڤینیزم",
+     "کڵێسا چاککراوەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شازدەیەمی زایینیدا لە سویسرا دەستی پێ کرد: زوینگلی لە زیوریخ و پاشان کاڵڤین لە ژنێڤ.",
+    "e": [
+     [
+      "w",
+      "Reformed Christianity began during the Reformation with Huldrych Zwingli in Zürich, Switzerland"
+     ],
+     [
+      "ec",
+      "Calvin, who had his own church firmly established at Geneva by 1536"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هوڵدریخ زوینگلی و جۆن کاڵڤین؛ لەگەڵ ئەوانیشدا مارتن بوتسەر و هاینریخ بولینگەر بەشدار بوون لە داڕشتنی باوەڕ و ڕێکخستنەکەی.",
+    "e": [
+     [
+      "ec",
+      "adopted the tenets and ecclesiastical organization of Huldrych zwingli, Martin bucer, Heinrich bullinger, and John calvin"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "«یەکێتیی جیهانیی کڵێسا ڕیفۆرمییەکان» دەڵێت نوێنەرایەتیی ١٠٠ ملیۆن مەسیحی دەکات، لە زیاتر لە ٢٣٠ کڵێسا و ١٠٩ وڵاتدا.",
+    "e": [
+     [
+      "wcrc",
+      "We are 100 million Christians from more than 230 member churches in 109 countries across the globe"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ١٥٢٩ لە ماربورگ، لایەنگرانی زوینگلی و لووتەر لەسەر چۆنیەتیی ئامادەبوونی مەسیح لە شێوی خواوەنددا ڕێک نەکەوتن و دوو نەریتی جیایان لێ دەرچوو.",
+    "e": [
+     [
+      "w",
+      "Following the failure of the Marburg Colloquy between Zwingli's followers and those of Martin Luther in 1529"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەمڕۆ سێ نەریتی سەرەکی دەگرێتەوە: ڕیفۆرمیی ئەوروپای وشکانی، پریسبیتێری و کۆنگرێگەیشناڵ. بەشێک لە ئەنگلیکان، باپتیست و واڵدێنسییەکانیش سەر بەم ڕێبازەن.",
+     "e": [
+      [
+       "w",
+       "it is largely represented by the Continental Reformed, Presbyterian, and Congregational traditions, as well as parts of the Anglican, Baptist and Waldensian traditions"
+      ]
+     ]
+    },
+    {
+     "t": "لە کۆریای باشوور نزیکەی ٩ بۆ ١٠ ملیۆن پریسبیتێری هەن، لەناو زیاتر لە ١٠٠ کڵێسای جیاوازدا.",
+     "e": [
+      [
+       "w",
+       "about 9–10 million church members, scattered in more than 100 Presbyterian denominations"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەخت لەسەر دەسەڵاتی کتێبی پیرۆز و گەورەیی و فەرمانڕەوایەتیی ڕەهای خوا دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "Reformed Christianity emphasizes the authority of the Bible and the sovereignty of God, as well as covenant theology"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «پێشبڕیاردان» هەیە: خوا لە پێشدا بڕیاری داوە کێ ڕزگار دەبێت و کێ سزای هەتاهەتایی دەدرێت. هەندێک زانای نوێ، وەک کارل بارت، بە جۆرێکی تر لێکی دەدەنەوە.",
+     "e": [
+      [
+       "w",
+       "Reformed Christians believe that God predestined some people to be saved and others were predestined to eternal damnation"
+      ],
+      [
+       "w",
+       "Karl Barth reinterpreted the doctrine of predestination to apply only to Christ"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە مەسیح لە شێوی خواوەنددا بەشێوەیەکی ڕۆحی ئامادەیە، نەک جەستەیی.",
+     "e": [
+      [
+       "w",
+       "the Reformed faith holds to a spiritual (pneumatic) presence of Christ in the Eucharist"
+      ]
+     ]
+    },
+    {
+     "t": "پەرستنیان سادەیە و زۆربەی کڵێساکانیان لەلایەن پیاوماقووڵ یان خودی کۆمەڵەکەوە بەڕێوە دەبرێن، نەک هەمیشە لەلایەن ئەسقەفەوە.",
+     "e": [
+      [
+       "w",
+       "Reformed churches emphasize simplicity in worship"
+      ],
+      [
+       "w",
+       "including presbyterian, congregational, and some episcopal"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبە سەرەکییەکە «بنەماکانی ئایینی مەسیحی»ی کاڵڤینە (١٥٣٦ ـ ١٥٥٩).",
+     "e": [
+      [
+       "cal",
+       "chiefly in the Institutes of the Christian Religion (1536–59)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Reformed Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reformed_Christianity"
+    },
+    "wcrc": {
+     "title": "World Communion of Reformed Churches (official site)",
+     "url": "https://wcrc.eu/"
+    },
+    "ec": {
+     "title": "Reformed Churches — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/reformed-churches"
+    },
+    "cal": {
+     "title": "Calvinism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/calvinism"
+    }
+   }
+  },
+  {
+   "id": "dutch-reformed-south-africa",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "reformed",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ڕیفۆرمیی هۆڵەندی لە باشووری ئەفریقا",
+    "orig": "Nederduitse Gereformeerde Kerk",
+    "en": "Dutch Reformed Church in South Africa",
+    "aka": [
+     "NGK"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی حەڤدەیەمدا لەگەڵ نیشتەجێبوونی هۆڵەندییەکان لە کیپ (١٦٥٢) گەیشتە باشووری ئەفریقا.",
+    "e": [
+     [
+      "w",
+      "start a Dutch settlement at the Cape of Good Hope in 1652, most of the company's employees were members of the Dutch Reformed Church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باشووری ئەفریقا، نامیبیا، ئێسواتینی و وڵاتانی دراوسێ.",
+    "e": [
+     [
+      "w",
+      "It also has a presence in neighbouring countries, such as Namibia, Eswatini, and parts of Botswana, Zimbabwe and Zambia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠١٣ گوتوویەتی ١٫١ ملیۆن ئەندام و ١١٥٨ کۆمەڵەی کڵێسایی هەیە.",
+    "e": [
+     [
+      "w",
+      "In 2013 it claimed 1.1 million members and 1,602 ordained ministers in 1,158 congregations"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پەنابەرە هوگنۆ فەرەنسییەکانیش کە لەنێوان ١٦٨٨ و ١٦٩١ گەیشتنە ئەوێ، لەناو ئەم کڵێسایەدا توانەوە.",
+     "e": [
+      [
+       "mp",
+       "From 1688 to 1691, only 178 families"
+      ],
+      [
+       "w",
+       "they were eventually assimilated into the Dutch-speaking population and became members of the Dutch Reformed Church"
+      ]
+     ]
+    },
+    {
+     "t": "پشتگیریی سیستەمی جیاکاریی ڕەگەزیی (ئاپارتاید) کرد. بۆیە لە ساڵی ١٩٨٢ یەکێتیی جیهانیی کڵێسا ڕیفۆرمییەکان دەری کرد و ئاپارتایدی بە گوناه دانا.",
+     "e": [
+      [
+       "w",
+       "as a result in 1982 was expelled from the World Alliance of Reformed Churches which declared apartheid to be a sin"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٨٦ هەڵوێستی گۆڕی و دەرگای بۆ هەموو ڕەگەزەکان کردەوە.",
+     "e": [
+      [
+       "w",
+       "In 1986 during the General Synod the church changed its stance on apartheid and opened its doors to people of all races"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا کڵێسایەکی ڕیفۆرمییە و لە کڵێسای ڕیفۆرمیی هۆڵەنداوە هاتووە.",
+     "e": [
+      [
+       "w",
+       "Originating in the 17th century from the Dutch Reformed Church of the Netherlands"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Dutch Reformed Church in South Africa (NGK) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dutch_Reformed_Church_in_South_Africa_(NGK)"
+    },
+    "mp": {
+     "title": "The Huguenots in South Africa — Musée protestant",
+     "url": "https://museeprotestant.org/en/notice/the-huguenots/"
+    }
+   }
+  },
+  {
+   "id": "presbyterian",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "reformed",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "پریسبیتێری",
+    "orig": "Presbyterianism",
+    "en": "Presbyterianism",
+    "aka": [
+     "کڵێسای پیرەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شازدەیەمی زایینیدا لە بیرۆکەکانی کاڵڤینەوە لە ژنێڤ سەری هەڵدا و لە سکۆتلاند چەسپا.",
+    "e": [
+     [
+      "ec",
+      "Practically, then, Presbyterian history begins with Calvin"
+     ],
+     [
+      "w",
+      "The Presbyterian church traces its ancestry primarily to Scotland"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن نۆکس، کە لە ژنێڤ لەگەڵ کاڵڤین خوێندی و فێرکارییەکانی بۆ سکۆتلاند هێنا.",
+    "e": [
+     [
+      "w",
+      "who studied with Calvin in Geneva and brought back Reformed teachings to Scotland"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان لە جیهاندا بە نزیکەی ٧٥ ملیۆن دەخەمڵێنرێت.",
+    "e": [
+     [
+      "w",
+      "There are roughly 75 million Presbyterians in the world"
+     ]
+    ]
+   },
+   "split": {
+    "t": "وەک کڵێسای ئەنگلیکان و لووتەری، ڕاستەوخۆ لە کڵێسای کاسۆلیک جیا بووەوە.",
+    "e": [
+     [
+      "w",
+      "was a direct break off of the Roman Catholic Church as were the Anglican Church and the Lutheran Church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی یۆنانیی «پریسبیتێرۆس» (پیر، پیاوماقووڵ)ەوە هاتووە، چونکە کڵێساکە لەلایەن ئەنجومەنی پیرەکانەوە بەڕێوە دەبرێت.",
+     "e": [
+      [
+       "ec",
+       "\"presbyterian\" derives from the Greek presbuteros, the \"elder.\""
+      ],
+      [
+       "w",
+       "named after its form of church government by representative assemblies of elders, known as \"presbyters\""
+      ]
+     ]
+    },
+    {
+     "t": "ئەمڕۆ ناوی پریسبیتێری بۆ ئەو کڵێسایانەیە کە ڕەگیان بۆ کڵێسای سکۆتلاند یان گرووپە ناڕازییەکانی ئینگلتەرا لە جەنگی ناوخۆدا (١٦٤٢ ـ ١٦٥١) دەگەڕێتەوە.",
+     "e": [
+      [
+       "w",
+       "to the Church of Scotland or to English Dissenter groups that were formed during the English Civil War, 1642 to 1651"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەر کۆمەڵەیەکی کڵێسا ئەنجومەنێکی پیرەکان بەڕێوەی دەبات؛ سەرووی ئەوانیش ئەنجومەنی ناوچە، سینۆد (ئەنجومەنی باڵاتر) و کۆبوونەوەی گشتی هەن.",
+     "e": [
+      [
+       "w",
+       "a conciliar approach as with other levels of decision-making (presbytery, synod, and general assembly)"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو قەشەکان لە پلەدا یەکسانن. بۆ ئەمەش پشت بە وتەیەکی مەسیح دەبەستن.",
+     "e": [
+      [
+       "eb",
+       "The principle of ministerial parity which is fundamental in Presbyterianism is founded not merely on apostolic example but on the words of Christ Himself"
+      ]
+     ]
+    },
+    {
+     "t": "جەخت لەسەر فەرمانڕەوایەتیی خوا، دەسەڵاتی کتێبی پیرۆز و پێویستیی میهرەبانیی خوا لە ڕێگەی باوەڕ بە مەسیحەوە دەکەن.",
+     "e": [
+      [
+       "w",
+       "emphasises the sovereignty of God, the authority of the Scriptures, and the necessity of grace through faith in Christ"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "باوەڕە مێژووییەکەیان لە «دەقەکانی وێستمینستەر»دا نووسراوە.",
+     "e": [
+      [
+       "w",
+       "The historic doctrine of the Presbyterian Churches is explicated in the Westminster Standards"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Presbyterianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Presbyterianism"
+    },
+    "ec": {
+     "title": "Presbyterianism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/presbyterianism"
+    },
+    "eb": {
+     "title": "Presbyterianism — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Presbyterianism"
+    }
+   }
+  },
+  {
+   "id": "covenanters",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "presbyterian",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "پەیمانبەستەکان",
+    "orig": "Covenanters",
+    "en": "Covenanters",
+    "aka": [
+     "کۆڤێنانتەرەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٣٨ی زایینی لە سکۆتلاند، کاتێک هەزاران کەس «پەیمانی نیشتمانی»یان واژۆ کرد.",
+    "e": [
+     [
+      "w",
+      "In 1638, thousands of Scots signed the National Covenant, pledging to resist changes in religious practice imposed by Charles"
+     ]
+    ]
+   },
+   "end": {
+    "t": "پاش گەڕانەوەی پاشایەتی لە ساڵی ١٦٦٠ چاکسازییەکانیان هەڵوەشێنرایەوە. کەمینەیەکیان مانەوە و میراتەکەیان ئەمڕۆ لە کڵێسا پریسبیتێرییە ڕیفۆرمییەکاندا ماوە.",
+    "e": [
+     [
+      "w",
+      "the Rescissory Act 1661 restored the legal position of 1633 and removing the Covenanter reforms of 1638–1639"
+     ],
+     [
+      "w",
+      "Following the 1660 Stuart Restoration, the Parliament of Scotland passed laws reversing reforms"
+     ],
+     [
+      "w",
+      "which continue today as the Reformed Presbyterian Global Alliance"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سکۆتلاند، بە پلەی یەکەم.",
+    "e": [
+     [
+      "eb",
+      "played an important part in the history of Scotland, and to a lesser extent in that of England, during the 17th century"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناکۆکییەکەیان لەگەڵ جەیمسی شەشەم و چارلزی یەکەم لەسەر ڕێکخستن و باوەڕی کڵێسا بوو، پاشان بوو بە ململانێیەکی سیاسی لەسەر سنووری دەسەڵاتی پاشا.",
+    "e": [
+     [
+      "w",
+      "It originated in disputes with James VI and his son Charles I over church organisation and doctrine, but expanded into political conflict"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لەو پەیمانانەوە هات کە بەڵێنیان تێدا دا تەنیا باوەڕ و ڕێکخستنی پریسبیتێری بکەنە ئایینی وڵاتەکەیان.",
+     "e": [
+      [
+       "eb",
+       "they bound themselves to maintain the Presbyterian doctrine and polity as the sole religion of their country"
+      ]
+     ]
+    },
+    {
+     "t": "لە جەنگەکانی ئەسقەفەکاندا (١٦٣٩ و ١٦٤٠) سەرکەوتن و دەسەڵاتی سکۆتلاندیان گرتە دەست، پاشان چوونە ناو جەنگی ناوخۆی ئینگلتەراوە.",
+     "e": [
+      [
+       "w",
+       "This led to the 1639 and 1640 Bishops' Wars, which ended with the Covenanters in control of the Scottish government"
+      ],
+      [
+       "w",
+       "brought them into the First English Civil War on the side of Parliament"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو شێوەیەکی ئایینی دەپارێزن کە خوا دایناوە و چارلز دەیەوێت بیگۆڕێت.",
+     "e": [
+      [
+       "w",
+       "Covenanters believed they were preserving a divinely ordained form of religion which Charles was seeking to alter"
+      ]
+     ]
+    },
+    {
+     "t": "ئەسقەفەکانیان ڕەت دەکردەوە و لە ساڵی ١٦٣٨ لە کڵێساکەیان دەریان کردن.",
+     "e": [
+      [
+       "w",
+       "they were expelled from the kirk when the General Assembly of the Church of Scotland met in Glasgow in December 1638"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Covenanters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Covenanters"
+    },
+    "eb": {
+     "title": "Covenanters — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Covenanters"
+    }
+   }
+  },
+  {
+   "id": "brownists",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "puritans",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "براونییەکان (جیاخوازە ئینگلیزەکان)",
+    "orig": "Brownists",
+    "en": "Brownists (Separatists)",
+    "aka": [
+     "جیاخوازەکان",
+     "باروییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان ساڵانی ١٥٧٢ و ١٥٨١ی زایینیدا لە ئینگلتەرا بیرۆکەکەیان داڕێژرا؛ ساڵی ١٥٨١ براون و هاوڕێکانی بۆ ئازادیی پەرستن چوونە هۆڵەندا.",
+    "e": [
+     [
+      "eb",
+      "between 1572, when he graduated at Cambridge, and 1580–1581, when he first defined his Separatist theory"
+     ],
+     [
+      "c",
+      "In 1581, Browne and his followers moved to Holland in order to worship freely"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕۆبەرت براون؛ پاشان هێنری بارۆ و جۆن گرینوود سەرکردایەتییان کرد.",
+    "e": [
+     [
+      "w",
+      "They were named after Robert Browne, who was born at Tolethorpe Hall in Rutland"
+     ],
+     [
+      "w",
+      "The Brownist movement revived in London from around 1587, led by Henry Barrow and John Greenwood"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە کۆتاییدا بەشێکیان چوونە ناو مێنۆنایتەکان و بەشێکیشیان بوونە باپتیست.",
+    "e": [
+     [
+      "w",
+      "The Brownists were eventually absorbed into the Mennonite Church, while others joined the Baptist Church"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە کڵێسای ئینگلتەرا جیا بوونەوە، چونکە براون بەو باوەڕە گەیشتبوو کە کڵێسایەکی ڕاستەقینە نییە.",
+    "e": [
+     [
+      "c",
+      "Browne became convinced that the Church of England was a false church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «براونی» و «جیاخواز» خەڵکی دەرەوە لێیان نابوو؛ خۆیان لەناو خۆیاندا بە «پیرۆزان» ناو دەبرد.",
+     "e": [
+      [
+       "w",
+       "The terms Brownists or Separatists were used to describe them by outsiders; they were known as Saints among themselves"
+      ]
+     ]
+    },
+    {
+     "t": "بارۆ و گرینوود لە ساڵی ١٥٨٧ گیران و لە ساڵی ١٥٩٣ لە سێدارە دران.",
+     "e": [
+      [
+       "w",
+       "Both were arrested in 1587 and kept in prison until their execution in 1593"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی ئەو جیاخوازانەی لە ساڵی ١٦٢٠ بە کەشتیی «مەیفلاوەر» چوونە ئەمریکا، براونی بوون.",
+     "e": [
+      [
+       "w",
+       "A majority of the Separatists aboard the Mayflower in 1620 were Brownists"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کڵێسایان بە کۆمەڵەیەکی خۆبەخش لە باوەڕداران دەزانی کە پەیمانیان بەستووە بە فەرمانی مەسیح بڕۆن. ساوایانیشیان لەئاو هەڵدەکێشا، بە پێچەوانەی ئاناباپتیستەکانەوە.",
+     "e": [
+      [
+       "eb",
+       "From Browne's idea of a holy people, covenanted to walk after Christ's mind and will, all else flowed"
+      ],
+      [
+       "eb",
+       "Browne enjoined baptism for the children of those already in covenant, and in no case taught re-baptism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Brownists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Brownists"
+    },
+    "eb": {
+     "title": "Congregationalism — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Congregationalism"
+    },
+    "c": {
+     "title": "Congregationalism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Congregationalism"
+    }
+   }
+  },
+  {
+   "id": "puritans",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "reformed",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "پیوریتانەکان",
+    "orig": "Puritans",
+    "en": "Puritans",
+    "aka": [
+     "پاکیخوازان"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شازدەیەمی زایینیدا لەناو کڵێسای ئینگلتەرادا سەری هەڵدا. کۆنترین بەکارهێنانی ناوەکە بۆ ساڵی ١٥٦٤ دەگەڕێننەوە.",
+    "e": [
+     [
+      "eb",
+      "which grew up in the Church of England in the 16th century"
+     ],
+     [
+      "eb",
+      "traces the earliest use of the term “Puritan” to 1564"
+     ]
+    ]
+   },
+   "end": {
+    "t": "پاش یاسای یەکدەستیی ساڵی ١٦٦٢ زۆربەی قەشە پیوریتانەکان کڵێسای ئینگلتەرایان بەجێ هێشت و لەناو کڵێسا کۆنگرێگەیشناڵ و پریسبیتێرییەکاندا مانەوە.",
+    "e": [
+     [
+      "w",
+      "Almost all Puritan clergy left the Church of England after the restoration of the monarchy in 1660 and the Act of Uniformity 1662"
+     ],
+     [
+      "w",
+      "especially in Congregationalist and Presbyterian churches"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئینگلتەرا و نیو ئینگلاند لە ئەمریکای باکوور.",
+    "e": [
+     [
+      "w",
+      "especially in the Protectorate in Great Britain, and the earlier European settlement of New England"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دەیانگوت چاکسازیی کڵێسای ئینگلتەرا تەواو نەبووە و هێشتا کردەوەی کاسۆلیکیی تێدا ماوە.",
+    "e": [
+     [
+      "w",
+      "maintaining that the Church of England had not been fully reformed and should become more Protestant"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە سەرەتادا ناوێکی سووکایەتی بوو و خۆیان بەکاریان نەدەهێنا. هەرگیز لقێکی فەرمیی پرۆتستانتیش نەبوون.",
+     "e": [
+      [
+       "w",
+       "As a term of abuse, Puritan was not used by Puritans themselves"
+      ],
+      [
+       "w",
+       "Puritanism was never a formally defined religious division within Protestantism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە «لاهووتی پەیمان» هەبوو، واتە خوا لە ڕێگەی پەیمانەوە مامەڵە لەگەڵ مرۆڤ دەکات. لەم ڕووەوە کاڵڤینی بوون.",
+     "e": [
+      [
+       "w",
+       "Puritans adopted a covenant theology, and in that sense they were Calvinists"
+      ]
+     ]
+    },
+    {
+     "t": "داوای پەرستنێکی سادە و ژیانێکی توندتریان دەکرد. هەندێکیان نیشانەی خاچ لە لەئاوهەڵکێشاندا، ئەڵقەی هاوسەرگیری و ئۆرگنیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "eb",
+       "the movement for greater strictness of life and simplicity in worship"
+      ],
+      [
+       "w",
+       "to make the sign of the cross in baptism, or to use wedding rings or the organ"
+      ]
+     ]
+    },
+    {
+     "t": "لەسەر بەڕێوەبردنی کڵێسا یەک نەبوون: هەندێک لایەنگری ئەسقەف، هەندێک ئەنجومەنی پیران و هەندێکیش سەربەخۆییی هەر کۆمەڵەیەک بوون.",
+     "e": [
+      [
+       "w",
+       "Puritans were divided between supporters of episcopal, presbyterian, and congregational types"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Puritans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Puritans"
+    },
+    "eb": {
+     "title": "Puritanism — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Puritanism"
+    }
+   }
+  },
+  {
+   "id": "congregational",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "puritans",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کۆنگرێگەیشناڵ",
+    "orig": "Congregationalism",
+    "en": "Congregationalism",
+    "aka": [
+     "سەربەخۆکان",
+     "کڵێسا کۆمەڵەییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی شازدەیەمی زایینیدا لە ئینگلتەرا لەناو پیوریتان و جیاخوازەکانەوە دروست بوو.",
+    "e": [
+     [
+      "w",
+      "the Puritan Reformation of the Church of England laid the foundation for such churches"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕۆبەرت براون بە دامەزرێنەری دادەنرێت.",
+    "e": [
+     [
+      "w",
+      "was the first person to set out explicit congregational principles and is considered the founder of Congregationalism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەرەتادا ناوی «جیاخواز» یان «سەربەخۆ» یان لێ نرابوو، بۆ ئەوەی لە پریسبیتێرییەکان جیا بکرێنەوە.",
+     "e": [
+      [
+       "w",
+       "the early Congregationalists were called Separatists or Independents to distinguish them from the similarly Calvinistic Presbyterians"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئەمریکا ڕەگیان بۆ پیوریتانەکانی نیو ئینگلاند دەگەڕێتەوە.",
+     "e": [
+      [
+       "w",
+       "Congregationalism in the United States traces its origins to the Puritans of New England"
+      ]
+     ]
+    },
+    {
+     "t": "بەشێکی کڵێساکانیان چوونەتە ناو کڵێسا یەکگرتووەکان؛ بەشێکی تر سەربەخۆ ماونەتەوە. بۆ نموونە، کۆنفرانسە پارێزگارەکەیان لە ئەمریکا لە ساڵی ٢٠٠٧ گوتی ٤١٬٧٧٢ ئەندامی هەیە.",
+     "e": [
+      [
+       "ec",
+       "In 2007 the conference reported 41,772 members, 284 congregations, and 847 ministers"
+      ],
+      [
+       "ec",
+       "many congregations merged across denominational lines, some forming independent federated or union churches"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەر کۆمەڵەیەکی کڵێسا بەتەواوی سەربەخۆیە و خۆی کاروباری خۆی بەڕێوە دەبات.",
+     "e": [
+      [
+       "w",
+       "Each congregation independently and autonomously runs its own affairs"
+      ]
+     ]
+    },
+    {
+     "t": "لە باوەڕدا سەر بە نەریتی کاڵڤینین.",
+     "e": [
+      [
+       "w",
+       "is a Reformed (Calvinist) tradition of Protestant Christianity in which churches practise congregational government"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "بنەماکانیان لە «سەکۆی کەیمبریج» (١٦٤٨) و «ڕاگەیاندنی سەڤۆی» (١٦٥٨)دا نووسراون.",
+     "e": [
+      [
+       "w",
+       "These principles are enshrined in the Cambridge Platform (1648) and the Savoy Declaration (1658)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Congregationalism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Congregationalism"
+    },
+    "ec": {
+     "title": "Congregationalism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/congregationalism"
+    }
+   }
+  },
+  {
+   "id": "huguenots",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "reformed",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "هوگنۆ",
+    "orig": "Huguenots",
+    "en": "Huguenots",
+    "aka": [
+     "پرۆتستانتە فەرەنسییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی شازدەیەمی زایینیدا لە فەرەنسا. یەکەم سینۆد (کۆبوونەوەی کڵێسایی)ی نیشتمانییان لە ٢٥ـی ٥ـی ١٥٥٩ بەسترا.",
+    "e": [
+     [
+      "w",
+      "The term was in common use by around 1550"
+     ],
+     [
+      "eb",
+      "in spite of the danger of persecution met on the 25th of May 1559"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باشوور و ڕۆژاوای فەرەنسا؛ پاش چەوساندنەوەکە بەناو وڵاتانی تردا بڵاو بوونەوە.",
+    "e": [
+     [
+      "w",
+      "The Huguenots were concentrated in the southern and western parts of the Kingdom of France"
+     ],
+     [
+      "w",
+      "Today most Huguenots have assimilated into the various societies and cultures where they have settled"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "پێش کوشتارەکەی ساڵی ١٥٧٢ نزیکەی ١٠٪ی دانیشتووانی فەرەنسا بوون؛ لە ساڵی ١٦٨٦ پرۆتستانتەکان تەنیا ١٪ مابوونەوە.",
+    "e": [
+     [
+      "w",
+      "on the eve of the St. Bartholomew's Day massacre in 1572, the Huguenot community made up as much as 10% of the French population"
+     ],
+     [
+      "w",
+      "In 1686, Protestants comprised just 1% of the population"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«هوگنۆ» ناسناوێک بوو بۆ شوێنکەوتووانی کاڵڤین لە فەرەنسا و سەرچاوەکەی ڕوون نییە.",
+     "e": [
+      [
+       "ec",
+       "The nickname given to the French Protestants who followed the teachings of John calvin"
+      ],
+      [
+       "ec",
+       "The etymology of the term \"Huguenot\" is hazy"
+      ]
+     ]
+    },
+    {
+     "t": "لە شەوی ٢٤ـی ٨ـی ١٥٧٢دا «کوشتاری ڕۆژی بارتۆلۆمیۆ» ڕووی دا و کۆلینیی و سەرکردە دیارەکانیان کوژران.",
+     "e": [
+      [
+       "eb",
+       "occurred the treacherous Massacre of St Bartholomew (q.v.) in which Coligny and all the leading Huguenots were slain"
+      ],
+      [
+       "eb",
+       "when on the night of the 24th of August, 1572"
+      ]
+     ]
+    },
+    {
+     "t": "فەرمانی نانت (١٣ـی ٤ـی ١٥٩٨) ئازادیی ئایینی و سیاسیی پێ دان.",
+     "e": [
+      [
+       "eb",
+       "the Edict of Nantes (April 13, 1598), the charter of religion and political freedom"
+      ]
+     ]
+    },
+    {
+     "t": "لویسی چواردەیەم لە ساڵی ١٦٨٥ فەرمانەکەی هەڵوەشاندەوە و لەنێوان ٢٠٠ هەزار و ٣٠٠ هەزار کەس فەرەنسایان بەجێ هێشت.",
+     "e": [
+      [
+       "ec",
+       "the Edict of Nantes was revoked, causing massive Huguenot emigration (between 200,000 and 300,000 left France)"
+      ],
+      [
+       "eb",
+       "on the 18th of October 1685 he pronounced its revocation"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرەنسا میراتگریان «کڵێسای پرۆتستانتیی یەکگرتووی فەرەنسا»یە، کە لە ساڵی ٢٠١٣ لە یەکگرتنی ڕیفۆرمی و لووتەرییەکان دروست بوو.",
+     "e": [
+      [
+       "w",
+       "In 2013, it merged with the Evangelical Lutheran Church in France to form the United Protestant Church of France"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا سەر بە نەریتی ڕیفۆرمیی کاڵڤینی بوون.",
+     "e": [
+      [
+       "w",
+       "French Protestants who held to the Reformed (Calvinist) tradition of Protestantism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Huguenots — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Huguenots"
+    },
+    "eb": {
+     "title": "Huguenots — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Huguenots"
+    },
+    "ec": {
+     "title": "Huguenots — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/huguenots"
+    }
+   }
+  },
+  {
+   "id": "remonstrants",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "reformed",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "ڕیمۆنسترانتەکان (ئارمینییەکان)",
+    "orig": "Remonstranten",
+    "en": "Remonstrants (Arminians)",
+    "aka": [
+     "ئارمینیزم (شوێنکەوتووانی ئارمینیوس، نەک ئەرمەنییەکان)"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦١٠ی زایینی لە هۆڵەندا، کاتێک شوێنکەوتووانی ئارمینیوس ناڕەزاییەکیان بە پێنج خاڵ پێشکەش کرد.",
+    "e": [
+     [
+      "eb",
+      "in 1610 presented to the states of Holland and Friesland a “remonstrance” in five articles"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یاکۆبوس ئارمینیوس بیرۆکەکەی داڕشت؛ پاش مردنی، سیمۆن ئیپیسکۆپیوس سەرکردایەتیی گرووپەکەی کرد.",
+    "e": [
+     [
+      "ec",
+      "The Remonstrant group was under the leadership of Simon Episcopius (Biscop), a former pupil of Arminius"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هۆڵەندا و کۆمەڵەیەک لە فریدریششتات لە باکووری ئەڵمانیا.",
+    "e": [
+     [
+      "w",
+      "in more than 40 congregations in the Netherlands, and one congregation in Friedrichstadt, in northern Germany"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠١٦ نزیکەی ٥٠٠٠ ئەندام و «هاوڕێ»یان هەبوو.",
+    "e": [
+     [
+      "w",
+      "In 2016, the Remonstrant Brotherhood has about 5,000 members and \"friends\""
+     ]
+    ]
+   },
+   "split": {
+    "t": "سینۆدی دۆرت (١٦١٨ ـ ١٦١٩) مەحکوومی کردن و لە کڵێسای ڕیفۆرمیی هۆڵەندی جیا کرانەوە.",
+    "e": [
+     [
+      "w",
+      "Condemned by the synod of Dort (1618–1619), the Remonstrants remained a small minority in the Netherlands"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٦٣٠ ڕێگەیان پێ درا لە هۆڵەندا بژین و کڵێسا دروست بکەن، بەڵام دەوڵەت تا ساڵی ١٧٩٥ بەفەرمی دانی پێدا نەنان.",
+     "e": [
+      [
+       "ec",
+       "By 1630 the Arminians were allowed to live in any part of Holland and to build churches and schools"
+      ],
+      [
+       "ec",
+       "It was not until 1795 that they first received official recognition"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە بڕیاری خوا لەبارەی ڕزگاربوونی مرۆڤەوە مەرجدارە، نەک ڕەها، مەسیحیش بۆ هەموو مرۆڤێک مردووە.",
+     "e": [
+      [
+       "eb",
+       "the divine decree of predestination is conditional, not absolute; (2) that the Atonement is in intention universal"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە میهرەبانیی خوا پێویستە، بەڵام مرۆڤ دەتوانێت ڕەتی بکاتەوە؛ باوەڕداریش لەوانەیە میهرەبانیی خوا لەدەست بدات.",
+     "e": [
+      [
+       "eb",
+       "though the grace of God is a necessary condition of human effort it does not act irresistibly in man"
+      ],
+      [
+       "eb",
+       "believers are able to resist sin but are not beyond the possibility of falling from grace"
+      ]
+     ]
+    },
+    {
+     "t": "ئەمڕۆ خۆیان بە کۆمەڵەیەکی باوەڕ دەناسێنن کە بنەمای ئازادی و لێبوردەیی پەیڕەو دەکات.",
+     "e": [
+      [
+       "w",
+       "true to its principle of freedom and tolerance, seeks to worship and serve God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Remonstrants — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Remonstrants"
+    },
+    "eb": {
+     "title": "Remonstrants — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Remonstrants"
+    },
+    "ec": {
+     "title": "Remonstrants — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/remonstrants"
+    }
+   }
+  },
+  {
+   "id": "anglican",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "protestantism",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "ئەنگلیکان",
+    "orig": "Anglicanism",
+    "en": "Anglicanism",
+    "aka": [
+     "ئیپیسکۆپاڵ",
+     "کڵێسای ئینگلتەرا"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٣٤ی زایینی پەرلەمانی ئینگلتەرا هێنریی هەشتەمی بە «سەرۆکی باڵای» کڵێسای ئینگلتەرا دانا و پەیوەندییان لەگەڵ ڕۆما پچڕا.",
+    "e": [
+     [
+      "w",
+      "until the English Parliament passed the Act of Supremacy in 1534, declaring King Henry VIII the \"Supreme Head\" of the Church of England"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هێنریی هەشتەم بڕیاری جیابوونەوەکەی دا؛ تۆماس کرانمەر، سەرە ئەسقەفی کانتەربری، باوەڕ و نوێژەکەی داڕشت.",
+    "e": [
+     [
+      "p",
+      "under the leadership of reformer Thomas Cranmer, whose work forged Anglican doctrine and identity"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٥ نزیکەی ١١٠ ملیۆن کەس لەناو یەکێتیی ئەنگلیکاندا بوون و نزیکەی ٢٫٤ ملیۆنیش لە دەرەوەی.",
+    "e": [
+     [
+      "w",
+      "with around 110 million adherents within the Anglican Communion, and approximately 2.4 million outside of the Anglican Communion, worldwide as of 2025"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناکۆکییەکە کاتێک گەورە بوو کە پاپا ڕازی نەبوو هاوسەرگیرییەکەی هێنری هەڵبوەشێنێتەوە.",
+    "e": [
+     [
+      "w",
+      "When Pope Clement VII, under pressure from Emperor Charles V, refused the annulment, Henry acted to resolve the issue domestically"
+     ],
+     [
+      "ce",
+      "When news of the papal decision against the divorce reached England, Henry VIII gave his assent to four anti-papal statutes"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٥٥٩، لە سەردەمی ئیلیزابێسی یەکەمدا، پەرلەمان جارێکی تر کڵێساکەی چەسپاند و دەسەڵاتی پاپای بەتەواوی ڕەت کردەوە.",
+     "e": [
+      [
+       "ec",
+       "The Church of England was established and given its powers by the English crown in Parliament in 1559"
+      ],
+      [
+       "ec",
+       "the authority of the pope was wholly repudiated"
+      ]
+     ]
+    },
+    {
+     "t": "سەرە ئەسقەفی کانتەربری بە «یەکەم لەنێو یەکساناندا» دادەنرێت؛ وەک پاپا فەرمانڕەوای هەموویان نییە. هەر دە ساڵ جارێک کۆنفرانسی لامبێس بانگ دەکات.",
+     "e": [
+      [
+       "w",
+       "whom the communion refers to as its primus inter pares (Latin, 'first among equals')"
+      ],
+      [
+       "w",
+       "The archbishop calls the decennial Lambeth Conference"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەندێک وڵاتدا، وەک ئەمریکا، ناوی «ئیپیسکۆپاڵ» بەکار دێت.",
+     "e": [
+      [
+       "w",
+       "they are also called Episcopalians in some countries"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان بە ڕێگەیەکی ناوەند دەبینن: لە سەرەتادا لەنێوان لووتەری و کاڵڤینیدا، دواتر لەنێوان پرۆتستانت و کاسۆلیکدا.",
+     "e": [
+      [
+       "w",
+       "originally between Lutheranism and Calvinism, later describing itself as \"catholic and reformed\""
+      ],
+      [
+       "w",
+       "a via media ('middle way') between Protestantism as a whole, and Catholicism"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان لەسەر کتێبی پیرۆز، نەریتی کڵێسای سەردەمی نێردراوان (حەوارییەکانی مەسیح) و نووسینی باوکانی کڵێسا دادەمەزرێنن.",
+     "e": [
+      [
+       "w",
+       "Anglicans base their Christian faith on the Bible, traditions of the apostolic church, and the writings of the Church Fathers"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "دوو دەقی سەرەکییان هەیە: «کتێبی نوێژی گشتی» کە یەکەمجار لە ساڵی ١٥٤٩ لەلایەن کرانمەرەوە ئامادە کرا و «سی و نۆ خاڵەکە» کە باوەڕەکانیان کورت دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "In 1549, the first Book of Common Prayer was compiled by Thomas Cranmer"
+      ],
+      [
+       "w",
+       "as well as, historically, the Thirty-nine Articles"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Anglicanism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Anglicanism"
+    },
+    "ec": {
+     "title": "Anglicanism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/anglicanism"
+    },
+    "ce": {
+     "title": "Anglicanism — Catholic Encyclopedia (1907)",
+     "url": "https://www.newadvent.org/cathen/01498a.htm"
+    },
+    "p": {
+     "title": "Protestantism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Protestantism"
+    }
+   }
+  },
+  {
+   "id": "anglo-catholic",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "anglican",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "ئەنگلۆکاسۆلیک (بزووتنەوەی ئۆکسفۆرد)",
+    "orig": "Anglo-Catholicism",
+    "en": "Anglo-Catholicism (Oxford Movement)",
+    "aka": [
+     "تراکتارییەکان",
+     "پیوزییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٣٣ی زایینی لە زانکۆی ئۆکسفۆرد، بە وتارێکی جۆن کیبڵ کە ناوی «هەڵگەڕانەوەی نیشتمانی» بوو.",
+    "e": [
+     [
+      "ec",
+      "motivated John keble's sermon entitled \"National Apostasy\" (July 14, 1833), which John Henry newman considered the beginning of the Oxford Movement"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن کیبڵ، جۆن هێنری نیومان و ئێدوارد پیوزی.",
+    "e": [
+     [
+      "o",
+      "Keble, Edward Bouverie Pusey, Newman, and others began to publish a series known as Tracts for the Times"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زنجیرەیەک نامیلکەیان بە ناوی «نامیلکەکانی سەردەم» بڵاو دەکردەوە، بۆیە پێیان دەگوترا «تراکتاری» (نامیلکەیی).",
+     "e": [
+      [
+       "o",
+       "Tractarianism, the movement's philosophy, was named after a series of publications, the Tracts for the Times"
+      ]
+     ]
+    },
+    {
+     "t": "نیومان لە ساڵی ١٨٤٥ بوو بە کاسۆلیک و ئەمە کاریگەرییەکی قووڵی لەسەر بزووتنەوەکە هەبوو.",
+     "e": [
+      [
+       "o",
+       "Newman's eventual reception into the Catholic Church in 1845, followed by Henry Edward Manning in 1851, had a profound effect on the movement"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەخت لەسەر میراتی کاسۆلیکیی کڵێسای ئەنگلیکان دەکەن، بەتایبەتی ڕەگەکانی پێش چاکسازی.",
+     "e": [
+      [
+       "w",
+       "emphasise the Catholic heritage, especially pre-Reformation roots, of Anglicanism"
+      ]
+     ]
+    },
+    {
+     "t": "ئەنگلیکانی بە یەکێک لە سێ لقەکەی تاکە کڵێسای مەسیح دەزانن.",
+     "e": [
+      [
+       "o",
+       "They thought of Anglicanism as one of three branches of the \"one, holy, catholic, and apostolic\" Christian Church"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە ئەسقەف و قەشەکانیان لە زنجیرەیەکی نەپچڕاوی نێردراوان (حەوارییەکانی مەسیح)ەوە هاتوون.",
+     "e": [
+      [
+       "w",
+       "Anglicanism had preserved the historical apostolic succession of priests and bishops, and thus the Catholic sacraments"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Anglo-Catholicism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Anglo-Catholicism"
+    },
+    "o": {
+     "title": "Oxford Movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Oxford_Movement"
+    },
+    "ec": {
+     "title": "Oxford Movement — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/oxford-movement"
+    }
+   }
+  },
+  {
+   "id": "continuing-anglican",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "anglican",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئەنگلیکانە بەردەوامەکان",
+    "orig": "Continuing Anglican movement",
+    "en": "Continuing Anglican movement",
+    "aka": [
+     "Anglican Continuum"
+    ]
+   },
+   "begin": {
+    "t": "زۆربەیان لە کۆنگرەی سەینت لویس لە ویلایەتە یەکگرتووەکانەوە (مانگی ٩ـی ١٩٧٧) هاتوون.",
+    "e": [
+     [
+      "w",
+      "the churches that descend from the 1977 Congress of St. Louis, at which the foundation was laid for a new Anglican church in North America"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەزۆری لە ئەمریکای باکوور.",
+    "e": [
+     [
+      "w",
+      "principally based in North America, that have an Anglican identity and tradition but are not part of the Anglican Communion"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ڕۆیتەرز لە ساڵی ٢٠١٤ گوتی «یەکێتیی ئەنگلیکانی نەریتی» ٤٠٠ هەزار ئەندامی هەیە.",
+    "e": [
+     [
+      "w",
+      "In 2014, Reuters reported that there were 400,000 members of the Traditional Anglican Communion"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ١٩٧٦ کڵێسای ئیپیسکۆپاڵ لە ئەمریکا ڕێگەی بە قەشایەتیی ژنان دا و کتێبێکی نوێژی نوێی پەسەند کرد؛ ئەوان ئەمەیان بە وازهێنان لە نەریت دانا.",
+    "e": [
+     [
+      "w",
+      "ordination of women to the priesthood and the episcopate, and also provisionally adopted a new and doctrinally controversial Book of Common Prayer"
+     ],
+     [
+      "w",
+      "In 1976, the General Convention of the Episcopal Church in the United States of America"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«کڵێسای کاسۆلیکیی ئەنگلیکان» یەکێکە لەوان و خۆی بە کۆمەڵەیەکی جیهانیی مەسیحیی کاسۆلیک دەناسێنێت کە بە نەریتی ئەنگلیکان دەپەرستن.",
+     "e": [
+      [
+       "acc",
+       "We are a worldwide body of Catholic Christians, worshipping in the Anglican tradition"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خۆیان درێژەپێدەری ڕاستەقینەی باوەڕ و پەرستنی ئەنگلیکانن و زنجیرەی ڕەسوولی (زنجیرەی ئەسقەفەکان لە نێردراوانەوە)یان پاراستووە.",
+     "e": [
+      [
+       "w",
+       "preserving or \"continuing\" both Anglican lines of apostolic succession and historic Anglican belief and practice"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ڕاگەیاندنی سەینت لویس» (١٩٧٧) دەقی بنەڕەتییانە.",
+     "e": [
+      [
+       "w",
+       "which produced the Affirmation of St. Louis, which opens with the title \"The Continuation of Anglicanism\""
+      ],
+      [
+       "w",
+       "The Affirmation of St. Louis—adopted at the Congress of St. Louis (September 14–16, 1977)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Continuing Anglican movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Continuing_Anglican_movement"
+    },
+    "acc": {
+     "title": "The Anglican Catholic Church (official site)",
+     "url": "https://www.anglicancatholic.org/"
+    }
+   }
+  },
+  {
+   "id": "moravian",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "protestantism",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مۆراڤی",
+    "orig": "Unitas Fratrum",
+    "en": "Moravian Church (Unitas Fratrum)",
+    "aka": [
+     "یەکێتیی برایان",
+     "هێرنهووتەرەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٤٥٧ی زایینی لە کونڤاڵد لە بۆهیمیا (چیکی ئێستا) دروست بوو، شەست ساڵ پێش چاکسازییەکەی لووتەر.",
+    "e": [
+     [
+      "uf",
+      "began its distinct life at Kunvald in Bohemia in the year 1457"
+     ],
+     [
+      "w",
+      "sixty years before Martin Luther's Reformation"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شوێنکەوتووانی یان هوس دایانمەزراند؛ لە سەدەی هەژدەیەمدا کۆنت زینزێندۆرف زیندووی کردەوە.",
+    "e": [
+     [
+      "ec",
+      "who were organized at Kunvald, Bohemia (1457), by the followers of John Hus"
+     ],
+     [
+      "w",
+      "later renewed by Nicolaus Ludwig Zinzendorf, Christian David"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە هێرنهووت لە ئەڵمانیاوە بەرەو ئەمریکا و ئەفریقا بڵاو بووەتەوە.",
+    "e": [
+     [
+      "w",
+      "continuing their tradition of missionary work, such as in the Americas and Africa"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی شوێنکەوتووانی لە ساڵی ٢٠١٦ بە ١٬١١٢٬١٢٠ کەس دانرا، لە زیاتر لە هەزار کۆمەڵەدا.",
+    "e": [
+     [
+      "w",
+      "Number of followers 1,112,120 (2016)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بەفەرمی کڵێسای کاسۆلیکیان بەجێ هێشت، چونکە پێیان وابوو پەرستن و باوەڕنامەکانی لە مەسیحییەتی ڕاستەقینە لایان داوە.",
+    "e": [
+     [
+      "ec",
+      "The Brethren formally left the Catholic Church, whose form of worship and creedal formulas they felt were a corruption of true Christianity"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٧٢٢ پەنابەرانی مۆراڤیا بۆ زاکسن هەڵاتن و گوندی هێرنهووتیان دروست کرد؛ ناوی کڵێساکە لەوەوە هاتووە.",
+     "e": [
+      [
+       "w",
+       "Its name is derived from exiles who fled from Moravia to Saxony in 1722 to escape the Counter-Reformation"
+      ]
+     ]
+    },
+    {
+     "t": "زینزێندۆرف گیانی بانگخوازیی تێدا دروست کرد و ئەوە تا ئێستاش ماوە.",
+     "e": [
+      [
+       "ec",
+       "Zinzendorf's energy and zeal quickly brought into being the community's missionary character that still prevails"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هاوبەشی و ژیانی پارێزگارانەیان لە وردەکاریی باوەڕ لا گرنگترە.",
+     "e": [
+      [
+       "ec",
+       "\"the fellowship of piety over that of doctrine.\""
+      ]
+     ]
+    },
+    {
+     "t": "جەخت لەسەر گۆڕانی کەسیی مرۆڤ بۆ مەسیح (لەدایکبوونی نوێ)، کاری چاک و بانگەواز دەکەن.",
+     "e": [
+      [
+       "w",
+       "placing a high value on a personal conversion to Christ, called the New Birth, and piety, good works, evangelism"
+      ]
+     ]
+    },
+    {
+     "t": "هەر وەک پرۆتستانتەکانی تر، تەنیا کتێبی پیرۆز بە پێوەری باوەڕ دەزانن.",
+     "e": [
+      [
+       "ec",
+       "They accepted Hus's teaching that the Bible is the only norm of faith"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Moravian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Moravian_Church"
+    },
+    "uf": {
+     "title": "Unitas Fratrum (official site)",
+     "url": "https://unitasfratrum.org/"
+    },
+    "ec": {
+     "title": "Moravian Church — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/moravian-church"
+    }
+   }
+  },
+  {
+   "id": "united-churches",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "protestantism",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسا یەکگرتووەکان",
+    "orig": "United and uniting churches",
+    "en": "United and uniting churches"
+   },
+   "begin": {
+    "t": "کۆنترینیان لە ساڵی ١٨١٧ی زایینی لە ئەڵمانیا دروست بوو، بە یەکگرتنی لووتەری و ڕیفۆرمییەکان.",
+    "e": [
+     [
+      "w",
+      "the oldest official united church is found in Germany"
+     ],
+     [
+      "w",
+      "a union dating back to 1817"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی بنکەی زانیاریی مەسیحیی جیهانی، لە ساڵی ٢٠٢٠ ژمارەیان ٧٥٬٤٧١٬٠٠٠ ئەندام بووە.",
+    "e": [
+     [
+      "w",
+      "reported 75,471,000 members of United and Uniting Churches globally"
+     ],
+     [
+      "w",
+      "2020, according to the World Christian Database"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە کڵێسایەک دەگوترێت لە یەکگرتنی دوو یان زیاتر لە کڵێسا پرۆتستانتە جیاوازەکان پێک هاتبێت.",
+     "e": [
+      [
+       "w",
+       "a denomination formed from the merger or other form of church union of two or more different Protestant Christian denominations"
+      ]
+     ]
+    },
+    {
+     "t": "نموونەکان: کڵێسای یەکگرتووی کەنەدا (١٩٢٥)، کڵێسای باشووری هیندستان (١٩٤٧)، کڵێسای ئینجیلی لە ئەڵمانیا (١٩٤٨) و کڵێسای یەکگرتووی مەسیح (١٩٥٧).",
+     "e": [
+      [
+       "w",
+       "Examples include the United Church of Canada (1925)"
+      ],
+      [
+       "w",
+       "the Church of South India (1947), the Evangelical Church in Germany (1948), the United Church of Christ (1957)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نەریتە پرۆتستانتە جیاوازەکان لەناو یەک کڵێسادا کۆ دەکەنەوە. کڵێسای ئینجیلی لە ئەڵمانیا نموونەیە: لووتەری، یەکگرتوو و ڕیفۆرمی پێکەوەن.",
+     "e": [
+      [
+       "w",
+       "the Protestant Church in Germany is a federation of Lutheran, United (Prussian Union) and Reformed churches"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "United and uniting churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/United_and_uniting_churches"
+    }
+   }
+  },
+  {
+   "id": "ekd",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "united-churches",
+   "type": "یەکێتیی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئینجیلی لە ئەڵمانیا",
+    "orig": "Evangelische Kirche in Deutschland",
+    "en": "Evangelical Church in Germany",
+    "aka": [
+     "EKD"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٤٨ی زایینی، پاش جەنگی جیهانیی دووەم، لە کۆنفرانسی ئایزناخ پێک هات.",
+    "e": [
+     [
+      "w",
+      "came together as the Protestant Church in Germany at the Conference of Eisenach"
+     ],
+     [
+      "w",
+      "In 1948, the Protestant Church in Germany was organized in the aftermath of World War II"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەڵمانیا؛ نووسینگەکانی لە هانۆڤەرن.",
+    "e": [
+     [
+      "w",
+      "Church offices managing the federation are located in Herrenhausen, Hanover, Lower Saxony"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ئامارەکەی خۆی، لە ٣١ـی ١٢ـی ٢٠٢٥دا نزیکەی ١٧٫٤ ملیۆن ئەندامی هەبوو؛ ئەمە دەکاتە ٢٠٫٨٪ی دانیشتووانی ئەڵمانیا.",
+    "e": [
+     [
+      "ekd",
+      "zählen knapp 17,4 Millionen Menschen (Stand 31.12.2025)"
+     ],
+     [
+      "w",
+      "In 2025, the EKD had a membership of 17.4 million members, or 20.8% of the German population"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێتییەکە لە بیست کڵێسای هەرێمیی لووتەری، ڕیفۆرمی و یەکگرتوو پێک دێت؛ هەر یەکەیان سەربەخۆیە.",
+     "e": [
+      [
+       "w",
+       "is a federation of twenty Lutheran, Reformed, and United Protestant regional churches in Germany"
+      ]
+     ]
+    },
+    {
+     "t": "ئەنجومەنی کڵێساکە لە ١٩ـی ١٠ـی ١٩٤٥دا لە شتوتگارت دانی بە گوناهی بێدەنگبوونی پرۆتستانتەکان لە ئاست تاوانەکانی هیتلەردا نا.",
+     "e": [
+      [
+       "w",
+       "issued the Stuttgart Declaration of Guilt on 19 October 1945, confessing guilt and declaring remorse for indifference and inaction"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کڵێسا ئەندامەکان پەرستن و شێوی خواوەندیان لەگەڵ یەکتردا هاوبەشە، هەرچەندە لە لاهووتدا جیاوازن.",
+     "e": [
+      [
+       "w",
+       "while being independent and having their own theological and formal organisation, share full altar and pulpit fellowship"
+      ]
+     ]
+    },
+    {
+     "t": "ژنان لە هەموو کڵێساکانیدا دەبن بە قەشە.",
+     "e": [
+      [
+       "w",
+       "Ordination of women is practised in all 20 member churches"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Protestant Church in Germany — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Protestant_Church_in_Germany"
+    },
+    "ekd": {
+     "title": "EKD-Statistik: Kirchenmitglieder — Evangelische Kirche in Deutschland",
+     "url": "https://www.ekd.de/statistik-kirchenmitglieder-17279.htm"
+    }
+   }
+  },
+  {
+   "id": "church-of-south-india",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": "united-churches",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای باشووری هیندستان",
+    "orig": "Church of South India",
+    "en": "Church of South India",
+    "aka": [
+     "CSI"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢٧ـی ٩ـی ١٩٤٧دا لە مەدراس، مانگێک پاش سەربەخۆییی هیندستان.",
+    "e": [
+     [
+      "w",
+      "happened at St George's Cathedral in Madras on 27 September 1947, a month after India achieved its independence"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باشووری هیندستان و سریلانکا.",
+    "e": [
+     [
+      "w",
+      "Andhra Pradesh, Karnataka, Kerala, Tamil Nadu, Puducherry, Telangana and Sri Lanka"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٤٫٥ بۆ ٥ ملیۆن ئەندام؛ دووەم گەورەترین کڵێسای هیندستانە.",
+    "e": [
+     [
+      "w",
+      "With a membership of over 4.5 million - 5 million, it is the second-largest Christian church in India"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە یەکگرتنی ئەنگلیکان، مێسۆدیست، ڕیفۆرمی، پریسبیتێری و کۆنگرێگەیشناڵەکان دروست بوو.",
+     "e": [
+      [
+       "w",
+       "Church of India, Burma and Ceylon (Anglican), the southern district of the Methodist Church, South India United Church"
+      ]
+     ]
+    },
+    {
+     "t": "دروشمەکەی ئەو وتەیەی مەسیحە: «با هەموویان یەک بن» کە لە ئینجیلی یۆحەنادا هاتووە.",
+     "e": [
+      [
+       "w",
+       "\"That they all may be one\" is the motto of the Church of South India"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دوو نهێنیی پیرۆزی هەیە: لەئاوهەڵکێشان و شێوی خواوەند.",
+     "e": [
+      [
+       "w",
+       "The two sacraments, ordained by Christ Himself — Baptism and the Supper of the Lord"
+      ]
+     ]
+    },
+    {
+     "t": "ئەسقەفی هەیە، بەڵام شێوازی بەڕێوەبردنەکەی تێکەڵەیەکە لە ئەسقەفی، کۆمەڵەیی و پیرەیی.",
+     "e": [
+      [
+       "w",
+       "Mixed polity with episcopal, congregational, and presbyterian elements"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Church of South India — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_South_India"
+    }
+   }
+  },
+  {
+   "id": "mar-thoma",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مار تۆما (قەدیس تۆماس)",
+    "orig": "Mar Thoma Syrian Church",
+    "en": "Mar Thoma Syrian Church",
+    "aka": [
+     "Malankara Mar Thoma Syrian Church"
+    ]
+   },
+   "begin": {
+    "t": "لە بزووتنەوەیەکی چاکسازیی سەدەی نۆزدەیەمەوە لەناو کڵێسای مالانکارای هیندستاندا هاتووە.",
+    "e": [
+     [
+      "w",
+      "contributed to a 19th-century reform movement within the Malankara Church"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبراهام مالپان سەرکردەی چاکسازییەکە بوو.",
+    "e": [
+     [
+      "w",
+      "Led especially by Abraham Malpan, the reformers revised the liturgy"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی لە تیروڤالایە لە کێرالای هیندستان.",
+    "e": [
+     [
+      "w",
+      "SCS Campus, Thiruvalla, Kerala, India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەنێوان یەک ملیۆن و ١٫٦ ملیۆن کەسدا.",
+    "e": [
+     [
+      "w",
+      "Members About 1–1.6 million"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پاتریارکی ئۆرتۆدۆکسی سریانی لە ساڵی ١٨٧٥دا دەری کردن. لە ساڵی ١٨٨٩دا دادگا داواکەیانی بۆ سەرۆکایەتی و موڵکی کڵێساکە ڕەت کردەوە و بە سەربەخۆیی مانەوە.",
+    "e": [
+     [
+      "w",
+      "were excommunicated by the Syriac Orthodox patriarch in 1875, a decade of litigation ended with an 1889 judgment"
+     ],
+     [
+      "w",
+      "The reformist faction continued independently as the Mar Thoma Syrian Church"
+     ],
+     [
+      "w",
+      "1889 judgment against their claim to the Malankara Metropolitanate and church property"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٨٩٨ ناوی «مار تۆما»ـی بەفەرمی وەرگرت.",
+     "e": [
+      [
+       "w",
+       "In 1898, during the reign of Titus I Mar Thoma the church accepted as its name, Malankara Mar Thoma Syrian Church"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لاهووتێکی پرۆتستانتی و ڕێوڕەسمێکی سریانیی ڕۆژاوایی پێکەوە کۆ دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "Its principal liturgy is a reformed form of the Liturgy of Saint James in the West Syriac Rite"
+      ]
+     ]
+    },
+    {
+     "t": "داوای یارمەتی لە قەدیسەکان ناکەن و نوێژ بۆ مردووان ناکەن. لایان گرنگە کە مرۆڤ بە باوەڕ لای خوا بێتاوان دەکرێت.",
+     "e": [
+      [
+       "w",
+       "rejected practices including the invocation of saints and prayers for the dead"
+      ],
+      [
+       "w",
+       "placed greater emphasis on the Bible and doctrines such as justification by faith"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Mar Thoma Syrian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mar_Thoma_Syrian_Church"
+    }
+   }
+  },
+  {
+   "id": "armenian-evangelical",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئینجیلیی ئەرمەنی",
+    "orig": "Հայաստանեայց Աւետարանական Եկեղեցի",
+    "en": "Armenian Evangelical Church"
+   },
+   "begin": {
+    "t": "لە ١ـی ٧ـی ١٨٤٦ لە ئەستەمبووڵ (قوستەنتینییە) دامەزرا.",
+    "e": [
+     [
+      "w",
+      "It was established on July 1, 1846, by thirty-seven men and three women in Constantinople"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سی و حەوت پیاو و سێ ژن پێکەوە دایانمەزراند.",
+    "e": [
+     [
+      "w",
+      "by thirty-seven men and three women in Constantinople"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٥٠ هەزار ئەندامی هەیە.",
+    "e": [
+     [
+      "w",
+      "Members 250,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە مانگی ٣ـی ١٨٥٣دا لە تۆماری باجی دەوڵەتی عوسمانیدا لە کڵێسای ڕەسوولیی ئەرمەنی جیا کرایەوە.",
+     "e": [
+      [
+       "w",
+       "In March 1853 the Armenian Evangelical Church was separated from the Armenian Apostolic Church in the Ottoman Register of Taxation"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕەکەی پرۆتستانتییە، بەڵام ڕێوڕەسمی ئەرمەنیی پاراستووە.",
+     "e": [
+      [
+       "w",
+       "is an Eastern Protestant church following the Armenian rite"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Armenian Evangelical Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Evangelical_Church"
+    }
+   }
+  },
+  {
+   "id": "neo-orthodoxy",
+   "religion": "christianity",
+   "group": "christianity-protestant",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "ئۆرتۆدۆکسیی نوێ (لاهووتی دیالێکتیکی)",
+    "orig": "Neo-orthodoxy",
+    "en": "Neo-orthodoxy",
+    "aka": [
+     "Dialectical theology",
+     "Crisis theology"
+    ]
+   },
+   "begin": {
+    "t": "دوای جەنگی جیهانیی یەکەم لەناو پرۆتستانتەکاندا.",
+    "e": [
+     [
+      "w",
+      "was a theological movement developed in the aftermath of the First World War, within Protestant Christianity"
+     ],
+     [
+      "ec",
+      "appeared as a movement among European Protestant theologians right after World War I"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کارل بارت ناسراوترین ناوێتی؛ لە ئەمریکا ڕاینهۆڵد نیبوور لە پێشەنگەکانی بوو.",
+    "e": [
+     [
+      "w",
+      "Karl Barth is the leading figure associated with the movement"
+     ],
+     [
+      "w",
+      "Reinhold Niebuhr was a leading proponent"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕەوتێکی بیرە، نەک کڵێسایەکی جیا. دژی لاهووتی لیبراڵی سەدەی نۆزدەیەم سەری هەڵدا.",
+     "e": [
+      [
+       "w",
+       "The movement was largely a reaction against doctrines of 19th-century liberal theology"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "گەڕایەوە بۆ فێرکارییەکانی سەردەمی چاکسازی و خوای بە تەواوی بەرزتر لە مرۆڤ دەزانی.",
+     "e": [
+      [
+       "w",
+       "a reevaluation of the teachings of the Reformation"
+      ],
+      [
+       "w",
+       "Total transcendence of God"
+      ],
+      [
+       "ec",
+       "God's absolute transcendence, the sovereignty of His revelation in Jesus Christ, the authority of the Scriptures"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Neo-orthodoxy — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Neo-orthodoxy"
+    },
+    "ec": {
+     "title": "Dialectical Theology — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dialectical-theology"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,4242 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "ashkenazi",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "ئەشکەنازی",
+    "orig": "אשכנזים",
+    "en": "Ashkenazi Jews",
+    "aka": [
+     "ئەشکەنازیم",
+     "Ashkenazim"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دەیەمی زایینیدا لە ناوچەی ڕاین لە ڕۆژاوای ئەڵمانیا و باکووری فەرەنسا شێوەیان گرت.",
+    "e": [
+     [
+      "was",
+      "consolidated during the 10th century in the Rhineland (western Germany) and in northern France"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پێش هۆلۆکۆست (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) ناوەندیان پۆڵەندا، لیتوانیا، بیلاڕووس، ئۆکرانیا و ڕووسیا بوو.",
+    "e": [
+     [
+      "was",
+      "includes modern Poland, Lithuania, Belarus, Ukraine, and parts of Russia"
+     ],
+     [
+      "was",
+      "the main center of Ashkenazi Jewry until the Holocaust"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٣دا بە ١٠ بۆ ١٣ ملیۆن لە کۆی ١٥ ملیۆن و ٨٠٠ هەزار جوولەکە خەمڵێنران.",
+    "e": [
+     [
+      "was",
+      "the population of Ashkenazim was estimated to be around 10–13 million out of 15.8 million total Jews"
+     ],
+     [
+      "was",
+      "As of 2023"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زمانی کۆنیان یەدیش بوو، کە لە ئەڵمانیی ناوەڕاستەوە هاتووە و بە پیتی عیبری دەنووسرێت. پێش هۆلۆکۆست زیاتر لە ١١ ملیۆن کەس قسەیان پێ دەکرد.",
+     "e": [
+      [
+       "was",
+       "primarily spoke Yiddish, an offshoot of Middle High German written in a variety of the Hebrew script"
+      ],
+      [
+       "was",
+       "spoken by over 11 million people worldwide prior to the Holocaust"
+      ]
+     ]
+    },
+    {
+     "t": "لە هۆلۆکۆستدا نزیکەی شەش ملیۆن جوولەکە کوژران و ژمارەی ئەشکەنازی زۆر کەم بووەوە.",
+     "e": [
+      [
+       "was",
+       "killed around six million Jews"
+      ],
+      [
+       "was",
+       "The Ashkenazi population was significantly diminished by the Holocaust"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕیان هەمان بیروباوەڕی یەهوودییەتی ڕەببانی (پەیڕەوی تەلموود)ە. جیاوازییان لە نەریت، شێوەی نوێژ و دەربڕینی عیبریدایە.",
+     "e": [
+      [
+       "jmi",
+       "These differ not only in minor customs and observances, but also in the pronunciation of Hebrew and in their liturgies"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژەکانیان بە ڕێبازی ئەشکەنازی، واتە ڕێبازە ئەڵمانییەکە، دەکەن.",
+     "e": [
+      [
+       "was",
+       "They traditionally follow the German rite synagogue ritual"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "لە شەریعەتدا شوێن کتێبی «شولحان عاروخ» دەکەون، لەگەڵ پەراوێزەکانی مۆشە ئیسێرلێس کە نەریتی ئەشکەنازییان تێدا تۆمار کراوە.",
+     "e": [
+      [
+       "wsu",
+       "Ashkenazi Jews generally follow the halachic rulings of Moses Isserles, whose glosses to the Shulchan Aruch note where the Sephardic and Ashkenazi customs differ"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "was": {
+     "title": "Ashkenazi Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ashkenazi_Jews"
+    },
+    "jmi": {
+     "title": "Custom (Minhag) — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/10851-minhag"
+    },
+    "wsu": {
+     "title": "Shulchan Aruch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shulchan_Aruch"
+    }
+   }
+  },
+  {
+   "id": "sephardi",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "سەفاردی",
+    "orig": "ספרדים",
+    "en": "Sephardi Jews",
+    "aka": [
+     "سەفاردیم",
+     "Sephardim"
+    ]
+   },
+   "begin": {
+    "t": "جوولەکەی ئیسپانیا و پورتوگالن. لە ساڵی ١٤٩٢دا لە ئیسپانیا دەرکران و لە ساڵی ١٤٩٦یشدا پورتوگال بڕیارێکی هاوشێوەی دەرکرد.",
+    "e": [
+     [
+      "ese",
+      "descendants of Jews who lived in Spain or Portugal before the expulsion of 1492"
+     ],
+     [
+      "wse",
+      "in 1496, King Manuel I of Portugal issued a similar edict"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دوای دەرکردنیان بەرەو باکووری ئەفریقا، دەوڵەتی عوسمانی و ئەمستردام چوون.",
+    "e": [
+     [
+      "wse",
+      "spoken by the eastern Sephardic Jews who settled in the Eastern Mediterranean"
+     ],
+     [
+      "ese",
+      "*Amsterdam the great center of the Marrano Diaspora, which evolved into the Western Sephardi Diaspora"
+     ],
+     [
+      "wse",
+      "North African Sephardic Jews who settled in the region after the 1492 Spanish expulsion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەردەمی موسڵمانان لە ئیسپانیا «سەردەمی زێڕین»ی ئەوان بوو. کەسانی وەک یەهوودا هەلێڤی و مووسای کوڕی مەیموونی لێ دەرکەوت.",
+     "e": [
+      [
+       "ese",
+       "The Muslim era in Spain gave rise to the \"Golden Age\" of Spanish"
+      ],
+      [
+       "ese",
+       "the poets and philosophers Solomon ibn *Gabirol and *Judah Halevi, and above all, the physician, philosopher, and halakhist Moses *Maimonides"
+      ]
+     ]
+    },
+    {
+     "t": "زمانی تایبەتیان «لادینۆ»یە، کە لە ئیسپانیی کۆنەوە هاتووە.",
+     "e": [
+      [
+       "wse",
+       "Ladino is also referred to as djudezmo"
+      ],
+      [
+       "wse",
+       "a Romance language derived from Old Spanish and Old Portuguese"
+      ]
+     ]
+    },
+    {
+     "t": "ئەمڕۆ ناوی «سەفاردی» زۆرجار بۆ جوولەکەی ڕۆژهەڵاتی ناوەڕاست و باکووری ئەفریقایش بەکار دێت. ئینسایکلۆپیدیای جودایکا ئەم بەکارهێنانە بە ورد نازانێت.",
+     "e": [
+      [
+       "wse",
+       "Sephardic has also come to refer more broadly to the diverse Jewish peoples, particularly in the Middle East and North Africa"
+      ],
+      [
+       "ese",
+       "The term Sephardim is often erroneously used for other Jews of non-Ashkenazi origin"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕیان هی یەهوودییەتی ڕەببانی (پەیڕەوی تەلموود)ە.",
+     "e": [
+      [
+       "ese",
+       "the Sephardi author of the *Shul?an Arukh (the standard code of Orthodox Judaism)"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژ و دەربڕینی عیبرییان لەگەڵ ئەشکەنازی جیاوازە.",
+     "e": [
+      [
+       "jmi",
+       "the division between the Sephardim (Jews adhering to the Spanish and Portuguese ritual) and the Ashkenazim"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "لە شەریعەتدا شوێن کتێبی «شولحان عاروخ»ی یۆسێف کارۆ دەکەون.",
+     "e": [
+      [
+       "ese",
+       "Sephardim follow the codification of R. Joseph Caro"
+      ],
+      [
+       "wsu",
+       "halachic rulings in the Shulchan Aruch generally follow Sephardic law and customs"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ese": {
+     "title": "Sephardim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sephardim"
+    },
+    "wse": {
+     "title": "Sephardic Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sephardic_Jews"
+    },
+    "wsu": {
+     "title": "Shulchan Aruch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shulchan_Aruch"
+    },
+    "jmi": {
+     "title": "Custom (Minhag) — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/10851-minhag"
+    }
+   }
+  },
+  {
+   "id": "mizrahi",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "میزراحی",
+    "orig": "מזרחים",
+    "en": "Mizrahi Jews",
+    "aka": [
+     "عێدۆت هامیزراح",
+     "جوولەکەی ڕۆژهەڵات",
+     "Oriental Jews"
+    ]
+   },
+   "begin": {
+    "t": "ناوێکی نوێیە بۆ کۆمەڵگا کۆنەکانی جوولەکە لە جیهانی ئیسلامدا. لەگەڵ دامەزراندنی دەوڵەتی ئیسرائیل بەکارهێنانی باو بوو.",
+    "e": [
+     [
+      "wmz",
+      "a grouping of Jewish communities that lived in the Islamic world"
+     ],
+     [
+      "wmz",
+      "a politico-sociological term that was coined with the creation of the State of Israel"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژاوای ئاسیا، ئاسیای ناوەڕاست، قەوقاز و باکووری ئەفریقا، کە زۆربەیان لێیەوە کۆچیان کردووە.",
+    "e": [
+     [
+      "wmz",
+      "emigrated or were expelled from Central Asia, West Asia, the Caucasus, and North Africa"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا ژمارەیان بە نزیکەی ٣ ملیۆن کەس دادەنێت. ملیۆنێک و ٥٠٠ هەزاریان جوولەکەی سەفاردیی مەغریب، جەزائیر و تونسن، کە هەندێک جار لەگەڵ ئەواندا دەژمێردرێن.",
+    "e": [
+     [
+      "wmz",
+      "3 million (including 1.5 million Sephardic Jews from Morocco, Algeria, and Tunisia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەنێوان ١٩٤٨ و سەرەتای ساڵانی ١٩٨٠دا نزیکەی ٨٥٠ هەزار جوولەکەی میزراحی و سەفاردی کۆچیان کرد یان دەرکران.",
+     "e": [
+      [
+       "wmz",
+       "850,000 Mizrahi and Sephardi Jews emigrated or were expelled"
+      ],
+      [
+       "wmz",
+       "between 1948 and the early 1980s"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان ئەم ناوەیان بە دڵ نییە و پێیان خۆشترە بە ناوی وڵاتەکەیان ناو ببرێن، وەک «جوولەکەی مەغریب».",
+     "e": [
+      [
+       "wmz",
+       "prefer to identify themselves by their particular country of origin, or that of their immediate ancestors, such as \"Moroccan Jew"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕیان ڕەببانییە (پەیڕەوی تەلموودن) و زۆربەیان، بە جیاوازیی نەریتی ناوچەیی، شوێن ڕێبازی سەفاردی دەکەون.",
+     "e": [
+      [
+       "wmz",
+       "largely followed the Sephardic rite of Judaism, with local variations in minhagim"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئیسرائیل ڕابییەکانیان لەژێر دەسەڵاتی سەرۆکڕابیی سەفاردیدان.",
+     "e": [
+      [
+       "wmz",
+       "under the jurisdiction of the Sephardi chief rabbis"
+      ]
+     ]
+    },
+    {
+     "t": "بەهۆی ئەمەوە زۆر جار ناوی «سەفاردی» بۆ ئەوانیش بەکار دێت، هەرچەندە ڕەچەڵەکیان لە ئیسپانیاوە نییە.",
+     "e": [
+      [
+       "ese",
+       "The term Sephardim is often erroneously used for other Jews of non-Ashkenazi origin"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmz": {
+     "title": "Mizrahi Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mizrahi_Jews"
+    },
+    "ese": {
+     "title": "Sephardim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sephardim"
+    }
+   }
+  },
+  {
+   "id": "kurdish-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "mizrahi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی کوردستان",
+    "orig": "יהודי כורדיסטן",
+    "en": "Jews of Kurdistan",
+    "aka": [
+     "ئەنشێی تەرگوم (گەلی تەرگوم)",
+     "جوولەکەی کورد",
+     "Kurdish Jews",
+     "Kurdistani Jews"
+    ]
+   },
+   "begin": {
+    "t": "نەریتێکی کۆن دەڵێت نەوەی ئەو دە هۆزەی ئیسرائیلن کە ئاشوورییەکان بە دیل بردیان. بنیامینی توتێلا، گەڕیدەیەکی جوولەکە، لە دەوروبەری ساڵی ١١٧٠دا سەردانی کوردستانی کرد و زیاتر لە ١٠٠ کۆمەڵگای جوولەکەی تێدا بینی.",
+    "e": [
+     [
+      "eku",
+      "the Jews of Kurdistan are the descendants of the Ten Tribes from the time of the Assyrian exile"
+     ],
+     [
+      "eku",
+      "who visited Kurdistan in about 1170 and found more than 100 Jewish communities"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامەزرێنەری نییە، چونکە کۆمەڵگایەکی کۆنە. لە ناوەڕاستی سەدەی یەکەمی زایینیدا دانیشتووانی پاشایەتیی حەدیاب (ئەدیابێنە) لەم ناوچەیەدا، لەگەڵ پاشا مۆنۆباز و هێلێنای دایکی، بوون بە جوولەکە.",
+    "e": [
+     [
+      "eku",
+      "converted to Judaism in the middle of the first century"
+     ],
+     [
+      "eku",
+      "the kingdom of *Adiabene was situated in this region; its inhabitants, together with their king, Monobaz, and his mother Helena"
+     ]
+    ]
+   },
+   "end": {
+    "t": "زۆربەیان لە ١٩٥٠ ـ ١٩٥١دا کۆچیان کرد: چوون بۆ بەغدا و لەوێوە بە فڕۆکە گەیشتنە ئیسرائیل.",
+    "e": [
+     [
+      "eku",
+      "until their great exodus in 1950–51"
+     ],
+     [
+      "eku",
+      "most of them traveled to Baghdad and from there flew to Israel in the \"Operation Ezra and Nehemiah"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زاخۆ، ئامێدی، دهۆک، ڕواندز، کۆیە، هەولێر، سلێمانی، هەڵەبجە، سنە، مەهاباد و سەقز. ئێستا لە ئیسرائیل، بەتایبەتی لە ئۆرشەلیم و دەوروبەری.",
+    "e": [
+     [
+      "eku",
+      "Zakho (1,471), Amadiya (1,821)"
+     ],
+     [
+      "eku",
+      "Ruwandiz (250), Dehok (843)"
+     ],
+     [
+      "eku",
+      "Irbil (250), Matuk (1,900), Koi-Sanjaq (302), Sulaimaniya (900), Halabja (400)"
+     ],
+     [
+      "eku",
+      "(today called Mah?b?d) was a large city, having 25 Jewish families"
+     ],
+     [
+      "eku",
+      "In the big city of Seneh (name changed to Sanandaj) there were 300 Jewish families"
+     ],
+     [
+      "eku",
+      "Fifteen Jewish families lived in Saqqez"
+     ],
+     [
+      "eku",
+      "with a large proportion living in and around Jerusalem"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی ورد نییە. پێش دامەزراندنی ئیسرائیل بە ٢٠ هەزار بۆ ٣٠ هەزار کەس دادەنران، بەڵام ئاژانسی جوولەکە لە تاران لە ساڵی ١٩٤٨دا بە نزیکەی ٥٠ هەزار کەسی دانان. ڕۆژنامەی «تایمز ئۆف ئیسرائیل» لە ساڵی ٢٠١٣دا نووسی کە نزیکەی ٢٠٠ هەزار جوولەکەی کورد لە ئیسرائیلن.",
+    "e": [
+     [
+      "eku",
+      "there were between 20,000 and 30,000 Jews living there"
+     ],
+     [
+      "eku",
+      "In 1948, the Jewish Agency in Teheran estimated the total number of Jewish Kurds in Iran, Iraq, and Turkey at about 50,000"
+     ],
+     [
+      "wku",
+      "The Times of Israel reported on September 30, 2013"
+     ],
+     [
+      "wku",
+      "there are almost 200,000 Kurdish Jews in Israel, about half of whom live in Jerusalem"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە سەدەی دوازدەیەمدا لە نزیک ئامێدی دوو بزووتنەوە سەریان هەڵدا کە چاوەڕێی هاتنی ڕزگارکەری جوولەکە (مەسیح) بوون: هی مەناحیمی کوڕی سلێمان و هی داڤید ئەلڕۆی. هەندێک لێکۆڵەر هەردووکیان بە یەک بزووتنەوە دەزانن.",
+    "e": [
+     [
+      "eku",
+      "During the 12th century two messianic movements arose in the neighborhood of the town of Amadiya"
+     ],
+     [
+      "eku",
+      "Some scholars regard these as one movement"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێش کۆچەکە ١٤٦ کۆمەڵگایان لە باشووری کوردستان هەبوو، ١٩ لە ڕۆژهەڵاتی کوردستان، ١١ لە باکووری کوردستان و ١١ی تریش لە ڕۆژاوای کوردستان و شوێنی تر.",
+     "e": [
+      [
+       "eku",
+       "lived mainly in the Iraqi region (146 communities), some in the Iranian region (19 communities), and only a few in Turkey (11 communities)"
+      ],
+      [
+       "eku",
+       "in the Syrian region and other places (11 communities)"
+      ]
+     ]
+    },
+    {
+     "t": "زمانیان ئارامی بوو، بە وشەی کوردی، تورکی، فارسی، عەرەبی و عیبرییەوە. پێیان دەگوت «زمانی تەرگوم» (وەرگێڕانی ئارامیی تەورات) یان «لیشنا یەهودییا» (زمانی جوولەکە) و خۆیان بە «گەلی تەرگوم» ناو دەبرد.",
+     "e": [
+      [
+       "eku",
+       "spoke an Aramaic with insertions of Turkish, Persian, Kurdish, Arabic, and Hebrew words"
+      ],
+      [
+       "eku",
+       "They called themselves Anshei Targum"
+      ]
+     ]
+    },
+    {
+     "t": "شێوەزاری زاخۆ بە «لیشانا دێنی» دەناسرێت. ئێستا زۆربەی قسەپێکەرەکانی لە ئۆرشەلیم و گوندەکانی دەوروبەرین.",
+     "e": [
+      [
+       "wza",
+       "originally spoken by Jews in Zakho, Iraq"
+      ],
+      [
+       "wza",
+       "most speakers now live in Israel, principally Jerusalem and surrounding villages"
+      ],
+      [
+       "wza",
+       "Lishana Deni"
+      ]
+     ]
+    },
+    {
+     "t": "لە کۆمەڵگا گەورەکاندا چەند کەنیشت هەبوو. یەکێکیان لە ساڵی ١٢١٠ لە مووسڵ و یەکێکی تر لە ساڵی ١٢٢٨ لە ئامێدی بنیات نرابوو.",
+     "e": [
+      [
+       "eku",
+       "One was built in 1210 (in Mosul) and a second in 1228 (in Amadiya)"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەندێک گونددا، وەک سندوور، هەموو دانیشتووان جوولەکە بوون. جووتیارانی جوولەکە گەنم، جۆ، برنج و تووتنیان دەچاند و ڕەز و مەڕوماڵاتیان هەبوو.",
+     "e": [
+      [
+       "eku",
+       "agricultural villages, all of whose inhabitants were Jews (e.g., Sindur)"
+      ],
+      [
+       "eku",
+       "cultivated mainly wheat, barley, rice, sesame, lentils, and tobacco"
+      ]
+     ]
+    },
+    {
+     "t": "ئاسنات بارزانی (١٥٩٠ ـ ١٦٧٠)، کچی ڕابی ساموێل بارزانی، ژنێکی زانا و شاعیر بوو. دوای مردنی مێردەکەی بوو بە سەرۆکی یەشیڤا (قوتابخانەی ئایینی)کەی. سەرچاوەیەک دەڵێت لە مووسڵ بوو و یەکێکی تر دەڵێت لە ئامێدی.",
+     "e": [
+      [
+       "wab",
+       "1590–1670"
+      ],
+      [
+       "wku",
+       "she became the head of the yeshiva at Amadiyah"
+      ],
+      [
+       "wab",
+       "her husband became head of the yeshivah in Mosul"
+      ],
+      [
+       "wab",
+       "was a Kurdish Jewish female rabbinical scholar, rosh yeshiva, and poet"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکەی ڕەببانی (پەیڕەوی تەلموود) بوون. لە هەموو کاروبارێکی ئایینی و یاساییدا بۆ ڕابییەکانی بەغدا دەگەڕانەوە.",
+     "e": [
+      [
+       "eku",
+       "in all religious and legal matters they turned to the rabbis of Baghdad"
+      ]
+     ]
+    },
+    {
+     "t": "ژیانی ئایینییان لە دەوری کەنیشت و قوتابخانەی تەلموود-تۆرا بوو. هەر کۆمەڵگایەک «حاخام» (زانای ئایینی)ێکی هەبوو کە پێشنوێژ، خەتەنەکەر، سەربڕ، مامۆستا و نووسەری نووشتەیش بوو.",
+     "e": [
+      [
+       "eku",
+       "Religious and spiritual life was centered around the synagogue and the talmud torah"
+      ],
+      [
+       "eku",
+       "treasurer, teacher, scribe, and writer of amulets"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک لە ڕابییەکانی بنەماڵەی بارزانی، میزراحی، دوگا و حەریری خەریکی کابالا (عیرفانی جوولەکە) بوون بە شێوەی کردەیی.",
+     "e": [
+      [
+       "eku",
+       "Some of them practiced practical Kabbalah"
+      ],
+      [
+       "eku",
+       "there were several rabbis of the Adoni (or *Barazani), Mizra?i, Duga, and ?ariri families"
+      ]
+     ]
+    },
+    {
+     "t": "جوولەکەی کورد لە ئیسرائیل لە کۆتاییی جەژنی پەسحدا جەژنێکی تایبەتی خۆیان دەگێڕن. ئەوانەی ڕۆژهەڵاتی کوردستان پێی دەڵێن «سەیرانە» و ئەوانی تر «سەهرانە».",
+     "e": [
+      [
+       "eku",
+       "plan their feast on the last day of Passover on different days and under different names"
+      ],
+      [
+       "eku",
+       "for the Kurds of Iran and Sahr?nah for other Jewish Kurds"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبەکانی تەنەخ (کتێبی پیرۆزی جوولەکە) و زۆهار (کتێبی سەرەکیی کابالا)یان بە ئارامیی ناوچەکەی خۆیان و بە ئاوازێکی تایبەت دەخوێندەوە.",
+     "e": [
+      [
+       "eku",
+       "the chanting of the biblical books in the local Aramaic version, or the Zohar"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "حکوومەتی هەرێمی کوردستان لە ١٧ـی ١٠ـی ٢٠١٥دا نوێنەرێکی بۆ جوولەکە لە وەزارەتی ئەوقاف دانا، بەڵام دواتر لە پۆستەکەی لابرا.",
+    "e": [
+     [
+      "wku",
+      "On October 17, 2015, the Kurdistan Regional Government named Sherzad Omar Mamsani as the representative of the Jewish community"
+     ],
+     [
+      "wku",
+      "who was later dismissed"
+     ]
+    ]
+   },
+   "sources": {
+    "eku": {
+     "title": "Kurdistan — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kurdistan"
+    },
+    "wku": {
+     "title": "History of the Jews in Kurdistan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Kurdistan"
+    },
+    "wza": {
+     "title": "Jewish Neo-Aramaic dialect of Zakho — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_Neo-Aramaic_dialect_of_Zakho"
+    },
+    "wab": {
+     "title": "Asenath Barzani — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Asenath_Barzani"
+    }
+   }
+  },
+  {
+   "id": "yemenite-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "mizrahi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی یەمەن",
+    "orig": "תימנים",
+    "en": "Yemenite Jews",
+    "aka": [
+     "تێمانیم",
+     "Temanim"
+    ]
+   },
+   "begin": {
+    "t": "بەڵگەی کۆنی جوولەکە لە یەمەن لە پاشایەتیی حیمیەرەوە هاتووە. مووسای کوڕی مەیموون (١١٣٨ ـ ١٢٠٤) «نامەی یەمەن»ی بۆ نووسین.",
+    "e": [
+     [
+      "wye",
+      "Records referring to Judaism in Yemen started to appear in Himyar"
+     ],
+     [
+      "jye",
+      "replied in a consolatory epistle entitled \"Iggeret Teman"
+     ],
+     [
+      "wye",
+      "Maimonides (1138–1204), the 12th-century philosopher"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یەمەن. ئێستا زۆربەیان لە ئیسرائیلن و هەندێکیان لە ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "wye",
+      "Most Yemenite Jews now live in Israel, with smaller communities in the United States and elsewhere"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەنێوان مانگی ٦ـی ١٩٤٩ و مانگی ٩ـی ١٩٥٠دا زیاتر لە ٥٠ هەزاریان گواسترانەوە بۆ ئیسرائیل. لە ساڵی ٢٠٢٤دا تەنیا یەک بۆ پێنج کەس لە یەمەن مابوونەوە.",
+    "e": [
+     [
+      "wye",
+      "between June 1949 and September 1950 in Operation Magic Carpet"
+     ],
+     [
+      "wye",
+      "over 50,000 Jews migrated to Israel"
+     ],
+     [
+      "wye",
+      "As of 2024, reputedly only one Jew"
+     ],
+     [
+      "wye",
+      "the actual number is five"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە سەدەی هەژدەیەمدا بەسەر دوو ڕێبازی نوێژدا دابەش بوون: «بەلەدی» کە نەریتی کۆنی یەمەنە لەگەڵ «شامی» کە لەژێر کاریگەریی سەفاردیدایە.",
+    "e": [
+     [
+      "wdd",
+      "in the 18th century, to ensure the continued use of the Yemenites' original text"
+     ],
+     [
+      "wdd",
+      "This new standard became known as Baladi \"of the country\""
+     ],
+     [
+      "wdd",
+      "which was known as Shami\"northern,\" (meaning Palestinian or Damascene)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نوێژەکانیان بەشێکی لە سەفاردی و بەشێکی لە ئەشکەنازی دەچێت، بە عیبری، ئارامی و عەرەبی.",
+     "e": [
+      [
+       "jye",
+       "The prayers agree in part with the Sephardic and in part with the Ashkenazic liturgy"
+      ],
+      [
+       "jye",
+       "their language is partly Hebrew and partly Aramaic and Arabic"
+      ]
+     ]
+    },
+    {
+     "t": "وا باسیان کراوە کە لە هەموو جوولەکەکانی تر باشتر زمانی عیبرییان پاراستووە.",
+     "e": [
+      [
+       "wye",
+       "the ones who have preserved the Hebrew language the best"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکەی ڕەببانین. لە شەریعەتدا بە زۆری شوێن حوکمەکانی مووسای کوڕی مەیموون دەکەون، تەنانەت کاتێک زۆربەی زانایانی تر جیاواز بن.",
+     "e": [
+      [
+       "wye",
+       "customarily base their rule of practice (halakhah) on Maimonides' teachings"
+      ]
+     ]
+    },
+    {
+     "t": "بەلەدییەکان بە نزیکەیی تەنیا شوێن مووسای کوڕی مەیموون دەکەون، بەڵام شامییەکان شولحان عاروخیش وەردەگرن.",
+     "e": [
+      [
+       "wdd",
+       "the Baladi community continued to follow Maimonides almost exclusively, while the Shami community also accepted the Shulchan Aruch"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی یاسای «میشنێ تۆرا»ی کوڕی مەیموون، بەتایبەتی لای جوولەکەی بەلەدی.",
+     "e": [
+      [
+       "wye",
+       "generally follow the legal rulings of the Rambam (Maimonides) as codified in his work the Mishneh Torah"
+      ]
+     ]
+    },
+    {
+     "t": "«میدراش هەگادۆل»ی داڤید کوڕی عەمرامی عەدەنی، کە لە یەمەن کۆ کراوەتەوە.",
+     "e": [
+      [
+       "jye",
+       "Among the midrashim compiled in Yemen mention should be made of the"
+      ],
+      [
+       "jye",
+       "of David bar Amram al-'Adani"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wye": {
+     "title": "Yemenite Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yemenite_Jews"
+    },
+    "jye": {
+     "title": "Yemen — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/15077-yemen"
+    },
+    "wdd": {
+     "title": "Dor Daim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dor_Daim"
+    }
+   }
+  },
+  {
+   "id": "beta-israel",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "بێتا ئیسرائیل (جوولەکەی ئیتیۆپیا)",
+    "orig": "ביתא ישראל",
+    "en": "Beta Israel",
+    "aka": [
+     "هایمانۆت (ئایینەکەیان)",
+     "Ethiopian Jews",
+     "فەلاشا (ناوێکی سووکایەتیئامێز)"
+    ]
+   },
+   "begin": {
+    "t": "سەرەتاکەیان جێی ناکۆکییە. مێژوونووسان دەڵێن بەهۆی کەمیی بەڵگەوە ڕوون نییە.",
+    "e": [
+     [
+      "wbi",
+      "The history behind the ethnogenesis of the Beta Israel is a matter of dispute"
+     ],
+     [
+      "wbi",
+      "The early origins of the Falashas are shrouded in mystery"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەببا سەبرا و سەگا ئەملاک لە سەدەی پازدەیەمدا ڕەبەنایەتییان بۆیان دامەزراند.",
+    "e": [
+     [
+      "ebi",
+      "who lived in the 15th century and are credited with founding Beta Israel monasticism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باکووری ئیتیۆپیا، بەتایبەتی ئەمهارا و تیگرای. ئێستا زۆربەیان لە ئیسرائیلن.",
+    "e": [
+     [
+      "wbi",
+      "originating in the Amhara and Tigray regions of northern Ethiopia"
+     ],
+     [
+      "wbi",
+      "most of the Beta Israel have made aliyah from Ethiopia to Israel"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە کۆتاییی ٢٠١٩دا ١٥٥ هەزار و ٣٠٠ جوولەکەی ئیتیۆپی لە ئیسرائیل بوون.",
+    "e": [
+     [
+      "wbi",
+      "At the end of 2019, there were 155,300 Ethiopian Jews in Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «بێتا ئیسرائیل» (ماڵی ئیسرائیل) ناو دەبەن. ناوی «فەلاشا» بە سووکایەتی دەزانن.",
+     "e": [
+      [
+       "ebi",
+       "as the group calls itself, were known until recently by others as the Falashas, a term regarded by the group as one of contempt"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٧٧دا ئیسرائیل بڕیاری دا یاسای گەڕانەوە ئەوانیش دەگرێتەوە. بە پرۆسەی مووسا (١٩٨٤) و پرۆسەی سلێمان (١٩٩١) گواسترانەوە.",
+     "e": [
+      [
+       "wbi",
+       "Israeli authorities decided in 1977 that the Beta Israel qualified on all fronts for the Israeli Law of Return"
+      ],
+      [
+       "wbi",
+       "including Operation Moses in 1984"
+      ],
+      [
+       "wbi",
+       "Operation Solomon in 1991"
+      ]
+     ]
+    },
+    {
+     "t": "زانای ئایینییان «قێس»ی پێ دەڵێن، کە ڕۆڵی وەک ڕابی وایە.",
+     "e": [
+      [
+       "why",
+       "The role of the qes in Haymanot Judaism is similar to that of a rabbi in Rabbinic Judaism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئایینەکەیان «هایمانۆت»ە. تەلموودیان نەبوو و لە هەندێک ڕووەوە لە قەرائی دەچێت.",
+     "e": [
+      [
+       "wbi",
+       "a divergent, non-Talmudic form of Judaism, known as Haymanot, that is similar in some respects to Karaite Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "جەژنی تایبەتیان «سیگد»ە، کە ڕۆژی پاڕانەوەیە و لە ٢٩ی حەشوان، مانگێکی ساڵنامەی جوولەکە، دەیگێڕن.",
+     "e": [
+      [
+       "why",
+       "('supplication', or Sigd) on 29"
+      ]
+     ]
+    },
+    {
+     "t": "یاسای پاکیی زۆر توندیان هەبوو و نەدەبوو خواردنی ناجوولەکە بخۆن.",
+     "e": [
+      [
+       "ebi",
+       "the adoption of important laws of ritual segregation and purity"
+      ],
+      [
+       "why",
+       "Believers were forbidden to eat the food of non-Jews"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "پیرۆزترین کتێبیان «ئۆریت» (تەورات)ە بە زمانی گیعز. سەرچاوەکان لەسەر ناوەڕۆکەکەی ڕێک نین: یەکێکیان دەڵێت هەشت کتێبی یەکەمی کتێبی پیرۆزە و یەکێکی تر دەڵێت هەموو کتێبەکانی تەنەخ (کتێبی پیرۆزی جوولەکە) و هەندێک کتێبی تریشە.",
+     "e": [
+      [
+       "wbi",
+       "The holiest book of the community the Orit"
+      ],
+      [
+       "wbi",
+       "includes all the books in the Hebrew Bible and some Deuterocanonical books"
+      ],
+      [
+       "wbi",
+       "which is also the liturgical language of the Ethiopian Orthodox Church"
+      ],
+      [
+       "why",
+       "The written language of the texts is Geʽez"
+      ],
+      [
+       "why",
+       "known as the Octateuch"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wbi": {
+     "title": "Beta Israel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Beta_Israel"
+    },
+    "ebi": {
+     "title": "Beta Israel — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/beta-israel"
+    },
+    "why": {
+     "title": "Haymanot — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Haymanot"
+    }
+   }
+  },
+  {
+   "id": "romaniote",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "ڕۆمانیۆت (جوولەکەی یۆنان)",
+    "orig": "רומניוטים",
+    "en": "Romaniote Jews",
+    "aka": [
+     "جوولەکەی یۆنانی",
+     "Romaniots"
+    ]
+   },
+   "begin": {
+    "t": "جوولەکەی ڕەسەنی ناوچەکانی ئیمپراتۆریەتیی بیزەنتینن، وەک قوستەنتینیە، بالکان و ئاسیای بچووک. نەریتێکیان دەڵێت دوای ڕووخانی پەرستگا لە ساڵی ٧٠ی زایینیدا گەیشتنە یوانینا.",
+    "e": [
+     [
+      "ero",
+      "the original Jewish population of the territories of the Byzantine Empire, Constantinople, the Balkans, and Asia Minor"
+     ],
+     [
+      "wro",
+      "shortly after the destruction of the Second Temple in Jerusalem in 70 CE"
+     ]
+    ]
+   },
+   "end": {
+    "t": "زۆربەی جوولەکەی یۆنان لە هۆلۆکۆستدا (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) کوژران.",
+    "e": [
+     [
+      "wro",
+      "Most of the Jews of Greece were murdered in the Holocaust"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یۆنان. کەنیشتی چالاکیان لە خالکیس، یوانینا، ڤێریا، ئەسینا، نیویۆرک و ئیسرائیل هەیە.",
+    "e": [
+     [
+      "wro",
+      "Ioannina, Veria, Athens, New York City, and Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زمانی خۆیان یێڤانیک (یۆنانیی جوولەکە) بوو.",
+     "e": [
+      [
+       "wro",
+       "Their distinct language was Yevanic, a Greek dialect"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی شازدەیەمەوە کۆچبەرە سەفاردییەکان وردە وردە نەریتی خۆیان بەسەریاندا سەپاند.",
+     "e": [
+      [
+       "ero",
+       "From the 16th century, the Romaniots were on the defensive culturally and socially"
+      ],
+      [
+       "ero",
+       "gradually imposed their way of life and customs on the existing population"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکەی ڕەببانین، بەڵام نوێژ و نەریتی خۆیان لە کتێبی «ماخزۆر ڕۆمانیا»دا کۆ کرابووەوە.",
+     "e": [
+      [
+       "ero",
+       "prayers were collected in the \"Ma?zor Romania\" which includes the New Moon prayer given in Judeo-Greek"
+      ]
+     ]
+    },
+    {
+     "t": "لە ڕۆژی کەفارەتدا کتێبی یوونسیان بە عیبری و یۆنانی دەخوێندەوە.",
+     "e": [
+      [
+       "ero",
+       "they read the Book of Jonah on the Day of Atonement in Hebrew and in Greek"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "نوێژنامەی «ماخزۆر ڕۆمانیا».",
+     "e": [
+      [
+       "wro",
+       "The siddur (prayer book) for the Romaniote rite was known as the Mahzor Romania"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ero": {
+     "title": "Romaniots — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/romaniots"
+    },
+    "wro": {
+     "title": "Romaniote Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Romaniote_Jews"
+    }
+   }
+  },
+  {
+   "id": "italkim",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "ئیتالکیم (جوولەکەی ئیتاڵیا)",
+    "orig": "איטלקים",
+    "en": "Italkim (Italian rite)",
+    "aka": [
+     "بنێی ڕۆما",
+     "Italian Jews",
+     "Lo'azi"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی ڕۆمای کۆنەوە لە ئیتاڵیا ژیاون.",
+    "e": [
+     [
+      "wit",
+      "an ancient community living in Italy since the Ancient Roman era"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیتاڵیا. لە ئۆرشەلیمیش لە ساڵی ١٩٥٢ەوە کەنیشتێکی ئیتاڵییان هەیە.",
+    "e": [
+     [
+      "wit",
+      "Jerusalem in 1952, and operates until today as the Italian Synagogue of Jerusalem"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "هەموو جوولەکەی ئیتاڵیا، بە سەفاردی و ئەشکەنازییشەوە، لە ساڵی ١٨٦١ەوە لە ٥٠ هەزار تێپەڕی نەکردووە.",
+    "e": [
+     [
+      "wit",
+      "has numbered no more than 50,000 since it was fully emancipated in 1861"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەگەڵ ئەواندا جوولەکەی سەفاردی و ئەشکەنازییش لە ئیتاڵیان. ئیتالکیم بە نوێژی تایبەتی خۆیان جیا دەکرێنەوە.",
+     "e": [
+      [
+       "wit",
+       "as distinct from those Jewish communities in Italy dating from medieval or modern times who use the Sephardic liturgy or the Nusach Ashkenaz"
+      ]
+     ]
+    },
+    {
+     "t": "زمانی کۆنیان چەند جۆرێکی ئیتاڵیی جوولەکە بوو.",
+     "e": [
+      [
+       "wit",
+       "They have traditionally spoken a variety of Judeo-Italian languages"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێبازی نوێژیان، ناسراو بە «ڕێبازی ڕۆما»، نە سەفاردییە و نە ئەشکەنازی.",
+     "e": [
+      [
+       "eit",
+       "arranged the liturgy according to the \"Roman\" or Italian rite"
+      ],
+      [
+       "wit",
+       "Their nusach (prayer rite) is distinct from the Nusach Edot HaMizrach and the Ashkenazi nusakhs"
+      ]
+     ]
+    },
+    {
+     "t": "ئەم ڕێبازە لە کۆتاییی سەدەکانی ناوەڕاستدا گەیشتە باکووری ناوەڕاستی ئیتاڵیا.",
+     "e": [
+      [
+       "eit",
+       "came to the communities of north central Italy in the late Middle Ages"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wit": {
+     "title": "Italian Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Italian_Jews"
+    },
+    "eit": {
+     "title": "Italy — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/italy"
+    }
+   }
+  },
+  {
+   "id": "mountain-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "persian-jews",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی شاخ",
+    "orig": "יהודי ההרים",
+    "en": "Mountain Jews",
+    "aka": [
+     "جوهوری",
+     "Juhuro",
+     "Dagchifut"
+    ]
+   },
+   "begin": {
+    "t": "نەوەی جوولەکەی ئێرانن کە لە قەوقاز نیشتەجێ بوون. دوای پەیماننامەی گولستان (١٨١٣)، کە ناوچەکەیانی خستە ژێر دەستی ڕووسیا، وەک کۆمەڵگایەکی جیا شێوەیان گرت.",
+    "e": [
+     [
+      "wmj",
+      "the descendants of Persian Jews from Iran"
+     ],
+     [
+      "wmj",
+      "as part of the Treaty of Gulistan of 1813"
+     ]
+    ]
+   },
+   "place": {
+    "t": "داغستان و ئازەربایجان و باکووری قەوقاز.",
+    "e": [
+     [
+      "wmj",
+      "the eastern and northern Caucasus, mainly Azerbaijan, and various republics in the Russian Federation"
+     ],
+     [
+      "emo",
+      "The great majority of Mountain Jews live in Daghestan"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئینسایکلۆپیدیای کولتوورە جیهانییەکان ژمارەیان بە نزیکەی ٥٠ هەزار کەس دادەنێت، بەڵام ژمارەکە هی دەوروبەری سەرژمێریی ساڵی ١٩٨٩ە.",
+    "e": [
+     [
+      "emo",
+      "Mountain Jews number about 50,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زمانیان جوهوری یان «تاتیی جوولەکە»یە، کە زمانێکی ئێرانییە.",
+     "e": [
+      [
+       "wmj",
+       "called Judeo-Tat, is an ancient Southwest Iranian language"
+      ]
+     ]
+    },
+    {
+     "t": "بەشێکیان لە سەردەمی سۆڤیەتدا بۆ شاردنەوەی ناسنامەکەیان خۆیان بە «تات» ناساند.",
+     "e": [
+      [
+       "emo",
+       "using the label \"Tat\" and presenting themselves as Tats"
+      ]
+     ]
+    },
+    {
+     "t": "بە گوێرەی ویکیپیدیا «دۆڵی جوولەکە» لە داغستان لەنێوان ١٦٣٠ و ١٨٠٠دا نیمچە-سەربەخۆ بوو.",
+     "e": [
+      [
+       "wmj",
+       "grew to be a semi-independent Jewish state"
+      ],
+      [
+       "wmj",
+       "Aba-Sava (1630–1800)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەممە و جەژنەکان بە خواردن و نەریتی خۆیان دەگێڕن. هەندێک خێزانی باوەڕدار مەزووزا (دەقێکی تەورات لەسەر چوارچێوەی دەرگا)یان پاراستووە و سوێند بە تەورات و تەلموود دەخۆن.",
+     "e": [
+      [
+       "emo",
+       "On the Sabbath, and particularly on holidays"
+      ],
+      [
+       "emo",
+       "Some believing families have preserved the Judaic talisman called mazuze"
+      ],
+      [
+       "emo",
+       "Oaths are rendered by the Torah and the Talmud"
+      ]
+     ]
+    },
+    {
+     "t": "بە گوێرەی ئینسایکلۆپیدیاکە لە کۆندا ڕابییەکانیان کاریگەرییان لەسەر خەزەر و گەلانی شاخەکانیش هەبوو.",
+     "e": [
+      [
+       "emo",
+       "their rabbis influenced the spiritual life of the pagan mountaineers and the Khazars"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmj": {
+     "title": "Mountain Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mountain_Jews"
+    },
+    "emo": {
+     "title": "Mountain Jews — Encyclopedia of World Cultures (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mountain-jews"
+    }
+   }
+  },
+  {
+   "id": "bukharan-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "persian-jews",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی بوخارا",
+    "orig": "יהודי בוכרה",
+    "en": "Bukharan Jews",
+    "aka": [
+     "ئیسرۆئیل",
+     "یەهودی",
+     "Bukharian Jews"
+    ]
+   },
+   "begin": {
+    "t": "یەکێکن لە کۆنترین کۆمەڵگا ئایینییەکانی ئاسیای ناوەڕاست. بنیامینی توتێلا لە سەدەی دوازدەیەمدا باسی کۆمەڵگای گەورەی سەمەرقەندی کردووە.",
+    "e": [
+     [
+      "wbu",
+      "one of the oldest ethnoreligious groups in Central Asia, comprising a branch of Persian-speaking Jewry"
+     ],
+     [
+      "ebu",
+      "Benjamin of Tudela estimated that at the end of the 12th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئوزبەکستان و تاجیکستان. ئێستا زۆربەیان لە ئیسرائیل و ویلایەتە یەکگرتووەکان دەژین.",
+    "e": [
+     [
+      "ebu",
+      "particularly in the area of the Uzbek and Tadzhik Republics"
+     ],
+     [
+      "wbu",
+      "most Bukharan Jews have emigrated to Israel, the United States"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕابی یۆسێف مامان لە ساڵی ١٧٩٣دا لە مەغریبەوە گەیشتە بوخارا و نوێژی سەفاردیی لە جێی نوێژی فارسی دانا. لەسەر ئەمە کۆمەڵگاکە بوو بە دوو لا.",
+    "e": [
+     [
+      "ebu",
+      "in 1793, R. Joseph Maman (Mamon) Maghribi, a native of Morocco, arrived in Bukhara"
+     ],
+     [
+      "ebu",
+      "He introduced the Sephardi prayer rite to replace the existing Persian rite"
+     ],
+     [
+      "wbu",
+      "split into two factions"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «ئیسرۆئیل» یان «یەهودی» ناو دەبەن. ناوی «بوخارایی» گەڕیدە ئەوروپییەکان بۆیان دانا.",
+     "e": [
+      [
+       "ebu",
+       "The members of the community call themselves \"Isro'il\" or \"Yahudi"
+      ],
+      [
+       "ebu",
+       "was coined by European travelers"
+      ]
+     ]
+    },
+    {
+     "t": "زمانیان تاجیکیی جوولەکەیە.",
+     "e": [
+      [
+       "ebu",
+       "They speak a distinct dialect of the Tajik language, the so-called Judeo-Tajik"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکەی ڕەببانین و ئێستا شوێن نەریتی سەفاردی دەکەون.",
+     "e": [
+      [
+       "wbu",
+       "Bukharan Jewry forcefully switched to Sephardi customs"
+      ]
+     ]
+    },
+    {
+     "t": "پێش هاتنی مامان شوێن نەریتی ئایینیی جوولەکەی ئێران دەکەوتن.",
+     "e": [
+      [
+       "wbu",
+       "the native Jews of Bukhara followed the Persian religious tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wbu": {
+     "title": "Bukharan Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bukharan_Jews"
+    },
+    "ebu": {
+     "title": "Bukhara — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bukhara"
+    }
+   }
+  },
+  {
+   "id": "bene-israel",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "بەنێ ئیسرائیل (هیندستان)",
+    "orig": "בני ישראל",
+    "en": "Bene Israel",
+    "aka": [
+     "شانیڤار تێلی",
+     "نەوەی ئیسرائیل"
+    ]
+   },
+   "begin": {
+    "t": "نەریتەکەیان دەڵێت نەوەی حەوت پیاو و حەوت ژنن کە لە تێکشکانی کەشتییەک لە نزیک نەڤگاون، لە باشووری بۆمبای، ڕزگاریان بوو.",
+    "e": [
+     [
+      "ebe",
+      "the descendants of the survivors (seven men and seven women) of a shipwreck off the Konkan coast at Navgaon, about 26 miles south of Bombay"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جوولەکەیەک بە ناوی داڤید ڕەهابی دۆزیینیەوە و فێری نەریتی جوولەکەی کردن. نەریت ساڵی ١٠٠٠ یان ١٤٠٠ دەڵێت، بەڵام هەندێک مێژوونووس لایان وایە سەدەی هەژدەیەم بووە.",
+    "e": [
+     [
+      "ebe",
+      "who about the year 1000 c.e. (or, some say around 1400 c.e.) discovered the Bene Israel"
+     ],
+     [
+      "wbe",
+      "some historians have dated his arrival to the 18th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوچەی کۆنکان و بۆمبای لە هیندستان. زۆربەیان کۆچیان کرد بۆ ئیسرائیل، ئەوروپا و ئەمریکا.",
+    "e": [
+     [
+      "wbe",
+      "in the Konkan region"
+     ],
+     [
+      "ebe",
+      "due to the emigration of its members to Israel, Europe, and the Americas"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ١٩٥١دا لە هیندستان ٢٠ هەزار بوون. لە سەرەتای سەدەی بیست و یەکەمدا نزیکەی ٤ هەزار مابوونەوە.",
+    "e": [
+     [
+      "wbe",
+      "from a peak of 20,000 in 1951"
+     ],
+     [
+      "ebe",
+      "In the early years of the 21st century there were approximately 4,000 Bene Israel left in India"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هاوسێکانیان پێیان دەگوتن «شانیڤار تێلی»، واتە ڕۆنگرانی شەممە، چونکە ڕۆژی شەممە کاریان نەدەکرد.",
+     "e": [
+      [
+       "ebe",
+       "(\"The Sabbath-observing oilmen\"), indicating both their occupation and their religious observance"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێش فێربوونی نەریتی ڕەببانی خەتەنە، شەممە، خواردنی حەڵاڵ و زۆربەی جەژن و ڕۆژووەکانیان پاراستبوو، هەروەها «شەمەع» (دەقی یەکتاپەرستیی جوولەکە)یان دەخوێند.",
+     "e": [
+      [
+       "ebe",
+       "observed circumcision, dietary laws, the Sabbath, and most fasts and festivals prescribed in the Torah, and recited the Shema"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێزێکی تایبەتیان بۆ ئیلیاس پێغەمبەر هەیە و لە بۆنەکاندا داوای بەرەکەتی لێ دەکەن.",
+     "e": [
+      [
+       "ebe",
+       "formed a special attachment to the Prophet Elijah"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێوڕەسمێکی تایبەتیان بە ناوی «مەلیدە» هەیە کە تێیدا سوپاسی خوا دەکەن.",
+     "e": [
+      [
+       "ebe",
+       "typically Bene Israel feature is their custom called Malida"
+      ],
+      [
+       "ebe",
+       "for the expression of gratitude to God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ebe": {
+     "title": "Bene Israel — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bene-israel"
+    },
+    "wbe": {
+     "title": "Bene Israel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bene_Israel"
+    }
+   }
+  },
+  {
+   "id": "cochin-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی کۆچین",
+    "orig": "יהודי קוצ׳ין",
+    "en": "Cochin Jews",
+    "aka": [
+     "جوولەکەی مالابار",
+     "پەرەدێسی",
+     "Malabar Jews"
+    ]
+   },
+   "begin": {
+    "t": "یەکێکن لە کۆنترین کۆمەڵگاکانی جوولەکە لە هیندستان. بەڵگە کۆنەکەیان دوو تابلۆی بڕۆنزییە کە پاشای مالابار مافی تایبەتی تێدا بە یۆسێف ڕەبان بەخشیوە.",
+    "e": [
+     [
+      "wcj",
+      "one of the oldest groups of Jews in India"
+     ],
+     [
+      "jcj",
+      "The earliest trace of the Cochin Jews is to be found in two bronze tablets"
+     ],
+     [
+      "jcj",
+      "contain a charter given by Cheramal Perumal, King of Malabar, to Isuppu Irabbân (Joseph Rabban)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کێرالا لە باشووری هیندستان. لە ناوەڕاستی ساڵانی ١٩٥٠دا زۆربەیان چوونە ئیسرائیل.",
+    "e": [
+     [
+      "wcj",
+      "now part of the present-day state of Kerala"
+     ],
+     [
+      "wcj",
+      "emigrated from Kerala to Israel in the mid-1950s"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ١٨٩١دا ١١٤٢ کەس بوون.",
+    "e": [
+     [
+      "jcj",
+      "The Jews in Cochin numbered 1,142 in 1891"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بەسەر دوو کۆمەڵدا دابەش بوون: جوولەکە کۆنەکانی مالابار و «پەرەدێسی» (بیانی) کە لە سەدەی شازدەیەمەوە لە ئیسپانیاوە هاتن.",
+    "e": [
+     [
+      "wcj",
+      "They became known as Paradesi Jews (or Foreign Jews)"
+     ],
+     [
+      "wcj",
+      "eventually made their way to Cochin in the 16th century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئینسایکلۆپیدیای جوولەکە دەڵێت بە گوێرەی ڕەنگی پێست بەسەر دوو چیندا دابەش کرابوون: «سپی» و «ڕەش».",
+     "e": [
+      [
+       "jcj",
+       "are divided into two classes: the Whites"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بنیامینی توتێلا دەڵێت تەوراتی مووسا و پێغەمبەران دەناسن و کەمێکیش تەلموود و هەلاخا (شەریعەتی جوولەکە). ژنانیان لە بۆنەکاندا گۆرانیی جوولەکە بە مالایالام دەڵێن.",
+     "e": [
+      [
+       "wcj",
+       "They know the law of Moses and the prophets, and to a small extent the Talmud and Halacha"
+      ],
+      [
+       "wcj",
+       "Women used to sing Jews songs in Judeo-Malayalam"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەشت کەنیشتەکەی ناوەڕاستی سەدەی بیستەم تەنیا کەنیشتی پەرەدێسی ئێستا کۆمەڵی نوێژی بەردەوامی هەیە.",
+     "e": [
+      [
+       "wcj",
+       "Among the eight synagogues that survived till the mid-20th century, only the Paradesi synagogue still has a regular congregation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wcj": {
+     "title": "Cochin Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cochin_Jews"
+    },
+    "jcj": {
+     "title": "Cochin — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/4435-cochin"
+    }
+   }
+  },
+  {
+   "id": "persian-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "mizrahi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی ئێران",
+    "orig": "יהודי פרס",
+    "en": "Persian (Iranian) Jews",
+    "aka": [
+     "جوولەکەی فارس",
+     "کەلیمی"
+    ]
+   },
+   "begin": {
+    "t": "یەکێکە لە کۆنترین کۆمەڵگاکانی جوولەکە. لانی کەم لە سەردەمی کۆرشەوە (سەدەی شەشەمی پێش زایین) لە ئێران بوون.",
+    "e": [
+     [
+      "wir",
+      "one of the oldest communities of the Jewish diaspora"
+     ],
+     [
+      "wir",
+      "since at least the time of Cyrus the Great (the 6th century BCE)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "تاران، شیراز، کرماشان و ئیسفەهان. ئێستا زۆربەیان لە دەرەوەی ئێرانن.",
+    "e": [
+     [
+      "wir",
+      "mostly concentrated in Tehran (60,000), Shiraz (18,000), Kermanshah (4,000), and Isfahan (3,000)"
+     ],
+     [
+      "wir",
+      "Over 95% have since migrate"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "پێش ١٩٤٨ بە ١٠٠ هەزار بۆ ١٢٠ هەزار دادەنران. سەرژمێریی ٢٠١٢ی ئێران ٨٧٥٦ کەسی تۆمار کرد.",
+    "e": [
+     [
+      "eir",
+      "Up to 1948 Jews were scattered in about 100 towns and villages, their number was then estimated at between 100,000 and 120,000"
+     ],
+     [
+      "wir",
+      "A 2012 census put the figure at about 8,756"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبەکانی ئەستێر، عەزرا، نەحەمیا و دانیال باسی ژیانی جوولەکە لە ئێران دەکەن.",
+     "e": [
+      [
+       "wir",
+       "The biblical books of Isaiah, Daniel, Ezra, Nehemiah, Chronicles, and Esther contain references to the life and experiences of Jews in Persia"
+      ]
+     ]
+    },
+    {
+     "t": "فارسیی جوولەکە بە پیتی عیبری دەنووسرا و ئەدەبێکی ئایینیی هەیە.",
+     "e": [
+      [
+       "wjp",
+       "both a group of Jewish dialects spoken by Jews and Judeo-Persian texts which is written in the Hebrew alphabet"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٣٩دا جوولەکەی مەشهەد ناچار کران ببن بە موسڵمان، بەڵام بە نهێنی لەسەر نەریتی ئایینەکەیان مانەوە.",
+     "e": [
+      [
+       "ecr",
+       "A group coerced to adopt Islam were the"
+      ],
+      [
+       "wir",
+       "In 1839, in an event known as Allahdad incident"
+      ],
+      [
+       "wir",
+       "continued to practice many Jewish traditions, i.e. as Crypto-Jews"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێبازی نوێژی تایبەتی خۆیان هەبوو کە لە بوخارایش بەکار دەهات تا سەفاردی جێی گرتەوە.",
+     "e": [
+      [
+       "ebu",
+       "He introduced the Sephardi prayer rite to replace the existing Persian rite"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wir": {
+     "title": "Iranian Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Iranian_Jews"
+    },
+    "eir": {
+     "title": "Iran — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/iran"
+    },
+    "wjp": {
+     "title": "Judeo-Persian — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Judeo-Persian"
+    },
+    "ecr": {
+     "title": "Crypto-Jews — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/crypto-jews"
+    },
+    "ebu": {
+     "title": "Bukhara — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bukhara"
+    }
+   }
+  },
+  {
+   "id": "iraqi-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "mizrahi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی عێراق (بابل)",
+    "orig": "בבלים",
+    "en": "Iraqi (Babylonian) Jews",
+    "aka": [
+     "باڤلیم",
+     "جوولەکەی بەغدا",
+     "Baghdadi Jews"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی بەدیلگرتنی ئاشووری (سەدەی هەشتەمی پێش زایین) و بابلی (دەوروبەری ٥٨٦ی پێش زایین) دەست پێ دەکات.",
+    "e": [
+     [
+      "wiq",
+      "from the time of the Assyrian captivity in the 8th century BCE and Babylonian captivity (c. 586 BCE)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای کۆچی گەورە نزیکەی ٦ هەزار کەس لە عێراق مانەوە.",
+    "e": [
+     [
+      "eiq",
+      "About 6,000 Jews remained in Iraq after the mass immigration"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەغدا، بەسرە و مووسڵ. ئێستا زۆربەیان لە ئیسرائیلن.",
+    "e": [
+     [
+      "wiq",
+      "up to 40% in Baghdad and 25% in Basra"
+     ],
+     [
+      "eiq",
+      "The largest was in Mosul"
+     ],
+     [
+      "wiq",
+      "nearly the entire Iraqi Jewish population was driven from Iraq to Israel"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بە پرۆسەی عەزرا و نەحەمیا نزیکەی ١٢٠ هەزار بۆ ١٣٠ هەزاریان گەیشتنە ئیسرائیل. لە ساڵی ٢٠١٤دا ٢٢٧ هەزار و ٩٠٠ کەسی بەڕەچەڵەک عێراقی لە ئیسرائیل تۆمار کران.",
+    "e": [
+     [
+      "wiq",
+      "Historians estimate that 120,000–130,000 Iraqi Jews"
+     ],
+     [
+      "wiq",
+      "were known as Operations Ezra and Nehemiah"
+     ],
+     [
+      "wiq",
+      "as of 2014, there were 227,900 Jews of Iraqi descent in Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەدەی سێیەم تا حەوتەمی زایینیدا بە نزیکەی یەک ملیۆن کەس گەورەترین کۆمەڵگای جوولەکەی دەرەوەی فەلەستین بوون.",
+     "e": [
+      [
+       "wiq",
+       "the Babylonian Jewish population of the third to seventh centuries at around one million, making it the largest Jewish diaspora community of that period"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٤١دا لە «فەرهود»، هێرشێکی کوشتن و تاڵان بۆ سەر جوولەکەی بەغدا، ٢٠٠ جوولەکە یان زیاتر کوژران.",
+     "e": [
+      [
+       "wiq",
+       "in which 200 Jews or more were murdered"
+      ],
+      [
+       "wiq",
+       "In 1941, the Farhud"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکەی ڕەببانین. گائۆنەکان (گەورە زانایان)ی سورا و پومبێدیتا ڕێبەرانی ئەکادیمیاکانیان بوون.",
+     "e": [
+      [
+       "eiq",
+       "The heads of these academies were known, from then on, as *geonim"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٤٠دا یەشیڤای «بێت زیلخا» لە بەغدا کرایەوە و ڕابیی بۆ کۆمەڵگاکە پەروەردە کرد.",
+     "e": [
+      [
+       "eiq",
+       "In 1840 a religious academy, \"Yeshivat Bet Zilkha,\" was founded"
+      ],
+      [
+       "eiq",
+       "This yeshivah educated rabbis"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "تەلموودی بابلی، کە لە ئەکادیمیا ئایینییەکانی سورا و پومبێدیتا لەم وڵاتەدا داڕێژرا.",
+     "e": [
+      [
+       "eiq",
+       "There, the Babylonian Talmud was composed and sealed"
+      ],
+      [
+       "eiq",
+       "through its famous academies (yeshivot) of *Sura and *Pumbedita"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wiq": {
+     "title": "Iraqi Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Iraqi_Jews"
+    },
+    "eiq": {
+     "title": "Iraq — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/iraq"
+    }
+   }
+  },
+  {
+   "id": "georgian-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "mizrahi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی گورجستان",
+    "orig": "יהודי גאורגיה",
+    "en": "Georgian Jews",
+    "aka": [
+     "گورجیم",
+     "Gruzim",
+     "Kartveli Ebraelebi"
+    ]
+   },
+   "begin": {
+    "t": "بە گوێرەی نەریت نزیکەی ٢٦٠٠ ساڵە لە گورجستانن، بەڵام سەرەتاکەیان جێی ناکۆکییە.",
+    "e": [
+     [
+      "wge",
+      "have an approximately 2,600-year history in Colchis, but their origin is debated"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گورجستان. ئێستا زۆربەیان لە ئیسرائیل و ئەمریکا و ڕووسیان.",
+    "e": [
+     [
+      "wge",
+      "has largely emigrated to Israel, the United States, the Russian Federation"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵانی ١٩٧٠دا نزیکەی ٦٠ هەزار کەس بوون.",
+    "e": [
+     [
+      "wge",
+      "numbered almost 60,000 as recently as the 1970s"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زمانیان گورجیی جوولەکەیە.",
+     "e": [
+      [
+       "wge",
+       "The traditional language of the Georgian Jews is Judaeo-Georgian"
+      ]
+     ]
+    },
+    {
+     "t": "لە جوولەکەی ئەشکەنازیی تفلیس جیا دەژیان، چونکە نەریت و زمانیان جیاواز بوو.",
+     "e": [
+      [
+       "wge",
+       "also from the Ashkenazi Jews in Tbilisi, who had different practices and language"
+      ]
+     ]
+    },
+    {
+     "t": "پێش ئەوەی ڕووسیا لە ساڵی ١٨٠١دا گورجستان بگرێت، لەو وڵاتە کەم تووشی دژایەتی بوون.",
+     "e": [
+      [
+       "wge",
+       "was marked by few traces of antisemitism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە سەدەی دوازدەیەمدا ئیبن داوود، زانایەکی جوولەکە، گورجستانی لەو وڵاتانە ژمارد کە جوولەکەکانیان ڕەببانین، نەک قەرائی.",
+     "e": [
+      [
+       "ege",
+       "mentioned Georgia among the countries where the Jews adhered to Rabbinical Judaism and not to Karaism"
+      ]
+     ]
+    },
+    {
+     "t": "هەر کۆمەڵێک «حاخام»ێکی هەبوو کە پێکەوە ڕابی، پێشنوێژ، سەربڕ، خەتەنەکەر و مامۆستا بوو.",
+     "e": [
+      [
+       "ege",
+       "authorized the religious life of the group combining functions of a rabbi"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wge": {
+     "title": "Georgian Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Georgian_Jews"
+    },
+    "ege": {
+     "title": "Georgia — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/georgia-0"
+    }
+   }
+  },
+  {
+   "id": "kaifeng-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "unknown",
+   "names": {
+    "ku": "جوولەکەی کایفێنگ (چین)",
+    "orig": "יהודי קאיפנג",
+    "en": "Kaifeng Jews",
+    "aka": [
+     "دەمارکێشەکان",
+     "Tiaojinjiao"
+    ]
+   },
+   "begin": {
+    "t": "بە بۆچوونی زۆربەی لێکۆڵەران لە سەردەمی بنەماڵەی سۆنگ (٩٦٠ ـ ١٢٧٩) گەیشتنە کایفێنگ. یەکەم کەنیشتیان لە ساڵی ١١٦٣دا بنیات نرا.",
+    "e": [
+     [
+      "wkf",
+      "sometime during the Song dynasty (960–1279)"
+     ],
+     [
+      "ekf",
+      "The first Kaifeng synagogue was constructed in 1163"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ناوەڕاستی سەدەی نۆزدەیەمدا تەنیا زانیارییەکی کەمیان لەسەر ئایینەکەیان مابوو و کەنیشتەکەیش وێران بووبوو.",
+    "e": [
+     [
+      "ekf",
+      "middle of the 19th century the Jews of Kaifeng preserved only a rudimentary knowledge of Judaism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "شاری کایفێنگ لە هێنانی چین.",
+    "e": [
+     [
+      "wkf",
+      "in Kaifeng, Henan province, China"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەوانەیە لە سەدەکانی سەرەتای نیشتەجێبوونیاندا نزیکەی ٢٥٠٠ کەس بووبن.",
+    "e": [
+     [
+      "wkf",
+      "they may have numbered around 2,500 people"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەوروپا لە ساڵی ١٦٠٥دا هەواڵی ئەوانی زانی، کاتێک ئای تیەن، جوولەکەیەکی کایفێنگ، سەردانی ماتێئۆ ڕیچی، بانگخوازی یەسووعیی ئیتاڵیی کرد.",
+     "e": [
+      [
+       "ekf",
+       "paid him in 1605"
+      ],
+      [
+       "ekf",
+       "the Italian Jesuit"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی بیست و یەکەمدا هەندێک لە نەوەکانیان هەوڵی زیندووکردنەوەی ئایینەکەیان دا. ١٩ گەنجیان گەیشتنە ئیسرائیل، بەڵام لە ساڵی ٢٠١٥ەوە کەوتنە ژێر فشاری حکوومەت.",
+     "e": [
+      [
+       "wkf",
+       "19 young Chinese descendants of Kaifeng Jews have made aliyah"
+      ],
+      [
+       "wkf",
+       "Since 2015, descendants of the Kaifeng Jews have come under government pressure and suspicion"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چینییەکان بە «ئەوانەی دەمار دەردەکێشن» ناویان دەبردن، چونکە بە گوێرەی کتێبی پەیدابوون (٣٢:٣٣) دەماری ڕانیان لە گۆشت دەردەکرد.",
+     "e": [
+      [
+       "jch",
+       "the sect which extracts the sinews, after Gen. xxxii. 33"
+      ],
+      [
+       "jch",
+       "the sinews were extracted from the animals slain for food"
+      ]
+     ]
+    },
+    {
+     "t": "لە نووسراوە بەردینەکانیاندا ئایینەکەیان بە پەرستنی ئاسمان (خوا)، ڕێزی دایک و باوک و ڕێزی باپیران کورت کردووەتەوە.",
+     "e": [
+      [
+       "jch",
+       "they are summed up in the worship of heaven [God], the honor of parents, and the veneration of ancestors"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "تەورات. لە کەنیشتەکەیاندا سێزدە تۆماری تەوراتیان هەبوو.",
+     "e": [
+      [
+       "jch",
+       "In the latter were placed the thirteen scrolls of the Law, each in a separate case and enclosed in silk curtains"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wkf": {
+     "title": "Kaifeng Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kaifeng_Jews"
+    },
+    "ekf": {
+     "title": "Kaifeng — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kaifeng"
+    },
+    "jch": {
+     "title": "China — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/4338-china"
+    }
+   }
+  },
+  {
+   "id": "maghrebi-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "sephardi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی باکووری ئەفریقا (مەغریبی گەورە)",
+    "orig": "יהודים מגרבים",
+    "en": "Maghrebi Jews",
+    "aka": [
+     "مەغرەبیم",
+     "جوولەکەی مەغریب"
+    ]
+   },
+   "begin": {
+    "t": "پێش هاتنی ئیسلام لە باکووری ئەفریقا هەبوون، لانی کەم لە سەردەمی ڕۆماوە.",
+    "e": [
+     [
+      "wmg",
+      "long before the Muslim conquest of the Maghreb"
+     ],
+     [
+      "wmg",
+      "with the oldest Jewish communities present during Roman times"
+     ],
+     [
+      "emr",
+      "The first arrival of Jews in Morocco goes back to antiquity"
+     ]
+    ]
+   },
+   "place": {
+    "t": "مەغریب، جەزائیر، تونس و لیبیا. ئێستا بە زۆری لە ئیسرائیل و فەرەنسان.",
+    "e": [
+     [
+      "wmg",
+      "which includes present-day Morocco, Algeria, Tunisia, and Libya"
+     ],
+     [
+      "wmg",
+      "with most moving to Israel, France, Canada, and Venezuela"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا نزیکەی ١ ملیۆن و ٨٠٠ هەزار کەسیان بۆ دادەنێت.",
+    "e": [
+     [
+      "wmg",
+      "approximately 1.8 million in France, Canada, Israel, Morocco, and Tunisia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای دەرکردنی ساڵی ١٤٩٢ لەگەڵ کۆچبەرانی ئیسپانیادا تێکەڵ بوون و زۆربەیان ناسنامەی سەفاردییان وەرگرت.",
+     "e": [
+      [
+       "wmg",
+       "after the expulsion of Jews from Spain in 1492"
+      ],
+      [
+       "wmg",
+       "they adopted the Sephardic Jewish identity"
+      ]
+     ]
+    },
+    {
+     "t": "بەشێکیان، جوولەکەی ئەمازیغ، بە زمانی ئەمازیغی قسەیان دەکرد.",
+     "e": [
+      [
+       "wbb",
+       "who historically spoke Berber languages"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکەی ڕەببانین و لە ڕووی نوێژەوە زۆربەیان سەفاردین.",
+     "e": [
+      [
+       "wmz",
+       "are Sephardim from the point of view of the religious rite"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmg": {
+     "title": "Maghrebi Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maghrebi_Jews"
+    },
+    "emr": {
+     "title": "Morocco — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/morocco"
+    },
+    "wbb": {
+     "title": "Berber Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Berber_Jews"
+    },
+    "wmz": {
+     "title": "Mizrahi Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mizrahi_Jews"
+    }
+   }
+  },
+  {
+   "id": "mustaarabi-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "mizrahi",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "موستەعرەبی (جوولەکەی عەرەبزمانی سووریا و میسر)",
+    "orig": "מוסתערבים",
+    "en": "Musta'arabi Jews",
+    "aka": [
+     "جوولەکەی عەرەبزمان",
+     "Syrian Jews",
+     "حەلەبی"
+    ]
+   },
+   "begin": {
+    "t": "جوولەکە عەرەبزمانەکانی ڕۆژهەڵاتی ناوەڕاستن، پێش هاتنی سەفاردییەکان لە ١٤٩٢دا.",
+    "e": [
+     [
+      "wmu",
+      "prior to the arrival and integration of the Sephardic Jews"
+     ],
+     [
+      "wmu",
+      "Following the expulsion of Jews from Spain in 1492"
+     ]
+    ]
+   },
+   "place": {
+    "t": "حەلەب، دیمەشق و شارەکانی تری ناوچەکە. کۆمەڵگایەکی بچووکیش لە قامیشلۆ هەبوو.",
+    "e": [
+     [
+      "wsy",
+      "There were large communities in Aleppo"
+     ],
+     [
+      "wsy",
+      "a smaller community in Qamishli on the Turkish border near Nusaybin"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سەفاردییە کۆچبەرەکان لە شارە گەورەکاندا کەنیشت و دادگای جیایان دانا.",
+    "e": [
+     [
+      "esy",
+      "the Spanish Jews established their own communities, with independent synagogues, cemeteries, and battei din"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تێکەڵبوونیان لەگەڵ سەفاردییەکان کێشەی زۆری نایەوە، چونکە زمان و نەریتیان جیاواز بوو.",
+     "e": [
+      [
+       "esy",
+       "raised considerable difficulties"
+      ],
+      [
+       "esy",
+       "the process of their assimilation with the native-born Arabized Jews"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە سەدەی شازدەیەم تا نۆزدەیەمدا زۆربەیان نوێژی سەفاردییان وەرگرت، بەڵام هەندێک نەریتی ناوچەیییان پاراست.",
+     "e": [
+      [
+       "wmu",
+       "over the course of the 16th to 19th centuries, subject to a few characteristic local customs retained in each country"
+      ]
+     ]
+    },
+    {
+     "t": "جوولەکەی سووریای ئەمڕۆ لە هەردوو ڕەچەڵەکی موستەعرەبی و سەفاردی پێک هاتوون.",
+     "e": [
+      [
+       "wsy",
+       "Syrian Jews derive their origin from two groups"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmu": {
+     "title": "Musta'arabi Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musta'arabi_Jews"
+    },
+    "wsy": {
+     "title": "Syrian Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syrian_Jews"
+    },
+    "esy": {
+     "title": "Syria — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/syria"
+    }
+   }
+  },
+  {
+   "id": "krymchaks",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "کریمچاک (جوولەکەی کریمیا)",
+    "orig": "קרימצ׳קים",
+    "en": "Krymchaks",
+    "aka": [
+     "سرێل بالالاری (نەوەی ئیسرائیل)",
+     "Krimchaks"
+    ]
+   },
+   "begin": {
+    "t": "جوولەکەی ڕەببانیی نیمچەدوورگەی کریمیان. لە سەدەی چواردەیەم تا شازدەیەمدا ناوەندیان شاری کەفە بوو.",
+    "e": [
+     [
+      "ekr",
+      "In the 14th–16th centuries the Rabbanite Jews had their main center in the town of Kaffa"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کریمیا.",
+    "e": [
+     [
+      "ekr",
+      "Prior to World War ii Krimchaks lived mainly in the Crimean peninsula"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "پێش هێرشی ئەڵمانیا لە ساڵی ١٩٤١دا نزیکەی ٩ هەزار بوون. نازییەکان نزیکەی ٧٥٪یان کوشتن.",
+    "e": [
+     [
+      "ekr",
+      "Prior to the German attack on the U.S.S.R. in 1941, the Krimchaks numbered about 9,000"
+     ],
+     [
+      "ekr",
+      "The Nazis destroyed about 75 percent of the community"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تاتارەکان بۆ جیاکردنەوەیان لە قەرائییەکان پێیان دەگوتن «جوولەکەی پرچی لاجانگ».",
+     "e": [
+      [
+       "ekr",
+       "(Jews with earlocks), while they called the Karaites"
+      ]
+     ]
+    },
+    {
+     "t": "زمانیان لە تاتاریی کریمیاوە نزیکە.",
+     "e": [
+      [
+       "ekr",
+       "The Krimchak language is akin to the Crimean-Tatar languages"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بە توندی پابەندی یەهوودییەتی تەلموودین، هەرچەندە جلوبەرگ و ژیانیان لە تاتار دەچوو.",
+     "e": [
+      [
+       "jkr",
+       "in religion they adhere strictly to the Jewish faith, even to Talmudic Judaism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ekr": {
+     "title": "Krimchaks — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/krimchaks"
+    },
+    "jkr": {
+     "title": "Krimchaks — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/9519-krimchaks"
+    }
+   }
+  },
+  {
+   "id": "crypto-jews",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "sephardi",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی نهێنی (ئەنوسیم)",
+    "orig": "אנוסים",
+    "en": "Crypto-Jews (Anusim)",
+    "aka": [
+     "کۆنڤێرسۆ",
+     "ماڕانۆ (ناوێکی سووکایەتیئامێز)",
+     "Conversos"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی حەوتەمی زایینیدا لەژێر دەسەڵاتی ڤیزیگۆتەکانی ئیسپانیا و لە سەدەی دوازدەیەمدا لەژێر دەسەڵاتی دەوڵەتی موەحیدیندا دەرکەوتن. گەورەترین کۆمەڵیان دوای ١٣٩١ و ١٤٩٢ لە ئیسپانیا و دوای ١٤٩٧ لە پورتوگال بوو.",
+    "e": [
+     [
+      "ecr",
+      "Groups of Crypto-Jews came into existence after the forced conversions under the *Visigoths in Spain (7th century)"
+     ],
+     [
+      "ecr",
+      "and the *Almohads in North Africa and Spain (12th century)"
+     ],
+     [
+      "ecr",
+      "in Spain after the persecutions of 1391 and the expulsion of 1492, as well as in Portugal after 1497"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیسپانیا، پورتوگال، ئیتاڵیای باشوور، مایۆرکا و مەشهەد لە ئێران.",
+    "e": [
+     [
+      "ecr",
+      "the neofiti in southern Italy"
+     ],
+     [
+      "ecr",
+      "In Majorca these Jewish converts were known as the"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەو کەسانەن کە بە زۆر ئایینیان پێ گۆڕدرا، بەڵام بە نهێنی لەسەر یەهوودییەت مانەوە.",
+     "e": [
+      [
+       "ecr",
+       "persons who while secretly remaining faithful to Judaism practiced another religion which they or their ancestors were forced to accept"
+      ]
+     ]
+    },
+    {
+     "t": "«ماڕانۆ» وشەیەکی سووکایەتییە بۆیان. «ئەنوسیم» (ناچارکراوان) ناوە عیبرییەکەیە.",
+     "e": [
+      [
+       "ema",
+       "term of opprobium used to denigrate the New Christians of Spain and Portugal"
+      ],
+      [
+       "ean",
+       "persons compelled by overwhelming pressure"
+      ]
+     ]
+    },
+    {
+     "t": "دادگای پشکنینی ئیسپانیا و پورتوگال بۆ چاودێریی ئەوان دامەزران.",
+     "e": [
+      [
+       "wcr",
+       "were established to monitor converted Jews and Muslims and their descendants"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەوڵیان دەدا لانی کەم بەشێک لە یاساکانی جوولەکە بە نهێنی بپارێزن.",
+     "e": [
+      [
+       "ean",
+       "attempting to observe at least vestiges of the *halakhah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ecr": {
+     "title": "Crypto-Jews — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/crypto-jews"
+    },
+    "ema": {
+     "title": "Marrano — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/marrano"
+    },
+    "ean": {
+     "title": "Anusim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/anusim"
+    },
+    "wcr": {
+     "title": "Crypto-Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crypto-Judaism"
+    }
+   }
+  },
+  {
+   "id": "black-hebrew-israelites",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "عیبرییە ئیسرائیلییە ڕەشپێستەکان",
+    "orig": "",
+    "en": "Black Hebrew Israelites",
+    "aka": [
+     "Hebrew Israelites",
+     "Black Israelites"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی نۆزدەیەمدا لە ویلایەتە یەکگرتووەکان دەستی پێ کرد.",
+    "e": [
+     [
+      "wbh",
+      "The Black Hebrew Israelite movement originated at the end of the 19th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فرانک چێری کڵێساکەی لە ساڵی ١٨٨٦ و ویلیام ساندەرز کراودی هی خۆی لە ساڵی ١٨٩٦دا دامەزراند.",
+    "e": [
+     [
+      "wbh",
+      "in 1886, and Crowdy founded the Church of God and Saints of Christ in 1896"
+     ],
+     [
+      "ebj",
+      "founded the Church of God and Saints of Christ in 1896 at Lawrence, Kansas"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "wbh",
+      "Black Hebrew groups were founded in the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ناوەڕاستی ساڵانی ١٩٨٠دا لەنێوان ٢٥ هەزار و ٤٠ هەزار کەس بوون.",
+    "e": [
+     [
+      "wbh",
+      "In the mid-1980s, the number of Black Hebrews in the United States was between 25,000 and 40,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرووپەکانیان زۆر جیاوازن: هەندێکیان لە یەهوودییەت نزیکن، هەندێکیان لە مەسیحییەت.",
+     "e": [
+      [
+       "wbh",
+       "a non-homogenous movement composed of numerous groups with varying beliefs and practices"
+      ]
+     ]
+    },
+    {
+     "t": "کۆمەڵگای جوولەکە بە جوولەکەیان نازانێت، چونکە مەرجەکانی ناویان تێدا نییە، وەک دایکی جوولەکە یان چوونی فەرمی بۆ ناو ئایینەکە. زۆریشیان خۆیان پێیان خۆشترە بە «ئیسرائیلییە عیبرییەکان» ناو ببرێن، نەک بە جوولەکە.",
+     "e": [
+      [
+       "wbh",
+       "a distinct group that is not affiliated with the mainstream Jewish community or normative Judaism"
+      ],
+      [
+       "wbh",
+       "Many choose to identify as Hebrew Israelites or Black Hebrews rather than as Jews"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێکخراوی ئەمریکیی «یەکێتیی دژی ناوزڕاندن» (ADL)، کە بەرەنگاری دژایەتیی جوولەکە دەبێتەوە، دەڵێت هەندێکیان، نەک هەموویان، بە ئاشکرا دژی جوولەکە و ڕەگەزپەرستن.",
+     "e": [
+      [
+       "wbh",
+       "\"Some, but not all, [Black Hebrew Israelites] are outspoken anti-Semites and racists"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ئەمریکییە ئەفریقییەکان نەوەی ئیسرائیلییە کۆنەکانن.",
+     "e": [
+      [
+       "wbh",
+       "claiming that African Americans are descendants of the ancient Israelites"
+      ]
+     ]
+    },
+    {
+     "t": "کڵێساکەی کراودی شەممەی جوولەکە و دە فەرمانەکە دەپارێزێت، لەگەڵ باوەڕ بە عیسا و ڕێوڕەسمی مەسیحی.",
+     "e": [
+      [
+       "ebj",
+       "The church observes the Jewish Sabbath and the use of corresponding Hebrew names"
+      ],
+      [
+       "ebj",
+       "a complicated mixture of Judaism, Christianity and black nationalism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wbh": {
+     "title": "Black Hebrew Israelites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Hebrew_Israelites"
+    },
+    "ebj": {
+     "title": "Black Judaism — Encyclopedia of American Religions (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/black-judaism"
+    }
+   }
+  },
+  {
+   "id": "african-hebrew-israelites",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": "black-hebrew-israelites",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "عیبرییە ئیسرائیلییە ئەفریقییەکانی ئۆرشەلیم",
+    "orig": "הקהילה העברית בדימונה",
+    "en": "African Hebrew Israelites of Jerusalem",
+    "aka": [
+     "عیبرییەکانی دیمۆنا",
+     "Black Hebrews of Dimona"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٦٧دا لە شیکاگۆ دەستی پێ کرد. دوای ماوەیەک لە لیبیریا یەکەم کۆمەڵیان لە ساڵی ١٩٦٩ گەیشتە ئیسرائیل.",
+    "e": [
+     [
+      "eaj",
+      "emerged in Chicago in 1967 around Ben Ammi Carter"
+     ],
+     [
+      "mah",
+      "arrived in Israel in 1969, after a brief sojourn in the wilderness of Liberia"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بێن کارتەر، ناسراو بە بێن عەممی. دەیگوت لە ساڵی ١٩٦٦دا لە بینینێکی ڕۆحیدا فەرمانی پێ کرا گەلەکەی بباتەوە بۆ خاکی پیرۆز.",
+    "e": [
+     [
+      "mah",
+      "who they believe received a vision in 1966"
+     ],
+     [
+      "wah",
+      "Ben Carter who later renamed himself to Ben Ammi Ben-Israel"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دیمۆنا لە باشووری ئیسرائیل.",
+    "e": [
+     [
+      "wah",
+      "now mainly based in Dimona"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا بۆ ساڵی ٢٠١٢ نزیکەی ٥ هەزار دەنووسێت. My Jewish Learning نزیکەی ٣ هەزار لە ئیسرائیل دەژمێرێت.",
+    "e": [
+     [
+      "wah",
+      "their total population stood at about 5,000 people"
+     ],
+     [
+      "wah",
+      "As of 2012"
+     ],
+     [
+      "mah",
+      "only approximately 3,000 saints (as they call themselves) reside in Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ٢٠٠٣دا مافی نیشتەجێبوونی هەمیشەییان وەرگرت و لە ساڵی ٢٠٠٩دا یەکەم ئەندامیان بوو بە هاونیشتمانی.",
+     "e": [
+      [
+       "mah",
+       "the community members received permanent residency in 2003"
+      ],
+      [
+       "mah",
+       "received Israeli citizenship in 2009"
+      ]
+     ]
+    },
+    {
+     "t": "حکوومەت و دامەزراوە ئایینییەکانی ئیسرائیل وەک جوولەکە دانیان پێدا نەنان.",
+     "e": [
+      [
+       "wah",
+       "recognized as non-Jews by the Israeli government and by Israeli religious authorities"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٨٧دا بێن عەممی هەموو ئەو قسانەی پێشووی ڕەت کردەوە کە دژی جوولەکە و زایۆنیزم کرابوون.",
+     "e": [
+      [
+       "wrs",
+       "1987 (April 30)"
+      ],
+      [
+       "wrs",
+       "renouncing all antisemitic, anti-Jewish and anti-Zionist claims previously made"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە نەوەی ئیسرائیلی کۆنن و کتێبی پیرۆزی عیبری لە خواوەیە.",
+     "e": [
+      [
+       "eaj",
+       "feel they are descendants of the ten lost tribes of Israel"
+      ],
+      [
+       "wah",
+       "asserted that the Jewish Bible was still divine"
+      ]
+     ]
+    },
+    {
+     "t": "شەممە و جەژنەکان دەپارێزن، تەنیا خواردنی ڕووەکی دەخۆن و کوڕەکانیان لە ڕۆژی هەشتەمدا خەتەنە دەکەن.",
+     "e": [
+      [
+       "eaj",
+       "they eat a vegan diet, wear natural fabrics, circumcise males eight days after birth"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێگا بە فرەژنی دەدەن، تا حەوت ژن.",
+     "e": [
+      [
+       "eaj",
+       "their practice of polygamy (a maximum of seven wives is allowed)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eaj": {
+     "title": "African American Judaism — Encyclopedia of American Religions (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/african-american-judaism"
+    },
+    "mah": {
+     "title": "African Hebrew Israelites — My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/african-hebrew-israelites/"
+    },
+    "wah": {
+     "title": "African Hebrew Israelites of Jerusalem — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/African_Hebrew_Israelites_of_Jerusalem"
+    },
+    "wrs": {
+     "title": "African Hebrew Israelites of Jerusalem — World Religions and Spirituality Project",
+     "url": "https://wrldrels.org/?p=21428"
+    }
+   }
+  },
+  {
+   "id": "messianic-judaism",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی مەسیانی (جوولەکەی باوەڕدار بە عیسا)",
+    "orig": "יהדות משיחית",
+    "en": "Messianic Judaism",
+    "aka": [
+     "جوولەکەی مەسیانی",
+     "Messianic Jews"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٩٦٠ و ١٩٧٠دا لە ویلایەتە یەکگرتووەکان لە بزووتنەوەی «مەسیحییە عیبرییەکان»ەوە هات. ڕیشەکەی دەگەڕێتەوە بۆ کاری مژدەدەرانی مەسیحی لەناو جوولەکەدا لە سەدەی نۆزدەیەم و بیستەمدا.",
+    "e": [
+     [
+      "wme",
+      "It emerged in the United States between the 1960s and 1970s from the earlier Hebrew Christian movement"
+     ],
+     [
+      "mme",
+      "traced back to the Hebrew Christian missions to the Jews in the 19th and early 20th centuries"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. کۆمەڵەی جوولەکەی مەسیانیی ئەمریکا (MJAA) لە ساڵی ١٩١٥دا دامەزرا. ڕێکخراوی «جوولەکە بۆ عیسا» (Jews for Jesus)یش لە ساڵی ١٩٧٣دا مۆیشێ ڕۆزێن دایمەزراند.",
+    "e": [
+     [
+      "mja",
+      "Founded in 1915, the Messianic Jewish Alliance of America"
+     ],
+     [
+      "wme",
+      "Jews for Jesus founded in 1973 by Martin \"Moishe\" Rosen"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان و ئیسرائیل.",
+    "e": [
+     [
+      "wme",
+      "150 Messianic houses of worship in the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠١٢دا لە ویلایەتە یەکگرتووەکان بە ١٧٥ هەزار بۆ ٢٥٠ هەزار کەس خەمڵێنران. لە ساڵی ٢٠٢٥دا لە ئیسرائیل نزیکەی ٣٠ هەزار بوون.",
+    "e": [
+     [
+      "wme",
+      "As of 2012"
+     ],
+     [
+      "wme",
+      "were between 175,000 and 250,000 members in the United States"
+     ],
+     [
+      "wme",
+      "As of 2025, Messianic populations include roughly 30,000 members in Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە جوولەکە و بە بەشێک لە یەهوودییەت دەناسێنن. هەموو ڕەوتە سەرەکییەکانی جوولەکە (ئۆرتۆدۆکس، کۆنسێرڤاتیڤ، ڕیفۆرم و ڕیکۆنستراکشنیست) ئەمە ڕەت دەکەنەوە و بە مەسیحییان دەزانن.",
+     "e": [
+      [
+       "mme",
+       "all of the major denominations of Judaism (Orthodox, Conservative, Reform, and Reconstructionist) have rejected Messianic Judaism as a form of Judaism"
+      ],
+      [
+       "wme",
+       "generally considered to be a form of Christianity, including by all mainstream Jewish religious movements"
+      ]
+     ]
+    },
+    {
+     "t": "دادگای باڵای ئیسرائیل بۆ یاسای گەڕانەوە بە لقێکی مەسیحیی دانان.",
+     "e": [
+      [
+       "wme",
+       "The Supreme Court of Israel declared Messianic Judaism a Christian sect for purposes of the Law of Return"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە یەشوع (عیسا) مەسیحە و کوڕی خوایە لە سێیەتیدا.",
+     "e": [
+      [
+       "wme",
+       "believe that Jesus was the Messiah and a divine being in the form of God the Son (a member of the Trinity)"
+      ]
+     ]
+    },
+    {
+     "t": "ڕزگاری بە باوەڕ بە عیسا دەبێت و پەیمانی نوێیش کتێبێکی پیرۆزە.",
+     "e": [
+      [
+       "wme",
+       "the concept of salvation by believing in Jesus"
+      ],
+      [
+       "wme",
+       "the spiritual authority of the Bible (including the Hebrew Bible and New Testament)"
+      ]
+     ]
+    },
+    {
+     "t": "لایان وایە جوولەکەی باوەڕدار بە عیسا دەبێت شەممە، جەژنەکان و خەتەنە هەر بپارێزێت.",
+     "e": [
+      [
+       "mme",
+       "such as observing Shabbat, holidays, and circumcision must be obeyed today"
+      ],
+      [
+       "umj",
+       "a movement of Jewish congregations and groups committed to Yeshua the Messiah"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "تەنەخ و پەیمانی نوێ.",
+     "e": [
+      [
+       "wme",
+       "in the spiritual authority of the Bible (including the Hebrew Bible and New Testament)"
+      ],
+      [
+       "mme",
+       "Messianic Jews include the New Testament in their canon"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wme": {
+     "title": "Messianic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Messianic_Judaism"
+    },
+    "mme": {
+     "title": "Who Are Messianic “Jews”? — My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/messianic-judaism/"
+    },
+    "mja": {
+     "title": "Messianic Jewish Alliance of America (ماڵپەڕی فەرمی)",
+     "url": "https://www.mjaa.org/"
+    },
+    "umj": {
+     "title": "Defining Messianic Judaism — UMJC (ماڵپەڕی فەرمی)",
+     "url": "https://www.umjc.org/defining-messianic-judaism"
+    }
+   }
+  },
+  {
+   "id": "subbotniks",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "living",
+   "names": {
+    "ku": "سوبۆتنیک (شەممەپارێزانی ڕووسیا)",
+    "orig": "סובוטניקים",
+    "en": "Subbotniks",
+    "aka": [
+     "گێری",
+     "Subbotniki"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی هەژدەیەمدا، لە سەردەمی کاتەرینای دووەمدا، لەناو مەسیحییەکانی ڕووسیادا دەرکەوتن.",
+    "e": [
+     [
+      "jsb",
+      "They first appeared in the reign of Catherine II., toward the end of the eighteenth century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕووسیا. لە ساڵی ١٨٢٦دا حکوومەت بۆ قەوقاز و سیبیریای دوورخستنەوە.",
+    "e": [
+     [
+      "wsb",
+      "In 1826, the government decided to deport those who lived openly as Subbotniks"
+     ],
+     [
+      "wsb",
+      "and to the Siberian governments of Irkutsk"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سەرژمێریی ئایینیی ١٩١٢ی ڕووسیا ٨٤١٢ سوبۆتنیک، ١٢ هەزار و ٣٠٥ «تەلموودی» و ٤٠٩٢ «قەرائیی ڕووسی» ژمارد.",
+    "e": [
+     [
+      "wsb",
+      "A 1912 religious census in Russia recorded 12,305 \"Judaizing Talmudists\", and 4,092 \"Russian Karaites\", and 8,412 Subbotniks"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سێ لقن: ئەوانەی چوونە ناو یەهوودییەتی ڕەببانی، ئەوانەی قەرائین و ئەوانەی ئینجیلیش پەسەند دەکەن (مۆلۆکانی شەممەپارێز).",
+    "e": [
+     [
+      "wsb",
+      "Judaizing Talmudists: Subbotnik converts to Rabbinic Judaism"
+     ],
+     [
+      "wsb",
+      "considering themselves as adherents of Karaite Judaism"
+     ],
+     [
+      "wsb",
+      "they recognize the Gospel, but also practice some of the rules and precepts of the Old Testament"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لای جوولەکە خۆیان بە «جوولەکە» ناو دەبرد. حکوومەتی ڕووسیا هەوڵی دەدا لە شوێنکەوتووانی هەردوو ئایینەکە دایانببڕێت.",
+     "e": [
+      [
+       "jsb",
+       "they even style themselves \"Jews"
+      ],
+      [
+       "jsb",
+       "carefully isolates the Subbotniki from the followers of either religion"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵانی ١٨٨٠دا هەندێکیان کۆچیان کرد بۆ فەلەستین و لەگەڵ جوولەکە تێکەڵ بوون.",
+     "e": [
+      [
+       "wsb",
+       "in the 1880s, as part of the Zionist First Aliyah in order to escape oppression in the Russian Empire and later mostly intermarried with Jews"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆربەیان باوەڕیان بە یەک خوا هەیە و سێیەتی ڕەت دەکەنەوە، تەنیا پەیمانی کۆن دەناسن، خەتەنە دەکەن و شەممە دەپارێزن.",
+     "e": [
+      [
+       "jsb",
+       "practise the rite of circumcision, believe in one God, do not believe in the Trinity, accept only the Old Testament portion of the Bible"
+      ]
+     ]
+    },
+    {
+     "t": "بیروباوەڕیان یەک نییە: هەندێکیان عیسا بە پیاوچاک و پێغەمبەر دەزانن، نەک کوڕی خوا.",
+     "e": [
+      [
+       "jsb",
+       "regard him as a saint and prophet and not as the son of God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "jsb": {
+     "title": "Subbotniki — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/14094-subbotniki"
+    },
+    "wsb": {
+     "title": "Subbotniks — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Subbotniks"
+    }
+   }
+  },
+  {
+   "id": "noahides",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": "orthodox-judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "نۆحییەکان (بنێی نۆح)",
+    "orig": "בני נח",
+    "en": "Noahides",
+    "aka": [
+     "بنێی نۆح",
+     "Bnei Noach"
+    ]
+   },
+   "begin": {
+    "t": "بیرۆکەکەی کۆنە و لە تەلموود (سەنهێدرین ٥٦)دا هاتووە. بزووتنەوەی ئەمڕۆ لە ساڵانی ١٩٩٠دا دامەزرا.",
+    "e": [
+     [
+      "eno2",
+      "Sanh. 56a"
+     ],
+     [
+      "wno",
+      "The modern Noahide movement was founded in the 1990s by Orthodox Jewish rabbis from Israel"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابییە ئۆرتۆدۆکسەکانی ئیسرائیل، بەتایبەتی ئەوانەی سەر بە خەبەد و زایۆنیزمی ئایینی.",
+    "e": [
+     [
+      "wno",
+      "mainly tied to Chabad-Lubavitch and religious Zionist organizations"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان، بەریتانیا، ئەمریکای لاتین، نەیجیریا، فلیپین و ڕووسیا.",
+    "e": [
+     [
+      "wno",
+      "primarily in the United States, United Kingdom, Latin America, Nigeria, the Philippines, and Russia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سەرچاوەیەکی خۆیان لە ساڵی ٢٠١٨دا زیاتر لە ٢٠ هەزار کەسی دەژمارد.",
+    "e": [
+     [
+      "wno",
+      "According to a Noahide source in 2018"
+     ],
+     [
+      "wno",
+      "there are over 20,000 official Noahides around the world"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بۆ ناجوولەکەیە. ئەندامەکانی خۆیان بە جوولەکە نازانن و لێیان داوا ناکرێت ببن بە جوولەکە.",
+     "e": [
+      [
+       "wno",
+       "a monotheistic Jewish religious movement aimed at non-Jews"
+      ],
+      [
+       "wno",
+       "are not obligated to convert to Judaism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "حەوت یاسای نۆح دەپارێزن: قەدەغەکردنی بتپەرستی، جنێودان بە خوا، کوشتن، زینا، دزی و خواردنی گۆشتی ئاژەڵێک کە هێشتا زیندووە، هەروەها دانانی دادگا.",
+     "e": [
+      [
+       "eno2",
+       "the prohibitions of idolatry, blasphemy, bloodshed, sexual sins, theft, and eating from a living animal, as well as the injunction to establish a legal system"
+      ]
+     ]
+    },
+    {
+     "t": "مووسای کوڕی مەیموون دەڵێت ناجوولەکەیەک کە ئەم یاسایانە بپارێزێت بەشی لە جیهانی داهاتوودا هەیە، بەبێ ئەوەی ببێت بە جوولەکە.",
+     "e": [
+      [
+       "eno2",
+       "who has a share in the world to come even without becoming a Jew"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eno2": {
+     "title": "Noachide Laws — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/noachide-laws"
+    },
+    "wno": {
+     "title": "Noahidism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Noahidism"
+    }
+   }
+  },
+  {
+   "id": "lemba",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "لێمبا",
+    "orig": "",
+    "en": "Lemba",
+    "aka": [
+     "سێنا",
+     "مڤێنیێ",
+     "Remba"
+    ]
+   },
+   "begin": {
+    "t": "بە گوێرەی نەریتی خۆیان لە شوێنێک بە ناوی «سێنا»وە هاتوون. وا دیارە لە کۆتاییی سەدەی شازدەیەمدا ناسنامە و سیستەمێکی ئایینیی سەربەخۆیان بۆ دروست بوو.",
+    "e": [
+     [
+      "ele",
+      "claim to come from a place in the north called Sena"
+     ],
+     [
+      "ele",
+      "Apparently at the end of the 16th century the Lemba"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەفریقای باشوور، زیمبابوێ، مالاوی و مۆزەمبیق.",
+    "e": [
+     [
+      "wle",
+      "currently residing in South Africa, Malawi, Mozambique and Zimbabwe"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆریان ئێستا ئەندامی کڵێسا مەسیحییەکانن و هەندێکیشیان لە زیمبابوێ موسڵمانن. زۆربەی ئەوانەی خۆیان بە جوولەکە دەزانن ناکۆکی لەوەدا نابینن کە بچنە کڵێسا.",
+     "e": [
+      [
+       "ele",
+       "Many of them belong to various Christian churches"
+      ],
+      [
+       "ele",
+       "find no contradiction in regularly attending a Christian church"
+      ]
+     ]
+    },
+    {
+     "t": "توێژینەوەی بۆماوەیی دەڵێت ڕەچەڵەکی باوکانی زۆربەیان دەگەڕێتەوە بۆ ڕۆژاوای ئاسیا، بەڵام ڕەچەڵەکی دایکانیان تەنیا ئەفریقییە.",
+     "e": [
+      [
+       "wle",
+       "established a paternal West Asian origin for the majority of the Lemba population"
+      ],
+      [
+       "wle",
+       "the matrilineal origins are exclusively from Sub Saharan Africa"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "گۆشتی بەرازیان لا حەرام بوو و تەنیا گۆشتێکیان دەخوارد کە لێمبایەک بە ڕێوڕەسم سەری بڕیبێت.",
+     "e": [
+      [
+       "ele",
+       "The eating of pork was punished by death"
+      ],
+      [
+       "ele",
+       "They would only eat meat that had been ritually slaughtered by a Lemba"
+      ]
+     ]
+    },
+    {
+     "t": "یاسای توندی پاکییان هەبوو و لەگەڵ هۆزەکانی تر ژن و ژنخوازییان نەدەکرد.",
+     "e": [
+      [
+       "ele",
+       "Throughout this period they did not intermarry"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێوڕەسمەکانیان لەگەڵ یەهوودییەتی باو هاوبەشیی کەمە.",
+     "e": [
+      [
+       "ele",
+       "do not have much in common with Judaism as it is practiced elsewhere"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ele": {
+     "title": "Lemba — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/lemba"
+    },
+    "wle": {
+     "title": "Lemba people — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lemba_people"
+    }
+   }
+  },
+  {
+   "id": "bnei-menashe",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "بنێی مەناشێ (نەوەی مەناشێ)",
+    "orig": "בני מנשה",
+    "en": "Bnei Menashe",
+    "aka": [
+     "شینلونگ",
+     "Shinlung"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٥١دا سەرۆکهۆزێک باسی خەونێکی کرد کە تێیدا نیشتمانی کۆنی گەلەکەی ئیسرائیل بوو. لەوەوە هەندێک لە هۆزەکە خۆیان بە جوولەکە زانی.",
+    "e": [
+     [
+      "wbm",
+      "The movement began in 1951, when a tribal leader reported having a dream that his people's ancient homeland was Israel"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی ئێلیاهو ئەڤیخایل ناوی «بنێی مەناشێ»ی لێ نان.",
+    "e": [
+     [
+      "wbm",
+      "the Israeli rabbi Eliyahu Avichail, of the group Amishav, named these people"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سنووری هیندستان و میانمار لە ویلایەتەکانی مانیپور و میزۆرام. بەشێکیان لە ئیسرائیلن.",
+    "e": [
+     [
+      "wbm",
+      "from the border of India, Bangladesh and Myanmar"
+     ],
+     [
+      "wbm",
+      "5,000 Bnei Menashe have immigrated to Israel"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٠ هەزار ئەندامن. تا کۆتاییی ٢٠٢٣ نزیکەی ٥ هەزاریان گەیشتبوونە ئیسرائیل. لە مانگی ١١ـی ٢٠٢٥دا حکوومەتی ئیسرائیل بڕیاری دا تا ساڵی ٢٠٣٠ پێنج هەزار و ٨٠٠ کەسی تریش بهێنێت.",
+    "e": [
+     [
+      "wbm",
+      "The community has around 10,000 members"
+     ],
+     [
+      "wbm",
+      "As of 13 December 2023, 5,000 Bnei Menashe have immigrated to Israel"
+     ],
+     [
+      "wbm",
+      "In November 2025, the Israeli government announced the approval of bringing 5,800"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ٢٠٠٥دا شلۆمۆ ئەمار، سەرۆکڕابیی سەفاردیی ئیسرائیل، وەک یەکێک لە هۆزە ونبووەکان دانی پێدا نان.",
+     "e": [
+      [
+       "wbm",
+       "Israel did not formally support immigration of the Bnei Menashe until 2005"
+      ],
+      [
+       "wbm",
+       "when Shlomo Amar, then Sephardi Chief Rabbi of Israel, recognized the Bnei Menashe as a lost tribe"
+      ]
+     ]
+    },
+    {
+     "t": "پشکنینی بۆماوەیی (DNA) لە ٢٠٠٣ ـ ٢٠٠٤دا بەڵگەیەکی یەکلاکەرەوەی نەدۆزییەوە کە ڕەچەڵەکیان لە ڕۆژهەڵاتی ناوەڕاستەوە بێت.",
+     "e": [
+      [
+       "wbm",
+       "In 2003–2004, DNA testing of several hundred male community members did not yield conclusive evidence of Middle Eastern ancestry"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە نەوەی هۆزی مەناشێن، یەکێک لە دە هۆزە ونبووەکە.",
+     "e": [
+      [
+       "wbm",
+       "who claim descent from one of the Ten Lost Tribes"
+      ]
+     ]
+    },
+    {
+     "t": "ئەوانەی دەچنە ئیسرائیل لەژێر چاودێریی سەرۆکڕابییەتیدا پرۆسەی فەرمیی چوونە ناو یەهوودییەت تەواو دەکەن.",
+     "e": [
+      [
+       "ybm",
+       "the Chief Rabbinate will travel to India within a week to assess eligibility"
+      ],
+      [
+       "ybm",
+       "a 2007 government decision regulating entry for groups seeking conversion"
+      ],
+      [
+       "jbm",
+       "allows groups to enter Israel for the purpose of conversion and naturalization"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wbm": {
+     "title": "Bnei Menashe — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bnei_Menashe"
+    },
+    "ybm": {
+     "title": "Israel approves plan to bring all remaining Bnei Menashe by 2030 — Ynet",
+     "url": "https://www.ynetnews.com/jewish-world/article/s16gmkeb11l"
+    },
+    "jbm": {
+     "title": "Israel approves immigration of 5,800 Bnei Menashe by 2030 — JNS",
+     "url": "https://www.jns.org/israel-news/israel-approves-immigration-of-5800-bnei-menashe-by-2030"
+    }
+   }
+  },
+  {
+   "id": "transylvania-sabbatarians",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "شەممەپارێزانی ترانسیلڤانیا",
+    "orig": "שומרי שבת",
+    "en": "Szekler Sabbatarians",
+    "aka": [
+     "شۆمرێی شەبات",
+     "Somrei Sabat",
+     "Szombatosok"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٨٨دا لەناو یونیتارییەکانی ترانسیلڤانیادا دامەزرا.",
+    "e": [
+     [
+      "wss",
+      "who founded the Sabbatarians in 1588"
+     ],
+     [
+      "ess2",
+      "Founded in the 1580s in central Transylvania"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەندراش ئێئۆسی. دواتر سیمۆن پێچی (١٥٧٥ ـ ١٦٤٢)، کوڕە هەڵگیراوەکەی، ڕێکی خست.",
+    "e": [
+     [
+      "ess2",
+      "the Transylvanian nobleman András Eössi"
+     ],
+     [
+      "ess2",
+      "(c. 1575–1642), the adopted son of Eössi"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ساڵی ١٦٣٥دا یاسا ناچاری کردن بگەڕێنەوە سەر مەسیحییەت. دانیشتووانی گوندی بێزیدول نۆو لە ١٨٦٨ ـ ١٨٦٩دا بوون بە جوولەکە.",
+    "e": [
+     [
+      "wss",
+      "the Diet set the explicit deadline of Christmas Day 1635"
+     ],
+     [
+      "ess2",
+      "converted to Judaism in 1868–69, and their descendants were completely absorbed in Judaism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ترانسیلڤانیا.",
+    "e": [
+     [
+      "ess2",
+      "Christian sect in *Transylvania"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ١٦٣٥دا ٢٠ هەزار کەس بوون. لە ساڵی ١٩٧١دا هێشتا ژمارەیەکی کەمیان مابوو.",
+    "e": [
+     [
+      "wss",
+      "When the great persecution began in 1635 they numbered 20,000 members"
+     ],
+     [
+      "ess2",
+      "in 1971 still had a small number of followers in Transylvania"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێچی و قوتابییەکانی زۆر نوێژی سەفاردییان بۆ هەنگاری وەرگێڕا.",
+     "e": [
+      [
+       "ess2",
+       "translated into Hungarian many Hebrew prayers of the Sephardi rite"
+      ]
+     ]
+    },
+    {
+     "t": "دوای سەرکوتکردن نزیکەی ٢٣٠ ساڵ بە نهێنی ئایینەکەیان پاراست.",
+     "e": [
+      [
+       "wss",
+       "had to practice their religion in secret for the next 230 years"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە سەرەتادا عیسایان بە مەسیح دەزانی، بەڵام وەک مرۆڤ نەک خوا.",
+     "e": [
+      [
+       "wss",
+       "Initially they believed Jesus to be the messiah, but a human rather than divine messiah"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر تەنیا پەیمانی کۆنیان دەخوێندەوە، شەممە و جەژنەکانی تەوراتیان دەگێڕا و یاسای خواردنیان دەپاراست.",
+     "e": [
+      [
+       "wss",
+       "to read only the Old Testament and to celebrate Torah's feasts, follow dietary laws, and a strict observance of seventh-day Sabbath"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wss": {
+     "title": "Szekler Sabbatarians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Szekler_Sabbatarians"
+    },
+    "ess2": {
+     "title": "Somrei Sabat — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/somrei-sabat"
+    }
+   }
+  },
+  {
+   "id": "abayudaya",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "ئەبایودایا (ئوگاندا)",
+    "orig": "",
+    "en": "Abayudaya",
+    "aka": [
+     "گەلی یەهوودا",
+     "People of Judah"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩١٩دا سێمێی کاکونگولو ڕایگەیاند کە جوولەکەیە و خەتەنە کرا.",
+    "e": [
+     [
+      "vug",
+      "If this was the case then from this day I am a Jew"
+     ],
+     [
+      "vug",
+      "This was in 1919. Kakungulu was circumcised"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سێمێی کاکونگولو، سەرکردەیەکی سەربازیی ئوگاندا، کە پێشتر پرۆتستانت بوو.",
+    "e": [
+     [
+      "wab2",
+      "The group owes its origin to Muganda military leader Semei Kakungulu"
+     ],
+     [
+      "vug",
+      "Kakungulu adopted Protestantism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژهەڵاتی ئوگاندا، نزیک شاری مبالێ.",
+    "e": [
+     [
+      "wab2",
+      "a Jewish community in eastern Uganda, near the town of Mbale"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەنێوان ٢ هەزار و ٣ هەزار کەسن.",
+    "e": [
+     [
+      "wab2",
+      "is estimated to number between 2,000 and 3,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان سەر بە ڕیفۆرم و کۆنسێرڤاتیڤن. لە مانگی ٦ـی ٢٠١٦دا کۆمەڵێکیان بە شێوەی ئۆرتۆدۆکس بوون بە جوولەکە.",
+     "e": [
+      [
+       "wab2",
+       "affiliated with the Reform and Conservative movements of Judaism"
+      ],
+      [
+       "wab2",
+       "In June 2016, Rabbi Shlomo Riskin led a Beit Din that performed an Orthodox conversion"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کاکونگولو داوای پابەندبوونی بە هەموو فەرمانەکانی مووسا دەکرد، بە خەتەنەیشەوە.",
+     "e": [
+      [
+       "vug",
+       "he demanded the observance of all Moses Commandments, including the law of circumcision"
+      ]
+     ]
+    },
+    {
+     "t": "شەممە و خواردنی کۆشەر (حەڵاڵی جوولەکە) دەپارێزن.",
+     "e": [
+      [
+       "wab2",
+       "keeping kashrut and observing Shabbat"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "vug": {
+     "title": "Uganda Virtual Jewish History Tour — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/uganda-virtual-jewish-history-tour"
+    },
+    "wab2": {
+     "title": "Abayudaya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abayudaya"
+    }
+   }
+  },
+  {
+   "id": "igbo-jews",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "جوولەکەی ئیگبۆ (نەیجیریا)",
+    "orig": "",
+    "en": "Igbo Jews",
+    "aka": [
+     "بنێی ئیسرائیلی ئیبۆ",
+     "Ibo Bnei-Yisrael"
+    ]
+   },
+   "begin": {
+    "t": "خۆناساندنیان بە جوولەکە لە کاتی جەنگی بیافرا (١٩٦٧ ـ ١٩٧٠) و دوای ئەودا بەهێز بوو.",
+    "e": [
+     [
+      "wig",
+      "concretized during and after the Biafran War (1967–1970)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "نەیجیریا.",
+    "e": [
+     [
+      "wig",
+      "members of the Igbo people of Nigeria who practice Judaism"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەکان زۆر جیاوازن: ٣٠ هەزار لە ساڵی ٢٠٠٨دا، ١٢ هەزار بۆ ١٥ هەزار لە ساڵی ٢٠٢١دا، یان تەنیا ٢ هەزار بۆ ٥ هەزار. سەرژمێرییەکی فەرمی نییە.",
+    "e": [
+     [
+      "wig",
+      "No formal census has been taken"
+     ],
+     [
+      "wig",
+      "An estimated 30,000 Igbo Jews, having at least 26 synagogues of various sizes, were said to exist in 2008"
+     ],
+     [
+      "wig",
+      "In 2021 there were said to be approximately 12,000-15,000"
+     ],
+     [
+      "wig",
+      "at least 2,000-3,000 Igbo practicing Judaism, and at most 5,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مێژوونووسی ئیگبۆ پۆڵ ئۆبی-ئانی دەڵێت بەڵگەی مێژووییی کەم هەیە بۆ پەیوەندی لەگەڵ ئیسرائیلی کۆن.",
+     "e": [
+      [
+       "vng",
+       "established historical evidence"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانەوێت ئیسرائیل وەک جوولەکە دانیان پێدا بنێت، بۆ ئەوەی یاسای گەڕانەوە بیانگرێتەوە.",
+     "e": [
+      [
+       "vng",
+       "so that they may be recognized as Jews by Israel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە نەوەی هۆزی گادن، یەکێک لە هۆزە ونبووەکانی ئیسرائیل.",
+     "e": [
+      [
+       "wig",
+       "they have ties to one of the lost tribes of Israel, the tribe of Gad"
+      ]
+     ]
+    },
+    {
+     "t": "کوڕ لە ڕۆژی هەشتەمدا خەتەنە دەکەن، گۆشتی حەرام لە شەریعەتی جوولەکەدا ناخۆن و جەژنەکانی یۆم کیپور (ڕۆژی کەفارەت) و سوکۆت (کەپرەکان) دەگێڕن.",
+     "e": [
+      [
+       "vng",
+       "Males are circumcised on their 8th day of life"
+      ],
+      [
+       "vng",
+       "Even Yom Kippur and Sukkoth are celebrated"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wig": {
+     "title": "Igbo Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Igbo_Jews"
+    },
+    "vng": {
+     "title": "Nigeria Virtual Jewish History Tour — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/nigeria-virtual-jewish-history-tour"
+    }
+   }
+  },
+  {
+   "id": "bene-ephraim",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "بەنێ ئێفرایم (جوولەکەی تێلوگو)",
+    "orig": "בני אפרים",
+    "en": "Bene Ephraim",
+    "aka": [
+     "Telugu Jews",
+     "جوولەکەی تێلوگو"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٩٨٠دا دەستیان کرد بە پەیڕەوکردنی یەهوودییەت.",
+    "e": [
+     [
+      "kbe",
+      "Since the 1980s, they have been building Jewish knowledge and practice"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دوو برا، شموئێل و سادۆک یەعقووبی. شموئێل، کە پێشتر بانگخوازی مەسیحی بوو، لە سەرەتای ساڵانی ١٩٨٠دا لە ئۆرشەلیم بڕیاری دا وەک جوولەکە بژی.",
+    "e": [
+     [
+      "kbe2",
+      "in the early 1980s, he had a spiritual awakening and decided to leave Christianity and live as a Jew"
+     ],
+     [
+      "kbe2",
+      "Sadok agreed to join him, and they convinced 30 families in their village"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گوندی کۆتا ڕێدی پالێم لە ویلایەتی ئاندرا پرادێشی هیندستان.",
+    "e": [
+     [
+      "kbe",
+      "a rural village in India’s southeastern Andhra Pradesh state"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٠٠ کەس لە گوندەکە و ١٥٠ی تر لە دەرەوەی. ژمارەکە لە ڕاپۆرتێکی کۆنی «کولانوو»ەوەیە، کە ڕێکخراوێکی جوولەکەیە.",
+    "e": [
+     [
+      "kbe2",
+      "numbers about 200, and there are an additional 150 outside Kothareddypalem who come in for Shabbat"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە کاست (چینی کۆمەڵایەتی)ی مادیگا و دالیتن، کە لە هیندستان بە «دەستلێنەدراو» ناو دەبرێن. سادۆک و شموئێل بە مەسیحی گەورە بوون.",
+     "e": [
+      [
+       "kbe",
+       "As members of the Madiga and Dalit (“untouchable”) castes"
+      ],
+      [
+       "kbe2",
+       "Sadok and his brother Shmuel grew up Christian"
+      ]
+     ]
+    },
+    {
+     "t": "لە ڕابییەکان داوا دەکەن بە فەرمی وەک جوولەکە دانیان پێدا بنێن.",
+     "e": [
+      [
+       "wbep",
+       "They have sought recognition from many rabbis around the world"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان بە نەوەی هۆزی ئێفرایم دەزانن، یەکێک لە دە هۆزە ونبووەکە.",
+     "e": [
+      [
+       "wbep",
+       "They claim to be descendants of the Tribe of Ephraim, of the Ten Lost Tribes"
+      ]
+     ]
+    },
+    {
+     "t": "شەممە، خەتەنە و یاساکانی خواردن دەپارێزن.",
+     "e": [
+      [
+       "kbe",
+       "maintaining Shabbat, circumcision, and dietary laws"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژیان بە عیبری و تێلوگویە.",
+     "e": [
+      [
+       "kbe",
+       "Services are held in Hebrew and Telugu each Shabbat"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "kbe": {
+     "title": "India: Bene Ephraim — Kulanu",
+     "url": "https://kulanu.org/india/"
+    },
+    "kbe2": {
+     "title": "Meeting the Jews of Andhra Pradesh — Kulanu",
+     "url": "https://kulanu.org/archive/communities/india/meeting-jews-andhra-pradesh/"
+    },
+    "wbep": {
+     "title": "Bene Ephraim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bene_Ephraim"
+    }
+   }
+  },
+  {
+   "id": "house-of-israel-ghana",
+   "religion": "judaism",
+   "group": "judaism-communities",
+   "parent": "judaism",
+   "type": "کۆمەڵگا",
+   "status": "living",
+   "names": {
+    "ku": "ماڵی ئیسرائیل (غانا)",
+    "orig": "",
+    "en": "House of Israel (Ghana)",
+    "aka": [
+     "جوولەکەی سێفوی",
+     "Sefwi Jews"
+    ]
+   },
+   "begin": {
+    "t": "یەکەم نیشانەکانی یەهوودییەت لە غانا لە ساڵی ١٩٧٦دا دەرکەوتن.",
+    "e": [
+     [
+      "vgh",
+      "The first traces of Judaism in Ghana appeared in 1976"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاهارۆن ئاهۆمترێ تۆکیرافا (مردووی ١٩٩١)، کە گوتی لە بینینێکی ڕۆحیدا بۆی دەرکەوتووە گەلەکەی لە هۆزە ونبووەکانی ئیسرائیلن. لە ١٩٩٣ەوە داڤید ئاهێنکۆرا سەرۆکیانە.",
+    "e": [
+     [
+      "vgh",
+      "Aaron Ahomtre Toakyirafa died in 1991"
+     ],
+     [
+      "vgh",
+      "were indeed descendants of the Lost Tribes of Israel"
+     ],
+     [
+      "wgh",
+      "a community leader who, in 1976, is said to have had a vision"
+     ],
+     [
+      "vgh",
+      "in 1993, Toakyirafa was replaced by David Ahenkorah as the leader of the community"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سێفوی ویاوسۆ و سێفوی سوی لە باشووری ڕۆژاوای غانا.",
+    "e": [
+     [
+      "wgh",
+      "located in southwestern Ghana, in the towns of Sefwi Wiawso and Sefwi Sui"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەکان جیاوازن: نزیکەی ٢٠٠ کەس بە گوێرەی ویکیپیدیا و نزیکەی ٨٠٠ بە گوێرەی کتێبخانەی مەجازیی جوولەکە.",
+    "e": [
+     [
+      "wgh",
+      "about 200 people belong to the synagogue"
+     ],
+     [
+      "vgh",
+      "There is a core group of approximately 800 people practicing Judaism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٩٨دا کەنیشتێکیان دروست کرد.",
+     "e": [
+      [
+       "wgh",
+       "The community built a synagogue in 1998"
+      ]
+     ]
+    },
+    {
+     "t": "تۆماری مێژووییی نووسراو نییە بۆ سەلماندنی ڕەچەڵەکەکەیان، بەڵام گێڕانەوەیەکی زارەکییان هەیە.",
+     "e": [
+      [
+       "wgh",
+       "the lack of a historical record makes it difficult to verify the group's claims"
+      ],
+      [
+       "wgh",
+       "there is an oral tradition dating back 200 years"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان بە نەوەی هۆزە ونبووەکان دەزانن.",
+     "e": [
+      [
+       "wgh",
+       "claims to have roots in the Ten Lost Tribes of ancient Israel"
+      ]
+     ]
+    },
+    {
+     "t": "شەممە بە ڕۆژی پشوو دادەنێن، گۆشتی بەراز ناخۆن و کوڕان بە منداڵی خەتەنە دەکەن.",
+     "e": [
+      [
+       "vgh",
+       "it was a tradition in Sewfi for Saturday to be a day of rest"
+      ],
+      [
+       "vgh",
+       "followed the Jewish dietary law restricting the consumption of pork"
+      ],
+      [
+       "vgh",
+       "Members of the male community were circumcised in youth"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "vgh": {
+     "title": "Ghana Virtual Jewish History Tour — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/ghana-virtual-jewish-history-tour"
+    },
+    "wgh": {
+     "title": "House of Israel (Ghana) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/House_of_Israel_(Ghana)"
+    }
+   }
+  },
+  {
+   "id": "kabbalah-centre",
+   "religion": "judaism",
+   "group": "judaism-related",
+   "parent": null,
+   "type": "ڕێکخراو",
+   "status": "living",
+   "names": {
+    "ku": "ناوەندی کابالا",
+    "orig": "מרכז הקבלה",
+    "en": "Kabbalah Centre",
+    "aka": [
+     "The Kabbalah Centre International"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٦٥ لە ئەمریکا وەک خانەیەکی بڵاوکردنەوە دامەزرا.",
+    "e": [
+     [
+      "wkc",
+      "was founded in the United States in July 1965 initially as a publishing house"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فیلیپ بێرگ و ڕابی لیڤی ئیسحاق کراکۆڤسکی. دواتر بێرگ و کارێنی هاوسەری ڕێکیان خستەوە.",
+    "e": [
+     [
+      "wkc",
+      "by Philip Berg (born Feivel Gruberger) and Rabbi Levi Isaac Krakovsky"
+     ],
+     [
+      "wkc",
+      "Philip Berg and his wife Karen Berg, re-established the independent U.S. Kabbalah Centre in New York City"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندی لە لۆس ئەنجەلسە و لە نیویۆرک، لەندەن و تۆرۆنتۆیش لقی هەیە.",
+    "e": [
+     [
+      "wkc",
+      "a non-profit organization located in Los Angeles, California"
+     ],
+     [
+      "wkc",
+      "over fifty branches worldwide, including major ones in Los Angeles, New York City, London and Toronto"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆی وەک ئایینێکی جیاواز نانوێنێت، بەڵکوو وەک تەواوکەری هەر ئایینێک.",
+     "e": [
+      [
+       "wkc",
+       "does not present itself as an alternative to any religion in particular, but rather, as a supplement to it"
+      ]
+     ]
+    },
+    {
+     "t": "ڕەخنەگران لە ڕاگەیاندندا دەڵێن لقێکی هەلپەرستی ئایینەکەیە و ڕێبەرەکانی بە بەڵێنی تەندروستی، دەوڵەمەندی و خۆشبەختی کەسانی دەوڵەمەند و لاواز ڕادەکێشن.",
+     "e": [
+      [
+       "wkc",
+       "opportunistic offshoot of the faith, with charismatic leaders who try to attract the rich and the vulnerable with the promise of health, wealth, and happiness"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کابالا (عیرفانی جوولەکە) بە زانستی پێکهاتەی بوون و چۆنییەتیی ژیان دەزانێت و دەڵێت هەزاران ساڵ لە ئایینە نوێیەکان کۆنترە.",
+     "e": [
+      [
+       "skc",
+       "Kabbalah is the study of the structure of reality: how life works, and how to live in alignment with it"
+      ],
+      [
+       "skc",
+       "It predates modern religion by thousands of years"
+      ]
+     ]
+    },
+    {
+     "t": "فێربوونی کابالا پێویستی بە زانینی عیبری و دەقە جوولەکەکان نییە.",
+     "e": [
+      [
+       "wkc",
+       "teachings of Kabbalah that do not require knowledge of Hebrew and Jewish texts"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wkc": {
+     "title": "Kabbalah Centre — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kabbalah_Centre"
+    },
+    "skc": {
+     "title": "The Kabbalah Centre (official site)",
+     "url": "https://www.kabbalah.com/en/"
+    }
+   }
+  }
+ ]
+}

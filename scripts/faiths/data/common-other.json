@@ -1,0 +1,4209 @@
+{
+ "kind": "common",
+ "entries": [
+  {
+   "id": "written-before-it-was-created",
+   "cat": "god",
+   "title": "نووسراو پێش ئەوەی دروست بکرێت",
+   "common": [
+    {
+     "t": "قورئان، فەرموودەکە و دەستووری کۆمەڵ دەڵێن خوا کاری بوونەوەرانی پێش دروستکردنیان بڕیار داوە.",
+     "e": [
+      [
+       "s1",
+       "إِلَّا فِي كِتَابٍ مِنْ قَبْلِ أَنْ نَبْرَأَهَا"
+      ],
+      [
+       "s2",
+       "كَتَبَ اللَّهُ مَقَادِيرَ الْخَلاَئِقِ قَبْلَ أَنْ يَخْلُقَ السَّمَوَاتِ وَالأَرْضَ"
+      ],
+      [
+       "s3",
+       "Before ever they existed He established their whole design"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان باسی لەوحێکی پارێزراو دەکات. کتێبی یۆبیلەکان و کتێبی ئەنۆخیش باسی لەوحە ئاسمانییەکان دەکەن.",
+     "e": [
+      [
+       "s4",
+       "بَلْ هُوَ قُرْآنٌ مَجِيدٌ فِي لَوْحٍ مَحْفُوظٍ"
+      ],
+      [
+       "s5",
+       "the judgment of all is ordained and written on the heavenly tablets"
+      ],
+      [
+       "s6",
+       "I observed the heavenly tablets, and read everything which was written"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ئەوەی قورئان دەڵێت لە لەوحە پارێزراوەکەدایە، قورئان خۆیەتی. لە کتێبی ئەنۆخدا کردەوەی هەموو مرۆڤەکانی تێدایە و ئەنۆخ خۆی دەیخوێنێتەوە.",
+     "e": [
+      [
+       "s4",
+       "بَلْ هُوَ قُرْآنٌ مَجِيدٌ فِي لَوْحٍ مَحْفُوظٍ"
+      ],
+      [
+       "s6",
+       "read the book of all the deeds of mankind"
+      ]
+     ]
+    },
+    {
+     "t": "فەرموودەکە ماوەکەش دیاری دەکات: پەنجا هەزار ساڵ پێش دروستکردنی ئاسمانەکان و زەوی. ئەمە لە دەستنووسی قومراندا نییە.",
+     "e": [
+      [
+       "s2",
+       "قَبْلَ أَنْ يَخْلُقَ السَّمَوَاتِ وَالأَرْضَ بِخَمْسِينَ أَلْفَ سَنَةٍ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "کۆنترین نوسخەی کتێبی یۆبیلەکان کە ماوەتەوە نزیکەی ساڵی ١٠٠ی پێش زایین نووسراوەتەوە.",
+     "e": [
+      [
+       "s7",
+       "can be assigned based on the handwriting to about 100 BCE"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ویکیپیدیا بەشە کۆنەکانی کتێبی ئەنۆخی یەکەم نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، نزیکەی ساڵی ١٠٠ی پێش زایین.",
+     "e": [
+      [
+       "s8",
+       "c. 300–200 BC (Book of Parables c. 100 BC"
+      ]
+     ]
+    },
+    {
+     "t": "دەستووری کۆمەڵ یەکێکە لە کۆنترین دەستنووسەکانی کۆمەڵی قومران و وا دادەنرێت نزیکەی ساڵی ١٠٠ی پێش زایین دانرابێت.",
+     "e": [
+      [
+       "s9",
+       "hypothesized composition date of around 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "الحديد ٢٢",
+     "orig": "مَا أَصَابَ مِنْ مُصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنْفُسِكُمْ إِلَّا فِي كِتَابٍ مِنْ قَبْلِ أَنْ نَبْرَأَهَا",
+     "ku": "هیچ بەڵایەک بەسەر زەوی یان خۆتاندا نایەت کە پێش دروستکردنی لە نووسراوێکدا نەبێت.",
+     "url": "https://quran.com/57/22"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٢٦٥٣",
+     "work": "Sahih Muslim 2653",
+     "orig": "كَتَبَ اللَّهُ مَقَادِيرَ الْخَلاَئِقِ قَبْلَ أَنْ يَخْلُقَ السَّمَوَاتِ وَالأَرْضَ بِخَمْسِينَ أَلْفَ سَنَةٍ",
+     "ku": "خوا ئەندازەی هەموو دروستکراوەکانی پەنجا هەزار ساڵ پێش دروستکردنی ئاسمانەکان و زەوی نووسیوە.",
+     "url": "https://sunnah.com/muslim:2653b",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "second-temple",
+     "ref": "کتێبی یۆبیلەکان ٥",
+     "work": "Jubilees 5:13",
+     "orig": "the judgment of all is ordained and written on the heavenly tablets in righteousness",
+     "ku": "حوکمی هەمووان بە دادپەروەری لەسەر لەوحە ئاسمانییەکان دانراوە و نووسراوە.",
+     "url": "https://www.pseudepigrapha.com/jubilees/5.htm"
+    },
+    {
+     "book": "dead-sea",
+     "ref": "دەستووری کۆمەڵ (قومران)، ستوونی ٣",
+     "work": "Community Rule 1QS III, 15 (tr. G. Vermes)",
+     "orig": "Before ever they existed He established their whole design",
+     "ku": "پێش ئەوەی هەرگیز بوونیان هەبێت، تەواوی نەخشەکەیانی داناوە.",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 57:22 — quran.com",
+     "url": "https://quran.com/57/22"
+    },
+    "s2": {
+     "title": "Sahih Muslim 2653 — sunnah.com",
+     "url": "https://sunnah.com/muslim:2653b"
+    },
+    "s3": {
+     "title": "Community Rule 1QS (tr. G. Vermes) — University of Pennsylvania",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    },
+    "s4": {
+     "title": "Qur'an 85:21-22 — quran.com",
+     "url": "https://quran.com/85/21-22"
+    },
+    "s5": {
+     "title": "Book of Jubilees 5 (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/jubilees/5.htm"
+    },
+    "s6": {
+     "title": "1 Enoch (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    "s7": {
+     "title": "Book of Jubilees - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    },
+    "s8": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    },
+    "s9": {
+     "title": "Community Rule - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_Rule"
+    }
+   }
+  },
+  {
+   "id": "look-at-the-sky-that-keeps-its-order",
+   "cat": "god",
+   "title": "سەیری ئاسمان بکە کە سەرپێچی ناکات",
+   "common": [
+    {
+     "t": "هەردووکیان خوێنەر بانگ دەکەن سەیری ئاسمان بکات، کە خۆر و مانگ و ئەستێرەکان لە ڕێگای خۆیان لانادەن.",
+     "e": [
+      [
+       "s1",
+       "لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ"
+      ],
+      [
+       "s2",
+       "how they do not change their orbits"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان ئەمە لەگەڵ مرۆڤ بەراورد دەکەن: دروستکراوەکان گوێڕایەڵن، بەڵام زۆر لە مرۆڤەکان سەرپێچی دەکەن.",
+     "e": [
+      [
+       "s3",
+       "وَكَثِيرٌ مِنَ النَّاسِ ۖ وَكَثِيرٌ حَقَّ عَلَيْهِ الْعَذَابُ"
+      ],
+      [
+       "s2",
+       "ye have not been steadfast, nor done the commandments of the Lord"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ئەنۆخ درێژەی پێدەدات و باسی دارەکان و وەرزەکانیش دەکات. قورئان لەم ئایەتانەدا بە کورتی باسیان دەکات.",
+     "e": [
+      [
+       "s2",
+       "Observe and see how (in the winter) all the trees seem as though they had withered"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی ویکیپیدیا بەشە کۆنەکانی کتێبی ئەنۆخی یەکەم نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، نزیکەی ساڵی ١٠٠ی پێش زایین.",
+     "e": [
+      [
+       "s4",
+       "c. 300–200 BC (Book of Parables c. 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "يس ٤٠",
+     "orig": "لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
+     "ku": "نە خۆر بۆی هەیە بە مانگ بگات و نە شەو پێش ڕۆژ دەکەوێت. هەریەکەیان لە خولگەیەکدا مەلە دەکات.",
+     "url": "https://quran.com/36/40"
+    },
+    {
+     "book": "quran",
+     "ref": "الحج ١٨",
+     "orig": "أَلَمْ تَرَ أَنَّ اللَّهَ يَسْجُدُ لَهُ مَنْ فِي السَّمَاوَاتِ وَمَنْ فِي الْأَرْضِ وَالشَّمْسُ وَالْقَمَرُ وَالنُّجُومُ وَالْجِبَالُ وَالشَّجَرُ وَالدَّوَابُّ وَكَثِيرٌ مِنَ النَّاسِ ۖ وَكَثِيرٌ حَقَّ عَلَيْهِ الْعَذَابُ",
+     "ku": "ئایا نەتبینیوە هەرکەس لە ئاسمانەکان و زەویدایە کڕنووش بۆ خوا دەبات، هەروەها خۆر و مانگ و ئەستێرە و چیا و درەخت و ئاژەڵان و زۆرێک لە خەڵک؟ زۆرێکیش سزایان لەسەر چەسپاوە.",
+     "url": "https://quran.com/22/18"
+    },
+    {
+     "book": "second-temple",
+     "ref": "ئەنۆخی یەکەم ٢:١ و ٥:٤",
+     "work": "1 Enoch 2:1; 5:4",
+     "orig": "Observe ye everything that takes place in the heaven, how they do not change their orbits … ye have not been steadfast, nor done the commandments of the Lord",
+     "ku": "سەیری هەموو ئەوە بکەن کە لە ئاسماندا ڕوو دەدات، چۆن خولگەی خۆیان ناگۆڕن … بەڵام ئێوە خۆڕاگر نەبوون و فەرمانەکانی پەروەردگارتان جێبەجێ نەکرد.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 36:38-40 — quran.com",
+     "url": "https://quran.com/36/38-40"
+    },
+    "s2": {
+     "title": "1 Enoch (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    "s3": {
+     "title": "Qur'an 22:18 — quran.com",
+     "url": "https://quran.com/22/18"
+    },
+    "s4": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    }
+   }
+  },
+  {
+   "id": "the-samaritan-articles-of-faith",
+   "cat": "god",
+   "title": "بنەماکانی باوەڕ لای سامیرییەکان و لە ئیسلامدا",
+   "common": [
+    {
+     "t": "سامیرییەکان باوەڕەکەیان بە ڕیزێک دەڵێن: خوا، مووسا، تەورات، چیای گەریزیم و ڕۆژی پاداشت و سزا. فەرموودەکەی جوبرەئیلیش باوەڕ بە ڕیز دەهێنێتەوە: خوا، فریشتەکان، کتێبەکان، پێغەمبەران، ڕۆژی دوایی و قەدەر.",
+     "e": [
+      [
+       "s1",
+       "My faith is in thee, Yhwh; and in Moses son of Amram, thy Servant; and in the Holy Law"
+      ],
+      [
+       "s2",
+       "أَنْ تُؤْمِنَ بِاللَّهِ وَمَلاَئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ"
+      ]
+     ]
+    },
+    {
+     "t": "مۆنتگۆمەری خۆی ئەم ڕیزەی لەگەڵ شەش بنەمای باوەڕی ئیسلام بەراورد کردووە.",
+     "e": [
+      [
+       "s1",
+       "parallel to the latter religion's six articles of faith"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕ بە ڕۆژی دادگایی لە هەردووکیاندا هەیە. لە تەوراتی سامیریدا ئەمە لە دواوتار ٣٢:٣٥ەوە هاتووە، چونکە دەقەکەیان «لە ڕۆژی تۆڵەدا»ی تێدایە.",
+     "e": [
+      [
+       "s1",
+       "the Day OF Vengeance and Recompense"
+      ],
+      [
+       "s3",
+       "could well have sprung from or given rise to Deuteronomy 32:35"
+      ],
+      [
+       "s3",
+       "where the Samaritan text reads \"on the day of"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "سامیرییەکان چیای گەریزیم دەکەنە بەشێک لە باوەڕ و تەنیا باوەڕیان بە مووسا و پێنج کتێبەکە هەیە. لە ئیسلامدا باوەڕ بە هەموو پێغەمبەران و کتێبەکان داوا دەکرێت.",
+     "e": [
+      [
+       "s1",
+       "and in Mount Gerizim Beth-El"
+      ],
+      [
+       "s4",
+       "كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "جەیمز مۆنتگۆمەری دەڵێت ژیانی سامیرییەکان لەژێر کاریگەریی ئیسلامدا گۆڕاوە و هەندێک دەربڕینیان وەک زمانی ئیسلامە. بۆیە لێکچوونەکە دەکرێت لە ئیسلامەوە هاتبێت.",
+     "e": [
+      [
+       "s1",
+       "it is generally expressed in the terms of Islam"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "البقرة ٢٨٥",
+     "orig": "آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ",
+     "ku": "پێغەمبەر باوەڕی بەوە هێناوە کە لە پەروەردگارییەوە بۆی دابەزیوە و باوەڕدارانیش. هەموویان باوەڕیان بە خوا و فریشتەکانی و کتێبەکانی و پێغەمبەرانی هێناوە. جیاوازی ناخەینە نێوان هیچ یەکێک لە پێغەمبەرانییەوە.",
+     "url": "https://quran.com/2/285"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٨",
+     "work": "Sahih Muslim 8",
+     "orig": "أَنْ تُؤْمِنَ بِاللَّهِ وَمَلاَئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ",
+     "ku": "ئەوەیە باوەڕ بە خوا و فریشتەکانی و کتێبەکانی و پێغەمبەرانی و ڕۆژی دوایی بهێنیت و باوەڕ بە قەدەر بهێنیت، چ خێر بێت چ شەڕ.",
+     "url": "https://sunnah.com/muslim:8a",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "samaritan",
+     "ref": "دانپێدانانی باوەڕی سامیرییەکان",
+     "work": "Samaritan creed (tr. J. A. Montgomery)",
+     "orig": "My faith is in thee, Yhwh; and in Moses son of Amram, thy Servant; and in the Holy Law; and in Mount Gerizim Beth-El; and in the Day OF Vengeance and Recompense",
+     "ku": "باوەڕم بە تۆیە، یەهوە! باوەڕم بە مووسای کوڕی عیمرانی بەندەتە و بە شەریعەتی پیرۆز و بە چیای گەریزیم (بێت ئێل) و بە ڕۆژی تۆڵە و پاداشت.",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "J. A. Montgomery, The Samaritans (1907) — Internet Archive",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    },
+    "s2": {
+     "title": "Sahih Muslim 8 — sunnah.com",
+     "url": "https://sunnah.com/muslim:8a"
+    },
+    "s3": {
+     "title": "Samaritans (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/samaritans"
+    },
+    "s4": {
+     "title": "Qur'an 2:285 — quran.com",
+     "url": "https://quran.com/2/285"
+    }
+   }
+  },
+  {
+   "id": "no-god-but-god-in-samaritan-prayer",
+   "cat": "god",
+   "title": "«هیچ خوایەک نییە جگە لە خوا» لای سامیرییەکان",
+   "common": [
+    {
+     "t": "نوێژ و هۆنراوەی سامیرییەکان بەردەوام «هیچ خوایەک نییە جگە لە خوا» دووبارە دەکەنەوە، کە یەکەم بەشی شایەتمانی ئیسلامیشە.",
+     "e": [
+      [
+       "s1",
+       "This is the beginning and end, the constant refrain of all piety"
+      ],
+      [
+       "s2",
+       "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان دەڵێن خوا هاوبەش و دووەمی نییە.",
+     "e": [
+      [
+       "s1",
+       "O Being of unity, who hast no fellow, no second, nor colleague"
+      ],
+      [
+       "s3",
+       "Abrahamic monotheistic ethnic religion"
+      ],
+      [
+       "s4",
+       "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "مۆنتگۆمەری دەڵێت بنەمای باوەڕەکە «شێماع»ی تەوراتە، بەڵام شێوەی دەربڕینەکەی هی ئیسلامە. واتە بەپێی ئەو، سامیرییەکان شێوەی گوتنەکەیان لە ئیسلامەوە وەرگرتووە.",
+     "e": [
+      [
+       "s1",
+       "The doctrine of the unity of God is based upon the"
+      ],
+      [
+       "s1",
+       "it is generally expressed in the terms of Islam"
+      ]
+     ]
+    },
+    {
+     "t": "بەشی دووەمی شایەتمانی ئیسلام، «محەمەد ﷺ پێغەمبەری خوایە»، لای سامیرییەکان نییە و ئەوان مووسا بە پێغەمبەری کۆتایی دادەنێن.",
+     "e": [
+      [
+       "s3",
+       "considered to be the final Prophet"
+      ],
+      [
+       "s5",
+       "مُحَمَّدٌ رَسُولُ اللَّهِ ۚ وَالَّذِينَ مَعَهُ"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "محمد ١٩",
+     "orig": "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاسْتَغْفِرْ لِذَنْبِكَ وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ",
+     "ku": "بزانە کە هیچ خوایەک نییە جگە لە خوا. داوای لێخۆشبوون بۆ گوناهی خۆت و بۆ پیاوانی باوەڕدار و ژنانی باوەڕدار بکە.",
+     "url": "https://quran.com/47/19"
+    },
+    {
+     "book": "samaritan",
+     "ref": "نوێژی سامیرییەکان",
+     "work": "Samaritan liturgy (tr. J. A. Montgomery)",
+     "orig": "O Being of unity, who hast no fellow, no second, nor colleague",
+     "ku": "ئەی تاک و تەنیا، کە نە هاوەڵت هەیە، نە دووەم، نە هاوبەش!",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    },
+    {
+     "book": "torah",
+     "ref": "دواوتار ٤:٣٥",
+     "work": "Deuteronomy 4:35",
+     "orig": "כִּ֥י יְהֹוָ֖ה ה֣וּא הָאֱלֹהִ֑ים אֵ֥ין ע֖וֹד מִלְּבַדּֽוֹ",
+     "ku": "یەهوە خۆی خوایە و جگە لەو کەسی تر نییە.",
+     "url": "https://www.sefaria.org/Deuteronomy.4.35"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "J. A. Montgomery, The Samaritans (1907) — Internet Archive",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    },
+    "s2": {
+     "title": "Qur'an 47:19 — quran.com",
+     "url": "https://quran.com/47/19"
+    },
+    "s3": {
+     "title": "Samaritanism - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Samaritanism"
+    },
+    "s4": {
+     "title": "Qur'an 112:1-4 — quran.com",
+     "url": "https://quran.com/112/1-4"
+    },
+    "s5": {
+     "title": "Qur'an 48:29 — quran.com",
+     "url": "https://quran.com/48/29"
+    }
+   }
+  },
+  {
+   "id": "the-chief-of-demons-asks-for-time",
+   "cat": "angels",
+   "title": "سەرۆکی شەیتانەکان داوای مۆڵەت دەکات",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا سەرۆکی شەیتانەکان داوا لە خوا دەکات بمێنێتەوە تا مرۆڤەکان گومڕا بکات.",
+     "e": [
+      [
+       "s1",
+       "قَالَ رَبِّ فَأَنْظِرْنِي إِلَىٰ يَوْمِ يُبْعَثُونَ"
+      ],
+      [
+       "s2",
+       "let some of them remain before me, and let them harken to my voice"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا خوا بەشێک لە داواکەی پەسەند دەکات و سنوورێکیشی بۆ دادەنێت.",
+     "e": [
+      [
+       "s1",
+       "إِلَّا عِبَادَكَ مِنْهُمُ الْمُخْلَصِينَ"
+      ],
+      [
+       "s2",
+       "Let the tenth part of them remain before him"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە قورئاندا ئیبلیس دوای ئەوەی کڕنووش بۆ ئادەم نابات، مۆڵەت بۆ خۆی داوا دەکات. لە کتێبی یۆبیلەکاندا ماستێما لە سەردەمی نووحدا داوای مانەوەی هەندێک لە ڕۆحەکانی ژێردەستی دەکات.",
+     "e": [
+      [
+       "s3",
+       "إِلَّا إِبْلِيسَ لَمْ يَكُنْ مِنَ السَّاجِدِينَ"
+      ],
+      [
+       "s2",
+       "the chief of the spirits, Mastêmâ, came"
+      ]
+     ]
+    },
+    {
+     "t": "ژمارەی «یەک لە دە» تەنیا لە کتێبی یۆبیلەکاندایە: نۆ بەش زیندانی دەکرێن و بەشێک دەمێنێتەوە.",
+     "e": [
+      [
+       "s2",
+       "let nine parts descend into the place of condemnation"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "کۆنترین نوسخەی کتێبی یۆبیلەکان کە ماوەتەوە نزیکەی ساڵی ١٠٠ی پێش زایین نووسراوەتەوە.",
+     "e": [
+      [
+       "s4",
+       "can be assigned based on the handwriting to about 100 BCE"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "الحجر ٣٦-٤٠",
+     "orig": "قَالَ رَبِّ فَأَنْظِرْنِي إِلَىٰ يَوْمِ يُبْعَثُونَ قَالَ فَإِنَّكَ مِنَ الْمُنْظَرِينَ … قَالَ رَبِّ بِمَا أَغْوَيْتَنِي لَأُزَيِّنَنَّ لَهُمْ فِي الْأَرْضِ وَلَأُغْوِيَنَّهُمْ أَجْمَعِينَ إِلَّا عِبَادَكَ مِنْهُمُ الْمُخْلَصِينَ",
+     "ku": "گوتی: «پەروەردگارم! تا ئەو ڕۆژەی زیندوو دەکرێنەوە مۆڵەتم بدە.» فەرمووی: «تۆ لە مۆڵەتدراوانیت.» … گوتی: «پەروەردگارم! لەبەر ئەوەی گومڕات کردم، لە زەویدا شتیان بۆ دەڕازێنمەوە و هەموویان گومڕا دەکەم، تەنیا بەندە هەڵبژێردراوەکانت نەبێت.»",
+     "url": "https://quran.com/15/36-40"
+    },
+    {
+     "book": "second-temple",
+     "ref": "کتێبی یۆبیلەکان ١٠",
+     "work": "Jubilees 10:8-9",
+     "orig": "Lord, Creator, let some of them remain before me, and let them harken to my voice … Let the tenth part of them remain before him, and let nine parts descend into the place of condemnation",
+     "ku": "«پەروەردگار، ئەی دروستکەر! با هەندێکیان لە بەردەستمدا بمێننەوە و گوێ لە دەنگم بگرن.» … [خوا فەرمووی:] با دەیەکیان لە بەردەستیدا بمێننەوە و نۆ بەشیش بۆ شوێنی سزا دابەزن.",
+     "url": "https://www.pseudepigrapha.com/jubilees/10.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 15:36-40 — quran.com",
+     "url": "https://quran.com/15/36-40"
+    },
+    "s2": {
+     "title": "Book of Jubilees 10 (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/jubilees/10.htm"
+    },
+    "s3": {
+     "title": "Qur'an 7:11-15 — quran.com",
+     "url": "https://quran.com/7/11-15"
+    },
+    "s4": {
+     "title": "Book of Jubilees - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    }
+   }
+  },
+  {
+   "id": "two-angels-who-taught-magic",
+   "cat": "angels",
+   "title": "هاروت و ماروت و ئەو فریشتانەی جادوویان فێری خەڵک کرد",
+   "common": [
+    {
+     "t": "قورئان دەڵێت جادوو بە خەڵک فێر کراوە و ناوی دوو فریشتە لە بابل دەهێنێت. کتێبی ئەنۆخیش دەڵێت فریشتە دابەزیوەکان جادوو و ئەفسوونیان فێری ژنان کرد.",
+     "e": [
+      [
+       "s1",
+       "وَمَا أُنْزِلَ عَلَى الْمَلَكَيْنِ بِبَابِلَ هَارُوتَ وَمَارُوتَ"
+      ],
+      [
+       "s2",
+       "they taught them charms and enchantments, and the cutting of roots"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکە تەفسیرییەکە لە میدراشی یالقوتیش نزیکە: فریشتەکان گلەیی لە مرۆڤ دەکەن. دوو فریشتە دەنێردرێنە زەوی و بەهۆی ژنێکی جوانەوە تووشی گوناه دەبن.",
+     "e": [
+      [
+       "s3",
+       "قَالُوا: لَوْ كُنَّا مَكَانَهُمْ مَا عَصَيْنَاكَ"
+      ],
+      [
+       "s3",
+       "الزُّهَرة امْرَأَةً مِنْ أَحْسَنِ الْبَشَرِ"
+      ],
+      [
+       "s4",
+       "מִיָּד עָמְדוּ שְׁנֵי מַלְאָכִים שַׁמְחֲזַאי וַעֲזָאֵל"
+      ],
+      [
+       "s4",
+       "קִלְקְלוּ עִם בְּנוֹת הָאָדָם שֶׁהָיוּ יָפוֹת"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردوو چیرۆکەکەشدا ژنەکە پەیوەندیی بە ئەستێرەوە هەیە: لای موسڵمانان زوهرە (ڤینوس)ە و لە یالقوتدا دەخرێتە ناو کۆمەڵە ئەستێرەی پێرووەوە.",
+     "e": [
+      [
+       "s3",
+       "الزُّهَرة امْرَأَةً مِنْ أَحْسَنِ الْبَشَرِ"
+      ],
+      [
+       "s4",
+       "וְקִבְעוּהָ בֵּין שִׁבְעָה כּוֹכָבִים הַלָּלוּ"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە قورئاندا دوو فریشتەکە گوناهیان نەکردووە: پێش فێرکردن خەڵک ئاگادار دەکەنەوە و دەڵێن «ئێمە تەنیا تاقیکردنەوەین، بێباوەڕ مەبە.»",
+     "e": [
+      [
+       "s1",
+       "وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَا إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن کەسیر دەڵێت وردەکاریی چیرۆکەکە لە هەواڵی نەوەی ئیسرائیلەوە هاتووە و هیچ فەرموودەیەکی دروستی لەبارەیەوە نییە کە زنجیرەکەی بگاتە پێغەمبەر ﷺ.",
+     "e": [
+      [
+       "s3",
+       "وَحَاصِلُهَا رَاجِعٌ فِي تَفْصِيلِهَا إِلَى أَخْبَارِ بَنِي إِسْرَائِيلَ، إِذْ لَيْسَ فِيهَا حَدِيثٌ مَرْفُوعٌ صَحِيحٌ مُتَّصِلُ الْإِسْنَادِ"
+      ]
+     ]
+    },
+    {
+     "t": "لە کتێبی ئەنۆخدا فریشتەکان بە ئارەزووی خۆیان دابەزیون، نەک بە فەرمانی خوا.",
+     "e": [
+      [
+       "s2",
+       "Come, let us choose us wives from among the children of men"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی ویکیپیدیا بەشە کۆنەکانی کتێبی ئەنۆخی یەکەم نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، نزیکەی ساڵی ١٠٠ی پێش زایین.",
+     "e": [
+      [
+       "s5",
+       "c. 300–200 BC (Book of Parables c. 100 BC"
+      ]
+     ]
+    },
+    {
+     "t": "یالقوت شیمعۆنی کۆکراوەیەکی سەدەی سێزدەیەمی زایینییە، واتە زۆر دوای قورئان.",
+     "e": [
+      [
+       "s6",
+       "Zunz dated the Midrash to the 13th century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "البقرة ١٠٢",
+     "orig": "يُعَلِّمُونَ النَّاسَ السِّحْرَ وَمَا أُنْزِلَ عَلَى الْمَلَكَيْنِ بِبَابِلَ هَارُوتَ وَمَارُوتَ ۚ وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَا إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ",
+     "ku": "[شەیتانەکان] جادوویان فێری خەڵک دەکرد، لەگەڵ ئەوەی بۆ دوو فریشتەکە، هاروت و ماروت، لە بابل دابەزێنرا. ئەو دوانە کەسیان فێر نەدەکرد تا نەیانگوتایە: «ئێمە تەنیا تاقیکردنەوەین، بێباوەڕ مەبە.»",
+     "url": "https://quran.com/2/102"
+    },
+    {
+     "book": "second-temple",
+     "ref": "ئەنۆخی یەکەم ٧:١",
+     "work": "1 Enoch 7:1",
+     "orig": "and they taught them charms and enchantments, and the cutting of roots, and made them acquainted with plants",
+     "ku": "جادوو و ئەفسوون و بڕینی ڕەگ و ناسینی ڕووەکیان فێر کردن.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    {
+     "book": "midrash",
+     "ref": "یالقوت شیمعۆنی، بێرێشیت ٤٤",
+     "work": "Yalkut Shimoni on Torah 44",
+     "orig": "מִיָּד עָמְדוּ שְׁנֵי מַלְאָכִים שַׁמְחֲזַאי וַעֲזָאֵל וְאָמְרוּ לְפָנָיו, רִבּוֹנוֹ שֶׁל עוֹלָם, הֲלֹא אָמַרְנוּ לְפָנֶיךָ כְּשֶׁבָּרָאתָ אֶת עוֹלָמְךָ … מִיָּד קִלְקְלוּ עִם בְּנוֹת הָאָדָם שֶׁהָיוּ יָפוֹת",
+     "ku": "دەستبەجێ دوو فریشتە، شەمحەزای و عەزائێل، هەستان و لە بەردەمیدا گوتیان: «ئەی گەورەی جیهان! ئایا کاتێک جیهانەکەت دروست کرد پێمان نەگوتیت؟» … دەستبەجێ لەگەڵ کچانی مرۆڤدا کە جوان بوون گوناهیان کرد.",
+     "url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah.44"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 2:102 — quran.com",
+     "url": "https://quran.com/2/102"
+    },
+    "s2": {
+     "title": "1 Enoch (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    "s3": {
+     "title": "Tafsir Ibn Kathir on 2:102 — tafsir.app",
+     "url": "https://tafsir.app/ibn-katheer/2/102"
+    },
+    "s4": {
+     "title": "Yalkut Shimoni on Torah 44 — Sefaria",
+     "url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah.44"
+    },
+    "s5": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    },
+    "s6": {
+     "title": "Yalkut Shimoni (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/yalkut-shimoni"
+    }
+   }
+  },
+  {
+   "id": "two-spirits-and-two-whispers",
+   "cat": "angels",
+   "title": "دوو ڕۆح و دوو چرپە لە دڵی مرۆڤدا: ڕاستی و درۆ",
+   "common": [
+    {
+     "t": "فەرموودەکە و دەستنووسەکەی قومران دەڵێن دوو هێزی دژ بە یەک کار لە مرۆڤ دەکەن: یەکێکیان بەرەو ڕاستی و ئەوی تریان بەرەو درۆ و خراپە.",
+     "e": [
+      [
+       "s1",
+       "إِنَّ لِلشَّيْطَانِ لَمَّةً بِابْنِ آدَمَ وَلِلْمَلَكِ لَمَّةً"
+      ],
+      [
+       "s2",
+       "two spirits in which to walk until the time of His visitation: the spirits of 19.  truth and falsehood"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان و دەستنووسەکە هەردووکیان وێنەی ڕووناکی و تاریکی بەکار دەهێنن.",
+     "e": [
+      [
+       "s3",
+       "يُخْرِجُهُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ"
+      ],
+      [
+       "s2",
+       "by the Prince of Light and walk in the ways of light"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "دەستنووسەکە دەڵێت خوا خۆی دوو ڕۆحەکەی بۆ مرۆڤ داناوە و خەڵک دابەش بوون بەسەر دوو بەشدا. فەرموودەکە دەڵێت هەر مرۆڤێک هەردوو چرپەکەی بۆ دێت و پێویستە لە شەیتان پەنا بۆ خوا ببات.",
+     "e": [
+      [
+       "s2",
+       "has appointed for him two spirits in which to walk"
+      ],
+      [
+       "s1",
+       "وَمَنْ وَجَدَ الأُخْرَى فَلْيَتَعَوَّذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئایەتەکەدا خوا خۆی باوەڕداران لە تاریکی دەردەهێنێت، نەک میرێکی ڕووناکی.",
+     "e": [
+      [
+       "s3",
+       "اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا يُخْرِجُهُمْ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "دەستووری کۆمەڵ یەکێکە لە کۆنترین دەستنووسەکانی کۆمەڵی قومران و وا دادەنرێت نزیکەی ساڵی ١٠٠ی پێش زایین دانرابێت.",
+     "e": [
+      [
+       "s4",
+       "hypothesized composition date of around 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "البقرة ٢٥٧",
+     "orig": "اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا يُخْرِجُهُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ ۖ وَالَّذِينَ كَفَرُوا أَوْلِيَاؤُهُمُ الطَّاغُوتُ يُخْرِجُونَهُمْ مِنَ النُّورِ إِلَى الظُّلُمَاتِ",
+     "ku": "خوا پشتیوانی ئەوانەیە کە باوەڕیان هێناوە و لە تاریکییەکانەوە بۆ ڕووناکی دەریان دەهێنێت. ئەوانەش کە بێباوەڕن، پشتیوانیان تاغووتە [ئەوەی لەبری خوا دەپەرسترێت] و لە ڕووناکییەوە بۆ تاریکییەکان دەریان دەهێنن.",
+     "url": "https://quran.com/2/257"
+    },
+    {
+     "book": "hadith",
+     "ref": "سونەنی تیرمیزی ٢٩٨٨",
+     "work": "Jami' at-Tirmidhi 2988",
+     "orig": "إِنَّ لِلشَّيْطَانِ لَمَّةً بِابْنِ آدَمَ وَلِلْمَلَكِ لَمَّةً فَأَمَّا لَمَّةُ الشَّيْطَانِ فَإِيعَادٌ بِالشَّرِّ وَتَكْذِيبٌ بِالْحَقِّ وَأَمَّا لَمَّةُ الْمَلَكِ فَإِيعَادٌ بِالْخَيْرِ وَتَصْدِيقٌ بِالْحَقِّ",
+     "ku": "شەیتان چرپەیەکی بۆ نەوەی ئادەم هەیە و فریشتەش چرپەیەکی هەیە. چرپەی شەیتان بەڵێنی خراپە و بەدرۆخستنەوەی هەقە. چرپەی فریشتەش بەڵێنی چاکە و باوەڕکردنە بە هەق.",
+     "url": "https://sunnah.com/tirmidhi:2988",
+     "grade": "لاواز لای ئەحمەد شاکر، ئەلبانی و زوبەیر عەلی زەی"
+    },
+    {
+     "book": "dead-sea",
+     "ref": "دەستووری کۆمەڵ (قومران)، ستوونی ٣",
+     "work": "Community Rule 1QS III, 18 (tr. G. Vermes)",
+     "orig": "has appointed for him two spirits in which to walk until the time of His visitation",
+     "ku": "دوو ڕۆحی بۆ داناوە کە تێیاندا بڕوات تا کاتی هاتنی ئەو [خوا] بۆ لێپرسینەوە.",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Jami' at-Tirmidhi 2988 — sunnah.com",
+     "url": "https://sunnah.com/tirmidhi:2988"
+    },
+    "s2": {
+     "title": "Community Rule 1QS (tr. G. Vermes) — University of Pennsylvania",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    },
+    "s3": {
+     "title": "Qur'an 2:257 — quran.com",
+     "url": "https://quran.com/2/257"
+    },
+    "s4": {
+     "title": "Community Rule - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_Rule"
+    }
+   }
+  },
+  {
+   "id": "adam-laughs-and-weeps-over-his-children",
+   "cat": "adam-noah",
+   "title": "پێکەنین و گریانی ئادەم بۆ چارەنووسی نەوەکانی",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا کەسێک بۆ ئاسمان دەبرێت و ئادەم دەبینێت، کە جارێک پێدەکەنێت و جارێک دەگری.",
+     "e": [
+      [
+       "s1",
+       "إِذَا نَظَرَ قِبَلَ يَمِينِهِ ضَحِكَ، وَإِذَا نَظَرَ قِبَلَ يَسَارِهِ بَكَى"
+      ],
+      [
+       "s2",
+       "sometimes he laughs, and sometimes he weeps"
+      ]
+     ]
+    },
+    {
+     "t": "هۆکارەکەش هەمان شتە: ئادەم بۆ ئەو نەوانەی پێدەکەنێت کە بۆ بەهەشت دەچن و بۆ ئەوانە دەگری کە بۆ دۆزەخ دەچن.",
+     "e": [
+      [
+       "s1",
+       "فَأَهْلُ الْيَمِينِ مِنْهُمْ أَهْلُ الْجَنَّةِ، وَالأَسْوِدَةُ الَّتِي عَنْ شِمَالِهِ أَهْلُ النَّارِ"
+      ],
+      [
+       "s2",
+       "When, therefore, you see him weeping, know that he has seen many souls being led to destruction"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا میوانەکە ئادەم ناناسێت و لەو فریشتەیە دەپرسێت کە لەگەڵیەتی: جوبرەئیل یان میکائیل.",
+     "e": [
+      [
+       "s1",
+       "قُلْتُ لِجِبْرِيلَ مَنْ هَذَا قَالَ هَذَا آدَمُ"
+      ],
+      [
+       "s2",
+       "And Abraham said to Michael, Who is this that sits between the two gates"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا ڕۆحەکان لە لای ڕاست و چەپی ئادەمن، بەڵام لە کتێبە کۆنەکەدا ئادەم لەنێوان دەروازەیەکی بچووک و دەروازەیەکی گەورەدا دانیشتووە.",
+     "e": [
+      [
+       "s1",
+       "رَجُلٌ قَاعِدٌ عَلَى يَمِينِهِ أَسْوِدَةٌ وَعَلَى يَسَارِهِ أَسْوِدَةٌ"
+      ],
+      [
+       "s2",
+       "saw two gates, the one small and the other large"
+      ]
+     ]
+    },
+    {
+     "t": "لە کتێبە کۆنەکەدا گریانەکەی حەوت ئەوەندەی پێکەنینەکەیەتی، بەڵام فەرموودەکە ئەو ژمارەیەی تێدا نییە.",
+     "e": [
+      [
+       "s2",
+       "his weeping exceeded his laughter seven-fold"
+      ]
+     ]
+    },
+    {
+     "t": "گەشتیاری کتێبەکە ئیبراهیمە. لە فەرموودەکەدا پێغەمبەر ﷺ خۆی گەشتیارە و ئیبراهیم خۆی لە ئاسمانی شەشەمە.",
+     "e": [
+      [
+       "s2",
+       "Abraham looked and saw two gates"
+      ],
+      [
+       "s1",
+       "وَإِبْرَاهِيمَ فِي السَّمَاءِ السَّادِسَةِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "وەسیەتنامەی ئیبراهیم کتێبێکی جوولەکەییە کە بە ئەگەری زۆر لە سەدەی یەکەم یان دووەمی زایینیدا نووسراوە.",
+     "e": [
+      [
+       "s3",
+       "probably composed in the 1st or 2nd century AD. It is of Jewish origin"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٤٩",
+     "work": "Sahih al-Bukhari 349",
+     "orig": "فَإِذَا رَجُلٌ قَاعِدٌ عَلَى يَمِينِهِ أَسْوِدَةٌ وَعَلَى يَسَارِهِ أَسْوِدَةٌ، إِذَا نَظَرَ قِبَلَ يَمِينِهِ ضَحِكَ، وَإِذَا نَظَرَ قِبَلَ يَسَارِهِ بَكَى … قُلْتُ لِجِبْرِيلَ مَنْ هَذَا قَالَ هَذَا آدَمُ",
+     "ku": "پیاوێک دانیشتبوو، لە لای ڕاستی کۆمەڵێک هەبوون و لە لای چەپیشی کۆمەڵێک. کە تەماشای لای ڕاستی دەکرد پێدەکەنی و کە تەماشای لای چەپی دەکرد دەگریا. بە جوبرەئیلم گوت: «ئەمە کێیە؟» گوتی: «ئەمە ئادەمە.»",
+     "url": "https://sunnah.com/bukhari:349",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "second-temple",
+     "ref": "وەسیەتنامەی ئیبراهیم، دەقی دووەم ٨",
+     "work": "Testament of Abraham (recension B) 8",
+     "orig": "When, therefore, you see him weeping, know that he has seen many souls being led to destruction, but when you see him laughing, he has seen many souls being led into life",
+     "ku": "کەواتە کاتێک دەیبینیت دەگری، بزانە زۆر ڕۆحی بینیوە کە بەرەو لەناوچوون دەبرێن. کاتێکیش دەیبینیت پێدەکەنێت، زۆر ڕۆحی بینیوە کە بەرەو ژیان دەبرێن.",
+     "url": "https://www.newadvent.org/fathers/1007.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih al-Bukhari 349 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:349"
+    },
+    "s2": {
+     "title": "Testament of Abraham (tr. W. A. Craigie) — New Advent",
+     "url": "https://www.newadvent.org/fathers/1007.htm"
+    },
+    "s3": {
+     "title": "Testament of Abraham - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Testament_of_Abraham"
+    }
+   }
+  },
+  {
+   "id": "enoch-the-first-to-write",
+   "cat": "adam-noah",
+   "title": "یەکەم کەسێک کە نووسی: ئەنۆخ لای جوولەکە و ئیدریس لای موسڵمانان",
+   "common": [
+    {
+     "t": "کتێبی یۆبیلەکان دەڵێت ئەنۆخ یەکەم کەس بوو لەناو مرۆڤدا کە فێری نووسین و زانین بوو. قورتوبیش لە تەفسیری ئایەتی ئیدریسدا دەڵێت ئەو یەکەم کەسە کە بە پێنووس نووسیویەتی.",
+     "e": [
+      [
+       "s1",
+       "the first among men that are born on earth who learnt writing and knowledge and wisdom"
+      ],
+      [
+       "s2",
+       "إِدْرِيسُ عَلَيْهِ السَّلَامُ أَوَّلُ مَنْ خَطَّ بِالْقَلَمِ"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان زانیاریی ئەستێرە و ئاسمانیشی دەدەنە پاڵ.",
+     "e": [
+      [
+       "s1",
+       "who wrote down the signs of heaven according to the order of their months"
+      ],
+      [
+       "s2",
+       "وَأَوَّلُ مَنْ نَظَرَ فِي عِلْمِ النُّجُومِ وَالْحِسَابِ وَسَيْرِهَا"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "خودی قورئان باسی نووسین ناکات. تەنیا دەڵێت ئیدریس ڕاستگۆ و پێغەمبەر بوو و بۆ جێگایەکی بەرز بەرز کراوەتەوە.",
+     "e": [
+      [
+       "s3",
+       "إِنَّهُ كَانَ صِدِّيقًا نَبِيًّا وَرَفَعْنَاهُ مَكَانًا عَلِيًّا"
+      ]
+     ]
+    },
+    {
+     "t": "کە ئیدریس هەمان ئەنۆخە، ڕای بەشێک لە زانایانە و قورئان ناڵێت. قورتوبی خۆی بە «وەک ئەوان دەڵێن» دەیگێڕێتەوە، نەک وەک شتێکی یەکلا.",
+     "e": [
+      [
+       "s2",
+       "وَهُوَ إِدْرِيسُ النَّبِيُّ فِيمَا يَزْعُمُونَ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "کۆنترین نوسخەی کتێبی یۆبیلەکان کە ماوەتەوە نزیکەی ساڵی ١٠٠ی پێش زایین نووسراوەتەوە.",
+     "e": [
+      [
+       "s4",
+       "can be assigned based on the handwriting to about 100 BCE"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "مريم ٥٦-٥٧",
+     "orig": "وَاذْكُرْ فِي الْكِتَابِ إِدْرِيسَ ۚ إِنَّهُ كَانَ صِدِّيقًا نَبِيًّا وَرَفَعْنَاهُ مَكَانًا عَلِيًّا",
+     "ku": "لە کتێبەکەدا باسی ئیدریس بکە. ئەو ڕاستگۆیەکی پێغەمبەر بوو. بۆ جێگایەکی بەرز بەرزمان کردەوە.",
+     "url": "https://quran.com/19/56-57"
+    },
+    {
+     "book": "second-temple",
+     "ref": "کتێبی یۆبیلەکان ٤",
+     "work": "Jubilees 4:17",
+     "orig": "And he was the first among men that are born on earth who learnt writing and knowledge and wisdom and who wrote down the signs of heaven according to the order of their months in a book",
+     "ku": "ئەو یەکەم کەس بوو لەو مرۆڤانەی لەسەر زەوی لەدایک بوون کە فێری نووسین و زانین و دانایی بوو. نیشانەکانی ئاسمانی بەپێی ڕیزی مانگەکانیان لە کتێبێکدا نووسییەوە.",
+     "url": "https://www.pseudepigrapha.com/jubilees/4.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Book of Jubilees 4 (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/jubilees/4.htm"
+    },
+    "s2": {
+     "title": "Tafsir al-Qurtubi on 19:56 — tafsir.app",
+     "url": "https://tafsir.app/qurtubi/19/56"
+    },
+    "s3": {
+     "title": "Qur'an 19:56-57 — quran.com",
+     "url": "https://quran.com/19/56-57"
+    },
+    "s4": {
+     "title": "Book of Jubilees - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    }
+   }
+  },
+  {
+   "id": "the-flood-in-gilgamesh",
+   "cat": "adam-noah",
+   "title": "لافاوەکە لە داستانی گلگامێشدا",
+   "common": [
+    {
+     "t": "هەمان ڕیزی ڕووداو لە هەردووکیاندایە: فەرمان دێت کەشتییەک دروست بکرێت چونکە خراپەکاران لەناو دەبرێن، گیانەوەر سوار دەکرێن، ئاو هەموو شتێک دادەپۆشێت و کەشتییەکە لەسەر چیایەک دەوەستێت.",
+     "e": [
+      [
+       "s1",
+       "وَاصْنَعِ الْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا"
+      ],
+      [
+       "s2",
+       "make a great ship for thee"
+      ],
+      [
+       "s2",
+       "I will destroy the sinners and life"
+      ],
+      [
+       "s3",
+       "وَغِيضَ الْمَاءُ وَقُضِيَ الْأَمْرُ وَاسْتَوَتْ عَلَى الْجُودِيِّ"
+      ],
+      [
+       "s2",
+       "the mountain of Nizir stopped the ship"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا لە هەموو جۆرێک گیانەوەر و لە خێزان سوار دەکرێن.",
+     "e": [
+      [
+       "s4",
+       "قُلْنَا احْمِلْ فِيهَا مِنْ كُلٍّ زَوْجَيْنِ اثْنَيْنِ وَأَهْلَكَ"
+      ],
+      [
+       "s2",
+       "cause to go in the seed of life all of it, to preserve them"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە گلگامێشدا چەندین خواوەند هەن. لە قورئاندا یەک خوا بڕیار دەدات، دوای ئەوەی نووح گەلەکەی خۆی بانگ دەکات و باوەڕ ناهێنن.",
+     "e": [
+      [
+       "s5",
+       "the hunger and thirst of the gods during the flood"
+      ],
+      [
+       "s6",
+       "أَنَّهُ لَنْ يُؤْمِنَ مِنْ قَوْمِكَ إِلَّا مَنْ قَدْ آمَنَ"
+      ]
+     ]
+    },
+    {
+     "t": "چیاکان جیاوازن: جوودی لە قورئاندا و نیزیر لە لەوحەکەدا.",
+     "e": [
+      [
+       "s3",
+       "وَاسْتَوَتْ عَلَى الْجُودِيِّ ۖ وَقِيلَ بُعْدًا لِلْقَوْمِ الظَّالِمِينَ"
+      ],
+      [
+       "s2",
+       "To the country of Nizir, went the ship"
+      ]
+     ]
+    },
+    {
+     "t": "ناردنی کۆتر و قەلەڕەش لە لەوحەکە و تەوراتدا هەیە، بەڵام لە قورئاندا نییە.",
+     "e": [
+      [
+       "s2",
+       "I sent forth a dove, and it left"
+      ],
+      [
+       "s2",
+       "I sent forth a raven, and it left"
+      ],
+      [
+       "s7",
+       "וַיְשַׁלַּ֖ח אֶת־הָֽעֹרֵ֑ב וַיֵּצֵ֤א יָצוֹא֙ וָשׁ֔וֹב"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "داستانی گلگامێش لەنێوان نزیکەی ساڵانی ٢١٠٠ و ١٢٠٠ی پێش زاییندا نووسراوە.",
+     "e": [
+      [
+       "s8",
+       "c. 2100 – c. 1200 BCE"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "هود ٤٤",
+     "orig": "وَقِيلَ يَا أَرْضُ ابْلَعِي مَاءَكِ وَيَا سَمَاءُ أَقْلِعِي وَغِيضَ الْمَاءُ وَقُضِيَ الْأَمْرُ وَاسْتَوَتْ عَلَى الْجُودِيِّ",
+     "ku": "گوترا: «ئەی زەوی! ئاوەکەت قووت بدە. ئەی ئاسمان! بوەستە.» ئاوەکە کەم بووەوە، فەرمانەکە جێبەجێ کرا و کەشتییەکە لەسەر جوودی وەستا.",
+     "url": "https://quran.com/11/44"
+    },
+    {
+     "book": "other",
+     "ref": "داستانی گلگامێش، لەوحی ١١",
+     "work": "Epic of Gilgamesh, tablet XI (tr. George Smith, 1873)",
+     "orig": "make a great ship for thee … I will destroy the sinners and life … cause to go in the seed of life all of it, to preserve them … the mountain of Nizir stopped the ship, and to pass over it, it was not able",
+     "ku": "کەشتییەکی گەورە بۆ خۆت دروست بکە … تاوانباران و ژیان لەناو دەبەم … تۆوی هەموو ژیانێک بخە ناوی تا بیانپارێزیت … چیای نیزیر کەشتییەکەی ڕاگرت و نەیتوانی لێی تێپەڕێت.",
+     "url": "https://en.wikisource.org/wiki/The_Chaldean_Account_of_the_Deluge"
+    },
+    {
+     "book": "torah",
+     "ref": "پەیدابوون ٨:٤",
+     "work": "Genesis 8:4",
+     "orig": "וַתָּ֤נַח הַתֵּבָה֙ בַּחֹ֣דֶשׁ הַשְּׁבִיעִ֔י … עַ֖ל הָרֵ֥י אֲרָרָֽט",
+     "ku": "کەشتییەکە لە مانگی حەوتەمدا … لەسەر چیاکانی ئارارات وەستا.",
+     "url": "https://www.sefaria.org/Genesis.8.4"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 11:37 — quran.com",
+     "url": "https://quran.com/11/37"
+    },
+    "s2": {
+     "title": "George Smith, The Chaldean Account of the Deluge — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Chaldean_Account_of_the_Deluge"
+    },
+    "s3": {
+     "title": "Qur'an 11:44 — quran.com",
+     "url": "https://quran.com/11/44"
+    },
+    "s4": {
+     "title": "Qur'an 11:40 — quran.com",
+     "url": "https://quran.com/11/40"
+    },
+    "s5": {
+     "title": "Gilgamesh flood myth - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gilgamesh_flood_myth"
+    },
+    "s6": {
+     "title": "Qur'an 11:36 — quran.com",
+     "url": "https://quran.com/11/36"
+    },
+    "s7": {
+     "title": "Genesis 8:7 — Sefaria",
+     "url": "https://www.sefaria.org/Genesis.8.7"
+    },
+    "s8": {
+     "title": "Epic of Gilgamesh - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+    }
+   }
+  },
+  {
+   "id": "abraham-sarah-and-the-tyrant",
+   "cat": "patriarchs",
+   "title": "ئیبراهیم و سارا و پاشا زۆردارەکە: نزایەک کە پاشاکەی وەستاند",
+   "common": [
+    {
+     "t": "تەورات دەڵێت فیرعەون سارای برد و خوا پەتای نارد، بەڵام باسی نزا ناکات. فەرموودە و دەستنووسی قومران هەردووکیان نزایەک زیاد دەکەن: داوا لە خوا دەکرێت ڕێگا بە پاشاکە نەدات دەستی بۆ ببات.",
+     "e": [
+      [
+       "s1",
+       "Yahweh afflicted Pharaoh and his house with great plagues because of Sarai"
+      ],
+      [
+       "s2",
+       "فَلاَ تُسَلِّطْ عَلَىَّ الْكَافِرَ"
+      ],
+      [
+       "s3",
+       "May he (i.e., Pharaoh) not have the power to defile my wife for me tonight"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا خوا دەستبەجێ لە پاشاکە دەدات و ناتوانێت نزیکی سارا بکەوێتەوە.",
+     "e": [
+      [
+       "s2",
+       "فَغُطَّ حَتَّى رَكَضَ بِرِجْلِهِ"
+      ],
+      [
+       "s3",
+       "During that night God Most High sent a pestilential spirit to him"
+      ]
+     ]
+    },
+    {
+     "t": "لە کۆتاییی هەردووکیاندا پاشاکە سارا دەگەڕێنێتەوە و هاجەریشی لەگەڵدا دەدات.",
+     "e": [
+      [
+       "s4",
+       "فَأَخْدَمَهَا هَاجَرَ فَأَتَتْهُ، وَهُوَ قَائِمٌ يُصَلِّي"
+      ],
+      [
+       "s3",
+       "that … before her, and also Hagar. So he restored her to me"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا سارا خۆی دەستنوێژ دەگرێت و نزا دەکات. لە دەستنووسەکەدا ئیبراهیم بە گریانەوە نزا دەکات.",
+     "e": [
+      [
+       "s2",
+       "فَقَامَتْ تَوَضَّأُ وَتُصَلِّي فَقَالَتِ اللَّهُمَّ"
+      ],
+      [
+       "s3",
+       "During that night, I prayed and besought and implored"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا پاشاکە داوا لە سارا دەکات نزای بۆ بکات. لە دەستنووسەکەدا ئیبراهیم دەستی لەسەر سەری دادەنێت و چاک دەبێتەوە.",
+     "e": [
+      [
+       "s4",
+       "ادْعِي اللَّهَ لِي وَلاَ أَضُرُّكِ"
+      ],
+      [
+       "s3",
+       "I laid my hands upon his he[ad], and the affliction was removed from him"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئاپۆکریفۆنی پەیدابوون یەکێکە لە دەستنووسەکانی قومران. مێژوونووسان دانانەکەی لەنێوان سەدەی سێیەمی پێش زایین و سەدەی یەکەمی زایینیدا دادەنێن.",
+     "e": [
+      [
+       "s5",
+       "suggested from the 3rd century BC to 1st century AD"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٢١٧",
+     "work": "Sahih al-Bukhari 2217",
+     "orig": "فَقَامَتْ تَوَضَّأُ وَتُصَلِّي فَقَالَتِ اللَّهُمَّ إِنْ كُنْتُ آمَنْتُ بِكَ وَبِرَسُولِكَ وَأَحْصَنْتُ فَرْجِي، إِلاَّ عَلَى زَوْجِي فَلاَ تُسَلِّطْ عَلَىَّ الْكَافِرَ‏.‏ فَغُطَّ حَتَّى رَكَضَ بِرِجْلِهِ",
+     "ku": "سارا هەستا دەستنوێژی گرت و نوێژی کرد و گوتی: «خوایە! ئەگەر باوەڕم بە تۆ و پێغەمبەرەکەت هێنابێت و داوێنم، مێردەکەم نەبێت، لە هەموو کەس پاراستبێت، ئەوا ئەم بێباوەڕەم بەسەردا زاڵ مەکە.» پاشاکە هەناسەی گیرا تا قاچی بە زەویدا دەدا.",
+     "url": "https://sunnah.com/bukhari:2217",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "dead-sea",
+     "ref": "ئاپۆکریفۆنی پەیدابوون (قومران)، ستوونی ٢٠",
+     "work": "Genesis Apocryphon 1QapGen XX (tr. J. C. Reeves)",
+     "orig": "May he (i.e., Pharaoh) not have the power to defile my wife for me tonight",
+     "ku": "[ئیبراهیم نزا دەکات:] با ئەمشەو دەسەڵاتی ئەوەی نەبێت ژنەکەم پیس بکات.",
+     "url": "https://pages.charlotte.edu/john-reeves/course-materials/rels-2104-hebrew-scripturesold-testament/translation-of-1q-genesis-apocryphon/"
+    },
+    {
+     "book": "torah",
+     "ref": "پەیدابوون ١٢:١٧",
+     "work": "Genesis 12:17",
+     "orig": "Yahweh afflicted Pharaoh and his house with great plagues because of Sarai, Abram’s wife",
+     "ku": "یەهوە لەبەر سارای ژنی ئەبرام، فیرعەون و ماڵەکەی تووشی پەتای گەورە کرد.",
+     "url": "https://www.biblegateway.com/passage/?search=Genesis%2012%3A14-20&version=WEB"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Genesis 12:14-20 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Genesis%2012%3A14-20&version=WEB"
+    },
+    "s2": {
+     "title": "Sahih al-Bukhari 2217 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:2217"
+    },
+    "s3": {
+     "title": "1Q Genesis Apocryphon (tr. John C. Reeves) — UNC Charlotte",
+     "url": "https://pages.charlotte.edu/john-reeves/course-materials/rels-2104-hebrew-scripturesold-testament/translation-of-1q-genesis-apocryphon/"
+    },
+    "s4": {
+     "title": "Sahih al-Bukhari 3358 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:3358"
+    },
+    "s5": {
+     "title": "Genesis Apocryphon - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Genesis_Apocryphon"
+    }
+   }
+  },
+  {
+   "id": "touch-me-not-and-the-samaritans",
+   "cat": "moses",
+   "title": "سامیری و سامیرییەکان: «دەستم لێ مەدە»",
+   "common": [
+    {
+     "t": "قورئان دەڵێت سزای سامیری ئەوە بوو کە لە ژیانیدا بڵێت «لا مساس» کە مانای وایە دەستم لێ مەدە. ئیدریسی، جوگرافیناسی سەدەی دوازدەیەم، هەمان وشەی وەک نیشانەی کۆمەڵێکی سامیریی دووڕگەیەکی دەریای سوور دەگێڕێتەوە.",
+     "e": [
+      [
+       "s1",
+       "فَإِنَّ لَكَ فِي الْحَيَاةِ أَنْ تَقُولَ لَا مِسَاسَ"
+      ],
+      [
+       "s2",
+       "Do not touch me (la misas"
+      ],
+      [
+       "s2",
+       "A curious note appears in the geographer Idrisi (Xllth Century"
+      ]
+     ]
+    },
+    {
+     "t": "مۆنتگۆمەری دەڵێت سامیرییەکان یاساکانی پاکی و پیسیی تەورات زۆر بە وردی جێبەجێ دەکەن.",
+     "e": [
+      [
+       "s2",
+       "The Levitical laws of defilement are scrupulously"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "قورئان ناڵێت سامیری باوکی سامیرییەکانە. ئیبن کەسیر سزاکە وا لێک دەداتەوە کە نە ئەو دەست لە خەڵک بدات و نە خەڵک دەست لەو بدەن.",
+     "e": [
+      [
+       "s3",
+       "فَتَنَّا قَوْمَكَ مِنْ بَعْدِكَ وَأَضَلَّهُمُ السَّامِرِيُّ"
+      ],
+      [
+       "s4",
+       "أَيْ: لَا تَمَاسُّ النَّاسَ وَلَا يَمَسُّونَكَ"
+      ]
+     ]
+    },
+    {
+     "t": "مۆنتگۆمەری دەڵێت ئەم قسەیە لە نووسینی موسڵماناندا لەبارەی سامیرییەکانەوە زۆر دووبارە دەبێتەوە، بەڵام کۆچی سامیرییەکان بۆ ئەو ناوچەیە بە دوور نازانێت.",
+     "e": [
+      [
+       "s2",
+       "This incorporates a frequent"
+      ],
+      [
+       "s2",
+       "Muslim reference to the Samaritans"
+      ],
+      [
+       "s2",
+       "to the far south is not improbable in view of"
+      ]
+     ]
+    }
+   ],
+   "strength": "theme",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "طه ٩٧",
+     "orig": "قَالَ فَاذْهَبْ فَإِنَّ لَكَ فِي الْحَيَاةِ أَنْ تَقُولَ لَا مِسَاسَ",
+     "ku": "گوتی: «بڕۆ! لە ژیاندا بەشی تۆ ئەوەیە بڵێیت دەستم لێ مەدە.»",
+     "url": "https://quran.com/20/97"
+    },
+    {
+     "book": "other",
+     "ref": "گێڕانەوەی ئیدریسی لەبارەی سامیرییەکانەوە",
+     "work": "al-Idrisi, quoted by J. A. Montgomery",
+     "orig": "when one wishes to injure another, the latter says to him: 'Do not touch me (la misas).' They descend from the Jews who worshipped the golden calf at the time of Moses",
+     "ku": "کاتێک یەکێک دەیەوێت زیان بە یەکێکی تر بگەیەنێت، ئەوی تر پێی دەڵێت: «دەستم لێ مەدە.» ئەوان لەو جوولەکانەن کە لە سەردەمی مووسادا گوێرەکە زێڕینەکەیان پەرست.",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 20:97 — quran.com",
+     "url": "https://quran.com/20/97"
+    },
+    "s2": {
+     "title": "J. A. Montgomery, The Samaritans (1907) — Internet Archive",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    },
+    "s3": {
+     "title": "Qur'an 20:85 — quran.com",
+     "url": "https://quran.com/20/85"
+    },
+    "s4": {
+     "title": "Tafsir Ibn Kathir on 20:97 — tafsir.app",
+     "url": "https://tafsir.app/ibn-katheer/20/97"
+    }
+   }
+  },
+  {
+   "id": "jobs-worms-and-his-wifes-hair",
+   "cat": "kings-prophets",
+   "title": "ئەیووب: کرمەکان و قژە فرۆشراوەکەی ژنەکەی",
+   "common": [
+    {
+     "t": "وەسیەتنامەی ئەیووب و چیرۆکی تەفسیرەکان هەردووکیان دەڵێن ژنەکەی ئەیووب لە برسیدا قژی خۆی بە نان گۆڕییەوە.",
+     "e": [
+      [
+       "s1",
+       "give me the hair of thine head and take three loaves of bread for it"
+      ],
+      [
+       "s2",
+       "فَجَزَّتْ قَرْنًا مِنْ رَأْسِهَا، فَبَاعَتْهُ بِرَغِيفٍ"
+      ]
+     ]
+    },
+    {
+     "t": "وەسیەتنامەکە و گێڕانەوەیەک کە قورتوبی دەیهێنێت، دەڵێن کرمێک لە لەشی کەوت و ئەیووب گەڕاندییەوە جێگای خۆی.",
+     "e": [
+      [
+       "s1",
+       "when a single worm crept off my body, I put it back"
+      ],
+      [
+       "s3",
+       "السَّابِعُ- أَنَّ دُودَةً سَقَطَتْ"
+      ],
+      [
+       "s3",
+       "مِنْ لَحْمِهِ فَأَخَذَهَا وَرَدَّهَا فِي مَوْضِعِهَا"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "قورئان ئەم وردەکارییانەی نەهێناوە. تەنیا باسی ئازاری ئەیووب و کانیاوەکە و سوێندەکەی دەکات.",
+     "e": [
+      [
+       "s4",
+       "ارْكُضْ بِرِجْلِكَ ۖ هَٰذَا مُغْتَسَلٌ بَارِدٌ وَشَرَابٌ"
+      ],
+      [
+       "s4",
+       "وَخُذْ بِيَدِكَ ضِغْثًا فَاضْرِبْ بِهِ وَلَا تَحْنَثْ"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن عەرەبی، بەپێی گێڕانەوەی قورتوبی، چیرۆکی کرمەکە بە زۆر دوور دەزانێت و دەڵێت پێویستی بە گێڕانەوەیەکی دروست هەیە.",
+     "e": [
+      [
+       "s3",
+       "وهذا بعيد جدا مَعَ أَنَّهُ يَفْتَقِرُ إِلَى نَقْلٍ صَحِيحٍ"
+      ]
+     ]
+    },
+    {
+     "t": "لە وەسیەتنامەکەدا کڕیاری قژەکە شەیتانە و سێ نانی پێ دەدات. لە گێڕانەوەکەی بەغەوییدا نانێکە و وەهبی کوڕی مونەبیه گێڕاویەتییەوە.",
+     "e": [
+      [
+       "s1",
+       "But Satan said to her"
+      ],
+      [
+       "s2",
+       "ذكره الطبري: ١٧ / ٦٦ عن وهب بن منبه"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "وەسیەتنامەی ئەیووب لە سەدەی یەکەمی پێش زایین یان سەدەی یەکەمی زایینیدا نووسراوە.",
+     "e": [
+      [
+       "s5",
+       "written in the 1st century BC or the 1st century AD"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "ص ٤١-٤٢",
+     "orig": "وَاذْكُرْ عَبْدَنَا أَيُّوبَ إِذْ نَادَىٰ رَبَّهُ أَنِّي مَسَّنِيَ الشَّيْطَانُ بِنُصْبٍ وَعَذَابٍ ارْكُضْ بِرِجْلِكَ ۖ هَٰذَا مُغْتَسَلٌ بَارِدٌ وَشَرَابٌ",
+     "ku": "باسی بەندەمان ئەیووب بکە، کاتێک هاواری لە پەروەردگاری کرد: «شەیتان تووشی ماندووێتی و ئازاری کردووم.» [پێمان گوت:] «پێت لە زەوی بدە. ئەمە ئاوێکی ساردە بۆ خۆشۆردن و خواردنەوە.»",
+     "url": "https://quran.com/38/41-44"
+    },
+    {
+     "book": "second-temple",
+     "ref": "وەسیەتنامەی ئەیووب ٥:٨",
+     "work": "Testament of Job 5",
+     "orig": "And when a single worm crept off my body, I put it back saying: \"Remain on the spot where thou hast been placed until He who hath sent thee will order thee elsewhere",
+     "ku": "کاتێک کرمێک لە لەشم دەخشییە خوارەوە، دەمگەڕاندەوە و دەمگوت: «لەو شوێنەی تێیدا دانراویت بمێنەرەوە تا ئەوەی ناردوویتی فەرمانێکی ترت پێ دەدات.»",
+     "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-pseudepigrapha/testament-of-job/"
+    },
+    {
+     "book": "athar",
+     "ref": "تەفسیری بەغەویی، الأنبياء ٨٣ (گێڕانەوەیەکی وەهب)",
+     "work": "Tafsir al-Baghawi on 21:83",
+     "orig": "فَجَزَّتْ قَرْنًا مِنْ رَأْسِهَا، فَبَاعَتْهُ بِرَغِيفٍ فَأَتَتْهُ بِهِ، فَقَالَ لَهَا: أَيْنَ قَرْنُكِ",
+     "ku": "پرچێکی لە سەری بڕی و بە نانێک فرۆشتی و بۆی هێنا. پێی گوت: «کوا پرچەکەت؟»",
+     "url": "https://tafsir.app/baghawi/21/83"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Testament of Job (English translation) — Wesley Center Online",
+     "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-pseudepigrapha/testament-of-job/"
+    },
+    "s2": {
+     "title": "Tafsir al-Baghawi on 21:83 — tafsir.app",
+     "url": "https://tafsir.app/baghawi/21/83"
+    },
+    "s3": {
+     "title": "Tafsir al-Qurtubi on 21:83 — tafsir.app",
+     "url": "https://tafsir.app/qurtubi/21/83"
+    },
+    "s4": {
+     "title": "Qur'an 38:41-44 — quran.com",
+     "url": "https://quran.com/38/41-44"
+    },
+    "s5": {
+     "title": "Testament of Job - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Testament_of_Job"
+    }
+   }
+  },
+  {
+   "id": "messengers-to-every-people-and-a-last-one",
+   "cat": "kings-prophets",
+   "title": "هەموو گەلێک نێردراوی بۆ هاتووە: لە قورئاندا و لە قسەی مانیدا",
+   "common": [
+    {
+     "t": "مانی، کە لە سەدەی سێیەمی زایینیدا ئایینێکی دامەزراند، گوتوویەتی نێردراوانی خوا لە هەموو سەردەمێکدا هاتوون و لەم دوایین سەردەمەدا وەحی بە هۆی خۆیەوە هاتووە. قورئانیش دەڵێت هیچ گەلێک نییە ئاگادارکەرەوەیەکی بۆ نەهاتبێت و محەمەد ﷺ کۆتاییی پێغەمبەرانە.",
+     "e": [
+      [
+       "s1",
+       "the apostles of God have never ceased to bring wisdom and work here"
+      ],
+      [
+       "s1",
+       "in this last age, the revelation came"
+      ],
+      [
+       "s2",
+       "وَإِنْ مِنْ أُمَّةٍ إِلَّا خَلَا فِيهَا نَذِيرٌ"
+      ],
+      [
+       "s3",
+       "وَلَٰكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ"
+      ],
+      [
+       "s4",
+       "3rd-century prophet and founder of Manichaeism"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "مانی بودا و زەردەشت و عیسا بە نێردراوانی پێش خۆی دادەنێت. قورئان ناوی بودا و زەردەشتی وەک پێغەمبەر نەهێناوە.",
+     "e": [
+      [
+       "s1",
+       "the Apostle Buddha into the countries of India"
+      ],
+      [
+       "s1",
+       "the apostle Zoroaster into Persia"
+      ],
+      [
+       "s5",
+       "وَرُسُلًا قَدْ قَصَصْنَاهُمْ عَلَيْكَ مِنْ قَبْلُ وَرُسُلًا لَمْ نَقْصُصْهُمْ عَلَيْكَ"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان دەڵێت محەمەد ﷺ پێغەمبەری خوا و کۆتاییی پێغەمبەرانە. لە دەقەکەی مانیدا مانی خۆی نێردراوی دوایین سەردەمە.",
+     "e": [
+      [
+       "s3",
+       "وَلَٰكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ"
+      ],
+      [
+       "s1",
+       "through Myself, Mani, the apostle of the true God"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئەم دەقەی مانی بیروونی، زانای سەدەی دەیەم، بە عەرەبی گێڕاویەتییەوە، واتە دوای قورئان. لێکۆڵەرێک دەڵێت زۆر پێ دەچێت بیروونی خۆی وشەی «دوایین پێغەمبەر»ی لە قورئانەوە وەرگرتبێت.",
+     "e": [
+      [
+       "s1",
+       "quotations were brought in Arabic by al-Biruni"
+      ],
+      [
+       "s4",
+       "According to al-Biruni, a 10th-century Iranian scholar"
+      ],
+      [
+       "s4",
+       "derived from the Quran by al-Biruni in order to formulate"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "فاطر ٢٤",
+     "orig": "إِنَّا أَرْسَلْنَاكَ بِالْحَقِّ بَشِيرًا وَنَذِيرًا ۚ وَإِنْ مِنْ أُمَّةٍ إِلَّا خَلَا فِيهَا نَذِيرٌ",
+     "ku": "ئێمە تۆمان بە هەق وەک مزگێنیدەر و ئاگادارکەرەوە ناردووە. هیچ گەلێک نییە ئاگادارکەرەوەیەکی تێدا نەبووبێت.",
+     "url": "https://quran.com/35/24"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٥٣٥",
+     "work": "Sahih al-Bukhari 3535",
+     "orig": "إِنَّ مَثَلِي وَمَثَلَ الأَنْبِيَاءِ مِنْ قَبْلِي كَمَثَلِ رَجُلٍ بَنَى بَيْتًا فَأَحْسَنَهُ وَأَجْمَلَهُ، إِلاَّ مَوْضِعَ لَبِنَةٍ مِنْ زَاوِيَةٍ … فَأَنَا اللَّبِنَةُ، وَأَنَا خَاتِمُ النَّبِيِّينَ",
+     "ku": "نموونەی من و پێغەمبەرانی پێش من وەک پیاوێک وایە کە ماڵێکی دروست کردووە و جوان و ڕازاوەی کردووە، تەنیا شوێنی خشتێک نەبێت لە گۆشەیەکدا … من ئەو خشتەم و من کۆتاییی پێغەمبەرانم.",
+     "url": "https://sunnah.com/bukhari:3535",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "other",
+     "ref": "شابوهرەگان، کتێبی مانی",
+     "work": "Mani, Shabuhragan, quoted by al-Biruni",
+     "orig": "in one age through the Apostle Buddha into the countries of India; in another, through the apostle Zoroaster into Persia",
+     "ku": "لە سەردەمێکدا لە ڕێگەی بودای نێردراوەوە [هاتن] بۆ وڵاتانی هیند و لە سەردەمێکی تردا لە ڕێگەی زەردەشتی نێردراوەوە بۆ وڵاتی فارس.",
+     "url": "https://en.wikipedia.org/wiki/Shabuhragan"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Shabuhragan - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shabuhragan"
+    },
+    "s2": {
+     "title": "Qur'an 35:24 — quran.com",
+     "url": "https://quran.com/35/24"
+    },
+    "s3": {
+     "title": "Qur'an 33:40 — quran.com",
+     "url": "https://quran.com/33/40"
+    },
+    "s4": {
+     "title": "Mani (prophet) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mani_(prophet)"
+    },
+    "s5": {
+     "title": "Qur'an 4:164 — quran.com",
+     "url": "https://quran.com/4/164"
+    }
+   }
+  },
+  {
+   "id": "no-marriage-with-a-niece",
+   "cat": "law",
+   "title": "هاوسەرگیری لەگەڵ کچی برا و کچی خوشک قەدەغەیە",
+   "common": [
+    {
+     "t": "قورئان و بەڵگەنامەی دیمەشق و سامیرییەکان هەر سێیان هاوسەرگیریی مام و خاڵ لەگەڵ برازا و خوشکەزا قەدەغە دەکەن.",
+     "e": [
+      [
+       "s1",
+       "وَبَنَاتُ الْأَخِ وَبَنَاتُ الْأُخْتِ"
+      ],
+      [
+       "s2",
+       "And they take (to wife) each his brother"
+      ],
+      [
+       "s2",
+       "and let not the daughter of the brother uncover the nakedness of the brother of her father"
+      ],
+      [
+       "s3",
+       "the marriage with a niece is prohibited"
+      ]
+     ]
+    },
+    {
+     "t": "بەڵگەنامەی دیمەشق هۆکارەکە ڕوون دەکاتەوە: ئەو یاسایەی بۆ پیاوان نووسراوە بۆ ژنانیشە.",
+     "e": [
+      [
+       "s2",
+       "the same law holds for females"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "تەلموود پێچەوانەیە: ستایشی ئەو کەسە دەکات کە کچی خوشکی خۆی دەهێنێت.",
+     "e": [
+      [
+       "s4",
+       "וְהַנּוֹשֵׂא אֶת בַּת אֲחוֹתוֹ"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان دایک و خوشکی شیریش قەدەغە دەکات و فەرموودەکە برازای شیریش. ئەمە لەم بەشەی بەڵگەنامەی دیمەشقدا نییە.",
+     "e": [
+      [
+       "s1",
+       "وَأُمَّهَاتُكُمُ اللَّاتِي أَرْضَعْنَكُمْ وَأَخَوَاتُكُمْ مِنَ الرَّضَاعَةِ"
+      ],
+      [
+       "s5",
+       "إِنَّهَا ابْنَةُ أَخِي مِنَ الرَّضَاعَةِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەڵگەنامەی دیمەشق لەناو دەستنووسەکانی قومرانیشدا دۆزراوەتەوە. مێژوونووسان ئەو مامۆستایەی باسی دەکات بۆ نزیکەی ساڵانی ١٧٠ بۆ ١٥٠ی پێش زایین دەگەڕێننەوە.",
+     "e": [
+      [
+       "s6",
+       "historians date the Teacher to circa 170-150 BCE"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی نەریتی کۆن، تەلموودی بابل نزیکەی ساڵی ٥٠٠ی زایینی تەواو بووە، بەڵام ڕێکەوتێکی درەنگتر، واتە ناوەڕاستی سەدەی شەشەم، ئێستا بە ڕاستتر دادەنرێت.",
+     "e": [
+      [
+       "s7",
+       "around 500 CE, although it is more likely that this happened in the middle of the sixth century"
+      ],
+      [
+       "s8",
+       "whose death in 499 marks, according to an ancient tradition, the end of the amoraic period"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "النساء ٢٣",
+     "orig": "حُرِّمَتْ عَلَيْكُمْ أُمَّهَاتُكُمْ وَبَنَاتُكُمْ وَأَخَوَاتُكُمْ وَعَمَّاتُكُمْ وَخَالَاتُكُمْ وَبَنَاتُ الْأَخِ وَبَنَاتُ الْأُخْتِ",
+     "ku": "دایکتان و کچتان و خوشکتان و پوورتان [خوشکی باوک و خوشکی دایک] و کچی برا و کچی خوشکتان لێ قەدەغە کراوە.",
+     "url": "https://quran.com/4/23"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥١٠٠",
+     "work": "Sahih al-Bukhari 5100",
+     "orig": "إِنَّهَا ابْنَةُ أَخِي مِنَ الرَّضَاعَةِ",
+     "ku": "ئەو [کچی حەمزە] کچی برای شیریمە.",
+     "url": "https://sunnah.com/bukhari:5100",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "dead-sea",
+     "ref": "بەڵگەنامەی دیمەشق ٥:٧-١٠",
+     "work": "Damascus Document (CD) 5:7-10",
+     "orig": "So the law of intercourse for males is written, and the same law holds for females; and let not the daughter of the brother uncover the nakedness of the brother of her father: he is near of kin",
+     "ku": "یاسای هاوسەرگیری بۆ پیاوان نووسراوە و هەمان یاسا بۆ ژنانیشە. با کچی برا ڕووتیی برای باوکی دەرنەخات، چونکە خزمی نزیکە.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/zadokite.html"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، یێڤامۆت ٦٢b",
+     "work": "Babylonian Talmud, Yevamot 62b",
+     "orig": "וְהַנּוֹשֵׂא אֶת בַּת אֲחוֹתוֹ",
+     "ku": "ئەوەی کچی خوشکی خۆی دەهێنێت.",
+     "url": "https://www.sefaria.org/Yevamot.62b"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 4:23 — quran.com",
+     "url": "https://quran.com/4/23"
+    },
+    "s2": {
+     "title": "Fragments of a Zadokite Work, the Damascus Document (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/zadokite.html"
+    },
+    "s3": {
+     "title": "J. A. Montgomery, The Samaritans (1907) — Internet Archive",
+     "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+    },
+    "s4": {
+     "title": "Yevamot 62b — Sefaria",
+     "url": "https://www.sefaria.org/Yevamot.62b"
+    },
+    "s5": {
+     "title": "Sahih al-Bukhari 5100 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:5100"
+    },
+    "s6": {
+     "title": "Damascus Document - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Damascus_Document"
+    },
+    "s7": {
+     "title": "Talmud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Talmud"
+    },
+    "s8": {
+     "title": "Talmud — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/14213-talmud"
+    }
+   }
+  },
+  {
+   "id": "the-accused-wife-swears",
+   "cat": "law",
+   "title": "ژنێک کە مێردەکەی بێ شایەت تۆمەتباری دەکات، بە سوێند خۆی دەپارێزێت",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا ئەگەر مێردێک ژنەکەی بە زینا تۆمەتبار بکات و شایەت نەبێت، ژنەکە بە سوێندخواردن لە سزا ڕزگاری دەبێت.",
+     "e": [
+      [
+       "s1",
+       "وَلَمْ يَكُنْ لَهُمْ شُهَدَاءُ إِلَّا أَنْفُسُهُمْ"
+      ],
+      [
+       "s1",
+       "وَيَدْرَأُ عَنْهَا الْعَذَابَ أَنْ تَشْهَدَ أَرْبَعَ شَهَادَاتٍ بِاللَّهِ"
+      ],
+      [
+       "s2",
+       "she must take an oath and then may return to her house"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە قورئاندا مێردەکەش دەبێت چوار جار سوێند بخوات و جاری پێنجەم نەفرەت لە خۆی بکات ئەگەر درۆ بکات. لە حەمووڕابیدا تەنیا ژنەکە سوێند دەخوات.",
+     "e": [
+      [
+       "s1",
+       "وَالْخَامِسَةُ أَنَّ لَعْنَتَ اللَّهِ عَلَيْهِ إِنْ كَانَ مِنَ الْكَاذِبِينَ"
+      ],
+      [
+       "s2",
+       "If a man bring a charge against"
+      ]
+     ]
+    },
+    {
+     "t": "لە حەمووڕابیدا ژنەکە دەگەڕێتەوە ماڵەکەی. لە فەرموودەکەدا دوای سوێندەکان ژن و مێردەکە لێک جیا دەبنەوە.",
+     "e": [
+      [
+       "s2",
+       "and then may return to her house"
+      ],
+      [
+       "s3",
+       "فَفَرَّقَ بَيْنَهُمَا، وَأَلْحَقَ الْوَلَدَ بِالْمَرْأَةِ"
+      ]
+     ]
+    },
+    {
+     "t": "حەمووڕابی بۆ ژنێک کە خەڵک پەنجەی بۆ درێژ دەکەن تاقیکردنەوەی ڕووباری داناوە. قورئان ئەمەی نییە.",
+     "e": [
+      [
+       "s2",
+       "she shall jump into the river for her husband"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "یاساکانی حەمووڕابی نزیکەی ساڵی ١٧٥٣ی پێش زایین دانراون، واتە زیاتر لە دوو هەزار ساڵ پێش قورئان.",
+     "e": [
+      [
+       "s4",
+       "Created c. 1753 BC; 3779 years ago"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "النور ٦-٩",
+     "orig": "وَالَّذِينَ يَرْمُونَ أَزْوَاجَهُمْ وَلَمْ يَكُنْ لَهُمْ شُهَدَاءُ إِلَّا أَنْفُسُهُمْ فَشَهَادَةُ أَحَدِهِمْ أَرْبَعُ شَهَادَاتٍ بِاللَّهِ … وَيَدْرَأُ عَنْهَا الْعَذَابَ أَنْ تَشْهَدَ أَرْبَعَ شَهَادَاتٍ بِاللَّهِ ۙ إِنَّهُ لَمِنَ الْكَاذِبِينَ",
+     "ku": "ئەوانەی هاوسەرەکانیان تۆمەتبار دەکەن و جگە لە خۆیان شایەتیان نییە، شایەتیی هەریەکەیان ئەوەیە چوار جار بە خوا سوێند بخوات … سزاش لەسەر ژنەکە لا دەچێت بەوەی چوار جار بە خوا سوێند بخوات کە مێردەکە لە درۆزنانە.",
+     "url": "https://quran.com/24/6-9"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥٣١٥",
+     "work": "Sahih al-Bukhari 5315",
+     "orig": "لاَعَنَ بَيْنَ رَجُلٍ وَامْرَأَتِهِ، فَانْتَفَى مِنْ وَلَدِهَا فَفَرَّقَ بَيْنَهُمَا، وَأَلْحَقَ الْوَلَدَ بِالْمَرْأَةِ",
+     "ku": "لیعانی لەنێوان پیاوێک و ژنەکەیدا کرد و پیاوەکە منداڵەکەی بە هی خۆی نەزانی. لێکی جیا کردنەوە و منداڵەکەی دایە پاڵ دایکی.",
+     "url": "https://sunnah.com/bukhari:5315",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "other",
+     "ref": "یاساکانی حەمووڕابی ١٣١",
+     "work": "Code of Hammurabi 131 (tr. L. W. King)",
+     "orig": "If a man bring a charge against one's wife, but she is not surprised with another man, she must take an oath and then may return to her house",
+     "ku": "ئەگەر پیاوێک ژنەکەی تۆمەتبار بکات بەڵام لەگەڵ پیاوێکی تردا نەگیرابێت، دەبێت سوێند بخوات و ئینجا دەتوانێت بگەڕێتەوە ماڵەکەی.",
+     "url": "https://avalon.law.yale.edu/ancient/hamcode.asp"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 24:6-9 — quran.com",
+     "url": "https://quran.com/24/6-9"
+    },
+    "s2": {
+     "title": "The Code of Hammurabi (tr. L. W. King) — The Avalon Project, Yale",
+     "url": "https://avalon.law.yale.edu/ancient/hamcode.asp"
+    },
+    "s3": {
+     "title": "Sahih al-Bukhari 5315 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:5315"
+    },
+    "s4": {
+     "title": "Code of Hammurabi - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+    }
+   }
+  },
+  {
+   "id": "no-payment-when-the-crop-is-destroyed",
+   "cat": "law",
+   "title": "ئەگەر بەرهەم فەوتا، پارەکە داوا ناکرێت",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن ئەگەر کارەساتێک بەرهەمەکەی فەوتاند، داوای پارە لە زیانلێکەوتووەکە ناکرێت: لە فەرموودەکەدا فرۆشیار لە کڕیار و لە یاساکەی حەمووڕابیدا خاوەن قەرز لە قەرزار، لەو ساڵەدا.",
+     "e": [
+      [
+       "s1",
+       "فَأَصَابَتْهُ جَائِحَةٌ فَلاَ يَحِلُّ لَكَ أَنْ تَأْخُذَ مِنْهُ شَيْئًا"
+      ],
+      [
+       "s2",
+       "a storm prostrates the grain, or the harvest fail"
+      ],
+      [
+       "s2",
+       "in that year he need not give his creditor any grain"
+      ]
+     ]
+    },
+    {
+     "t": "قورئانیش دەڵێت مۆڵەت بە قەرزاری تەنگدەست بدرێت.",
+     "e": [
+      [
+       "s3",
+       "وَإِنْ كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "یاساکەی حەمووڕابی لەبارەی قەرزەوەیە و تەنیا باسی ئەو ساڵە دەکات، کە سوودەکەی تێدا نادرێت. قورئان سوودی بە تەواوی قەدەغە کردووە.",
+     "e": [
+      [
+       "s2",
+       "pays no rent for this year"
+      ],
+      [
+       "s4",
+       "وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا"
+      ]
+     ]
+    },
+    {
+     "t": "فەرموودەکە لەبارەی فرۆشتنی بەروبوومەوەیە: وەرگرتنی پارەکە وەک خواردنی ماڵی برایە بە ناهەق.",
+     "e": [
+      [
+       "s1",
+       "بِمَ تَأْخُذُ مَالَ أَخِيكَ بِغَيْرِ حَقٍّ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "یاساکانی حەمووڕابی نزیکەی ساڵی ١٧٥٣ی پێش زایین دانراون، واتە زیاتر لە دوو هەزار ساڵ پێش قورئان.",
+     "e": [
+      [
+       "s5",
+       "Created c. 1753 BC; 3779 years ago"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ١٥٥٤",
+     "work": "Sahih Muslim 1554",
+     "orig": "لَوْ بِعْتَ مِنْ أَخِيكَ ثَمَرًا فَأَصَابَتْهُ جَائِحَةٌ فَلاَ يَحِلُّ لَكَ أَنْ تَأْخُذَ مِنْهُ شَيْئًا بِمَ تَأْخُذُ مَالَ أَخِيكَ بِغَيْرِ حَقٍّ",
+     "ku": "ئەگەر بەروبوومێکت بە براکەت فرۆشت و کارەساتێک بەسەریدا هات، بۆت حەڵاڵ نییە هیچی لێ وەربگریت. بە چی ماڵی براکەت بە ناهەق دەبەیت؟",
+     "url": "https://sunnah.com/muslim:1554a",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "quran",
+     "ref": "البقرة ٢٨٠",
+     "orig": "وَإِنْ كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ ۚ وَأَنْ تَصَدَّقُوا خَيْرٌ لَكُمْ",
+     "ku": "ئەگەر قەرزارەکە لە تەنگیدا بوو، با مۆڵەتی بدرێت تا دەستی دەکرێتەوە. ئەگەر بیکەنە خێر، بۆ ئێوە باشترە.",
+     "url": "https://quran.com/2/280"
+    },
+    {
+     "book": "other",
+     "ref": "یاساکانی حەمووڕابی ٤٨",
+     "work": "Code of Hammurabi 48 (tr. L. W. King)",
+     "orig": "If any one owe a debt for a loan, and a storm prostrates the grain, or the harvest fail … in that year he need not give his creditor any grain",
+     "ku": "ئەگەر کەسێک قەرزی لەسەر بێت و زریان گەنمەکەی بخات یان دروێنەکە نەبێت … ئەو ساڵە پێویست ناکات هیچ گەنمێک بداتە خاوەن قەرزەکەی.",
+     "url": "https://avalon.law.yale.edu/ancient/hamcode.asp"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih Muslim 1554 — sunnah.com",
+     "url": "https://sunnah.com/muslim:1554a"
+    },
+    "s2": {
+     "title": "The Code of Hammurabi (tr. L. W. King) — The Avalon Project, Yale",
+     "url": "https://avalon.law.yale.edu/ancient/hamcode.asp"
+    },
+    "s3": {
+     "title": "Qur'an 2:280 — quran.com",
+     "url": "https://quran.com/2/280"
+    },
+    "s4": {
+     "title": "Qur'an 2:275 — quran.com",
+     "url": "https://quran.com/2/275"
+    },
+    "s5": {
+     "title": "Code of Hammurabi - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+    }
+   }
+  },
+  {
+   "id": "a-third-of-the-night-awake",
+   "cat": "worship",
+   "title": "سێیەکی شەو بۆ خوێندنەوە و نوێژ",
+   "common": [
+    {
+     "t": "هەموویان باسی سێیەکی شەو دەکەن کە بۆ نوێژ یان خوێندنەوەی کتێبی خوا تەرخان دەکرێت.",
+     "e": [
+      [
+       "s1",
+       "أَدْنَىٰ مِنْ ثُلُثَيِ اللَّيْلِ وَنِصْفَهُ وَثُلُثَهُ وَطَائِفَةٌ مِنَ الَّذِينَ مَعَكَ"
+      ],
+      [
+       "s2",
+       "وَكَانَ يَنَامُ نِصْفَ اللَّيْلِ وَيَقُومُ ثُلُثَهُ"
+      ],
+      [
+       "s3",
+       "shall watch in community for a third of every night of the year, to read the book"
+      ]
+     ]
+    },
+    {
+     "t": "لە قورئان و دەستووری کۆمەڵدا کۆمەڵێک خەڵک ئەم کارە دەکەن، نەک تەنیا یەک کەس.",
+     "e": [
+      [
+       "s1",
+       "وَطَائِفَةٌ مِنَ الَّذِينَ مَعَكَ"
+      ],
+      [
+       "s3",
+       "to study Law and 8. to pray together"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە قورئاندا بارەکە سووک دەکرێتەوە و دەفەرموێت ئەوەندەی ئاسانە بخوێنن. لە قومراندا یاسایەکی چەسپاوی هەموو ساڵە.",
+     "e": [
+      [
+       "s1",
+       "فَاقْرَءُوا مَا تَيَسَّرَ مِنَ الْقُرْآنِ"
+      ],
+      [
+       "s3",
+       "for a third of every night of the year"
+      ]
+     ]
+    },
+    {
+     "t": "فەرموودەکە ئەم شێوەیە دەداتە پاڵ داوود پێغەمبەر.",
+     "e": [
+      [
+       "s2",
+       "أَحَبُّ الصَّلاَةِ إِلَى اللَّهِ صَلاَةُ دَاوُدَ ـ عَلَيْهِ السَّلاَمُ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "دەستووری کۆمەڵ یەکێکە لە کۆنترین دەستنووسەکانی کۆمەڵی قومران و وا دادەنرێت نزیکەی ساڵی ١٠٠ی پێش زایین دانرابێت.",
+     "e": [
+      [
+       "s4",
+       "hypothesized composition date of around 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "المزمل ٢٠",
+     "orig": "إِنَّ رَبَّكَ يَعْلَمُ أَنَّكَ تَقُومُ أَدْنَىٰ مِنْ ثُلُثَيِ اللَّيْلِ وَنِصْفَهُ وَثُلُثَهُ وَطَائِفَةٌ مِنَ الَّذِينَ مَعَكَ",
+     "ku": "پەروەردگارت دەزانێت کە تۆ و کۆمەڵێک لەوانەی لەگەڵتدان، نزیکەی دوو لەسەر سێی شەو یان نیوەی یان سێیەکی هەڵدەستن.",
+     "url": "https://quran.com/73/20"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ١١٣١",
+     "work": "Sahih al-Bukhari 1131",
+     "orig": "أَحَبُّ الصَّلاَةِ إِلَى اللَّهِ صَلاَةُ دَاوُدَ ـ عَلَيْهِ السَّلاَمُ … وَكَانَ يَنَامُ نِصْفَ اللَّيْلِ وَيَقُومُ ثُلُثَهُ وَيَنَامُ سُدُسَهُ",
+     "ku": "خۆشەویستترین نوێژ لای خوا نوێژی داوودە (سەلامی لێ بێت) … ئەو نیوەی شەو دەخەوت و سێیەکی هەڵدەستا و شەشیەکی دەخەوتەوە.",
+     "url": "https://sunnah.com/bukhari:1131",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "dead-sea",
+     "ref": "دەستووری کۆمەڵ (قومران)، ستوونی ٦",
+     "work": "Community Rule 1QS VI, 7 (tr. G. Vermes)",
+     "orig": "shall watch in community for a third of every night of the year, to read the book and to study Law",
+     "ku": "[کۆمەڵەکە] سێیەکی هەموو شەوێکی ساڵ پێکەوە بەخەبەر دەبن، بۆ ئەوەی کتێبەکە بخوێننەوە و لە یاسا بکۆڵنەوە.",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 73:20 — quran.com",
+     "url": "https://quran.com/73/20"
+    },
+    "s2": {
+     "title": "Sahih al-Bukhari 1131 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:1131"
+    },
+    "s3": {
+     "title": "Community Rule 1QS (tr. G. Vermes) — University of Pennsylvania",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    },
+    "s4": {
+     "title": "Community Rule - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_Rule"
+    }
+   }
+  },
+  {
+   "id": "do-not-spit-where-people-worship",
+   "cat": "worship",
+   "title": "تف نەکردن لە شوێنی کۆبوونەوە و پەرستن",
+   "common": [
+    {
+     "t": "هەردووکیان تفکردن لە شوێنی کۆبوونەوەی باوەڕداران بە هەڵە دەزانن و سزا یان کەفارەتێکی بۆ دادەنێن.",
+     "e": [
+      [
+       "s1",
+       "الْبُزَاقُ فِي الْمَسْجِدِ خَطِيئَةٌ، وَكَفَّارَتُهَا دَفْنُهَا"
+      ],
+      [
+       "s2",
+       "Whoever has spat in an Assembly of the Congregation shall do penance for thirty days"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "کەفارەتەکە لە فەرموودەکەدا تەنیا ناشتنی تفەکەیە. سزای قومران سی ڕۆژ تۆبەیە.",
+     "e": [
+      [
+       "s1",
+       "الْبُزَاقُ فِي الْمَسْجِدِ خَطِيئَةٌ، وَكَفَّارَتُهَا دَفْنُهَا"
+      ],
+      [
+       "s2",
+       "shall do penance for thirty days"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "دەستووری کۆمەڵ یەکێکە لە کۆنترین دەستنووسەکانی کۆمەڵی قومران و وا دادەنرێت نزیکەی ساڵی ١٠٠ی پێش زایین دانرابێت.",
+     "e": [
+      [
+       "s3",
+       "hypothesized composition date of around 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٤١٥",
+     "work": "Sahih al-Bukhari 415",
+     "orig": "الْبُزَاقُ فِي الْمَسْجِدِ خَطِيئَةٌ، وَكَفَّارَتُهَا دَفْنُهَا",
+     "ku": "تفکردن لە مزگەوتدا گوناهە و کەفارەتەکەی ناشتنی تفەکەیە.",
+     "url": "https://sunnah.com/bukhari:415",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "dead-sea",
+     "ref": "دەستووری کۆمەڵ (قومران)، ستوونی ٧",
+     "work": "Community Rule 1QS VII, 13 (tr. G. Vermes)",
+     "orig": "Whoever has spat in an Assembly of the Congregation shall do penance for thirty days",
+     "ku": "هەرکەسێک لە کۆبوونەوەی کۆمەڵدا تفی کردبێت، سی ڕۆژ تۆبە دەکات.",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih al-Bukhari 415 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:415"
+    },
+    "s2": {
+     "title": "Community Rule 1QS (tr. G. Vermes) — University of Pennsylvania",
+     "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+    },
+    "s3": {
+     "title": "Community Rule - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_Rule"
+    }
+   }
+  },
+  {
+   "id": "mother-who-strengthens-her-children",
+   "cat": "ethics",
+   "title": "دایک و منداڵ کە مردنیان هەڵبژارد و لە ئایینەکەیان نەگەڕانەوە",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا پاشایەکی زۆردار خەڵک ناچار دەکات لە ئایینەکەیان بگەڕێنەوە و ئەوانەی ناگەڕێنەوە بە ئاگر دەسووتێنێت.",
+     "e": [
+      [
+       "s1",
+       "مَنْ لَمْ يَرْجِعْ عَنْ دِينِهِ فَأَحْمُوهُ فِيهَا"
+      ],
+      [
+       "s2",
+       "the king gave orders to bring him to the fire"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا دایکێک لەگەڵ منداڵیدا لە ناوەڕاستی چیرۆکەکەدایە و یەکیان هانی ئەوی تر دەدات ئارام بگرێت.",
+     "e": [
+      [
+       "s1",
+       "يَا أُمَّهِ اصْبِرِي فَإِنَّكِ عَلَى الْحَقِّ"
+      ],
+      [
+       "s2",
+       "She exhorted each one of them in the language of their fathers"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا منداڵەکە قسە دەکات و هانی دایکی دەدات. لە کتێبی مەکابییەکاندا دایکەکە هانی حەوت کوڕەکەی دەدات.",
+     "e": [
+      [
+       "s1",
+       "فَقَالَ لَهَا الْغُلاَمُ يَا أُمَّهِ اصْبِرِي"
+      ],
+      [
+       "s2",
+       "seven brothers and their mother were at the king’s command taken"
+      ]
+     ]
+    },
+    {
+     "t": "لە کتێبی دووەمی مەکابییەکاندا پاشاکە ناچاریان دەکات گۆشتی بەراز بخۆن. لە فەرموودەکەدا سزاکەیان لەبەر باوەڕهێنانیانە بە پەروەردگاری کوڕە لاوەکە.",
+     "e": [
+      [
+       "s2",
+       "to compel them to taste of the abominable swine’s flesh"
+      ],
+      [
+       "s1",
+       "آمَنَّا بِرَبِّ الْغُلاَمِ آمَنَّا بِرَبِّ الْغُلاَمِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "دووەمی مەکابییەکان بە ئەگەری زۆر لەنێوان ساڵانی ١٥٠ و ١٠٠ی پێش زاییندا نووسراوە.",
+     "e": [
+      [
+       "s3",
+       "likely written some time between 150 and 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٣٠٠٥",
+     "work": "Sahih Muslim 3005",
+     "orig": "حَتَّى جَاءَتِ امْرَأَةٌ وَمَعَهَا صَبِيٌّ لَهَا فَتَقَاعَسَتْ أَنْ تَقَعَ فِيهَا فَقَالَ لَهَا الْغُلاَمُ يَا أُمَّهِ اصْبِرِي فَإِنَّكِ عَلَى الْحَقِّ",
+     "ku": "تا ژنێک هات کە منداڵێکی پێ بوو و دوودڵ بوو لەوەی خۆی بخاتە ناوی [ئاگرەکە]. منداڵەکە پێی گوت: «دایە! ئارام بگرە، چونکە لەسەر هەقیت.»",
+     "url": "https://sunnah.com/muslim:3005",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "second-temple",
+     "ref": "دووەمی مەکابییەکان ٧:٢٠-٢٩",
+     "work": "2 Maccabees 7:29",
+     "orig": "Don’t be afraid of this butcher, but, proving yourself worthy of your brothers, accept your death, that in God’s mercy I may receive you again with your brothers",
+     "ku": "لەم قەسابە مەترسە. نیشانی بدە کە شایستەی براکانتیت و مردنەکەت قبووڵ بکە، تا بە میهرەبانیی خوا لەگەڵ براکانتدا وەرت بگرمەوە.",
+     "url": "https://ebible.org/eng-web/2MA07.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih Muslim 3005 — sunnah.com",
+     "url": "https://sunnah.com/muslim:3005"
+    },
+    "s2": {
+     "title": "2 Maccabees 7 (World English Bible) — eBible.org",
+     "url": "https://ebible.org/eng-web/2MA07.htm"
+    },
+    "s3": {
+     "title": "2 Maccabees - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Maccabees"
+    }
+   }
+  },
+  {
+   "id": "the-loud-voice-of-the-ass",
+   "cat": "wisdom",
+   "title": "ئامۆژگاری بۆ کوڕ: دەنگت نزم بکە، دەنگی کەر ناخۆشە",
+   "common": [
+    {
+     "t": "لوقمان لە قورئاندا و ئەحیقار لە چیرۆکەکەیدا هەردووکیان ئامۆژگاریی کوڕەکەیان دەکەن دەنگی نزم بکات و لە ڕۆیشتندا ڕێک بێت. هەردووکیان کەر وەک نموونەی دەنگی بەرز دەهێننەوە.",
+     "e": [
+      [
+       "s1",
+       "وَاغْضُضْ مِنْ صَوْتِكَ ۚ إِنَّ أَنْكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ"
+      ],
+      [
+       "s2",
+       "soften thy voice, and be courteous, and walk in the straight path"
+      ],
+      [
+       "s2",
+       "the ass would build many houses every day"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان بە «کوڕم» دەست پێ دەکەن. ویکیپیدیا دەڵێت «ئەی کوڕم»ی لوقمان لە زۆر وتەی ئەحیقاریشدا هەیە و ئایەتی ١٨ لەگەڵ یەکێک لە وتەکانی بەراورد کراوە.",
+     "e": [
+      [
+       "s3",
+       "يَا بُنَيَّ إِنَّهَا إِنْ تَكُ مِثْقَالَ حَبَّةٍ مِنْ خَرْدَلٍ"
+      ],
+      [
+       "s4",
+       "which is found in many of the aphorisms attributed to Ahikar"
+      ],
+      [
+       "s4",
+       "the admonition in verse 18 (31:18) has been compared to one of Ahikar's maxims"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ئەحیقار گاڵتەیەک دەکات: ئەگەر خانوو بە دەنگی بەرز دروست بکرایە، کەر ڕۆژانە زۆر خانووی دروست دەکرد. قورئان دەڵێت ناخۆشترین دەنگ دەنگی کەرە.",
+     "e": [
+      [
+       "s2",
+       "if it were by a loud voice that a house was built"
+      ],
+      [
+       "s1",
+       "إِنَّ أَنْكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ"
+      ]
+     ]
+    },
+    {
+     "t": "لە قورئاندا لوقمان یەکەم جار کوڕەکەی لە هاوبەشدانان بۆ خوا ئاگادار دەکاتەوە.",
+     "e": [
+      [
+       "s5",
+       "يَا بُنَيَّ لَا تُشْرِكْ بِاللَّهِ ۖ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "کۆنترین نوسخەی چیرۆکی ئەحیقار بە ئارامیی سەدەی پێنجەمی پێش زایینە و لە ئێلێفانتینی میسر دۆزراوەتەوە.",
+     "e": [
+      [
+       "s6",
+       "Aramaic script. 5th century BCE. From Elephantine, Egypt"
+      ]
+     ]
+    },
+    {
+     "t": "ئەم وەرگێڕانە لە دەقێکی درەنگترەوەیە، نەک لەو نوسخە کۆنەوە: چیرۆکەکە لە سریانییەوە کراوەتە عەرەبی. هەندێک لە وتەکانی ئەحیقار لە عەرەبیدا دراونەتە پاڵ لوقمان.",
+     "e": [
+      [
+       "s6",
+       "The latter was translated into Armenian and Arabic"
+      ],
+      [
+       "s6",
+       "Some Ahiqar elements were transferred to Luqman in the Arabic adaptations"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "لقمان ١٩",
+     "orig": "وَاقْصِدْ فِي مَشْيِكَ وَاغْضُضْ مِنْ صَوْتِكَ ۚ إِنَّ أَنْكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ",
+     "ku": "بە میانەڕەوی بڕۆ و دەنگت نزم بکە. ناخۆشترین دەنگ دەنگی کەرە.",
+     "url": "https://quran.com/31/19"
+    },
+    {
+     "book": "other",
+     "ref": "چیرۆکی ئەحیقار، ئامۆژگارییەکان",
+     "work": "The Story of Ahikar, maxims",
+     "orig": "soften thy voice, and be courteous, and walk in the straight path, and be not foolish. And raise not thy voice when thou laughest, for if it were by a loud voice that a house was built, the ass would build many houses every day",
+     "ku": "دەنگت نەرم بکە و بەڕێز بە و بە ڕێگای ڕاستدا بڕۆ و گەمژە مەبە. کە پێدەکەنیت دەنگت بەرز مەکەرەوە، چونکە ئەگەر خانوو بە دەنگی بەرز دروست بکرایە، کەر هەموو ڕۆژێک زۆر خانووی دروست دەکرد.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/ahikar.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 31:19 — quran.com",
+     "url": "https://quran.com/31/19"
+    },
+    "s2": {
+     "title": "The Story of Ahikar — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/ahikar.htm"
+    },
+    "s3": {
+     "title": "Qur'an 31:16 — quran.com",
+     "url": "https://quran.com/31/16"
+    },
+    "s4": {
+     "title": "Luqman - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Luqman"
+    },
+    "s5": {
+     "title": "Qur'an 31:13 — quran.com",
+     "url": "https://quran.com/31/13"
+    },
+    "s6": {
+     "title": "Story of Ahikar - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Story_of_Ahikar"
+    }
+   }
+  },
+  {
+   "id": "nothing-more-bitter-than-poverty",
+   "cat": "wisdom",
+   "title": "ئامۆژگاری بۆ کوڕ: هیچم لە هەژاری تاڵتر نەچێژتووە",
+   "common": [
+    {
+     "t": "وتەیەکی ئەحیقار و وتەیەک کە حەسەنی بەسری دەیداتە پاڵ لوقمان، زۆر لە یەک نزیکن: تاڵیم چێژتووە و هیچم لە هەژاری تاڵتر نەبینیوە.",
+     "e": [
+      [
+       "s1",
+       "وذُقْتُ المُرَّ فَلَمْ أذُقْ شَيْئًا هو أمَرُّ مِنَ الفَقْرِ"
+      ],
+      [
+       "s2",
+       "I have found nothing more bitter than poverty and scarcity"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان ئامۆژگارییەکی تریشیان وەک یەکە: ئەگەر کەسێکی دانات نییە بینێریت، خۆت بڕۆ.",
+     "e": [
+      [
+       "s1",
+       "لا تُرْسِلْ رَسُولَكَ جاهِلًا، فَإنْ لَمْ تَجِدْ حَكِيمًا، فَكُنْ رَسُولَ نَفْسِكَ"
+      ],
+      [
+       "s2",
+       "if thou send a fool, do not order him, but go thyself and do thy business"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ئەمە نە ئایەتی قورئانە و نە فەرموودەی پێغەمبەر ﷺ. وتەیەکە حەسەنی بەسری لە لوقمانەوە گێڕاویەتییەوە و سیوتی لە تەفسیری سوورەتی لوقماندا هێناویەتی.",
+     "e": [
+      [
+       "s1",
+       "عَنِ الحَسَنِ، أنَّ لُقْمانَ قالَ لِابْنِهِ: يا بُنَيَّ، حَمَلْتُ الجَنْدَلَ"
+      ]
+     ]
+    },
+    {
+     "t": "لە وتەکەی لوقماندا دراوسێی خراپ قورسترین شتە. ئەم بەشە لەم دەقەی ئەحیقاردا نییە.",
+     "e": [
+      [
+       "s1",
+       "فَلَمْ أحْمِلْ شَيْئًا هو أثْقَلُ مِن جارِ السُّوءِ"
+      ],
+      [
+       "s2",
+       "I have eaten a colocynth, and swallowed aloes"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "کۆنترین نوسخەی چیرۆکی ئەحیقار بە ئارامیی سەدەی پێنجەمی پێش زایینە و لە ئێلێفانتینی میسر دۆزراوەتەوە.",
+     "e": [
+      [
+       "s3",
+       "Aramaic script. 5th century BCE. From Elephantine, Egypt"
+      ]
+     ]
+    },
+    {
+     "t": "ویکیپیدیا دەڵێت زۆر لەو وتانەی دراونەتە پاڵ لوقمان لە وتەکانی ئەحیقار دەچن و دەکرێت پێش ئیسلام گەیشتبنە نیمچەدوورگەی عەرەبی.",
+     "e": [
+      [
+       "s4",
+       "Many sayings attributed to Luqman resemble those of Ahikar"
+      ],
+      [
+       "s4",
+       "had already reached the Arabian Peninsula in the pre-Islamic period"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "athar",
+     "ref": "وتەی لوقمان بە گێڕانەوەی حەسەنی بەسری، لە «الدر المنثور»ی سیوتیدا",
+     "work": "Saying of Luqman reported by al-Hasan al-Basri, in al-Suyuti, al-Durr al-Manthur on 31:12",
+     "orig": "يا بُنَيَّ، حَمَلْتُ الجَنْدَلَ والحَدِيدَ وكُلَّ شَيْءٍ ثَقِيلٍ، فَلَمْ أحْمِلْ شَيْئًا هو أثْقَلُ مِن جارِ السُّوءِ، وذُقْتُ المُرَّ فَلَمْ أذُقْ شَيْئًا هو أمَرُّ مِنَ الفَقْرِ",
+     "ku": "کوڕم! بەرد و ئاسن و هەموو شتێکی قورسم هەڵگرتووە و هیچم هەڵنەگرتووە لە دراوسێی خراپ قورستر بێت. تاڵیم چێژتووە و هیچم نەچێژتووە لە هەژاری تاڵتر بێت.",
+     "url": "https://tafsir.app/aldur-almanthoor/31/12"
+    },
+    {
+     "book": "other",
+     "ref": "چیرۆکی ئەحیقار، ئامۆژگاریی ٤٠",
+     "work": "The Story of Ahikar, maxim 40",
+     "orig": "I have eaten a colocynth, and swallowed aloes, and I have found nothing more bitter than poverty and scarcity",
+     "ku": "[کوڕم!] گوژاڵکم خواردووە و سەبرم قووت داوە و هیچم نەدۆزیوەتەوە لە هەژاری و کەمی تاڵتر بێت.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/ahikar.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "الباحث القرآني",
+     "url": "https://tafsir.app/aldur-almanthoor/31/12"
+    },
+    "s2": {
+     "title": "The Story of Ahikar — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/ahikar.htm"
+    },
+    "s3": {
+     "title": "Story of Ahikar - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Story_of_Ahikar"
+    },
+    "s4": {
+     "title": "Luqman - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Luqman"
+    }
+   }
+  },
+  {
+   "id": "the-lord-comes-with-rows-of-angels",
+   "cat": "afterlife",
+   "title": "پەروەردگار و فریشتەکان ڕیز ڕیز: هاتن بۆ دادگایی",
+   "common": [
+    {
+     "t": "هەر سێ دەق ڕۆژی دادگایی بە هاتنی خوا لەگەڵ فریشتەکاندا وێنا دەکەن.",
+     "e": [
+      [
+       "s1",
+       "وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا"
+      ],
+      [
+       "s2",
+       "He cometh with ten thousands of His holy ones To execute judgement upon all"
+      ],
+      [
+       "s5",
+       "the Lord came with ten thousands of his holy ones"
+      ]
+     ]
+    },
+    {
+     "t": "لە قورئاندا زەوی ورد و خاش دەکرێت و لە ئەنۆخدا چیا بەرزەکان دەلەرزن و گردەکان نزم دەبنەوە.",
+     "e": [
+      [
+       "s1",
+       "كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا"
+      ],
+      [
+       "s2",
+       "the high mountains shall be shaken, And the high hills shall be made low"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "قورئان دەڵێت فریشتەکان ڕیز ڕیزن و لەوێدا دۆزەخ دەهێنرێت. ئەنۆخ ژمارە دەدات: دەیان هەزار پیرۆز.",
+     "e": [
+      [
+       "s1",
+       "وَالْمَلَكُ صَفًّا صَفًّا وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ"
+      ],
+      [
+       "s2",
+       "He cometh with ten thousands of His holy ones"
+      ]
+     ]
+    },
+    {
+     "t": "موفەسیرەکان لە مانای «هاتنی خوا»دا جیاوازن: ئیبن کەسیر دەڵێت خوا بۆ بڕیاردان دێت، چۆن بیەوێت. حەسەنی بەسری دەڵێت مەبەست فەرمان و بڕیاری خوایە.",
+     "e": [
+      [
+       "s3",
+       "فَيَجِيءُ الرَّبُّ تَعَالَى لِفَصْلِ الْقَضَاءِ كَمَا يَشَاءُ"
+      ],
+      [
+       "s6",
+       "أَيْ أَمْرُهُ وَقَضَاؤُهُ، قَالَهُ الْحَسَنُ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی ویکیپیدیا بەشە کۆنەکانی کتێبی ئەنۆخی یەکەم نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، نزیکەی ساڵی ١٠٠ی پێش زایین.",
+     "e": [
+      [
+       "s4",
+       "c. 300–200 BC (Book of Parables c. 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "الفجر ٢١-٢٣",
+     "orig": "كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ",
+     "ku": "نەخێر! کاتێک زەوی بە تەواوی ورد و خاش کرا و پەروەردگارت هات و فریشتەکانیش ڕیز ڕیز هاتن و لەو ڕۆژەدا دۆزەخ هێنرا …",
+     "url": "https://quran.com/89/21-23"
+    },
+    {
+     "book": "second-temple",
+     "ref": "ئەنۆخی یەکەم ١:٩",
+     "work": "1 Enoch 1:9",
+     "orig": "And behold! He cometh with ten thousands of His holy ones To execute judgement upon all",
+     "ku": "ببینە! لەگەڵ دەیان هەزار لە پیرۆزەکانیدا دێت بۆ ئەوەی حوکم بەسەر هەمووان جێبەجێ بکات.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    {
+     "book": "nt",
+     "ref": "نامەی یەهوودا ١٤-١٥",
+     "work": "Jude 14-15",
+     "orig": "the Lord came with ten thousands of his holy ones … to execute judgment on all",
+     "ku": "ببینن! پەروەردگار لەگەڵ دەیان هەزار لە پیرۆزەکانیدا هات، بۆ ئەوەی حوکم بەسەر هەمووان جێبەجێ بکات.",
+     "url": "https://www.biblegateway.com/passage/?search=Jude%201%3A14-15&version=WEB"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 89:21-23 — quran.com",
+     "url": "https://quran.com/89/21-23"
+    },
+    "s2": {
+     "title": "1 Enoch (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    "s3": {
+     "title": "Tafsir Ibn Kathir on 89:22 — tafsir.app",
+     "url": "https://tafsir.app/ibn-katheer/89/22"
+    },
+    "s4": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    },
+    "s5": {
+     "title": "Jude 1:14-15 (WEB) — Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Jude%201%3A14-15&version=WEB"
+    },
+    "s6": {
+     "title": "Tafsir al-Qurtubi on 89:22 — tafsir.app",
+     "url": "https://tafsir.app/qurtubi/89/22"
+    }
+   }
+  },
+  {
+   "id": "hell-of-fire-and-of-ice",
+   "cat": "afterlife",
+   "title": "دۆزەخ: ئاگر و سەهۆڵ پێکەوە",
+   "common": [
+    {
+     "t": "هەموویان دەڵێن دۆزەخ تەنیا گەرمی نییە و سەرمای سەختیشی تێدایە.",
+     "e": [
+      [
+       "s1",
+       "فَأَشَدُّ مَا تَجِدُونَ فِي الْحَرِّ، وَأَشَدُّ مَا تَجِدُونَ مِنَ الزَّمْهَرِيرِ"
+      ],
+      [
+       "s2",
+       "וְאַחַר כָּךְ הוּא מַכְנִיסָן לָאוֹר"
+      ],
+      [
+       "s2",
+       "וְאַחַר כָּךְ הוּא מַכְנִיסָן לְשֶׁלֶג"
+      ],
+      [
+       "s3",
+       "that whole place is everywhere fire, and everywhere (there is) frost and ice"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا دۆزەخ دوو هەناسە دەدات و سەرما و گەرمای دنیا لێیەوە دێت: هەناسەیەک لە زستاندا و هەناسەیەک لە هاویندا.",
+     "e": [
+      [
+       "s1",
+       "فَأَذِنَ لَهَا بِنَفَسَيْنِ نَفَسٍ فِي الشِّتَاءِ وَنَفَسٍ فِي الصَّيْفِ"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموودی ئۆرشەلیم دەڵێت سزای ئەو خراپەکارانە دوازدە مانگە: یەکەم جار دەیانخاتە ئاگرەوە و پاشان دەیانخاتە بەفرەوە. فەرموودەکە باسی ئەم ماوەیە ناکات.",
+     "e": [
+      [
+       "s2",
+       "דָּן אֶת הָרְשָׁעִים בָּגֵיהִנָּם שְׁנֵים עָשָׂר חוֹדֶשׁ"
+      ]
+     ]
+    },
+    {
+     "t": "لە قورئاندا وشەی «زەمهەریر» تەنیا بۆ ئەوە هاتووە کە لە بەهەشتدا سەرما نییە.",
+     "e": [
+      [
+       "s4",
+       "لَا يَرَوْنَ فِيهَا شَمْسًا وَلَا زَمْهَرِيرًا"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئەنۆخی دووەم تەنیا لە دەستنووسی سەدەکانی ناوەڕاستدا ماوەتەوە. بۆ نووسینی لە سەدەی یەکەمی پێش زایینەوە تا سەدەی دەیەمی زایینی پێشنیار کراوە و زۆر جار کۆتاییی سەدەی یەکەمی زایینی پەسەند دەکرێت. بۆیە ناتوانرێت بە دڵنیایی بگوترێت هەر ڕستەیەکی پێش قورئانە.",
+     "e": [
+      [
+       "s5",
+       "the book has survived only in the medieval manuscripts"
+      ],
+      [
+       "s5",
+       "Dates ranging from the 1st century BCE to the 10th century CE have been proposed, with the late 1st century CE often preferred"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموودی ئۆرشەلیم نزیکەی ساڵی ٤٠٠ی زایینی کۆ کراوەتەوە.",
+     "e": [
+      [
+       "s6",
+       "or about the year 400 c.e"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٢٦٠",
+     "work": "Sahih al-Bukhari 3260",
+     "orig": "اشْتَكَتِ النَّارُ إِلَى رَبِّهَا، فَقَالَتْ رَبِّ أَكَلَ بَعْضِي بَعْضًا، فَأَذِنَ لَهَا بِنَفَسَيْنِ نَفَسٍ فِي الشِّتَاءِ وَنَفَسٍ فِي الصَّيْفِ، فَأَشَدُّ مَا تَجِدُونَ فِي الْحَرِّ، وَأَشَدُّ مَا تَجِدُونَ مِنَ الزَّمْهَرِيرِ",
+     "ku": "ئاگر سکاڵای لای پەروەردگاری کرد و گوتی: «پەروەردگارم! بەشێکم بەشێکی خوارد.» ئینجا مۆڵەتی دوو هەناسەی دایێ: هەناسەیەک لە زستاندا و هەناسەیەک لە هاویندا. ئەوە سەختترین گەرما و سەختترین سەرمایە کە دەیبینن.",
+     "url": "https://sunnah.com/bukhari:3260",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی ئۆرشەلیم، سەنهێدرین ١٠:٣",
+     "work": "Jerusalem Talmud, Sanhedrin 10:3",
+     "orig": "וְאַחַר כָּךְ הוּא מַכְנִיסָן לָאוֹר וְהֵן אוֹמְרִים. הוֹי הוֹי. וְאַחַר כָּךְ הוּא מַכְנִיסָן לְשֶׁלֶג וְהֵן אוֹמְרִים. וַוי וַוי",
+     "ku": "پاشان دەیانخاتە ئاگرەوە و دەڵێن «وەی، وەی.» دوای ئەوە دەیانخاتە بەفرەوە و دەڵێن «وای، وای.»",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Sanhedrin.10.3"
+    },
+    {
+     "book": "second-temple",
+     "ref": "ئەنۆخی دووەم ١٠:١",
+     "work": "2 Enoch 10:1",
+     "orig": "that whole place is everywhere fire, and everywhere (there is) frost and ice, thirst and shivering",
+     "ku": "ئەو شوێنە هەمووی لە هەر لایەکەوە ئاگرە و لە هەر لایەکیشەوە شەختە و سەهۆڵ و تینوێتی و لەرزینە.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enochs2.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih al-Bukhari 3260 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:3260"
+    },
+    "s2": {
+     "title": "Jerusalem Talmud Sanhedrin 10:3 — Sefaria",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Sanhedrin.10.3"
+    },
+    "s3": {
+     "title": "2 Enoch, the Secrets of Enoch — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enochs2.htm"
+    },
+    "s4": {
+     "title": "Qur'an 76:13 — quran.com",
+     "url": "https://quran.com/76/13"
+    },
+    "s5": {
+     "title": "2 Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Enoch"
+    },
+    "s6": {
+     "title": "Talmud, Jerusalem (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/talmud-jerusalem"
+    }
+   }
+  },
+  {
+   "id": "spirits-wait-apart-until-the-judgement",
+   "cat": "afterlife",
+   "title": "ڕۆحەکان تا ڕۆژی دادگایی لە جێگای خۆیان چاوەڕوان دەبن",
+   "common": [
+    {
+     "t": "هەموویان دەڵێن لەنێوان مردن و ڕۆژی زیندووبوونەوەدا قۆناغێک هەیە کە ڕۆحەکان تێیدا دەمێننەوە.",
+     "e": [
+      [
+       "s1",
+       "وَمِنْ وَرَائِهِمْ بَرْزَخٌ إِلَىٰ يَوْمِ يُبْعَثُونَ"
+      ],
+      [
+       "s2",
+       "till the great day of judgement and punishment"
+      ]
+     ]
+    },
+    {
+     "t": "هەر لەو قۆناغەدا چاک و خراپ لە یەکتر جیان: لە فەرموودەکەدا یەکێک جێگای بەهەشتی پیشان دەدرێت و یەکێک هی دۆزەخ. لە کتێبی ئەنۆخیشدا کانیاوی ڕووناک بۆ چاکانە و ئازار بۆ خراپانە.",
+     "e": [
+      [
+       "s3",
+       "إِنْ كَانَ مِنْ أَهْلِ الْجَنَّةِ فَمِنْ أَهْلِ الْجَنَّةِ، وَإِنْ كَانَ مِنْ أَهْلِ النَّارِ فَمِنْ أَهْلِ النَّارِ"
+      ],
+      [
+       "s2",
+       "for) the spirits of the righteous, in which there is the bright spring of water"
+      ],
+      [
+       "s2",
+       "Here their spirits shall be set apart in this great pain"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "کتێبی ئەنۆخ شوێنەکە وەسف دەکات: چاڵی قووڵ لە چیایەکی ڕۆژاوادا. قورئان تەنیا وشەی «بەرزەخ» دەڵێت و شوێنەکەی دیاری ناکات.",
+     "e": [
+      [
+       "s2",
+       "another great and high mountain [and] of hard rock"
+      ],
+      [
+       "s1",
+       "وَمِنْ وَرَائِهِمْ بَرْزَخٌ إِلَىٰ يَوْمِ يُبْعَثُونَ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی ویکیپیدیا بەشە کۆنەکانی کتێبی ئەنۆخی یەکەم نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، نزیکەی ساڵی ١٠٠ی پێش زایین.",
+     "e": [
+      [
+       "s4",
+       "c. 300–200 BC (Book of Parables c. 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "المؤمنون ١٠٠",
+     "orig": "كَلَّا ۚ إِنَّهَا كَلِمَةٌ هُوَ قَائِلُهَا ۖ وَمِنْ وَرَائِهِمْ بَرْزَخٌ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+     "ku": "نەخێر! ئەوە تەنیا قسەیەکە ئەو دەیڵێت. لە پشتیانەوە بەرزەخێک هەیە تا ئەو ڕۆژەی زیندوو دەکرێنەوە.",
+     "url": "https://quran.com/23/100"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ١٣٧٩",
+     "work": "Sahih al-Bukhari 1379",
+     "orig": "إِنَّ أَحَدَكُمْ إِذَا مَاتَ عُرِضَ عَلَيْهِ مَقْعَدُهُ بِالْغَدَاةِ وَالْعَشِيِّ … فَيُقَالُ هَذَا مَقْعَدُكَ حَتَّى يَبْعَثَكَ اللَّهُ يَوْمَ الْقِيَامَةِ",
+     "ku": "کاتێک یەکێک لە ئێوە دەمرێت، بەیانیان و ئێواران جێگاکەی خۆی پیشان دەدرێت … ئینجا پێی دەگوترێت: «ئەمە جێگای تۆیە تا ئەو کاتەی خوا لە ڕۆژی قیامەتدا زیندووت دەکاتەوە.»",
+     "url": "https://sunnah.com/bukhari:1379",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "second-temple",
+     "ref": "ئەنۆخی یەکەم ٢٢:٩-١١",
+     "work": "1 Enoch 22:9-11",
+     "orig": "These three have been made that the spirits of the dead might be separated … Here their spirits shall be set apart in this great pain till the great day of judgement",
+     "ku": "ئەم سێ شوێنە بۆ ئەوە دروست کراون کە ڕۆحی مردووان لە یەکتر جیا بکرێنەوە … لێرەدا ڕۆحەکانیان لەم ئازارە گەورەیەدا جیا دەکرێنەوە تا ڕۆژی گەورەی دادگایی.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 23:100 — quran.com",
+     "url": "https://quran.com/23/100"
+    },
+    "s2": {
+     "title": "1 Enoch (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    "s3": {
+     "title": "Sahih al-Bukhari 1379 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:1379"
+    },
+    "s4": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    }
+   }
+  },
+  {
+   "id": "the-earth-gives-back-what-it-holds",
+   "cat": "afterlife",
+   "title": "زەوی ئەوەی تێیدایە دەیداتەوە",
+   "common": [
+    {
+     "t": "هەموویان ڕۆژی زیندووبوونەوە وەک ئەوە وێنا دەکەن کە زەوی ئەوەی تێیدایە دەری دەهێنێت یان دەیداتەوە.",
+     "e": [
+      [
+       "s1",
+       "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا"
+      ],
+      [
+       "s2",
+       "وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ"
+      ],
+      [
+       "s3",
+       "The earth will restore those who are asleep in it"
+      ],
+      [
+       "s4",
+       "shall the earth also give back that which has been entrusted to it"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "کتێبی عەزرا دەڵێت مەسیحەکە دوای چوار سەد ساڵ دەمرێت و جیهان حەوت ڕۆژ بێدەنگ دەبێت. قورئان لەم ئایەتانەدا هیچ ماوەیەک باس ناکات.",
+     "e": [
+      [
+       "s3",
+       "rejoice four hundred years"
+      ],
+      [
+       "s3",
+       "will die, along with all of those who have the breath of life"
+      ],
+      [
+       "s3",
+       "the world will be turned into the old silence seven days"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان دەڵێت لەو ڕۆژەدا زەوی هەواڵەکانی خۆیشی دەگێڕێتەوە.",
+     "e": [
+      [
+       "s5",
+       "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی ویکیپیدیا کتێبی چوارەمی عەزرا بە ئەگەری زۆر لە کۆتاییی سەدەی یەکەمی زایینیدا نووسراوە، بەڵام هەندێک تا ساڵی ٢١٨ی زایینی دوای دەخەن.",
+     "e": [
+      [
+       "s6",
+       "toward the end of the first century, perhaps 90–96, though some suggest a date as late as 218"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ویکیپیدیا بەشە کۆنەکانی کتێبی ئەنۆخی یەکەم نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، نزیکەی ساڵی ١٠٠ی پێش زایین.",
+     "e": [
+      [
+       "s7",
+       "c. 300–200 BC (Book of Parables c. 100 BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "الزلزلة ١-٢",
+     "orig": "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا",
+     "ku": "کاتێک زەوی بە لەرزینی خۆی لەرزێنرا و بارە قورسەکانی خۆی دەرهێنا.",
+     "url": "https://quran.com/99/1-2"
+    },
+    {
+     "book": "quran",
+     "ref": "الانشقاق ٣-٤",
+     "orig": "وَإِذَا الْأَرْضُ مُدَّتْ وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ",
+     "ku": "کاتێک زەوی ڕاکێشرا و ئەوەی تێیدایە فڕێی دا و چۆڵ بوو.",
+     "url": "https://quran.com/84/3-4"
+    },
+    {
+     "book": "second-temple",
+     "ref": "چوارەمی عەزرا ٧:٣٢",
+     "work": "4 Ezra (2 Esdras) 7:32",
+     "orig": "The earth will restore those who are asleep in it, and the dust those who dwell in it in silence",
+     "ku": "زەوی ئەوانە دەگەڕێنێتەوە کە تێیدا نوستوون و خۆڵیش ئەوانە کە بە بێدەنگی تێیدا نیشتەجێن.",
+     "url": "https://ebible.org/eng-web/2ES07.htm"
+    },
+    {
+     "book": "second-temple",
+     "ref": "ئەنۆخی یەکەم ٥١:١",
+     "work": "1 Enoch 51:1",
+     "orig": "in those days shall the earth also give back that which has been entrusted to it, And Sheol also shall give back that which it has received",
+     "ku": "لەو ڕۆژانەدا زەوی ئەوە دەداتەوە کە پێی سپێردراوە و شیئۆل [جیهانی مردووان]یش ئەوە دەداتەوە کە وەری گرتووە.",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 99:1-2 — quran.com",
+     "url": "https://quran.com/99/1-2"
+    },
+    "s2": {
+     "title": "Qur'an 84:3-4 — quran.com",
+     "url": "https://quran.com/84/3-4"
+    },
+    "s3": {
+     "title": "2 Esdras 7 (World English Bible) — eBible.org",
+     "url": "https://ebible.org/eng-web/2ES07.htm"
+    },
+    "s4": {
+     "title": "1 Enoch (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+    },
+    "s5": {
+     "title": "Qur'an 99:4-5 — quran.com",
+     "url": "https://quran.com/99/4-5"
+    },
+    "s6": {
+     "title": "2 Esdras - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Esdras"
+    },
+    "s7": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    }
+   }
+  },
+  {
+   "id": "no-father-can-help-his-son-that-day",
+   "cat": "afterlife",
+   "title": "لەو ڕۆژەدا باوک فریای منداڵی ناکەوێت",
+   "common": [
+    {
+     "t": "هەردووکیان هەمان نموونە دەهێننەوە: لە ڕۆژی دادگاییدا باوک ناتوانێت شتێک بۆ منداڵی بکات و منداڵیش ناتوانێت شتێک بۆ باوکی بکات.",
+     "e": [
+      [
+       "s1",
+       "يَوْمًا لَا يَجْزِي وَالِدٌ عَنْ وَلَدِهِ وَلَا مَوْلُودٌ هُوَ جَازٍ عَنْ وَالِدِهِ شَيْئًا"
+      ],
+      [
+       "s2",
+       "whether fathers for children, or children for parents"
+      ],
+      [
+       "s2",
+       "no one will ever pray for another in that day"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان دەڵێن کەس باری کەسێکی تر هەڵناگرێت.",
+     "e": [
+      [
+       "s3",
+       "وَلَا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ"
+      ],
+      [
+       "s2",
+       "neither will one lay a burden on another"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە کتێبی عەزرادا وەڵامەکە بێ جیاکردنەوەیە: کەس نزا بۆ کەس ناکات. قورئان لە ئایەتی تردا دەڵێت تکا تەنیا بە مۆڵەتی خوا دەبێت و فەرموودەش باسی تکای پێغەمبەر ﷺ دەکات.",
+     "e": [
+      [
+       "s4",
+       "مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ"
+      ],
+      [
+       "s5",
+       "سَلْ تُعْطَهْ، وَاشْفَعْ تُشَفَّعْ"
+      ]
+     ]
+    },
+    {
+     "t": "پێغەمبەر ﷺ بە فاتیمەی کچی خۆی فەرموو: لای خوا هیچم بۆت پێ ناکرێت.",
+     "e": [
+      [
+       "s6",
+       "وَيَا فَاطِمَةُ بِنْتَ مُحَمَّدٍ سَلِينِي مَا شِئْتِ مِنْ مَالِي لاَ أُغْنِي عَنْكِ مِنَ اللَّهِ شَيْئًا"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی ویکیپیدیا کتێبی چوارەمی عەزرا بە ئەگەری زۆر لە کۆتاییی سەدەی یەکەمی زایینیدا نووسراوە، بەڵام هەندێک تا ساڵی ٢١٨ی زایینی دوای دەخەن.",
+     "e": [
+      [
+       "s7",
+       "toward the end of the first century, perhaps 90–96, though some suggest a date as late as 218"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "لقمان ٣٣",
+     "orig": "وَاخْشَوْا يَوْمًا لَا يَجْزِي وَالِدٌ عَنْ وَلَدِهِ وَلَا مَوْلُودٌ هُوَ جَازٍ عَنْ وَالِدِهِ شَيْئًا",
+     "ku": "لە ڕۆژێک بترسن کە باوک هیچی بۆ منداڵەکەی پێ ناکرێت و منداڵیش هیچی بۆ باوکی پێ ناکرێت.",
+     "url": "https://quran.com/31/33"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٧٥٣",
+     "work": "Sahih al-Bukhari 2753",
+     "orig": "وَيَا فَاطِمَةُ بِنْتَ مُحَمَّدٍ سَلِينِي مَا شِئْتِ مِنْ مَالِي لاَ أُغْنِي عَنْكِ مِنَ اللَّهِ شَيْئًا",
+     "ku": "ئەی فاتیمەی کچی محەمەد! لە سامانەکەم هەرچی دەتەوێت داوا بکە. لای خوا هیچم بۆت پێ ناکرێت.",
+     "url": "https://sunnah.com/bukhari:2753",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "second-temple",
+     "ref": "چوارەمی عەزرا ٧:١٠٢-١٠٥",
+     "work": "4 Ezra (2 Esdras) 7:102-105",
+     "orig": "whether fathers for children, or children for parents, or kindred for kindred … so no one will ever pray for another in that day, neither will one lay a burden on another",
+     "ku": "[ئایا دەتوانن بپاڕێنەوە،] باوک بۆ منداڵ یان منداڵ بۆ باوک و دایک یان خزم بۆ خزم؟ … لەو ڕۆژەدا هەرگیز کەس نزا بۆ کەسێکی تر ناکات و کەس باری خۆی ناخاتە سەر کەسێکی تر.",
+     "url": "https://ebible.org/eng-web/2ES07.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 31:33 — quran.com",
+     "url": "https://quran.com/31/33"
+    },
+    "s2": {
+     "title": "2 Esdras 7 (World English Bible) — eBible.org",
+     "url": "https://ebible.org/eng-web/2ES07.htm"
+    },
+    "s3": {
+     "title": "Qur'an 35:18 — quran.com",
+     "url": "https://quran.com/35/18"
+    },
+    "s4": {
+     "title": "Qur'an 2:255 — quran.com",
+     "url": "https://quran.com/2/255"
+    },
+    "s5": {
+     "title": "Sahih al-Bukhari 4712 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:4712"
+    },
+    "s6": {
+     "title": "Sahih al-Bukhari 2753 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:2753"
+    },
+    "s7": {
+     "title": "2 Esdras - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Esdras"
+    }
+   }
+  },
+  {
+   "id": "only-this-life-and-time-ends-us",
+   "cat": "afterlife",
+   "title": "قسەی نکۆڵیکەران: تەنیا ژیانی دنیامان هەیە",
+   "common": [
+    {
+     "t": "هەردووکیان قسەی ئەو کەسانە دەگێڕنەوە کە باوەڕیان بە ژیانی دوای مردن نییە و ڕەتی دەکەنەوە.",
+     "e": [
+      [
+       "s1",
+       "مَا هِيَ إِلَّا حَيَاتُنَا الدُّنْيَا نَمُوتُ وَنَحْيَا وَمَا يُهْلِكُنَا إِلَّا الدَّهْرُ"
+      ],
+      [
+       "s2",
+       "hereafter we will be as though we had never been"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان بە هەڵەی دادەنێن: قورئان دەڵێت لە زانینەوە نییە و تەنیا گومانە. کتێبی داناییی سلێمان دەڵێت بیرکردنەوەیەکی نادروستە.",
+     "e": [
+      [
+       "s1",
+       "وَمَا لَهُمْ بِذَٰلِكَ مِنْ عِلْمٍ ۖ إِنْ هُمْ إِلَّا يَظُنُّونَ"
+      ],
+      [
+       "s2",
+       "within themselves, with unsound reasoning"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە قورئاندا دەڵێن زەمانە لەناویان دەبات. لە کتێبی داناییی سلێماندا دەڵێن مرۆڤ بە ڕێکەوت پەیدا بووە.",
+     "e": [
+      [
+       "s1",
+       "وَمَا يُهْلِكُنَا إِلَّا الدَّهْرُ"
+      ],
+      [
+       "s2",
+       "we were born by mere chance"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "زۆربەی لێکۆڵەران کتێبی داناییی سلێمان بۆ سەدەی یەکەمی پێش زایین دەگەڕێننەوە.",
+     "e": [
+      [
+       "s3",
+       "Most scholars date it to the first century BC"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "الجاثية ٢٤",
+     "orig": "وَقَالُوا مَا هِيَ إِلَّا حَيَاتُنَا الدُّنْيَا نَمُوتُ وَنَحْيَا وَمَا يُهْلِكُنَا إِلَّا الدَّهْرُ ۚ وَمَا لَهُمْ بِذَٰلِكَ مِنْ عِلْمٍ ۖ إِنْ هُمْ إِلَّا يَظُنُّونَ",
+     "ku": "گوتیان: «تەنیا ژیانی دنیامان هەیە. دەمرین و دەژین و تەنیا زەمانە لەناومان دەبات.» زانینێکیان لەبارەی ئەمەوە نییە و تەنیا گومان دەکەن.",
+     "url": "https://quran.com/45/24"
+    },
+    {
+     "book": "second-temple",
+     "ref": "داناییی سلێمان ٢:١-٢",
+     "work": "Wisdom of Solomon 2:1-2",
+     "orig": "no one was ever known who … was released from Hades. 2 Because we were born by mere chance, and hereafter we will be as though we had never been",
+     "ku": "هەرگیز کەس نەناسراوە کە … لە جیهانی مردووان گەڕابێتەوە. چونکە بە ڕێکەوت لەدایک بووین و دواتر وا دەبین وەک ئەوەی هەرگیز نەبووبین.",
+     "url": "https://ebible.org/eng-web/WIS02.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 45:24 — quran.com",
+     "url": "https://quran.com/45/24"
+    },
+    "s2": {
+     "title": "Wisdom of Solomon 2 (World English Bible) — eBible.org",
+     "url": "https://ebible.org/eng-web/WIS02.htm"
+    },
+    "s3": {
+     "title": "Book of Wisdom - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Wisdom"
+    }
+   }
+  },
+  {
+   "id": "the-bridge-over-hell",
+   "cat": "afterlife",
+   "title": "پردەکەی سەر دۆزەخ: سیرات و چینوات",
+   "common": [
+    {
+     "t": "ئیسلام و ئایینی زەردەشتی باسی پردێک دەکەن کە چاک و خراپ دەگەنە سەری.",
+     "e": [
+      [
+       "s1",
+       "ثُمَّ يُؤْتَى بِالْجَسْرِ فَيُجْعَلُ بَيْنَ ظَهْرَىْ جَهَنَّمَ"
+      ],
+      [
+       "s2",
+       "lofty Chinwad bridge, to which every one, righteous and wicked, is coming"
+      ]
+     ]
+    },
+    {
+     "t": "بۆ چاکەکار پەڕینەوە ئاسانە و بۆ خراپەکار سەختە: لە فەرموودەکەدا هەندێک کەس دەکەونە ئاگری دۆزەخەوە و لای زەردەشتییەکان پردەکە بۆی تەسک دەبێتەوە.",
+     "e": [
+      [
+       "s1",
+       "الْمُؤْمِنُ عَلَيْهَا كَالطَّرْفِ وَكَالْبَرْقِ"
+      ],
+      [
+       "s1",
+       "وَمَكْدُوسٌ فِي نَارِ جَهَنَّمَ"
+      ],
+      [
+       "s2",
+       "the width of the bridge becomes as it were a league"
+      ],
+      [
+       "s3",
+       "if a person has been wicked, the bridge will appear narrow"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکە و لە دووەم عەزرادا دەبێت مرۆڤ بۆ گەیشتن بە پاداشت بەسەر ڕێگایەکی تەسک و مەترسیداردا بڕوات و دەکرێت لێی بکەوێتە ناو ئاگر.",
+     "e": [
+      [
+       "s1",
+       "مَدْحَضَةٌ مَزِلَّةٌ"
+      ],
+      [
+       "s1",
+       "وَمَكْدُوسٌ فِي نَارِ جَهَنَّمَ"
+      ],
+      [
+       "esd7",
+       "set in a dangerous place to fall, having fire on the right hand, and deep water on the left"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا پردەکە بۆ هەمووان یەک پردە و قولاپی پێوەیە. لە باوەڕی زەردەشتیدا پردەکە خۆی دەگۆڕێت: بەپێی چاکەی ئەو کەسە دەردەکەوێت.",
+     "e": [
+      [
+       "s1",
+       "مَدْحَضَةٌ مَزِلَّةٌ، عَلَيْهِ خَطَاطِيفُ وَكَلاَلِيبُ"
+      ],
+      [
+       "s3",
+       "The Bridge's appearance varies depending on the observer's asha"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئیسلامدا ئەمە لە ڕۆژی قیامەتدایە. لای زەردەشتییەکان ڕۆح لە بەیانیی چوارەم ڕۆژی دوای مردندا دەگاتە پردەکە.",
+     "e": [
+      [
+       "s1",
+       "هَلْ نَرَى رَبَّنَا يَوْمَ الْقِيَامَةِ"
+      ],
+      [
+       "s2",
+       "And the fourth day, in the light of dawn"
+      ]
+     ]
+    },
+    {
+     "t": "باسی «باریکتر لە موو و تیژتر لە شمشێر» لە سەحیحی موسلیمدا قسەی ئەبو سەعیدە، نەک دەقی فەرموودەکە.",
+     "e": [
+      [
+       "s4",
+       "قَالَ أَبُو سَعِيدٍ بَلَغَنِي أَنَّ الْجِسْرَ أَدَقُّ مِنَ الشَّعْرَةِ وَأَحَدُّ مِنَ السَّيْفِ"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا پردەکە بەشێکی ڕاستەقینەی ڕۆژی قیامەتە و خەڵک بە خێرایی جیاواز بەسەریدا دەڕۆن. لە دووەم عەزرادا نموونەیەکە بۆ سەختیی ئەم ژیانە.",
+     "e": [
+      [
+       "s1",
+       "الْمُؤْمِنُ عَلَيْهَا كَالطَّرْفِ وَكَالْبَرْقِ وَكَالرِّيحِ"
+      ],
+      [
+       "esd7",
+       "There is a city built and set in a plain country"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "مینۆگی خرەد نزیکەی سەدەی هەشتەمی زایینی نووسراوە، واتە دوای قورئان.",
+     "e": [
+      [
+       "s5",
+       "Zoroastrian Middle Persian book circa 8th century"
+      ]
+     ]
+    },
+    {
+     "t": "بەڵام ناوی پردی چینوات لە گاتاکانیشدا هاتووە، کە کۆنترین بەشی ئەڤێستان. ویکیپیدیا دەڵێت بیرۆکەکە زۆر لە سیرات نزیکە.",
+     "e": [
+      [
+       "s6",
+       "which occurs in the Gathas of Zarathushtra, has many similarities and is a close concept to As-Sirat"
+      ],
+      [
+       "s7",
+       "Its oldest and most central component is the Gathas"
+      ]
+     ]
+    },
+    {
+     "t": "بەشە سەرەکییەکەی دووەم عەزرا نووسراوێکی جوولەکەییە لەبارەی کۆتاییی جیهان و ڕەنگە لە کۆتاییی سەدەی یەکەمی زایینیدا نووسرابێت.",
+     "e": [
+      [
+       "w-wiki-2-esdras",
+       "possibly written in the late first century CE"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٧٤٣٩",
+     "work": "Sahih al-Bukhari 7439",
+     "orig": "ثُمَّ يُؤْتَى بِالْجَسْرِ فَيُجْعَلُ بَيْنَ ظَهْرَىْ جَهَنَّمَ … الْمُؤْمِنُ عَلَيْهَا كَالطَّرْفِ وَكَالْبَرْقِ وَكَالرِّيحِ وَكَأَجَاوِيدِ الْخَيْلِ وَالرِّكَابِ، فَنَاجٍ مُسَلَّمٌ وَنَاجٍ مَخْدُوشٌ وَمَكْدُوسٌ فِي نَارِ جَهَنَّمَ",
+     "ku": "پاشان پردەکە دەهێنرێت و لەسەر دۆزەخ دادەنرێت … باوەڕدار وەک چاوتروکانێک و وەک بروسکە و وەک با و وەک ئەسپ و وشتری خێرا بەسەریدا دەڕوات. هەیە بە سەلامەتی ڕزگار دەبێت و هەیە بە ڕووشاوی و هەیە دەکەوێتە ئاگری دۆزەخەوە.",
+     "url": "https://sunnah.com/bukhari:7439",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "quran",
+     "ref": "مريم ٧١-٧٢",
+     "orig": "وَإِنْ مِنْكُمْ إِلَّا وَارِدُهَا ۚ كَانَ عَلَىٰ رَبِّكَ حَتْمًا مَقْضِيًّا ثُمَّ نُنَجِّي الَّذِينَ اتَّقَوْا وَنَذَرُ الظَّالِمِينَ فِيهَا جِثِيًّا",
+     "ku": "کەستان نییە کە نەگاتە سەری. ئەمە بڕیارێکی یەکلاکراوەی پەروەردگارتە. پاشان پارێزکاران ڕزگار دەکەین و ستەمکاران لەوێدا لەسەر چۆک جێ دەهێڵین.",
+     "url": "https://quran.com/19/71-72"
+    },
+    {
+     "book": "other",
+     "ref": "ڤەندیداد ١٩:٢٩ (ئەڤێستا)",
+     "work": "Vendidad 19:29 (tr. J. Darmesteter)",
+     "orig": "The soul enters the way made by Time, and open both to the wicked and to the righteous. At the head of the Chinwad bridge",
+     "ku": "ڕۆح دەچێتە ئەو ڕێگایەوە کە زەمان دروستی کردووە و بۆ خراپەکار و چاکەکار کراوەیە، لە سەری پردی چینواتدا.",
+     "url": "https://avesta.org/vendidad/vd19sbe.htm"
+    },
+    {
+     "book": "other",
+     "ref": "مینۆگی خرەد ٢:١٢٣-١٢٤",
+     "work": "Menog-i Khrad 2:123-124 (tr. E. W. West)",
+     "orig": "when a soul of the righteous passes upon that bridge, the width of the bridge becomes as it were a league … and the righteous soul passes over",
+     "ku": "کاتێک ڕۆحی چاکەکارێک بەسەر ئەو پردەدا دەڕوات، پانیی پردەکە وەک فەرسەخێکی لێ دێت … ڕۆحە چاکەکارەکە دەپەڕێتەوە.",
+     "url": "https://avesta.org/mp/mx.html"
+    },
+    {
+     "book": "second-temple",
+     "ref": "دووەم عەزرا ٧:٦-٨",
+     "work": "2 Esdras 7:6-8",
+     "orig": "There is only one path between them both, even between the fire and the water",
+     "ku": "لە نێوانیاندا تەنیا یەک ڕێگا هەیە، لەنێوان ئاگر و ئاودا.",
+     "url": "https://ebible.org/eng-web/2ES07.htm"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih al-Bukhari 7439 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:7439"
+    },
+    "s2": {
+     "title": "Menog-i Khrad (tr. E. W. West) — avesta.org",
+     "url": "https://avesta.org/mp/mx.html"
+    },
+    "s3": {
+     "title": "Chinvat Bridge - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chinvat_Bridge"
+    },
+    "s4": {
+     "title": "Sahih Muslim 183 — sunnah.com",
+     "url": "https://sunnah.com/muslim:183a"
+    },
+    "s5": {
+     "title": "Menog-i Khrad - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Menog-i_Khrad"
+    },
+    "s6": {
+     "title": "As-Sirāt - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/As-Sirat"
+    },
+    "s7": {
+     "title": "Zoroastrianism - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zoroastrianism"
+    },
+    "esd7": {
+     "title": "2 Esdras 7 (World English Bible Classic)",
+     "url": "https://ebible.org/eng-web/2ES07.htm"
+    },
+    "w-wiki-2-esdras": {
+     "title": "2 Esdras — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Esdras"
+    }
+   }
+  },
+  {
+   "id": "good-deeds-come-as-a-beautiful-person",
+   "cat": "afterlife",
+   "title": "کردەوەی چاک وەک کەسێکی جوان دێتە لای مردووەکە",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا دوای مردن کەسێکی جوان دێتە لای چاکەکار. ئەویش لێی دەپرسێت کێیت و کەسەکە دەڵێت من کردەوە چاکەکانی خۆتم.",
+     "e": [
+      [
+       "s1",
+       "فَيَقُولُ لَهُ مَنْ أَنْتَ؟ فَوَجْهُكَ الْوَجْهُ يَجِيءُ بِالْخَيْرِ. فَيَقُولُ: أَنَا عَمَلُكَ الصَّالِحُ"
+      ],
+      [
+       "s2",
+       "What virgin art thou"
+      ],
+      [
+       "s2",
+       "thy good thoughts, good words, good deeds"
+      ]
+     ]
+    },
+    {
+     "t": "بۆنی خۆش لە هەردووکیاندا هەیە.",
+     "e": [
+      [
+       "s1",
+       "حَسَنُ الثِّيَابِ، طَيِّبُ الرِّيحِ"
+      ],
+      [
+       "s2",
+       "the most sweet-scented wind which I have ever inhaled"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان وێنەیەکی پێچەوانەش بۆ خراپەکار دەهێننەوە.",
+     "e": [
+      [
+       "s1",
+       "يَجِيئُ بِالشَّرِّ. فَيَقُولُ: أَنَا عَمَلُكَ الْخَبِيثُ"
+      ],
+      [
+       "s3",
+       "his own religion and his own deeds"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا ئەو کەسە پیاوە و لە گۆڕدا دێت. لە دەقی زەردەشتیدا کچێکی جوانی پازدە ساڵانەیە و لەگەڵ بایەکی خۆشدا دێت.",
+     "e": [
+      [
+       "s1",
+       "وَيَأْتِيهِ رَجُلٌ حَسَنُ الْوَجْهِ"
+      ],
+      [
+       "s1",
+       "وَيُفْسَحُ لَهُ فِي قَبْرِهِ مَدَّ بَصَرِهِ"
+      ],
+      [
+       "s2",
+       "in the body of a beautiful maiden"
+      ],
+      [
+       "s2",
+       "with a dazzling face, of fifteen years"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ماڵپەڕی فەرموودەی HadeethEnc فەرموودەکەی بەراء لەبارەی گۆڕەوە بە دروست (سەحیح) داناوە و دەیداتە پاڵ ئەبو داوود و ئەحمەد. دەقە کورتەکەی ئەبو داوود ئەم بەشەی «کردەوەی چاک»ی تێدا نییە.",
+     "e": [
+      [
+       "s4",
+       "درجة الحديث صحيح التخريج رواه أبو داود وأحمد"
+      ]
+     ]
+    },
+    {
+     "t": "ئەڤێستا لە سەردەمی ساسانییەکاندا، واتە پێش ئیسلام، ڕێک خراوە و نووسراوەتەوە. پێشتر بە زارەکی گواستراوەتەوە.",
+     "e": [
+      [
+       "s5",
+       "originates from a canon which was arranged and written down under the Sasanians"
+      ],
+      [
+       "s5",
+       "during the process of its oral transmission"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "athar",
+     "ref": "موسنەدی ئەحمەد، بە گێڕانەوەی تەفسیری ئیبن کەسیر ١٤:٢٧",
+     "work": "Musnad Ahmad, hadith of al-Bara ibn Azib, quoted by Ibn Kathir on 14:27",
+     "orig": "وَيَأْتِيهِ رَجُلٌ حَسَنُ الْوَجْهِ، حَسَنُ الثِّيَابِ، طَيِّبُ الرِّيحِ، فَيَقُولُ: أَبْشِرْ بِالَّذِي يَسُرُّكَ … فَيَقُولُ لَهُ مَنْ أَنْتَ؟ فَوَجْهُكَ الْوَجْهُ يَجِيءُ بِالْخَيْرِ. فَيَقُولُ: أَنَا عَمَلُكَ الصَّالِحُ",
+     "ku": "پیاوێکی ڕوخسارجوانی جلجوانی بۆنخۆش دێتە لای و دەڵێت: «مزگێنیت لێ بێت بەوەی دڵخۆشت دەکات.» … پێی دەڵێت: «تۆ کێیت؟ ڕوخسارت ڕوخسارێکە خێری لێ دێت.» دەڵێت: «من کردەوە چاکەکەی تۆم.»",
+     "url": "https://tafsir.app/ibn-katheer/14/27"
+    },
+    {
+     "book": "other",
+     "ref": "هادۆخت ناسک ٢:٢٢-٢٥ (ئەڤێستا)",
+     "work": "Hadokht Nask 2:22-25 (tr. M. Haug)",
+     "orig": "there appears to him what is his own religion … in the body of a beautiful maiden … What virgin art thou … 1 am, O youth, thy good thoughts, good words, good deeds",
+     "ku": "ئایینەکەی خۆی … لە لەشی کچێکی جواندا بۆی دەردەکەوێت … [دەپرسێت:] «تۆ چ کچێکیت؟» … [دەڵێت:] «ئەی گەنج! من بیرە چاکەکان و قسە چاکەکان و کردەوە چاکەکانی تۆم.»",
+     "url": "https://archive.org/stream/bookofardaviraf00haug/bookofardaviraf00haug_djvu.txt"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Tafsir Ibn Kathir on 14:27 — tafsir.app",
+     "url": "https://tafsir.app/ibn-katheer/14/27"
+    },
+    "s2": {
+     "title": "M. Haug and E. W. West, The Book of Arda Viraf (1872) — Internet Archive",
+     "url": "https://archive.org/stream/bookofardaviraf00haug/bookofardaviraf00haug_djvu.txt"
+    },
+    "s3": {
+     "title": "The Book of Arda Viraf — avesta.org",
+     "url": "https://avesta.org/mp/viraf.html"
+    },
+    "s4": {
+     "title": "شرح وترجمة حديث: ذكر نعيم القبر وعذابه في حديث البراء بن عازب رضي الله عنهما",
+     "url": "https://hadeethenc.com/ar/browse/hadith/11212"
+    },
+    "s5": {
+     "title": "Vendidad - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Vendidad"
+    }
+   }
+  },
+  {
+   "id": "bodies-gathered-from-earth-water-and-wind",
+   "cat": "afterlife",
+   "title": "لەشی ڕزیو و پەرتبووی مردوو کۆ دەکرێتەوە و زیندوو دەبێتەوە",
+   "common": [
+    {
+     "t": "هەمان پرسیار لە هەردووکیاندا دەکرێت: چۆن ئەو لەشە زیندوو دەبێتەوە کە ڕزیوە و پەرت بووە؟",
+     "e": [
+      [
+       "s1",
+       "قَالَ مَنْ يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ"
+      ],
+      [
+       "s2",
+       "Whence does a body form again, which the wind has carried and the water conveyed"
+      ]
+     ]
+    },
+    {
+     "t": "وەڵامەکەش هەمان وەڵامە: ئەوەی یەکەم جار دروستی کردووە، دەتوانێت دووبارە دروستی بکاتەوە و ئەمەش ئاسانترە.",
+     "e": [
+      [
+       "s1",
+       "قُلْ يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ"
+      ],
+      [
+       "s3",
+       "وَهُوَ الَّذِي يَبْدَأُ الْخَلْقَ ثُمَّ يُعِيدُهُ وَهُوَ أَهْوَنُ عَلَيْهِ"
+      ],
+      [
+       "s2",
+       "when created by me, was herein more difficult than causing the resurrection"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەیەکدا کابرایەک وەسیەت دەکات بیسووتێنن و خۆڵەکەی بە دەریا و وشکانیدا پەرت بکەن. خوا فەرمان بە دەریا و وشکانی دەدات کۆی بکەنەوە. لە بوندەهیشنیشدا ئێسقان لە زەوی و خوێن لە ئاو داوا دەکرێتەوە.",
+     "e": [
+      [
+       "s4",
+       "فَأَمَرَ اللَّهُ الْبَحْرَ فَجَمَعَ مَا فِيهِ، وَأَمَرَ الْبَرَّ فَجَمَعَ مَا فِيهِ"
+      ],
+      [
+       "s2",
+       "one will demand the bone from the spirit of earth, the blood from the water, the hair from the plants"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە بوندەهیشندا زیندووکردنەوەکە بە دەستی سۆشیانت، ڕزگارکەرەکەی کۆتایی، دەکرێت و پەنجا و حەوت ساڵ دەخایەنێت. لە ئیسلامدا خوا خۆی بە فەرمانێک دەیکات.",
+     "e": [
+      [
+       "s2",
+       "in the fifty-seven years of Soshyant they prepare all the dead"
+      ],
+      [
+       "s5",
+       "وَنُفِخَ فِي الصُّورِ فَإِذَا هُمْ مِنَ الْأَجْدَاثِ إِلَىٰ رَبِّهِمْ يَنْسِلُونَ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بوندەهیشن بە پەهلەوی نووسراوە و زۆربەی بەشەکانی هی سەدەی هەشتەم و نۆیەمی زایینین، واتە دوای ئیسلام. بەڵام باوەڕی زۆر کۆنتری زەردەشتیشی تێدا ماوەتەوە.",
+     "e": [
+      [
+       "s6",
+       "Most of the chapters of the compendium date to the 8th and 9th centuries CE"
+      ],
+      [
+       "s6",
+       "reflects both ancient Zoroastrian and pre-Zoroastrian beliefs"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "يس ٧٨-٧٩",
+     "orig": "وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ۖ قَالَ مَنْ يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ قُلْ يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ",
+     "ku": "نموونەیەکی بۆ هێناینەوە و دروستکردنی خۆی لەبیر کرد. گوتی: «کێ ئێسقان زیندوو دەکاتەوە، کە ڕزیوە؟» بڵێ: «ئەوە زیندووی دەکاتەوە کە یەکەم جار دروستی کرد و بە هەموو دروستکراوێک زانایە.»",
+     "url": "https://quran.com/36/78-79"
+    },
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٧٥٠٦",
+     "work": "Sahih al-Bukhari 7506",
+     "orig": "فَإِذَا مَاتَ فَحَرِّقُوهُ وَاذْرُوا نِصْفَهُ فِي الْبَرِّ وَنِصْفَهُ فِي الْبَحْرِ … فَأَمَرَ اللَّهُ الْبَحْرَ فَجَمَعَ مَا فِيهِ، وَأَمَرَ الْبَرَّ فَجَمَعَ مَا فِيهِ",
+     "ku": "[پیاوێک وەسیەتی کرد:] کاتێک مرد، بیسووتێنن و نیوەی بە وشکانیدا و نیوەی بە دەریادا پەرت بکەن … خوا فەرمانی بە دەریا دا ئەوەی تێیدایە کۆی کردەوە. فەرمانی بە وشکانیش دا ئەوەی تێیدایە کۆی کردەوە.",
+     "url": "https://sunnah.com/bukhari:7506",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "other",
+     "ref": "بوندەهیشن ٣٠:٤-٦",
+     "work": "Bundahishn 30:4-6 (tr. E. W. West)",
+     "orig": "Whence does a body form again, which the wind has carried and the water conveyed … Observe that when that which was not was then produced, why is it not possible to produce again that which was",
+     "ku": "لەشێک چۆن دووبارە پێک دێتەوە کە با بردوویەتی و ئاو گواستوویەتییەوە؟ … سەرنج بدە: کە ئەوەی نەبوو دروست کرا، بۆچی ناکرێت ئەوەی هەبوو دووبارە دروست بکرێتەوە؟",
+     "url": "https://avesta.org/mp/bundahis.html"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Qur'an 36:78-79 — quran.com",
+     "url": "https://quran.com/36/78-79"
+    },
+    "s2": {
+     "title": "The Bundahishn (tr. E. W. West) — avesta.org",
+     "url": "https://avesta.org/mp/bundahis.html"
+    },
+    "s3": {
+     "title": "Qur'an 30:27 — quran.com",
+     "url": "https://quran.com/30/27"
+    },
+    "s4": {
+     "title": "Sahih al-Bukhari 7506 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:7506"
+    },
+    "s5": {
+     "title": "Qur'an 36:51 — quran.com",
+     "url": "https://quran.com/36/51"
+    },
+    "s6": {
+     "title": "Bundahishn - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bundahishn"
+    }
+   }
+  },
+  {
+   "id": "fire-that-is-mild-for-the-righteous",
+   "cat": "afterlife",
+   "title": "ئاگرێک کە بۆ چاکەکار ئازاری نییە",
+   "common": [
+    {
+     "t": "فەرموودەکە و بوندەهیشن دەڵێن هەموو خەڵک، چاک و خراپ، بەناو ئاگر یان کانزای تواوەدا تێدەپەڕن و بۆ چاکەکار ئازاری نییە.",
+     "e": [
+      [
+       "s1",
+       "لَا يَبْقَى بَرٌّ وَلَا فَاجِرٌ إِلَّا دَخَلَهَا"
+      ],
+      [
+       "s1",
+       "بَرْدًا وَسَلَامًا، كَمَا كَانَتْ عَلَى إِبْرَاهِيمَ"
+      ],
+      [
+       "s2",
+       "Then all men will pass into that melted metal"
+      ],
+      [
+       "s2",
+       "he walks continually in warm milk"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا ئاگرەکە دۆزەخە و دوای ئەوە ستەمکاران تێیدا دەمێننەوە. لە بوندەهیشندا کانزای تواوەیە و خراپەکارانیش پاک دەکاتەوە، بۆیە هەموویان ڕزگار دەبن.",
+     "e": [
+      [
+       "s1",
+       "ثُمَّ يُنَجِّي اللَّهُ الَّذِينَ اتَّقَوْا، وَيَذَرُ الظَّالِمِينَ فِيهَا جِثِيًّا"
+      ],
+      [
+       "s2",
+       "will pass into that melted metal and will become pure"
+      ]
+     ]
+    },
+    {
+     "t": "زانایانی ئیسلام لە مانای ئایەتەکەدا جیاوازن: ئیبن مەسعوود بە پەڕینەوە بەسەر پردی سەر دۆزەخدا لێکی دەداتەوە، کە وەک تیژیی شمشێرە.",
+     "e": [
+      [
+       "s1",
+       "الصِّرَاطُ عَلَى جَهَنَّمَ مِثْلُ حَدِّ السَّيْفِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بوندەهیشن بە پەهلەوی نووسراوە و زۆربەی بەشەکانی هی سەدەی هەشتەم و نۆیەمی زایینین، واتە دوای ئیسلام. بەڵام باوەڕی زۆر کۆنتری زەردەشتیشی تێدا ماوەتەوە.",
+     "e": [
+      [
+       "s3",
+       "Most of the chapters of the compendium date to the 8th and 9th centuries CE"
+      ],
+      [
+       "s3",
+       "reflects both ancient Zoroastrian and pre-Zoroastrian beliefs"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن کەسیر ئەم فەرموودەیە بە نامۆ (غەریب) دادەنێت. پەراوێزی چاپەکەی لە مونزیرییەوە دەگێڕێتەوە کە گێڕەرەوەکانی متمانەپێکراون.",
+     "e": [
+      [
+       "s1",
+       "غَرِيبٌ وَلَمْ يُخَرِّجُوهُ"
+      ],
+      [
+       "s1",
+       "وقال المنذري في الترغيب"
+      ],
+      [
+       "s1",
+       "رجاله ثقات"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "مريم ٧١-٧٢",
+     "orig": "وَإِنْ مِنْكُمْ إِلَّا وَارِدُهَا ۚ كَانَ عَلَىٰ رَبِّكَ حَتْمًا مَقْضِيًّا ثُمَّ نُنَجِّي الَّذِينَ اتَّقَوْا وَنَذَرُ الظَّالِمِينَ فِيهَا جِثِيًّا",
+     "ku": "کەستان نییە کە نەگاتە سەری. ئەمە بڕیارێکی یەکلاکراوەی پەروەردگارتە. پاشان پارێزکاران ڕزگار دەکەین و ستەمکاران لەوێدا لەسەر چۆک جێ دەهێڵین.",
+     "url": "https://quran.com/19/71-72"
+    },
+    {
+     "book": "athar",
+     "ref": "موسنەدی ئەحمەد، بە گێڕانەوەی تەفسیری ئیبن کەسیر ١٩:٧١",
+     "work": "Musnad Ahmad, hadith of Jabir, quoted by Ibn Kathir on 19:71",
+     "orig": "لَا يَبْقَى بَرٌّ وَلَا فَاجِرٌ إِلَّا دَخَلَهَا، فَتَكُونُ عَلَى الْمُؤْمِنِ … بَرْدًا وَسَلَامًا، كَمَا كَانَتْ عَلَى إِبْرَاهِيمَ",
+     "ku": "نە چاکەکار و نە خراپەکار نامێنێت کە نەچێتە ناوی. بۆ باوەڕدار … سارد و سەلامەت دەبێت، وەک چۆن بۆ ئیبراهیم وا بوو.",
+     "url": "https://tafsir.app/ibn-katheer/19/71"
+    },
+    {
+     "book": "other",
+     "ref": "بوندەهیشن ٣٠:٢٠",
+     "work": "Bundahishn 30:20 (tr. E. W. West)",
+     "orig": "Then all men will pass into that melted metal and will become pure; when one is righteous, then it seems to him just as though he walks continually in warm milk",
+     "ku": "ئینجا هەموو مرۆڤەکان بەناو ئەو کانزا تواوەدا دەڕۆن و پاک دەبنەوە. ئەگەر چاکەکار بێت، وای بۆ دەردەکەوێت کە بەردەوام بەناو شیری گەرمدا دەڕوات.",
+     "url": "https://avesta.org/mp/bundahis.html"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Tafsir Ibn Kathir on 19:71 — tafsir.app",
+     "url": "https://tafsir.app/ibn-katheer/19/71"
+    },
+    "s2": {
+     "title": "The Bundahishn (tr. E. W. West) — avesta.org",
+     "url": "https://avesta.org/mp/bundahis.html"
+    },
+    "s3": {
+     "title": "Bundahishn - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bundahishn"
+    }
+   }
+  },
+  {
+   "id": "a-journey-to-heaven-and-hell",
+   "cat": "afterlife",
+   "title": "گەشت بۆ ئاسمان و بینینی بەهەشت و دۆزەخ: میعراج و ئەردا ڤیراف",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا کەسێک دەبرێتە ئاسمان، فریشتەیەک ڕێگای پیشان دەدات، بەهەشت و دۆزەخ دەبینێت و دەگەڕێتەوە لای خەڵکەکەی.",
+     "e": [
+      [
+       "s1",
+       "فَانْطَلَقْتُ مَعَ جِبْرِيلَ حَتَّى أَتَيْنَا السَّمَاءَ الدُّنْيَا"
+      ],
+      [
+       "s2",
+       "so that we may show unto thee heaven and hell"
+      ],
+      [
+       "s2",
+       "came back the seventh day, and went into the body"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا سزاکان بە گوناهەکانەوە بەستراونەتەوە: گەشتیار دەپرسێت ئەوانە کێن و فریشتەکە وەڵام دەداتەوە.",
+     "e": [
+      [
+       "s3",
+       "فَقُلْتُ مَنْ هَؤُلاَءِ يَا جِبْرِيلُ"
+      ],
+      [
+       "s2",
+       "What sin was committed by this body"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ڤیراف پێش گەشتەکە مەی و مەنگ دەخواتەوە و لەشی حەوت شەو و ڕۆژ لە زەوی دەمێنێتەوە. لە گێڕانەوەی ئیسلامیدا محەمەد ﷺ بە بوڕاق دەبرێت و لە یەک شەودا دەگەڕێتەوە.",
+     "e": [
+      [
+       "s2",
+       "seven days and nights the Avesta was repeated"
+      ],
+      [
+       "s2",
+       "he swallowed the wine and narcotic"
+      ],
+      [
+       "s1",
+       "وَأُتِيتُ بِدَابَّةٍ أَبْيَضَ دُونَ الْبَغْلِ وَفَوْقَ الْحِمَارِ الْبُرَاقُ"
+      ],
+      [
+       "s4",
+       "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا"
+      ]
+     ]
+    },
+    {
+     "t": "لە میعراجدا نوێژ فەرز دەکرێت. مەبەستی گەشتەکەی ڤیراف ئەوەیە بزانن ئایا نوێژ و ڕێوڕەسمەکانیان دەگاتە خوا یان نا.",
+     "e": [
+      [
+       "s1",
+       "ثُمَّ فُرِضَتْ عَلَىَّ خَمْسُونَ صَلاَةً"
+      ],
+      [
+       "s2",
+       "which we bring into operation, attain unto God, or unto the demons"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئەردا ڤیراف شێوەی کۆتایی لە سەدەی یازدەیەم و دوازدەیەمدا وەرگرتووە و چیرۆکەکە بە ئەگەری زۆر هی سەدەی نۆیەم یان دەیەمە، واتە دوای ئیسلام. بۆیە لەم کتێبەوە ناسەلمێنرێت کە ئیسلام لێی وەرگرتبێت.",
+     "e": [
+      [
+       "s5",
+       "assumed its definitive form in the 11th–12th centuries after a series of redactions"
+      ],
+      [
+       "s5",
+       "the story was an original product of 9th–10th century Pars"
+      ]
+     ]
+    },
+    {
+     "t": "ویلیەم تیسدال وای دادەنێت کە ئەم چیرۆکە فارسییە لای عەرەبەکان ناسراو بووە و کاری لە گێڕانەوەکانی ئیسلام کردووە. بەڵام دەقەکە بەو شێوەیەی ماوەتەوە لە دوای ئیسلامەوەیە.",
+     "e": [
+      [
+       "s6",
+       "the Persian fables regarding the ascension to heaven of Arta Viraf"
+      ],
+      [
+       "s5",
+       "the text's terminus ad quem was the 9th or 10th century"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "quran",
+     "ref": "الإسراء ١",
+     "orig": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا",
+     "ku": "پاکی بۆ ئەوەی شەوێک بەندەکەی خۆی لە مزگەوتی حەرامەوە بردە مزگەوتی ئەقسا، کە دەوروبەریمان پیرۆز کردووە، تا هەندێک لە نیشانەکانمانی پیشان بدەین.",
+     "url": "https://quran.com/17/1"
+    },
+    {
+     "book": "hadith",
+     "ref": "سونەنی ئەبو داوود ٤٨٧٨",
+     "work": "Sunan Abi Dawud 4878",
+     "orig": "لَمَّا عُرِجَ بِي مَرَرْتُ بِقَوْمٍ لَهُمْ أَظْفَارٌ مِنْ نُحَاسٍ يَخْمِشُونَ وُجُوهَهُمْ وَصُدُورَهُمْ فَقُلْتُ مَنْ هَؤُلاَءِ يَا جِبْرِيلُ",
+     "ku": "کاتێک بەرز کرامەوە، بەلای کەسانێکدا تێپەڕیم کە نینۆکی مسیان هەبوو و دەموچاو و سینگی خۆیان دەڕنییەوە. گوتم: «ئەی جوبرەئیل! ئەوانە کێن؟»",
+     "url": "https://sunnah.com/abudawud:4878",
+     "grade": "سەحیح لای ئەلبانی و زوبەیر عەلی زەی"
+    },
+    {
+     "book": "other",
+     "ref": "ئەردا ڤیراف ٣ و ٥",
+     "work": "Book of Arda Viraf 3; 5",
+     "orig": "And the soul of Viraf went, from the body, to the Chinwad bridge … Come on, so that we may show unto thee heaven and hell",
+     "ku": "ڕۆحی ڤیراف لە لەشەکەیەوە چوو بۆ پردی چینوات … [گوتیان:] «وەرە تا بەهەشت و دۆزەخت پیشان بدەین.»",
+     "url": "https://avesta.org/mp/viraf.html"
+    }
+   ],
+   "sources": {
+    "s1": {
+     "title": "Sahih al-Bukhari 3207 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:3207"
+    },
+    "s2": {
+     "title": "The Book of Arda Viraf — avesta.org",
+     "url": "https://avesta.org/mp/viraf.html"
+    },
+    "s3": {
+     "title": "Sunan Abi Dawud 4878 — sunnah.com",
+     "url": "https://sunnah.com/abudawud:4878"
+    },
+    "s4": {
+     "title": "Qur'an 17:1 — quran.com",
+     "url": "https://quran.com/17/1"
+    },
+    "s5": {
+     "title": "Book of Arda Viraf - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Arda_Viraf"
+    },
+    "s6": {
+     "title": "W. St. Clair Tisdall, The Original Sources of the Quran — Internet Archive",
+     "url": "https://archive.org/download/THEORIGINALSOURCESOFTHEQURAN_201306/THE%20ORIGINAL%20SOURCES%20OF%20THE%20QURAN_djvu.txt"
+    }
+   }
+  }
+ ]
+}

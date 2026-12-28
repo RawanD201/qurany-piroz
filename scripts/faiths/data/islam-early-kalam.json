@@ -1,0 +1,6505 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "qadariyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ڕەوتی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "قەدەرییە",
+    "orig": "القدرية",
+    "en": "Qadariyya",
+    "aka": [
+     "أهل القدر"
+    ]
+   },
+   "begin": {
+    "t": "یەکەم کەس کە لە بەسرە باسی قەدەری کرد (واتە ئەوەی خوا پێشتر بڕیاری لەسەر داوە)، مەعبەدی جوهەنی بوو، کە ساڵی ٨٠ی کۆچی (٦٩٩ی زایینی) کوژرا.",
+    "e": [
+     [
+      "wmb",
+      "the first man who discussed qadr (Divine Decree) in Basra was Ma'bad al-Juhani"
+     ],
+     [
+      "wmb",
+      "died 80 AH/ 699CE"
+     ],
+     [
+      "wmb",
+      "He was crucified by the orders of the Caliph Abd al-Malik in Damascus"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مەعبەدی جوهەنی. دوای ئەو، غەیلانی دیمەشقی درێژەی بە بیرۆکەکە دا.",
+    "e": [
+     [
+      "tka",
+      "Kader konusunu gündeme getiren ilk kişinin Ma‘bed el-Cühenî olduğu belirtilir"
+     ],
+     [
+      "agh",
+      "وهو ثاني من تكلم في القدر ودعا إليه، لم يسبقه سوى معبد الجهني"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لایەنگرانیان دواتر چوونە پاڵ موعتەزیلە. زانایان دەڵێن ئەو گرووپەی زانینی پێشوەختەی خوای ڕەت دەکردەوە، نەماوە.",
+    "e": [
+     [
+      "tka",
+      "daha sonra taraftarlarının kendisine katıldığı Mu‘tezile ile ilişkili"
+     ],
+     [
+      "wqa",
+      "this school of thought no longer exists, and we know of no one in later times who belongs to it"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەسرە و شام.",
+    "e": [
+     [
+      "tka",
+      "bunu siyasî muhalefetiyle birleştirerek Basra ve Şam’da yaymaya çalışmıştır"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«قەدەرییە» لە سەرەتادا ناوێکی سووکایەتی بوو کە نەیارەکانیان لێیان نابوون.",
+     "e": [
+      [
+       "wqa",
+       "was originally a derogatory term designating early Islamic theologians who rejected the concept of predestination in Islam"
+      ],
+      [
+       "tka",
+       "kötüleme amacıyla muhalifleri tarafından verilmiştir"
+      ]
+     ]
+    },
+    {
+     "t": "بیرۆکەکە لایەنێکی سیاسیشی هەبوو: مەعبەد بەشداریی شۆڕشی ئیبنولئەشعەسی کرد لە دژی ئەمەوییەکان.",
+     "e": [
+      [
+       "tka",
+       "Emevîler’e karşı gerçekleştirilen İbnü’l-Eş‘as isyanına katılması kader telakkisinin aynı zamanda siyasî boyutunu belgeler"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەرەتادا گرووپێکی جیا بوون لە موعتەزیلە، بەڵام هەندێک نووسەر هەردووکیان بە یەک شت دادەنێن.",
+     "e": [
+      [
+       "tka",
+       "en azından başlangıçta ondan ayrı bir fırkadır"
+      ],
+      [
+       "tka",
+       "bazı müellifler aradaki ilişkiyi aynîleştirmeye kadar götürmüşlerdir"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو مرۆڤ ئیرادەی ئازادی هەیە و بەرپرسی کردەوەکانی خۆیەتی، بۆیە سزای خوا دادپەروەرانەیە.",
+     "e": [
+      [
+       "wqa",
+       "asserted that humans possess absolute free will, making them responsible for their actions, justifying divine punishment"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک لە یەکەمەکانیان ئەوەشیان ڕەت دەکردەوە کە خوا پێش ڕوودان کردەوەکان بزانێت.",
+     "e": [
+      [
+       "wqa",
+       "Originally, the Qadarites also reject belief in the prior knowledge of God"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کۆنترین دەق کە بەم ڕەوتەوە بەسترابێتەوە نامەیەکە بە ناوی حەسەنی بەسرییەوە، کە لەنێوان ساڵی ٦٩٤ و ٦٩٩ی زایینیدا نووسراوە. لێکۆڵەران دەڵێن هی خۆی نییە.",
+     "e": [
+      [
+       "wqa",
+       "pseudoepigraphical text Risala attributed to Hasan al-Basri, which was composed between 75 AH/694 CE and 80/699"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "موعتەزیلە ئەم ناوەیان بۆ خۆیان قبووڵ نەبوو.",
+    "e": [
+     [
+      "tmz",
+      "Ancak Mu‘tezile âlimleri bu isimleri reddetmekte"
+     ]
+    ]
+   },
+   "sources": {
+    "wmb": {
+     "title": "Ma'bad al-Juhani — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ma'bad_al-Juhani"
+    },
+    "tka": {
+     "title": "KADERİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kaderiyye"
+    },
+    "agh": {
+     "title": "غيلان الدمشقي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/غيلان_الدمشقي"
+    },
+    "wqa": {
+     "title": "Qadariyah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Qadariyah"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    }
+   }
+  },
+  {
+   "id": "ghaylaniyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "qadariyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "غەیلانییە",
+    "orig": "الغيلانية",
+    "en": "Ghaylaniyya"
+   },
+   "begin": {
+    "t": "لە دیمەشق، لە سەردەمی ئەمەوییەکاندا، بە دەستی غەیلانی دیمەشقی.",
+    "e": [
+     [
+      "agh",
+      "تُنسَب إليه فرقة الغيلانية من القدرية"
+     ],
+     [
+      "agh",
+      "ولد وعاش في مدينة دمشق"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "غەیلانی کوڕی موسلیمی دیمەشقی، کە نووسەر بوو.",
+    "e": [
+     [
+      "agh",
+      "هو غيلان بن مسلم الدمشقي، أبو مروان كاتب من البلغاء"
+     ]
+    ]
+   },
+   "end": {
+    "t": "خەلیفە هیشامی کوڕی عەبدولمەلیک گرتی و دوای مشتومڕێک لەگەڵ ئەوزاعی، فەرمانی کوشتنی دا.",
+    "e": [
+     [
+      "tka",
+      "Gaylân’ı yakalatarak önce Evzâî ile karşı karşıya getirip meseleyi tartışmalarını sağlamış, sonra da öldürtmüştür"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەشعەری لە ژماردنی مورجیئەدا بە گرووپی حەوتەمیان دادەنێت. شەهرستانیش دەڵێت غەیلان قەدەر و ئیرجای پێکەوە کۆ کردەوە.",
+     "e": [
+      [
+       "m",
+       "والفرقة السابعة من المرجئة الغيلانية أصحاب غيلان"
+      ],
+      [
+       "s162",
+       "أصحاب غيلان الدمشقي، أول من أحدث القول بالقدر والإرجاء"
+      ]
+     ]
+    },
+    {
+     "t": "خەلیفە عومەری کوڕی عەبدولعەزیز کاری گەڕاندنەوەی ماڵی زەوتکراوی خەڵکی پێ سپارد.",
+     "e": [
+      [
+       "agh",
+       "حيث عهد إليه برد مظالم من سبقه من أمراء بني أمية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت چاکە و خراپە هەردووکیان لە مرۆڤەوەن.",
+     "e": [
+      [
+       "s168",
+       "وكان غيلان يقول بالقدر خيره وشره من العبد"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت مەرج نییە خەلیفە تەنیا لە قوڕەیش بێت.",
+     "e": [
+      [
+       "s168",
+       "وفي الإمامة إنها تصلح في غير قريش"
+      ]
+     ]
+    },
+    {
+     "t": "لای ئەو ناسینی خوا دوو جۆرە. جۆرێکیان سروشتییە و لە ناخی مرۆڤدایە.",
+     "e": [
+      [
+       "s172",
+       "فالمعرفة على أصله نوعان: فطرية"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نامەکانی نەماون. ئیبن نەدیم گوتوویەتی نزیکەی دوو هەزار پەڕە بوون.",
+    "e": [
+     [
+      "agh",
+      "قال ابن النديم إنها في نحو ألفي ورقة"
+     ],
+     [
+      "agh",
+      "و له رسائل - ضاعت"
+     ]
+    ]
+   },
+   "sources": {
+    "agh": {
+     "title": "غيلان الدمشقي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/غيلان_الدمشقي"
+    },
+    "tka": {
+     "title": "KADERİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kaderiyye"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "s162": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص139 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/162"
+    },
+    "s168": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص143 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/168"
+    },
+    "s172": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص146 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/172"
+    }
+   }
+  },
+  {
+   "id": "jabriyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ناوێک بۆ چەند ڕەوتێک",
+   "status": "extinct",
+   "names": {
+    "ku": "جەبرییە",
+    "orig": "الجبرية",
+    "en": "Jabriyya",
+    "aka": [
+     "المجبرة"
+    ]
+   },
+   "begin": {
+    "t": "ناوەکە لە سەردەمی ئەمەوییەکاندا لە بەسرە بەکار هات.",
+    "e": [
+     [
+      "wja",
+      "the Jabriyya term was first used during the Umayyad Caliphate era in Basra"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەکەم کەس کە ئەم بۆچوونەی درایە پاڵ، جەعدی کوڕی دیرهەم بوو، کە ساڵی ٧٢٤ی زایینی کوژرا.",
+    "e": [
+     [
+      "wja",
+      "The first accused of this school was Al-Ja'd ibn Dirham (executed in 724)"
+     ],
+     [
+      "tcb",
+      "ilk defa Ca‘d b. Dirhem ileri sürerek görüşünü Şam bölgesinde yaymaya çalışmıştır"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«جەبر» واتە ناچارکردن. ناوەکە زیاتر تۆمەتێک بوو کە گرووپەکان دەیاندایە پاڵ یەکتر. توێژەر یۆزێف ڤان ئێس دەڵێت قوتابخانەیەکی سەربەخۆ نەبووە.",
+     "e": [
+      [
+       "wja",
+       "The term Jabriyya comes from the verb ajbara, meaning to compel someone to act"
+      ],
+      [
+       "wja",
+       "became a derogatory term used by different Islamic groups to denounce their opposing view; which technically its not an established school of thought"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەڵێت جەبرییە چەند جۆرن. جەهمییە و نەججارییە و زیرارییە لەژێر ئەم ناوەدا دادەنێت.",
+     "e": [
+      [
+       "s96",
+       "الجبر هو نفي الفعل حقيقة عن العبد وإضافته إلى الرب تعالى، والجبرية أصناف"
+      ],
+      [
+       "s98",
+       "وهو من الجبرية الخالصة"
+      ],
+      [
+       "s101",
+       "النجارية"
+      ],
+      [
+       "s104",
+       "الضرارية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەبرییەی پوخت دەڵێن مرۆڤ نە کردەوەی هەیە و نە توانا. هەموو کردەوەیەک کردەی خوایە.",
+     "e": [
+      [
+       "s96",
+       "هي التي لا تثبت للعبد فعلا ولا قدرة على الفعل أصلا"
+      ],
+      [
+       "wja",
+       "God compels humans to carry out their actions"
+      ]
+     ]
+    },
+    {
+     "t": "جەبرییەی میانڕەو دەڵێن مرۆڤ توانایەکی هەیە، بەڵام کاریگەر نییە.",
+     "e": [
+      [
+       "s96",
+       "هي التي تثبت للعبد قدرة غير مؤثرة أصلا"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "موعتەزیلە هەر کەسێکیان بە جەبری دەزانی کە باوەڕی بە قەدەر هەبووایە، بۆیە ناوەکە لە لای هەر لایەک واتایەکی جیاوازی هەیە.",
+    "e": [
+     [
+      "tcb",
+      "Mu‘tezile’ye göre Cebriyye, kullara ait bütün fiillerin önceden belirlenmiş bir plan (kader) dahilinde gerçekleştiğini"
+     ]
+    ]
+   },
+   "sources": {
+    "wja": {
+     "title": "Jabriyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jabriyya"
+    },
+    "tcb": {
+     "title": "CEBRİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/cebriyye"
+    },
+    "s96": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص85 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/96"
+    },
+    "s98": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص86 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/98"
+    },
+    "s101": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص88 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/101"
+    },
+    "s104": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص90 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/104"
+    }
+   }
+  },
+  {
+   "id": "jahmiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jabriyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "جەهمییە",
+    "orig": "الجهمية",
+    "en": "Jahmiyya"
+   },
+   "begin": {
+    "t": "لە کۆتاییی دەسەڵاتی ئەمەوییەکاندا لە شاری تیرمیز سەری هەڵدا.",
+    "e": [
+     [
+      "s98",
+      "ظهرت بدعته بترمذ، وقتله سلم بن أحوز المازني بمرو في آخر ملك بني أمية"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جەهمی کوڕی سەفوان. لەگەڵ حاریسی کوڕی سورەیج بوو کە لە خوراسان لە دژی ئەمەوییەکان ڕاپەڕی و ساڵی ٧٤٥ یان ٧٤٦ی زایینی کوژرا.",
+    "e": [
+     [
+      "wjs",
+      "he attached himself to the rebel leader Al-Harith ibn Surayj, a dissident in Khurasan. He was executed in 745"
+     ],
+     [
+      "wjs",
+      "Jahm was killed during the first attempt to take Merv in 746"
+     ]
+    ]
+   },
+   "end": {
+    "t": "پەرتەوازە بوون، چونکە بەشێکیان چوونە پاڵ ئەشعەرییەکان.",
+    "e": [
+     [
+      "tce",
+      "mensuplarının bir kısmının zaman içinde Eş‘ariyye’ye katılmasıyla dağılmıştır"
+     ]
+    ]
+   },
+   "place": {
+    "t": "تیرمیز و نەهاوەند و خوراسان، تا سەرەتای سەدەی چوارەمی کۆچی (سەدەی دەیەمی زایینی). بەغدادی دەڵێت لە سەردەمی ئەودا شوێنکەوتووانیان لە نەهاوەند بوون.",
+    "e": [
+     [
+      "tce",
+      "hicrî IV. yüzyılın başlarına kadar Tirmiz, Nihâvend ve Horasan bölgelerinde yayılmıştır"
+     ],
+     [
+      "f",
+      "وأتباعه اليوم بنهوند"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جگە لە جەهم خۆی، هیچ ناوێکی گەورەی ئەم گرووپە نازانرێت.",
+     "e": [
+      [
+       "tce",
+       "kurucusu Cehm b. Safvân’dan başka önemli bir siması tanınmamaktadır"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت نابێت خوا بە سیفەتێک باس بکرێت کە بۆ مرۆڤیش بەکار دێت.",
+     "e": [
+      [
+       "s98",
+       "لا يجوز أن يوصف الباري تعالى بصفة يوصف بها"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت مرۆڤ لە کردەوەکانیدا ناچارە و هەڵبژاردنی نییە.",
+     "e": [
+      [
+       "s99",
+       "وإنما هو مجبور في أفعاله"
+      ]
+     ]
+    },
+    {
+     "t": "جەهم دەیگوت بەهەشت و دۆزەخ لە کۆتاییدا نامێنن. ئەشعەری دەڵێت تەنیا جەهم ئەم قسەیەی کردووە.",
+     "e": [
+      [
+       "s99",
+       "والجنة والنار تفنيان بعد دخول أهلهما فيهما"
+      ],
+      [
+       "m",
+       "الذي تفرد به جهم القول بأن الجنة والنار تبيدان وتفنيان"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت باوەڕ واتە ناسینی خوا لە دڵدا. ئەگەر کەسێک خوا بناسێت و بە زمان ڕەتی بکاتەوە، بێباوەڕ نابێت.",
+     "e": [
+      [
+       "s100",
+       "من أتى بالمعرفة ثم جحد بلسانه لم يكفر بجحده"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بۆچوونەکانی تەنیا لە نووسینی نەیارانیدا ماون و ناکرێت پشتڕاست بکرێنەوە. ڕەنگە ناوی جەهم بە هەڵە درابێتە پاڵ ئەو ڕەوتەی دواتر بە «جەهمییە» ناسرا.",
+    "e": [
+     [
+      "wjs",
+      "they are reproduced (in an abbreviated form) only in later polemical works that are impossible to verify"
+     ],
+     [
+      "wjs",
+      "would later be ascribed - possibly spuriously - to the theological movement known as Jahmism"
+     ]
+    ]
+   },
+   "sources": {
+    "s98": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص86 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/98"
+    },
+    "wjs": {
+     "title": "Jahm bin Safwan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jahm_bin_Safwan"
+    },
+    "tce": {
+     "title": "CEHMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/cehmiyye"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s99": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص87 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/99"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "s100": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص88 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/100"
+    }
+   }
+  },
+  {
+   "id": "najjariyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jabriyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "نەججارییە",
+    "orig": "النجارية",
+    "en": "Najjariyya",
+    "aka": [
+     "الحسينية"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی خەلیفە مەئموون (٨١٣ ـ ٨٣٣ی زایینی) گەشەی کرد و ناسرا.",
+    "e": [
+     [
+      "tne",
+      "Abbâsî halifelerinden Me’mûn döneminde (813-833) gelişip tanınmış bir fırkadır"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "حوسێنی کوڕی محەمەدی نەججار، قوتابیی زیراری کوڕی عەمر و بیشری مەریسی بوو.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع الحسين بن محمد النجار"
+     ],
+     [
+      "anj",
+      "بشر المريسي، وضرار بن عمرو"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بیروبۆچوونەکانیان نەگەیشتنە سەردەمەکانی دواتر و قوتابخانەکە نەما.",
+    "e": [
+     [
+      "tne",
+      "görüşleri sonraki dönemlere intikal etmeden ortadan kalkmış bir ekoldür"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕەی و تەبەرستان و گورگان. کاتێک لە سەردەمی موتەوەکیلدا (٨٤٧ ـ ٨٦١ی زایینی) میحنە کۆتایی هات، لە بەغدا دوور خرانەوە و چوونە ئەوێ. (میحنە: لێپرسینەوە لە زانایان لەبارەی دروستکراویی قورئانەوە.)",
+    "e": [
+     [
+      "tne",
+      "Mütevekkil-Alellah devrinde (847-861) mihneye son verilerek"
+     ],
+     [
+      "tne",
+      "Rey, Taberistan ve Cürcân yörelerine gitmişlerdir"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت زۆربەی موعتەزیلەی ڕەی و دەوروبەری لەسەر بۆچوونی نەججار بوون.",
+     "e": [
+      [
+       "s101",
+       "وأكثر معتزلة الري وما حواليها على مذهبه"
+      ]
+     ]
+    },
+    {
+     "t": "بەغدادی دەڵێت لە هەندێک بنەمادا لەگەڵ سوننە بوون، لە هەندێکی تردا لەگەڵ موعتەزیلە.",
+     "e": [
+      [
+       "f",
+       "وقد وافقوا أصحابنا في أصول ووافقوا القدرية في أصول وانفردوا بأصول لهم"
+      ]
+     ]
+    },
+    {
+     "t": "سێ لقی بەناوبانگیان هەیە: بەرغووسییە، زەعفەرانییە و موستەدریکە.",
+     "e": [
+      [
+       "f",
+       "والمشهورون منها ثلاث فرق وهي البرغوثية والزعفرانية والمستدركة"
+      ],
+      [
+       "tne",
+       "Burgūsiyye, Za‘ferâniyye ve Müstedrike adlı fırkalara ayrılmıştır"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا هەموو کردەوەکانی مرۆڤ دروست دەکات، چاک و خراپ. مرۆڤ تەنیا بەدەستیان دەهێنێت، واتە «کەسب»یان دەکات.",
+     "e": [
+      [
+       "s102",
+       "هو خالق أعمال العباد، خيرها وشرها، حسنها وقبيحها، والعبد مكتسب لها"
+      ]
+     ]
+    },
+    {
+     "t": "وەک موعتەزیلە، دەیانگوت زانین و توانای خوا شتێکی جیا نین لە خودی خۆی.",
+     "e": [
+      [
+       "s102",
+       "ووافقوا المعتزلة في نفي الصفات من العلم"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت باوەڕداری گوناهبار بۆ هەمیشە لە دۆزەخ نامێنێتەوە.",
+     "e": [
+      [
+       "s103",
+       "ويجب أن يخرج من النار، فليس من العدل التسوية بينه وبين الكفار في الخلود"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "tne": {
+     "title": "NECCÂRİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/neccariyye"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "anj": {
+     "title": "الحسين بن محمد النجار — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/الحسين_بن_محمد_النجار"
+    },
+    "s101": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص88 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/101"
+    },
+    "s102": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص89 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/102"
+    },
+    "s103": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص90 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/103"
+    }
+   }
+  },
+  {
+   "id": "barghuthiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "najjariyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بەرغووسییە",
+    "orig": "البرغوثية",
+    "en": "Barghuthiyya"
+   },
+   "begin": {
+    "t": "لەناو نەججارییە جیا بوونەوە. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "f",
+      "والمشهورون منها ثلاث فرق وهي البرغوثية والزعفرانية والمستدركة"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی عیسا، کە بە «بەرغووس» ناسرابوو.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع محمد بن عيسى الملقب ببرغوث"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت بەرغووس و بیشری مەریسی و نەججار بۆچوونیان لێک نزیکە.",
+     "e": [
+      [
+       "s103",
+       "ومحمد بن عيسى الملقب ببرغوث، وبشر بن غياث المريسي، والحسن النجار متقاربون في المذهب"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نەججار مرۆڤی بە «بکەر»ی کردەوەکانی دادەنا، بەرغووس ئەم وشەیەی بۆ مرۆڤ ڕەت کردەوە.",
+     "e": [
+      [
+       "f",
+       "وخالفه في تسمية المكتسب فاعلا فامتنع منه"
+      ]
+     ]
+    },
+    {
+     "t": "ئەو ئاسەوارانەی ناڕاستەوخۆ لە کردەوەی مرۆڤەوە پەیدا دەبن، دەیدایە پاڵ ئەو سروشتەی خوا لە شتەکاندا دایناوە.",
+     "e": [
+      [
+       "tne",
+       "dolaylı fiilleri Allah’ın objelerde gizlediği tabiata hamletmiş"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s103": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص90 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/103"
+    },
+    "tne": {
+     "title": "NECCÂRİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/neccariyye"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "zafaraniyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "najjariyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "زەعفەرانییە",
+    "orig": "الزعفرانية",
+    "en": "Za‘faraniyya"
+   },
+   "begin": {
+    "t": "لە شاری ڕەی، وەک لقێکی نەججارییە.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع الزعفراني الذي كان بالري"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو عەبدوڵڵای زەعفەرانی.",
+    "e": [
+     [
+      "tne",
+      "Ebû Abdullah İbnü’z-Za‘ferânî’ye mensup olanların oluşturduğu Za‘ferâniyye"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەغدادی دەڵێت کۆتاییی قسەکانی زەعفەرانی دژی سەرەتایان بوو.",
+     "e": [
+      [
+       "f",
+       "وكان يناقض بآخر كلامه أوله"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت قسەی خوا جیایە لە خوا، هەر شتێکیش جیا بێت لە خوا دروستکراوە. بەڵام ئەوەی بڵێت «قورئان دروستکراوە» بە بێباوەڕیان دادەنا.",
+     "e": [
+      [
+       "s102",
+       "قالت كلام الله غيره، وكل ما هو غيره فهو مخلوق"
+      ],
+      [
+       "s102",
+       "كل من قال إن القرآن مخلوق فهو كافر"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "شەهرستانی دەڵێت ڕەنگە مەبەستیان شتێکی تر بووبێت، ئەگەرنا قسەکەیان بە ئاشکرا دژی یەکە.",
+    "e": [
+     [
+      "s102",
+      "ولعلهم أرادوا بذلك الاختلاف، وإلا فالتناقض ظاهر"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "tne": {
+     "title": "NECCÂRİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/neccariyye"
+    },
+    "s102": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص89 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/102"
+    }
+   }
+  },
+  {
+   "id": "mustadrika",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "najjariyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "موستەدریکە",
+    "orig": "المستدركة",
+    "en": "Mustadrika"
+   },
+   "begin": {
+    "t": "وا دەردەکەوێت لە زەعفەرانییەوە دروست بووبن.",
+    "e": [
+     [
+      "tne",
+      "Za‘ferâniyye’den doğduğu anlaşılan"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی «ئیستیدراک»ەوە هاتووە، واتە کەموکووڕییەک دۆزینەوە و چاککردنەوە. دەیانگوت ئەو شتانە دەزانین کە لە پێشینانمان شاراوە بوون.",
+     "e": [
+      [
+       "f",
+       "هؤلاء قوم من النجارية يزعمون أنهم استدركوا ما خفي على أسلافهم"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر بوون بە دوو گرووپ.",
+     "e": [
+      [
+       "f",
+       "وزعمت المستدركة أنه مخلوق ثم افترقوا فيما بينهم فرقتين"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێشینانیان نەیاندەهێشت بگوترێت قورئان دروستکراوە. ئەوان گوتیان دروستکراوە.",
+     "e": [
+      [
+       "f",
+       "لأن أسلافهم منعوا إطلاق القول بأن القرآن مخلوق وزعمت المستدركة أنه مخلوق"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "tne": {
+     "title": "NECCÂRİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/neccariyye"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "dirariyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jabriyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "زیرارییە",
+    "orig": "الضرارية",
+    "en": "Dirariyya"
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی دووەمی کۆچیدا (سەدەی هەشتەمی زایینی)، لە سەردەمی هاروون ڕەشیددا (٧٨٦ ـ ٨٠٩ی زایینی).",
+    "e": [
+     [
+      "tdi",
+      "Dırâr’ın olgunluk dönemi Abbâsî Halifesi Hârûnürreşîd devrine (786-809) rastlamış olmalıdır"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زیراری کوڕی عەمر. خەڵکی کووفە و قازی بوو.",
+    "e": [
+     [
+      "f",
+      "وأما الضرارية، فهم أتباع ضرار بن عمرو"
+     ],
+     [
+      "adi",
+      "ضِرَارُ بنُ عَمْرٍو الكوفي"
+     ],
+     [
+      "ecm",
+      "Ḍirār, a judge by profession and one of the most original thinkers of this period"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زیاتر لە بەسرە.",
+    "e": [
+     [
+      "tdi",
+      "Kûfeli olmasına rağmen daha çok Basra ilim ve fikir çevresiyle ilgilenmiştir"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سەرەتا لە بازنەی موعتەزیلەدا بوو. جیا بووەوە، چونکە دەیگوت کردەوەکانی مرۆڤ خوا دروستیان دەکات.",
+    "e": [
+     [
+      "tdi",
+      "Mu‘tezile bünyesinde farklı fikirler ileri sürmesinden dolayı sonrakilerin çoğu onu Mu‘tezilî olarak görmemiş"
+     ],
+     [
+      "m",
+      "والذي فارق ضرار بن عمرو به المعتزلة قوله أن أعمال العباد مخلوقة"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەشداریی ئەو کۆڕانەی کرد کە بەرمەکییەکان لە بەغدا ڕێکیان دەخست.",
+     "e": [
+      [
+       "ecm",
+       "Ḍirār ibn ʿAmr took part in the sessions arranged by the Barmakids"
+      ]
+     ]
+    },
+    {
+     "t": "نزیکەی سی کتێبی نووسی.",
+     "e": [
+      [
+       "adi",
+       "وصنف نحو ثلاثين كتابا"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت کاتێک دەگوترێت خوا زانا و بەتوانایە، واتە نەزان و لاواز نییە. مرۆڤ ناتوانێت لەوە زیاتر لەبارەی خودی خواوە بزانێت.",
+     "e": [
+      [
+       "s104",
+       "على معنى أنه ليس بجاهل ولا عاجز"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت مرۆڤ لە ڕۆژی دواییدا هەستێکی شەشەمی پێ دەدرێت و خوای پێ دەبینێت.",
+     "e": [
+      [
+       "s105",
+       "وأثبتا حاسة سادسة للإنسان يرى بها الباري تعالى يوم الثواب في الجنة"
+      ],
+      [
+       "tdi",
+       "altıncı bir hisle Allah’ı görebileceklerini"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت تەنەکان لە کۆی سیفەتەکانیان پێک دێن، وەک ڕەنگ و تام و بۆن.",
+     "e": [
+      [
+       "tdi",
+       "cisimler değişik arazların birleşmesinden meydana gelir"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئەگەر دوو کەس شیاوی پێشەوایەتی بن، یەکیان قوڕەیشی و ئەوی تر نەبەتی (ناعەرەب)، نەبەتییەکە پێش دەخرێت، چونکە ئەگەر لابدات لابردنی ئاسانترە.",
+     "e": [
+      [
+       "s105",
+       "قدمنا النبطي؛ إذ هو أقل عددا، وأضعف وسيلة فيمكننا خلعه إذا خالف الشريعة"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "شەهرستانی حەفسولفەردیش بە هاوبیری زیرار دادەنێت.",
+    "e": [
+     [
+      "s104",
+      "وحفص الفرد"
+     ]
+    ]
+   },
+   "sources": {
+    "tdi": {
+     "title": "DIRÂR b. AMR — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/dirar-b-amr"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "adi": {
+     "title": "ضرار بن عمرو — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/ضرار_بن_عمرو"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "s104": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص90 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/104"
+    },
+    "s105": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص91 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/105"
+    }
+   }
+  },
+  {
+   "id": "bakriyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بەکرییە",
+    "orig": "البكرية",
+    "en": "Bakriyya"
+   },
+   "begin": {
+    "t": "بەغدادی باسیان لەگەڵ جەهمییە و زیرارییەدا دەکات. ساڵی سەرهەڵدانیان نەنووسراوە.",
+    "e": [
+     [
+      "f",
+      "وأما البكرية، فأتباع بكر بن أخت عبد الواحد بن زيد"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بەکر، خوشکەزای عەبدولواحیدی کوڕی زەید.",
+    "e": [
+     [
+      "m",
+      "وهم أصحاب بكر بن أخت عبد الواحد بن زيد"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەغدادی لە ژماردنی حەفتا و دوو فیرقەکەدا بە یەک فیرقەیان دادەنێت.",
+     "e": [
+      [
+       "f",
+       "وثلاث نجارية وبكرية وضرارية وجهمية وكرامية فهذه ثنتان وسبعون فرقة"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا لە ڕۆژی دواییدا بە شێوەیەک دەبینرێت کە خۆی دروستی دەکات.",
+     "e": [
+      [
+       "f",
+       "بأن الله تعالى يرى في القيامة في صورة يخلقها"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت منداڵی ناو لانک هەست بە ئازار ناکات.",
+     "e": [
+      [
+       "m",
+       "أن الأطفال الذين في المهد لا يألمون ولو قطعوا وفصلوا"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت تۆبەی بکوژ قبووڵ ناکرێت.",
+     "e": [
+      [
+       "m",
+       "وكان يزعم أن القاتل لا توبة له"
+      ]
+     ]
+    },
+    {
+     "t": "خواردنی سیر و پیازیان بە حەرام دەزانی.",
+     "e": [
+      [
+       "f",
+       "أنه أبدع في الفقه تحريم أكل الثوم والبصل"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "mutazila",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "قوتابخانەی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "موعتەزیلە",
+    "orig": "المعتزلة",
+    "en": "Mu‘tazila",
+    "aka": [
+     "أصحاب العدل والتوحيد",
+     "العدلية"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی دەوڵەتی ئەمەویدا، لەنێوان ساڵی ٧٤٠ و ٧٥٠ی زایینیدا.",
+    "e": [
+     [
+      "ecm",
+      "usually traced back to the end of the Umayyad period, the years between 740 and 750"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "واسیلی کوڕی عەتا (٦٩٩ ـ ٧٤٨ی زایینی)، کە بازرگانی قوماش بوو لە بەسرە.",
+    "e": [
+     [
+      "ecm",
+      "The founder of the movement, a cloth merchant from Basra by the name of Wāṣil ibn ʿAṭāʾ"
+     ],
+     [
+      "wwa",
+      "(699–748), also known as al-Ghazzal al-Althagh"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە هەندێک ناوچە تا هێرشی مەغۆل لە سەرەتای سەدەی سێزدەیەمی زایینیدا مانەوە. لە یەمەن لە هەموو شوێنێکی تر زیاتر مانەوە، چونکە زەیدییەکان بۆچوونەکانیان وەرگرت.",
+    "e": [
+     [
+      "ecm",
+      "persisted in certain areas until the Mongol invasion at the beginning of the thirteenth century ce"
+     ],
+     [
+      "wmt",
+      "Yemen became the region where Mu'tazili manuscripts and teachings endured the longest"
+     ],
+     [
+      "ecm",
+      "the Zaydīyah adopted Muʿtazilī doctrine more fully than the Twelvers"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەسرە و بەغدا. دواتر لە ئێران و خوارەزم و مەغریب و یەمەنیش هەبوون.",
+    "e": [
+     [
+      "wmt",
+      "flourished in Basra and Baghdad"
+     ],
+     [
+      "ecm",
+      "chief judge at Rayy"
+     ],
+     [
+      "ecm",
+      "the Berber tribes in the Maghreb"
+     ],
+     [
+      "wml",
+      "Muʿtazila was popular among the Khwārazmian"
+     ],
+     [
+      "ecm",
+      "In Yemen, they belong to the Zaydī heritage"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بەپێی گێڕانەوەی باو، واسیل لە وانەی حەسەنی بەسریدا گوتی موسڵمانی خاوەن گوناهی گەورە نە باوەڕدارە و نە بێباوەڕ. حەسەن گوتی: واسیل لێمان دوور کەوتەوە.",
+    "e": [
+     [
+      "s51",
+      "بل هو في منزلة بين المنزلتين: لا مؤمن ولا كافر"
+     ],
+     [
+      "s51",
+      "فقال الحسن: اعتزل عنا واصل، فسمي هو وأصحابه معتزلة"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «ئەهلی دادپەروەری و یەکتاپەرستی» ناو دەبرد. تەنانەت نووسەرەکانی خۆیشیان واتای ڕاستەقینەی ناوی «موعتەزیلە» (دوورکەوتووەکان)یان بە دڵنیاییەوە نەیاندەزانی.",
+     "e": [
+      [
+       "s45",
+       "ويسمون أصحاب العدل والتوحيد، ويلقبون بالقدرية، والعدلية"
+      ],
+      [
+       "ecm",
+       "no Muʿtazilī author had any precise information about the original meaning of the name Muʿtazilah"
+      ]
+     ]
+    },
+    {
+     "t": "دوو قوتابخانەیان هەبوو: بەسرە و بەغدا. واسیل بە یەکەم نوێنەری قوتابخانەی بەسرە دادەنرێت. قوتابخانەی بەغدا بیشری کوڕی موعتەمیر (کۆچی دوایی ٨٢٥ی زایینی) دایمەزراند. هەردوو لایان پێنج بنەماکەیان قبووڵ بوو، بەڵام لە ١٥٥ پرسدا ناکۆک بوون.",
+     "e": [
+      [
+       "tmz",
+       "Bağdat Mu‘tezilîliği, Basra okulunun ortaya çıkışından kısa bir süre sonra Bişr b. Mu‘temir (ö. 210/825) tarafından kurulmuştur"
+      ],
+      [
+       "tmz",
+       "Basra okulunun ilk temsilcisi, aynı zamanda mezhebin kurucusu kabul edilen Vâsıl b. Atâ’dır"
+      ],
+      [
+       "tmz",
+       "arasındaki ihtilâflı meselelerin sayısının 155 olduğunu"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ٨٣٣ی زایینی خەلیفە مەئموون فەرمانی دا دروستکراویی قورئان ببێتە باوەڕی فەرمیی دەوڵەت. ئەم لێپرسینەوەیە بە «میحنە» ناسراوە و هەژدە ساڵی خایاند (٨٣٣ ـ ٨٥١ی زایینی).",
+     "e": [
+      [
+       "ecm",
+       "in a decree sent throughout the empire in 833"
+      ],
+      [
+       "ecm",
+       "asked his governors to enforce the doctrine of the createdness of the Qurʾān as a kind of state dogma"
+      ],
+      [
+       "wmi",
+       "The policy lasted for eighteen years (833–851)"
+      ]
+     ]
+    },
+    {
+     "t": "ئەو زانایانەی ملیان نەدا، سزا دران یان زیندانی کران، هەندێکیشیان کوژران. ئەحمەدی کوڕی حەنبەل لە سەردەمی موعتەسیمدا بە قامچی لێی درا تا بێهۆش بوو.",
+     "e": [
+      [
+       "wmi",
+       "Sunni scholars were punished, imprisoned, or even killed unless they conformed to"
+      ],
+      [
+       "wmi",
+       "imprisoned him, and had him flogged until he was unconscious"
+      ]
+     ]
+    },
+    {
+     "t": "توێژەران دەڵێن دانەپاڵی میحنە بۆ موعتەزیلە تەنیا تا ڕادەیەک ڕاستە. ڕاوێژکاری سەرەکیی خەلیفە بیشری مەریسی بوو، کە موعتەزیلی نەبوو، بەڵام سەرۆکی قازییەکان موعتەزیلی بوو.",
+     "e": [
+      [
+       "ecm",
+       "the Muʿtazilah were immediately identified with this measure. This evaluation was only partly justified"
+      ],
+      [
+       "ecm",
+       "his main adviser had been a theologian by the name of Bishr al-Marīsī, who, through his belief in determinism, stood apart from the Muʿtazilah"
+      ],
+      [
+       "ecm",
+       "the chief judge was a Muʿtazilī"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێنج بنەمایان هەبوو: یەکتاپەرستی، دادپەروەریی خوا، بەڵێن و هەڕەشە، پلەی نێوان دوو پلە و فەرمان بە چاکە و ڕێگری لە خراپە. ئەبولهوزەیلی عەللاف کردنی بە بنەمای قوتابخانەکە.",
+     "e": [
+      [
+       "tmz",
+       "Vâsıl mezhebin tevhid, menzile beyne’l-menzileteyn ve emir bi’l-ma‘rûf nehiy ani’l-münker; halefi Amr b. Ubeyd ise adalet, va‘d ve vaîd esaslarını geliştirmiş"
+      ],
+      [
+       "ecm",
+       "Abū al-Hudhayl, who defined five principles that he considered indispensable to Muʿtazilī identity"
+      ]
+     ]
+    },
+    {
+     "t": "یەکتاپەرستی: دەیانگوت قسەی خوا دروستکراوە و ئەزەلی نییە، واتە سەرەتای هەیە. دەشیانگوت خوا لە ڕۆژی دواییدا بە چاو نابینرێت.",
+     "e": [
+      [
+       "s47",
+       "واتفقوا على أن كلام محدث مخلوق في محل"
+      ],
+      [
+       "s47",
+       "واتفقوا على نفي رؤية الله تعالى بالأبصار في دار القرار"
+      ]
+     ]
+    },
+    {
+     "t": "دادپەروەری: دەیانگوت مرۆڤ خۆی کردەوەکانی دروست دەکات، چاک و خراپ. خوا ستەم ناکات.",
+     "e": [
+      [
+       "s47",
+       "واتفقوا على أن العبد قادر خالق لأفعاله خيرها وشرها"
+      ],
+      [
+       "ecm",
+       "God does not do wrong: he punishes the sinner and rewards the good"
+      ]
+     ]
+    },
+    {
+     "t": "بەڵێن و هەڕەشە: دەیانگوت ئەگەر کەسێک بە گوناهێکی گەورەوە بمرێت و تۆبەی نەکردبێت، بۆ هەمیشە لە دۆزەخ دەبێت، بەڵام سزای لە سزای بێباوەڕان سووکترە.",
+     "e": [
+      [
+       "s47",
+       "وإذا خرج من غير توبة عن كبيرة ارتكبها، استحق الخلود في النار، لكن يكون عقابه أخف من عقاب الكفار"
+      ]
+     ]
+    },
+    {
+     "t": "پلەی نێوان دوو پلە: دەیانگوت ئەو گوناهبارە نە باوەڕدارە و نە بێباوەڕ، «فاسیق»ە.",
+     "e": [
+      [
+       "wmt",
+       "neither mu'mineen (believers), nor kuffar (non-believers), but in an intermediate position known as fasiq"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت مرۆڤ بە ئەقڵ دەزانێت چی چاکە و چی خراپە، تەنانەت بێ وەحییش.",
+     "e": [
+      [
+       "s47",
+       "والحسن والقبح يجب معرفتهما بالعقل"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "گەورەترین کتێبی ماوەیان «المغني»ی قازی عەبدولجەببارە (کۆچی دوایی ١٠٢٤ یان ١٠٢٥ی زایینی)، کە بیست بەرگ بوو.",
+     "e": [
+      [
+       "ecm",
+       "the qāḍī ʿAbd al-Jabbār (d. 1024/5), chief judge at Rayy"
+      ],
+      [
+       "ecm",
+       "a twenty-volume summa theologiae"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بەغدادی و شەهرستانی بیست یان زیاتر لقیان بۆ دەژمێرن. هەر لقێک بە ناوی یەک زاناوە ناو نراوە. توێژەران دەڵێن فیرقەناسان جیاوازییە بچووکەکانیشیان بە فیرقە ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "f",
+      "أن المعتزلة افترقت فيما بينها عشرين فرقة كل فرقة منها تكفر سائرها"
+     ],
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "wwa": {
+     "title": "Wasil ibn Ata — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wasil_ibn_Ata"
+    },
+    "wmt": {
+     "title": "Mu'tazilism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mu'tazilism"
+    },
+    "wml": {
+     "title": "Ibn al-Malahimi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_al-Malahimi"
+    },
+    "s51": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص48 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/51"
+    },
+    "s45": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص43 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/45"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "wmi": {
+     "title": "Mihna — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mihna"
+    },
+    "s47": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص45 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/47"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "wasiliyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "واسیلییە",
+    "orig": "الواصلية",
+    "en": "Wasiliyya"
+   },
+   "begin": {
+    "t": "شوێنکەوتووانی یەکەم مامۆستای موعتەزیلەن، لە بەسرە لە کۆتاییی سەردەمی ئەمەوییەکاندا.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع واصل بن عطاء الغزال رأس المعتزلة"
+     ],
+     [
+      "ecm",
+      "usually traced back to the end of the Umayyad period"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "واسیلی کوڕی عەتا. نەیدەتوانی پیتی «ر» بڵێت و وتارێکی بەناوبانگی هەیە کە ئەو پیتەی تێدا نییە.",
+    "e": [
+     [
+      "awa",
+      "وقد سجل لنا العلماء خطبة كاملة لواصل بن عطاء تجنب فيها حرف الراء"
+     ]
+    ]
+   },
+   "place": {
+    "t": "شەهرستانی دەڵێت لە سەردەمی ئەودا کۆمەڵێکی کەمیان لە مەغریب مابوون. ئەوانە هۆزی ئەمازیغ (بەربەر) بوون و لانی کەم تا نیوەی دووەمی سەدەی یازدەیەمی زایینی مانەوە.",
+    "e": [
+     [
+      "s49",
+      "وبالمغرب الآن منهم شرذمة قليلة"
+     ],
+     [
+      "ecm",
+      "at least up to the second half of the eleventh century. They called themselves Wāṣilīyah"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "واسیل قوتابییەکانی بۆ دوورگەی عەرەبی و ئەرمینیا و ئێران و هیندستان و مەغریب نارد، تا خەڵک بۆ بۆچوونەکانی بانگ بکەن.",
+     "e": [
+      [
+       "ecm",
+       "he sent his disciples, as \"propagandists,\" to the most remote regions of the Islamic empire—the Arabian Peninsula, Armenia, Iran, India (the Punjab), and the Maghreb"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕەتیان دەکردەوە کە خوا سیفەتی ئەزەلی و جیا لە خودی خۆی هەبێت. دەیانگوت ئەمە وەک باوەڕ بە دوو خوایە.",
+     "e": [
+      [
+       "s49",
+       "ومن أثبت معنى صفة قديمة فقد أثبت إلهين"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت مرۆڤ بکەری چاکە و خراپە و باوەڕ و بێباوەڕییە.",
+     "e": [
+      [
+       "s50",
+       "فالعبد هو الفاعل للخير والشر، والإيمان والكفر، والطاعة والمعصية"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت لە شەڕی جەمەل و سیففیندا، کە شەڕی ناوخۆی موسڵمانان بوون، یەکێک لە دوو لایەنەکە گوناهبار بووە، بەڵام نازانین کامیان.",
+     "e": [
+      [
+       "s52",
+       "إن أحد الفريقين فاسق لا محالة"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "توێژەران دەڵێن ئەم ناوە لای ئەمازیغەکان زیاتر نیشانەی ناسنامەیەک بوو تا قوتابخانەیەکی فیکری.",
+    "e": [
+     [
+      "ecm",
+      "the claim to be Wasiliyah merely constituted a symbol of identity"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "awa": {
+     "title": "واصل بن عطاء — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/واصل_بن_عطاء"
+    },
+    "s49": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص46 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/49"
+    },
+    "s50": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص47 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/50"
+    },
+    "s52": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص49 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/52"
+    }
+   }
+  },
+  {
+   "id": "amriyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "عەمرییە",
+    "orig": "العمروية",
+    "en": "‘Amriyya"
+   },
+   "begin": {
+    "t": "دوای واسیل، لە بەسرە.",
+    "e": [
+     [
+      "ecm",
+      "The organization was taken over by Wāṣil's colleague ʿAmr ibn ʿUbayd (d. 761)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەمری کوڕی عوبەید (کۆچی دوایی ٧٦١ی زایینی). قوتابیی حەسەنی بەسری بوو و بە دنیانەویستی ناسرابوو.",
+    "e": [
+     [
+      "wam",
+      "He was a student of the famous early theologian Hasan al-Basri"
+     ],
+     [
+      "ecm",
+      "ʿAmr ibn ʿUbayd (d. 761), a prominent disciple of Ḥasan al-Baṣrī"
+     ],
+     [
+      "s52",
+      "وكان عمرو بن عبيد من رواة الحديث، معروفا بالزهد"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵە سەرەتاییەکانی دەوڵەتی عەبباسیدا پێشەوای موعتەزیلە بوو و خۆی لە شۆڕش و سیاسەت دوور دەگرت.",
+     "e": [
+      [
+       "wam",
+       "led the Mu'tazilis during the early years of the Abbasid Caliphate. He generally followed a quietist political stance"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە بنەماکاندا لەگەڵ واسیل بوو.",
+     "e": [
+      [
+       "s51",
+       "وتابعه على ذلك عمرو بن عبيد"
+      ]
+     ]
+    },
+    {
+     "t": "لە یەک خاڵدا لێی جیاواز بوو: دەیگوت هەردوو لای شەڕی جەمەل گوناهبارن.",
+     "e": [
+      [
+       "f",
+       "وزاد عمرو على واصل في هذه البدعة فقال بفسق كلتا الفرقتين المتقاتلتين يوم الجمل"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "wam": {
+     "title": "Amr ibn Ubayd — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Amr_ibn_Ubayd"
+    },
+    "s52": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص49 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/52"
+    },
+    "s51": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص48 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/51"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    }
+   }
+  },
+  {
+   "id": "hudhayliyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "هوزەیلییە",
+    "orig": "الهذيلية",
+    "en": "Hudhayliyya"
+   },
+   "begin": {
+    "t": "لە بەسرە. ئەبولهوزەیل لەنێوان ساڵی ١٣٥ و ٢٣٥ی کۆچیدا ژیا (٧٥٣ ـ ٨٥٠ی زایینی).",
+    "e": [
+     [
+      "ahu",
+      "أبو الهذيل محمد بن الهذيل بن عبد الله بن مكحول العبدي العلاف البصري (135-235 هـ/753-850م)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبولهوزەیلی عەللاف. تەمەنی گەیشتە نزیکەی سەد ساڵ. ساڵی مردنی بە ٨٤٠ و ٨٤١ و ٨٥٠ی زایینی نووسراوە.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي الهذيل محمد بن الهذيل المعروف بالعلاف"
+     ],
+     [
+      "ecm",
+      "he died a centenarian in about 840"
+     ],
+     [
+      "whu",
+      "(752 CE – 841 CE)"
+     ],
+     [
+      "ahu",
+      "(135-235 هـ/753-850م)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێنج بنەمای موعتەزیلەی ڕێک خست و بیرۆکەی گەردی (بچووکترین بەشی مادە) هێنایە ناو کەلامەوە.",
+     "e": [
+      [
+       "ecm",
+       "Abū al-Hudhayl, who defined five principles that he considered indispensable to Muʿtazilī identity"
+      ],
+      [
+       "whu",
+       "one of the philosophers who brought atomism into Islamic philosophy"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت زانین و توانای خوا هەمان خودی خوان، نەک شتێکی جیا.",
+     "e": [
+      [
+       "s53",
+       "وعلمه ذاته، قادر بقدرة، وقدرته ذاته"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت هەموو تەنێک لە گەردی دابەشنەبوو پێک هاتووە و خوا جووڵە و وەستانیان دروست دەکات.",
+     "e": [
+      [
+       "tah",
+       "Fizik âlem atomlardan (cüz-i lâ yetecezzâ) oluşur"
+      ],
+      [
+       "tah",
+       "bu özellikleri yaratan Allah’tır"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت جووڵەی خەڵکی بەهەشت و دۆزەخ لە کۆتاییدا دەوەستێت و دەبێتە ئارامییەکی هەمیشەیی.",
+     "e": [
+      [
+       "s55",
+       "قوله إن حركات أهل الخالدين تنقطع، وأنهم يصيرون إلى سكون دائم خمودا"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی نەماون. بەشێک لە بۆچوونەکانی لە ڕێگەی نەیارانی سوننەوە گەیشتووە و بەشێکی لە ڕێگەی موعتەزیلییەکانەوە.",
+    "e": [
+     [
+      "tah",
+      "Eserleri günümüze ulaşmadığından görüşlerinin bir kısmını Ebü’l-Hasan el-Eş‘arî, Abdülkāhir el-Bağdâdî ve Şehristânî gibi Sünnî müelliflerin tenkitlerinin yanı sıra"
+     ]
+    ]
+   },
+   "sources": {
+    "ahu": {
+     "title": "أبو الهذيل العلاف — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_الهذيل_العلاف"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "whu": {
+     "title": "Abu al-Hudhayl al-'Allaf — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_al-Hudhayl_al-'Allaf"
+    },
+    "s53": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص49 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/53"
+    },
+    "tah": {
+     "title": "EBÜ’l-HÜZEYL el-ALLÂF — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/ebul-huzeyl-el-allaf"
+    },
+    "s55": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص51 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/55"
+    }
+   }
+  },
+  {
+   "id": "nazzamiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "hudhayliyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "نەززامییە",
+    "orig": "النظامية",
+    "en": "Nazzamiyya"
+   },
+   "begin": {
+    "t": "لە بەسرە. نەززام ساڵی ٨١٨ی زایینی بە بانگهێشتی خەلیفە مەئموون چوو بۆ بەغدا.",
+    "e": [
+     [
+      "tna",
+      "Halife Me’mûn’un daveti üzerine Bağdat’a gitti (202/818)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیبراهیمی نەززام، خوشکەزا و قوتابیی ئەبولهوزەیلی عەللاف.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي إسحاق إبراهيم بن سيار المعروف بالنظام"
+     ],
+     [
+      "tna",
+      "dayısı Ebü’l-Hüzeyl el-Allâf’ın öğrencisi oldu"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ئەبولهوزەیل جیا بووەوە، چونکە نەززام باوەڕی بە گەردی دابەشنەبوو نەبوو.",
+    "e": [
+     [
+      "ecm",
+      "he was already contradicted by his nephew al-Naẓẓām, who did not believe in atomism but proceeded from the infinite divisibility of bodies"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت زۆر کتێبی فەیلەسووفانی خوێندبووەوە و قسەی ئەوانی تێکەڵی قسەی موعتەزیلە کرد.",
+     "e": [
+      [
+       "s58",
+       "قد طالع كثيرا من كتب الفلاسفة وخلط كلامهم بكلام المعتزلة"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی بەغدادی، زۆربەی مامۆستایانی موعتەزیلەش، لەوانە ئەبولهوزەیل، بە بێباوەڕیان دانا.",
+     "e": [
+      [
+       "f",
+       "وقد قال بتكفيره أكثر شيوخ المعتزلة منهم أبو الهذيل"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت نابێت بگوترێت خوا توانای خراپەکردنی هەیە.",
+     "e": [
+      [
+       "s59",
+       "إن الله تعالى لا يوصف بالقدرة على الشرور والمعاصي"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت خوا هەموو شتێکی بە یەک جار دروست کردووە، بەڵام هەندێکیان لەناو هەندێکی تردا شاردراونەتەوە و دواتر دەردەکەون.",
+     "e": [
+      [
+       "s61",
+       "أن الله تعالى خلق الموجودات دفعة واحدة على ما هي عليه الآن"
+      ],
+      [
+       "s61",
+       "أكمن بعضها في بعض"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت تەنێک دەتوانێت لە شوێنێکەوە باز بداتە شوێنێکی تر، بێ ئەوەی بە نێوانیاندا بڕوات. ئەمە بە «تەفرە» ناسراوە.",
+     "e": [
+      [
+       "s60",
+       "وأحدث القول بالطفرة"
+      ],
+      [
+       "tna",
+       "bulunduğu yerden hemen sonra gelen mekâna uğramadan sıçrama yaparak üçüncü mekâna geçebilir"
+      ]
+     ]
+    },
+    {
+     "t": "یەکدەنگیی زانایان (ئیجماع) و پێوانە (قیاس)ی لە شەریعەتدا بە بەڵگە نەدەزانی.",
+     "e": [
+      [
+       "s62",
+       "قوله في الإجماع إنه ليس بحجة في الشرع، وكذلك القياس"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت عەرەب نەیانتوانی وێنەی قورئان بهێنن، چونکە خوا ڕێگەی لێ گرتن.",
+     "e": [
+      [
+       "s62",
+       "ومنع العرب عن الاهتمام به جبرا وتعجيزا"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بەشی زۆری کتێبەکانی فەوتاون و بۆچوونەکانی تەنیا پارچە پارچە ماون.",
+    "e": [
+     [
+      "wnz",
+      "theological writings and doctrines survive only fragmentarily, most of his works having been lost"
+     ]
+    ]
+   },
+   "sources": {
+    "tna": {
+     "title": "NAZZÂM — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/nazzam"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "s58": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص53 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/58"
+    },
+    "s59": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص54 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/59"
+    },
+    "s61": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص56 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/61"
+    },
+    "s60": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص55 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/60"
+    },
+    "s62": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص57 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/62"
+    },
+    "wnz": {
+     "title": "Al-Nazzam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Nazzam"
+    }
+   }
+  },
+  {
+   "id": "aswariyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "nazzamiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەسوارییە",
+    "orig": "الأسوارية",
+    "en": "Aswariyya"
+   },
+   "begin": {
+    "t": "شوێنکەوتووانی عەلی ئەسوارین، لە سەردەمی نەززام و ئەبولهوزەیلدا.",
+    "e": [
+     [
+      "f",
+      "وهم أتباع علي الأسواري، وكان من أتباع أبي الهذيل، ثم انتقل إلى مذهب النظام"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەلی ئەسواری. سەرەتا قوتابیی ئەبولهوزەیل بوو، پاشان چووە پاڵ نەززام.",
+    "e": [
+     [
+      "f",
+      "وكان من أتباع أبي الهذيل، ثم انتقل إلى مذهب النظام"
+     ],
+     [
+      "tah",
+      "Ali el-Esvârî, Ebû Bekir el-Esam, Sümâme b. Eşres"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت لە هەموو بۆچوونەکانی تردا لەگەڵ نەززام بوو.",
+     "e": [
+      [
+       "s63",
+       "في جميع ما ذهب إليه، وزاد عليه بأن قال"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت ئەگەر خوا بزانێت شتێک ناکات، نابێت بگوترێت توانای ئەو شتەی هەیە.",
+     "e": [
+      [
+       "s63",
+       "وزاد عليه بأن قال إن الله تعالى لا يوصف بالقدرة على ما علم أنه لا يفعله"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "tah": {
+     "title": "EBÜ’l-HÜZEYL el-ALLÂF — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/ebul-huzeyl-el-allaf"
+    },
+    "s63": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص58 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/63"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "khabitiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "nazzamiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "خابیتییە",
+    "orig": "الخابطية",
+    "en": "Khabitiyya",
+    "aka": [
+     "الحائطية"
+    ]
+   },
+   "begin": {
+    "t": "لەناو شاگردانی نەززامەوە.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أحمد بن خابط القدري وكان من أصحاب النظام في الاعتزال"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەحمەدی کوڕی خابیت.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أحمد بن خابط القدري"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەغدادی بە فیرقەیەکی دەرەوەی ئیسلامیان دەژمێرێت.",
+     "e": [
+      [
+       "f",
+       "ثنتان منها ليستا من فرق الإسلام وهما الخابطية والحمارية"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبی فەیلەسووفانیشی خوێندبووەوە.",
+     "e": [
+      [
+       "s65",
+       "كانا من أصحاب النظام وطالعا كتب الفلاسفة أيضا"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت لە ڕۆژی دواییدا عیسای مەسیح لێپرسینەوە لە خەڵک دەکات.",
+     "e": [
+      [
+       "s65",
+       "المسيح هو الذي يحاسب الخلق في الآخرة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت ڕۆح دوای مردن دەچێتە لەشێکی ترەوە (تەناسوخ) و خوا سەرەتا لە جیهانێکی تردا دروستی کردووە.",
+     "e": [
+      [
+       "s66",
+       "في دار سوى هذه الدار التي هم فيها اليوم"
+      ],
+      [
+       "f",
+       "فأخذوا من ابن خابط قوله بتناسخ الأرواح في الأجساد والقوالب"
+      ]
+     ]
+    },
+    {
+     "t": "دەیدەنە پاڵیان کە دروستکراوان دوو دروستکەریان هەیە: خوا کە ئەزەلییە و عیسا کە خۆی دروستکراوە.",
+     "e": [
+      [
+       "f",
+       "أن للخلق ربين وخالقين أحدهما قديم وهو الله سبحانه والآخر مخلوق وهو عيسى بن مريم"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s65": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص60 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/65"
+    },
+    "s66": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص61 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/66"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "hadathiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "khabitiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "حەدەسییە",
+    "orig": "الحدثية",
+    "en": "Hadathiyya"
+   },
+   "begin": {
+    "t": "لەگەڵ خابیتییەدا، لەناو شاگردانی نەززامەوە.",
+    "e": [
+     [
+      "s64",
+      "ومن أصحاب النظام: الفضل الحدثي، وأحمد بن خابط"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فەزلی حەدەسی.",
+    "e": [
+     [
+      "s65",
+      "وكذلك الحدثية أصحاب الفضل الحدثي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیبن ڕاوەندی دەڵێت ئەویش باوەڕی بە دوو دروستکەر هەبوو. کەعبیی موعتەزیلی ئەمەی لەبارەی فەزلەوە بە درۆ دانا.",
+     "e": [
+      [
+       "s64",
+       "إنهما كان يزعمان أن للخلق خالقين: أحدهما قديم، وهو الباري تعالى"
+      ],
+      [
+       "s64",
+       "وكذبه الكعبي في رواية الحدثي خاصة لحسن اعتقاده فيه"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەهرستانی باوەڕی گواستنەوەی ڕۆح (تەناسوخ) دەداتە پاڵ هەردوو گرووپەکە.",
+     "e": [
+      [
+       "s67",
+       "فألبسه هذه الأجسام الكثيفة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت هەر جۆرێکی ئاژەڵ نەتەوەیەکی سەربەخۆیە.",
+     "e": [
+      [
+       "s68",
+       "إن كل نوع من أنواع الحيوانات أمة على حيالها"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "s64": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص59 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/64"
+    },
+    "s65": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص60 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/65"
+    },
+    "s67": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص62 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/67"
+    },
+    "s68": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص63 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/68"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "himariyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "حیمارییە",
+    "orig": "الحمارية",
+    "en": "Himariyya"
+   },
+   "begin": {
+    "t": "لەناو موعتەزیلەی شاری «عەسکەر موکرەم»ەوە. بەغدادی باسیان دەکات و ساڵەکەی نانووسێت.",
+    "e": [
+     [
+      "f",
+      "هؤلاء قوم من معتزلة عسكر مكرم اختاروا من بدع أصناف القدرية ضلالات مخصوصة"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەغدادی بە فیرقەیەکی دەرەوەی ئیسلامیان دەژمێرێت.",
+     "e": [
+      [
+       "f",
+       "ثنتان منها ليستا من فرق الإسلام وهما الخابطية والحمارية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی گواستنەوەی ڕۆحیان لە ئیبن خابیتەوە وەرگرت.",
+     "e": [
+      [
+       "f",
+       "فأخذوا من ابن خابط قوله بتناسخ الأرواح في الأجساد والقوالب"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت مەی کردەی خوا نییە، بەڵکوو کردەی ئەو کەسەیە کە دروستی دەکات.",
+     "e": [
+      [
+       "f",
+       "زعموا بعد ذلك أن الخمر ليست من فعل الله تعالى وإنما هي من فعل الخمار"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەم زانیارییانە لە بەغدادییەوە وەرگیراون، کە نەیاریان بوو. توێژەران دەڵێن فیرقەناسان هەندێک جار فیرقەی خەیاڵییان دروست کردووە تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "led writers to forced activities such as creating imaginary sects"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "bishriyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بیشرییە",
+    "orig": "البشرية",
+    "en": "Bishriyya"
+   },
+   "begin": {
+    "t": "لە بەغدا. بە دامەزراندنی ئەم گرووپە، قوتابخانەی موعتەزیلەی بەغدا دەستی پێ کرد.",
+    "e": [
+     [
+      "wbs",
+      "theologian and founder of the Bishriyya school in Baghdad"
+     ],
+     [
+      "tmz",
+      "kısa bir süre sonra Bişr b. Mu‘temir (ö. 210/825) tarafından kurulmuştur"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بیشری کوڕی موعتەمیر (کۆچی دوایی ٨٢٥ی زایینی). شاعیریش بوو.",
+    "e": [
+     [
+      "wbs",
+      "(died 825) was a Muʿtazilite–Zaydite theologian"
+     ],
+     [
+      "wbs",
+      "Many of his theological works were in verse"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەلیفە هاروون ڕەشید بە تۆمەتی لایەنگریی شیعە زیندانیی کرد. بیشر تۆمەتەکەی ڕەت کردەوە. لە زینداندا ٤٠ هەزار دێڕە شیعری نووسی و دواتر ئازاد کرا.",
+     "e": [
+      [
+       "wbs",
+       "imprisoned Bishr for his alleged Rāfiḍī sympathies"
+      ],
+      [
+       "wbs",
+       "In prison, he wrote 40,000 verses on justice, monotheism and the threat of judgement"
+      ],
+      [
+       "wbs",
+       "Bishr denied the charge"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ٨١٧ی زایینی یەکێک بوو لەوانەی ئەو بڕیارنامەیەیان واژۆ کرد کە تێیدا مەئموون عەلی ڕەزا (ئیمامی هەشتەمی شیعە)ی بۆ جێگرایەتیی خۆی دیاری کرد.",
+     "e": [
+      [
+       "wbs",
+       "Bishr was a signatory of the 817 decree of the caliph that named ʿAlī al-Riḍā as his successor"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیرۆکەی «تەولید»ی هێنایە کایەوە: دەیگوت ئەو ئاسەوارانەی لە کردەوەی مرۆڤەوە پەیدا دەبن، وەک تام و ڕەنگ، کردەی مرۆڤن.",
+     "e": [
+      [
+       "s69",
+       "كان من أفضل علماء المعتزلة، وهو الذي أحدث القول بالتولد وأفرط فيه"
+      ],
+      [
+       "s69",
+       "يجوز أن تحصل متولدة من فعل العبد، إذا كانت أسبابها من فعله"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت لەسەر خوا پێویست نییە باشترین شت بۆ مرۆڤ بکات.",
+     "e": [
+      [
+       "s70",
+       "ولا يجب عليه رعاية الأصلح"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئەگەر کەسێک لە گوناهێکی گەورە تۆبە بکات و دیسان بیکاتەوە، سزای گوناهە کۆنەکەشی دەگەڕێتەوە.",
+     "e": [
+      [
+       "s70",
+       "من تاب عن كبيرة ثم راجعها عاد استحقاقه العقوبة الأولى"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی کتێبەکانی نەماون. بەشێکی کەمی شیعرەکانی و پارچەی قسەکانی لە کتێبی موعتەزیلییەکانی تردا ماون.",
+    "e": [
+     [
+      "wbs",
+      "The rest are known only from fragments quoted in other Muʿtazilite works"
+     ]
+    ]
+   },
+   "sources": {
+    "wbs": {
+     "title": "Bishr ibn al-Mu'tamir — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bishr_ibn_al-Mu'tamir"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "s69": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص64 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/69"
+    },
+    "s70": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص65 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/70"
+    }
+   }
+  },
+  {
+   "id": "muammariyya-mutazila",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "موعەممەرییەی موعتەزیلی",
+    "orig": "المعمرية",
+    "en": "Mu‘ammariyya (Mu‘tazila)",
+    "aka": [
+     "أصحاب المعاني"
+    ]
+   },
+   "begin": {
+    "t": "لە بەسرە و بەغدا، لە سەدەی دووەم و سێیەمی کۆچیدا (سەدەی هەشتەم و نۆیەمی زایینی).",
+    "e": [
+     [
+      "amm",
+      "أحد علمائهم في القرن الثاني والثالث الهجريين، من أهل البصرة، سكن بغداد"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "موعەممەری کوڕی عەببادی سولەمی (کۆچی دوایی ٨٣٠ی زایینی).",
+    "e": [
+     [
+      "f",
+      "وهم أتباع معمر بن عبّاد السلميّ"
+     ],
+     [
+      "amm",
+      "أبو المعتمر معمر بن عباد السلمي (ت: 215 هـ - 830م)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە بەغدا کۆڕی وانەگوتنەوەی کەلامی هەبوو.",
+     "e": [
+      [
+       "amm",
+       "سكن بغداد وأقام فيها حلقة لتدريس علم الكلام"
+      ]
+     ]
+    },
+    {
+     "t": "دەیدەنە پاڵی کە گوتوویەتی خوا خۆی نازانێت. شەهرستانی دەڵێت ڕەنگە ئەم گێڕانەوەیە هەڵەی تێدا بێت.",
+     "e": [
+      [
+       "s74",
+       "إن الله تعالى محال أن يعلم نفسه"
+      ],
+      [
+       "s74",
+       "ولعل هذا النقل فيه خلل"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت خوا تەنیا تەنەکان دروست دەکات. سیفەتە کاتییەکانیان، وەک ڕەنگ و گەرمی، تەنەکان خۆیان دروستیان دەکەن.",
+     "e": [
+      [
+       "s72",
+       "شيئا غير الأجسام، فأما الأعراض فإنها من اختراعات الأجسام"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت مرۆڤی ڕاستەقینە لەشەکە نییە، بەڵکوو شتێکە جیا لە لەش و تاکە کردەوەی ویستنە.",
+     "e": [
+      [
+       "s73",
+       "الإنسان معنى أو جوهر غير الجسد"
+      ],
+      [
+       "s73",
+       "ليس للإنسان فعل سوى الإرادة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت هەر سیفەتێک لەبەر هۆیەک لە شتێکدایە، ئەو هۆیەش لەبەر هۆیەکی تر. بۆیە ناوی «خاوەن واتاکان»یان لێ نرا.",
+     "e": [
+      [
+       "s73",
+       "كل عرض قام بمحل فإنما يقوم به لمعنى أوجب القيام"
+      ],
+      [
+       "s73",
+       "سمي هو وأصحابه، أصحاب المعاني"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بەغدادی گرووپێکی تریش بەم ناوە باس دەکات، کە بە ناوی موعەممەرێکی ترەوەیە و لە شوێنکەوتووانی ئەبولخەتتابە. ئەوان جیان لەم موعتەزیلییانە.",
+    "e": [
+     [
+      "f",
+      "المعمرية، وهم يقولون إن الإمام بعد أبي الخطاب رجل اسمه معمر"
+     ],
+     [
+      "f",
+      "وهم أتباع معمر بن عبّاد السلميّ"
+     ]
+    ]
+   },
+   "sources": {
+    "amm": {
+     "title": "معمر بن عباد السلمي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/معمر_بن_عباد_السلمي"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s74": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص68 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/74"
+    },
+    "s72": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص66 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/72"
+    },
+    "s73": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص67 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/73"
+    }
+   }
+  },
+  {
+   "id": "murdariyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "bishriyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "موردارییە",
+    "orig": "المردارية",
+    "en": "Murdariyya"
+   },
+   "begin": {
+    "t": "لە بەغدا، لە سەرەتای سەدەی سێیەمی کۆچیدا (سەدەی نۆیەمی زایینی).",
+    "e": [
+     [
+      "amd",
+      "القرن الثالث للهجرة"
+     ],
+     [
+      "amd",
+      "إليه يرجع الفضل في انتشار الاعتزال في بغداد"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو مووسا عیسای کوڕی سوبەیح، ناسراو بە «موردار» (کۆچی دوایی ٨٤١ی زایینی). قوتابیی بیشری کوڕی موعتەمیر بوو.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع عيسى بن صبيح المعروف بأبي موسى المردار"
+     ],
+     [
+      "amd",
+      "توفي عام 226هـ = 841م"
+     ],
+     [
+      "s76",
+      "لبشر بن المعتمر، وأخذ العلم منه وتزهد"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەبەر دنیانەویستییەکەی بە «ڕاهیبی موعتەزیلە» ناسرابوو.",
+     "e": [
+      [
+       "s76",
+       "وأخذ العلم منه وتزهد، ويسمى راهب المعتزلة"
+      ],
+      [
+       "tmz",
+       "“Mu‘tezile’nin rahibi” olarak anılan Ebû Mûsâ el-Murdâr"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت مرۆڤ دەتوانێت قسەیەک بهێنێت کە لە ڕەوانبێژیدا هاوتای قورئان بێت.",
+     "e": [
+      [
+       "s76",
+       "إن الناس قادرون على مثل القرآن فصاحة، ونظما، وبلاغة"
+      ]
+     ]
+    },
+    {
+     "t": "زۆر جەختی لەسەر دروستکراویی قورئان دەکردەوە.",
+     "e": [
+      [
+       "s76",
+       "وهو الذي بالغ في القول بخلق القرآن"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی بەغدادی، ئەو کەسەی لە فەرمانڕوا نزیک ببێتەوە، بە بێباوەڕی دادەنا.",
+     "e": [
+      [
+       "f",
+       "يقول بتكفير من لابس السلطان ويزعم أنه لا يرث ولا يورث"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوی کتێبێکی ماوە کە لەبارەی جیاوازییەکانی بەسرە و بەغدا نووسیویەتی، بەڵام بۆچوونەکانی زیاتر لە فیرقەناسانەوە دەزانرێن.",
+    "e": [
+     [
+      "tmz",
+      "Ebû Mûsâ el-Murdâr da iki okul arasındaki ihtilâflı konuları ele alan"
+     ],
+     [
+      "ecm",
+      "mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "amd": {
+     "title": "أبو موسى المردار — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_موسى_المردار"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s76": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص69 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/76"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "jafariyya-mutazila",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murdariyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "جەعفەرییەی موعتەزیلی",
+    "orig": "الجعفرية",
+    "en": "Ja‘fariyya (Mu‘tazila)"
+   },
+   "begin": {
+    "t": "لە بەغدا، لەناو قوتابییەکانی موردارەوە.",
+    "e": [
+     [
+      "ajm",
+      "تلميذ المُردار، وقرين جعفر بن حرب، حيث كان هو وإياه سيدا معتزلة بغداد في عصرهما"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دوو جەعفەر: جەعفەری کوڕی موبەششیر (کۆچی دوایی ٨٤٨ی زایینی) و جەعفەری کوڕی حەرب (کۆچی دوایی ٨٥٠ی زایینی).",
+    "e": [
+     [
+      "s64",
+      "جعفر بن مبشر، وجعفر بن حرب"
+     ],
+     [
+      "ajm",
+      "(توفي 234 هـ = 848م)"
+     ],
+     [
+      "ajh",
+      "(توفي 236هـ = 850م)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەردووکیان بە زانست و دنیانەویستی ناسرابوون. ئیبن موبەششیر دە هەزار درهەمی ڕەت کردەوە کە دەسەڵات بۆی نارد.",
+     "e": [
+      [
+       "ajm",
+       "فكان يُقال علم الجعفرين، وزهد الجعفرين"
+      ],
+      [
+       "ajm",
+       "وهذا جعفر بن مبشر وجهت إليه بعشرة آلاف درهم فأبى ان يقبلها"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا قورئانی لە «لەوحولمەحفووز»دا دروست کردووە. ئەوەی ئێمە دەیخوێنینەوە گێڕانەوەیەتی، نەک خودی خۆی.",
+     "e": [
+      [
+       "s77",
+       "إن الله تعالى خلق القرآن في اللوح المحفوظ"
+      ],
+      [
+       "s77",
+       "وما نقرؤه فهو حكاية عن المكتوب الأول"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن موبەششیر دەستی بە ڕواڵەتی قورئان و سوننەتەوە دەگرت و قیاسی قبووڵ نەبوو.",
+     "e": [
+      [
+       "tmz",
+       "Ca‘fer b. Mübeşşir eserlerinde Kur’an ve Sünnet’in zâhirine bağlı kalmayı savunmuş"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی شەهرستانی، دەیگوت دزینی یەک دەنکیش مرۆڤ لە باوەڕ دەردەکات.",
+     "e": [
+      [
+       "s64",
+       "وزعم أن سارق الحبة الواحدة فاسق منخلع عن الإيمان"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "جیایە لە جەعفەرییەی شیعە. ناوەکە لێرەدا لە جەعفەری کوڕی موبەششیر و جەعفەری کوڕی حەربەوە هاتووە.",
+    "e": [
+     [
+      "f",
+      "أما جعفر بن مبشر فإنه زعم"
+     ],
+     [
+      "f",
+      "وأما جعفر بن حرب فإنه جرى على ضلالات أستاذه المردار"
+     ]
+    ]
+   },
+   "sources": {
+    "ajm": {
+     "title": "جعفر بن مبشر — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/جعفر_بن_مبشر"
+    },
+    "s64": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص59 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/64"
+    },
+    "ajh": {
+     "title": "جعفر بن حرب — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/جعفر_بن_حرب"
+    },
+    "s77": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص70 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/77"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    }
+   }
+  },
+  {
+   "id": "iskafiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jafariyya-mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئیسکافییە",
+    "orig": "الإسكافية",
+    "en": "Iskafiyya"
+   },
+   "begin": {
+    "t": "لە بەغدا، لە سەردەمی خەلیفە موعتەسیمدا.",
+    "e": [
+     [
+      "ais",
+      "أحد المتكلّمين من معتزلة البغداديّين"
+     ],
+     [
+      "ais",
+      "وبقي المعتصم معجبا به كثيرا"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو جەعفەر محەمەدی ئیسکافی، قوتابیی جەعفەری کوڕی حەرب. ساڵی ٢٤٠ی کۆچی (سەدەی نۆیەمی زایینی) کۆچی دوایی کرد.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع محمد بن عبد الله الإسكافي"
+     ],
+     [
+      "ais",
+      "وتُنسب إليه فرقة الإسكافية،مات سنة أربعين ومائتين"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەلیفە موعتەسیم ڕای سپارد بۆچوونەکانی موعتەزیلە بۆ خەڵک ڕوون بکاتەوە.",
+     "e": [
+      [
+       "tmz",
+       "Ebû Ca‘fer el-İskâfî, Halife Mu‘tasım-Billâh tarafından Mu‘tezile doktrinini anlatmakla görevlendirilmişti"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبی لەبارەی گەورەیی عەلی نووسی.",
+     "e": [
+      [
+       "ais",
+       "كتاب «المقامات في تفضيل عليّ"
+      ],
+      [
+       "tmz",
+       "Hz. Ali’nin üstünlüğünü (tafdîl) konu edinen"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەهرستانی لێیەوە دەگێڕێتەوە کە خوا ناتوانێت ستەم لە مرۆڤی ژیر بکات، بەڵام دەکرێت بگوترێت دەتوانێت ستەم لە منداڵ و شێت بکات.",
+     "e": [
+      [
+       "s63",
+       "إن الله تعالى لا يقدر على ظلم العقلاء، وإنما يوصف بالقدرة على ظلم الأطفال والمجانين"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت دەکرێت بگوترێت خوا لەگەڵ خەڵک دەدوێت، بەڵام نابێت بگوترێت خوا قسەکەرە، چونکە ئەمە وا دەگەیەنێت قسەکە لە خودی ئەودا بێت.",
+     "e": [
+      [
+       "f",
+       "يجوز أن يقال إن الله يكلم العباد ولا يجوز أن يقال إنه يتكلم"
+      ],
+      [
+       "s64",
+       "وزعم أن متكلما يوهم أن الكلام قام به"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "ais": {
+     "title": "أبو جعفر الإسكافي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_جعفر_الإسكافي"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "s63": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص58 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/63"
+    },
+    "s64": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص59 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/64"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "thumamiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "bishriyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سومامییە",
+    "orig": "الثمامية",
+    "en": "Thumamiyya"
+   },
+   "begin": {
+    "t": "لە سەردەمی خەلیفە مەئموون و موعتەسیم و واسیقدا.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع ثمامة بن أشرس النميري من مواليهم وكان زعيم القدرية في زمان المأمون والمعتصم والواثق"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سومامەی کوڕی ئەشرەس. ساڵی مردنی بە ٨٢٨ یان نزیکەی ٨٤٠ی زایینی نووسراوە.",
+    "e": [
+     [
+      "wth",
+      "(died 828 CE/212-213 AH)"
+     ],
+     [
+      "ath",
+      "حوالي 225 هـ = 840 م"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە کۆشکی مەئمووندا پایەی بەرز بوو و وەک ڕاوێژکار دادەنرا. گێڕانەوەیەکی کۆن دەڵێت ئەو مەئموونی کردە موعتەزیلی.",
+     "e": [
+      [
+       "ecm",
+       "Thumāmah ibn Ashras acted as a kind of counselor to al-Maʾmūn"
+      ],
+      [
+       "wth",
+       "An ancient report suggests that ibn Ashras had convinced Al-Ma'mun to adopt Mu'tazila theology"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت ئەو ئاسەوارانەی لە کردەوەی مرۆڤەوە پەیدا دەبن، بکەریان نییە.",
+     "e": [
+      [
+       "s79",
+       "المتولدات أفعال لا فاعل لها"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی شەهرستانی، دەیگوت بێباوەڕان لە ڕۆژی دواییدا دەبنە خۆڵ.",
+     "e": [
+      [
+       "s79",
+       "إنهم يصيرون في القيامة ترابا"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت بێباوەڕ لۆمە ناکرێت، مەگەر بەئاشکرا وەحی ڕەت بکاتەوە.",
+     "e": [
+      [
+       "wth",
+       "nonbelievers need not be blameworthy for their unbelief unless they explicitly rejected revelation"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبی کەمی نووسیوە. بۆچوونەکانی زیاتر لە گێڕانەوەی گفتوگۆکانیدا ماون.",
+    "e": [
+     [
+      "wth",
+      "his religious views survive mainly in reports from conversations and debates"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "wth": {
+     "title": "Thumama ibn Ashras — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Thumama_ibn_Ashras"
+    },
+    "ath": {
+     "title": "ثمامة بن أشرس — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/ثمامة_بن_أشرس"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "s79": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص71 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/79"
+    }
+   }
+  },
+  {
+   "id": "hishamiyya-mutazila",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "هیشامییەی موعتەزیلی",
+    "orig": "الهشامية",
+    "en": "Hishamiyya (al-Fuwati)"
+   },
+   "begin": {
+    "t": "لە سەدەی سێیەمی کۆچیدا (سەدەی نۆیەمی زایینی).",
+    "e": [
+     [
+      "afu",
+      "أحد شيوخ المعتزلة في القرن الثالث الهجري"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هیشامی کوڕی عەمری فووەتی، قوتابیی ئەبولهوزەیل بوو.",
+    "e": [
+     [
+      "s80",
+      "بن عمرو الفوطي. ومبالغته في القدر أشد وأكثر من مبالغة أصحابه"
+     ],
+     [
+      "afu",
+      "أبو الهذيل العلاف، ومعمر بن عباد السلمي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت هیشام نەیدەهێشت کردەوەکان بدرێنە پاڵ خوا، هەرچەندە لە قورئانیشدا وا هاتبێت.",
+     "e": [
+      [
+       "s80",
+       "وكان يمتنع من إطلاق إضافات أفعال إلى الباري تعالى وإن ورد بها التنزيل"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نەیدەهێشت بگوترێت خوا دڵی باوەڕداران لێک نزیک دەکاتەوە. دەیگوت خۆیان بە ویستی خۆیان یەک دەگرن.",
+     "e": [
+      [
+       "s80",
+       "إن الله لا يؤلف بين قلوب المؤمنين، بل هم المؤتلفون باختيارهم"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت هەڵبژاردنی پێشەوا لە کاتی ئاژاوە و ناکۆکیدا دروست نییە. دەبێت هەموان ڕێک کەوتبن.",
+     "e": [
+      [
+       "s80",
+       "إنها لا تنعقد في أيام الفتنة واختلاف الناس، وإنما يجوز عقدها في حال الاتفاق والسلامة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت بەهەشت و دۆزەخ هێشتا دروست نەکراون، چونکە ئێستا سوودێکیان نییە.",
+     "e": [
+      [
+       "s81",
+       "أن الجنة والنار ليستا مخلوقتين الآن"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێگەی نەدەدا بگوترێت: «حسبنا الله ونعم الوكيل» (خوامان بەسە و باشترین پشتیوانە).",
+     "e": [
+      [
+       "f",
+       "أنه حرم على الناس أن يقولوا حسبنا الله ونعم الوكيل"
+      ],
+      [
+       "afu",
+       "نهى عن قول: حسبنا الله ونعم الوكيل"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "جیایە لە هیشامییەی شیعە، کە بە ناوی هیشامی کوڕی حەکەم و هیشامی کوڕی سالمەوەیە.",
+    "e": [
+     [
+      "f",
+      "فرقة تنسب إلى هشام بن الحكم الرافضي والفرقة الثانية تنسب إلى هشام بن سالم الجواليقي"
+     ]
+    ]
+   },
+   "sources": {
+    "afu": {
+     "title": "هشام بن عمرو الفوطي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/هشام_بن_عمرو_الفوطي"
+    },
+    "s80": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص72 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/80"
+    },
+    "s81": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص73 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/81"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    }
+   }
+  },
+  {
+   "id": "jahiziyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "nazzamiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "جاحیزییە",
+    "orig": "الجاحظية",
+    "en": "Jahiziyya"
+   },
+   "begin": {
+    "t": "لە بەسرە، لە سەردەمی خەلیفە موعتەسیم و موتەوەکیلدا.",
+    "e": [
+     [
+      "s83",
+      "وكان في أيام المعتصم، والمتوكل"
+     ],
+     [
+      "tja",
+      "hocasından sonra Basra Mu‘tezilesi’nin reisi kabul edilen Câhiz"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەمری کوڕی بەحری جاحیز (کۆچی دوایی ٨٦٩ی زایینی)، نووسەری بەناوبانگی عەرەبی، کە کتێبی «ئاژەڵان»ی نووسیوە.",
+    "e": [
+     [
+      "s83",
+      "أصحاب عمرو بن بحر أبي عثمان الجاحظ"
+     ],
+     [
+      "ecm",
+      "al-Jāḥiẓ (d. 869), a prominent Muʿtazilī author"
+     ],
+     [
+      "wjz",
+      "The best known are Kitāb al-Ḥayawān (The Book of Animals)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جاحیز لە نزیکەی ساڵی ٨١٥ی زایینییەوە لە دەوری خەلیفە مەئموون دەرکەوت و پشتیوانیی ئەو قوتابخانە موعتەزیلییەی دەکرد کە دەوڵەت پشتی دەگرت.",
+     "e": [
+      [
+       "wjz",
+       "From about 815 CE, he rose to become one of the literary figures around the Abbasid caliph al-Ma'mun"
+      ],
+      [
+       "wjz",
+       "was part of the rationalist Mu'tazilite school of theology supported by al-Ma'mun and his two successors"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت هەموو زانینێک سروشتییە و بە ویستی مرۆڤ نییە.",
+     "e": [
+      [
+       "s83",
+       "إن المعارف كلها ضرورية طباع"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت دۆزەخییەکان بۆ هەمیشە سزا نادرێن، بەڵکوو لەگەڵ سروشتی ئاگردا دەبنە یەک.",
+     "e": [
+      [
+       "s83",
+       "في أهل النار إنهم لا يخلدون فيها عذابا، بل يصيرون إلى طبيعة النار"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت هەر کەسێک باوەڕ بهێنێت خوا پەروەردگاریەتی و محەمەد ﷺ پێغەمبەری خوایە، باوەڕدارە و لۆمە ناکرێت.",
+     "e": [
+      [
+       "s84",
+       "واعتقد أن الله تعالى ربه، وأن محمدا رسول الله، فهو مؤمن لا لوم عليه"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "ئیبن نەدیم نزیکەی ١٤٠ کتێبی بۆ ناو دەبات، کە ٧٥یان ماون.",
+     "e": [
+      [
+       "wjz",
+       "lists nearly 140 titles attributed to al-Jahiz, of which 75 are extant"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نازانرێت کێ لەم گرووپەدا بوون. تەنیا دەگێڕنەوە کە کۆمەڵێک لەسەر بۆچوونی جاحیز بوون.",
+    "e": [
+     [
+      "tja",
+      "görüşlerinin benimsendiği nakledilirse de bu fırkaya kimlerin dahil olduğu bilinmemektedir"
+     ]
+    ]
+   },
+   "sources": {
+    "s83": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص75 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/83"
+    },
+    "tja": {
+     "title": "CÂHİZ — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/cahiz"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "wjz": {
+     "title": "Al-Jahiz — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Jahiz"
+    },
+    "s84": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص76 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/84"
+    }
+   }
+  },
+  {
+   "id": "salih-qubba",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "شوێنکەوتووانی ساڵح قوببە",
+    "orig": "أصحاب صالح قبة",
+    "en": "Followers of Salih Qubba"
+   },
+   "begin": {
+    "t": "بەغدادی بە لقێکی موعتەزیلەیان دەژمێرێت. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "f",
+      "وأصحاب صالح قبة والمويسية والكعبية والجبائية"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ساڵح قوببە. بەغدادی بە مورجیئەش دایدەنێت.",
+    "e": [
+     [
+      "f",
+      "وأما المرجئة القدرية كأبي شمر وابن شبيب وغيلان وصالح قبة"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەشعەری لەبارەی کردەوەکانی مرۆڤەوە جیای دەکاتەوە لە هەموو موعتەزیلەی تر.",
+     "e": [
+      [
+       "m",
+       "ولا شيئاً من أفعال غيره إلا رجلاً منهم"
+      ],
+      [
+       "m",
+       "حكي ذلك عن صالح قبة"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت مرۆڤ تەنیا لە خۆیدا کردەوە دەکات. ئەوەی دوای کردەوەکەی ڕوو دەدات، وەک فڕینی بەردێک یان سووتانی دار، خوا دروستی دەکات.",
+     "e": [
+      [
+       "m",
+       "وقال صالح قبة أن الإنسان لا يفعل إلا في نفسه وأن ما حدث عند فعله كذهاب الحجر عند الدفعة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت خەون ڕاستە: ئەوەی نوستوو دەیبینێت، وەک ئەوە ڕاستە کە بێدار دەیبینێت.",
+     "e": [
+      [
+       "m",
+       "الرؤيا حق وما يراه النائم في نومه صحيح كما أن ما يراه اليقظان في يقظته صحيح"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "shahhamiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "hudhayliyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "شەححامییە",
+    "orig": "الشحامية",
+    "en": "Shahhamiyya"
+   },
+   "begin": {
+    "t": "لە بەسرە، لە سەدەی سێیەمی کۆچیدا (سەدەی نۆیەمی زایینی).",
+    "e": [
+     [
+      "ash",
+      "من أهل البصرة. انتهت اليه رئاسة المعتزلة بها في أيامه"
+     ],
+     [
+      "ash",
+      "عاش ثمانين سنة وتوفي سنة 267 هـ"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو یەعقووبی شەححام، قوتابیی ئەبولهوزەیل و مامۆستای جوببائی. ساڵی ٢٦٧ی کۆچی (سەدەی نۆیەمی زایینی) کۆچی دوایی کرد.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي يعقوب الشحام وكان أستاذ الجبائي"
+     ],
+     [
+      "s57",
+      "وصحب أبا الهذيل: أبو يعقوب"
+     ],
+     [
+      "ash",
+      "وعنه أخذ: أبو علي الجبائي، عاش ثمانين سنة وتوفي سنة 267 هـ"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەردەمی خەلیفە واسیقدا سەرپەرشتیی دیوانی باجی دەکرد.",
+     "e": [
+      [
+       "ash",
+       "وكان مشرف ديوان الخراج في أيام الواثق"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت یەک کردەوە دەکرێت لە توانای خوا و لە توانای مرۆڤیشدا بێت. قوتابییەکەی، جوببائی، ئەمەی قبووڵ نەکرد.",
+     "e": [
+      [
+       "f",
+       "أنه أجاز كون مقدور واحد لقادرين وامتنع الجبائي وابنه من ذلك"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئەگەر خوا ئەو کردەوەیە بکات، مرۆڤ هەڵبژاردنی تێیدا نییە. ئەگەر مرۆڤ بیکات، دەبێتە کردەی خۆی.",
+     "e": [
+      [
+       "s57",
+       "فإن فعلها الله كانت ضرورة، وإن فعلها الإنسان كانت كسبا"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "ash": {
+     "title": "أبو يعقوب الشحام — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_يعقوب_الشحام"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s57": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص53 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/57"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    }
+   }
+  },
+  {
+   "id": "khayyatiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jafariyya-mutazila",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "خەییاتییە",
+    "orig": "الخياطية",
+    "en": "Khayyatiyya",
+    "aka": [
+     "المعدومية"
+    ]
+   },
+   "begin": {
+    "t": "لە بەغدا، لە سەدەی سێیەمی کۆچیدا (سەدەی نۆیەمی زایینی). خەییات قوتابیی جەعفەری کوڕی حەرب بوو.",
+    "e": [
+     [
+      "s86",
+      "وهما من معتزلة بغداد على مذهب واحد"
+     ],
+     [
+      "tmz",
+      "Ebü’l-Hüseyin el-Hayyât da Ca‘fer b. Harb’in öğrencileridir"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبولحوسێنی خەییات، مامۆستای کەعبی.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي الحسين الخياط الذي كان أستاذ الكعبي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبی «الانتصار»ی نووسی، لە وەڵامی ئیبن ڕاوەندیدا کە لە دژی موعتەزیلە نووسیبووی.",
+     "e": [
+      [
+       "tmz",
+       "Faḍîḥatü’l-Muʿtezile adlı eserini reddetmek üzere Kitâbü’l-İntiṣâr’ı kaleme alan Ebü’l-Hüseyin el-Hayyât"
+      ],
+      [
+       "akt",
+       "كتاب «الإنتصار والرد على ابن الراوندي"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت شت پێش ئەوەی بوونی هەبێت، هەر بە «شت» دادەنرێت. بەپێی بەغدادی، گوتوویەتی تەنێک پێش بوونیشی هەر تەنە.",
+     "e": [
+      [
+       "s86",
+       "إلا أن الخياط غالى في إثبات المعدوم شيئا"
+      ],
+      [
+       "f",
+       "فزعم أن الجسم في حال عدمه يكون جسما"
+      ]
+     ]
+    },
+    {
+     "t": "لەبەر ئەمە ناوی «مەعدوومییە»یان لێ نرا، واتە ئەوانەی باسی شتی نەبوو دەکەن.",
+     "e": [
+      [
+       "s86",
+       "يقال لهم المعدومية لإفراطهم بوصف المعدوم بأكثر أوصاف الموجودات"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ساڵی مردنی بە تەواوی نازانرێت. ویکیپیدیای عەرەبی دەڵێت نزیکەی ساڵی ٣٢١ی کۆچی (٩٣٣ی زایینی) کۆچی دوایی کردووە.",
+    "e": [
+     [
+      "akt",
+      "321هـ/933م تقريبا"
+     ]
+    ]
+   },
+   "sources": {
+    "s86": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص77 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/86"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "akt": {
+     "title": "أبو الحسين الخياط — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_الحسين_الخياط"
+    }
+   }
+  },
+  {
+   "id": "kabiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "khayyatiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "کەعبییە",
+    "orig": "الكعبية",
+    "en": "Ka‘biyya",
+    "aka": [
+     "البلخية"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی دەیەمی زایینیدا.",
+    "e": [
+     [
+      "ecm",
+      "At the beginning of the tenth century their main representatives were Abū al-Qāsim al-Kaʿbī (d. 931), who was identified with Baghdad"
+     ],
+     [
+      "akb",
+      "(273 - 319 هـ / 886 - 931م)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبولقاسمی بەلخی، ناسراو بە کەعبی (کۆچی دوایی ٩٣١ی زایینی)، قوتابیی خەییات.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي القاسم عبد الله بن أحمد بن محمود البلخي المعروف بالكعبي"
+     ],
+     [
+      "ecm",
+      "Abū al-Qāsim al-Kaʿbī (d. 931)"
+     ],
+     [
+      "akb",
+      "وقد تتلمَذَ على يد أبي الحسين الخَيَّاط المتكلم المعتزلي"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە بەغدا خوێندی و پاشان لە شاری خۆی، بەلخ، وانەی گوتەوە.",
+    "e": [
+     [
+      "ecm",
+      "he only studied there and then taught in his hometown of Balkh in eastern Iran"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نوێنەری سەرەکیی قوتابخانەی بەغدا بوو لە سەردەمی خۆیدا.",
+     "e": [
+      [
+       "tmz",
+       "kendi döneminde Bağdat okulunu temsil eden Ebü’l-Kāsım el-Belhî"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت کاتێک دەگوترێت خوا شتێکی دەوێت، واتە دەیزانێت و دەتوانێت بیکات و ناچار نییە. ویستن سیفەتێکی جیا نییە.",
+     "e": [
+      [
+       "s87",
+       "إن إرادة الباري تعالى ليست صفة قائمة بذاته"
+      ],
+      [
+       "s87",
+       "فمعناه أنه عالم، قادر، غير مكره في فعله، ولا كاره"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت خوا «بیسەرە» واتە بیستراوەکان دەزانێت، «بینەرە» واتە بینراوەکان دەزانێت.",
+     "e": [
+      [
+       "s87",
+       "فهو سميع بمعنى أنه عالم بالمسموعات، وبصير بمعنى أنه عالم بالمبصرات"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە کتێبەکانی قوتابخانەی بەغدا کەمیان ماون.",
+    "e": [
+     [
+      "ecm",
+      "For the school of Baghdad, on the contrary, we lack extensive original documentation"
+     ]
+    ]
+   },
+   "sources": {
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "akb": {
+     "title": "أبو القاسم الكعبي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_القاسم_الكعبي"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "s87": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص78 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/87"
+    }
+   }
+  },
+  {
+   "id": "jubbaiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "shahhamiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "جوببائییە",
+    "orig": "الجبائية",
+    "en": "Jubba’iyya"
+   },
+   "begin": {
+    "t": "لە بەسرە، لە کۆتاییی سەدەی سێیەمی کۆچیدا (سەرەتای سەدەی دەیەمی زایینی)، دوای مردنی شەححام.",
+    "e": [
+     [
+      "tmz",
+      "Ebû Ali hocasının ölümü üzerine Basra Mu‘tezilîleri’nin reisi olmuştur"
+     ],
+     [
+      "ecm",
+      "for Basra, al-Jubbāʾī (d. 915) with his son Abū Hāshim (d. 933)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو عەلی جوببائی (کۆچی دوایی ٩١٥ی زایینی)، خەڵکی خووزستان. مامۆستای ئەبولحەسەنی ئەشعەری بوو.",
+    "e": [
+     [
+      "wju",
+      "died c. 915"
+     ],
+     [
+      "wju",
+      "Born in Khuzistan, he studied in Basra where he trained Abu al-Hasan al-Ash'ari, who went on to found his own theological tradition"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بەپێی بەغدادی، موعتەزیلەی بەسرە دوای ئەو چوونە پاڵ بۆچوونی کوڕەکەی، ئەبو هاشم.",
+    "e": [
+     [
+      "f",
+      "وكانت المعتزلة البصرية في زمانه على مذهبه ثم انتقلوا بعده إلى مذهب ابنه أبي هاشم"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی باوک و کوڕ پێکەوە باس دەکات، چونکە هەردووکیان لە بەسرە بوون و لە هەندێک پرسدا لە هاوبیرەکانیان جیا بوونەوە.",
+     "e": [
+      [
+       "s89",
+       "وهما من معتزلة البصرة؛ انفردا عن أصحابهما بمسائل"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت خوا بە خودی خۆی زانا و بەتوانایە، نەک بە سیفەتێکی زیادە.",
+     "e": [
+      [
+       "s92",
+       "فقال الجبائي: الباري تعالى عالم لذاته، قادر حي لذاته"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت هەڵبژاردنی خەلیفە کاری خەڵکە. لەم خاڵەدا لەگەڵ سوننە بوو.",
+     "e": [
+      [
+       "s95",
+       "قد وافقها أهل السنة في الإمامة، وأنها بالاختيار"
+      ]
+     ]
+    },
+    {
+     "t": "کەرامەتی (کاری نائاسایی) پیاوچاکانیان بە هیچ شێوەیەک قبووڵ نەبوو.",
+     "e": [
+      [
+       "s95",
+       "غير أنهم ينكرون الكرامات أصلا للأولياء من الصحابة وغيرهم"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کتێبەکانی موعتەزیلە لە زۆر شوێن ئیتر نەنووسرانەوە. بۆیە زانیاری لەبارەی سەردەمە کۆنەکانیان زیاتر لە کتێبی فیرقەناسانەوە دێت، کە زۆربەیان نەیاریان بوون.",
+    "e": [
+     [
+      "ecm",
+      "its books were no longer copied. Therefore we have to rely, at least up to the third phase, mainly on heresiographical reports"
+     ]
+    ]
+   },
+   "sources": {
+    "tmz": {
+     "title": "MU‘TEZİLE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/mutezile"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "wju": {
+     "title": "Al-Jubba'i — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Jubba'i"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s89": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص79 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/89"
+    },
+    "s92": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص82 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/92"
+    },
+    "s95": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص85 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/95"
+    }
+   }
+  },
+  {
+   "id": "bahshamiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jubbaiyya",
+   "type": "قوتابخانەی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "بەهشەمییە",
+    "orig": "البهشمية",
+    "en": "Bahshamiyya",
+    "aka": [
+     "الذمية"
+    ]
+   },
+   "begin": {
+    "t": "دوای مردنی جوببائی، لە سەرەتای سەدەی دەیەمی زایینیدا لە بەسرە و بەغدا.",
+    "e": [
+     [
+      "wah",
+      "Around 926, he had to leave for Baghdad because of his poverty"
+     ],
+     [
+      "ecm",
+      "for Basra, al-Jubbāʾī (d. 915) with his son Abū Hāshim (d. 933)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو هاشمی جوببائی (٨٨٨ ـ ٩٣٣ی زایینی)، کوڕی ئەبو عەلی.",
+    "e": [
+     [
+      "wah",
+      "He was born in 888 in Basra, and died in 933 in Baghdad"
+     ],
+     [
+      "abh",
+      "تتبع لأبي هاشم الجبائي، نجل أبي علي محمد الجبائي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەغدادی دەڵێت زۆربەی موعتەزیلەی سەردەمی ئەو لەسەر ئەم بۆچوونە بوون، چونکە ئیبن عەبباد، وەزیری بوەیهییەکان، بانگی بۆ دەکرد.",
+     "e": [
+      [
+       "f",
+       "وأكثر معتزلة عصرنا على مذهبه لدعوة ابن عباد وزير آل بويه إليه"
+      ]
+     ]
+    },
+    {
+     "t": "بەناوبانگترین زانای ئەم قوتابخانەیە قازی عەبدولجەببارە (کۆچی دوایی ١٠٢٤ یان ١٠٢٥ی زایینی).",
+     "e": [
+      [
+       "s95",
+       "وغيره انتهجوا طريقة أبي هاشم"
+      ],
+      [
+       "ecm",
+       "the qāḍī ʿAbd al-Jabbār (d. 1024/5), chief judge at Rayy"
+      ]
+     ]
+    },
+    {
+     "t": "کاریگەریی لەسەر کەلامی جوولەکەش هەبوو. ساموئێل بن حۆفنی گائۆن کتێبی زاناکانی ئەم قوتابخانەیەی دەناسی.",
+     "e": [
+      [
+       "wbh",
+       "In Judaism (Rabbanite and Karaite) Bahshamiyya Mu'tazila was adopted"
+      ],
+      [
+       "wbh",
+       "Samuel ben Hofni Gaon who was familiar with the works of Ibn Khallâd"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت زانین و توانای خوا «حاڵ»ن: نە بوون و نە نەبوون، بەڵکوو شێوەیەکن خودی خوای پێ دەناسرێت.",
+     "e": [
+      [
+       "s92",
+       "فأثبت أحوالا هي صفات لا موجودة ولا معدومة ولا معلومة ولا مجهولة"
+      ],
+      [
+       "wah",
+       "He is known for having introduced the theory of modes (ahwal) into theology"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت دەکرێت مرۆڤ شایەنی لۆمە و سزا بێت، تەنانەت بێ ئەوەی هیچ کردەوەیەکی کردبێت. لەبەر ئەمە پێیان دەگوترا زەمییە، واتە ئەوانەی باسی لۆمە دەکەن.",
+     "e": [
+      [
+       "f",
+       "منها قولهم باستحقاق الذم والعقاب لا على فعل"
+      ],
+      [
+       "f",
+       "ويقال لهم الدمية لقولهم باستحقاق الدم"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "لە ساڵانی ١٩٥٠دا لە کتێبخانەی مزگەوتی گەورەی سەنعا دەستنووسی زۆری ئەم قوتابخانەیە دۆزرایەوە، لەوانە ١٤ بەرگ لە ٢٠ بەرگی «المغني»ی عەبدولجەببار.",
+     "e": [
+      [
+       "wbh",
+       "In the 1950s a number of manuscripts were discovered in the library of the Great Mosque in Sana'a, Yemen"
+      ],
+      [
+       "wbh",
+       "they also included 14 of 20 volumes of the encyclopedic Kitâb al-Mughnî"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wah": {
+     "title": "Abu Hashim al-Jubba'i — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_Hashim_al-Jubba'i"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "abh": {
+     "title": "بهشمية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/بهشمية"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s95": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص85 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/95"
+    },
+    "wbh": {
+     "title": "Bahshamiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bahshamiyya"
+    },
+    "s92": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص82 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/92"
+    }
+   }
+  },
+  {
+   "id": "ikhshidiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "jubbaiyya",
+   "type": "قوتابخانەی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "ئیخشیدییە",
+    "orig": "الإخشيدية",
+    "en": "Ikhshidiyya"
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی چوارەمی کۆچیدا (سەدەی دەیەمی زایینی) لە بەغدا، دوای مردنی جوببائی.",
+    "e": [
+     [
+      "kol",
+      "ölümünden (ö. 303/916) sonra ortaya çıkan ve yaklaşık bir asır süren bu çekişme"
+     ],
+     [
+      "kol",
+      "kısa zamanda kendi adına"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو بەکری ئیبنولئیخشید (کۆچی دوایی ٩٣٨ی زایینی). لە خێزانێکی تورک بوو و لە بەغدا دەژیا.",
+    "e": [
+     [
+      "kol",
+      "daha sonra harekete ismini veren Ebü Bekr İbnü'l-İhşid (ö. 326/938)"
+     ],
+     [
+      "kol",
+      "sonrasında Bağdat'a yerleşen Türk asıllı bir aileye mensup"
+     ],
+     [
+      "aik",
+      "شيخ المعتزلة وأحد فضلائهم"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ناوەڕاستی سەدەی پێنجەمی کۆچیدا نەما. ناکۆکییەکە نزیکەی سەد ساڵی خایاند.",
+    "e": [
+     [
+      "kol",
+      "entelektüel çevrelerden çekilmesiyle son bulmuştur"
+     ],
+     [
+      "kol",
+      "yaklaşık bir asır süren bu çekişme"
+     ],
+     [
+      "kol",
+      "Bu çekişme V/ XII. yy."
+     ]
+    ]
+   },
+   "split": {
+    "t": "سەیمەری، مامۆستای ئیبنولئیخشید و قوتابیی جوببائی، سەرۆکایەتیی ئەبو هاشمی قبووڵ نەکرد. دەیگوت من زیاتر پابەندی فێرکارییەکانی جوببائیم.",
+    "e": [
+     [
+      "kol",
+      "Ebu Haşim'in liderliğine karşı çıkmıştır"
+     ],
+     [
+      "kol",
+      "Omar al-Saymarf was who led the conjlict to begin"
+     ],
+     [
+      "kol",
+      "asserting that he is more loyal to"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "توێژەری تورک ئۆرهان کۆلۆغلو دەڵێت هۆی ڕاستەقینەی ناکۆکییەکە پێشبڕکێی سەرۆکایەتی بوو، نەک تەنیا بۆچوون.",
+     "e": [
+      [
+       "kol",
+       "esas sebep Basra Mu'ezilesi içerisindeki liderlik mücadelesidir"
+      ]
+     ]
+    },
+    {
+     "t": "گەورەترین زانای دواتریان ڕوممانی بوو (کۆچی دوایی ٩٩٤ی زایینی)، کە زمانناس و تەفسیرزان بوو.",
+     "e": [
+      [
+       "kol",
+       "bir tefsir ve dil iliimi olan Rummani, aynı zamanda İbnü'l-İhşid'den"
+      ],
+      [
+       "kol",
+       "Bu dönemde en önde gelen İhşidi, Ebü'l-Hasan Ali b. Isa er-Rummani (ö. 384/994)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە هەندێک خاڵدا بۆچوونی سەرەتایی جوببائییان هێشتەوە، کە خۆی دواتر گۆڕیبووی.",
+     "e": [
+      [
+       "kol",
+       "Ebu Ali'nin ilk görüşünü kabul etmeye devam ettiler"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بەپێی سەرچاوە بەردەستەکان ناتوانرێت بۆچوونەکانیان بە وردی دیاری بکرێن. لەو دەستنووسانەشدا کە لە یەمەن دۆزرانەوە هیچ کتێبێکی ئەوانی تێدا نەبوو.",
+    "e": [
+     [
+      "kol",
+      "yeniden ortaya koymak bugün, eldeki kaynaklar çerçevesinde pek mümkün gözükmemektedir"
+     ],
+     [
+      "wbh",
+      "the same applies to rival groups to the Bahshamiyya such as the Ikhshîdiyya"
+     ]
+    ]
+   },
+   "sources": {
+    "kol": {
+     "title": "Orhan Ş. Koloğlu, Behşemiyye–İhşîdiyye Çekişmesi: Kısa Bir Tarihsel İnceleme — Uludağ Üniversitesi 2009",
+     "url": "https://isamveri.org/pdfdrg/D00193/2009_18_2/2009_18_2_KOLOGLUHS.pdf"
+    },
+    "aik": {
+     "title": "أبو بكر بن الإخشيد — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_بكر_بن_الإخشيد"
+    },
+    "wbh": {
+     "title": "Bahshamiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bahshamiyya"
+    }
+   }
+  },
+  {
+   "id": "husayniyya-mutazila",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "bahshamiyya",
+   "type": "قوتابخانەی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "حوسێنییەی موعتەزیلی",
+    "orig": "الحسينية",
+    "en": "Husayniyya (of Abu al-Husayn al-Basri)"
+   },
+   "begin": {
+    "t": "لە سەدەی یازدەیەمی زایینیدا لە بەغدا. سەد ساڵ دواتر، لە خوارەزم، بوو بە قوتابخانەیەکی ناسراو.",
+    "e": [
+     [
+      "whb",
+      "(c. 980–1044 CE) was a Mu'tazilite jurist, physician and theologian"
+     ],
+     [
+      "ahb",
+      "سكن بغداد وكان يدرس هذا المذهب"
+     ],
+     [
+      "whb",
+      "it was a century before his teachings were revived"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبولحوسێنی بەسری (کۆچی دوایی ١٠٤٤ی زایینی)، پزیشک و قوتابیی قازی عەبدولجەببار.",
+    "e": [
+     [
+      "ecm",
+      "Abū al-Ḥusayn al-Baṣrī (d. 1044)"
+     ],
+     [
+      "whb",
+      "He was a physician as well as a disciple of the Mu'tazilite judge Abd al-Jabbar in Rey"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەخنەی لە بەڵگەکانی مامۆستاکانی گرت و لە ڕێبازی ئەبو هاشم جیا بووەوە.",
+    "e": [
+     [
+      "s95",
+      "وخالفه في ذلك أبو الحسين البصري، وتصفح أدلة الشيوخ واعترض على ذلك بالتزييف والإبطال"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیبنولمەلاحیمی (کۆچی دوایی ١١٤١ی زایینی) لە خوارەزم قوتابخانەکەی بووژاندەوە و کردیە ڕکابەری بەهشەمییە.",
+     "e": [
+      [
+       "wml",
+       "(died 19 October 1141) was a Khwārazmian Islamic theologian"
+      ],
+      [
+       "wml",
+       "He helped turn the school of al-Baṣrī into a serious rival to the Bahshamiyya in Khwārazm"
+      ]
+     ]
+    },
+    {
+     "t": "توێژەران ناوی حوسێنییە بۆ ئەو قوتابخانەیە بەکار دەهێنن کە لەسەر بۆچوونەکانی دامەزرا.",
+     "e": [
+      [
+       "del",
+       "Kendisinden sonra görüşleri etrafında tesis edilen Hüseyniyye ekolünün"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیرۆکەی «حاڵ»ەکانی قبووڵ نەبوو. دەیگوت شتی نەبوو «شت» نییە.",
+     "e": [
+      [
+       "s95",
+       "منها نفي الحال، ومنها نفي المعدوم شيئا"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو سیفەتەکانی خوای دەگەڕاندەوە بۆ ئەوەی خوا زانا و بەتوانا و هەستپێکەرە.",
+     "e": [
+      [
+       "s95",
+       "ومنها رده الصفات كلها إلى كون الباري تعالى عالما، قادرا، مدركا"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی «المعتمد في أصول الفقه» لەبارەی بنەماکانی فیقهەوەیە و کاریگەریی گەورەی هەبووە.",
+     "e": [
+      [
+       "whb",
+       "He wrote al-Mu'tamad fi Usul al-Fiqh (The Canon of the Foundations of Jurisprudence), a major source of influence"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ماوەیەک توێژەران بەهشەمییەیان بە دوا قوتابخانەی داهێنەری موعتەزیلە دەزانی. دۆزینەوەی کتێبەکەی ئیبنولمەلاحیمی ئەمەی گۆڕی.",
+    "e": [
+     [
+      "wbh",
+      "was erroneously believed to have constituted the last innovative and dynamic school within Mu'tazilism"
+     ]
+    ]
+   },
+   "sources": {
+    "whb": {
+     "title": "Abu al-Husayn al-Basri — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu'l_Husayn_al-Basri"
+    },
+    "ahb": {
+     "title": "أبو الحسين البصري — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_الحسين_البصري"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "s95": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص85 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/95"
+    },
+    "wml": {
+     "title": "Ibn al-Malahimi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_al-Malahimi"
+    },
+    "del": {
+     "title": "Halil İbrahim Delen, Son Dönem Mu‘tezilesinde İmâmet Düşüncesi: Ebü’l-Hüseyin el-Basrî Örneği — DergiPark",
+     "url": "https://dergipark.org.tr/en/download/article-file/3484870"
+    },
+    "wbh": {
+     "title": "Bahshamiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bahshamiyya"
+    }
+   }
+  },
+  {
+   "id": "murjia",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ڕەوتی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "مورجیئە",
+    "orig": "المرجئة",
+    "en": "Murji’a"
+   },
+   "begin": {
+    "t": "لە کووفە، دوای شۆڕشی موختار. توێژەری تورک سۆنمەز کوتلو سەرهەڵدانیان لەنێوان ساڵی ٦٨٠ و ٦٩٤ی زایینیدا دادەنێت.",
+    "e": [
+     [
+      "wmj",
+      "the Murji'ah group emerged in the aftermath of the Shi'ite revolt in Kufa by al-Mukhtar"
+     ],
+     [
+      "tmu",
+      "Mürcie’nin doğuşunun 60-75 (680-694) yılları arasında gerçekleştiği söylenebilir"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. دەگوترێت یەکەم کەس کە باسی ئیرجای کرد، حەسەنی کوڕی محەمەدی کوڕی عەلی بوو، نەوەی ئیمامی عەلی، کە نامەی بۆ شارەکان دەنارد.",
+    "e": [
+     [
+      "s169",
+      "وقيل إن أول من قال بالإرجاء: الحسن بن محمد بن علي بن أبي طالب"
+     ],
+     [
+      "s169",
+      "وكان يكتب فيه الكتب إلى الأمصار"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ناوەڕاستی سەدەی نۆیەمی زایینییەوە ناویان لە کتێبەکاندا نامێنێت. بەشێک لە بۆچوونەکانیان، بە گۆڕانکارییەوە، چووە ناو قوتابخانەکانی دواتر.",
+    "e": [
+     [
+      "wmj",
+      "They stop appearing in biographical dictionaries after the mid-9th century onwards"
+     ],
+     [
+      "wmj",
+      "was adopted with modifications by the later theological schools"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کووفە و بەسرە و مەککە و شارە گەورەکانی تر.",
+    "e": [
+     [
+      "tmu",
+      "Hasan b. Muhammed b. Hanefiyye’nin Basra, Mekke, Kûfe ve diğer büyük şehirlere gönderdiği"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«ئیرجا» واتە دواخستن: بڕیاردان لەسەر گوناهباران دەخەنە ڕۆژی دوایی و کردەوەش دوای باوەڕ دادەنێن.",
+     "e": [
+      [
+       "wmj",
+       "Muslims should practice postponement of judgment on committers of major sins"
+      ],
+      [
+       "s162",
+       "لأنهم كانوا يؤخرون العمل عن النية والعقد"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەیانکاتە چوار جۆر: مورجیئەی خەواریج، مورجیئەی قەدەری، مورجیئەی جەبری و مورجیئەی پوخت. ئەشعەری دوازدە گرووپیان بۆ دەژمێرێت.",
+     "e": [
+      [
+       "s162",
+       "والمرجئة أربعة أصناف: مرجئة الخوارج، ومرجئة القدرية، ومرجئة الجبرية. والمرجئة الخالصة"
+      ],
+      [
+       "m",
+       "اختلفت المرجئة في الإيمان ما هو وهم اثنتا عشرة فرقة"
+      ]
+     ]
+    },
+    {
+     "t": "ئەبو حەنیفە و شاگردەکانیشی بە مورجیئەی سوننە ناو دەبران. شەهرستانی دەڵێت موعتەزیلە ناوی مورجیئەی لە هەر کەسێک دەنا کە لە پرسی قەدەردا لەگەڵیان نەبووبێت.",
+     "e": [
+      [
+       "s166",
+       "كان يقال لأبي حنيفة وأصحابه مرجئة السنة"
+      ],
+      [
+       "s166",
+       "والمعتزلة كانوا يلقبون كل من خالفهم في القدر مرجئا"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لای زۆربەیان باوەڕ بەوەیە بە دڵ بە ڕاستی بزانیت و بە زمان دانی پێدا بنێیت. کردەوە بەشێک نییە لێی، بۆیە گوناهی گەورە مرۆڤ لە ئیسلام دەرناکات.",
+     "e": [
+      [
+       "tmu",
+       "toptan kalp ile tasdik, dil ile ikrar etme"
+      ],
+      [
+       "s162",
+       "لأنهم كانوا يؤخرون العمل عن النية والعقد"
+      ],
+      [
+       "s172",
+       "لم يكفروا أصحاب الكبائر بالكبيرة، ولم يحكموا بتخليدهم في النار خلافا للخوارج والقدرية"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت تەنیا خوا دەتوانێت بڕیار بدات کێ لە ئیسلام دەرچووە.",
+     "e": [
+      [
+       "wmj",
+       "God alone has the right to judge whether a Muslim has become an apostate"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان گوتیان: گوناهکردن زیان بە باوەڕ ناگەیەنێت، وەک چۆن گوێڕایەڵی سوود بە بێباوەڕ ناگەیەنێت.",
+     "e": [
+      [
+       "s162",
+       "لا تضر مع الإيمان معصية، كما لا تنفع مع الكفر طاعة"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "پێناسە نەرێنییەکانیان زیاتر لە نەیارانیانەوەیە و بۆ لەکەدارکردنیان گوتراون.",
+    "e": [
+     [
+      "tmu",
+      "Mürcie’yi karalamak amacıyla yapıldığı anlaşılmaktadır"
+     ]
+    ]
+   },
+   "sources": {
+    "wmj": {
+     "title": "Murji'ah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Murji'ah"
+    },
+    "tmu": {
+     "title": "MÜRCİE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/murcie"
+    },
+    "s169": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص144 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/169"
+    },
+    "s162": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص139 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/162"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "s166": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص141 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/166"
+    },
+    "s172": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص146 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/172"
+    }
+   }
+  },
+  {
+   "id": "yunusiyya-murjia",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "یوونسییەی مورجیئە",
+    "orig": "اليونسية",
+    "en": "Yunusiyya (Murji’a)"
+   },
+   "begin": {
+    "t": "یەکەم گرووپە لە مورجیئەی پوخت کە شەهرستانی باسی دەکات. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "s163",
+      "أصحاب يونس بن عون النميري"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یوونسی کوڕی عەون.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع يونس بن عون"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەشعەری بە گرووپی سێیەمی مورجیئەیان دادەنێت.",
+     "e": [
+      [
+       "m",
+       "وهذا قول قوم من أصحاب يونس"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ واتە ناسینی خوا و ملکەچبوون بۆی و خۆشویستنی لە دڵدا و خۆبەزلنەزانین لە ئاستیدا.",
+     "e": [
+      [
+       "s163",
+       "زعم أن الإيمان هو المعرفة بالله، والخضوع له وترك الاستكبار عليه، والمحبة بالقلب"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئیبلیس خوای دەناسی، بەڵام بەهۆی خۆبەزلزانینەوە بێباوەڕ بوو.",
+     "e": [
+      [
+       "s163",
+       "وزعم أن إبليس كان عارفا بالله وحده، غير أنه كفر باستكباره عليه"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "s163": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص140 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/163"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "ubaydiyya-murjia",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "عوبەیدییەی مورجیئە",
+    "orig": "العبيدية",
+    "en": "‘Ubaydiyya (Murji’a)"
+   },
+   "begin": {
+    "t": "شەهرستانی بە گرووپی دووەمی مورجیئەی پوختیان دەژمێرێت. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "s164",
+      "أصحاب عبيد المكتئب"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عوبەیدی موکتەئیب.",
+    "e": [
+     [
+      "s164",
+      "أصحاب عبيد المكتئب، حكى عنه أنه قال: ما دون الشرك مغفور لا محالة"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی بەشێک لە بۆچوونەکانیان لە نووسەرێکی ترەوە، بە ناوی یەمان، دەگێڕێتەوە.",
+     "e": [
+      [
+       "s164",
+       "وحكى اليمان عن عبيد المكتئب وأصحابه"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت هەر گوناهێک جگە لە هاوبەشدانان بۆ خوا، بە دڵنیاییەوە دەبەخشرێت.",
+     "e": [
+      [
+       "s164",
+       "ما دون الشرك مغفور لا محالة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت ئەگەر کەسێک بە یەکتاپەرستی بمرێت، گوناهەکانی زیانی پێ ناگەیەنن.",
+     "e": [
+      [
+       "s164",
+       "وإن العبد إذا مات على توحيده لا يضره ما اقترف من الآثام"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە تەنیا لە کتێبی شەهرستانییەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار جیاوازیی بۆچوونی کەسێک بە فیرقەیەک ژمێردراوە.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "s164": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص140 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/164"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "ghassaniyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "غەسسانییە",
+    "orig": "الغسانية",
+    "en": "Ghassaniyya"
+   },
+   "begin": {
+    "t": "گرووپێکی مورجیئەیە لە کووفە. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "s166",
+      "الكوفي. زعم أن الإيمان هو المعرفة بالله تعالى وبرسوله"
+     ],
+     [
+      "f",
+      "هؤلاء أتباع غسان المرجئ"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "غەسسانی کووفی.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع غسان المرجئ"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "غەسسان بۆچوونەکەی دەدایە پاڵ ئەبو حەنیفە. شەهرستانی گومانی لەمە هەیە و دەڵێت ڕەنگە بە درۆ دابێتییە پاڵی.",
+     "e": [
+      [
+       "s166",
+       "ومن العجيب أن غسان كان يحكي عن أبي حنيفة رحمه الله مثل مذهبه"
+      ],
+      [
+       "s166",
+       "ولعله كذب كذلك عليه"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ واتە ناسینی خوا و پێغەمبەرەکەی و قبووڵکردنی ئەوەی ناردوویەتی بەگشتی، بێ وردەکاری.",
+     "e": [
+      [
+       "s166",
+       "وبما جاء به الرسول في الجملة دون التفصيل"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئەگەر کەسێک بزانێت خوا حەجی فەرز کردووە، بەڵام نەزانێت کەعبە لە کوێیە، هێشتا باوەڕدارە.",
+     "e": [
+      [
+       "s166",
+       "أعلم أن الله تعالى فرض الحج إلى الكعبة، غير أني لا أدري أين الكعبة"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکان یەک ناگرنەوە: شەهرستانی دەڵێت لای غەسسان باوەڕ نە زیاد دەکات و نە کەم دەکات، بەغدادی دەڵێت زیاد دەکات و کەم ناکات.",
+    "e": [
+     [
+      "s166",
+      "والإيمان لا يزيد ولا ينقص"
+     ],
+     [
+      "f",
+      "إنه يزيد ولا ينقص"
+     ]
+    ]
+   },
+   "sources": {
+    "s166": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص141 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/166"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    }
+   }
+  },
+  {
+   "id": "thawbaniyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سەوبانییە",
+    "orig": "الثوبانية",
+    "en": "Thawbaniyya"
+   },
+   "begin": {
+    "t": "ئەشعەری بە گرووپی پێنجەمی مورجیئەیان دەژمێرێت. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "m",
+      "والفرقة الخامسة من المرجئة أصحاب أبي ثوبان"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو سەوبان.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي ثوبان المرجئ"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی غەیلانی دیمەشقی و ساڵح قوببە و ئەبو شیمر بە هاوبیری ئەبو سەوبان دادەنێت.",
+     "e": [
+      [
+       "s167",
+       "ومن القائلين بمقالة أبي ثوبان هذا"
+      ],
+      [
+       "s167",
+       "وصالح قبة"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ واتە ناسین و دانپێدانان بە خوا و پێغەمبەرەکانی. هەموو کردەوەیەک دوای باوەڕ دێت.",
+     "e": [
+      [
+       "s167",
+       "الذين زعموا أن الإيمان هو المعرفة والإقرار بالله تعالى، وبرسله عليهم السلام"
+      ],
+      [
+       "s167",
+       "وأخر العمل كله عن الإيمان"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت هەندێک شت بە ئەقڵ پێویست دەبن، پێش ئەوەی شەریعەت بێت. لەمەدا لە یوونسییە و غەسسانییە جیاوازن.",
+     "e": [
+      [
+       "f",
+       "وفارقوا اليونسية والغسانية بإيجابهم في العقل شيئا قبل ورود الشرع بوجوبه"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s167": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص142 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/167"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "tumaniyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "توومەنییە",
+    "orig": "التومنية",
+    "en": "Tumaniyya"
+   },
+   "begin": {
+    "t": "ئەشعەری بە گرووپی دەیەمی مورجیئەیان دەژمێرێت. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "m",
+      "والفرقة العاشرة من المرجئة أصحاب أبي معاذ التومني"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو موعازی توومەنی.",
+    "e": [
+     [
+      "f",
+      "هؤلاء أتباع أبي معاذ التومني"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت ئیبن ڕاوەندی و بیشری مەریسیش لەم بۆچوونەوە نزیک بوون.",
+     "e": [
+      [
+       "s170",
+       "وإلى هذا المذهب ميل ابن الرواندي، وبشر المريسي"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ کۆمەڵێک خەسڵەتە. ئەگەر کەسێک واز لە یەکێکیان بهێنێت، بێباوەڕ دەبێت.",
+     "e": [
+      [
+       "s170",
+       "وهو اسم لخصال إذا تركها التارك كفر"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت نابێت بە کەسی گوناهبار بگوترێت «فاسیق» (لادەر). تەنیا دەگوترێت لادانێکی کرد و گوێڕایەڵ نەبوو.",
+     "e": [
+      [
+       "s170",
+       "لا يقال لصاحبها فاسق، ولكن يقال فسق وعصي"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئەوەی پێغەمبەرێک بکوژێت بێباوەڕ دەبێت، نەک لەبەر خودی کوشتنەکە، بەڵکوو لەبەر ئەو ڕق و سووکایەتییەی لە پشتییەوەیە.",
+     "e": [
+      [
+       "s170",
+       "ومن قتل نبيا أو لطمه كفر، لا من أجل القتل واللطم، ولكن من أجل الاستخفاف والعداوة والبغض"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s170": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص144 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/170"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "salihiyya-murjia",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ساڵحییەی مورجیئە",
+    "orig": "الصالحية",
+    "en": "Salihiyya (Murji’a)"
+   },
+   "begin": {
+    "t": "گرووپێک بوون کە بیرۆکەی قەدەرییە و مورجیئەیان پێکەوە کۆ کردەوە. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "s171",
+      "كلهم جمعوا بين القدر والإرجاء"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ساڵحی کوڕی عومەری ساڵحی.",
+    "e": [
+     [
+      "s171",
+      "أصحاب صالح بن عمر الصالحي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەشعەری هەمان بۆچوون دەداتە پاڵ گرووپی دووەمی مورجیئە.",
+     "e": [
+      [
+       "m",
+       "والفرقة الثانية من المرجئة يزعمون أن الإيمان هو المعرفة بالله فقط والكفر هو الجهل به فقط"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ تەنیا ناسینی خوایە و بێباوەڕیش تەنیا نەناسینیەتی.",
+     "e": [
+      [
+       "s171",
+       "الإيمان هو المعرفة بالله تعالى على الإطلاق"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت نوێژ خۆی پەرستنی خوا نییە. پەرستنی ڕاستەقینە تەنیا باوەڕهێنانە پێی.",
+     "e": [
+      [
+       "s171",
+       "وزعم أن الصلاة ليست بعبادة لله تعالى، وأنه لا عبادة له إلا الإيمان به"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "جیایە لە ساڵحییەی زەیدی، کە ناوەکەیان لە حەسەنی کوڕی ساڵحەوە هاتووە.",
+    "e": [
+     [
+      "s190",
+      "بن صالح بن حي، والبترية"
+     ],
+     [
+      "s190",
+      "وإليه تنسب الصالحية من الزيدية"
+     ]
+    ]
+   },
+   "sources": {
+    "s171": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص145 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/171"
+    },
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "s190": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص161 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/190"
+    }
+   }
+  },
+  {
+   "id": "shimriyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "شیمرییە",
+    "orig": "الشمرية",
+    "en": "Shimriyya"
+   },
+   "begin": {
+    "t": "ئەشعەری بە گرووپی چوارەمی مورجیئەیان دەژمێرێت. ساڵەکەی نەنووسراوە.",
+    "e": [
+     [
+      "m",
+      "والفرقة الرابعة منهم وهم أصحاب أبي شمر ويونس"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو شیمر، کە شەهرستانی بە مورجیئەی قەدەری ناوی دەبات.",
+    "e": [
+     [
+      "s171",
+      "وأما أبو شمر المرجئ القدري"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت ئەبو شیمر لە شاگردانی نەززام بوو، بەڵام لە پرسی گوناهی گەورەدا لەگەڵی نەبوو.",
+     "e": [
+      [
+       "s64",
+       "وكان محمد بن شبيب، وأبو شمر، وموسى بن عمران من أصحاب النظام، إلا أنهم خالفوه في الوعيد"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ کۆی چەند خەسڵەتێکە. یەک خەسڵەت بەتەنیا باوەڕ نییە و بەشێکیشی نییە.",
+     "e": [
+      [
+       "s171",
+       "وليست كل خصلة من خصال الإيمان إيمانا ولا بعض إيمان، فإذا اجتمعت كانت كلها إيمانا"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت بەشێکی باوەڕ ئەوەیە بزانیت چاکە و خراپە لە مرۆڤەوەن و نادرێنە پاڵ خوا.",
+     "e": [
+      [
+       "s171",
+       "يريد به القدر خيره وشره من العبد"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "m": {
+     "title": "أبو الحسن الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "s171": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص145 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/171"
+    },
+    "s64": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص59 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/64"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "marisiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "murjia",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مەریسییە",
+    "orig": "المريسية",
+    "en": "Marisiyya"
+   },
+   "begin": {
+    "t": "لە بەغدا، لە سەردەمی خەلیفە مەئمووندا.",
+    "e": [
+     [
+      "f",
+      "هؤلاء مرجئة بغداد من أتباع بشر المريسي"
+     ],
+     [
+      "ecm",
+      "his main adviser had been a theologian by the name of Bishr al-Marīsī"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بیشری مەریسی (کۆچی دوایی ٨٣٣ی زایینی). لە فیقهدا لەسەر ڕێبازی ئەبو یوسفی قازی بوو و زانستیشی لێ وەرگرتبوو.",
+    "e": [
+     [
+      "wbm",
+      "Bishr al-Marisi died in the year 833"
+     ],
+     [
+      "wbm",
+      "he took scholarly knowledge from Hanafi scholars, such as Abu Yusuf"
+     ],
+     [
+      "f",
+      "وكان في الفقه على رأي أبي يوسف القاضي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کاتێک گوتی قورئان دروستکراوە، ئەبو یوسف لێی دوور کەوتەوە. موعتەزیلەش قبووڵیان نەبوو، چونکە دەیگوت خوا کردەوەکانی مرۆڤ دروست دەکات.",
+     "e": [
+      [
+       "f",
+       "غير أنه لما أظهر قوله بخلق القرآن هجره أبو يوسف"
+      ],
+      [
+       "f",
+       "بأن الله تعالى خالق أكساب العباد وفي أن الاستطاعة مع الفعل أكفرته المعتزلة في ذلك"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت باوەڕ بە دڵ و بە زمان پێکەوەیە.",
+     "e": [
+      [
+       "s170",
+       "الإيمان هو التصديق بالقلب واللسان جميعا"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت کڕنۆشبردن بۆ خۆر و مانگ و بت خۆی بێباوەڕی نییە، بەڵام نیشانەی بێباوەڕییە.",
+     "e": [
+      [
+       "s170",
+       "والسجود للشمس والقمر والصنم ليس بكفر في نفسه، ولكنه علامة الكفر"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت گوناهباران بۆ هەمیشە لە دۆزەخ نامێننەوە، چونکە ئەمە دادپەروەرانە نییە.",
+     "e": [
+      [
+       "s169",
+       "وأما التخليد فيها فمحال، وليس بعدل"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەوەی لێرەدا نووسراوە لە کتێبی فیرقەناسانەوە وەرگیراوە. توێژەران دەڵێن هەندێک جار ئەو نووسەرانە هەر جیاوازییەکی بۆچوونیان بە فیرقەیەک ژماردووە، تا ژمارەکە بگاتە حەفتا و سێ.",
+    "e": [
+     [
+      "gom",
+      "regarding the diversity in opinions on various matters as sects to reach the desired number"
+     ]
+    ]
+   },
+   "sources": {
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "ecm": {
+     "title": "Muʿtazilah, Encyclopedia of Religion — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/mutazilah"
+    },
+    "wbm": {
+     "title": "Bishr al-Marisi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bishr_al-Marisi"
+    },
+    "s170": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص144 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/170"
+    },
+    "s169": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص144 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/169"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "karramiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ڕەوتی کەلامی و فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "کەڕڕامییە",
+    "orig": "الكرامية",
+    "en": "Karramiyya",
+    "aka": [
+     "أصحاب أبي عبد الله"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا لە خوراسان، لە دەوروبەری نیشاپوور.",
+    "e": [
+     [
+      "wka",
+      "a popular preacher in Khorasan in the 9th century in the vicinity of Nishapur"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی کەڕڕام، خەڵکی سیستان. وتاربێژێکی ناسراو بوو و دواتر لەگەڵ شوێنکەوتووانی کۆچی کرد بۆ قودس.",
+    "e": [
+     [
+      "wka",
+      "The sect was founded by a Sistani named Muhammad ibn Karram"
+     ],
+     [
+      "wka",
+      "He later emigrated with many of his followers to Jerusalem"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای هێرشی مەغۆل لە سەدەی سێزدەیەمی زایینیدا هیچ زانیارییەک لەبارەیانەوە نەماوە.",
+    "e": [
+     [
+      "wka",
+      "from the 9th century until the Mongol invasions in the 13th century"
+     ],
+     [
+      "tke",
+      "Moğol istilâsından sonra mezhep mensuplarının durumuyla ilgili olarak herhangi bir bilgiye rastlanmamaktadır"
+     ]
+    ]
+   },
+   "place": {
+    "t": "خوراسان و وڵاتی ئەودیوی ڕووبار (ماوەرائوننەهر). لە سەدەی دوازدەیەمی زایینیدا بەهێزترین شوێنیان ناوچەی شاخاویی غوور بوو لە ئەفغانستان.",
+    "e": [
+     [
+      "tke",
+      "En güçlü oldukları yer Horasan ve Mâverâünnehir bölgesiydi"
+     ],
+     [
+      "tke",
+      "VI. (XII.) yüzyılda Kerrâmiyye’nin en güçlü olduğu yer Afganistan’ın dağlık bölgesi Gur idi"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سوڵتان مەحموودی غەزنەوی و باوکی پشتیان گرتن. لەو سەردەمەدا ژمارەیان لە نیشاپوور گەیشتە ٢٠ هەزار کەس.",
+     "e": [
+      [
+       "tke",
+       "Gazneli Sebük Tegin ve oğlu Mahmud tarafından himaye edilmeye başlanınca"
+      ],
+      [
+       "tke",
+       "İbn Mahmeşâz zamanında Nîşâbur’daki Kerrâmîler’in sayısı 20.000’e ulaşmıştı"
+      ]
+     ]
+    },
+    {
+     "t": "بە دنیانەویستی ناسرابوون و لە زۆر شار خانەقایان هەبوو.",
+     "e": [
+      [
+       "wka",
+       "operated centers of worship and propagated asceticism"
+      ],
+      [
+       "tke",
+       "birçok hankah kurmuşlardı"
+      ]
+     ]
+    },
+    {
+     "t": "فەخرەددینی ڕازی دوای مشتومڕێک لەگەڵ ڕابەرێکی کەڕڕامی لە فیرۆزکۆ، پایتەختی غوور، دەرکرا.",
+     "e": [
+      [
+       "tke",
+       "Kerrâmî lideri Mecdüddin b. Kudve arasında düzenlenen bir münazaradan sonra"
+      ],
+      [
+       "tke",
+       "Râzî, Gur’un başşehri Fîrûzkûh’tan çıkarıldı"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەڵێت دوازدە لقن. بەغدادی سێیان ناو دەبات: حەقاقییە و تەرائیقییە و ئیسحاقییە، کە یەکتریان بە بێباوەڕ نەدەزانی.",
+     "e": [
+      [
+       "s124",
+       "وهم طوائف بلغ عددهم إلى اثنتي عشرة فرقة"
+      ],
+      [
+       "f",
+       "الكرامية بخراسان ثلاثة أصناف: حقاقية وطرائقية وإسحاقية"
+      ],
+      [
+       "f",
+       "وهذه الفرق الثلاث لا يكفر بعضها بعضا"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت باوەڕ تەنیا دانپێدانانە بە زمان.",
+     "e": [
+      [
+       "s129",
+       "الإيمان هو الإقرار باللسان فقط"
+      ],
+      [
+       "tke",
+       "İmanı sadece ikrar olarak tanımlayan Muhammed b. Kerrâm"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن کەڕڕام گوتی خوا لەسەر عەرش جێگیرە و دەستی لێ دەکەوێت.",
+     "e": [
+      [
+       "s124",
+       "نص أبو عبد الله على أن معبوده على العرش استقرارا"
+      ],
+      [
+       "s125",
+       "وإنه مماس للعرش من الصفح العليا"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان وشەی «تەن»یان بۆ خوا بەکار دەهێنا. میانڕەوەکانیان دەیانگوت مەبەستمان ئەوەیە بە خۆی ڕاوەستاوە، نەک تەنێک وەک تەنەکانی تر.",
+     "e": [
+      [
+       "s125",
+       "وأطلق أكثرهم لفظ الجسم عليه، والمقاربون منهم قالوا: نعني بكونه جسما أنه قائم بذاته"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت خوا سیفەتی هەیە: زانایە چونکە زانینی هەیە و بەتوانایە چونکە توانای هەیە.",
+     "e": [
+      [
+       "s128",
+       "عالم بعلم، قادر بقدرة، حي بحياة"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی ئەو بۆچوونانەی لێرەدا نووسراون لە کتێبی بەغدادی و شەهرستانییەوەن، کە خۆیان کەڕڕامی نەبوون. ئیبنولهەیسەمی کەڕڕامی هەوڵی دا قسەکانی دامەزرێنەرەکە بە واتایەکی نەرمتر لێک بداتەوە.",
+    "e": [
+     [
+      "gom",
+      "according to Sunnī writers such as Abū l-Ḥusayn al-Malaṭī"
+     ],
+     [
+      "s128",
+      "وقد اجتهد ابن الهيصم في إرمام مقالة أبي عبد الله في كل مسألة"
+     ]
+    ]
+   },
+   "sources": {
+    "wka": {
+     "title": "Karramiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Karramiyya"
+    },
+    "tke": {
+     "title": "KERRÂMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kerramiyye"
+    },
+    "s124": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص108 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/124"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s129": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص113 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/129"
+    },
+    "s125": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص109 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/125"
+    },
+    "s128": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص112 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/128"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    }
+   }
+  },
+  {
+   "id": "ishaqiyya-karramiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "karramiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئیسحاقییەی کەڕڕامی",
+    "orig": "الإسحاقية",
+    "en": "Ishaqiyya (Karramiyya)"
+   },
+   "begin": {
+    "t": "لە نیشاپوور، لە سەردەمی سوڵتانە غەزنەوییەکاندا.",
+    "e": [
+     [
+      "tke",
+      "Gazneli Sebük Tegin ve oğlu Mahmud tarafından himaye edilmeye başlanınca"
+     ],
+     [
+      "tke",
+      "Bu desteğin kazanılmasında İshâkıyye’nin kurucusu İshak b. Mahmeşâz’ın büyük rolü olmuştur"
+     ],
+     [
+      "tke",
+      "Nîşâbur’da doğup büyüyen ve Kerrâmî çevrelerde eğitim gören İbn Mahmeşâz"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسحاقی کوڕی مەحمەشاز. بە دنیانەویستی ناسرابوو و خەڵک خۆشیان دەویست.",
+    "e": [
+     [
+      "tke",
+      "İshâkıyye’nin kurucusu İshak b. Mahmeşâz"
+     ],
+     [
+      "tke",
+      "halkın sevgisini kazanmış zühd ve takvâ sahibi bir kimseydi"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بیروبۆچوونەکانی ئیبن کەڕڕامی ڕێک خست.",
+     "e": [
+      [
+       "tke",
+       "İbn Kerrâm’ın fikirlerini sistemleştiren İbn Mahmeşâz"
+      ]
+     ]
+    },
+    {
+     "t": "ئەبو بەکری کوڕی کاریگەریی لەسەر سوڵتان هەبوو و لە هەندێک شەڕدا لەگەڵی بوو. سوڵتان مەحموود دوای ئەوەی سکاڵای لێ کرا، ساڵی ١٠١١ یان ١٠١٢ی زایینی، پشتگیریی خۆی کشاندەوە و کەڕڕامییە لاواز بوون.",
+     "e": [
+      [
+       "tke",
+       "402 (1011-12) yılında desteğini çekmesiyle gücünü kaybeden Kerrâmiyye"
+      ],
+      [
+       "tke",
+       "Oğlu Ebû Bekir de sultan üzerinde etkili olmuş, onunla birlikte bazı seferlere katılmıştır"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لەگەڵ لقەکانی تری کەڕڕامییەدا ناکۆکییەکی گەورەیان نەبوو. بەغدادی هەر سێ لقەکە بە یەک فیرقە دەژمێرێت.",
+     "e": [
+      [
+       "f",
+       "وهذه الفرق الثلاث لا يكفر بعضها بعضا"
+      ],
+      [
+       "f",
+       "فلهذا عددناها فرقة واحدة"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "tke": {
+     "title": "KERRÂMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kerramiyye"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    }
+   }
+  },
+  {
+   "id": "haysamiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "karramiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "هەیسەمییە",
+    "orig": "الهيصمية",
+    "en": "Haysamiyya"
+   },
+   "begin": {
+    "t": "لە سەردەمی سوڵتان مەحموودی غەزنەویدا.",
+    "e": [
+     [
+      "tke",
+      "Gazneli Mahmud’un huzurunda Kerrâmiyye ile Eş‘arîler arasında birçok münazara düzenlenmiştir"
+     ],
+     [
+      "tke",
+      "dönemin Kerrâmî âlimi Heysamiyye’nin kurucusu Ebû Abdullah Muhammed b. Heysam"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی هەیسەم.",
+    "e": [
+     [
+      "tke",
+      "Heysamiyye’nin kurucusu Ebû Abdullah Muhammed b. Heysam"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەبەردەم سوڵتان مەحموودا لەگەڵ زانایانی ئەشعەری، وەک ئیبن فوورەک، مشتومڕی کرد.",
+     "e": [
+      [
+       "tke",
+       "Muhammed b. Heysam ile Eş‘arî âlimi İbn Fûrek ve Ebû İshak el-İsferâyînî arasında"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی ئەمان بە نزیکترین لقی کەڕڕامییە لە ڕێبازی خۆی دادەنێت.",
+     "e": [
+      [
+       "s124",
+       "وأقربهم الهيصمية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت وشەی «تەن» بۆ خوا تەنیا واتە بە خۆی ڕاوەستاوە.",
+     "e": [
+      [
+       "s128",
+       "أراد بالجسم: القائم بالذات"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت خوا دەستی لە عەرش ناکەوێت. نێوانیان دوورییەکی بێ کۆتایە.",
+     "e": [
+      [
+       "s125",
+       "وقال محمد بن الهيصم: إن بينه وبين العرش بعدا لا يتناهى"
+      ],
+      [
+       "s128",
+       "فإنه نفي المجاورة والمماسة، والتمكن بالذات"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "tke": {
+     "title": "KERRÂMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kerramiyye"
+    },
+    "s124": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص108 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/124"
+    },
+    "s128": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص112 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/128"
+    },
+    "s125": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص109 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/125"
+    }
+   }
+  },
+  {
+   "id": "abidiyya-karramiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": "karramiyya",
+   "type": "چەند لقێکی بچووک",
+   "status": "extinct",
+   "names": {
+    "ku": "عابیدییە و لقەکانی تری کەڕڕامییە",
+    "orig": "العابدية والتونية والزرينية والواحدية والحقاقية والطرائقية",
+    "en": "‘Abidiyya and other Karrami branches"
+   },
+   "begin": {
+    "t": "شەهرستانی و بەغدادی زیاتر هەر ناویان دەبەن. ساڵ و دامەزرێنەریان نەنووسراوە.",
+    "e": [
+     [
+      "s124",
+      "وأصولها ست العابدية، والتونية، والزرينية، والإسحاقية، والواحدية"
+     ],
+     [
+      "f",
+      "الكرامية بخراسان ثلاثة أصناف: حقاقية وطرائقية وإسحاقية"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت بۆچوونەکانیان بە جیا نەنووسی، چونکە زانای ناسراویان نەبوو.",
+     "e": [
+      [
+       "s124",
+       "إلا أنه لما لم يصدر ذلك عن علماء معتبرين"
+      ]
+     ]
+    },
+    {
+     "t": "نووسەرانی تر ناوی جیاواز دەنووسن. هەندێکیان ژمارەی لقەکانیان زیاد کردووە بۆ ئەوەی ژمارەی فیرقەکان بگاتە حەفتا و دوو.",
+     "e": [
+      [
+       "tke",
+       "yetmiş ikiyi tamamlama endişesiyle iki, üç, altı veya on iki alt gruba ayrılmış"
+      ],
+      [
+       "tke",
+       "toplam altı küçük gruba yer verir"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "عابیدییە دەیانگوت نێوانی خوا و عەرش دوورییەکی دیاریکراوە: ئەگەر بە تەن پڕ بکرێتەوە، دەگاتە خوا.",
+     "e": [
+      [
+       "s125",
+       "فقالت العابدية: إن بينه وبين العشر من البعد والمسافة ما لو قدر مشغولا بالجواهر لاتصلت به"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "s124": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص108 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/124"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "tke": {
+     "title": "KERRÂMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kerramiyye"
+    },
+    "s125": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص109 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/125"
+    }
+   }
+  },
+  {
+   "id": "salimiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ڕەوتی سۆفی و کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "سالمییە",
+    "orig": "السالمية",
+    "en": "Salimiyya"
+   },
+   "begin": {
+    "t": "لە بەسرە، لە کۆتاییی سەدەی سێیەمی کۆچیدا (سەرەتای سەدەی دەیەمی زایینی)، لە بازنەی سۆفیی ناسراو سەهلی توستەرییەوە.",
+    "e": [
+     [
+      "wsl",
+      "was a Sufi movement in Basra, named after Muhammad ibn Ahmad ibn Salim (d. 297/909)"
+     ],
+     [
+      "tsa",
+      "Sehl et-Tüsterî’nin önde gelen öğrencilerindendir"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی سالم (کۆچی دوایی ٩٠٩ی زایینی). دوای ئەو، ئەحمەدی کوڕی تا نزیکەی ساڵی ٩٧٠ی زایینی ڕابەریان بوو.",
+    "e": [
+     [
+      "wsl",
+      "(d. 297/909) and his son Ahmad (d. 356/967)"
+     ],
+     [
+      "tsa",
+      "360 (970-71) yılında doksan yaşında vefatına kadar Basra’daki cemaatin liderliğini yapmıştır"
+     ]
+    ]
+   },
+   "end": {
+    "t": "نەیتوانی لە سەردەمەکانی دواتردا بەردەوام بێت.",
+    "e": [
+     [
+      "tsa",
+      "bu fırka varlığını sonraki dönemlerde devam ettirememiştir"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەناو خەڵکی دیندار لە بەسرە بڵاو بووەوە.",
+     "e": [
+      [
+       "tsa",
+       "Basra’da yayılan Sâlimiyye dindar kimseler arasında ilgi görmüştür"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت پیت و دەنگەکانی قورئان هەمیشەیین و سەرەتایان نییە.",
+     "e": [
+      [
+       "wsl",
+       "They believed that the individual letters and sounds of the Qur'an are eternal"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت کاتێک کەسێک قورئان دەخوێنێتەوە، خوا بە زمانی ئەو دەیخوێنێتەوە.",
+     "e": [
+      [
+       "tsa",
+       "Bir kimse Kur’an’ı okurken onun lisanıyla Allah da okur"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت خوا لە هەموو شوێنێکە.",
+     "e": [
+      [
+       "tsa",
+       "Allah her yerde mevcuttur"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت بێباوەڕانیش لە ڕۆژی دواییدا خوا دەبینن.",
+     "e": [
+      [
+       "tsa",
+       "Kâfirler âhirette Allah’ı görecek"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیچ کتێبێکی کەلامیی خۆیان نەماوە. ئەبو یەعلای حەنبەلی هەژدە بۆچوونی لێ تۆمار کردوون، بەڵام بۆ ڕەتکردنەوەیان.",
+    "e": [
+     [
+      "tsa",
+      "kitaplarından hiçbiri günümüze ulaşmamış"
+     ],
+     [
+      "tsa",
+      "muhalifleri olan Hanbelîler tarafından reddedilmek gayesiyle tesbit edilmiştir"
+     ],
+     [
+      "tsa",
+      "Sâlimiyye’nin on sekiz görüşüne yer vermiş"
+     ]
+    ]
+   },
+   "sources": {
+    "wsl": {
+     "title": "Sālimiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/S%C4%81limiyya"
+    },
+    "tsa": {
+     "title": "SÂLİMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/salimiyye"
+    }
+   }
+  },
+  {
+   "id": "sifatiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ناوێک بۆ چەند ڕەوتێک",
+   "status": "unknown",
+   "names": {
+    "ku": "سیفاتییە",
+    "orig": "الصفاتية",
+    "en": "Sifatiyya"
+   },
+   "begin": {
+    "t": "شەهرستانی دەڵێت ناوەکە لە مشتومڕی موعتەزیلەدا لەگەڵ زانایانی پێشینی سوننە (سەلەف) دروست بوو.",
+    "e": [
+     [
+      "s106",
+      "ولما كانت المعتزلة ينفون الصفات والسلف يثبتون، سمي السلف صفاتية والمعتزلة معطلة"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی فیرقەیەک نییە. ئەوانەی دەگرێتەوە کە دەڵێن خوا سیفەتی هەمیشەیی و بێ سەرەتای هەیە، وەک زانین و توانا.",
+     "e": [
+      [
+       "s106",
+       "اعلم أن جماعة كثيرة من السلف كانوا يثبتون الله تعالى صفاته أزلية"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر ناوەکە زیاتر بۆ ئەشعەرییەکان بەکار هات.",
+     "e": [
+      [
+       "s107",
+       "وصار ذلك مذهبا لأهل السنة والجماعة، وانتقلت سمة الصفاتية إلى الأشعرية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەندێکیان ئایەتی وەک «دەستی خوا» بە واتایەکی تر لێک دەدەنەوە. هەندێکی تریان دەڵێن باوەڕمان پێیەتی، بەڵام واتاکەی نازانین.",
+     "e": [
+      [
+       "s106",
+       "فمنهم من أوله على وجه يحتمل اللفظ ذلك"
+      ],
+      [
+       "s106",
+       "ومنهم من توقف في التأويل"
+      ],
+      [
+       "s106",
+       "إلا أن لا نعرف معنى اللفظ الوارد فيه"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "شەهرستانی موشەببیهە و کەڕڕامییەشی خستووەتە ژێر ئەم ناوە، چونکە ئەوانیش سیفەتیان بۆ خوا دادەنا.",
+    "e": [
+     [
+      "s107",
+      "ولما كانت المشبهة والكرامية من مثبتي الصفات عددناهم فرقتين من جملة الصفاتية"
+     ],
+     [
+      "tke",
+      "Sıfâtiyye, Mücessime veya Müşebbihe’nin alt grupları arasında sayılmıştır"
+     ]
+    ]
+   },
+   "sources": {
+    "s106": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص92 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/106"
+    },
+    "s107": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص93 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/107"
+    },
+    "tke": {
+     "title": "KERRÂMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kerramiyye"
+    }
+   }
+  },
+  {
+   "id": "mushabbiha",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ناوێک کە نەیاران بەکاریان دەهێنا",
+   "status": "unknown",
+   "names": {
+    "ku": "موشەببیهە و موجەسسیمە",
+    "orig": "المشبهة والمجسمة",
+    "en": "Mushabbiha and Mujassima"
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی دووەمی کۆچیدا (سەدەی هەشتەمی زایینی).",
+    "e": [
+     [
+      "tms",
+      "Müşebbihe’nin II. (VIII.) yüzyılın ilk yarısında ortaya çıkmaya başladığı söylenebilir"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«موشەببیهە» واتە ئەوانەی خوا بە مرۆڤ دەچوێنن. «موجەسسیمە» واتە ئەوانەی دەڵێن خوا تەنە.",
+     "e": [
+      [
+       "tms",
+       "teşbîh kökünden türeyen müşebbihe kelimesi “benzetenler” demektir"
+      ],
+      [
+       "ams",
+       "يُطلَق على من يقول بأن الله جسم"
+      ]
+     ]
+    },
+    {
+     "t": "زۆرتر تۆمەتێکە تا ناوی گرووپێک. بۆ نموونە زانایانی کەلام ئەهلی حەدیسیان پێ تۆمەتبار کردووە. موعتەزیلە ئەشعەری و سەلەفیشیان پێ تۆمەتبار دەکەن. ئەشعەری و ماتوریدی بۆ ئەسەری و سەلەفییەکانی بەکار دەهێنن.",
+     "e": [
+      [
+       "wta",
+       "Kalam theologians accused the Ahl al-Hadith (traditionalists) of having fallen prey to tashbih"
+      ],
+      [
+       "ams",
+       "كما يتهم المعتزلة كلًا من الأشاعرة والسلفية بالتجسيم"
+      ],
+      [
+       "ams",
+       "تطلق بعض المذاهب، كالأشاعرة والماتريدية، مصطلح المجسمة على الأثرية والسلفية"
+      ]
+     ]
+    },
+    {
+     "t": "سەلەفییەکان ئەمە ڕەت دەکەنەوە. دەڵێن «استواء»ی خوا لەسەر عەرش وەک لە قورئاندا هاتووە قبووڵ دەکەین، بێ ئەوەی بپرسین چۆنە و بێ لێکدانەوە.",
+     "e": [
+      [
+       "ams",
+       "وترد السلفية على ذلك أنهم يثبتون الاستواء كما ورد في القرآن بلا كيف من غير تأويل"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەهرستانی دەڵێت هەندێک شیعەی توندڕەو و هەندێک گێڕەرەوەی فەرموودە گوتوویانە خوا شێوە و ئەندامی هەیە.",
+     "e": [
+      [
+       "s120",
+       "أن جماعة من الشيعة الغالية، وجماعة من أصحاب الحديث الحشوية صرحوا بالتشبيه"
+      ],
+      [
+       "s120",
+       "معبودهم على صورة ذات أعضاء وأبعاض، إما روحانية، وإما جسمانية"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان گوتیان تەنە، بەڵام وەک تەنەکانی تر نییە.",
+     "e": [
+      [
+       "s120",
+       "ومع ذلك جسم لا كالأجسام"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لەبارەی سەرەتاکەیەوە ناکۆکی هەیە: زۆربەی نووسەرانی سوننە دەڵێن لەناو شیعەدا دەستی پێ کرد، هەندێک نووسەری شیعە و موعتەزیلی دەڵێن لەناو سوننەدا.",
+    "e": [
+     [
+      "tms",
+      "Sünnî yazarların çoğuna göre müslümanlar arasında teşbih inancı ilk defa Şîa içinde ortaya çıkmış"
+     ],
+     [
+      "tms",
+      "Bazı Şiî ve Mu‘tezilî müelliflerine göre ise teşbih telakkisi"
+     ]
+    ]
+   },
+   "sources": {
+    "tms": {
+     "title": "MÜŞEBBİHE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/musebbihe"
+    },
+    "ams": {
+     "title": "مشبهة — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/مشبهة"
+    },
+    "wta": {
+     "title": "Anthropomorphism and corporealism in Islam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tashbih"
+    },
+    "s120": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص105 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/120"
+    }
+   }
+  },
+  {
+   "id": "hashwiyya",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "ناوێک کە نەیاران بەکاریان دەهێنا",
+   "status": "unknown",
+   "names": {
+    "ku": "حەشوییە",
+    "orig": "الحشوية",
+    "en": "Hashwiyya"
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی دووەمی کۆچیدا (سەدەی هەشتەمی زایینی). ئیبن تەیمییە دەڵێت یەکەم کەس کە بەکاری هێنا، عەمری کوڕی عوبەیدی موعتەزیلی بوو.",
+    "e": [
+     [
+      "tha",
+      "Haşviyye tabirinin ortaya çıkışı II. (VIII.) yüzyılın başlarına kadar uzanır"
+     ],
+     [
+      "tha",
+      "Amr b. Ubeyd (ö. 144/761) kullanmıştır"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوێکی سووکایەتییە و هەر گرووپێک بۆ نەیارەکانی بەکاری هێناوە.",
+     "e": [
+      [
+       "aha",
+       "وإنما هو لفظ ذم وتشويه ترمي به كل طائفة الأخرى"
+      ]
+     ]
+    },
+    {
+     "t": "واتاکەی بەپێی قسەکەر دەگۆڕێت. موعتەزیلە بەو کەسانەیان دەگوت کە دەڵێن خوا کردەوەی مرۆڤ دروست دەکات، ئەشعەری و ماتوریدی بەوانەی خوا بە دروستکراو دەچوێنن.",
+     "e": [
+      [
+       "aha",
+       "المعتزلة: الحشوية هم من يثبتون خلق الله لأفعال العباد"
+      ],
+      [
+       "aha",
+       "الأشاعرة والماتريدية: الحشوية هم من يشبهون الله بخلقه"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆرتر مەبەست کەسێکە کە تەنیا بە ڕواڵەتی دەقەکانەوە دەگرێت و بەکارهێنانی ئەقڵ لە پرسی ئایینیدا ڕەت دەکاتەوە.",
+     "e": [
+      [
+       "tha",
+       "dinî konularda akıl yürütmeyi reddedip sadece nakle itibar eden"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئیبن تەیمییە دەڵێت ئەم وشەیە بۆ هیچ کەسێک و هیچ بۆچوونێکی دیاریکراو نییە، بۆیە نازانرێت مەبەست کێیە. سەلەفییەکان ڕەتی دەکەنەوە کە ئەم ناوەیان پێ بگوترێت.",
+    "e": [
+     [
+      "aha",
+      "فأما لفظ الحشوية فليس فيه ما يدل على شخص معين ولا مقالة معينة، فلا يدرى من هم هؤلاء"
+     ],
+     [
+      "aha",
+      "تنكر السلفية تسميتها بالحشوية"
+     ]
+    ]
+   },
+   "sources": {
+    "tha": {
+     "title": "HAŞVİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/hasviyye"
+    },
+    "aha": {
+     "title": "حشوية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/حشوية"
+    }
+   }
+  },
+  {
+   "id": "seventy-three-sects",
+   "religion": "islam",
+   "group": "islam-early-kalam",
+   "parent": null,
+   "type": "تێبینی",
+   "status": "unknown",
+   "names": {
+    "ku": "فەرموودەی حەفتا و سێ فیرقە",
+    "orig": "حديث افتراق الأمة",
+    "en": "The hadith of the seventy-three sects"
+   },
+   "begin": {
+    "t": "فەرموودەیەکە لە پێغەمبەر ﷺ گێڕدراوەتەوە و لە کتێبەکانی ئەبو داوود و تیرمیزی و ئیبن ماجەدا هاتووە: جوولەکە بوونە حەفتا و یەک یان حەفتا و دوو فیرقە و ئوممەتی من دەبێتە حەفتا و سێ فیرقە.",
+    "e": [
+     [
+      "h1",
+      "افْتَرَقَتِ الْيَهُودُ عَلَى إِحْدَى أَوْ ثِنْتَيْنِ وَسَبْعِينَ فِرْقَةً"
+     ],
+     [
+      "h1",
+      "my community will be split up into seventy-three sects"
+     ],
+     [
+      "h3",
+      "حَدِيثُ أَبِي هُرَيْرَةَ حَدِيثٌ حَسَنٌ صَحِيحٌ"
+     ],
+     [
+      "h6",
+      "my nation will split into seventy-three sects"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چەند شێوەیەکی هەیە. لە گێڕانەوەی ئەبو هورەیرەدا لە تیرمیزی تەنیا ژمارەکە هاتووە و باسی دۆزەخ نەکراوە. تیرمیزی بە «حەسەنی سەحیح»ی داناوە.",
+     "e": [
+      [
+       "h3",
+       "حَدِيثُ أَبِي هُرَيْرَةَ حَدِيثٌ حَسَنٌ صَحِيحٌ"
+      ],
+      [
+       "h3",
+       "and the Christians similarly, and my Ummah will split into seventy-three sects"
+      ]
+     ]
+    },
+    {
+     "t": "ژمارەکەش هەمیشە یەک نییە: لە گێڕانەوەیەکی ئیبن ماجەدا لە ئەنەسەوە، ئوممەت دەبێتە حەفتا و دوو فیرقە.",
+     "e": [
+      [
+       "h5",
+       "my nation will split into seventy-two"
+      ]
+     ]
+    },
+    {
+     "t": "لە گێڕانەوەی موعاویەدا لە ئەبو داوود هاتووە کە حەفتا و دوویان لە دۆزەخن و یەکێکیان لە بەهەشتە، ئەویش «کۆمەڵ» (جەماعەت)ە.",
+     "e": [
+      [
+       "h2",
+       "seventy two of them will go to Hell and one of them will go to Paradise, and it is the majority group"
+      ],
+      [
+       "h2",
+       "عَنْ مُعَاوِيَةَ بْنِ أَبِي سُفْيَانَ"
+      ]
+     ]
+    },
+    {
+     "t": "لە گێڕانەوەیەکی تری تیرمیزیدا هاتووە: گرووپی ڕزگاربوو ئەوەیە کە لەسەر ڕێگای من و هاوەڵانمە. تیرمیزی خۆی ئەمەی بە «حەسەنی غەریب» داناوە، واتە تەنیا لە یەک ڕێگاوە گێڕدراوەتەوە.",
+     "e": [
+      [
+       "h4",
+       "What I am upon and my Companions"
+      ],
+      [
+       "h4",
+       "هَذَا حَدِيثٌ مُفَسَّرٌ حَسَنٌ غَرِيبٌ"
+      ],
+      [
+       "h4",
+       "لاَ نَعْرِفُهُ مِثْلَ هَذَا إِلاَّ مِنْ هَذَا الْوَجْهِ"
+      ]
+     ]
+    },
+    {
+     "t": "غەزالی شێوەیەکی پێچەوانەی باس کردووە: هەموویان لە بەهەشتن، جگە لە بێدینەکان. ئیبن تەیمییە دەڵێت ئەم شێوەیە لای زانایانی فەرموودە هەڵبەستراوە.",
+     "e": [
+      [
+       "gom",
+       "They all will go to Heaven, except unbelievers"
+      ],
+      [
+       "iq",
+       "هذا الحديث لا أصل له ، بل هو موضوع كذب باتفاق أهل المعرفة بالحديث"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆربەی فیرقەناسان فەرموودەکەیان بە ڕاست دادەنا. ئیبن تەیمییە و هەندێک زانای تریش بە ڕاستیان زانیوە.",
+     "e": [
+      [
+       "gom",
+       "The greater part of Muslim heresiographers agree that the ḥadīth is authentic"
+      ],
+      [
+       "iq",
+       "وصححه ابن تيمية في"
+      ]
+     ]
+    },
+    {
+     "t": "بوخاری و موسلیم و نەسائی هیچ شێوەیەکی ئەم فەرموودەیەیان نەنووسیوە.",
+     "e": [
+      [
+       "gom",
+       "None of the narratives of the 73 sects ḥadīth is mentioned in al-Bukhārī, Muslim, and al-Nasā’ī"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن حەزم گوتی زنجیرەی گێڕەرەوەکانی ڕاست نییە. ئیبنولوەزیری یەمەنیش ئەو گێڕانەوەیەی کە دەڵێت هەموویان جگە لە یەکێک لە دۆزەخن، بە ڕاستی نەزانی.",
+     "e": [
+      [
+       "gom",
+       "he remarked that these two ḥadīths are not authentic in terms of narrators’ chain"
+      ],
+      [
+       "gom",
+       "will divide into more than 70 sects. Except one, all of them will be in Hell is not authentic"
+      ]
+     ]
+    },
+    {
+     "t": "شەوکانی دەڵێت کۆمەڵێک لە زانایانی فەرموودە ئەو بەشەی باسی دۆزەخ دەکات بە لاواز دەزانن. ئەلبانی ئەمەی ڕەت کردەوە و گوتی هیچ زانایەکی پێشین ناناسم کە لاوازی کردبێت.",
+     "e": [
+      [
+       "iq",
+       "أَمَّا زِيَادَةُ كَوْنِهَا فِي النَّارِ إِلَّا وَاحِدَةً ، فَقَدْ ضَعَّفَهَا جَمَاعَةٌ مِنَ الْمُحَدِّثِينَ"
+      ],
+      [
+       "iq",
+       "فإني لا أعلم أحدا من المحدثين المتقدمين ضعف هذه الزيادة"
+      ]
+     ]
+    },
+    {
+     "t": "هەر نووسەرێک گرووپی ڕزگاربووی بە گرووپی خۆی داناوە: سوننە و ئیسماعیلی و زەیدی و ئیبازی و موعتەزیلی.",
+     "e": [
+      [
+       "gom",
+       "writers claimed their own sect to be the saved one"
+      ],
+      [
+       "gom",
+       "according to Ibn al-Murtaḍā, it is Zaydiyya"
+      ],
+      [
+       "gom",
+       "attempts to interpret the saved sect as Mu‘tazila"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی «الفرق بين الفرق»ی بەغدادی و «الملل والنحل»ی شەهرستانی لەسەر بنەمای ئەم ژمارەیە ڕێک خراون. بەغدادی ڕێک بیست فیرقەی بۆ هەریەک لە ڕافیزە (ناوێک کە نەیاران بۆ شیعەیان بەکار دەهێنا)، خەواریج و قەدەرییە داناوە.",
+     "e": [
+      [
+       "f",
+       "تشتمل على ثنتين وسبعين فرقة منها عشرون روافض وعشرون خوارج وعشرون قدرية"
+      ],
+      [
+       "f",
+       "سألتم أسعدكم الله مطلوبكم شرح معنى الخبر المأثور عن النبي ﷺ في افتراق الأمة ثلاثا وسبعين فرقة"
+      ],
+      [
+       "s11",
+       "ثم يتركب بعضها مع بعض، ويتشعب عن كل فرقة أصناف، فتصل إلى ثلاث وسبعين فرقة"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کاریگەریی لەسەر لیستی فیرقەکان گەورە بوو. بۆ ئەوەی ژمارەکە تەواو بێت، هەندێک نووسەر فیرقەی خەیاڵییان دروست کرد، یان جیاوازیی بۆچوونیان بە فیرقەی جیا ژمارد. توێژەران دەڵێن ئەم فەرموودەیە پێوەرێکی گونجاو نییە بۆ ناسینی گرووپەکان. ئەشعەری لە کتێبەکەیدا باسی نەکردووە.",
+    "e": [
+     [
+      "tke",
+      "yetmiş ikiyi tamamlama endişesiyle"
+     ],
+     [
+      "gom",
+      "led writers to forced activities such as creating imaginary sects and regarding the diversity in opinions"
+     ],
+     [
+      "gom",
+      "the 73 sects ḥadīth is not a suitable benchmark in identification and classification of religious sects"
+     ],
+     [
+      "gom",
+      "Maqālāt al-Islāmiyyīn, and does not mention this ḥadīth"
+     ]
+    ]
+   },
+   "sources": {
+    "h1": {
+     "title": "Sunan Abi Dawud 4596 — Sunnah.com",
+     "url": "https://sunnah.com/abudawud:4596"
+    },
+    "h3": {
+     "title": "Jami‘ at-Tirmidhi 2640 — Sunnah.com",
+     "url": "https://sunnah.com/tirmidhi:2640"
+    },
+    "h6": {
+     "title": "Sunan Ibn Majah 3992",
+     "url": "https://sunnah.com/ibnmajah:3992"
+    },
+    "h5": {
+     "title": "Sunan Ibn Majah 3993 — Sunnah.com",
+     "url": "https://sunnah.com/ibnmajah:3993"
+    },
+    "h2": {
+     "title": "Sunan Abi Dawud 4597 — Sunnah.com",
+     "url": "https://sunnah.com/abudawud:4597"
+    },
+    "h4": {
+     "title": "Jami‘ at-Tirmidhi 2641 — Sunnah.com",
+     "url": "https://sunnah.com/tirmidhi:2641"
+    },
+    "gom": {
+     "title": "Kadir Gömbeyaz, The Influence of the 73 Sects Ḥadīth on the Classification of Theological Sects — ULUM 2018",
+     "url": "https://dergipark.org.tr/en/download/article-file/605573"
+    },
+    "iq": {
+     "title": "شرح حديث افتراق الأمة — الإسلام سؤال وجواب",
+     "url": "https://islamqa.info/ar/answers/225230"
+    },
+    "f": {
+     "title": "عبد القاهر البغدادي، الفرق بين الفرق — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/الفرق_بين_الفرق"
+    },
+    "s11": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص13 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/11"
+    },
+    "tke": {
+     "title": "KERRÂMİYYE — TDV İslâm Ansiklopedisi",
+     "url": "https://islamansiklopedisi.org.tr/kerramiyye"
+    }
+   }
+  }
+ ]
+}

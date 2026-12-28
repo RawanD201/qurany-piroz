@@ -1,0 +1,1619 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "babism",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "بابییەت",
+    "orig": "بابیه",
+    "en": "Bábism",
+    "aka": [
+     "بابی",
+     "بەیانی"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢٢ـی ٥ـی ١٨٤٤، لە شاری شیرازی ئێران، سەید عەلی محەمەد خۆی بە «باب» ناساند، واتە دەرگا.",
+    "e": [
+     [
+      "er",
+      "met with Sayyid ʿAlī Muḥammad in Shiraz on May 22, 1844"
+     ],
+     [
+      "er",
+      "presented himself as the Bāb, the \"gate\" to the hidden imām"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەید عەلی محەمەدی شیرازی (١٨١٩ ـ ١٨٥٠)، بازرگانێک بوو. پێشتر لە کەربەلا تێکەڵی بزووتنەوەی شێخییەی شیعە ببوو.",
+    "e": [
+     [
+      "er",
+      "Born in Shiraz on October 20, 1819"
+     ],
+     [
+      "er",
+      "came in contact with Sayyid Kāẓim Rastī, the leader of the Shaykhī movement"
+     ],
+     [
+      "er",
+      "He was executed on July 9, 1850"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەی ئەوانەی ماون لە ئێرانن.",
+    "e": [
+     [
+      "w",
+      "most of whom are concentrated in Iran"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بە خەمڵاندن چەند هەزار کەسێکیان ماوە، چونکە زۆربەیان بوونە بەهایی.",
+    "e": [
+     [
+      "w",
+      "no more than a few thousand adherents"
+     ],
+     [
+      "w",
+      "to which the majority of Bábís eventually converted"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سەرەتا وەک دەرگای ئیمامی دوازدەیەمی شیعە ناسرا. دواتر باب خۆی بە ئیمامە چاوەڕوانکراوەکە ناساند و ڕێگەی لە شەریعەتی ئیسلام جیا بووەوە.",
+    "e": [
+     [
+      "er",
+      "presenting himself as the long-awaited twelfth Shīʿī imām"
+     ],
+     [
+      "er",
+      "marked the clear decision to dissent from the sharīʿah"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٨٤٨ لە کۆبوونەوەی بەدەشتدا، قوڕەتولعەین (تاهیرە)، ژنێکی زانا و شاعیر، داوای جیابوونەوەی تەواوی لە ئیسلام کرد.",
+     "e": [
+      [
+       "er",
+       "fostered a radical position regarding a total and social break with Islam"
+      ],
+      [
+       "er",
+       "Qurrat al-ʿAyn, well versed in Shīʿī and Shaykhī thinking"
+      ],
+      [
+       "w",
+       "when in 1848 its split from Islam and Islamic law was made clear"
+      ]
+     ]
+    },
+    {
+     "t": "باب لە ٩ـی ٧ـی ١٨٥٠ لە سێدارە درا. دوای هەوڵی کوشتنی شای ئێران لە ساڵی ١٨٥٢، بابییەکان بە توندی چەوسێنرانەوە و هەزاران کەسیان کوژران.",
+     "e": [
+      [
+       "er",
+       "He was executed on July 9, 1850"
+      ],
+      [
+       "er",
+       "an attempt to assassinate Nāṣir al-Dīn Shāh in 1852. As a consequence severe persecution of the Bābīs was renewed"
+      ],
+      [
+       "w",
+       "thousands of followers were killed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە یەک خوا هەیە کە مرۆڤ ناتوانێت بە تەواوی بیناسێت. دەڵێن خوا ویستی خۆی لە زنجیرەیەکی بێکۆتایی لە دەرکەوتندا نیشان دەدات.",
+     "e": [
+      [
+       "w",
+       "one incorporeal, unknown, and incomprehensible God who manifests his will in an unending series of theophanies"
+      ]
+     ]
+    },
+    {
+     "t": "باب موژدەی هاتنی کەسێکی دا و ناوی لێ نا «ئەوەی خوا ئاشکرای دەکات». بەهاییەکان دەڵێن ئەو کەسە بەهائوڵڵا بووە.",
+     "e": [
+      [
+       "er",
+       "the one whom God shall manifest"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژژمێرێکیان هەیە لە ١٩ مانگ و هەر مانگێک ١٩ ڕۆژە، لەگەڵ چوار ڕۆژی زیادە.",
+     "e": [
+      [
+       "er",
+       "divides the solar year into nineteen months with nineteen days each, and four additional days"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی پیرۆزیان «بەیان»ە کە باب لە زینداندا بە فارسی و عەرەبی نووسیویەتی.",
+     "e": [
+      [
+       "er",
+       "the holy book of this religion, written by the Bāb in Persian and Arabic during his imprisonment"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "B%C3%A1bism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/B%C3%A1bism"
+    },
+    "er": {
+     "title": "Bābīs — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/babis"
+    }
+   }
+  },
+  {
+   "id": "azali",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": "babism",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "ئەزەلی",
+    "orig": "ازلی",
+    "en": "Azali Bábism",
+    "aka": [
+     "بابی ـ ئەزەلی"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٨٦٦ کە بەهائوڵڵا بە فەرمی بانگەوازی خۆی بە براکەی ڕاگەیاند، بابییەکان بوون بە دوو بەش و کەمینەیەک لەگەڵ سوبحی ئەزەل مایەوە.",
+    "e": [
+     [
+      "er",
+      "sent by Bahāʾ Allāh to his half brother on March 10, 1866"
+     ],
+     [
+      "er",
+      "a minority followed Ṣubḥ-i Azal"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میرزا یەحیای نووری (١٨٣١ ـ ١٩١٢)، ناسراو بە «سوبحی ئەزەل» (بەیانیی هەمیشەیی)، زڕبرای بەهائوڵڵا.",
+    "e": [
+     [
+      "w",
+      "Subh-i-Azal (1831–1912), born Mīrzā Yaḥyā Nūrī"
+     ],
+     [
+      "er",
+      "called Ṣubḥ-i Azal (Morning of Eternity), the half brother"
+     ]
+    ]
+   },
+   "place": {
+    "t": "عوسمانییەکان ساڵی ١٨٦٨ بۆ قوبرس دووریان خستنەوە. ئەوانەی ماون زۆربەیان لە ئێرانن.",
+    "e": [
+     [
+      "w",
+      "In 1868 the Ottoman government further exiled Subh-i-Azal and his followers to Cyprus"
+     ],
+     [
+      "w",
+      "almost entirely in Iran"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئینسایکلۆپیدیای ئایین بە نزیکەی هەزار یان دوو هەزار کەسیان دەخەمڵێنێت.",
+    "e": [
+     [
+      "er",
+      "not more than one or two thousand Bābī-Azalīs residing in Iran"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سوبحی ئەزەل ساڵی ١٩١٢ لە فەماگوستای قوبرس کۆچی دوایی کرد. ئێستا نە ڕابەرێکی ناسراویان هەیە و نە ڕێکخراوێکی ناوەندی.",
+     "e": [
+      [
+       "w",
+       "no acknowledged leader or central organization"
+      ],
+      [
+       "er",
+       "Ṣubḥ-i Azal died on the island, and he was buried in Famagusta"
+      ],
+      [
+       "er",
+       "On April 20, 1912, Ṣubḥ-i Azal died"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سوبحی ئەزەل بە جێگری باب دەزانن و قبووڵ ناکەن کە بەهائوڵڵا چاوەڕوانکراوەکە بێت.",
+     "e": [
+      [
+       "er",
+       "follows Ṣubḥ-i Azal as a successor of the Bāb"
+      ],
+      [
+       "w",
+       "openly rejected Baháʼu'lláh's messianic claim"
+      ]
+     ]
+    },
+    {
+     "t": "هەر بە نووسینەکانی باب و سوبحی ئەزەلەوە پابەندن.",
+     "e": [
+      [
+       "er",
+       "preserving the writings of the Bāb and Ṣubḥ-i Azal"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Subh-i-Azal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Azalism"
+    },
+    "er": {
+     "title": "Bābīs — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/babis"
+    }
+   }
+  },
+  {
+   "id": "bahai",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "بەهایی",
+    "orig": "بهائی",
+    "en": "Baháʼí Faith",
+    "aka": [
+     "ئایینی بەهایی",
+     "بەهائییەت"
+    ]
+   },
+   "begin": {
+    "t": "بەهائوڵڵا لە مانگی ٤ـی ١٨٦٣دا لە باخێکی دەرەوەی بەغدا بە نزیکەکانی گوت کە خۆی ئەو کەسەیە باب موژدەی هاتنی دابوو.",
+    "e": [
+     [
+      "er",
+      "declared himself to be this promised figure on April 8, 1863"
+     ],
+     [
+      "em",
+      "to a small group of close relatives and disciples as the messianic figure promised in Babism"
+     ],
+     [
+      "er",
+      "in a garden called Bāgh-i Riẓvān"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میرزا حوسێن عەلیی نووری (١٨١٧ ـ ١٨٩٢)، ناسراو بە «بەهائوڵڵا» واتە شکۆی خوا.",
+    "e": [
+     [
+      "em",
+      "Mirza Hosayn Ali Nuri (1817–1892), known as Baha"
+     ],
+     [
+      "em",
+      "(the Glory of God)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە زۆربەی وڵاتانی جیهان هەن. گۆڕی بەهائوڵڵا لە بەهجی و مەزاری باب لە شاخی کەرمێل ناوەندی زیارەتیانن.",
+    "e": [
+     [
+      "w",
+      "spread throughout most of the world's countries and territories"
+     ],
+     [
+      "er",
+      "corpse was buried in his shrine on Mount Carmel, thus making this shrine"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بە ٧ تا ٨ ملیۆن کەس دەخەمڵێنرێن. ئینسایکلۆپیدیای ئایین بۆ سەرەتای سەدەی بیست و یەکەم نزیکەی ٦ ملیۆنی نووسیوە.",
+    "e": [
+     [
+      "w",
+      "The religion has 7–8 million adherents"
+     ],
+     [
+      "er",
+      "the Bahāʾīs number close to six million in more than two hundred countries"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە بابییەتەوە سەری هەڵدا کە خۆی لەناو شیعەدا دەستی پێ کردبوو. خۆیان دەڵێن ئایینێکی جیهانیی سەربەخۆن. زۆربەی پسپۆڕانیش هەمان شت دەڵێن و پەیوەندییەکەی لەگەڵ شیعە بە پەیوەندیی مەسیحییەت لەگەڵ یەهوودییەت دەچوێنن.",
+    "e": [
+     [
+      "em",
+      "grew out of the millenarian (messianic) Babi movement"
+     ],
+     [
+      "w",
+      "Baháʼís describe their faith as an independent world religion"
+     ],
+     [
+      "w",
+      "Most religious specialists now see it as an independent religion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەهائوڵڵا لە مانگی ٤ـی ١٨٥٤دا بەغدای جێ هێشت و دوو ساڵ وەک دەروێشێک لە دەوروبەری سلێمانی ژیا.",
+     "e": [
+      [
+       "er",
+       "to live as a dervish in Kurdistan near Sulaymānīyah for two years"
+      ],
+      [
+       "er",
+       "As a result he left Baghdad on April 10, 1854"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر عوسمانییەکان بۆ ئەستەمبووڵ و ئەدرنە و لە کۆتاییدا بۆ عەککا دووریان خستەوە. دوای مردنی، عەبدولبەهای کوڕی و پاشان شەوقی ئەفەندی ڕابەر بوون.",
+     "e": [
+      [
+       "em",
+       "He was exiled to Istanbul (1863), to Edirne (1864–1868), and finally to Acre"
+      ],
+      [
+       "em",
+       "was succeeded by his eldest son"
+      ],
+      [
+       "em",
+       "From 1921 to 1957, the Bahaʾi faith was led by Shoghi Effendi"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٦٣ەوە ئەنجومەنێکی هەڵبژێردراو بە ناوی «بەیتولعەدلی گشتی» سەرپەرشتییان دەکات.",
+     "e": [
+      [
+       "em",
+       "periodically elected a central body, the Universal House of Justice"
+      ],
+      [
+       "em",
+       "Thereafter, from 1963, the worldwide"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئێران لە سەرەتاوە چەوسێنراونەتەوە. لەنێوان ساڵانی ١٩٧٨ و ١٩٩٨دا زیاتر لە ٢٠٠ بەهایی لەوێ لە سێدارە دران.",
+     "e": [
+      [
+       "w",
+       "more than 200 Baháʼís were executed between 1978 and 1998"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوا بەردەوام پێغەمبەر دەنێرێت: ئیبراهیم، کریشنا، زەردەشت، مووسا، بوودا، عیسا و محەمەد ﷺ. بەهائوڵڵا بە دوایەمینیان دەزانن تا ئێستا.",
+     "e": [
+      [
+       "of",
+       "These Manifestations have included Abraham, Krishna, Zoroaster, Moses, Buddha, Jesus, and Muḥammad"
+      ],
+      [
+       "of",
+       "the latest of these Messengers"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن سەرچاوەی هەموو ئایینەکان یەکە و مرۆڤایەتی یەک خێزانە.",
+     "e": [
+      [
+       "of",
+       "the religions of the world come from the same Source"
+      ],
+      [
+       "em",
+       "preached the unity of religions, progressive revelation, and the unity of humankind"
+      ]
+     ]
+    },
+    {
+     "t": "ژن و پیاو بە یەکسان دەزانن و فێرکردنی کچ و کوڕ بە پێویست دادەنێن. قەشە و مەلایان نییە.",
+     "e": [
+      [
+       "em",
+       "in his religion women are as men"
+      ],
+      [
+       "em",
+       "His own religion lacked a formal clergy"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژانە نوێژێکی دیاریکراو دەکەن و لە مانگێکی ١٩ ڕۆژەدا بەڕۆژوو دەبن. لە نوێژدا ڕوو لە گۆڕی بەهائوڵڵا دەکەن.",
+     "e": [
+      [
+       "w",
+       "should individually recite an obligatory prayer each day"
+      ],
+      [
+       "er",
+       "made up of nineteen months with nineteen days each"
+      ],
+      [
+       "er",
+       "The month of fasting (ʿAla) in March and the qiblah"
+      ]
+     ]
+    },
+    {
+     "t": "خواردنەوە و فرۆشتنی مەی و غەیبەتکردنیان قەدەغە کردووە.",
+     "e": [
+      [
+       "w",
+       "Drinking and selling alcohol are forbidden"
+      ],
+      [
+       "w",
+       "gossiping are prohibited and denounced"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "پیرۆزترین کتێبیان «الكتاب الأقدس»ە کە بەهائوڵڵا ساڵی ١٨٧٣ تەواوی کرد. «کتێبی ئیقان»یش یەکێکە لە کتێبە ناسراوەکانی.",
+     "e": [
+      [
+       "er",
+       "finished the most holy text of the Bahāʾīs, the Kitāb-i Aqdas, in 1873"
+      ],
+      [
+       "er",
+       "the Book of Certitude (1862; Kitāb-i Īqān )"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر وڵاتی ئیسلامی بە ئایینی سەربەخۆیان نازانن و بە هەڵگەڕانەوە لە ئیسلامی دادەنێن.",
+    "e": [
+     [
+      "w",
+      "whose leaders do not recognize the Baháʼí Faith as an independent religion, but rather as apostasy from Islam"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Bah%C3%A1%CA%BC%C3%AD Faith — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BC%C3%AD_Faith"
+    },
+    "er": {
+     "title": "Bahāʾīs — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/bahais"
+    },
+    "em": {
+     "title": "Baháʼí Faith — Encyclopedia of the Modern Middle East",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahai-faith"
+    },
+    "of": {
+     "title": "The Bahá’í Faith — bahai.org",
+     "url": "https://www.bahai.org/"
+    }
+   }
+  },
+  {
+   "id": "yarsanism",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "یارسان",
+    "orig": "یارسان",
+    "en": "Yarsanism (Ahl-e Haqq, Kakai)",
+    "aka": [
+     "کاکەیی",
+     "ئەهلی حەق",
+     "یاری"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی چواردەیەم یان پازدەیەمی زایینیدا لە ناوچەی هەورامان دەرکەوت.",
+    "e": [
+     [
+      "em",
+      "The sect dates from the fourteenth or fifteenth century"
+     ],
+     [
+      "ki",
+      "had come from Hamadan and settled in the Hawraman district"
+     ],
+     [
+      "w",
+      "founded by Sultan Sahak in the late 14th century in western Iran"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سوڵتان سەهاک (سوڵتان ئیسحاق). ئەفسانەکانیان دەڵێن کوڕی سەید عیسایە، کە بنەماڵەی شێخانی بەرزنجەش ڕەچەڵەکی خۆیان دەبەنەوە سەری.",
+    "e": [
+     [
+      "ki",
+      "Ahl-i Haqq myths make him the son of a certain Sayyid"
+     ],
+     [
+      "ki",
+      "the most influential family of (Sunni) shaykhs and scholars of southern Kurdistan, traces its pedigree to the same Sayyid"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە کرماشان و لوڕستان و ئیلامن. لە باشووری کوردستان و عێراقیش لە کەرکووک، کەلار، خانەقین، هەولێر، سلێمانی، هەڵەبجە و مووسڵن.",
+    "e": [
+     [
+      "w",
+      "The majority of Yarsan followers live in Kermanshah Province"
+     ],
+     [
+      "w",
+      "mainly live in Mosul, Kirkuk, Kalar, Khanaqin, Erbil, Sulaymaniyah, and Halabja"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئاماری ورد نییە، چونکە زۆر کەس ئایینەکەی دەشارێتەوە. لە ئێران بە نیو ملیۆن هەتا یەک ملیۆن دەخەمڵێنرێن. لە عێراق گرووپی مافی کەمینەکان ژمارەیانی بە ١١٠ هەزار تا ٢٥٠ هەزار داناوە.",
+    "e": [
+     [
+      "w",
+      "many Yarsanis hide their religious identity"
+     ],
+     [
+      "w",
+      "estimated to be over half a million to one million in Iran"
+     ],
+     [
+      "sh",
+      "Iraq’s Kakai population between 110,000 and 250,000"
+     ]
+    ]
+   },
+   "split": {
+    "t": "زۆر سەرچاوەی کۆن بە فیرقەیەکی شیعەیان داناون، بەڵام داب و باوەڕی خۆیان هەیە و خۆیان بە ئایینێکی سەربەخۆ دادەنێن. لە عێراق ئایینەکەیان هێشتا بە فەرمی نەناسراوە.",
+    "e": [
+     [
+      "em",
+      "heterodox sect of Shiʿite Islam"
+     ],
+     [
+      "em",
+      "nor share Islamic theology and sacred space"
+     ],
+     [
+      "f",
+      "Kakaism emerged as an independent religion at the hands of the founder"
+     ],
+     [
+      "sh",
+      "the Kakai faith remains unrecognized as an independent religion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئێران بە یارسان و ئەهلی حەق و لە باشووری کوردستان و عێراق بە کاکەیی ناسراون. ناوی کاکەیی لە وشەی کوردیی «کاکە» (برای گەورە) هاتووە.",
+     "e": [
+      [
+       "em",
+       "themselves Yaresan (in Iran) or Kaka"
+      ],
+      [
+       "sh",
+       "meaning “elder brother” or “protector,”"
+      ]
+     ]
+    },
+    {
+     "t": "ئەرکی ئایینی بە دەستی یازدە بنەماڵەی سەیدە کە «خاندان»یان پێ دەگوترێت و هەر یەکەیان پیرێکی هەیە.",
+     "e": [
+      [
+       "em",
+       "Seyyeds are eleven holy families (khandan)"
+      ],
+      [
+       "em",
+       "headed by a certain seyyed referred to as pir"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ٢٠١٤دا کە داعش هات، نزیکەی ١٩ هەزار کاکەیی ئاوارە بوون.",
+     "e": [
+      [
+       "sh",
+       "about 2,100 Kakai families—nearly 19,000 people—were displaced"
+      ],
+      [
+       "sh",
+       "When ISIS seized northern Iraq in 2014"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە دۆنادۆن هەیە، واتە گیانی مرۆڤ لە جەستەیەکەوە دەچێتە جەستەیەکی تر.",
+     "e": [
+      [
+       "em",
+       "Two cardinal dogmas are belief in transmigration of souls and belief in manifestations of the divine essence in human form"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە زاتی خوا حەوت جار لە شێوەی مرۆڤدا دەرکەوتووە و هەر جارێک حەوت فریشتەی لەگەڵ بووە. عەلی دووەم دەرکەوتنە و سوڵتان سەهاک چوارەم و گرنگترینە.",
+     "e": [
+      [
+       "em",
+       "There have been seven manifestations and in each the divine essence was accompanied by seven angels"
+      ],
+      [
+       "em",
+       "his position is overshadowed by the fourth, Sultan Sohak"
+      ]
+     ]
+    },
+    {
+     "t": "پێنج نوێژەکەی ڕۆژانە و ڕۆژووی ڕەمەزانیان نییە.",
+     "e": [
+      [
+       "em",
+       "neither observe Muslim rites, such as daily prayers and fasting during the month of Ramadan"
+      ]
+     ]
+    },
+    {
+     "t": "لە «جەم»دا کۆ دەبنەوە، کەلام دەخوێنن، تەموور لێ دەدەن، نیاز پێشکەش دەکەن و خوانی قوربانی دەخۆن.",
+     "e": [
+      [
+       "em",
+       "centered on the jam (assembly), when they chant their kalam, play the sacred lute (tanbur)"
+      ],
+      [
+       "em",
+       "share a sacrificial meal (qorbani)"
+      ]
+     ]
+    },
+    {
+     "t": "چوار بنەمای ڕەوشتیان هەیە: پاکی، ڕاستی، لەخۆبوردوویی و لێبوردوویی.",
+     "e": [
+      [
+       "sh",
+       "four moral pillars: purity, honesty, selflessness, and forgiveness"
+      ]
+     ]
+    },
+    {
+     "t": "بانگەواز ناکەن و کەسێک لە دەرەوەی یارسانەکان نابێتە یارسان.",
+     "e": [
+      [
+       "f",
+       "A person born in a non-Yarsani family cannot be a Kakaist since it’s a non-missionary religion"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی پیرۆزیان «کەلامی سەرئەنجام»ە و زۆربەی دەقە ئایینییەکانیان بە گۆرانی (زاراوەیەکی کوردی) نووسراون.",
+     "e": [
+      [
+       "w",
+       "Their central religious book is called the Kalâm-e Saranjâm"
+      ],
+      [
+       "w",
+       "distinct religious literature primarily written in the Gorani language"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوی «عەلی ئیلاهی» (ئەوانەی عەلی بە خوا دەزانن) لەلایەن خەڵکی ترەوە لێیان نراوە و خۆیان ڕەتی دەکەنەوە.",
+    "e": [
+     [
+      "w",
+      "refer to them disparagingly as \"Ali Allahi\" or \"worshipers of Ali\", labels which Yarsanis deny"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Yarsanism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yarsanism"
+    },
+    "em": {
+     "title": "Ahl-e Haqq (Ziba Mir-Hosseini) — Encyclopedia of the Modern Middle East",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/ahl-e-haqq"
+    },
+    "sh": {
+     "title": "The untold story of Iraq’s Kakai faith — Shafaq News, 2025",
+     "url": "https://shafaq.com/en/Report/Kept-in-Silence-Kept-Alive-The-untold-story-of-Iraq-s-Kakai-faith"
+    },
+    "f": {
+     "title": "Kakaism in Iraq — Fanack, 2022",
+     "url": "https://fanack.com/iraq/population-of-iraq/kakaism-in-iraq-long-history-and-ongoing-persecution/"
+    },
+    "ki": {
+     "title": "Martin van Bruinessen, The Kurds and Islam (PDF)",
+     "url": "https://dspace.library.uu.nl/bitstream/handle/1874/20693/bruinessen_98_kurdsandislam.pdf?sequence=1"
+    }
+   }
+  },
+  {
+   "id": "sarliyya",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": "yarsanism",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "سارڵی",
+    "orig": "صارلية",
+    "en": "Sarliyya",
+    "aka": [
+     "سارلوو",
+     "کاکەییە ئیبراهیمییەکان"
+    ]
+   },
+   "begin": {
+    "t": "ڕێکەوتی پەیدابوونیان دیار نییە و لەبارەی ناوەکەیانەوە چەند بۆچوونێک هەیە.",
+    "e": [
+     [
+      "w",
+      "There were different theories about the origin of their name"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە شەش گوندی کەناری زێی گەورە و دەوروبەری مووسڵ ژیاون. گوندی وەردەک ناوەندی سەرەکییان بووە.",
+    "e": [
+     [
+      "w",
+      "lived in six villages in northern Iraq along the banks of the Great Zab and around Mosul"
+     ],
+     [
+      "w",
+      "historical principal settlements of the Sarliyya was the village of Wardak"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵەیەکی کوردن و بە کاکەیی دادەنرێن: ئەوانەی دەوروبەری کەرکووک بە کاکەیی و ئەوانەی دەوروبەری مووسڵ بە سارڵی ناسراون.",
+     "e": [
+      [
+       "w",
+       "those around Kirkuk known as Kaka'iyya and those around Mosul known as Sarliyya"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شوێنکەوتەی ئایینی یارسانن. لە مێژوودا باوەڕەکانیان زۆر بە نهێنی هێشتووەتەوە.",
+     "e": [
+      [
+       "w",
+       "refers to a Kurdish heterodox religious community which followed Yarsanism"
+      ],
+      [
+       "w",
+       "historically very secretive about their religious beliefs"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوی «سارڵی» خەڵکی دەرەوە بەکاری دەهێنن. توێژەری بەریتانی ئیدمۆندز دەڵێت ئەوانە کاکەیی ئیبراهیمین و گومانی هەیە خۆیان ئەم ناوە قبووڵ بکەن.",
+    "e": [
+     [
+      "lz",
+      "expresses doubts as to whether they themselves would accept the name"
+     ],
+     [
+      "w",
+      "the term Sarli was used by outsiders"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Sarliyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sarliyya"
+    },
+    "lz": {
+     "title": "Michiel Leezenberg, The End of Heterodoxy? The Shabak in Post-Saddam Iraq (PDF)",
+     "url": "https://pure.uva.nl/ws/files/2406748/157082_Leezenberg_The_End_of_Heterodoxy.pdf"
+    }
+   }
+  },
+  {
+   "id": "yazidism",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "ئێزیدی",
+    "orig": "Êzîdî",
+    "en": "Yazidism",
+    "aka": [
+     "ئێزدی",
+     "ئێزدیاتی",
+     "شەرفەدین"
+    ]
+   },
+   "begin": {
+    "t": "ڕیشەی لە باوەڕی کوردەواریی بەر لە ئیسلامدایە و لە سەدەی دوازدەیەم و سێزدەیەمی زایینیدا، لەسەر فێرکارییەکانی شێخ ئادی، شێوەی ئەمڕۆی وەرگرت.",
+    "e": [
+     [
+      "w",
+      "a pre-Islamic Kurdish religious substratum and the teachings of Sheikh Adi ibn Musafir"
+     ],
+     [
+      "w",
+      "The Yazidi religion was revised and reestablished between the 12th and 13th centuries"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری وەک ئایینەکانی تری نییە. شێخ ئادی کوڕی موسافیر (نزیکەی ١٠٧٥ ـ ١١٦٢) کەسایەتیی هەرە پیرۆزیانە و بە نوێکەرەوەی ئایینەکە دادەنرێت.",
+    "e": [
+     [
+      "od",
+      "Adi b. Musafir (c.1075–1162"
+     ],
+     [
+      "w",
+      "the central saint in the Yazidi religion, considered as the reformer, renewer or founder of Yazidism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە شنگال و شێخان و دهۆکن. لە سووریا، ئەرمینیا، گورجستان، ڕووسیا و بەتایبەتی لە ئەڵمانیا دەژین. پەرستگای لالش ناوەندی ئایینەکەیە.",
+    "e": [
+     [
+      "wp",
+      "primarily in the governorates of Nineveh and Duhok"
+     ],
+     [
+      "od",
+      "the religion survived in the Sheikhan district N. of Mosul (Iraq), and in the Jebel Sinjar mountains"
+     ],
+     [
+      "wp",
+      "Germany 230,000 (2022 estimate)"
+     ],
+     [
+      "w",
+      "His tomb at Lalish, Iraq is the holiest site in Yazidism"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی گشتییان بە ٧٠٠ هەزار تا یەک ملیۆن و نیو دەخەمڵێنرێت. سەرچاوەی کۆنتر ٢٠٠ هەزاری نووسیوە.",
+    "e": [
+     [
+      "wp",
+      "est. 700,000–1,500,000"
+     ],
+     [
+      "od",
+      "The total number of Yezīdīs is around 200,000"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئێزیدییەکان خۆیان بە ئایینێکی سەربەخۆ دەزانن، نەک فیرقەیەکی ئیسلام. زۆربەی توێژەرانیش هەمان شت دەڵێن. نەتەوە یەکگرتووەکان بە «کۆمەڵگەیەکی ئایینیی جیاواز» ناویان دەبات.",
+    "e": [
+     [
+      "w",
+      "Scholars generally regard it as an independent religious tradition"
+     ],
+     [
+      "w",
+      "Yazidis themselves reject any claim of an Islamic background"
+     ],
+     [
+      "un",
+      "distinct religious community whose beliefs and practice span thousands of years"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "توێژەران لەسەر شێخ ئادی یەکدەنگ نین. زۆربەی توێژەرە ڕۆژاواییەکان دەڵێن سۆفییەکی سوننە بووە، بەڵام ئێزیدییەکان ئەوە بە هیچ جۆرێک قبووڵ ناکەن.",
+     "e": [
+      [
+       "w",
+       "Western scholarship traditionally describe him as a Sufi mystic of Islamic background"
+      ],
+      [
+       "ki",
+       "he was an orthodox Sunni Muslim"
+      ],
+      [
+       "ki",
+       "Modern Yezidis find it extremely disconcerting to hear orientalists proclaim that shaykh"
+      ]
+     ]
+    },
+    {
+     "t": "لە مێژوودا زۆر جار کۆمەڵکوژ کراون. لە ٣ـی ٨ـی ٢٠١٤دا داعش هێرشی کردە سەر شنگال. هەزاران کەس کوژران و هەزاران ژن و کچ کرانە کۆیلە. نەتەوە یەکگرتووەکان ساڵی ٢٠١٦ بە جینۆسایدی ناساند.",
+     "e": [
+      [
+       "un",
+       "ISIS has committed the crime of genocide"
+      ],
+      [
+       "wp",
+       "over 5,000 Yazidis killed and thousands of Yazidi women and girls forced into sexual slavery"
+      ],
+      [
+       "un",
+       "In the early hours of 3 August 2014"
+      ],
+      [
+       "un",
+       "Restricted 15 June 2016"
+      ]
+     ]
+    },
+    {
+     "t": "کۆمەڵگەکەیان سێ چینە: شێخ، پیر و مورید. تەنیا لەناو خۆیاندا هاوسەرگیری دەکەن.",
+     "e": [
+      [
+       "w",
+       "Sheikhs (şêx), who fulfill spiritual and administrative functions"
+      ],
+      [
+       "w",
+       "and Murids (mirîd), the laypeople and followers"
+      ],
+      [
+       "wp",
+       "Yazidis only intermarry with other Yazidis"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە یەک خوا هەیە کە جیهانی دروست کردووە و سەرپەرشتییەکەی داوەتە حەوت فریشتە.",
+     "e": [
+      [
+       "w",
+       "belief in one God who created the world and entrusted its guardianship to seven self-emanated angels"
+      ]
+     ]
+    },
+    {
+     "t": "گەورەی فریشتەکان «تاوسی مەلەک»ە. لای ئێزیدییەکان سەرچاوەی خراپە نییە و لە خوا یاخی نەبووە، بەڵکوو لەبەر دڵسۆزییەکەی پلەی بەرزە.",
+     "e": [
+      [
+       "w",
+       "They consider him to be the leader of the archangels, not a fallen angel"
+      ],
+      [
+       "sv",
+       "he is exalted precisely because of his unwavering loyalty to God"
+      ]
+     ]
+    },
+    {
+     "t": "کاتی نوێژ ڕوو لە خۆر دەکەن. ئاگر، ئاو، هەوا و خاک لایان پیرۆزن.",
+     "e": [
+      [
+       "w",
+       "During prayer, Yazidis face towards the Sun"
+      ],
+      [
+       "w",
+       "fire, water, air, and the earth are sacred elements that are not to be polluted"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو ساڵێک زیارەتی لالش دەکەن. بە پێی پەتی دەچنە ناوی و بە ئاوی کانییە پیرۆزەکانی خۆیان پاک دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "the focal point of annual Yazidi pilgrimage"
+      ],
+      [
+       "sv",
+       "barefoot entry into the sacred precinct, purification"
+      ]
+     ]
+    },
+    {
+     "t": "دەبێت دایک و باوک هەردووکیان ئێزیدی بن و کەس لە دەرەوە نابێتە ئێزیدی.",
+     "e": [
+      [
+       "un",
+       "requires that a child have two Yazidi parents"
+      ],
+      [
+       "un",
+       "With conversion to Yazidism theologically impossible"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "یەک کتێبی پیرۆزی نووسراویان نییە. «قەوڵ»ەکان، واتە سروودە ئایینییەکان، جێگەی دەگرنەوە.",
+     "e": [
+      [
+       "w",
+       "Yazidism has no single written scripture"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک کەس بە تۆمەت ناوی «شەیتانپەرست»یان لێ ناون. ئێزیدییەکان ئەمە بە سووکایەتی دەزانن و ڕەتی دەکەنەوە، سەرچاوە زانستییەکان و نەتەوە یەکگرتووەکانیش دەڵێن بە تەواوی هەڵەیە. ئەم تۆمەتە بە درێژاییی مێژوو بووە بە بیانووی چەوساندنەوەیان.",
+    "e": [
+     [
+      "od",
+      "are not, however, devil-worshippers"
+     ],
+     [
+      "un",
+      "widely-held but wholly incorrect view of the Yazidi faith"
+     ],
+     [
+      "w",
+      "a misconception that has incited centuries of violent religious persecution"
+     ],
+     [
+      "w",
+      "not only deeply offensive to the Yazidis themselves, but quite simply wrong"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Yazidism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yazidism"
+    },
+    "wp": {
+     "title": "Yazidis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yazidis"
+    },
+    "od": {
+     "title": "Yezīdīs — Concise Oxford Dictionary of World Religions",
+     "url": "https://www.encyclopedia.com/religion/dictionaries-thesauruses-pictures-and-press-releases/yezidis"
+    },
+    "un": {
+     "title": "UN Commission of Inquiry, “They came to destroy”: ISIS Crimes Against the Yazidis, 2016 (PDF)",
+     "url": "https://www.savethechildren.nl/sites/nl/files/2023-11/a_hrc_32_crp.2_en.pdf"
+    },
+    "sv": {
+     "title": "Ç. C. Suvari, In pursuit of gnosis — Eurasian Journal of Anthropology, 2026 (PDF)",
+     "url": "https://dergipark.org.tr/en/download/article-file/5491017"
+    },
+    "ki": {
+     "title": "Martin van Bruinessen, The Kurds and Islam (PDF)",
+     "url": "https://dspace.library.uu.nl/bitstream/handle/1874/20693/bruinessen_98_kurdsandislam.pdf?sequence=1"
+    }
+   }
+  },
+  {
+   "id": "shabak",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "شەبەک",
+    "orig": "الشبك",
+    "en": "Shabak",
+    "aka": [
+     "شەبەکییەکان"
+    ]
+   },
+   "begin": {
+    "t": "ڕێکەوتی دەرکەوتنیان بە وردی دیار نییە. دابە ئایینییەکانیان لە دەوروبەری سەدەی شازدەیەمی زایینیدا دروست بوون و پەیوەندییان بە قزڵباشەکانەوە هەیە.",
+    "e": [
+     [
+      "w",
+      "It was unclear when the Shabaks emerged as a distinctive group"
+     ],
+     [
+      "wr",
+      "emerged around the 16th century"
+     ],
+     [
+      "ki",
+      "the Shabak have maintained their Kizilbash identity"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە دەیان گوندی دەشتی نەینەوا لە ڕۆژهەڵاتی مووسڵ دەژین. زۆربەیان بە شەبەکی دەدوێن کە نزیکە لە زاراوەی گۆرانی.",
+    "e": [
+     [
+      "w",
+      "an ethnic group that inhabit the Nineveh Plains in Iraq"
+     ],
+     [
+      "w",
+      "belonging to the Shabaki-Bajelani subgroup of the Gorani group"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سەرژمێریی عێراق لە ساڵی ١٩٦٠دا ١٥ هەزار شەبەکی لە ٣٥ گوند تۆمار کرد. ئێستا چالاکانی شەبەک باسی ١٠٠ هەزار تا ٥٠٠ هەزار کەس دەکەن، بەڵام ئەم ژمارەیە پشتڕاست نەکراوەتەوە.",
+    "e": [
+     [
+      "lz",
+      "lists 15,000 Shabak, and states they live in some 35 villages"
+     ],
+     [
+      "lz",
+      "range from 100,000 to 500,000 Shabak"
+     ],
+     [
+      "lz",
+      "the 1960 census, held not long after"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەبەک پێش هەموو شت ناوی گەلێکە. ئێستا زۆربەیان شیعەی دوازدە ئیمامین و کەمینەیەکیان سوننەن، هەندێکیشیان بوونەتە کاکەیی. بەپێی قسەی خەڵکی ناوچەکە، کتێبە پیرۆزە کۆنەکەیان لەم ساڵانەدا کەم بەکار دێت.",
+     "e": [
+      [
+       "w",
+       "They largely follow Shia Islam"
+      ],
+      [
+       "lz",
+       "the Shabak are ‘65% Shi’ites and 35% Sunnis’"
+      ],
+      [
+       "w",
+       "A significant number of Shabaks had become Kaka'i"
+      ],
+      [
+       "lz",
+       "the Shabak’s holy book, has fallen into disuse in recent years"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕە کۆنەکەیاندا خوا و محەمەد ﷺ و عەلی سێیەتییەکی پێکەوەبەستراو بوون و عەلی گەورەترین دەرکەوتن بوو.",
+     "e": [
+      [
+       "w",
+       "constituted a trinity, in which Ali appeared as the dominant manifestation of the divine"
+      ]
+     ]
+    },
+    {
+     "t": "مزگەوتیان نەبوو. شەوانی هەینی لە ماڵی پیر کۆ دەبوونەوە و لەلای ئەو دانیان بە گوناهەکانیاندا دەنا.",
+     "e": [
+      [
+       "wr",
+       "prayed on Friday nights at the house of the pir"
+      ],
+      [
+       "wr",
+       "confess their sins to the pir"
+      ]
+     ]
+    },
+    {
+     "t": "دە ڕۆژی یەکەمی موحەڕەم بەڕۆژوو دەبوون، نەک ڕەمەزان.",
+     "e": [
+      [
+       "wr",
+       "Shabaks fasted on the first ten days of Muharram"
+      ],
+      [
+       "wr",
+       "Islamic religious duties such as salah, Ramadan fasts, zakat, and hajj, are not present"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبە پیرۆزەکەیان «بویروق» بوو کە بە «کتاب المناقب»یش ناسراوە و بە زمانی تورکی بوو.",
+     "e": [
+      [
+       "w",
+       "known as Kitab al-Manaqib, also known as the Buyruk"
+      ],
+      [
+       "w",
+       "The religious language of the Shabak was Turkic"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "باوەڕە کۆنەکەیان زیاتر لە کتێبی نووسەرانی دەرەوەوە ناسراوە و توێژەر میشێل لیزنبەرگ دەڵێت زۆر پرسیار لەبارەیەوە بێ وەڵام ماونەتەوە.",
+    "e": [
+     [
+      "lz",
+      "many questions regarding Shabak doctrine remain unanswered"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Shabaks — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shabaks"
+    },
+    "wr": {
+     "title": "Shabakism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shabakism"
+    },
+    "lz": {
+     "title": "Michiel Leezenberg, The End of Heterodoxy? The Shabak in Post-Saddam Iraq (PDF)",
+     "url": "https://pure.uva.nl/ws/files/2406748/157082_Leezenberg_The_End_of_Heterodoxy.pdf"
+    },
+    "ki": {
+     "title": "Martin van Bruinessen, The Kurds and Islam (PDF)",
+     "url": "https://dspace.library.uu.nl/bitstream/handle/1874/20693/bruinessen_98_kurdsandislam.pdf?sequence=1"
+    }
+   }
+  },
+  {
+   "id": "ali-ilahism",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "ناو",
+   "status": "living",
+   "names": {
+    "ku": "عەلی ئیلاهی",
+    "orig": "علی‌اللهی",
+    "en": "Ali-Illahism (label)",
+    "aka": [
+     "عەلیوڵڵاهی"
+    ]
+   },
+   "begin": {
+    "t": "لە کتێبی فارسیی «دبستان مذاهب»دا، کە لە سەدەی حەڤدەیەمی زایینیدا نووسراوە، باسیان کراوە.",
+    "e": [
+     [
+      "w",
+      "a 17th-century Persian book about South Asian religions, presents the Ali-Illahis as a sect"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زیاتر ناوێکە خەڵکی دەرەوە لە چەند کۆمەڵەیەکی جیاوازیان ناوە، نەک ئایینێکی ڕێکخراو. بۆ یارسان، عەلەوییەکانی سووریا و تەنانەت ئێزیدییەکانیش بەکار هاتووە.",
+     "e": [
+      [
+       "w",
+       "a label also applied to the Yazidis, the Alawites, and other native minority groups"
+      ],
+      [
+       "w",
+       "there is no definite code which can be described as"
+      ]
+     ]
+    },
+    {
+     "t": "یارسانەکان ئەم ناوە بە سووکایەتی دەزانن و ڕەتی دەکەنەوە.",
+     "e": [
+      [
+       "y",
+       "refer to them disparagingly as \"Ali Allahi\" or \"worshipers of Ali\", labels which Yarsanis deny"
+      ],
+      [
+       "em",
+       "Popularly known as Alielahi (deifiers of Ali)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "واتای ناوەکە ئەوەیە عەلی دەرکەوتنێکی خوایە. ئەوانەی لە لوڕستان بەم ناوەوە باس کراون، باوەڕیان وایە خوا چەند جارێک لە شێوەی مرۆڤدا دەرکەوتووە.",
+     "e": [
+      [
+       "w",
+       "the belief that there have been successive incarnations of God throughout history"
+      ],
+      [
+       "w",
+       "practiced in parts of the Luristan region of Iran"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ali-Illahism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ali-Illahism"
+    },
+    "y": {
+     "title": "Yarsanism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yarsanism"
+    },
+    "em": {
+     "title": "Ahl-e Haqq (Ziba Mir-Hosseini) — Encyclopedia of the Modern Middle East",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/ahl-e-haqq"
+    }
+   }
+  },
+  {
+   "id": "ishikism",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئیشیکیزم (چینارچییەتی)",
+    "orig": "Işıkçılık",
+    "en": "Ishikism (Chinarism)",
+    "aka": [
+     "چینارییەت",
+     "ئایینی ڕووناکی"
+    ]
+   },
+   "begin": {
+    "t": "دوای ساڵی ٢٠٠٤ لەناو عەلەوییەکانی تورکیادا پەیدا بوو، کاتێک کتێبێکی نووسەر ئەردۆغان چینار بڵاو بووەوە.",
+    "e": [
+     [
+      "w",
+      "with the publication of his book Aleviliğin Gizli Tarihi (The Secret History of Alevism) in 2004"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەردۆغان چینار، نووسەرێکی تورک، سەرچاوەی بیرەکانیانە.",
+    "e": [
+     [
+      "w",
+      "were inspired by Turkish writer Erdoğan Çınar"
+     ]
+    ]
+   },
+   "split": {
+    "t": "عەلەوییە ئاساییەکان ناوی خۆیان بە شوێنکەوتەی عەلی لێک دەدەنەوە، بەڵام ئەمان دەڵێن ناوەکە لە لوڤییە کۆنەکانی ئەنادۆڵەوە هاتووە و واتای «خەڵکی ڕووناکی» دەدات.",
+    "e": [
+     [
+      "w",
+      "mainstream Alevis believe the term Alevi means \"follower of Ali\""
+     ],
+     [
+      "w",
+      "is derived from the old Anatolian Luvians"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی نوێی بچووکە لەناو عەلەوییەکاندا.",
+     "e": [
+      [
+       "w",
+       "a new syncretic religious movement among Alevis"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن عەلەوییەتی کۆنترین ئایینی جیهانە، بە درێژاییی مێژوو شێوەی گۆڕیوە و سەرچاوەی هەموو ئایینەکانی ترە.",
+     "e": [
+      [
+       "w",
+       "They claim that Alevism is the oldest religion in the world, that has changed shapes throughout time"
+      ]
+     ]
+    },
+    {
+     "t": "خەتەنەکردن بە نەریتێکی بیانی دەزانن و زۆربەیان کوڕەکانیان خەتەنە ناکەن.",
+     "e": [
+      [
+       "w",
+       "they view circumcision as a foreign practice that does not belong to Alevism"
+      ],
+      [
+       "w",
+       "most Ishikīs today no longer circumcise their newborn boys"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر عەلەوی ئەم بۆچوونانە ڕەت دەکەنەوە. مێژوونووسی عەلەوی حەمزە ئاکسوت بە مێژووی ناڕاستەقینەی دانان و ساڵی ٢٠١٠ لەگەڵ دوو نووسەری تر کتێبێکی دژی چینار بڵاو کردەوە.",
+    "e": [
+     [
+      "ec",
+      "Hamza Aksüt, an Alevi historian, criticized his ideas as pseudohistory"
+     ],
+     [
+      "ec",
+      "In 2010, Hamza Aksüt, Hasan Harmancı, and Ünsal Öztürk published the book"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ishikism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chinarism"
+    },
+    "ec": {
+     "title": "Erdoğan Çınar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Erdo%C4%9Fan_%C3%87%C4%B1nar"
+    }
+   }
+  },
+  {
+   "id": "subud",
+   "religion": "islam",
+   "group": "islam-independent",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "سوبوود",
+    "orig": "Subud",
+    "en": "Subud",
+    "aka": [
+     "سوسیلا بودی دارما"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٩٢٠ی زایینیدا لە ئیندۆنیسیا دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "originated in Indonesia in the 1920s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەد سوبوە (١٩٠١ ـ ١٩٨٧)، موسڵمانێکی ئیندۆنیزی بوو. دەیگێڕایەوە کە یەکەم جار لەشی بێ ویستی خۆی کەوتە جووڵە و جووڵەکانی لە نوێژ دەچوون.",
+    "e": [
+     [
+      "w",
+      "founded by Muhammad Subuh Sumohadiwidjojo (1901–1987)"
+     ],
+     [
+      "w",
+      "movements resembling his Muslim prayer routine"
+     ],
+     [
+      "w",
+      "not initiated by his own will"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٣دا نزیکەی ١٠ هەزار ئەندامی لە نزیکەی ٨٣ وڵات هەبوو.",
+    "e": [
+     [
+      "w",
+      "groups in about 83 countries and an estimated worldwide membership of 10,000"
+     ],
+     [
+      "w",
+      "As of 2023, Subud has groups in about 83 countries"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە سێ وشەی جاوایی «سوسیلا، بودی، دارما»وە هاتووە، واتە ژیانی ڕاست، هێزی باڵا و پەیوەندی لەگەڵ ئەو هێزەدا.",
+     "e": [
+      [
+       "w",
+       "an acronym derived from three Javanese words: Susila Budhi Dharma"
+      ],
+      [
+       "of",
+       "susila (right living), budhi (a higher power), and dharma (our connection to a higher power)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ناوەڕۆکی ڕێگەکەیان ڕاهێنانێکی گیانییە کە «لاتیهان»ی پێ دەگوترێت. دەڵێن هەرکەس بە شێوەی خۆی تێیدا هەست بە پەیوەندی لەگەڵ هێزی خوا دەکات.",
+     "e": [
+      [
+       "w",
+       "a spiritual exercise known as the latihan kejiwaan"
+      ],
+      [
+       "of",
+       "they feel connected with the power of God"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان بە ئایین نازانن و ئەندامەکان دەتوانن لەسەر ئایینی خۆیان بمێننەوە.",
+     "e": [
+      [
+       "of",
+       "It is not a religion and requires no study or teacher"
+      ],
+      [
+       "w",
+       "members could be guided toward a religion suited to them"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Subud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Subud"
+    },
+    "of": {
+     "title": "Subud — subud.com",
+     "url": "https://www.subud.com/"
+    }
+   }
+  }
+ ]
+}

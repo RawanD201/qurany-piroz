@@ -1,0 +1,2812 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "judaism",
+   "religion": "judaism",
+   "group": "judaism",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەت",
+    "orig": "יהדות",
+    "en": "Judaism",
+    "aka": [
+     "ئایینی جوولەکە"
+    ]
+   },
+   "begin": {
+    "t": "یەهوودییەت یەکێک لە کۆنترین ئایینە یەکخواپەرستەکانە. جوولەکەی ئاییندار باوەڕیان وایە خوا لەسەر دەستی مووسا لە کێوی سینا پەیمانی لەگەڵ گەلەکەیان بەست.",
+    "e": [
+     [
+      "wj",
+      "The religion is considered one of the earliest monotheistic religions"
+     ],
+     [
+      "wj",
+      "God revealed his laws and commandments to Moses on Mount Sinai"
+     ],
+     [
+      "wj",
+      "the Mosaic covenant, which they believe was established between God and the Jewish people"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەی جوولەکەکانی جیهان لە ئیسرائیل و ویلایەتە یەکگرتووەکانی ئەمریکا دەژین.",
+    "e": [
+     [
+      "wpop",
+      "Israel and the United States host the largest Jewish populations"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان بەپێی پێوەرەکان دەگۆڕێت: خەمڵاندنێک بۆ ساڵی ٢٠٢٥ دەڵێت ١٤ ملیۆن و ٨٠٠ هەزار کەسن و یەکێکی تر بۆ ساڵی ٢٠٢٦ دەڵێت ١٦ ملیۆن و ٥٠٠ هەزار.",
+    "e": [
+     [
+      "wj",
+      "In 2025, the world Jewish population was estimated at 14.8 million"
+     ],
+     [
+      "wpop",
+      "As of 2026,"
+     ],
+     [
+      "wpop",
+      "was estimated at 16.5 million, which is 0.2%"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەی «یەهوودییەت» یەکەم جار لە نووسراوی جوولەکە یۆنانیزمانەکاندا بەرچاو دەکەوێت. لە سەرچاوە کۆنەکاندا ناوی باوی هەموو فێرکارییەکەیان «تەورات» بوو کە واتای فێرکردنە.",
+     "e": [
+      [
+       "ej",
+       "The term Judaism is first found among the Greek-speaking Jews"
+      ],
+      [
+       "ej",
+       "for the whole body of Jewish teaching is *Torah, \"doctrine,\" \"teaching.\""
+      ]
+     ]
+    },
+    {
+     "t": "ئەمڕۆ گەورەترین ڕەوتەکانی ئۆرتۆدۆکس و پارێزگار (کۆنسێرڤەتیڤ) و چاکسازی (ڕیفۆرم)ن. جیاوازییەکەیان لەسەر شەریعەتی جوولەکە (هەلاخا) و دەسەڵاتی ڕابییەکان و گرنگیی دەوڵەتی ئیسرائیلە.",
+     "e": [
+      [
+       "wj",
+       "Today, the largest Jewish religious movements are Orthodox Judaism"
+      ],
+      [
+       "wj",
+       "approaches to Halakha (Jewish law), rabbinic authority, and Rabbinic literature"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی ڕەوتە ئایینییەکانی ئەمڕۆی جوولەکە لە یەهوودییەتی ڕەببانییەوە هاتوون.",
+     "e": [
+      [
+       "wj",
+       "most of which emerged from Rabbinic Judaism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەک خوا دەپەرستن. مووسای کوڕی مەیموون، زانای گەورەی جوولەکە لە سەدەی دوازدەیەمدا، دەڵێت یەکەم بنەماکان ئەوەن کە خوا هەیە، تاکە، جەستەی نییە و هەر ئەو دەپەرسترێت.",
+     "e": [
+      [
+       "ej",
+       "(1) Belief in the existence of God"
+      ],
+      [
+       "ej",
+       "(2) Belief in God's unity"
+      ],
+      [
+       "ej",
+       "(3) Belief that God is incorporeal"
+      ],
+      [
+       "ej",
+       "(5) Belief that God alone is to be worshiped"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕ بە پێغەمبەرایەتی، بە پلەی بەرزی مووسا، بە پاداشت و سزا، بە هاتنی مەسیح (ماشیاح) و بە زیندووبوونەوەی مردووان لە سێزدە بنەماکەی کوڕی مەیمووندان.",
+     "e": [
+      [
+       "ej",
+       "(7) Belief that Moses is the greatest of the prophets"
+      ],
+      [
+       "ej",
+       "(12) Belief in the coming of the *Messiah"
+      ],
+      [
+       "ej",
+       "(13) Belief in the *resurrection of the dead"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو زانایان لەسەر دانانی «بنەما» کۆک نین. هەندێکیان گوتوویانە هەموو تەورات بنەمایە و نابێت بەشێکی لەوانی تر گرنگتر دابنرێت.",
+     "e": [
+      [
+       "ej",
+       "the whole Torah is a principle from the mouth of the Almighty"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی گێڕانەوەیەکی تەلموود، خوا ٦١٣ فەرمانی بە مووسا داوە.",
+     "e": [
+      [
+       "ej",
+       "God gave to Moses 613 precepts"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی پیرۆزیان تەنەخە، کە سێ بەشە: تەورات، پێغەمبەران (نەڤیئیم) و نووسراوەکان (کەتوڤیم).",
+     "e": [
+      [
+       "wj",
+       "which together compose the Hebrew Bible"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "وشەی «فیرقە» لەم بابەتەدا جێی مشتومڕە. گرووپە جوولەکەکان خۆیان ڕەتی دەکەنەوە. هەندێکیان وشە ئینگلیزییەکەی ئەمڕۆش (denomination) بە وشەیەکی مەسیحی دەزانن.",
+    "e": [
+     [
+      "wrm",
+      "The Jewish groups themselves reject characterization as sects"
+     ],
+     [
+      "wrm",
+      "the notion of a denomination has a specifically Christian resonance"
+     ]
+    ]
+   },
+   "sources": {
+    "wj": {
+     "title": "Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Judaism"
+    },
+    "wpop": {
+     "title": "Jewish population by country — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_population_by_country"
+    },
+    "ej": {
+     "title": "Judaism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/judaism"
+    },
+    "wrm": {
+     "title": "Jewish religious movements — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_religious_movements"
+    }
+   }
+  },
+  {
+   "id": "hasideans",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "حەسیدییە کۆنەکان",
+    "orig": "חסידים הראשונים",
+    "en": "Hasideans",
+    "aka": [
+     "حەسیدیم ها-ڕیشۆنیم",
+     "ئەسیدایی",
+     "Assideans"
+    ]
+   },
+   "begin": {
+    "t": "سەردەمی دەرکەوتنیان بەوردی نازانرێت. ئینسایکلۆپیدیای جودایکا سەدەی سێیەم یان چوارەمی پێش زایین بۆ دادەنێت.",
+    "e": [
+     [
+      "ehas",
+      "originated in about the third or fourth century b.c.e"
+     ],
+     [
+      "ehas",
+      "The date of origin cannot be known with certainty"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کاتێک جێنشینەکانی یەهوودای مەکابی بۆ سەربەخۆیی سیاسی جەنگان، حەسیدییەکان هاوکارییان لەگەڵ نەکردن.",
+    "e": [
+     [
+      "ehas",
+      "ceased to cooperate with the Hasmoneans"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناویان تەنیا سێ جار لە کتێبەکانی مەکابییەکاندا هاتووە.",
+     "e": [
+      [
+       "jhas",
+       "mentioned only three times in the books of the Maccabees"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەرەتای شۆڕشی مەکابییەکاندا (دەوروبەری ساڵی ١٦٧ی پێش زایین) چوونە پاڵ مەتاتیای حەشمۆنی دژی پاشا ئەنتیۆکۆسی چوارەم.",
+     "e": [
+      [
+       "whas",
+       "at the start of the conflict around 167–166 BCE"
+      ],
+      [
+       "whas",
+       "some Hasideans joined up with Mattathias the Hasmonean"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر باوەڕیان بە بەڵێنی ئاشتیی سەرکاهین ئەلکیمۆس کرد، بەڵام ئەو شەست کەسی لێ گرتن و کوشتنی.",
+     "e": [
+      [
+       "whas",
+       "he seized sixty of them and killed them in one day"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ناوەکەیان بە عیبری واتای لەخواترسەکانە. خۆیان بۆ جێبەجێکردنی تەورات تەرخان کردبوو.",
+     "e": [
+      [
+       "whas",
+       "The Hebrew word hasid means \"pious\""
+      ],
+      [
+       "whas",
+       "all who offered themselves willingly for the law"
+      ]
+     ]
+    },
+    {
+     "t": "دژی سیاسەتی بەیۆنانیکردنی فەرمانڕەواکانی سووریا بوون و سازشیان نەکرد.",
+     "e": [
+      [
+       "ehas",
+       "refused to compromise in any way with the Hellenizing policy"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زاناکان لەسەریان کۆک نین: ئایا گرووپێکی ڕێکخراو بوون، یان ناوێکی گشتی بۆ مرۆڤی لەخواترس؟ هەندێکیان بە پێشەنگی فەریسییەکانیان دادەنێن.",
+    "e": [
+     [
+      "whas",
+      "were they a specific group with a coherent ideology"
+     ],
+     [
+      "ehas",
+      "scholarly consensus places them as the spiritual forerunners of the *Pharisees"
+     ]
+    ]
+   },
+   "sources": {
+    "ehas": {
+     "title": "Hassideans — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hassideans"
+    },
+    "jhas": {
+     "title": "Hasidæans — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/7316-hasidans"
+    },
+    "whas": {
+     "title": "Hasideans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasideans"
+    }
+   }
+  },
+  {
+   "id": "pharisees",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "hasideans",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "فەریسییەکان",
+    "orig": "פרושים",
+    "en": "Pharisees",
+    "aka": [
+     "پەروشیم",
+     "فەریسی"
+    ]
+   },
+   "begin": {
+    "t": "ماوەیەکی کەم دوای شۆڕشی حەشمۆنییەکان، دەوروبەری ساڵانی ١٦٥ ـ ١٦٠ی پێش زایین، وەک گرووپێکی جیا دەرکەوتن.",
+    "e": [
+     [
+      "eph",
+      "shortly after the Hasmonean revolt, about 165–160 b.c.e"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای ڕووخانی پەرستگا لە ساڵی ٧٠ی زایینی، وەک گرووپ نەمان، بەڵام بیروباوەڕیان بوو بە بناغەی یەهوودییەتی ڕەببانی.",
+    "e": [
+     [
+      "wph",
+      "Pharisaic beliefs became the foundational, liturgical, and ritualistic basis for Rabbinic Judaism"
+     ],
+     [
+      "wph",
+      "Following the destruction of the Second Temple in 70 AD"
+     ],
+     [
+      "wph",
+      "Although the group no longer exists"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "یۆسیفووس نووسیویەتی نزیکەی شەش هەزار کەس بوون.",
+    "e": [
+     [
+      "wph",
+      "estimated there were around 6,000 adherents to the Pharisee movement"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناکۆکیی سەرەکییان لەگەڵ سەدووقییەکان بوو: لەسەر لێکدانەوەی تەورات و لەسەر ئەوەی کێ دەسەڵاتی ئایینیی هەبێت.",
+    "e": [
+     [
+      "eph",
+      "A serious conflict eventually developed between the Pharisees and the Sadducees"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پارتێکی ئایینی و سیاسی بوون لە سەردەمی پەرستگای دووەمدا.",
+     "e": [
+      [
+       "eph",
+       "a Jewish religious and political party or sect during the Second Temple period"
+      ]
+     ]
+    },
+    {
+     "t": "مانای ناوەکەیان جێی مشتومڕە. زۆربەی زاناکان بە «جیاکراوەکان»ی دادەنێن.",
+     "e": [
+      [
+       "eph",
+       "\"Pharisee\" would mean \"the separated ones\" or the \"separatists\""
+      ]
+     ]
+    },
+    {
+     "t": "لەناو خەڵکی ئاساییدا جێیان دیار بوو. یۆسیفووس دەڵێت خەڵک نوێژ و پەرستنەکانیان بەپێی ڕێنماییی ئەوان دەکرد.",
+     "e": [
+      [
+       "ant18",
+       "they are able greatly to persuade the body of the people"
+      ],
+      [
+       "ant18",
+       "they perform them according to their direction"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو جگە لە تەوراتی نووسراو، خوا تەوراتێکی زارەکیشی داوە بە مووسا کە لێکدانەوەی شەریعەتەکەیە.",
+     "e": [
+      [
+       "vpse",
+       "a belief in an Oral Law that God gave to Moses at Sinai along with the Torah"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە زیندووبوونەوەی مردووان، ڕۆژی دوایی، پاداشت و سزا، هاتنی مەسیح و بوونی فریشتەکان هەبوو.",
+     "e": [
+      [
+       "eph",
+       "belief in the resurrection of the dead, the Day of Judgment, reward and retribution"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت هەموو شتێک بە بڕیاری خوایە، بەڵام مرۆڤ ئازادە چاکە یان خراپە هەڵبژێرێت.",
+     "e": [
+      [
+       "eph",
+       "everything in the world was ordained by God, but that man had it in his power to choose"
+      ]
+     ]
+    },
+    {
+     "t": "هەوڵیان دەدا ئەو پاکییەی تایبەتی کاهینەکانی پەرستگا بوو، بێتە ناو ژیان و سفرەی ڕۆژانەی خەڵکیش.",
+     "e": [
+      [
+       "jph",
+       "A true Pharisee observed the same degree of purity in his daily meals as did the priest"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "لێکدانەوە و نەریتە زارەکییەکانیان دواتر لە میشنادا کۆ کرانەوە، کە ڕابی یەهوودا ها-ناسی دەوروبەری ساڵی ٢٠٠ی زایینی ڕێکی خست.",
+     "e": [
+      [
+       "wph",
+       "Judah ha-Nasi redacted the Mishnah, an authoritative codification of Pharisaic interpretations, around 200 AD"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئینجیلەکان بە زمانێکی ڕەخنەگرانە باسیان دەکەن. ئینسایکلۆپیدیای جوولەکە دەڵێت تەنیا بەو سەرچاوانە ناتوانرێت وێنەیەکی ڕاستیان لێ بکێشرێت.",
+    "e": [
+     [
+      "jph",
+      "No true estimate of the character of the Pharisees can be obtained from the New Testament writings"
+     ]
+    ]
+   },
+   "sources": {
+    "eph": {
+     "title": "Pharisees — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/pharisees"
+    },
+    "wph": {
+     "title": "Pharisees — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pharisees"
+    },
+    "ant18": {
+     "title": "Josephus, Antiquities of the Jews, Book XVIII — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII"
+    },
+    "vpse": {
+     "title": "Pharisees, Sadducees & Essenes — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/pharisees-sadducees-and-essenes"
+    },
+    "jph": {
+     "title": "Pharisees — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/12087-pharisees"
+    }
+   }
+  },
+  {
+   "id": "house-of-hillel",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "pharisees",
+   "type": "قوتابخانەی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "ماڵی هیلێل",
+    "orig": "בית הלל",
+    "en": "House of Hillel",
+    "aka": [
+     "بەیت هیلێل",
+     "Beit Hillel"
+    ]
+   },
+   "begin": {
+    "t": "هیلێل لە سەدەی یەکەمی پێش زایین لە بابلەوە هاتە خاکی ئیسرائیل و قوتابخانەکەی بە ناوی خۆیەوە ناسرا.",
+    "e": [
+     [
+      "vhs",
+      "In the first century BCE, Babylonian born Hillel"
+     ],
+     [
+      "jhs",
+      "who were the founders of the great schools bearing their names"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هیلێلی گەورە. بە میهرەبانی و نەرمی و خەمخواردن بۆ مرۆڤ ناسراوە.",
+    "e": [
+     [
+      "vhs",
+      "He was known for his kindness, gentleness, concern for humanity"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ماڵی هیلێل و ماڵی شەممای دوو بەناوبانگترین قوتابخانەی زاناکانی سەدەی یەکەم بوون و تەوراتی زارەکی بەهۆیانەوە زۆر گەشەی کرد.",
+     "e": [
+      [
+       "jhs",
+       "the most famous antagonistic schools that flourished in Palestine during the first century"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموود زیاتر لە سێ سەد جیاوازیی نێوانیانی تۆمار کردووە.",
+     "e": [
+      [
+       "vhs",
+       "The Talmud records over 300 differences of opinion between Beit Hillel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆربەی جار بۆچوونی ئاسانتر و لێبوردەتریان هەڵدەبژارد. شەریعەتی جوولەکە تا ئەمڕۆ نزیکەی هەمیشە لەسەر قسەی ئەوانە.",
+     "e": [
+      [
+       "whs",
+       "Hillel's opinion was the more lenient and tolerant of the two"
+      ],
+      [
+       "whs",
+       "Hillel's opinion was accepted as normative by Halakha and remains in effect"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت دەبێت تەورات فێری هەموو کەسێک بکرێت، بەو هیوایەی بەرەو باشی بگۆڕێت.",
+     "e": [
+      [
+       "whs",
+       "Torah may be taught to anyone, in the expectation that they will repent"
+      ]
+     ]
+    },
+    {
+     "t": "لە جەژنی حەنوکادا لە یەک چراوە دەستیان پێ دەکرد و هەر شەوێک یەکێکیان زیاد دەکرد. ئەمە بووە نەریتی گشتیی جوولەکە.",
+     "e": [
+      [
+       "whs",
+       "one should start with one light and increase the number on each night"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "vhs": {
+     "title": "Hillel and Shammai — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/hillel-and-shammai"
+    },
+    "jhs": {
+     "title": "Bet Hillel and Bet Shammai — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/3190-bet-hillel-and-bet-shammai"
+    },
+    "whs": {
+     "title": "Houses of Hillel and Shammai — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Houses_of_Hillel_and_Shammai"
+    }
+   }
+  },
+  {
+   "id": "house-of-shammai",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "pharisees",
+   "type": "قوتابخانەی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "ماڵی شەممای",
+    "orig": "בית שמאי",
+    "en": "House of Shammai",
+    "aka": [
+     "بەیت شەممای",
+     "Beit Shammai"
+    ]
+   },
+   "begin": {
+    "t": "شەممای هاوچەرخی هیلێل بوو و لە سەردەمی پاشا هێرۆدسدا (٣٧ ـ ٤ی پێش زایین) ژیاوە.",
+    "e": [
+     [
+      "vhs",
+      "Both lived during the reign of King Herod (37-4 BCE)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شەممای، زانایەکی خەڵکی خاکی ئیسرائیل کە بە توندیی بۆچوونەکانی ناسرابوو.",
+    "e": [
+     [
+      "vhs",
+      "known for the strictness of his views"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شوێنکەوتووانی زۆر نیشتمانپەروەر بوون و ملیان بۆ دەسەڵاتی ڕۆما کەچ نەدەکرد.",
+     "e": [
+      [
+       "jhs",
+       "were intensely patriotic, and would not bow to foreign rule"
+      ]
+     ]
+    },
+    {
+     "t": "بنەماکانیان لە بنەماکانی زیلۆتەکان (شۆڕشگێڕانی دژی ڕۆما) نزیک بوو و پشتیوانییان لەناو ئەواندا هەبوو.",
+     "e": [
+      [
+       "jhs",
+       "the Shammaites, whose principles were akin to those of the Zealots, found support among them"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەگشتی توندتر بوون. لە ناکۆکییە تۆمارکراوەکاندا تەنیا لە ٥٥یاندا، واتە نزیکەی یەک لە شەشیاندا، بۆچوونە ئاسانەکە هی ئەوانە.",
+     "e": [
+      [
+       "jhs",
+       "only 55 (or about one-sixth) present the Shammaites on the side of leniency"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت تەنیا قوتابیی شایستە دەبێت بۆ خوێندنی تەورات وەربگیرێت.",
+     "e": [
+      [
+       "whs",
+       "Beit Shammai believed only worthy students should be admitted to study Torah"
+      ]
+     ]
+    },
+    {
+     "t": "لایان وابوو پیاو تەنیا بەهۆی تاوانێکی گەورەوە دەتوانێت ژنەکەی تەڵاق بدات.",
+     "e": [
+      [
+       "whs",
+       "a man may divorce his wife for only a serious transgression"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەلموود هەردوو قوتابخانەکە بە بەڕێز دەزانێت. نەریتێکی کابالا دەڵێت لە سەردەمی مەسیحدا کار بە بۆچوونی ماڵی شەممای دەکرێت.",
+    "e": [
+     [
+      "vhs",
+      "in the era of Messiah, the majority opinion will shift in favor of the House of Shammai"
+     ]
+    ]
+   },
+   "sources": {
+    "vhs": {
+     "title": "Hillel and Shammai — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/hillel-and-shammai"
+    },
+    "jhs": {
+     "title": "Bet Hillel and Bet Shammai — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/3190-bet-hillel-and-bet-shammai"
+    },
+    "whs": {
+     "title": "Houses of Hillel and Shammai — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Houses_of_Hillel_and_Shammai"
+    }
+   }
+  },
+  {
+   "id": "sadducees",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سەدووقییەکان",
+    "orig": "צדוקים",
+    "en": "Sadducees",
+    "aka": [
+     "سەدووقی",
+     "تسەدۆقیم"
+    ]
+   },
+   "begin": {
+    "t": "دەوروبەری ساڵی ٢٠٠ی پێش زایین دروست بوون.",
+    "e": [
+     [
+      "esa",
+      "formed about 200 b.c.e"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای ڕووخانی پەرستگای دووەم لە ساڵی ٧٠ی زایینی نەمان.",
+    "e": [
+     [
+      "vpse",
+      "The Sadducees disappeared around 70 A.D., after the destruction of the Second Temple"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان دەوڵەمەند بوون: کاهین، بازرگان و خانەدان. بەسەر کاروباری پەرستگادا زاڵ بوون و زۆریان ئەندامی سەنهێدرین (دادگای باڵای جوولەکە) بوون.",
+     "e": [
+      [
+       "esa",
+       "composed largely of the wealthier elements of the population"
+      ],
+      [
+       "esa",
+       "They dominated the Temple worship and its rites"
+      ]
+     ]
+    },
+    {
+     "t": "باوترین لێکدانەوە ناوەکەیان دەگەڕێنێتەوە بۆ سادۆق، سەرکاهینی سەردەمی داوود و سلێمان.",
+     "e": [
+      [
+       "esa",
+       "derived from Zadok, the high priest in the days of David"
+      ]
+     ]
+    },
+    {
+     "t": "یۆسیفووس دەڵێت ژمارەیان کەم بوو، بەڵام لە بەرزترین پلەدا بوون.",
+     "e": [
+      [
+       "ant18",
+       "this doctrine is received but by a few, yet by those still of the greatest dignity"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا ئەو یاسایانەیان بە پابەندکەر دەزانی کە لە تەوراتی نووسراودان. نەریتی زارەکیی فەریسییەکانیان قبووڵ نەبوو.",
+     "e": [
+      [
+       "esa",
+       "refused to accept any precept as binding unless it was based directly on the Torah"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە زیندووبوونەوەی مردووان و نەمریی گیان و بوونی فریشتەکان نەبوو.",
+     "e": [
+      [
+       "esa",
+       "They denied the doctrine of the resurrection of the body"
+      ],
+      [
+       "ant18",
+       "That souls die with the bodies"
+      ],
+      [
+       "esa",
+       "rejected the Pharisaic doctrine regarding the existence of angels"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت قەدەر نییە. مرۆڤ خۆی بەرپرسە لە چاکە و خراپەی خۆی.",
+     "e": [
+      [
+       "esa",
+       "they take away fate and say there is no such thing"
+      ]
+     ]
+    },
+    {
+     "t": "حوکمی «چاو بە چاو»یان وەک خۆی وەردەگرت، نەک وەک قەرەبووکردنەوە بە پارە.",
+     "e": [
+      [
+       "esa",
+       "was interpreted literally rather than construed as monetary compensation"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیچ نووسراوێکی خۆیان نەماوەتەوە. ئەوەی دەیزانین لە نەیارەکانیانەوەیە: یۆسیفووس، تەلموود و پەیمانی نوێ.",
+    "e": [
+     [
+      "vpse",
+      "None of the writings of the Sadducees has survived"
+     ],
+     [
+      "jsa",
+      "except what is recorded by their opponents in the works of Josephus"
+     ]
+    ]
+   },
+   "sources": {
+    "esa": {
+     "title": "Sadducees — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sadducees"
+    },
+    "vpse": {
+     "title": "Pharisees, Sadducees & Essenes — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/pharisees-sadducees-and-essenes"
+    },
+    "ant18": {
+     "title": "Josephus, Antiquities of the Jews, Book XVIII — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII"
+    },
+    "jsa": {
+     "title": "Sadducees — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/12989-sadducees"
+    }
+   }
+  },
+  {
+   "id": "boethusians",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "sadducees",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بۆیتووسییەکان",
+    "orig": "בייתוסים",
+    "en": "Boethusians",
+    "aka": [
+     "بەیتۆسیم"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی پێش ڕووخانی پەرستگای دووەمدا هەبوون.",
+    "e": [
+     [
+      "ebo",
+      "existed during the century preceding the destruction of the Second Temple"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "توێژەرە نوێیەکان دەیگەڕێننەوە بۆ بنەماڵەی سیمۆنی کوڕی بۆیتووس، کە هێرۆدسی گەورە لە ساڵی ٢٤ی پێش زایین کردی بە سەرکاهین.",
+    "e": [
+     [
+      "ebo",
+      "ascribe the origin of the Boethusians to the high priest Simeon b. Boethus who was appointed high priest by Herod the Great in 24 b.c.e"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە بیروباوەڕدا زۆر لە سەدووقییەکان نزیک بوون، بەڵام لایەنگری بنەماڵەی هێرۆدس بوون، لە کاتێکدا سەدووقییەکان پشتی حەشمۆنییەکانیان گرتبوو.",
+     "e": [
+      [
+       "ebo",
+       "whereas the Sadducees supported the Hasmonean dynasty, the Boethusians were loyal to the Herodians"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکێکی ڕەببانی دەڵێت سادۆق و بۆیتووس دوو قوتابیی ئەنتیگۆنۆسی سۆکۆ بوون و لە وتەیەکی مامۆستاکەیان بە هەڵە تێگەیشتن. زاناکان ئەم چیرۆکە بە ئەفسانە دەزانن.",
+     "e": [
+      [
+       "ebo",
+       "named after two disciples of *Antigonus of Sokho, Zadok and Boethus"
+      ],
+      [
+       "ebo",
+       "Modern scholars however consider this account to be legendary"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە زیندووبوونەوە و جیهانی دواتر نەبوو.",
+     "e": [
+      [
+       "ebo",
+       "they denied the doctrine of resurrection and the world to come"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت قوربانیی عۆمەر (یەکەم دەسکە جۆی دروێنە) دەبێت لە یەکەم یەکشەممەی دوای جەژنی پەسخ پێشکەش بکرێت، بۆیە جەژنی هەفتەکان لای ئەوان هەمیشە دەکەوتە یەکشەممە.",
+     "e": [
+      [
+       "ebo",
+       "was to be offered on the first Sunday after Passover"
+      ],
+      [
+       "ebo",
+       "must always fall on a Sunday"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکانیان هەموو هی نەیارەکانیانن. ماوەی مانەوەشیان نازانرێت.",
+    "e": [
+     [
+      "jbo",
+      "As the beginnings of this sect are shrouded in obscurity, so also is the length of its duration"
+     ]
+    ]
+   },
+   "sources": {
+    "ebo": {
+     "title": "Boethusians — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/boethusians"
+    },
+    "jbo": {
+     "title": "Boethusians — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/3467-boethusians"
+    }
+   }
+  },
+  {
+   "id": "essenes",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "hasideans",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئێسێنییەکان",
+    "orig": "איסיים",
+    "en": "Essenes",
+    "aka": [
+     "ئیسییم",
+     "Ἐσσηνοί"
+    ]
+   },
+   "begin": {
+    "t": "دەوروبەری ساڵی ١٥٠ی پێش زایین وەک بزووتنەوەیەکی جیا دەرکەوتن.",
+    "e": [
+     [
+      "ees",
+      "apparently arose as inaugurators of a separate movement in about 150 b.c"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بەپێی بۆچوونی باو، دوای جەنگی یەکەمی جوولەکە و ڕۆما نەمان.",
+    "e": [
+     [
+      "wes",
+      "the Essenes disappeared after the First Jewish–Roman War"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە زۆر شار و گوندی یەهوودادا دەژیان. پلینی نووسەری ڕۆمانی شوێنی سەرەکییان لە کەناری ڕۆژاوای دەریای مردوو، سەرووی عەین گەدی، دادەنێت.",
+    "e": [
+     [
+      "ees",
+      "Pliny located the main Essene settlement above En-Gedi"
+     ],
+     [
+      "jw2",
+      "many of them dwell in every city"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "یۆسیفووس دەڵێت نزیکەی چوار هەزار پیاو بەو شێوەیە دەژیان.",
+    "e": [
+     [
+      "ant18",
+      "There are about four thousand men that live in this way"
+     ]
+    ]
+   },
+   "split": {
+    "t": "زۆربەی زاناکان پێیان وایە لە کاهینەکانی سادۆق جیا بوونەتەوە، چونکە سەرکاهینیی یۆناتانی حەشمۆنییان بە ناڕەوا دەزانی.",
+    "e": [
+     [
+      "wes",
+      "the belief that Jonathan's high priesthood was illegitimate"
+     ],
+     [
+      "wes",
+      "Most scholars think the Essenes seceded from the Zadokite priests"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یۆسیفووس بە سێیەم «قوتابخانەی فەلسەفی»ی جوولەکەیان دادەنێت، لەگەڵ فەریسی و سەدووقییەکان.",
+     "e": [
+      [
+       "jw2",
+       "the third sect, which pretends to a severer discipline, are called Essens"
+      ]
+     ]
+    },
+    {
+     "t": "زۆر زانا پێیان وایە دەستنووسەکانی دەریای مردوو کتێبخانەی ئەوان بووە.",
+     "e": [
+      [
+       "wes",
+       "which are commonly believed to be the Essenes' library"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سامانیان هاوبەش بوو. کەسیان لەوی تر دەوڵەمەندتر نەبوو.",
+     "e": [
+      [
+       "jw2",
+       "those who come to them must let what they have be common to the whole order"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان ژنیان نەدەهێنا، بەڵام یۆسیفووس باسی لقێکیشیان دەکات کە ژنیان دەهێنا.",
+     "e": [
+      [
+       "jw2",
+       "They neglect wedlock"
+      ],
+      [
+       "jw2",
+       "differ from them in the point of marriage"
+      ]
+     ]
+    },
+    {
+     "t": "پێش نانخواردن بە ئاوی سارد خۆیان دەشووشت و جلی سپییان دەپۆشی، ئینجا پێکەوە نانیان دەخوارد.",
+     "e": [
+      [
+       "jw2",
+       "clothed themselves in white veils, they then bathe their bodies in cold water"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە نەمریی گیان هەبوو و هەموو شتێکیان دەدایە دەست خوا.",
+     "e": [
+      [
+       "ant18",
+       "all things are best ascribed to God. They teach the immortality of souls"
+      ]
+     ]
+    },
+    {
+     "t": "دیارییان بۆ پەرستگا دەنارد، بەڵام لەوێ قوربانییان نەدەکرد.",
+     "e": [
+      [
+       "ant18",
+       "they do not offer sacrifices because they have more pure lustrations of their own"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەموو زانیارییە کۆنەکان لە نووسەرانی دەرەوەی گرووپەکەوەن: فیلۆ، یۆسیفووس و پلینی. قسەکانیشیان هەمیشە ورد نین.",
+    "e": [
+     [
+      "ees",
+      "are often inexact generalizations and need to be reexamined"
+     ]
+    ]
+   },
+   "sources": {
+    "ees": {
+     "title": "Essenes — New Catholic Encyclopedia (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/essenes"
+    },
+    "wes": {
+     "title": "Essenes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Essenes"
+    },
+    "jw2": {
+     "title": "Josephus, The War of the Jews, Book II — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_War_of_the_Jews/Book_II"
+    },
+    "ant18": {
+     "title": "Josephus, Antiquities of the Jews, Book XVIII — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII"
+    }
+   }
+  },
+  {
+   "id": "qumran-community",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "essenes",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی قومران (یەحەد)",
+    "orig": "היחד",
+    "en": "Qumran community (Yahad)",
+    "aka": [
+     "یەحەد",
+     "کۆمەڵەی دەستنووسەکانی دەریای مردوو"
+    ]
+   },
+   "begin": {
+    "t": "نیشتەجێبوون لە قومران لە کۆتاییی سەدەی دووەمی پێش زایین دەستی پێ کردەوە.",
+    "e": [
+     [
+      "vqu",
+      "Settlement at Qumran was renewed at the end of the 2nd century BCE"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دەستنووسەکان باسی کەسێک دەکەن بە ناسناوی «مامۆستای ڕاستودروستی» کە خوا بۆ ڕێنماییی کۆمەڵەکەی ناردووە.",
+    "e": [
+     [
+      "eya",
+      "God raised for them a \"*Teacher of Righteousness\" to \"guide them in the way of his heart.\""
+     ]
+    ]
+   },
+   "place": {
+    "t": "قومران، لە کەناری باکووری ڕۆژاوای دەریای مردوو.",
+    "e": [
+     [
+      "vqu",
+      "located on the northwestern shore of the Dead Sea"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٤٧ شوانە کۆچەرەکان لە ئەشکەوتێکی نزیک قومران یەکەم دەستنووسەکانی دەریای مردوویان دۆزییەوە.",
+     "e": [
+      [
+       "vqu",
+       "In 1947, in a cave just south of Qumran, Bedouins found the first Dead Sea scrolls"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان ناوی «یەحەد»یان لە خۆیان نابوو، واتە یەکێتی.",
+     "e": [
+      [
+       "eya",
+       "the members of its community are called \"men of the ya?ad"
+      ],
+      [
+       "eya",
+       "\"union\" or \"unity\""
+      ]
+     ]
+    },
+    {
+     "t": "وەرگیران بۆ ناو کۆمەڵەکە دوو ساڵی دەویست. دوای ئەوە سامانی کەسەکە دەچووە ناو سامانی هاوبەشەوە.",
+     "e": [
+      [
+       "eya",
+       "There were two stages in the novitiate, each lasting one year"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پەرستنی ناو پەرستگای ئۆرشەلیمیان لەو سەردەمەدا بە پەسند نەدەزانی و ڕۆژژمێرێکی جیایان هەبوو: ڕۆژژمێری کتێبی یۆبیلەکان.",
+     "e": [
+      [
+       "eya",
+       "such worship was unacceptable to God under the prevailing establishment"
+      ],
+      [
+       "eya",
+       "the *calendar prescribed in the Book of Jubilees"
+      ]
+     ]
+    },
+    {
+     "t": "جیهانیان بە دوو بەرە دەبینی، ڕووناکی و تاریکی، لەو باوەڕەدا کە ڕووناکی لە کۆتاییدا سەردەکەوێت.",
+     "e": [
+      [
+       "eya",
+       "light and darkness (or truth and falsehood) were balanced and opposing forces"
+      ],
+      [
+       "eya",
+       "light would finally conquer darkness"
+      ]
+     ]
+    },
+    {
+     "t": "چاوەڕێی پێغەمبەرێک و دوو مەسیح بوون: یەکێک لە نەوەی هاروون (کاهین) و یەکێک لە ئیسرائیل.",
+     "e": [
+      [
+       "eya",
+       "belief in the coming of a prophet and the \"anointed ones of Aaron and Israel\""
+      ]
+     ]
+    },
+    {
+     "t": "خۆشۆردنی ئایینی لایان گرنگ بوو، بەڵام دەیانگوت ئەگەر دڵ پاک نەبێت شۆردنی جەستە بێسوودە.",
+     "e": [
+      [
+       "eya",
+       "ceremonial washing in itself had no cleansing efficacy if a person's heart was not right with God"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«یاسای کۆمەڵە» (سەرەخ ها-یەحەد)، یەکێک لە یەکەم دەستنووسە دۆزراوەکان، ڕێساکانیان ڕوون دەکاتەوە.",
+     "e": [
+      [
+       "wcr",
+       "one of the first scrolls to be discovered near the ruins of Qumran"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی زاناکان بە ئێسێنییان دادەنێن، بەڵام ئەمە تا ئێستاش جێی مشتومڕە.",
+    "e": [
+     [
+      "wcr",
+      "a larger issue related to their identity as \"Essenes\" continues to be debated"
+     ]
+    ]
+   },
+   "sources": {
+    "vqu": {
+     "title": "Archaeology in Israel: Qumran — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/qumran"
+    },
+    "eya": {
+     "title": "Yaḥad — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/yahad"
+    },
+    "wcr": {
+     "title": "Community Rule — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_Rule"
+    }
+   }
+  },
+  {
+   "id": "therapeutae",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "تێراپێوتەکان",
+    "orig": "Θεραπευταί",
+    "en": "Therapeutae",
+    "aka": [
+     "خزمەتکارانی خوا"
+    ]
+   },
+   "begin": {
+    "t": "لە میسر و لەژێر کاریگەریی کولتووری یۆنانیدا، دەوروبەری کۆتاییی سەدەی یەکەمی پێش زایین دەرکەوتن.",
+    "e": [
+     [
+      "eth",
+      "originating and developing under the influence of the Hellenistic movement in Egypt toward the end of the 1st century b.c"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە نزیک ئەسکەندەرییە، لای دەریاچەی مەریووت، دەژیان.",
+    "e": [
+     [
+      "jth",
+      "settled on Lake Mareotis in the vicinity of Alexandria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵەیەکی زاهیدی جوولەکە بوون، لە پیاو و ژن پێکهاتبوون. واتای ناوەکەیان «خزمەتکارانی خوا»یە.",
+     "e": [
+      [
+       "eth",
+       "A small Jewish religious community of men and women"
+      ],
+      [
+       "eth",
+       "persons wholly devoted to the service of God"
+      ]
+     ]
+    },
+    {
+     "t": "وازیان لە سامان دەهێنا و هەریەکەیان لە ژوورێکی جیادا دەژیا.",
+     "e": [
+      [
+       "eth",
+       "they handed over all their property to others"
+      ],
+      [
+       "jth",
+       "they lived each in a separate cell"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە بەیانییەوە تا ئێوارە کتێبی پیرۆزیان دەخوێندەوە و بە مانای شاراوە (ڕەمزی) لێکیان دەدایەوە.",
+     "e": [
+      [
+       "wth",
+       "they read the holy scriptures and draw out in thought and allegory their ancestral philosophy"
+      ]
+     ]
+    },
+    {
+     "t": "لە شەممەدا کۆ دەبوونەوە بۆ وانەی ئایینی و نانێکی سادە: نان و خوێ و گیا.",
+     "e": [
+      [
+       "jth",
+       "consisting of bread and salt and herbs"
+      ]
+     ]
+    },
+    {
+     "t": "کۆیلەیان نەبوو، چونکە لایان وابوو سروشت هەموو مرۆڤێکی بە ئازادی هێناوەتە دنیا.",
+     "e": [
+      [
+       "wth",
+       "they deem any possession of servants whatever to be contrary to nature"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەنیا فیلۆی ئەسکەندەری باسی کردوون. ئەوسابیۆسی مێژوونووسی کڵێسا بە ڕاهیبی مەسیحیی دانان، بەڵام توێژەرانی دواتر ئەم بۆچوونەیان ڕەت کردەوە.",
+    "e": [
+     [
+      "eth",
+      "is our sole authority for their existence and way of life"
+     ],
+     [
+      "wth",
+      "identified Philo's Therapeutae as the first Christian monks"
+     ],
+     [
+      "jth",
+      "have been refuted by the leading authorities on Philo"
+     ]
+    ]
+   },
+   "sources": {
+    "eth": {
+     "title": "Therapeutae — New Catholic Encyclopedia (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/therapeutae"
+    },
+    "jth": {
+     "title": "Therapeutæ — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/14366-therapeut"
+    },
+    "wth": {
+     "title": "Therapeutae — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Therapeutae"
+    }
+   }
+  },
+  {
+   "id": "fourth-philosophy",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "pharisees",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "فەلسەفەی چوارەم",
+    "orig": "",
+    "en": "Fourth Philosophy",
+    "aka": [
+     "بزووتنەوەی یەهوودای جەلیلی"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٦ی زایینی، کاتێک ڕۆما بۆ باجسەندن سەرژمێریی لە یەهوودا کرد، دەستی پێ کرد.",
+    "e": [
+     [
+      "wze",
+      "in 6 CE against the Census of Quirinius"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەهوودای جەلیلی، لەگەڵ فەریسییەک بە ناوی سادۆق.",
+    "e": [
+     [
+      "ezs",
+      "Judah and Zadok were the founders of the \"Fourth Philosophy,\""
+     ],
+     [
+      "ant18",
+      "taking with him Sadduc, a Pharisee, became zealous to draw them to a revolt"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یۆسیفووس دوای فەریسی و سەدووقی و ئێسێنییەکان وەک چوارەم ڕەوتی فیکریی جوولەکە ناویان دەبات.",
+     "e": [
+      [
+       "ant18",
+       "of the fourth sect of Jewish philosophy, Judas the Galilean was the author"
+      ]
+     ]
+    },
+    {
+     "t": "باجدان بە ڕۆمایان بە سەرەتای کۆیلایەتی دەزانی.",
+     "e": [
+      [
+       "ant18",
+       "this taxation was no better than an introduction to slavery"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە هەموو شتێکدا لەگەڵ فەریسییەکان یەک بوون، تەنیا ئەوە نەبێت کە دەیانگوت خوا تاکە فەرمانڕەوایە و نابێت بە هیچ مرۆڤێک بگوترێت «گەورەم».",
+     "e": [
+      [
+       "ant18",
+       "These men agree in all other things with the Pharisaic notions"
+      ],
+      [
+       "ant18",
+       "say that God is to be their only Ruler and Lord"
+      ]
+     ]
+    },
+    {
+     "t": "لە مردن نەدەترسان و مردنی خزم و هاوڕێکانیشیان لە ڕێگەکەیان لای نەدەدان.",
+     "e": [
+      [
+       "ant18",
+       "They also do not value dying any kinds of death, nor indeed do they heed the deaths of their relations and friends"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر نووسەر فەلسەفەی چوارەم و زیلۆتەکان بە یەک شت دادەنێن، بەڵام سەرچاوە کۆنەکان خۆیان بەڕوونی وا ناڵێن.",
+    "e": [
+     [
+      "wze",
+      "In the original sources, however, no such identification is anywhere clearly made"
+     ]
+    ]
+   },
+   "sources": {
+    "wze": {
+     "title": "Zealots — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zealots"
+    },
+    "ezs": {
+     "title": "Zealots and Sicarii — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/zealots-and-sicarii"
+    },
+    "ant18": {
+     "title": "Josephus, Antiquities of the Jews, Book XVIII — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII"
+    }
+   }
+  },
+  {
+   "id": "zealots",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "fourth-philosophy",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "زیلۆتەکان",
+    "orig": "קנאים",
+    "en": "Zealots",
+    "aka": [
+     "قەنائیم",
+     "غیرەتمەندان"
+    ]
+   },
+   "begin": {
+    "t": "ناویان بەتایبەتی لەگەڵ جەنگی یەکەمی جوولەکە و ڕۆما (٦٦ ـ ٧٣ی زایینی) دێت.",
+    "e": [
+     [
+      "wze",
+      "The Zealots took a leading role in the First Jewish–Roman War (66–73 CE)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ماوەیەکی کەم دوای ڕووخانی ئۆرشەلیم لە مێژوودا ون بوون.",
+    "e": [
+     [
+      "eze",
+      "Soon after the destruction of the Holy City, the zealots disappeared from history"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی سیاسی و ئایینی بوون، دەیانویست بە چەک ڕۆما لە خاکەکەیان دەربکەن.",
+     "e": [
+      [
+       "wze",
+       "sought to incite the people of Judaea to rebel against the Roman Empire"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا کۆمەڵەکەی ئەلعازاری کوڕی سیمۆن بەڕوونی ناوی «زیلۆت»ی لە خۆی نا. دواتر ناوەکە بۆ گرووپی تریش بەکار هات.",
+     "e": [
+      [
+       "wze",
+       "Eleazar ben Simon's faction is the only group to have explicitly adopted the title of \"Zealots\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بناغەی بیرەکەیان «غیرەت بۆ خوا» بوو: پابەندبوونی تەواو بە ویست و شەریعەتی ئەو. فینحاسی ناو تەورات نموونەیان بوو.",
+     "e": [
+      [
+       "wze",
+       "the Jewish concept of \"zeal\", a total commitment to God's will and law"
+      ],
+      [
+       "wze",
+       "which was epitomized by the biblical figures of Phinehas and Elijah"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت تەنیا خوا فەرمانڕەوای ئیسرائیلە و شۆڕش دژی ڕۆما ئەرکێکی ئایینییە.",
+     "e": [
+      [
+       "eze",
+       "contended that Yahweh was the sole ruler in Israel"
+      ],
+      [
+       "eze",
+       "rebellion was the Jew's religious duty"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی زانیارییەکان لە یۆسیفووسەوەن کە بە چاوێکی زۆر خراپەوە لێیان دەڕوانێت. تەلموودیش ڕەخنە لە توندوتیژییان دەگرێت.",
+    "e": [
+     [
+      "wze",
+      "Josephus paints a very bleak picture of their activities"
+     ],
+     [
+      "wze",
+      "are condemned for their aggression"
+     ]
+    ]
+   },
+   "sources": {
+    "wze": {
+     "title": "Zealots — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zealots"
+    },
+    "eze": {
+     "title": "Zealots — New Catholic Encyclopedia (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/zealots"
+    }
+   }
+  },
+  {
+   "id": "sicarii",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "fourth-philosophy",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "سیکارییەکان",
+    "orig": "סיקריים",
+    "en": "Sicarii",
+    "aka": [
+     "خەنجەربەدەستەکان"
+    ]
+   },
+   "begin": {
+    "t": "ناوەکە لە سەردەمی فێلیکس، حاکمی ڕۆمانیدا، دەردەکەوێت.",
+    "e": [
+     [
+      "ezs",
+      "The name Sicarii appears for the period of the procuratorship of Felix"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوا سەنگەریان قەڵای مەسادا بوو، تا ڕۆمانەکان گرتیان.",
+    "e": [
+     [
+      "jsi",
+      "held possession of the fortress of Masada until it was taken by the Romans"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لە وشەی لاتینیی «سیکا»وەیە، واتە خەنجەری چەماوە. لەژێر جلەکانیاندا دەیانشاردەوە و نەیارەکانیان لەناو قەرەباڵغیی جەژنەکاندا پێ دەکوشتن.",
+     "e": [
+      [
+       "esi",
+       "derived from the Latin word sica, \"curved dagger\""
+      ],
+      [
+       "esi",
+       "concealed in their clothing, to murder their victims, usually at religious festivals"
+      ]
+     ]
+    },
+    {
+     "t": "فەرماندەکەیان لە مەسادا، ئەلعازاری کوڕی یائیر، لە نەوەی یەهوودای جەلیلی بوو.",
+     "e": [
+      [
+       "ezs",
+       "He was a descendant of the Judas who"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک فەلسەفەی چوارەم، دەیانگوت تەنیا خوا فەرمانڕەوایە و هیچ دەسەڵاتێکی مرۆیی قبووڵ نییە.",
+     "e": [
+      [
+       "wze",
+       "adhered to many of the same principles as the Zealots, including a \"theocratic ideal\""
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوەکە دوژمنەکانیان لێیان ناوە. جگە لە یۆسیفووس سەرچاوەیەکی تر بۆ مێژوویان نییە.",
+    "e": [
+     [
+      "ezs",
+      "such a pejorative name was first given to them by their Roman opponents"
+     ],
+     [
+      "wsi",
+      "there are no sources for the history and activities of the Sicarii"
+     ]
+    ]
+   },
+   "sources": {
+    "ezs": {
+     "title": "Zealots and Sicarii — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/zealots-and-sicarii"
+    },
+    "jsi": {
+     "title": "Sicarii — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/13630-sicarii"
+    },
+    "esi": {
+     "title": "Sicarii — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sicarii"
+    },
+    "wze": {
+     "title": "Zealots — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zealots"
+    },
+    "wsi": {
+     "title": "Sicarii — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sicarii"
+    }
+   }
+  },
+  {
+   "id": "hellenistic-judaism",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "یەهوودییەتی یۆنانیزمان (هێلێنیستی)",
+    "orig": "Ἑλληνισταί",
+    "en": "Hellenistic Judaism",
+    "aka": [
+     "جوولەکە هێلێنیستەکان"
+    ]
+   },
+   "begin": {
+    "t": "دوای داگیرکارییەکانی ئەسکەندەری مەکدۆنی لە کۆتاییی سەدەی چوارەمی پێش زایین سەری هەڵدا.",
+    "e": [
+     [
+      "whe",
+      "both founded in the end of the 4th century BCE in the wake of the conquests of Alexander the Great"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی دووەمی زایینییەوە بەرەو کزی چوو. هۆیەکانی بەتەواوی ڕوون نین.",
+    "e": [
+     [
+      "whe",
+      "The decline of Hellenistic Judaism began in the 2nd century, and the precise causes are not fully understood"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندە سەرەکییەکانی ئەسکەندەرییە لە میسر و ئەنتاکیا بوون.",
+    "e": [
+     [
+      "whe",
+      "the main centers of Hellenistic Judaism were Antioch in Turkey and Alexandria in Egypt"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەو جوولەکانە بوون کە زمان و کولتووری یۆنانییان وەرگرتبوو، بەڵام لە ئاییندا جوولەکە مابوونەوە. فیلۆ دەڵێت لە زماندا یۆنانی بوون.",
+     "e": [
+      [
+       "jhe",
+       "The Jews called themselves Palestinians in religion, but Hellenes in language"
+      ]
+     ]
+    },
+    {
+     "t": "دوای سەرکوتکردنی شۆڕشی ١١٥ ـ ١١٧ی زایینی، کۆمەڵگەی گەورەی ئەسکەندەرییە لەناو چوو.",
+     "e": [
+      [
+       "whe",
+       "Following the Roman suppression of the Diaspora Revolt (115–117 CE), Jewish populations in Egypt"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئایینی جوولەکەیان لەگەڵ فەلسەفە و کولتووری یۆنانیدا کۆ دەکردەوە، بەڵام وازیان لە یەکخواپەرستی نەهێنا.",
+     "e": [
+      [
+       "whe",
+       "combined Jewish religious tradition with elements of Hellenistic culture"
+      ],
+      [
+       "whe",
+       "did not appear to compromise on was the prohibition on polytheism"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئەسکەندەرییە کتێبی پیرۆزیان بە لێکدانەوەی ڕەمزی دەخوێندەوە، شێوازێک کە لە فەیلەسووفە ڕەواقییەکانەوە وەریان گرتبوو.",
+     "e": [
+      [
+       "jhe",
+       "the allegorical explanations which, coming from Stoicism, were applied to the Bible, especially in Alexandria"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "گەورەترین بەرهەمیان وەرگێڕانی کتێبی پیرۆز بۆ یۆنانی بوو، کە بە «حەفتایی» (سێپتواگینتا) ناسراوە. نووسینەکانی فیلۆش هی ئەم ڕەوتەن.",
+     "e": [
+      [
+       "whe",
+       "The major literary product of the contact between Second Temple Judaism and Hellenistic culture is the Septuagint"
+      ],
+      [
+       "whe",
+       "the philosophic and ethical treatises of Philo"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "whe": {
+     "title": "Hellenistic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hellenistic_Judaism"
+    },
+    "jhe": {
+     "title": "Hellenism — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/7535-hellenism"
+    }
+   }
+  },
+  {
+   "id": "herodians",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "هێرۆدسییەکان",
+    "orig": "Ἡρῳδιανοί",
+    "en": "Herodians",
+    "aka": [
+     "لایەنگرانی هێرۆدس"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی پاشا هێرۆدس و جێنشینەکانیدا هەبوون.",
+    "e": [
+     [
+      "jhr",
+      "under the reign of King Herod and his successors"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە پەیمانی نوێدا چەند جارێک لەگەڵ فەریسییەکان وەک نەیاری عیسا ناویان هاتووە.",
+     "e": [
+      [
+       "ehr",
+       "united with the Pharisees against Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک جوولەکە لایان وابوو گەڕانەوەی بنەماڵەی هێرۆدس بۆ پاراستنی گەلەکەیان پێویستە.",
+     "e": [
+      [
+       "ehr",
+       "regarded the reestablishment of the Herodian rule over all of Palestine as necessary"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانویست کەسێک لە بنەماڵەی هێرۆدس بێتەوە سەر تەختی یەهوودا.",
+     "e": [
+      [
+       "whr",
+       "wished to restore a member of the Herodian dynasty to the throne in Judea"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زاناکان کۆک نین: ئینسایکلۆپیدیای جوولەکە بە لایەنێکی کاهینەکانیان دادەنێت و لە بۆیتووسییەکانیان نزیک دەکاتەوە. ئینسایکلۆپیدیای کاسۆلیکی نوێ دەڵێت فیرقەی ئایینی نەبوون.",
+    "e": [
+     [
+      "jhr",
+      "Priestly party under the reign of King Herod"
+     ],
+     [
+      "ehr",
+      "did not constitute a religious sect"
+     ]
+    ]
+   },
+   "sources": {
+    "jhr": {
+     "title": "Herodians — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/7605-herodians"
+    },
+    "ehr": {
+     "title": "Herodians — New Catholic Encyclopedia (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/herodians"
+    },
+    "whr": {
+     "title": "Herodians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Herodians"
+    }
+   }
+  },
+  {
+   "id": "hemerobaptists",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "essenes",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "هێمیرۆباپتیستەکان",
+    "orig": "טובלי שחרית",
+    "en": "Hemerobaptists",
+    "aka": [
+     "تۆڤلی شەحەریت",
+     "خۆشۆرانی بەیانی"
+    ]
+   },
+   "begin": {
+    "t": "هێگێسیپۆس (سەدەی دووەم) وەک یەکێک لە حەوت فیرقەکەی جوولەکە ناویان دەبات.",
+    "e": [
+     [
+      "jhb",
+      "mentions the Hemerobaptists as one of the seven Jewish sects"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی سێیەمی زایینیدا هێشتا پاشماوەیەکیان مابوو.",
+    "e": [
+     [
+      "jhb",
+      "In the time of Joshua b. Levi (3d cent.) a remnant still existed"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوە یۆنانییەکەیان واتای ئەوانەیە کە هەموو ڕۆژێک خۆیان دەشۆن.",
+     "e": [
+      [
+       "whb",
+       "(Greek: 'day bathers') were a Jewish sect mentioned by some early Christian writers"
+      ]
+     ]
+    },
+    {
+     "t": "نووسراوێکی کۆنی مەسیحی یەحیای لەئاوهەڵکێش بە یەکێک لەوان دەزانێت.",
+     "e": [
+      [
+       "jhb",
+       "speak of John the Baptist as a Hemerobaptist"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەموو بەیانییەک پێش نوێژ خۆیان دەشووشت، بۆ ئەوەی ناوی خوا بە جەستەیەکی پاکەوە بهێنن.",
+     "e": [
+      [
+       "jhb",
+       "bathed every morning before the hour of prayer in order to pronounce the name of God with a clean body"
+      ]
+     ]
+    },
+    {
+     "t": "ئەپیفانیۆس دەڵێت لایان وابوو کەس بەبێ خۆشۆردنی ڕۆژانە ڕزگار نابێت.",
+     "e": [
+      [
+       "minor",
+       "asserts that the Hemerobaptists deny future salvation to persons who do not undergo daily baptism"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە نووسینی خۆیانەوە هیچ نەماوەتەوە. هەندێک زانا وەک لقێکی ئێسێنییەکان دایان دەنێن، هەندێکیش وەک کۆمەڵێکی توندی ناو فەریسییەکان.",
+    "e": [
+     [
+      "minor",
+      "The Hemerobaptists were probably a division of the Essenes"
+     ],
+     [
+      "whb",
+      "the latter group might have been an extreme faction within the Pharisaic tradition"
+     ]
+    ]
+   },
+   "sources": {
+    "jhb": {
+     "title": "Hemerobaptists — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/7551-hemerobaptists"
+    },
+    "whb": {
+     "title": "Hemerobaptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hemerobaptists"
+    },
+    "minor": {
+     "title": "Sects, Minor — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sects-minor"
+    }
+   }
+  },
+  {
+   "id": "banaim",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "essenes",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بەنائیم",
+    "orig": "בנאים",
+    "en": "Bana'im",
+    "aka": [
+     "Bannaim"
+    ]
+   },
+   "begin": {
+    "t": "گوایە لە سەدەی دووەمی زایینیدا لە فەلەستین هەبوون.",
+    "e": [
+     [
+      "jba",
+      "A supposed sect of an Essene order, among Palestinian Jews of the second century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناویان تەنیا یەک جار لە میشنادا هاتووە (میقڤائۆت ٩:٦).",
+     "e": [
+      [
+       "jba",
+       "The only passage in which the name occurs is Miḳwaot ix. 6"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆر گرنگییان بە پاکیی جلوبەرگ دەدا. پێش خستنەناو ئاوی پاککەرەوە نەدەبوو پەڵەیەکی قوڕیشی پێوە بێت.",
+     "e": [
+      [
+       "jba",
+       "these people are very particular concerning the cleanliness of their clothing"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر لە زاناکان گومانیان هەیە کە بەڕاستی فیرقەیەک هەبووبێت. وشەکە لەوانەیە تەنیا واتای «خۆشۆر»ی هەبێت.",
+    "e": [
+     [
+      "minor",
+      "the word means simply \"bathers\" and refers more to the clothing and its cleanliness at the bath than to a specific sect"
+     ]
+    ]
+   },
+   "sources": {
+    "jba": {
+     "title": "Bannaim — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/2447-bannaim"
+    },
+    "minor": {
+     "title": "Sects, Minor — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sects-minor"
+    }
+   }
+  },
+  {
+   "id": "maghariyya",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مەغارییە",
+    "orig": "المغارية",
+    "en": "Maghariyya (Magharians)",
+    "aka": [
+     "خەڵکی ئەشکەوت"
+    ]
+   },
+   "begin": {
+    "t": "بەپێی قەرقەسانی، زانای قەرائیی سەدەی دەیەم، لە سەدەی یەکەمی پێش زایین دامەزراون.",
+    "e": [
+     [
+      "jma",
+      "this sect was founded in the first century before the common era"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان واتای خەڵکی ئەشکەوتەکانە، چونکە کتێبەکانیان لە ئەشکەوتدا هەڵدەگرت.",
+     "e": [
+      [
+       "jma",
+       "derived its designation from the fact that it kept its books in caves"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا لەوە بەرزترە تێکەڵ بە ماددە بێت، بۆیە فریشتەیەک جیهانی دروست کردووە و نوێنەرایەتیی ئەو دەکات.",
+     "e": [
+      [
+       "jma",
+       "Believing God to be too sublime to mingle with matter"
+      ],
+      [
+       "jma",
+       "This power was an angel who produced the world"
+      ]
+     ]
+    },
+    {
+     "t": "ئەو ئایەتانەی وەک مرۆڤ باسی خوا دەکەن، لای ئەوان مەبەست لێیان ئەو فریشتەیەیە.",
+     "e": [
+      [
+       "jma",
+       "to whom are referable all the anthropomorphic expressions concerning God found in the Bible"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "دوو کتێبیان بەناوبانگ بوو: نووسینەکانی کەسێک بە ناوی «ئەسکەندەرانی» و کتێبێکی دواتر بە ناوی «سیفەر یەدووعا».",
+     "e": [
+      [
+       "minor",
+       "Two writings of importance, the Alexandrian and a later work, Sefer Yadu'a, were kept"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەرکاڤی زانای مێژوو بە ئێسێنییەکانیان دادەنێت، چونکە قەرقەسانی لە لیستی فیرقەکاندا ناوی ئێسێنییەکانی نەبردووە.",
+    "e": [
+     [
+      "minor",
+      "Kirkis?n?'s omission of the Essenes from his list of the Jewish sects"
+     ]
+    ]
+   },
+   "sources": {
+    "jma": {
+     "title": "Maghariyyah, Al- — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/10262-maghariyyah-al"
+    },
+    "minor": {
+     "title": "Sects, Minor — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sects-minor"
+    }
+   }
+  },
+  {
+   "id": "hypsistarians",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "هیپسیستارییەکان",
+    "orig": "Ὑψιστάριοι",
+    "en": "Hypsistarians",
+    "aka": [
+     "پەرستیارانی خوای هەرە بەرز"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی یەکەمی زایینیدا لە ناوچەی بۆسفۆر دەژیان و تا سەدەی چوارەم لە ئاسیای بچووکدا جار جار ناویان دێت.",
+    "e": [
+     [
+      "minor",
+      "lived on the Bosphorus in the first century c.e. and were found from time to time in Asia Minor until the fourth century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرووپێکی نیوەجوولەکە بوون. باوکی گریگۆریی نازیانزی، پیاوی ئایینیی مەسیحی، پێش ئەوەی ببێتە مەسیحی یەکێک بوو لەوان.",
+     "e": [
+      [
+       "minor",
+       "a semi-Jewish sect who worshiped God under the name"
+      ],
+      [
+       "why",
+       "who was a Hypsistarian before his conversion to Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "بۆچوونی باو ئەوەیە پاشماوەی ئەو کەسانە بووبن کە ڕوویان لە یەهوودییەت کردبوو.",
+     "e": [
+      [
+       "minor",
+       "they were undoubtedly a remnant of Jewish proselytes"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەک خوایان بە ناوی «هەرە بەرز و هەرە بەتوانا» دەپەرست.",
+     "e": [
+      [
+       "minor",
+       "The most High and Almighty One"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژی شەممە و هەندێک یاسای خواردنیان دەپاراست، بەڵام خەتەنەیان نەدەکرد. ڕێزیان لە ئاگر و چرا دەگرت.",
+     "e": [
+      [
+       "why",
+       "they observe the Sabbath and petty regulations as to certain meats, but despise circumcision"
+      ],
+      [
+       "why",
+       "reverence fire and lights"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکانیان لە نووسەرانی مەسیحییەوەن: گریگۆریی نازیانزی و گریگۆریی نیسا.",
+    "e": [
+     [
+      "bhy",
+      "All that subsequent writers have said of this sect is derived from the above statements"
+     ]
+    ]
+   },
+   "sources": {
+    "minor": {
+     "title": "Sects, Minor — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sects-minor"
+    },
+    "why": {
+     "title": "Hypsistarians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hypsistarians"
+    },
+    "bhy": {
+     "title": "Hypsistarians — McClintock & Strong Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/H/hypsistarians.html"
+    }
+   }
+  },
+  {
+   "id": "masbotheans",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مەسبۆتییەکان",
+    "orig": "Μασβωθαῖοι",
+    "en": "Masbotheans",
+    "aka": [
+     "Masbothæans"
+    ]
+   },
+   "begin": {
+    "t": "تەنیا لە لیستی هێگێسیپۆسی سەدەی دووەمدا، کە ئەوسابیۆس گواستوویەتییەوە، ناویان ماوە.",
+    "e": [
+     [
+      "eus4",
+      "Essenes, Galileans, Hemerobaptists, Masbothæans, Samaritans, Sadducees, Pharisees"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هێگێسیپۆس دەیانگەڕێنێتەوە بۆ کەسێک بە ناوی ماسبۆتیۆس.",
+    "e": [
+     [
+      "eus4",
+      "Masbotheus, from whom came the Masbothæans"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێکن لەو حەوت بۆچوونەی ناو جوولەکە کە هێگێسیپۆس دەیانژمێرێت.",
+     "e": [
+      [
+       "eus4",
+       "various opinions in the circumcision, among the children of Israel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هیچ سەرچاوەیەک باوەڕەکانیان ڕوون ناکاتەوە. هێگێسیپۆس تەنیا دەڵێت هەریەکە لەو گرووپانە بۆچوونی تایبەتی خۆی هەبوو.",
+     "e": [
+      [
+       "eus4",
+       "Each introduced privately and separately his own peculiar opinion"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەنیا لە ڕێگەی نەیارە مەسیحییەکانیانەوە ناسراون. هەندێک نووسەری کۆن دامەزرێنەرەکەیان بە شوێنکەوتەی سیمۆنی جادووگەر دادەنێت.",
+    "e": [
+     [
+      "bma",
+      "is said by some of the ancients to have been a follower of Simon Magus"
+     ]
+    ]
+   },
+   "sources": {
+    "eus4": {
+     "title": "Eusebius, Church History, Book IV — New Advent",
+     "url": "https://www.newadvent.org/fathers/250104.htm"
+    },
+    "bma": {
+     "title": "Masbotheans — McClintock & Strong Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/M/masbotheans.html"
+    }
+   }
+  },
+  {
+   "id": "genistae-meristae",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "جینیستییەکان و مێریستییەکان",
+    "orig": "Γενισταί, Μερισταί",
+    "en": "Genistae and Meristae",
+    "aka": [
+     "Genistæ",
+     "Meristæ"
+    ]
+   },
+   "begin": {
+    "t": "یوستینی شەهید لە سەدەی دووەمی زایینیدا، لە گفتوگۆکەی لەگەڵ تریفۆ، ناویان دەبات.",
+    "e": [
+     [
+      "just",
+      "similar sects of Genistæ, Meristæ, Galilæans, Hellenists, Pharisees, Baptists"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یوستین لەگەڵ سەدووقی و جەلیلی و هێلێنیست و فەریسییەکاندا وەک فیرقەی جوولەکە دەیانژمێرێت.",
+     "e": [
+      [
+       "just",
+       "the Sadducees, or similar sects of Genistæ, Meristæ"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕەکانیان نازانرێن. یوستین تەنیا ناویان دەهێنێت و وەک نەیارێک دەڵێت بە ناو جوولەکەن.",
+     "e": [
+      [
+       "just",
+       "are [only] called Jews and children of Abraham"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "جگە لەم ناوهێنانە کورتە لە نووسینی نەیارێکی مەسیحیدا، شتێکی متمانەپێکراو لەبارەیانەوە نەدۆزرایەوە.",
+    "e": [
+     [
+      "just",
+      "if he would rightly consider it, would not admit that the Sadducees"
+     ]
+    ]
+   },
+   "sources": {
+    "just": {
+     "title": "Justin Martyr, Dialogue with Trypho, 69–88 — New Advent",
+     "url": "https://www.newadvent.org/fathers/01286.htm"
+    }
+   }
+  },
+  {
+   "id": "samaritans",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": null,
+   "type": "ئایین",
+   "status": "living",
+   "names": {
+    "ku": "سامیرییەکان",
+    "orig": "ࠔࠌࠓࠩࠉࠌ",
+    "en": "Samaritans",
+    "aka": [
+     "شەمەریم",
+     "ئیسرائیلییە سامیرییەکان",
+     "بەنی ئیسرائیل"
+    ]
+   },
+   "begin": {
+    "t": "سامیرییەکان خۆیان سەرەتای جیابوونەوەکە دەگەڕێننەوە بۆ سەردەمی عێلی کاهین، کە بە بۆچوونی ئەوان کێوی گەریزیمی بەجێ هێشت و لە شیلۆ قوربانگەیەکی تری دانا.",
+    "e": [
+     [
+      "wsm",
+      "traces the schism to High Priest Eli leaving Mount Gerizim"
+     ],
+     [
+      "wsm",
+      "building a competing altar in nearby Shiloh"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە دوو شوێن دەژین: نابلوس (شەخەم) لە پاڵ کێوی گەریزیم، لەگەڵ شاری حۆلۆن لە ئیسرائیل.",
+    "e": [
+     [
+      "esm",
+      "the first was in Shechem, under the government of the Hashemite Kingdom of Jordan"
+     ],
+     [
+      "esm",
+      "including both Shechem and Holon"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ٢٠٢٥ نزیکەی ٩٠٠ کەس بوون. لە کۆتاییی دەسەڵاتی عوسمانیدا تەنیا ١٤٦ کەس لە نابلوس مابوونەوە.",
+    "e": [
+     [
+      "wsm",
+      "As of 2025"
+     ],
+     [
+      "wsm",
+      "there are approximately 900 registered communal Samaritans"
+     ],
+     [
+      "esm",
+      "With the end of Ottoman rule, a total of 146 Samaritans remained in Shechem"
+     ]
+    ]
+   },
+   "split": {
+    "t": "جوولەکە چیرۆکێکی تر دەگێڕنەوە: ئاشوورییەکان دوای گرتنی سامیرە خەڵکی بیانییان لەوێ نیشتەجێ کرد و سامیرییەکان لەوانەوە هاتوون. نووسەرانی کۆن بە «کووتی» ناویان دەبەن.",
+    "e": [
+     [
+      "esm",
+      "originated in the Assyrian post-conquest settlement of populations from Babylon"
+     ],
+     [
+      "esm",
+      "came to be referred to as Cutheans and Samaritans"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە نەوە و شوێنکەوتەی ڕاستەقینەی ئیسرائیلی کۆن دەزانن، نەک بە لقێک لە یەهوودییەت. لایان وایە یەهوودییەت لە عێلییەوە لای داوە.",
+     "e": [
+      [
+       "esm",
+       "Samaritans consider themselves to be the true followers of the ancient Israelite religious line"
+      ],
+      [
+       "esm",
+       "Judaism only the continuation of Eli's heresy"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٤٩ ئیسرائیل بەپێی «یاسای گەڕانەوە» وەک هاووڵاتی دانی پێدا نان.",
+     "e": [
+      [
+       "esm",
+       "in 1949 the Samaritans were recognized as citizens under the Law of Return"
+      ]
+     ]
+    },
+    {
+     "t": "زانایان دەڵێن سەرەتای مێژوویان ڕوون نییە، چونکە سەرچاوەکان لە ڕووداوەکانەوە دوورن و ئەوانەی دەرەوە زۆر جار دژیانن.",
+     "e": [
+      [
+       "esm",
+       "the origins and early history of the Samaritans are quite problematic"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەک خوا دەپەرستن و بە هیچ شێوەیەک بە مرۆڤی ناچوێنن.",
+     "e": [
+      [
+       "jsm",
+       "The unity of God"
+      ],
+      [
+       "jsm",
+       "the careful avoidance of anthropomorphic expressions"
+      ]
+     ]
+    },
+    {
+     "t": "مووسا لای ئەوان تاکە پێغەمبەرە. تەنیا تەورات بە کتێبی خوا دەزانن و کتێبەکانی تری تەنەخ وەرناگرن.",
+     "e": [
+      [
+       "jsm",
+       "Moses as the only prophet"
+      ],
+      [
+       "jsm",
+       "they reject all the Jewish books except the Pentateuch"
+      ]
+     ]
+    },
+    {
+     "t": "شوێنی پیرۆزیان کێوی گەریزیمە، نەک ئۆرشەلیم.",
+     "e": [
+      [
+       "wsm",
+       "the summit of Mount Gerizim is the true location of God's Holy Place"
+      ]
+     ]
+    },
+    {
+     "t": "چاوەڕێی کەسێکن بە ناوی «تاهێب» (گەڕێنەرەوە)، کە پێغەمبەر دەبێت و سەردەمی ڕەزامەندیی خوا دەگەڕێنێتەوە.",
+     "e": [
+      [
+       "wsm",
+       "a prophet known as the \"Taheb\" (Restorer)"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵانە لەسەر کێوی گەریزیم قوربانیی جەژنی پەسخ دەکەن.",
+     "e": [
+      [
+       "wsm",
+       "climaxing with the sacrifice of up to 40 sheep"
+      ],
+      [
+       "wsm",
+       "the summit of Mount Gerizim is the true location"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "تەوراتی سامیری نزیکەی شەش هەزار جیاوازیی لەگەڵ تەوراتی جوولەکە هەیە. زۆربەیان وەک یەکن و لە یەک بنەچەوە هاتوون.",
+     "e": [
+      [
+       "wsm",
+       "There are some 6,000 differences between the Samaritan"
+      ],
+      [
+       "esm",
+       "they are almost the same, which can only mean that both derive from the same original"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wsm": {
+     "title": "Samaritanism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Samaritanism"
+    },
+    "esm": {
+     "title": "Samaritans — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/samaritans"
+    },
+    "jsm": {
+     "title": "Samaritans — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/13059-samaritans"
+    }
+   }
+  },
+  {
+   "id": "dositheans",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "samaritans",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "دۆسیتییەکان",
+    "orig": "דוסתאן / الدوستان",
+    "en": "Dositheans",
+    "aka": [
+     "دوستان",
+     "دۆسیتانییە"
+    ]
+   },
+   "begin": {
+    "t": "سەرچاوەکان کۆک نین: هەندێک دەڵێن دۆسیتیۆس لە سەدەی یەکەمی زایینیدا ژیاوە، بەڵام مێژوونووسی سامیری ئەبولفەتح فیرقەکە دەباتەوە پێش ئەسکەندەری مەکدۆنی.",
+    "e": [
+     [
+      "jdo",
+      "lived probably in the first century of the common era"
+     ],
+     [
+      "jdo",
+      "places the origin of the Dosithean sect in the time before Alexander the Great"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دۆسیتیۆس. ئۆریگێن دەڵێت خۆی بە مەسیح ناساند و شوێنکەوتووانی دەیانگوت نەمردووە.",
+    "e": [
+     [
+      "jdo",
+      "Dositheus pretended to be the Christ (Messiah)"
+     ],
+     [
+      "jdo",
+      "that he never suffered death, but was still alive"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەردەمی عەبباسییەکاندا هێشتا مابوون. لەوانەیە دواتر لەناو سامیرییەکانی تردا توابنەوە.",
+    "e": [
+     [
+      "jdo",
+      "the sect may in consequence have been absorbed by the Samaritans"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مەسعوودی لە سەدەی دەیەمدا سامیرییەکان دەکات بە دوو فیرقە: کووشان و دوستان. شەهرستانیش بە «کووستانییە» و «دوستانییە» ناویان دەبات.",
+     "e": [
+      [
+       "jdo",
+       "says that the Samaritans were divided into two sects"
+      ],
+      [
+       "sh0",
+       "وافترقت السامرة إلى دوستانيه وهم الألفانية، وإلى كوستانية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەموو مانگێکیان بە سی ڕۆژ دادەنا و جەژنەکانیان بە جۆرێکی جیاواز لە سامیرییەکانی تر دەکرد.",
+     "e": [
+      [
+       "jdo",
+       "counting thirty days in every month, without variation"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەڵێت دوستانییەکان لایان وابوو پاداشت و سزا لەم دنیایەدایە، بەڵام گرووپەکەی تر (کووستانییە) باوەڕیان بە دواڕۆژ هەبوو.",
+     "e": [
+      [
+       "sh",
+       "والدوستانية تزعم أن الثواب والعقاب في الدنيا"
+      ],
+      [
+       "sh0",
+       "وافترقت السامرة إلى دوستانيه وهم الألفانية"
+      ]
+     ]
+    },
+    {
+     "t": "ئەپیفانیۆس دەڵێت باوەڕیان بە زیندووبوونەوە هەبوو و گۆشتیان نەدەخوارد.",
+     "e": [
+      [
+       "bss",
+       "they were believers in the resurrection and austere in their manner of life, avoiding animal food"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکان لە نەیارەکانیانەوەن (باوکانی کڵێسا و سامیرییەکانی تر) و زۆر جار دژی یەکترن.",
+    "e": [
+     [
+      "bss",
+      "it is impossible to reconcile the discordant testimony"
+     ]
+    ]
+   },
+   "sources": {
+    "jdo": {
+     "title": "Dositheus — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/5293-dositheus"
+    },
+    "sh": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢٤ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/261"
+    },
+    "sh0": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢٣ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/260"
+    },
+    "bss": {
+     "title": "Samaritan Sects — McClintock & Strong Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/S/samaritan-sects.html"
+    }
+   }
+  },
+  {
+   "id": "sebuaeans",
+   "religion": "judaism",
+   "group": "judaism-temple",
+   "parent": "samaritans",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سەبووئییەکان",
+    "orig": "Σεβουαῖοι",
+    "en": "Sebuaeans",
+    "aka": [
+     "Sabuæans"
+    ]
+   },
+   "begin": {
+    "t": "ئەپیفانیۆس وەک یەکێک لە چوار فیرقەکەی سامیرییەکان ناویان دەبات.",
+    "e": [
+     [
+      "bss",
+      "mentions four different sects — the Essenes, Sebuaeans, Gorthenians, and Dositheans"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەرچاوە ڕەببانییەکان بە ئاماژەیەکی ناڕوون باسی کەسێک بە ناوی سەبیوس دەکەن.",
+    "e": [
+     [
+      "jdo",
+      "obscure references to Dositheus and Sabbæus as the two founders"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەپیفانیۆس لە پاڵیاندا «گۆرتییەکان»یش وەک فیرقەیەکی سامیری ناو دەبات، بەڵام هیچ شتێک لەبارەیانەوە نازانرێت.",
+     "e": [
+      [
+       "bss",
+       "Of the Gorthenians, termed by Nicetas Sorothenians, nothing whatever is known"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ساڵیان لە سەرەتای پاییزەوە دەست پێ دەکرد. جەژنی نانی فەتیرەیان لە پاییز و جەژنی کەپرەکانیان لە بەهاردا دەکرد.",
+     "e": [
+      [
+       "bss",
+       "commencing the year in the early autumn"
+      ],
+      [
+       "bss",
+       "that of Tabernacles in the spring"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکان زۆر کەمن و تەنیا لە ڕێگەی نەیارێکی مەسیحییەوە گەیشتوون.",
+    "e": [
+     [
+      "jsm",
+      "as existing among the Samaritans, nothing is known with certainty"
+     ]
+    ]
+   },
+   "sources": {
+    "bss": {
+     "title": "Samaritan Sects — McClintock & Strong Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/S/samaritan-sects.html"
+    },
+    "jdo": {
+     "title": "Dositheus — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/5293-dositheus"
+    },
+    "jsm": {
+     "title": "Samaritans — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/13059-samaritans"
+    }
+   }
+  }
+ ]
+}

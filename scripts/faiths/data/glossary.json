@@ -1,0 +1,6397 @@
+{
+ "kind": "glossary",
+ "entries": [
+  {
+   "id": "w-antiochus-iv",
+   "cls": "person",
+   "names": {
+    "ku": "ئەنتیۆکۆسی چوارەم",
+    "orig": "Ἀντίοχος ὁ Ἐπιφανής",
+    "en": "Antiochus IV Epiphanes"
+   },
+   "forms": [
+    "ئەنتیۆکۆسی چوارەم",
+    "ئەنتیۆخۆسی چوارەم",
+    "ئەنتیۆکوسی چوارەم"
+   ],
+   "about": [
+    {
+     "t": "پاشای ئیمپراتۆریەتیی سلووکی بوو، لە ١٧٥ی پێش زایینەوە تا مردنی لە ١٦٤ی پێش زایین.",
+     "e": [
+      [
+       "w1",
+       "was king of the Seleucid Empire from 175 BC until his death in 164 BC"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەردەمی ئەودا جوولەکەکان چەوسێنرانەوە و مەکابییەکان ڕاپەڕین.",
+     "e": [
+      [
+       "w1",
+       "his persecution of the Jews of Judea and Samaria, and the rebellion of the Jewish Maccabees"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Antiochus IV Epiphanes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes"
+    }
+   }
+  },
+  {
+   "id": "w-maccabean-revolt",
+   "cls": "event",
+   "names": {
+    "ku": "شۆڕشی مەکابییەکان",
+    "orig": "מרד המכבים",
+    "en": "Maccabean Revolt"
+   },
+   "forms": [
+    "شۆڕشی مەکابییەکان",
+    "شۆڕشی مەکابی",
+    "ڕاپەڕینی مەکابییەکان"
+   ],
+   "about": [
+    {
+     "t": "ڕاپەڕینێکی جوولەکە بوو بە سەرکردایەتیی مەکابییەکان، دژی ئیمپراتۆریەتیی سلووکی و کاریگەریی یۆنانی لەسەر ژیانی جوولەکە.",
+     "e": [
+      [
+       "w1",
+       "was a Jewish rebellion led by the Maccabees against the Seleucid Empire and against Hellenistic influence on Jewish life"
+      ]
+     ]
+    },
+    {
+     "t": "قۆناغی سەرەکیی لە ١٦٧ تا ١٦٠ی پێش زایین بوو. لە کۆتاییدا مەکابییەکان سەربەخۆییان بەدەست هێنا.",
+     "e": [
+      [
+       "w1",
+       "The main phase of the revolt lasted from 167 to 160 BCE"
+      ],
+      [
+       "w1",
+       "with the Maccabees eventually attaining independence"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Maccabean Revolt — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maccabean_Revolt"
+    }
+   }
+  },
+  {
+   "id": "w-maccabees",
+   "cls": "person",
+   "names": {
+    "ku": "مەکابییەکان",
+    "orig": "מכבים",
+    "en": "Maccabees"
+   },
+   "forms": [
+    "مەکابییەکان",
+    "مەکابی"
+   ],
+   "about": [
+    {
+     "t": "شۆڕشگێڕانێکی جوولەکە بوون کە یەهوودایان لەژێر دەستی ئیمپراتۆریەتیی سلووکی دەرهێنایەوە.",
+     "e": [
+      [
+       "w1",
+       "who re-took control of Judea, which at the time was occupied by the Seleucid Empire"
+      ]
+     ]
+    },
+    {
+     "t": "سەرکردەکانیان، حەشمۆنییەکان، بنەماڵەیەکی فەرمانڕەوایان دامەزراند.",
+     "e": [
+      [
+       "w1",
+       "Its leaders, the Hasmoneans, founded the Hasmonean dynasty"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Maccabees — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maccabees"
+    }
+   }
+  },
+  {
+   "id": "w-mattathias",
+   "cls": "person",
+   "names": {
+    "ku": "مەتاتیا",
+    "orig": "מתתיהו",
+    "en": "Mattathias"
+   },
+   "forms": [
+    "مەتاتیا",
+    "مەتاتیاس"
+   ],
+   "about": [
+    {
+     "t": "کاهینێکی جوولەکە بوو کە یارمەتیی هەڵگیرساندنی شۆڕشی مەکابییەکانی دا.",
+     "e": [
+      [
+       "w1",
+       "who helped spark the Maccabean Revolt against the Hellenistic Seleucid Empire"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکەکەی لە کتێبی یەکەمی مەکابییەکان و نووسینەکانی یۆسیفووسدا هاتووە.",
+     "e": [
+      [
+       "w1",
+       "related in the deuterocanonical book of 1 Maccabees and in the writings of Josephus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mattathias — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mattathias"
+    }
+   }
+  },
+  {
+   "id": "w-hasmoneans",
+   "cls": "person",
+   "names": {
+    "ku": "حەشمۆنییەکان",
+    "orig": "חשמונאים",
+    "en": "Hasmonean dynasty"
+   },
+   "forms": [
+    "حەشمۆنییەکان",
+    "حەشمۆنی"
+   ],
+   "about": [
+    {
+     "t": "بنەماڵەیەکی فەرمانڕەوای جوولەکە بوو لە یەهوودا، لە نزیکەی ١٤١ تا ٣٧ی پێش زایین.",
+     "e": [
+      [
+       "w1",
+       "was the Jewish ruling dynasty of Judea during the Hellenistic times of the Second Temple period"
+      ],
+      [
+       "w1",
+       "from c. 141 BC to 37 BC"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Hasmonean dynasty — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasmonean_dynasty"
+    }
+   }
+  },
+  {
+   "id": "w-books-of-maccabees",
+   "cls": "book",
+   "names": {
+    "ku": "کتێبەکانی مەکابییەکان",
+    "orig": "ספרי המכבים",
+    "en": "Books of the Maccabees"
+   },
+   "forms": [
+    "کتێبەکانی مەکابییەکان",
+    "کتێبی مەکابییەکان",
+    "کتێبی یەکەمی مەکابییەکان",
+    "کتێبی دووەمی مەکابییەکان",
+    "یەکەمی مەکابییەکان",
+    "دووەمی مەکابییەکان"
+   ],
+   "about": [
+    {
+     "t": "چەند کتێبێکن کە هەموو کڵێساکان وەک یەک نایانخەنە ناو کتێبی پیرۆز. کاسۆلیک دوو کتێبی یەکەم بە پیرۆز دادەنێت و ئۆرتۆدۆکسی ڕۆژهەڵات سێ کتێبی یەکەم.",
+     "e": [
+      [
+       "w1",
+       "The first two books are considered canonical by the Catholic Church and the first three books are considered canonical by the Eastern Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Books of the Maccabees — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Books_of_the_Maccabees"
+    }
+   }
+  },
+  {
+   "id": "w-alcimus",
+   "cls": "person",
+   "names": {
+    "ku": "ئەلکیمۆس",
+    "orig": "Ἄλκιμος",
+    "en": "Alcimus"
+   },
+   "forms": [
+    "ئەلکیمۆس"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "سەرکاهینی ئیسرائیل بوو لە ١٦٢ تا ١٥٩ی پێش زایین. لایەنگری دەسەڵاتی سلووکی بوو و دژی شۆڕشی مەکابییەکان وەستا.",
+     "e": [
+      [
+       "w1",
+       "High Priest of Israel for three years from 162–159 BCE"
+      ],
+      [
+       "w1",
+       "favored the ruling government of the Seleucid Empire (Greek Syria) and opposed the Maccabean Revolt"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Alcimus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Alcimus"
+    }
+   }
+  },
+  {
+   "id": "w-hellenization",
+   "cls": "idea",
+   "names": {
+    "ku": "بەیۆنانیکردن",
+    "orig": "",
+    "en": "Hellenization"
+   },
+   "forms": [
+    "بەیۆنانیکردن",
+    "بەیۆنانیبوون",
+    "بە یۆنانیکردن"
+   ],
+   "about": [
+    {
+     "t": "واتە گەلانی تر کولتوور و ئایین و زمان و ناسنامەی یۆنانی وەربگرن.",
+     "e": [
+      [
+       "w1",
+       "the adoption of Greek culture, religion, language, and identity by non-Greeks"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Hellenization — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hellenization"
+    }
+   }
+  },
+  {
+   "id": "w-torah",
+   "cls": "book",
+   "names": {
+    "ku": "تەورات",
+    "orig": "תורה",
+    "en": "Torah"
+   },
+   "forms": [
+    "تەورات"
+   ],
+   "about": [
+    {
+     "t": "پێنج کتێبی یەکەمی کتێبی پیرۆزی جوولەکەیە: پەیدابوون، دەرچوون، لێڤییەکان، ژمارەکان و دواوتار. پێی دەگوترێت پێنج کتێبەکەی مووسا.",
+     "e": [
+      [
+       "w1",
+       "the compilation of the first five books of the Hebrew Bible, namely the books of Genesis, Exodus, Leviticus, Numbers and Deuteronomy"
+      ],
+      [
+       "w1",
+       "the Five Books of Moses"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Torah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Torah"
+    }
+   }
+  },
+  {
+   "id": "w-tanakh",
+   "cls": "book",
+   "names": {
+    "ku": "تەنەخ",
+    "orig": "תנ״ך",
+    "en": "Hebrew Bible (Tanakh)"
+   },
+   "forms": [
+    "تەنەخ"
+   ],
+   "about": [
+    {
+     "t": "کتێبی پیرۆزی جوولەکەیە و لە سێ بەش پێک دێت: تەورات، پێغەمبەران (نەڤیئیم) و نووسراوەکان (کەتووڤیم).",
+     "e": [
+      [
+       "w1",
+       "the canonical collection of Hebrew scriptures"
+      ],
+      [
+       "w1",
+       "the five books of Moses), the Nevi'im (lit. 'Prophets'), and the Ketuvim (lit. 'Writings')"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Hebrew Bible — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hebrew_Bible"
+    }
+   }
+  },
+  {
+   "id": "w-mishnah",
+   "cls": "book",
+   "names": {
+    "ku": "میشنا",
+    "orig": "משנה",
+    "en": "Mishnah"
+   },
+   "forms": [
+    "میشنا"
+   ],
+   "about": [
+    {
+     "t": "یەکەم کۆکراوەی نووسراوی نەریتە زارەکییەکانی جوولەکەیە. یەهوودا هەناسی کۆی کردەوە.",
+     "e": [
+      [
+       "w1",
+       "the first written collection of the Jewish oral traditions"
+      ],
+      [
+       "w1",
+       "Judah ha-Nasi compiled the Mishnah in its current form"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mishnah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mishnah"
+    }
+   }
+  },
+  {
+   "id": "w-talmud",
+   "cls": "book",
+   "names": {
+    "ku": "تەلموود",
+    "orig": "תלמוד",
+    "en": "Talmud"
+   },
+   "forms": [
+    "تەلموود"
+   ],
+   "about": [
+    {
+     "t": "کتێبێکی سەرەکیی یەهوودییەتی ڕەببانییە و سەرچاوەیەکی یەکەمی یاسای جوولەکەیە. لە میشنا و شیکردنەوەکەی پێک دێت کە پێی دەگوترێت گەمارا.",
+     "e": [
+      [
+       "w1",
+       "is a central text of Rabbinic Judaism, and a primary source of Jewish law"
+      ],
+      [
+       "w1",
+       "compiled in the Mishnah and its commentaries, the Gemara"
+      ]
+     ]
+    },
+    {
+     "t": "کاتێک تەنیا دەگوترێت «تەلموود»، بەزۆری مەبەست تەلموودی بابلە، نەک تەلموودی ئۆرشەلیم کە کۆنترە.",
+     "e": [
+      [
+       "w1",
+       "commonly refers to the Babylonian Talmud (Talmud Bavli), not the earlier Jerusalem Talmud"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Talmud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Talmud"
+    }
+   }
+  },
+  {
+   "id": "w-jerusalem-talmud",
+   "cls": "book",
+   "names": {
+    "ku": "تەلموودی ئۆرشەلیم",
+    "orig": "תלמוד ירושלמי",
+    "en": "Jerusalem Talmud"
+   },
+   "forms": [
+    "تەلموودی ئۆرشەلیم",
+    "یەرووشەلمی"
+   ],
+   "about": [
+    {
+     "t": "کۆمەڵێک شیکردنەوەی ڕابییەکانە لەسەر میشنا. لە ناوچەی جەلیل نووسراوە، نەک لە ئۆرشەلیم.",
+     "e": [
+      [
+       "w1",
+       "is a collection of rabbinic commentary on the Mishnah"
+      ],
+      [
+       "w1",
+       "Since this Talmud originated in Galilee"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Jerusalem Talmud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jerusalem_Talmud"
+    }
+   }
+  },
+  {
+   "id": "w-midrash",
+   "cls": "book",
+   "names": {
+    "ku": "میدراش",
+    "orig": "מדרש",
+    "en": "Midrash"
+   },
+   "forms": [
+    "میدراش"
+   ],
+   "about": [
+    {
+     "t": "جۆرێکە لە تەفسیری جوولەکە بۆ کتێبی پیرۆز. وشەکە واتای تەفسیر یان خوێندنی قووڵی دەقە.",
+     "e": [
+      [
+       "w1",
+       "is a genre of Jewish Biblical exegesis"
+      ],
+      [
+       "w1",
+       "The word itself means \"textual interpretation\", \"study\", or \"exegesis\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Midrash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Midrash"
+    }
+   }
+  },
+  {
+   "id": "w-targum",
+   "cls": "book",
+   "names": {
+    "ku": "تەرگوم",
+    "orig": "תרגום",
+    "en": "Targum"
+   },
+   "forms": [
+    "تەرگوم",
+    "تەرگووم"
+   ],
+   "about": [
+    {
+     "t": "وەرگێڕانی کتێبی پیرۆزی جوولەکەیە بۆ زمانی خەڵک، کاتێک خەڵکەکە چیتر عیبرییان نەدەزانی. ئەو زمانە زۆر جار ئارامی بوو.",
+     "e": [
+      [
+       "w1",
+       "an originally spoken translation of the Hebrew Bible"
+      ],
+      [
+       "w1",
+       "in cases where the common language was Aramaic, while Hebrew was used chiefly for schooling and worship"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Targum — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Targum"
+    }
+   }
+  },
+  {
+   "id": "w-halakha",
+   "cls": "idea",
+   "names": {
+    "ku": "هەلاخا",
+    "orig": "הלכה",
+    "en": "Halakha"
+   },
+   "forms": [
+    "هەلاخا"
+   ],
+   "about": [
+    {
+     "t": "کۆی یاسا ئایینییەکانی یەهوودییەتە کە لە تەوراتی نووسراو و تەوراتی زارەکییەوە وەرگیراون.",
+     "e": [
+      [
+       "w1",
+       "is the collective body of religious laws of Judaism that are derived from the Written and Oral Torah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Halakha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Halakha"
+    }
+   }
+  },
+  {
+   "id": "w-oral-torah",
+   "cls": "idea",
+   "names": {
+    "ku": "تەوراتی زارەکی",
+    "orig": "תורה שבעל פה",
+    "en": "Oral Torah"
+   },
+   "forms": [
+    "تەوراتی زارەکی",
+    "تەوراتی سەرزارەکی",
+    "تەوراتی زارەکیی"
+   ],
+   "about": [
+    {
+     "t": "بەپێی تەلموود، خوا لەسەر کێوی سینا لەگەڵ تەوراتی نووسراو فێرکارییەکی زارەکیشی دایە مووسا.",
+     "e": [
+      [
+       "w1",
+       "According to the Talmud, the Oral Torah was given to Moses at Mount Sinai"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Oral Torah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Oral_Torah"
+    }
+   }
+  },
+  {
+   "id": "w-rabbi",
+   "cls": "idea",
+   "names": {
+    "ku": "ڕابی",
+    "orig": "רבי",
+    "en": "Rabbi"
+   },
+   "forms": [
+    "ڕابی"
+   ],
+   "about": [
+    {
+     "t": "مامۆستا و پێشەوای ئایینیی جوولەکەیە. دوای خوێندنی تەنەخ و میشنا و تەلموود، ڕابییەکی تر پلەکەی پێ دەبەخشێت.",
+     "e": [
+      [
+       "w1",
+       "is a Jewish preacher and religious leader in Judaism"
+      ],
+      [
+       "w1",
+       "by being ordained by another rabbi"
+      ],
+      [
+       "w1",
+       "including the Tanakh, Midrash, Mishnah, Tosefta, Talmud"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Rabbi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rabbi"
+    }
+   }
+  },
+  {
+   "id": "w-synagogue",
+   "cls": "idea",
+   "names": {
+    "ku": "کەنیشت",
+    "orig": "בית כנסת",
+    "en": "Synagogue"
+   },
+   "forms": [
+    "کەنیشت",
+    "کەنیشتە"
+   ],
+   "about": [
+    {
+     "t": "شوێنی پەرستنی جوولەکە و سامیرییەکانە.",
+     "e": [
+      [
+       "w1",
+       "is a place of worship for Jews or Samaritans"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Synagogue — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Synagogue"
+    }
+   }
+  },
+  {
+   "id": "w-second-temple",
+   "cls": "place",
+   "names": {
+    "ku": "پەرستگای دووەمی ئۆرشەلیم",
+    "orig": "בית המקדש השני",
+    "en": "Second Temple"
+   },
+   "forms": [
+    "پەرستگای دووەم",
+    "پەرستگای ئۆرشەلیم",
+    "پەرستگای جوولەکە"
+   ],
+   "about": [
+    {
+     "t": "ئەو پەرستگایەیە کە لە ئۆرشەلیم لە جێی پەرستگای سلێمان دروست کرایەوە. ڕۆمانییەکان لە ساڵی ٧٠ی زایینیدا ڕووخاندیان.",
+     "e": [
+      [
+       "w1",
+       "was the temple in Jerusalem that replaced Solomon's Temple"
+      ],
+      [
+       "w1",
+       "In 70 CE, at the height of the First Jewish–Roman War, the Second Temple was destroyed by the Roman siege of Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Second Temple — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Temple"
+    }
+   }
+  },
+  {
+   "id": "w-fall-of-jerusalem",
+   "cls": "event",
+   "names": {
+    "ku": "ڕووخانی پەرستگا (٧٠ی زایینی)",
+    "orig": "",
+    "en": "Siege of Jerusalem (70 CE)"
+   },
+   "forms": [
+    "ڕووخانی پەرستگا",
+    "ڕووخانی پەرستگای دووەم",
+    "ڕووخانی پەرستگای ئۆرشەلیم",
+    "ڕووخانی پەرستگای",
+    "ڕووخانی ئۆرشەلیم",
+    "وێرانبوونی پەرستگا",
+    "وێرانکردنی پەرستگا"
+   ],
+   "about": [
+    {
+     "t": "سوپای ڕۆما بە سەرکردایەتیی تیتۆس ئۆرشەلیمی گەمارۆ دا، پەرستگای دووەمی ڕووخاند و شارەکەی لەگەڵ زەویدا تەخت کرد.",
+     "e": [
+      [
+       "w1",
+       "Roman forces led by Titus"
+      ],
+      [
+       "w1",
+       "destroyed the Second Temple, and razed the city"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Siege of Jerusalem (70 CE) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)"
+    }
+   }
+  },
+  {
+   "id": "w-josephus",
+   "cls": "person",
+   "names": {
+    "ku": "یۆسیفووس",
+    "orig": "Ἰώσηπος",
+    "en": "Josephus"
+   },
+   "forms": [
+    "یۆسیفووس",
+    "یۆسیفۆس"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "مێژوونووس و سەرکردەیەکی سەربازیی جوولەکەی ڕۆمانی بوو لە سەدەی یەکەمدا (نزیکەی ٣٦ تا ١٠٠ی زایینی).",
+     "e": [
+      [
+       "w1",
+       "c. AD 36 – c. 100) was a Roman–Jewish historian and military leader"
+      ]
+     ]
+    },
+    {
+     "t": "بە دوو کتێب ناسراوە: «جەنگی جوولەکە» و «دێرینەکانی جوولەکە».",
+     "e": [
+      [
+       "w1",
+       "best known for writing The Jewish War (c. AD 75) and Antiquities of the Jews"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Josephus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Josephus"
+    }
+   }
+  },
+  {
+   "id": "w-sanhedrin",
+   "cls": "idea",
+   "names": {
+    "ku": "سەنهێدرین",
+    "orig": "סנהדרין",
+    "en": "Sanhedrin"
+   },
+   "forms": [
+    "سەنهێدرین"
+   ],
+   "about": [
+    {
+     "t": "ئەنجومەنی یاسادانان و دادگای جوولەکە بوو لە خاکی ئیسرائیلی کۆندا.",
+     "e": [
+      [
+       "w1",
+       "was a Jewish legislative and judicial assembly in the ancient land of Israel"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Sanhedrin — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sanhedrin"
+    }
+   }
+  },
+  {
+   "id": "w-sabbath",
+   "cls": "idea",
+   "names": {
+    "ku": "شەممە",
+    "orig": "שבת",
+    "en": "Shabbat"
+   },
+   "forms": [
+    "شەممە"
+   ],
+   "about": [
+    {
+     "t": "ڕۆژی حەوتەمی هەفتەیە و لە یەهوودییەتدا ڕۆژی پشوودانە.",
+     "e": [
+      [
+       "w1",
+       "is Judaism's day of rest on the seventh day of the week"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Shabbat — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shabbat"
+    }
+   }
+  },
+  {
+   "id": "w-circumcision",
+   "cls": "idea",
+   "names": {
+    "ku": "خەتەنە",
+    "orig": "ברית מילה",
+    "en": "Circumcision"
+   },
+   "forms": [
+    "خەتەنە",
+    "خەتەنەکردن"
+   ],
+   "about": [
+    {
+     "t": "بڕینی پێستی سەرەوەی ئەندامی نێرینەیە. لە یەهوودییەت و ئیسلامدا گرنگییەکی زۆری هەیە.",
+     "e": [
+      [
+       "w1",
+       "removes the foreskin from the human penis"
+      ],
+      [
+       "w1",
+       "plays a major role in many of the world's cultures and religions, most prominently Judaism and Islam"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Circumcision — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Circumcision"
+    }
+   }
+  },
+  {
+   "id": "w-yhwh",
+   "cls": "idea",
+   "names": {
+    "ku": "یەهوە",
+    "orig": "יהוה",
+    "en": "Tetragrammaton (YHWH)"
+   },
+   "forms": [
+    "یەهوە"
+   ],
+   "about": [
+    {
+     "t": "ناوی خوایە لە کتێبی پیرۆزی جوولەکەدا و بە چوار پیتی عیبری دەنووسرێت.",
+     "e": [
+      [
+       "w1",
+       "is the four-letter Hebrew-language theonym"
+      ],
+      [
+       "w1",
+       "the name of God in the Hebrew Bible"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tetragrammaton — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tetragrammaton"
+    }
+   }
+  },
+  {
+   "id": "w-genesis-rabbah",
+   "cls": "book",
+   "names": {
+    "ku": "بێرێشیت ڕەبا",
+    "orig": "בראשית רבה",
+    "en": "Genesis Rabbah"
+   },
+   "forms": [
+    "بێرێشیت ڕەبا"
+   ],
+   "about": [
+    {
+     "t": "میدراشێکە لەسەر کتێبی پەیدابوون. بە ئەگەری زۆر لەنێوان ٣٠٠ و ٥٠٠ی زایینیدا نووسراوە و دواتریش هەندێک شتی بۆ زیاد کراوە.",
+     "e": [
+      [
+       "w1",
+       "probably written between 300 and 500 CE with some later additions"
+      ],
+      [
+       "w1",
+       "interpretations of the Book of Genesis, the first book of the Torah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Genesis Rabbah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Genesis_Rabbah"
+    }
+   }
+  },
+  {
+   "id": "w-pirkei-de-rabbi-eliezer",
+   "cls": "book",
+   "names": {
+    "ku": "پیرقێی ڕابی ئەلیعەزەر",
+    "orig": "פרקי דרבי אליעזר",
+    "en": "Pirkei De-Rabbi Eliezer"
+   },
+   "forms": [
+    "پیرقێی ڕابی ئەلیعەزەر"
+   ],
+   "about": [
+    {
+     "t": "میدراشێکە کە چیرۆکەکانی تەورات دەگێڕێتەوە. توێژینەوەی نوێ دەڵێت لە سەدەی هەشتەمدا نووسراوە، واتە دوای قورئان.",
+     "e": [
+      [
+       "w1",
+       "work of Torah exegesis and retellings of biblical stories"
+      ],
+      [
+       "w1",
+       "pseudepigraphic from the Geonic period of the eighth century"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Pirkei De-Rabbi Eliezer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pirkei_De-Rabbi_Eliezer"
+    }
+   }
+  },
+  {
+   "id": "w-tanhuma",
+   "cls": "book",
+   "names": {
+    "ku": "میدراشی تانحوما",
+    "orig": "מדרש תנחומא",
+    "en": "Midrash Tanhuma"
+   },
+   "forms": [
+    "میدراشی تانحوما",
+    "تانحوما"
+   ],
+   "about": [
+    {
+     "t": "میدراشێکە لەسەر هەموو تەورات و چەند دەقێکی جیاوازی لێ ماوەتەوە.",
+     "e": [
+      [
+       "w1",
+       "is the name given to a homiletic midrash on the entire Torah, and it is known in several different versions or collections"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tanhuma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tanhuma"
+    }
+   }
+  },
+  {
+   "id": "w-mekhilta",
+   "cls": "book",
+   "names": {
+    "ku": "مێخیلتا",
+    "orig": "מכילתא",
+    "en": "Mekhilta of Rabbi Ishmael"
+   },
+   "forms": [
+    "مێخیلتا"
+   ],
+   "about": [
+    {
+     "t": "میدراشێکی یاساییە لەسەر کتێبی دەرچوون.",
+     "e": [
+      [
+       "w1",
+       "is midrash halakha to the Book of Exodus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mekhilta of Rabbi Ishmael — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mekhilta_of_Rabbi_Ishmael"
+    }
+   }
+  },
+  {
+   "id": "w-exodus-rabbah",
+   "cls": "book",
+   "names": {
+    "ku": "شێمۆت ڕەبا",
+    "orig": "שמות רבה",
+    "en": "Exodus Rabbah"
+   },
+   "forms": [
+    "شێمۆت ڕەبا"
+   ],
+   "about": [
+    {
+     "t": "میدراشی کتێبی دەرچوونە و لە ٥٢ بەش پێک دێت.",
+     "e": [
+      [
+       "w1",
+       "is the midrash to Exodus"
+      ],
+      [
+       "w1",
+       "It contains 52 sections"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Exodus Rabbah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Exodus_Rabbah"
+    }
+   }
+  },
+  {
+   "id": "w-zohar",
+   "cls": "book",
+   "names": {
+    "ku": "زۆهار",
+    "orig": "זוהר",
+    "en": "Zohar"
+   },
+   "forms": [
+    "زۆهار",
+    "زوهار"
+   ],
+   "about": [
+    {
+     "t": "کتێبی بنەڕەتیی کابالایە و لایەنە نهێنییەکانی تەورات لێک دەداتەوە.",
+     "e": [
+      [
+       "w1",
+       "is a foundational work of Kabbalistic literature"
+      ],
+      [
+       "w1",
+       "commentary on the mystical aspects of the Torah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Zohar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zohar"
+    }
+   }
+  },
+  {
+   "id": "w-saadia",
+   "cls": "person",
+   "names": {
+    "ku": "سەعدیا گائۆن",
+    "orig": "סעדיה גאון",
+    "en": "Saadia Gaon"
+   },
+   "forms": [
+    "سەعدیا گائۆن",
+    "سەعدیا گاۆن",
+    "سەعدیای گائۆن",
+    "سەعدیا"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "ڕابی و فەیلەسووفێکی جوولەکە بوو (٨٩٢ تا ٩٤٢) و لە خەلافەتی عەبباسیدا چالاک بوو.",
+     "e": [
+      [
+       "w1",
+       "(892–942) was a prominent rabbi, gaon, Jewish philosopher, and exegete who was active in the Abbasid Caliphate"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Saadia Gaon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Saadia_Gaon"
+    }
+   }
+  },
+  {
+   "id": "w-maimonides",
+   "cls": "person",
+   "names": {
+    "ku": "مووسای کوڕی مەیموون",
+    "orig": "משה בן מימון",
+    "en": "Maimonides"
+   },
+   "forms": [
+    "مووسای کوڕی مەیموون",
+    "ئیبن مەیموون",
+    "مەیموونیدیس"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "ڕابییەکی جوولەکە بوو (کۆچی دوایی ١٢٠٤) و لە کاریگەرترین زانایانی تەورات بوو لە سەدەکانی ناوەڕاستدا.",
+     "e": [
+      [
+       "w1",
+       "died 12 December 1204"
+      ],
+      [
+       "w1",
+       "one of the most prolific and influential Torah scholars of the Middle Ages"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Maimonides — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maimonides"
+    }
+   }
+  },
+  {
+   "id": "w-qumran",
+   "cls": "place",
+   "names": {
+    "ku": "قومران",
+    "orig": "קומראן",
+    "en": "Qumran"
+   },
+   "forms": [
+    "قومران"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "شوێنەوارێکە لە کەنارەی ڕۆژاوا، نزیکی دەریای مردوو.",
+     "e": [
+      [
+       "w1",
+       "is an archaeological site in the West Bank"
+      ],
+      [
+       "w1",
+       "from the northwestern shore of the Dead Sea"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Qumran — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Qumran"
+    }
+   }
+  },
+  {
+   "id": "w-dead-sea-scrolls",
+   "cls": "book",
+   "names": {
+    "ku": "دەستنووسەکانی دەریای مردوو",
+    "orig": "מגילות ים המלח",
+    "en": "Dead Sea Scrolls"
+   },
+   "forms": [
+    "دەستنووسەکانی دەریای مردوو",
+    "تۆمارەکانی دەریای مردوو",
+    "تۆمارەکانی قومران",
+    "دەستنووسەکانی قومران",
+    "لوولپێچەکانی دەریای مردوو",
+    "نووسراوەکانی دەریای مردوو"
+   ],
+   "about": [
+    {
+     "t": "کۆمەڵێک دەستنووسی کۆنی جوولەکەن کە لەنێوان ١٩٤٦ و ١٩٥٦دا لە ئەشکەوتەکانی قومران دۆزرانەوە. لە سەدەی سێیەمی پێش زایینەوە تا سەدەی یەکەمی زایینی نووسراون.",
+     "e": [
+      [
+       "w1",
+       "between 1946 and 1956, at the Qumran Caves"
+      ],
+      [
+       "w1",
+       "Dating from the 3rd century BCE to the 1st century CE"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Dead Sea Scrolls — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls"
+    }
+   }
+  },
+  {
+   "id": "w-holocaust",
+   "cls": "event",
+   "names": {
+    "ku": "ڕەشەکوژیی جوولەکەکان (هۆلۆکۆست)",
+    "orig": "השואה",
+    "en": "The Holocaust"
+   },
+   "forms": [
+    "ڕەشەکوژییەکە",
+    "ڕەشەکوژی",
+    "هۆلۆکۆست"
+   ],
+   "about": [
+    {
+     "t": "جینۆسایدی جوولەکەکانی ئەوروپا بوو لە جەنگی جیهانیی دووەمدا. لە ١٩٤١ تا ١٩٤٥ ئەڵمانیای نازی و هاوکارەکانی نزیکەی شەش ملیۆن جوولەکەیان کوشت.",
+     "e": [
+      [
+       "w1",
+       "was the genocide of European Jews during World War II"
+      ],
+      [
+       "w1",
+       "From 1941 to 1945, Nazi Germany and its collaborators systematically murdered around six million Jews"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "The Holocaust — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Holocaust"
+    }
+   }
+  },
+  {
+   "id": "w-zionism",
+   "cls": "idea",
+   "names": {
+    "ku": "زایۆنیزم",
+    "orig": "ציונות",
+    "en": "Zionism"
+   },
+   "forms": [
+    "زایۆنیزم",
+    "زایۆنیست",
+    "زایۆنی"
+   ],
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی نەتەوەییە کە لە کۆتایی سەدەی نۆزدەیەمدا لە ئەوروپا سەری هەڵدا و ئامانجی دامەزراندنی نیشتمانێک بوو بۆ جوولەکە لە فەلەستین.",
+     "e": [
+      [
+       "w1",
+       "is an ethnic nationalist movement that emerged in late 19th-century Europe to establish and support a Jewish homeland"
+      ],
+      [
+       "w1",
+       "in the region of Palestine"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Zionism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zionism"
+    }
+   },
+   "out": [
+    "christianity-modern"
+   ]
+  },
+  {
+   "id": "w-encyclopaedia-judaica",
+   "cls": "book",
+   "names": {
+    "ku": "ئینسایکلۆپیدیای جودایکا",
+    "orig": "",
+    "en": "Encyclopaedia Judaica"
+   },
+   "forms": [
+    "ئینسایکلۆپیدیای جودایکا",
+    "ئینسایکڵۆپیدیای جودایکا",
+    "یودایکا",
+    "جودایکا"
+   ],
+   "about": [
+    {
+     "t": "ئینسایکلۆپیدیایەکی چەند بەرگییە بە زمانی ئینگلیزی لەبارەی گەلی جوولەکە و یەهوودییەت. یەکەم جار لە ١٩٧١ تا ١٩٧٢ بڵاو کرایەوە.",
+     "e": [
+      [
+       "w1",
+       "is a multi-volume English-language encyclopedia of the Jewish people, Judaism, and Israel"
+      ],
+      [
+       "w1",
+       "First published in 1971–1972"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Encyclopaedia Judaica — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Encyclopaedia_Judaica"
+    }
+   }
+  },
+  {
+   "id": "w-rebbe",
+   "cls": "idea",
+   "names": {
+    "ku": "ڕێبە",
+    "orig": "רבי",
+    "en": "Rebbe"
+   },
+   "forms": [
+    "ڕێبە",
+    "ڕێبێ",
+    "ڕەببە",
+    "ڕێبی",
+    "ئەدمۆر"
+   ],
+   "about": [
+    {
+     "t": "پێشەوای ڕۆحیی گرووپێکی حەسیدییە.",
+     "e": [
+      [
+       "w1",
+       "is the spiritual leader in the Hasidic movement"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Rebbe — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rebbe"
+    }
+   }
+  },
+  {
+   "id": "w-tzadik",
+   "cls": "idea",
+   "names": {
+    "ku": "تسەدیق",
+    "orig": "צדיק",
+    "en": "Tzadik"
+   },
+   "forms": [
+    "تسەدیق",
+    "سەدیق",
+    "تسادیک",
+    "تزادیک"
+   ],
+   "about": [
+    {
+     "t": "لە یەهوودییەتدا ناسناوی کەسانێکە کە بە پیاوچاک دادەنرێن، وەک کەسایەتییەکانی کتێبی پیرۆز و مامۆستا ڕۆحییەکان.",
+     "e": [
+      [
+       "w1",
+       "is a title in Judaism given to people considered righteous, such as biblical figures and later spiritual masters"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tzadik — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tzadik"
+    }
+   }
+  },
+  {
+   "id": "w-philo",
+   "cls": "person",
+   "names": {
+    "ku": "فیلۆ",
+    "orig": "Φίλων",
+    "en": "Philo of Alexandria"
+   },
+   "forms": [
+    "فیلۆی ئەسکەندەرییە",
+    "فیلۆ"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "فەیلەسووفێکی جوولەکە بوو کە لە ئەسکەندەرییەی میسر دەژیا (نزیکەی ٢٠ی پێش زایین تا ٥٠ی زایینی).",
+     "e": [
+      [
+       "w1",
+       "c. 20 BC – c. 50 AD"
+      ],
+      [
+       "w1",
+       "was a Hellenistic Jewish philosopher who lived in Alexandria"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Philo — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Philo"
+    }
+   }
+  },
+  {
+   "id": "w-septuagint",
+   "cls": "book",
+   "names": {
+    "ku": "وەرگێڕانی حەفتا (سەپتواجینت)",
+    "orig": "Ἑβδομήκοντα",
+    "en": "Septuagint"
+   },
+   "forms": [
+    "وەرگێڕانی حەفتا",
+    "سەپتواجینت",
+    "سەپتواگینت",
+    "سێپتواگینتا",
+    "سێپتواگینت",
+    "وەرگێڕانی حەفتایی"
+   ],
+   "about": [
+    {
+     "t": "کۆنترین وەرگێڕانی یۆنانیی کتێبی پیرۆزی جوولەکەیە کە مابێتەوە.",
+     "e": [
+      [
+       "w1",
+       "is the earliest extant Greek translation of the Hebrew Bible from the original Biblical Hebrew"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Septuagint — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Septuagint"
+    }
+   }
+  },
+  {
+   "id": "w-enoch",
+   "cls": "book",
+   "names": {
+    "ku": "کتێبی ئەنۆخ",
+    "orig": "ספר חנוך",
+    "en": "Book of Enoch"
+   },
+   "forms": [
+    "کتێبی ئەنۆخ",
+    "کتێبی حەنۆک",
+    "ئەنۆخی یەکەم"
+   ],
+   "about": [
+    {
+     "t": "کتێبێکی کۆنی جوولەکەیە کە دراوەتە پاڵ ئەنۆخ، باوەگەورەی نووح. باسی ئەوە دەکات بۆچی هەندێک فریشتە لە ئاسمانەوە کەوتن.",
+     "e": [
+      [
+       "w1",
+       "is an ancient Jewish apocalyptic religious text"
+      ],
+      [
+       "w1",
+       "the great-grandfather of Noah"
+      ],
+      [
+       "w1",
+       "why some angels fell from heaven"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Book of Enoch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    }
+   }
+  },
+  {
+   "id": "w-jubilees",
+   "cls": "book",
+   "names": {
+    "ku": "کتێبی یۆبیلەکان",
+    "orig": "ספר היובלים",
+    "en": "Book of Jubilees"
+   },
+   "forms": [
+    "کتێبی یۆبیلەکان",
+    "یۆبیلەکان"
+   ],
+   "about": [
+    {
+     "t": "کتێبێکی کۆنی جوولەکەیە لە ٥٠ بەشدا. کڵێسای ئۆرتۆدۆکسی ئیتیۆپیا بە پیرۆزی دادەنێت، بەڵام جوولەکە و زۆربەی کڵێساکان نا.",
+     "e": [
+      [
+       "w1",
+       "is an ancient Jewish apocryphal text of 50 chapters"
+      ],
+      [
+       "w1",
+       "considered canonical by the Ethiopian Orthodox Tewahedo Church"
+      ],
+      [
+       "w1",
+       "considered one of the pseudepigrapha by the Eastern Orthodox, Catholic, and Protestant churches"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Book of Jubilees — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    }
+   }
+  },
+  {
+   "id": "w-kohen",
+   "cls": "idea",
+   "names": {
+    "ku": "کاهین",
+    "orig": "כהן",
+    "en": "Kohen"
+   },
+   "forms": [
+    "کاهین"
+   ],
+   "in": [
+    "judaism",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "لە یەهوودییەتدا واتە پیاوی ئایینیی پەرستگا. بەپێی نەریت، کاهینەکان لە نەوەی هاروونن.",
+     "e": [
+      [
+       "w1",
+       "is the Hebrew word for \"priest\""
+      ],
+      [
+       "w1",
+       "to be of direct patrilineal descent from the biblical Aaron"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Kohen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kohen"
+    }
+   }
+  },
+  {
+   "id": "w-high-priest",
+   "cls": "idea",
+   "names": {
+    "ku": "سەرکاهین",
+    "orig": "כהן גדול",
+    "en": "High Priest of Israel"
+   },
+   "forms": [
+    "سەرکاهین",
+    "سەرۆک کاهین",
+    "سەرۆکی کاهینەکان",
+    "کاهینی گەورە",
+    "کاهینی مەزن"
+   ],
+   "in": [
+    "judaism",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "سەرۆکی کاهینەکانی ئیسرائیل بوو و ڕۆڵێکی تایبەتی لە پەرستنی پەرستگای ئۆرشەلیمدا هەبوو.",
+     "e": [
+      [
+       "w1",
+       "was the head of the kohanim (Israelite priesthood)"
+      ],
+      [
+       "w1",
+       "and later in the Temple in Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "High Priest of Israel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/High_Priest_of_Israel"
+    }
+   }
+  },
+  {
+   "id": "w-yeshiva",
+   "cls": "idea",
+   "names": {
+    "ku": "یەشیڤا",
+    "orig": "ישיבה",
+    "en": "Yeshiva"
+   },
+   "forms": [
+    "یەشیڤا"
+   ],
+   "about": [
+    {
+     "t": "قوتابخانەیەکی ئایینیی جوولەکەیە کە بەزۆری تەلموود و یاسای جوولەکەی تێدا دەخوێنرێت.",
+     "e": [
+      [
+       "w1",
+       "is a traditional Jewish educational institution focused on the study of Rabbinic literature, primarily the Talmud and halacha"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Yeshiva — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yeshiva"
+    }
+   }
+  },
+  {
+   "id": "w-bar-kokhba",
+   "cls": "event",
+   "names": {
+    "ku": "شۆڕشی بار کۆخبا",
+    "orig": "מרד בר כוכבא",
+    "en": "Bar Kokhba revolt"
+   },
+   "forms": [
+    "شۆڕشی بار کۆخبا",
+    "بار کۆخبا",
+    "بار کۆکبا",
+    "شۆڕشی بار کۆکبا"
+   ],
+   "about": [
+    {
+     "t": "دوایین ڕاپەڕینی گەورەی جوولەکە بوو دژی ڕۆما (١٣٢ تا ١٣٦) بە سەرکردایەتیی سیمۆن بار کۆخبا.",
+     "e": [
+      [
+       "w1",
+       "132–136 CE"
+      ],
+      [
+       "w1",
+       "the last and most devastating of three major Jewish rebellions against the Roman Empire"
+      ],
+      [
+       "w1",
+       "Led by Simon bar Kokhba"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Bar Kokhba revolt — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt"
+    }
+   }
+  },
+  {
+   "id": "w-kalam",
+   "cls": "idea",
+   "names": {
+    "ku": "کەلام",
+    "orig": "علم الكلام",
+    "en": "Kalam"
+   },
+   "forms": [
+    "زانستی کەلام",
+    "عیلمی کەلام",
+    "کەلام"
+   ],
+   "about": [
+    {
+     "t": "زانستێکی ئیسلامییە کە بە بەڵگەی ئەقڵی لە بنەماکانی باوەڕ دەکۆڵێتەوە و گومانەکان لەسەریان دەڕەوێنێتەوە.",
+     "e": [
+      [
+       "w1",
+       "is the scholastic, speculative, or rational study of Islamic theology"
+      ],
+      [
+       "w1",
+       "proving their validity, or refuting doubts regarding them"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Kalam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kalam"
+    }
+   }
+  },
+  {
+   "id": "w-ijtihad",
+   "cls": "idea",
+   "names": {
+    "ku": "ئیجتیهاد",
+    "orig": "اجتهاد",
+    "en": "Ijtihad"
+   },
+   "forms": [
+    "ئیجتیهاد"
+   ],
+   "about": [
+    {
+     "t": "واتە زانای شەریعەت خۆی بیر لە پرسێکی یاسایی بکاتەوە و وەڵامەکەی بدۆزێتەوە. پێچەوانەکەی «تەقلید»ە، واتە شوێنکەوتنی بڕیاری زانایانی پێشوو.",
+     "e": [
+      [
+       "w1",
+       "referring to independent reasoning by an expert in Islamic law"
+      ],
+      [
+       "w1",
+       "It is contrasted with taqlid (imitation, conformity to legal precedent)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ijtihad — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ijtihad"
+    }
+   }
+  },
+  {
+   "id": "w-qiyas",
+   "cls": "idea",
+   "names": {
+    "ku": "قیاس",
+    "orig": "قياس",
+    "en": "Qiyas"
+   },
+   "forms": [
+    "قیاس"
+   ],
+   "about": [
+    {
+     "t": "واتە حوکمێکی زانراوی قورئان یان سوننەت بەسەر بابەتێکی نوێدا جێبەجێ بکرێت، چونکە لێک دەچن.",
+     "e": [
+      [
+       "w1",
+       "is the process of deductive analogy"
+      ],
+      [
+       "w1",
+       "in order to apply a known injunction (nass) to a new circumstance and create a new injunction"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Qiyas — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Qiyas"
+    }
+   }
+  },
+  {
+   "id": "w-fiqh",
+   "cls": "idea",
+   "names": {
+    "ku": "فیقه",
+    "orig": "فقه",
+    "en": "Fiqh"
+   },
+   "forms": [
+    "فیقه"
+   ],
+   "about": [
+    {
+     "t": "زانستی یاسای ئیسلامییە: تێگەیشتنی مرۆڤ لە شەریعەت، وەک لە قورئان و سوننەتدا هاتووە.",
+     "e": [
+      [
+       "w1",
+       "is the term for Islamic jurisprudence"
+      ],
+      [
+       "w1",
+       "human understanding of the divine Islamic law as revealed in the Quran as well as the sunnah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Fiqh — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fiqh"
+    }
+   }
+  },
+  {
+   "id": "w-ijma",
+   "cls": "idea",
+   "names": {
+    "ku": "ئیجماع",
+    "orig": "إجماع",
+    "en": "Ijma"
+   },
+   "forms": [
+    "ئیجماع"
+   ],
+   "about": [
+    {
+     "t": "یەکدەنگیی کۆمەڵگەی موسڵمانانە لەسەر پرسێکی شەرعی. لای سوننە دوای قورئان و سوننەت یەکێکە لە سەرچاوەکانی شەریعەت.",
+     "e": [
+      [
+       "w1",
+       "referring to the consensus or agreement of the Islamic community on a point of Islamic law"
+      ],
+      [
+       "w1",
+       "one of the secondary sources of Sharia law, after the Qur'an, and the Sunnah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ijma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ijma"
+    }
+   }
+  },
+  {
+   "id": "w-sunnah",
+   "cls": "idea",
+   "names": {
+    "ku": "سوننەت",
+    "orig": "سنة",
+    "en": "Sunnah"
+   },
+   "forms": [
+    "سوننەت"
+   ],
+   "about": [
+    {
+     "t": "نەریت و کردەوەکانی پێغەمبەرە ﷺ کە بۆ موسڵمانان نموونەن.",
+     "e": [
+      [
+       "w1",
+       "is the body of traditions and practices of the Islamic prophet Muhammad that constitute a model for Muslims to follow"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Sunnah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sunnah"
+    }
+   }
+  },
+  {
+   "id": "w-sharia",
+   "cls": "idea",
+   "names": {
+    "ku": "شەریعەت",
+    "orig": "شريعة",
+    "en": "Sharia"
+   },
+   "forms": [
+    "شەریعەت"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "یاسای ئایینیی ئیسلامە و لەسەر دەقە پیرۆزەکان دامەزراوە، بەتایبەتی قورئان و فەرموودە.",
+     "e": [
+      [
+       "w1",
+       "is a body of religious law that forms the Islamic tradition based on scriptures of Islam, particularly the Qur'an and hadith"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Sharia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sharia"
+    }
+   }
+  },
+  {
+   "id": "w-bidah",
+   "cls": "idea",
+   "names": {
+    "ku": "بیدعە",
+    "orig": "بدعة",
+    "en": "Bidʿah"
+   },
+   "forms": [
+    "بیدعە"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "شتێکی نوێیە کە بۆ ناو ئایین زیاد کرابێت.",
+     "e": [
+      [
+       "w1",
+       "refers to innovation in religious matters"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Bid'ah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bid%27ah"
+    }
+   }
+  },
+  {
+   "id": "w-takfir",
+   "cls": "idea",
+   "names": {
+    "ku": "تەکفیر",
+    "orig": "تكفير",
+    "en": "Takfir"
+   },
+   "forms": [
+    "تەکفیر",
+    "تەکفیرکردن"
+   ],
+   "about": [
+    {
+     "t": "واتە موسڵمانێک موسڵمانێکی تر بە کافر دابنێت و لە ئیسلامی دەربکات.",
+     "e": [
+      [
+       "w1",
+       "excommunication from Islam of one Muslim by another"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Takfir — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Takfir"
+    }
+   }
+  },
+  {
+   "id": "w-tariqa",
+   "cls": "idea",
+   "names": {
+    "ku": "تەریقەت",
+    "orig": "طريقة",
+    "en": "Tariqa"
+   },
+   "forms": [
+    "تەریقەت"
+   ],
+   "about": [
+    {
+     "t": "ڕێبازێکی سۆفییە: کۆمەڵێک سۆفی کە لەسەر ڕێگەی شێخێک پەروەردەی ڕۆحی وەردەگرن.",
+     "e": [
+      [
+       "w1",
+       "is a religious order of Sufism"
+      ],
+      [
+       "w1",
+       "the mystical teaching and spiritual practices of such an order"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tariqa — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tariqa"
+    }
+   }
+  },
+  {
+   "id": "w-murid",
+   "cls": "idea",
+   "names": {
+    "ku": "مرید",
+    "orig": "مريد",
+    "en": "Murid"
+   },
+   "forms": [
+    "مرید",
+    "مورید",
+    "مریدی"
+   ],
+   "about": [
+    {
+     "t": "کەسێکە کە بەیعەت بە شێخ (مورشید) دەدات بۆ ئەوەی لە ڕێگەی سۆفیگەریدا ڕێنماییی بکات.",
+     "e": [
+      [
+       "w1",
+       "is a novice committed to spiritual enlightenment"
+      ],
+      [
+       "w1",
+       "when he makes a pledge (bayʿah) to a murshid"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Murid — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Murid"
+    }
+   }
+  },
+  {
+   "id": "w-sheikh-sufi",
+   "cls": "idea",
+   "names": {
+    "ku": "شێخ (مورشید)",
+    "orig": "شيخ",
+    "en": "Sheikh (Sufism)"
+   },
+   "forms": [
+    "مورشید"
+   ],
+   "about": [
+    {
+     "t": "سۆفییەکە کە مۆڵەتی هەیە مریدان فێر بکات و ڕێنماییان بکات.",
+     "e": [
+      [
+       "w1",
+       "is a Sufi who is authorized to teach, initiate and guide aspiring dervishes"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Sheikh (Sufism) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sheikh_(Sufism)"
+    }
+   }
+  },
+  {
+   "id": "w-dhikr",
+   "cls": "idea",
+   "names": {
+    "ku": "زیکر",
+    "orig": "ذكر",
+    "en": "Dhikr"
+   },
+   "forms": [
+    "زیکر",
+    "زیکری",
+    "زیکریان"
+   ],
+   "about": [
+    {
+     "t": "دووبارەکردنەوەی وشە یان دوعایە بۆ یادکردنەوەی خوا. لە سۆفیگەریدا شوێنێکی سەرەکیی هەیە.",
+     "e": [
+      [
+       "w1",
+       "phrases or prayers are repeatedly recited for the purpose of remembering God"
+      ],
+      [
+       "w1",
+       "It plays a central role in Sufism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Dhikr — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dhikr"
+    }
+   }
+  },
+  {
+   "id": "w-imamate",
+   "cls": "idea",
+   "names": {
+    "ku": "ئیمامەت",
+    "orig": "إمامة",
+    "en": "Imamate"
+   },
+   "forms": [
+    "ئیمامەت"
+   ],
+   "about": [
+    {
+     "t": "پێشەوایەتیی ئایینی و ڕۆحیی موسڵمانانە دوای پێغەمبەر ﷺ. شیعە باوەڕیان وایە کە ئەم مافە هی عەلی و نەوەکانیەتی.",
+     "e": [
+      [
+       "w1",
+       "the religious and spiritual leadership of the Muslim community after the death of the Islamic prophet Muhammad"
+      ],
+      [
+       "w1",
+       "designated his cousin and son-in-law Ali as his successor"
+      ],
+      [
+       "w1",
+       "divine guidance continued through the Twelve Imams"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Imamate in Shia doctrine — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Imamate_in_Shia_doctrine"
+    }
+   }
+  },
+  {
+   "id": "w-caliphate",
+   "cls": "idea",
+   "names": {
+    "ku": "خەلافەت",
+    "orig": "خلافة",
+    "en": "Caliphate"
+   },
+   "forms": [
+    "خەلافەت"
+   ],
+   "about": [
+    {
+     "t": "دەسەڵاتی خەلیفەیە، کە بە جێنشینی پێغەمبەر ﷺ و سەرکردەی هەموو موسڵمانان دادەنرا.",
+     "e": [
+      [
+       "w1",
+       "considered a political–religious successor to the Islamic prophet Muhammad and a leader of the entire Muslim world"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Caliphate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Caliphate"
+    }
+   }
+  },
+  {
+   "id": "w-caliph",
+   "cls": "idea",
+   "names": {
+    "ku": "خەلیفە",
+    "orig": "خليفة",
+    "en": "Caliph"
+   },
+   "forms": [
+    "خەلیفە"
+   ],
+   "out": [
+    "islam-sufi",
+    "islam-modern",
+    "islam-sunni-movements",
+    "christianity"
+   ],
+   "about": [
+    {
+     "t": "سەرکردەی خەلافەتە: بە جێنشینی پێغەمبەر ﷺ و سەرکردەی هەموو موسڵمانان دادەنرا.",
+     "e": [
+      [
+       "w1",
+       "considered a political–religious successor to the Islamic prophet Muhammad and a leader of the entire Muslim world"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Caliphate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Caliphate"
+    }
+   }
+  },
+  {
+   "id": "w-mahdi",
+   "cls": "idea",
+   "names": {
+    "ku": "مەهدی",
+    "orig": "المهدي",
+    "en": "Mahdi"
+   },
+   "forms": [
+    "مەهدیی چاوەڕوانکراو",
+    "مەهدیی بەڵێنپێدراو",
+    "مەهدی"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "کەسایەتییەکی ئاخیرزەمانە لە ئیسلامدا کە بەپێی باوەڕ لەگەڵ عیسادا دێت، دادپەروەری دەگەڕێنێتەوە و ستەم ناهێڵێت.",
+     "e": [
+      [
+       "w1",
+       "who is believed to appear before the End Times to restore justice and defeat tyranny alongside Isa (Jesus)"
+      ]
+     ]
+    },
+    {
+     "t": "لای شیعەی دوازدە ئیمامی، مەهدی ئیمامی دوازدەیەمە.",
+     "e": [
+      [
+       "w1",
+       "He is identified with the twelfth and final Imam Muhammad al-Mahdi"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mahdi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mahdi"
+    }
+   }
+  },
+  {
+   "id": "w-ghayba",
+   "cls": "idea",
+   "names": {
+    "ku": "غەیبەت",
+    "orig": "غيبة",
+    "en": "Occultation"
+   },
+   "forms": [
+    "غەیبەت",
+    "غەیبە",
+    "ونبوونی ئیمام"
+   ],
+   "about": [
+    {
+     "t": "باوەڕێکی شیعەیە: مەهدی لەدایک بووە، بەڵام لە چاوی خەڵک شاراوەتەوە و لە ئاخیرزەماندا دەردەکەوێتەوە.",
+     "e": [
+      [
+       "w1",
+       "Mahdi has already been born, subsequently concealed, and will reemerge in the End Times"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Occultation (Islam) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Occultation_(Islam)"
+    }
+   }
+  },
+  {
+   "id": "w-taqiyya",
+   "cls": "idea",
+   "names": {
+    "ku": "تەقییە",
+    "orig": "تقية",
+    "en": "Taqiyya"
+   },
+   "forms": [
+    "تەقییە",
+    "شاردنەوەی باوەڕ"
+   ],
+   "about": [
+    {
+     "t": "واتە کەسێک باوەڕی خۆی بشارێتەوە بۆ ئەوەی زیانی پێ نەگات.",
+     "e": [
+      [
+       "w1",
+       "is the practice of concealing one's faith or religious identity to protect oneself from harm"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Taqiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Taqiyya"
+    }
+   }
+  },
+  {
+   "id": "w-tanasukh",
+   "cls": "idea",
+   "names": {
+    "ku": "تەناسوخ (گواستنەوەی ڕۆح)",
+    "orig": "تناسخ",
+    "en": "Reincarnation"
+   },
+   "forms": [
+    "تەناسوخ",
+    "گواستنەوەی ڕۆح"
+   ],
+   "about": [
+    {
+     "t": "باوەڕ بەوەیە کە ڕۆح دوای مردن دەچێتە جەستەیەکی ترەوە و ژیانێکی نوێ دەست پێ دەکات.",
+     "e": [
+      [
+       "w1",
+       "begins a new lifespan in a different physical form or body after biological death"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Reincarnation — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reincarnation"
+    }
+   }
+  },
+  {
+   "id": "w-sahaba",
+   "cls": "person",
+   "names": {
+    "ku": "هاوەڵان",
+    "orig": "الصحابة",
+    "en": "Companions of the Prophet"
+   },
+   "forms": [
+    "هاوەڵان",
+    "هاوەڵ",
+    "سەحابە"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "ئەو موسڵمانانەن کە لە ژیانی پێغەمبەردا ﷺ لەگەڵی بوون.",
+     "e": [
+      [
+       "w1",
+       "those among the early Muslims who interacted or spent time with Muhammad on a regular basis"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Companions of the Prophet — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Companions_of_the_Prophet"
+    }
+   }
+  },
+  {
+   "id": "w-tabiin",
+   "cls": "person",
+   "names": {
+    "ku": "تابیعین",
+    "orig": "التابعون",
+    "en": "Tabiʿun"
+   },
+   "forms": [
+    "تابیعین",
+    "تابیعی"
+   ],
+   "about": [
+    {
+     "t": "نەوەی دوای هاوەڵانن: ئەو موسڵمانانەی کە فێرکارییەکانی پێغەمبەریان ﷺ لە هاوەڵانەوە وەرگرت.",
+     "e": [
+      [
+       "w1",
+       "are the generation of Muslims who followed the companions"
+      ],
+      [
+       "w1",
+       "and thus received their teachings secondhand"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tabi'un — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tabi%27un"
+    }
+   }
+  },
+  {
+   "id": "w-fatwa",
+   "cls": "idea",
+   "names": {
+    "ku": "فەتوا",
+    "orig": "فتوى",
+    "en": "Fatwa"
+   },
+   "forms": [
+    "فەتوا"
+   ],
+   "about": [
+    {
+     "t": "بڕیارێکی شەرعییە کە فەقیهێک لە وەڵامی پرسیارێکدا دەیدات.",
+     "e": [
+      [
+       "w1",
+       "is a legal ruling on a point of Islamic law (sharia) given by a qualified Islamic jurist (faqih) in response to a question"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Fatwa — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fatwa"
+    }
+   }
+  },
+  {
+   "id": "w-tawhid",
+   "cls": "idea",
+   "names": {
+    "ku": "تەوحید",
+    "orig": "توحيد",
+    "en": "Tawhid"
+   },
+   "forms": [
+    "تەوحید"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "باوەڕ بە تاک و تەنیاییی خوایە. گرنگترین بنەمای ئیسلامە.",
+     "e": [
+      [
+       "w1",
+       "refers to the principle of monotheism, in that case is Islam's single most important and central concept"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tawhid — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tawhid"
+    }
+   }
+  },
+  {
+   "id": "w-sifat",
+   "cls": "idea",
+   "names": {
+    "ku": "سیفەتەکانی خوا",
+    "orig": "صفات الله",
+    "en": "Attributes of God in Islam"
+   },
+   "forms": [
+    "سیفەتەکانی خوا",
+    "سیفەتی خوا",
+    "سیفەتەکانی",
+    "سیفەتە خوایییەکان"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "ناو و تایبەتمەندییەکانی خوان، وەک زانین و توانا. زانایانی کەلام لەسەر ئەوە جیاواز بوون کە ئایا سیفەتەکان هەمان زاتی خوان یان جیان لێی.",
+     "e": [
+      [
+       "w1",
+       "whether the attributes are the same as the essence or different from it"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Attributes of God in Islam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Attributes_of_God_in_Islam"
+    }
+   }
+  },
+  {
+   "id": "w-created-quran",
+   "cls": "idea",
+   "names": {
+    "ku": "دروستکراویی قورئان",
+    "orig": "خلق القرآن",
+    "en": "Quranic createdness"
+   },
+   "forms": [
+    "دروستکراویی قورئان",
+    "دروستکراوی قورئان",
+    "دروستکراوبوونی قورئان",
+    "خەلقی قورئان",
+    "قورئان دروستکراوە",
+    "قورئان دروست کراوە"
+   ],
+   "about": [
+    {
+     "t": "ئەو بۆچوونەیە کە دەڵێت قورئان دروست کراوە، نەک هەمیشە هەبووبێت.",
+     "e": [
+      [
+       "w1",
+       "the Quran was created rather than having always existed"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Quranic createdness — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quranic_createdness"
+    }
+   }
+  },
+  {
+   "id": "w-abbasids",
+   "cls": "place",
+   "names": {
+    "ku": "خەلافەتی عەبباسی",
+    "orig": "الخلافة العباسية",
+    "en": "Abbasid Caliphate"
+   },
+   "forms": [
+    "خەلافەتی عەبباسی",
+    "دەوڵەتی عەبباسی",
+    "عەبباسییەکان",
+    "عەبباسی"
+   ],
+   "about": [
+    {
+     "t": "سێیەم خەلافەتی ئیسلامی بوو. لە ٧٥٠دا جێی ئەمەوییەکانی گرتەوە و تا ١٢٥٨ لە عێراقەوە فەرمانڕەوایی کرد. زۆربەی کات بەغدا پایتەختی بوو.",
+     "e": [
+      [
+       "w1",
+       "was the third Islamic caliphate"
+      ],
+      [
+       "w1",
+       "rose to power in 750, when the Abbasid revolution overthrew the preceding Umayyad Caliphate"
+      ],
+      [
+       "w1",
+       "They ruled as caliphs from their base in Iraq until 1258, with Baghdad as their capital"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abbasid Caliphate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate"
+    }
+   }
+  },
+  {
+   "id": "w-umayyads",
+   "cls": "place",
+   "names": {
+    "ku": "خەلافەتی ئەمەوی",
+    "orig": "الخلافة الأموية",
+    "en": "Umayyad Caliphate"
+   },
+   "forms": [
+    "خەلافەتی ئەمەوی",
+    "ئەمەوییەکان",
+    "ئەمەوی"
+   ],
+   "about": [
+    {
+     "t": "دووەم خەلافەتی ئیسلامی بوو، لە ٦٦١ تا ٧٥٠. پایتەختەکەی دیمەشق بوو.",
+     "e": [
+      [
+       "w1",
+       "was the second Islamic caliphate, ruled by the Umayyad dynasty from 661 to 750"
+      ],
+      [
+       "w1",
+       "with Damascus as its capital"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Umayyad Caliphate — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Umayyad_Caliphate"
+    }
+   }
+  },
+  {
+   "id": "w-safavids",
+   "cls": "place",
+   "names": {
+    "ku": "دەوڵەتی سەفەوی",
+    "orig": "صفويان",
+    "en": "Safavid Iran"
+   },
+   "forms": [
+    "دەوڵەتی سەفەوی",
+    "سەفەوییەکان",
+    "سەفەوی"
+   ],
+   "about": [
+    {
+     "t": "یەکێک لە گەورەترین ئیمپراتۆریەتەکانی ئێران بوو، لە ١٥٠١ تا ١٧٣٦.",
+     "e": [
+      [
+       "w1",
+       "was one of the largest and longest-lasting Iranian empires. It was ruled by the Safavid dynasty from 1501 to 1736"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Safavid Iran — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Safavid_Iran"
+    }
+   }
+  },
+  {
+   "id": "w-siffin",
+   "cls": "event",
+   "names": {
+    "ku": "شەڕی سیففین",
+    "orig": "معركة صفين",
+    "en": "Battle of Siffin"
+   },
+   "forms": [
+    "شەڕی سیففین",
+    "جەنگی سیففین",
+    "سیففین"
+   ],
+   "about": [
+    {
+     "t": "شەڕی نێوان سوپای خەلیفە عەلی و سوپای موعاویە بوو لە ساڵی ٦٥٧. شەڕەکە وەستا کاتێک سوپاکەی موعاویە داوای ناوبژیوانی کرد و عەلیش بە ناچاری ڕازی بوو.",
+     "e": [
+      [
+       "w1",
+       "was fought in 657 CE"
+      ],
+      [
+       "w1",
+       "The fighting stopped after Mu'awiya's Syrian army called for arbitration"
+      ],
+      [
+       "w1",
+       "to which Ali reluctantly agreed"
+      ]
+     ]
+    },
+    {
+     "t": "خەواریج لەسەر ئەم ناوبژیوانییە لە عەلی جیا بوونەوە.",
+     "e": [
+      [
+       "w2",
+       "They separated from him following the Battle of Siffin when Ali agreed to settle the conflict"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Battle of Siffin — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Battle_of_Siffin"
+    },
+    "w2": {
+     "title": "Battle of Nahrawan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Battle_of_Nahrawan"
+    }
+   }
+  },
+  {
+   "id": "w-nahrawan",
+   "cls": "event",
+   "names": {
+    "ku": "شەڕی نەهرەوان",
+    "orig": "معركة النهروان",
+    "en": "Battle of Nahrawan"
+   },
+   "forms": [
+    "شەڕی نەهرەوان",
+    "جەنگی نەهرەوان",
+    "نەهرەوان"
+   ],
+   "about": [
+    {
+     "t": "شەڕی سوپای خەلیفە عەلی بوو لەگەڵ خەواریج، لە تەمموزی ٦٥٨دا.",
+     "e": [
+      [
+       "w1",
+       "and the Kharijites, who were primarily composed of qurra originating from across Iraq, in July 658 CE"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Battle of Nahrawan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Battle_of_Nahrawan"
+    }
+   }
+  },
+  {
+   "id": "w-karbala",
+   "cls": "event",
+   "names": {
+    "ku": "شەڕی کەربەلا",
+    "orig": "معركة كربلاء",
+    "en": "Battle of Karbala"
+   },
+   "forms": [
+    "شەڕی کەربەلا",
+    "جەنگی کەربەلا",
+    "کارەساتی کەربەلا",
+    "کەربەلا"
+   ],
+   "about": [
+    {
+     "t": "لە ١٠ی موحەڕڕەمی ساڵی ٦١ی کۆچیدا (٦٨٠ی زایینی) سوپای یەزیدی یەکەم لە کەربەلا بەرانبەر کۆمەڵێکی کەم وەستا کە حوسێنی کوڕی عەلی، نەوەی پێغەمبەر ﷺ، سەرکردایەتیی دەکردن.",
+     "e": [
+      [
+       "w1",
+       "was fought on 10 October 680 (10 Muharram in the year 61 AH"
+      ],
+      [
+       "w1",
+       "a small army led by Husayn ibn Ali, second son of Ali and grandson of the Islamic prophet Muhammad"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Battle of Karbala — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Battle_of_Karbala"
+    }
+   }
+  },
+  {
+   "id": "w-abu-hanifa",
+   "cls": "person",
+   "names": {
+    "ku": "ئەبو حەنیفە",
+    "orig": "أبو حنيفة",
+    "en": "Abu Hanifa"
+   },
+   "forms": [
+    "ئەبو حەنیفە"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "فەقیه و زانایەکی موسڵمان بوو (٦٩٩ تا ٧٦٧). مەزهەبی حەنەفی ناوی لە ئەوەوە وەرگرتووە.",
+     "e": [
+      [
+       "w1",
+       "5 September 699 - 18 June 767 CE"
+      ],
+      [
+       "w1",
+       "eponym of the Hanafi school"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abu Hanifa — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_Hanifa"
+    }
+   }
+  },
+  {
+   "id": "w-shahrastani",
+   "cls": "person",
+   "names": {
+    "ku": "شەهرستانی",
+    "orig": "الشهرستاني",
+    "en": "Al-Shahrastani"
+   },
+   "forms": [
+    "شەهرستانی"
+   ],
+   "about": [
+    {
+     "t": "مێژوونووسی ئایینەکان بوو (١٠٨٦ تا ١١٥٣). کتێبی «المِلَل والنِّحَل»ی لەبارەی ئایین و فیرقەکانە.",
+     "e": [
+      [
+       "w1",
+       "1086–1153 CE"
+      ],
+      [
+       "w1",
+       "was an influential Seljuk Persian historian of religions"
+      ],
+      [
+       "w1",
+       "Kitab al-Milal wa al-Nihal (lit. The Book of Sects and Creeds)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Al-Shahrastani — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Shahrastani"
+    }
+   }
+  },
+  {
+   "id": "w-baghdadi",
+   "cls": "person",
+   "names": {
+    "ku": "عەبدولقاهیری بەغدادی",
+    "orig": "عبد القاهر البغدادي",
+    "en": "Abd al-Qahir al-Baghdadi"
+   },
+   "forms": [
+    "عەبدولقاهیری بەغدادی",
+    "بەغدادی"
+   ],
+   "bare": true,
+   "in": [
+    "islam-kharijite",
+    "islam-early",
+    "islam-shia-early",
+    "islam-shia-ghulat",
+    "islam-early-kalam",
+    "islam-murjia",
+    "islam-mutazila",
+    "islam-alevi"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی ئەشعەریی سوننە بوو و لە ١٠٣٨ی زایینیدا مرد. کتێبی «الفرق بين الفرق»ی لەبارەی فیرقەکانە، بەڵام وەک نەیار باسیان دەکات: هەر فیرقەیەک لای ئەو لە ڕێگەی ڕاست لایدابێت، مەحکوومی دەکات.",
+     "e": [
+      [
+       "w1",
+       "Among the Ashari imams of the third generation"
+      ],
+      [
+       "w1",
+       "where he died in 429/1038"
+      ],
+      [
+       "w1",
+       "and Al-Farq bayn al-Firaq which takes each sect separately, judges all from the standpoint of orthodoxy and condemns all which deviate"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abd al-Qahir al-Baghdadi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abd_al-Qahir_al-Baghdadi"
+    }
+   }
+  },
+  {
+   "id": "w-nawbakhti",
+   "cls": "person",
+   "names": {
+    "ku": "نەوبەختی",
+    "orig": "النوبختي",
+    "en": "Al-Nawbakhti"
+   },
+   "forms": [
+    "نەوبەختی"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی شیعەی فارس بوو و لەنێوان ٩١٢ و ٩٢٢ی زایینیدا مرد. کتێبی «فِرَق الشيعة»ی لەبارەی لقەکانی شیعەیە.",
+     "e": [
+      [
+       "w1",
+       "born late 9th century and died between 912 and 922) was a leading Shī'ī Muslim theologian and philosopher"
+      ],
+      [
+       "w1",
+       "is best known for his book about the Shi'a sects titled Firaq al-Shi'a"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abu Muhammad al-Hasan ibn Musa al-Nawbakhti — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_Muhammad_al-Hasan_ibn_Musa_al-Nawbakhti"
+    }
+   }
+  },
+  {
+   "id": "w-ashari-person",
+   "cls": "person",
+   "names": {
+    "ku": "ئەبولحەسەنی ئەشعەری",
+    "orig": "أبو الحسن الأشعري",
+    "en": "Abu al-Hasan al-Ashʿari"
+   },
+   "forms": [
+    "ئەبولحەسەنی ئەشعەری",
+    "ئەبو حەسەنی ئەشعەری",
+    "ئەشعەری"
+   ],
+   "bare": true,
+   "in": [
+    "islam-kharijite",
+    "islam-early",
+    "islam-shia-early",
+    "islam-shia-ghulat",
+    "islam-early-kalam",
+    "islam-murjia",
+    "islam-mutazila",
+    "islam-alevi"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی کەلام بوو (٨٧٤ تا ٩٣٦) و قوتابخانەی ئەشعەری لای سوننە ناوی لە ئەوەوە وەرگرتووە.",
+     "e": [
+      [
+       "w1",
+       "874–936 CE) was an Arab Muslim theologian known for being the eponymous founder of the Ash'ari school of kalam in Sunnism"
+      ]
+     ]
+    },
+    {
+     "t": "لە کتێبی «مقالات الإسلاميين»دا بیروباوەڕی فیرقەکانی کۆ کردووەتەوە.",
+     "e": [
+      [
+       "w1",
+       "an encyclopaedia of deviated Islamic sects"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abu al-Hasan al-Ash'ari — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_al-Hasan_al-Ash%27ari"
+    }
+   }
+  },
+  {
+   "id": "w-ibn-hazm",
+   "cls": "person",
+   "names": {
+    "ku": "ئیبن حەزم",
+    "orig": "ابن حزم",
+    "en": "Ibn Hazm"
+   },
+   "forms": [
+    "ئیبن حەزم"
+   ],
+   "about": [
+    {
+     "t": "زانا و مێژوونووسێکی ئەندەلووسی بوو (٩٩٤ تا ١٠٦٤) و لە پێشەواکانی مەزهەبی زاهیری بوو.",
+     "e": [
+      [
+       "w1",
+       "November 994 – 15 August 1064"
+      ],
+      [
+       "w1",
+       "was a leading proponent and codifier of the Zahiri school of Islamic jurisprudence"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ibn Hazm — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Hazm"
+    }
+   }
+  },
+  {
+   "id": "w-ibn-khaldun",
+   "cls": "person",
+   "names": {
+    "ku": "ئیبن خەلدوون",
+    "orig": "ابن خلدون",
+    "en": "Ibn Khaldun"
+   },
+   "forms": [
+    "ئیبن خەلدوون"
+   ],
+   "about": [
+    {
+     "t": "مێژوونووس و کۆمەڵناسێکی تونسی بوو (١٣٣٢ تا ١٤٠٦).",
+     "e": [
+      [
+       "w1",
+       "27 May 1332 – 17 March 1406, 732–808 AH) was an Arab Tunisian scholar, historian, philosopher, and sociologist"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ibn Khaldun — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Khaldun"
+    }
+   }
+  },
+  {
+   "id": "w-ibn-ashur",
+   "cls": "person",
+   "names": {
+    "ku": "ئیبن عاشوور",
+    "orig": "ابن عاشور",
+    "en": "Ibn Ashur"
+   },
+   "forms": [
+    "ئیبن عاشوور"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی تونسی بوو (١٨٧٩ تا ١٩٧٣). بە تەفسیرەکەی، «التحرير والتنوير»، ناسراوە.",
+     "e": [
+      [
+       "w1",
+       "1879 – August 1973) was a Tunisian Islamic scholar"
+      ],
+      [
+       "w1",
+       "He is best remembered for his Qur'anic exegesis, al-Tahrir wa'l-Tanwir"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Muhammad al-Tahir ibn Ashur — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muhammad_al-Tahir_ibn_Ashur"
+    }
+   }
+  },
+  {
+   "id": "w-ibn-kathir",
+   "cls": "person",
+   "names": {
+    "ku": "ئیبن کەسیر",
+    "orig": "ابن كثير",
+    "en": "Ibn Kathir"
+   },
+   "forms": [
+    "ئیبن کەسیر"
+   ],
+   "about": [
+    {
+     "t": "تەفسیرنووس و مێژوونووس بوو (نزیکەی ١٣٠٠ تا ١٣٧٣).",
+     "e": [
+      [
+       "w1",
+       "c. 1300–1373), often known simply as Ibn Kathir, was an Arab Islamic exegete, historian and scholar"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ibn Kathir — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Kathir"
+    }
+   }
+  },
+  {
+   "id": "w-tabari",
+   "cls": "person",
+   "names": {
+    "ku": "تەبەری",
+    "orig": "الطبري",
+    "en": "Al-Tabari"
+   },
+   "forms": [
+    "تەبەری"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "تەفسیرنووس و مێژوونووسێکی گەورە بوو (٨٣٩ تا ٩٢٣) لە تەبەرستان، لە ئێرانی ئەمڕۆ.",
+     "e": [
+      [
+       "w1",
+       "839–923 CE"
+      ],
+      [
+       "w1",
+       "historian, Quranic exegete, jurist, and theologian from Amol, Tabaristan, in present-day Iran"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Al-Tabari — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Tabari"
+    }
+   }
+  },
+  {
+   "id": "w-ibn-taymiyya",
+   "cls": "person",
+   "names": {
+    "ku": "ئیبن تەیمییە",
+    "orig": "ابن تيمية",
+    "en": "Ibn Taymiyya"
+   },
+   "forms": [
+    "ئیبن تەیمییە",
+    "ئیبن تەیمیە"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی سوننە بوو (١٢٦٣ تا ١٣٢٨). لە حەڕڕان لەدایک بوو و لە دیمەشق فێری فیقه بوو. لە ژیانیدا و دوای مردنیشی مشتومڕی لەسەر بووە.",
+     "e": [
+      [
+       "w1",
+       "22 January 1263 – 26 September 1328"
+      ],
+      [
+       "w1",
+       "proved to be a controversial figure among both his contemporaries and in later centuries"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ibn Taymiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Taymiyya"
+    }
+   }
+  },
+  {
+   "id": "w-jafar-sadiq",
+   "cls": "person",
+   "names": {
+    "ku": "جەعفەری سادق",
+    "orig": "جعفر الصادق",
+    "en": "Jaʿfar al-Sadiq"
+   },
+   "forms": [
+    "جەعفەری سادق",
+    "ئیمام سادق"
+   ],
+   "about": [
+    {
+     "t": "ئیمامی شەشەمی شیعەیە (نزیکەی ٧٠٢ تا ٧٦٥) و مەزهەبی جەعفەری ناوی لە ئەوەوە وەرگرتووە.",
+     "e": [
+      [
+       "w1",
+       "c. 702–765"
+      ],
+      [
+       "w1",
+       "the sixth and last agreed-upon Shia Imam amongst Twelvers and Isma'ilis"
+      ],
+      [
+       "w1",
+       "was the eponymous founder of the Ja'fari school of Islamic jurisprudence"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ja'far al-Sadiq — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ja%27far_al-Sadiq"
+    }
+   }
+  },
+  {
+   "id": "w-baqir",
+   "cls": "person",
+   "names": {
+    "ku": "محەمەدی باقیر",
+    "orig": "محمد الباقر",
+    "en": "Muhammad al-Baqir"
+   },
+   "forms": [
+    "محەمەدی باقیر",
+    "ئیمام باقیر"
+   ],
+   "about": [
+    {
+     "t": "ئیمامی پێنجەمی شیعەیە (نزیکەی ٦٧٦ تا ٧٣٢).",
+     "e": [
+      [
+       "w1",
+       "c. 676 – c. 732) was a descendant of the Islamic prophet Muhammad and the fifth of the Twelve Imams"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Muhammad al-Baqir — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muhammad_al-Baqir"
+    }
+   }
+  },
+  {
+   "id": "w-kazim",
+   "cls": "person",
+   "names": {
+    "ku": "مووسای کازم",
+    "orig": "موسى الكاظم",
+    "en": "Musa al-Kazim"
+   },
+   "forms": [
+    "مووسای کازم",
+    "ئیمام کازم"
+   ],
+   "about": [
+    {
+     "t": "ئیمامی حەوتەمی شیعەی دوازدە ئیمامییە (٧٤٥ تا ٧٩٩) و کوڕی جەعفەری سادقە.",
+     "e": [
+      [
+       "w1",
+       "745–799) was a descendant of the Islamic prophet Muhammad and the seventh imam in Twelver Shia Islam"
+      ],
+      [
+       "w1",
+       "He was born in 745 in Medina to Ja'far al-Sadiq"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Musa al-Kazim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musa_al-Kazim"
+    }
+   }
+  },
+  {
+   "id": "w-askari",
+   "cls": "person",
+   "names": {
+    "ku": "حەسەنی عەسکەری",
+    "orig": "الحسن العسكري",
+    "en": "Hasan al-Askari"
+   },
+   "forms": [
+    "حەسەنی عەسکەری"
+   ],
+   "about": [
+    {
+     "t": "ئیمامی یازدەیەمی شیعەیە (نزیکەی ٨٤٤ تا ٨٧٤). شیعەی دوازدە ئیمامی بە باوکی مەهدیی دەزانن.",
+     "e": [
+      [
+       "w1",
+       "c. 844 – c. 874"
+      ],
+      [
+       "w1",
+       "the eleventh of the Twelve Imams, and father of Muhammad al-Mahdi"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Hasan al-Askari — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasan_al-Askari"
+    }
+   }
+  },
+  {
+   "id": "w-ibn-hanafiyya",
+   "cls": "person",
+   "names": {
+    "ku": "محەمەدی کوڕی حەنەفییە",
+    "orig": "محمد بن الحنفية",
+    "en": "Muhammad ibn al-Hanafiyya"
+   },
+   "forms": [
+    "محەمەدی کوڕی حەنەفییە",
+    "موحەممەدی کوڕی حەنەفییە",
+    "ئیبن حەنەفییە",
+    "کوڕی حەنەفییە"
+   ],
+   "about": [
+    {
+     "t": "کوڕی خەلیفە عەلی بوو (نزیکەی ٦٣٧ تا ٧٠٠). دوای کوژرانی حوسێن، زۆر کەس بە سەرۆکی بنەماڵەی عەلییان دەزانی.",
+     "e": [
+      [
+       "w1",
+       "c. 637–700, 15–81 AH) was a son of Ali"
+      ],
+      [
+       "w1",
+       "many recognized Ibn al-Hanafiyya as the head of the Alids"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Muhammad ibn al-Hanafiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muhammad_ibn_al-Hanafiyya"
+    }
+   }
+  },
+  {
+   "id": "w-abu-hashim",
+   "cls": "person",
+   "names": {
+    "ku": "ئەبو هاشم",
+    "orig": "أبو هاشم",
+    "en": "Abu Hashim"
+   },
+   "forms": [
+    "ئەبو هاشم"
+   ],
+   "bare": true,
+   "in": [
+    "islam-shia-early",
+    "islam-shia-ghulat",
+    "islam-alevi"
+   ],
+   "about": [
+    {
+     "t": "کوڕی محەمەدی کوڕی حەنەفییە و نەوەی خەلیفە عەلی بوو. دوای مردنی باوکی، داوای ئیمامەتی کرد.",
+     "e": [
+      [
+       "w1",
+       "Abu Hashim's father was Muhammad ibn al-Hanafiyya, a son of Ali"
+      ],
+      [
+       "w1",
+       "After Muhammad ibn al-Hanafiyya died, his son Abu Hashim claimed the Imamate"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abd Allah ibn Muhammad ibn al-Hanafiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abd_Allah_ibn_Muhammad_ibn_al-Hanafiyya"
+    }
+   }
+  },
+  {
+   "id": "w-abu-muslim",
+   "cls": "person",
+   "names": {
+    "ku": "ئەبو موسلیمی خوراسانی",
+    "orig": "أبو مسلم الخراساني",
+    "en": "Abu Muslim"
+   },
+   "forms": [
+    "ئەبو موسلیمی خوراسانی",
+    "ئەبو موسلیم"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "سەرکردەیەکی سەربازیی فارس بوو (مردنی ٧٥٥). لە شۆڕشی عەبباسیدا ڕۆڵێکی سەرەکیی هەبوو کە خەلافەتی ئەمەوی ڕووخاند.",
+     "e": [
+      [
+       "w1",
+       "755 CE) was a Persian revolutionary and military commander"
+      ],
+      [
+       "w1",
+       "a central figure in the Abbasid Revolution that brought down the Umayyad Caliphate"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Abu Muslim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_Muslim"
+    }
+   }
+  },
+  {
+   "id": "w-mukhtar",
+   "cls": "person",
+   "names": {
+    "ku": "موختاری سەقەفی",
+    "orig": "المختار الثقفي",
+    "en": "Mukhtar al-Thaqafi"
+   },
+   "forms": [
+    "موختاری سەقەفی",
+    "موختار"
+   ],
+   "in": [
+    "islam"
+   ],
+   "about": [
+    {
+     "t": "شۆڕشگێڕێکی لایەنگری بنەماڵەی عەلی بوو لە کووفە. لە ٦٨٥دا دژی ئەمەوییەکان ڕاپەڕی و هەژدە مانگ زۆربەی عێراقی لە دەستدا بوو.",
+     "e": [
+      [
+       "w1",
+       "who led a rebellion against the Umayyad Caliphate in 685 and ruled over most of Iraq for eighteen months"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mukhtar al-Thaqafi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mukhtar_al-Thaqafi"
+    }
+   }
+  },
+  {
+   "id": "w-zayd",
+   "cls": "person",
+   "names": {
+    "ku": "زەیدی کوڕی عەلی",
+    "orig": "زيد بن علي",
+    "en": "Zayd ibn Ali"
+   },
+   "forms": [
+    "زەیدی کوڕی عەلی"
+   ],
+   "about": [
+    {
+     "t": "نەوەی نەوەی خەلیفە عەلی بوو (٦٩٥ تا ٧٤٠). دژی ئەمەوییەکان ڕاپەڕی و لەو ڕاپەڕینەدا کوژرا. زەیدییەکان ناویان لە ئەوەوە وەرگرتووە.",
+     "e": [
+      [
+       "w1",
+       "695–740), was the son of Ali al-Sajjad, and great-grandson of Ali ibn Abi Talib"
+      ],
+      [
+       "w1",
+       "an unsuccessful revolt against the Umayyad Caliphate, in which he died"
+      ],
+      [
+       "w1",
+       "The event gave rise to the Zaydiyya sect of Shia Islam"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Zayd ibn Ali — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zayd_ibn_Ali"
+    }
+   }
+  },
+  {
+   "id": "w-khorasan",
+   "cls": "place",
+   "names": {
+    "ku": "خوراسان",
+    "orig": "خراسان",
+    "en": "Khorasan"
+   },
+   "forms": [
+    "خوراسان"
+   ],
+   "about": [
+    {
+     "t": "هەرێمێکی مێژوویییە: باکووری ڕۆژهەڵاتی ئێران و بەشێک لە ئەفغانستان و ناوچەکانی ئاسیای ناوەڕاستی دەگرتەوە.",
+     "e": [
+      [
+       "w1",
+       "is a historical eastern region in the Iranian Plateau in West and Central Asia"
+      ],
+      [
+       "w1",
+       "western and northern Afghanistan, northeastern Iran"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Greater Khorasan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greater_Khorasan"
+    }
+   }
+  },
+  {
+   "id": "w-sistan",
+   "cls": "place",
+   "names": {
+    "ku": "سیستان (سەجستان)",
+    "orig": "سجستان",
+    "en": "Sistan"
+   },
+   "forms": [
+    "سیستان",
+    "سەجستان",
+    "سیجستان"
+   ],
+   "about": [
+    {
+     "t": "هەرێمێکی مێژوویییە لە باشووری ڕۆژهەڵاتی ئێران و باشووری ڕۆژاوای ئەفغانستان.",
+     "e": [
+      [
+       "w1",
+       "is a historical region in south-eastern Iran, and extending across the borders of south-western Afghanistan"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Sistan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sistan"
+    }
+   }
+  },
+  {
+   "id": "w-kufa",
+   "cls": "place",
+   "names": {
+    "ku": "کووفە",
+    "orig": "الكوفة",
+    "en": "Kufa"
+   },
+   "forms": [
+    "کووفە"
+   ],
+   "about": [
+    {
+     "t": "شارێکە لە عێراق، لە باشووری بەغدا و نزیکی نەجەف. لای شیعە شارێکی پیرۆزە.",
+     "e": [
+      [
+       "w1",
+       "is a city in Iraq, about 170 kilometres (110 mi) south of Baghdad, and 10 kilometres (6.2 mi) northeast of Najaf"
+      ],
+      [
+       "w1",
+       "Kufa is a holy city in Shia Islam"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Kufa — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kufa"
+    }
+   }
+  },
+  {
+   "id": "w-najd",
+   "cls": "place",
+   "names": {
+    "ku": "نەجد",
+    "orig": "نجد",
+    "en": "Najd"
+   },
+   "forms": [
+    "نەجد"
+   ],
+   "about": [
+    {
+     "t": "بانێکی بەرزە لە سعوودیە. شاری ڕیاز لە بەشی ڕۆژهەڵاتیدایە.",
+     "e": [
+      [
+       "w1",
+       "Najd is a plateau ranging from"
+      ],
+      [
+       "w1",
+       "on the eastern part of the Najd plateau"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Najd — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Najd"
+    }
+   }
+  },
+  {
+   "id": "w-risale-i-nur",
+   "cls": "book",
+   "names": {
+    "ku": "ڕیسالەی نوور",
+    "orig": "رسالة النور",
+    "en": "Risale-i Nur"
+   },
+   "forms": [
+    "ڕیسالەی نوور",
+    "ڕیسالەکانی نوور",
+    "ڕیسالە-ی نوور"
+   ],
+   "about": [
+    {
+     "t": "کۆمەڵێک نووسینی ئایینیی سەعیدی نوورسییە، لەنێوان دەیەی ١٩١٠ و دەیەی ١٩٥٠دا نووسراوە. بە بەڵگەی ئەقڵی ڕاستییەکانی باوەڕ لە قورئانەوە ڕوون دەکاتەوە.",
+     "e": [
+      [
+       "w1",
+       "which were composed between the 1910s and 1950s"
+      ],
+      [
+       "w1",
+       "within the verses of the Qur'an, using logical and rational arguments"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Risale-i Nur — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Risale-i_Nur"
+    }
+   }
+  },
+  {
+   "id": "w-said-nursi",
+   "cls": "person",
+   "names": {
+    "ku": "سەعیدی نوورسی",
+    "orig": "سعيد النورسي",
+    "en": "Said Nursi"
+   },
+   "forms": [
+    "سەعیدی نوورسی",
+    "سەعید نوورسی",
+    "نوورسی"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی ئایینیی کورد بوو لە باکووری کوردستان (١٨٧٧ تا ١٩٦٠) و نووسەری «ڕیسالەی نوور»ە. بە «سەعیدی کوردی»ش ناسراوە.",
+     "e": [
+      [
+       "w1",
+       "1877 – 23 March 1960), known also as Said-i Kurdî, was a Kurdish scholar of Islam from Turkey who wrote the Risale-i Nur"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Said Nursi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Said_Nursi"
+    }
+   }
+  },
+  {
+   "id": "w-mirza-ghulam",
+   "cls": "person",
+   "names": {
+    "ku": "میرزا غوڵام ئەحمەد",
+    "orig": "مرزا غلام أحمد",
+    "en": "Mirza Ghulam Ahmad"
+   },
+   "forms": [
+    "میرزا غوڵام ئەحمەد",
+    "غوڵام ئەحمەد"
+   ],
+   "about": [
+    {
+     "t": "پێشەوایەکی ئایینیی هیندی بوو (١٨٣٥ تا ١٩٠٨) و بزووتنەوەی ئەحمەدییەی دامەزراند. دەیگوت خۆی مەسیح و مەهدیی بەڵێنپێدراوە.",
+     "e": [
+      [
+       "w1",
+       "13 February 1835 – 26 May 1908) was an Indian religious leader and the founder of the Ahmadiyya movement"
+      ],
+      [
+       "w1",
+       "the claim to be both the promised Messiah and Mahdi"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mirza Ghulam Ahmad — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mirza_Ghulam_Ahmad"
+    }
+   }
+  },
+  {
+   "id": "w-amman-message",
+   "cls": "event",
+   "names": {
+    "ku": "پەیامی عەممان",
+    "orig": "رسالة عمان",
+    "en": "Amman Message"
+   },
+   "forms": [
+    "پەیامی عەممان"
+   ],
+   "about": [
+    {
+     "t": "ڕاگەیاندراوێکە کە لە مانگی ١١ـی ٢٠٠٤دا لە عەممان دەرچوو. هەشت مەزهەبی سەرەکیی سوننە و شیعە و ئیبازیی بە ڕەوا ناساند.",
+     "e": [
+      [
+       "w1",
+       "is a declaration issued in Amman, Jordan, in November 2004"
+      ],
+      [
+       "w1",
+       "It affirmed the validity of the eight major madhhabs of Sunni Islam and Shia Islam, as well as Ibadism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Amman Message — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Amman_Message"
+    }
+   }
+  },
+  {
+   "id": "w-muawiya",
+   "cls": "person",
+   "names": {
+    "ku": "موعاویە",
+    "orig": "معاوية",
+    "en": "Muʿawiya I"
+   },
+   "forms": [
+    "موعاویە"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "دامەزرێنەری خەلافەتی ئەمەوی بوو. لە ٦٦١ەوە تا مردنی لە ٦٨٠دا یەکەم خەلیفەی ئەو بنەماڵەیە بوو.",
+     "e": [
+      [
+       "w1",
+       "was the founder of the Umayyad Caliphate, ruling as the first caliph of the Umayyad dynasty from 661 until his death in 680"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Mu'awiya I — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mu%27awiya_I"
+    }
+   }
+  },
+  {
+   "id": "w-trinity",
+   "cls": "idea",
+   "names": {
+    "ku": "سێیەتی",
+    "orig": "Τριάς",
+    "en": "Trinity"
+   },
+   "forms": [
+    "سێیەتی",
+    "سێیەتیی پیرۆز"
+   ],
+   "about": [
+    {
+     "t": "باوەڕێکی مەسیحییە: خوا یەکە، بەڵام لە سێ کەسدا هەیە: باوک، کوڕ (عیسای مەسیح) و ڕۆحی پیرۆز.",
+     "e": [
+      [
+       "w1",
+       "one God as existing in three divine persons: God the Father, God the Son (Jesus Christ), and God the Holy Spirit"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Trinity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Trinity"
+    }
+   }
+  },
+  {
+   "id": "w-baptism",
+   "cls": "idea",
+   "names": {
+    "ku": "لەئاوهەڵکێشان (تەعمید)",
+    "orig": "βάπτισμα",
+    "en": "Baptism"
+   },
+   "forms": [
+    "لەئاوهەڵکێشان",
+    "تەعمید"
+   ],
+   "about": [
+    {
+     "t": "ڕێوڕەسمی چوونە ناو مەسیحییەتە: ئاو بەسەر کەسەکەدا دەکرێت یان لە ئاو هەڵدەکێشرێت.",
+     "e": [
+      [
+       "w1",
+       "is a Christian rite of initiation almost invariably with the use of water"
+      ],
+      [
+       "w1",
+       "by sprinkling or pouring water on the head, or immersing in water"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Baptism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baptism"
+    }
+   }
+  },
+  {
+   "id": "w-infant-baptism",
+   "cls": "idea",
+   "names": {
+    "ku": "لەئاوهەڵکێشانی منداڵ",
+    "orig": "",
+    "en": "Infant baptism"
+   },
+   "forms": [
+    "لەئاوهەڵکێشانی منداڵ",
+    "لەئاوهەڵکێشانی منداڵان",
+    "تەعمیدی منداڵ",
+    "تەعمیدی منداڵان"
+   ],
+   "about": [
+    {
+     "t": "واتە منداڵی ساوا لە ئاو هەڵبکێشرێت. کاسۆلیک و ئۆرتۆدۆکس و هەندێک کڵێسای پرۆتستانت ئەم کارە دەکەن.",
+     "e": [
+      [
+       "w1",
+       "is a Christian sacramental practice of baptizing infants and young children"
+      ],
+      [
+       "w1",
+       "the Catholic Church, the Eastern Orthodox and Oriental Orthodox churches, various Protestant denominations"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Infant baptism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Infant_baptism"
+    }
+   }
+  },
+  {
+   "id": "w-eucharist",
+   "cls": "idea",
+   "names": {
+    "ku": "نانی پیرۆز (ئیوخاریستیا)",
+    "orig": "Εὐχαριστία",
+    "en": "Eucharist"
+   },
+   "forms": [
+    "ئیوخاریستیا",
+    "نانی پیرۆز",
+    "نان و شەرابی پیرۆز",
+    "نان و شەراب"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "ڕێوڕەسمێکی مەسیحییە بە نان و شەراب. مەسیحییەکان دەڵێن عیسا خۆی لە دوایین نانخواردنیدا لەگەڵ شاگردەکانی دایناوە.",
+     "e": [
+      [
+       "w1",
+       "is a Christian rite, considered a sacrament in most churches"
+      ],
+      [
+       "w1",
+       "the rite was instituted by Jesus Christ at the Last Supper, the night before his crucifixion, giving his disciples bread and wine"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Eucharist — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eucharist"
+    }
+   }
+  },
+  {
+   "id": "w-sacrament",
+   "cls": "idea",
+   "names": {
+    "ku": "نهێنییە پیرۆزەکان (سەکرەمێنت)",
+    "orig": "sacramentum",
+    "en": "Sacrament"
+   },
+   "forms": [
+    "سەکرەمێنت",
+    "سەکرامێنت",
+    "ساکرامێنت",
+    "نهێنییە پیرۆزەکان",
+    "نهێنییە پیرۆزەکە",
+    "نهێنیی پیرۆز",
+    "نهێنییەکانی کڵێسا"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "ڕێوڕەسمێکی مەسیحییە کە گرنگییەکی تایبەتی هەیە، وەک لەئاوهەڵکێشان. کڵێساکان لەسەر ژمارە و واتاکەی ڕێک نین.",
+     "e": [
+      [
+       "w1",
+       "is a Christian rite which is recognized as being particularly important and significant"
+      ],
+      [
+       "w1",
+       "There are various views on the existence, number and meaning of such rites"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Sacrament — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sacrament"
+    }
+   }
+  },
+  {
+   "id": "w-bishop",
+   "cls": "idea",
+   "names": {
+    "ku": "ئەسقەف",
+    "orig": "ἐπίσκοπος",
+    "en": "Bishop"
+   },
+   "forms": [
+    "ئەسقەف",
+    "ئەسقەفگە"
+   ],
+   "about": [
+    {
+     "t": "پلەیەکی باڵای پیاوانی ئایینیی مەسیحییە. ئەسقەف بەزۆری سەرپەرشتیی کڵێساکانی ناوچەیەک دەکات کە پێی دەگوترێت ئەسقەفگە.",
+     "e": [
+      [
+       "w1",
+       "is an ordained member of the clergy who is entrusted with a position of authority and oversight"
+      ],
+      [
+       "w1",
+       "responsible for the governance and administration of dioceses"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Bishop — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bishop"
+    }
+   }
+  },
+  {
+   "id": "w-archbishop",
+   "cls": "idea",
+   "names": {
+    "ku": "سەرە ئەسقەف",
+    "orig": "ἀρχιεπίσκοπος",
+    "en": "Archbishop"
+   },
+   "forms": [
+    "سەرە ئەسقەف",
+    "سەرە ئەسقەفگە",
+    "سەرئوسقوف",
+    "سەرۆک ئەسقەف",
+    "مەتران"
+   ],
+   "about": [
+    {
+     "t": "ئەسقەفێکە کە پلەی لە ئەسقەفی ئاسایی بەرزترە.",
+     "e": [
+      [
+       "w1",
+       "an archbishop is a bishop of higher rank or office"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Archbishop — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Archbishop"
+    }
+   }
+  },
+  {
+   "id": "w-patriarch",
+   "cls": "idea",
+   "names": {
+    "ku": "پاتریارک",
+    "orig": "πατριάρχης",
+    "en": "Patriarch"
+   },
+   "forms": [
+    "پاتریارک",
+    "پاتریارکگە"
+   ],
+   "about": [
+    {
+     "t": "بەرزترین پلەی ئەسقەفە لە کڵێسا ئۆرتۆدۆکسەکان و چەند کڵێسایەکی تردا. پاتریارکگە واتە بارەگا یان ناوچەی دەسەڵاتی ئەو.",
+     "e": [
+      [
+       "w1",
+       "The highest-ranking bishops in the Eastern Orthodox, Oriental Orthodox, Catholic (above major archbishop and primate)"
+      ],
+      [
+       "w1",
+       "are termed patriarchs"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Patriarch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Patriarch"
+    }
+   }
+  },
+  {
+   "id": "w-pope",
+   "cls": "idea",
+   "names": {
+    "ku": "پاپا",
+    "orig": "Papa",
+    "en": "Pope"
+   },
+   "forms": [
+    "پاپای ڕۆما",
+    "پاپا"
+   ],
+   "about": [
+    {
+     "t": "ئەسقەفی ڕۆما و سەرۆکی کڵێسای کاسۆلیکە لە جیهاندا. مەسیحییە قیبتییەکانیش سەرۆکی کڵێساکەیان هەر بە «پاپا» ناو دەبەن.",
+     "e": [
+      [
+       "w1",
+       "The pope is the bishop of Rome and the head of the worldwide Catholic Church"
+      ],
+      [
+       "w2",
+       "the pope of Rome or pope of Alexandria"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Pope — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pope"
+    },
+    "w2": {
+     "title": "Patriarch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Patriarch"
+    }
+   }
+  },
+  {
+   "id": "w-vatican",
+   "cls": "place",
+   "names": {
+    "ku": "ڤاتیکان",
+    "orig": "Sancta Sedes",
+    "en": "Holy See"
+   },
+   "forms": [
+    "ڤاتیکان"
+   ],
+   "about": [
+    {
+     "t": "ناوەندی بەڕێوەبردنی کڵێسای کاسۆلیک و شاری ڤاتیکانە.",
+     "e": [
+      [
+       "w1",
+       "is the central governing body of the Catholic Church and Vatican City"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Holy See — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Holy_See"
+    }
+   }
+  },
+  {
+   "id": "w-annuario",
+   "cls": "book",
+   "names": {
+    "ku": "ساڵنامەی ڤاتیکان",
+    "orig": "Annuario Pontificio",
+    "en": "Annuario Pontificio"
+   },
+   "forms": [
+    "ساڵنامەی ڤاتیکان"
+   ],
+   "about": [
+    {
+     "t": "ڕێبەرێکی فەرمییە کە ڤاتیکان هەموو ساڵێک دەریدەکات. ناوی ئەسقەفەکان و ئاماری ئەسقەفگەکانی تێدایە.",
+     "e": [
+      [
+       "w1",
+       "is the annual directory of the Holy See of the Catholic Church"
+      ],
+      [
+       "w1",
+       "the dioceses (with statistics about each)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Annuario Pontificio — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Annuario_Pontificio"
+    }
+   }
+  },
+  {
+   "id": "w-priest",
+   "cls": "idea",
+   "names": {
+    "ku": "قەشە",
+    "orig": "πρεσβύτερος",
+    "en": "Priest"
+   },
+   "forms": [
+    "قەشە"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "پیاوی ئایینییە کە مۆڵەتی هەیە ڕێوڕەسمە پیرۆزەکان بەڕێوە ببات.",
+     "e": [
+      [
+       "w1",
+       "is a religious leader authorized to perform the sacred rituals of a religion"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Priest — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Priest"
+    }
+   }
+  },
+  {
+   "id": "w-monasticism",
+   "cls": "idea",
+   "names": {
+    "ku": "ڕاهیبایەتی",
+    "orig": "μοναχός",
+    "en": "Monasticism"
+   },
+   "forms": [
+    "ڕاهیبایەتی",
+    "ڕاهیب",
+    "ڕاهیبە",
+    "ڕەهبانییەت",
+    "ڕەهبان"
+   ],
+   "about": [
+    {
+     "t": "شێوەژیانێکی ئایینییە کە کەسەکە واز لە کاروباری دنیا دەهێنێت و خۆی بۆ پەرستن تەرخان دەکات.",
+     "e": [
+      [
+       "w1",
+       "is a religious way of life in which one renounces worldly pursuits to devote oneself fully to spiritual activities"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Monasticism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monasticism"
+    }
+   }
+  },
+  {
+   "id": "w-asceticism",
+   "cls": "idea",
+   "names": {
+    "ku": "زوهد",
+    "orig": "ἄσκησις",
+    "en": "Asceticism"
+   },
+   "forms": [
+    "زوهد",
+    "زاهیدانە",
+    "زاهیدی"
+   ],
+   "about": [
+    {
+     "t": "واتە کەسێک واز لە خۆشییەکانی دنیا بهێنێت و سادە بژی، بەزۆری بۆ مەبەستی ڕۆحی.",
+     "e": [
+      [
+       "w1",
+       "is a lifestyle characterized by abstinence from worldly pleasures"
+      ],
+      [
+       "w1",
+       "often for the purpose of pursuing spiritual goals"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Asceticism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Asceticism"
+    }
+   }
+  },
+  {
+   "id": "w-synod",
+   "cls": "idea",
+   "names": {
+    "ku": "سینۆد",
+    "orig": "σύνοδος",
+    "en": "Synod"
+   },
+   "forms": [
+    "سینۆد"
+   ],
+   "about": [
+    {
+     "t": "کۆبوونەوەی پێشەوایانی کڵێسایە بۆ بڕیاردان لەسەر پرسێکی باوەڕ یان بەڕێوەبردن.",
+     "e": [
+      [
+       "w1",
+       "is a council of a Christian denomination, usually convened to decide an issue of doctrine, administration or application"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Synod — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Synod"
+    }
+   }
+  },
+  {
+   "id": "w-ecumenical-council",
+   "cls": "idea",
+   "names": {
+    "ku": "کۆڕی گشتیی کڵێسا",
+    "orig": "οἰκουμενικὴ σύνοδος",
+    "en": "Ecumenical council"
+   },
+   "forms": [
+    "کۆڕی گشتیی کڵێسا",
+    "کۆڕە گشتییەکان",
+    "کۆڕی گشتیی",
+    "کۆڕی گشتی",
+    "کۆڕە جیهانییەکان"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "کۆبوونەوەی ئەسقەفەکانی هەموو جیهانە بۆ بڕیاردان لەسەر باوەڕی مەسیحی.",
+     "e": [
+      [
+       "w1",
+       "is a meeting of bishops and other church authorities to consider and rule on questions of Christian doctrine"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Ecumenical council — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ecumenical_council"
+    }
+   }
+  },
+  {
+   "id": "w-autocephaly",
+   "cls": "idea",
+   "names": {
+    "ku": "ئۆتۆسەفالی",
+    "orig": "αὐτοκεφαλία",
+    "en": "Autocephaly"
+   },
+   "forms": [
+    "ئۆتۆسەفالی",
+    "ئۆتۆسەفال"
+   ],
+   "about": [
+    {
+     "t": "واتە کڵێسایەک بە تەواوی سەربەخۆ بێت و سەرۆکەکەی لەژێر دەسەڵاتی هیچ ئەسقەفێکی تردا نەبێت.",
+     "e": [
+      [
+       "w1",
+       "is the status of a hierarchical Christian church whose head bishop does not report to any higher-ranking bishop"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Autocephaly — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Autocephaly"
+    }
+   }
+  },
+  {
+   "id": "w-byzantine-rite",
+   "cls": "idea",
+   "names": {
+    "ku": "نوێژی بیزەنتی",
+    "orig": "Βυζαντινὸ Τυπικό",
+    "en": "Byzantine Rite"
+   },
+   "forms": [
+    "نوێژی بیزەنتی",
+    "ڕێوڕەسمی بیزەنتی"
+   ],
+   "about": [
+    {
+     "t": "شێوازی نوێژ و ڕێوڕەسمی ئەو کڵێسایانەیە کە نەریتەکەیان لە کڵێسای قوستەنتینییەوە هاتووە.",
+     "e": [
+      [
+       "w1",
+       "is a liturgical rite"
+      ],
+      [
+       "w1",
+       "practices that developed in the Eastern Christian church of Constantinople"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Byzantine Rite — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Byzantine_Rite"
+    }
+   }
+  },
+  {
+   "id": "w-syriac-christianity",
+   "cls": "idea",
+   "names": {
+    "ku": "مەسیحییەتی سریانی",
+    "orig": "ܡܫܝܚܝܘܬܐ ܣܘܪܝܝܬܐ",
+    "en": "Syriac Christianity"
+   },
+   "forms": [
+    "نوێژی سریانی",
+    "نوێژی سریانیی",
+    "مەسیحییەتی سریانی"
+   ],
+   "about": [
+    {
+     "t": "لقێکی مەسیحییەتی ڕۆژهەڵاتە کە نووسین و نوێژەکانی بە زمانی سریانین، کە جۆرێکە لە ئارامیی کۆن.",
+     "e": [
+      [
+       "w1",
+       "is a branch of Eastern Christianity"
+      ],
+      [
+       "w1",
+       "are expressed in the Classical Syriac language, a variation of the old Aramaic language"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Syriac Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syriac_Christianity"
+    }
+   }
+  },
+  {
+   "id": "w-julian-calendar",
+   "cls": "idea",
+   "names": {
+    "ku": "ڕۆژژمێری کۆن (یۆلیۆسی)",
+    "orig": "",
+    "en": "Julian calendar"
+   },
+   "forms": [
+    "ڕۆژژمێری کۆن",
+    "ڕۆژژمێری یۆلیۆسی",
+    "ڕۆژژمێری یولیانی"
+   ],
+   "about": [
+    {
+     "t": "ڕۆژژمێرێکە کە هێشتا هەندێک کڵێسای ئۆرتۆدۆکس بۆ جەژنەکانیان بەکاری دەهێنن. ئێستا ١٣ ڕۆژ لەدوای ڕۆژژمێری ئاسایییەوەیە.",
+     "e": [
+      [
+       "w1",
+       "is still used as a religious calendar in parts of the Eastern Orthodox Church"
+      ],
+      [
+       "w1",
+       "the much more common Gregorian date equals the Julian date plus 13 days"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Julian_calendar"
+    }
+   }
+  },
+  {
+   "id": "w-revised-calendar",
+   "cls": "idea",
+   "names": {
+    "ku": "ڕۆژژمێری نوێ",
+    "orig": "",
+    "en": "Revised Julian calendar"
+   },
+   "forms": [
+    "ڕۆژژمێری نوێ"
+   ],
+   "about": [
+    {
+     "t": "ڕۆژژمێرێکە کە لە ١٩٢٣دا پێشنیار کرا بۆ ئەوەی جێی ڕۆژژمێری کۆنی یۆلیۆسی بگرێتەوە. هەندێک کڵێسای ئۆرتۆدۆکس وەریان گرت و هەندێکیان لەسەر کۆنەکە مانەوە.",
+     "e": [
+      [
+       "w1",
+       "is a calendar proposed in 1923"
+      ],
+      [
+       "w2",
+       "because some of the latter adopted the revised Julian calendar while Old Calendarists remained committed to the Julian calendar"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Revised Julian calendar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Revised_Julian_calendar"
+    },
+    "w2": {
+     "title": "Old Calendarists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Calendarists"
+    }
+   }
+  },
+  {
+   "id": "w-nicaea",
+   "cls": "event",
+   "names": {
+    "ku": "کۆڕی نیقیە (٣٢٥)",
+    "orig": "Σύνοδος τῆς Νικαίας",
+    "en": "First Council of Nicaea"
+   },
+   "forms": [
+    "کۆڕی یەکەمی نیقیە",
+    "کۆڕی نیقیە",
+    "کۆڕی نیقییە",
+    "باوەڕنامەی نیقیە",
+    "نیقیە"
+   ],
+   "about": [
+    {
+     "t": "کۆڕی ئەسقەفەکان بوو لە شاری نیقیە لە ساڵی ٣٢٥دا. ئیمپراتۆر قوستەنتینی یەکەم بانگی کرد.",
+     "e": [
+      [
+       "w1",
+       "was a council of Christian bishops convened in the city of Nicaea by the Roman Emperor Constantine I"
+      ],
+      [
+       "w1",
+       "It met from May until the end of July 325"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "First Council of Nicaea — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea"
+    }
+   }
+  },
+  {
+   "id": "w-constantinople-council",
+   "cls": "event",
+   "names": {
+    "ku": "کۆڕی یەکەمی قوستەنتینییە (٣٨١)",
+    "orig": "Σύνοδος τῆς Κωνσταντινουπόλεως",
+    "en": "First Council of Constantinople"
+   },
+   "forms": [
+    "کۆڕی یەکەمی قوستەنتینییە",
+    "کۆڕی قوستەنتینییە"
+   ],
+   "about": [
+    {
+     "t": "کۆڕی گشتیی دووەم بوو لە ٣٨١دا. باوەڕنامەی نیقیەی پشتڕاست کردەوە و فراوانی کرد.",
+     "e": [
+      [
+       "w1",
+       "convened in Constantinople in AD 381"
+      ],
+      [
+       "w1",
+       "this second ecumenical council"
+      ],
+      [
+       "w1",
+       "confirmed the Nicene Creed, expanding the doctrine thereof"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "First Council of Constantinople — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/First_Council_of_Constantinople"
+    }
+   }
+  },
+  {
+   "id": "w-ephesus",
+   "cls": "event",
+   "names": {
+    "ku": "کۆڕی ئەفەسۆس (٤٣١)",
+    "orig": "Σύνοδος τῆς Ἐφέσου",
+    "en": "Council of Ephesus"
+   },
+   "forms": [
+    "کۆڕی ئەفەسۆس",
+    "کۆڕی ئێفێسۆس",
+    "ئەفەسۆس"
+   ],
+   "about": [
+    {
+     "t": "کۆڕی گشتیی سێیەم بوو لە ٤٣١دا. فێرکارییەکانی نەستۆریۆسی مەحکووم کرد، کە مەریەمی بە «دایکی مەسیح» ناو دەبرد، نەک «دایکی خوا».",
+     "e": [
+      [
+       "w1",
+       "in AD 431 by the Roman emperor Theodosius II. This third ecumenical council"
+      ],
+      [
+       "w1",
+       "condemned the teachings of Nestorius, Patriarch of Constantinople, who preferred that the Virgin Mary be called Christotokos"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Council of Ephesus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Council_of_Ephesus"
+    }
+   }
+  },
+  {
+   "id": "w-chalcedon",
+   "cls": "event",
+   "names": {
+    "ku": "کۆڕی خەلقیدۆن (٤٥١)",
+    "orig": "Σύνοδος τῆς Χαλκηδόνος",
+    "en": "Council of Chalcedon"
+   },
+   "forms": [
+    "کۆڕی خەلقیدۆن",
+    "خەلقیدۆن"
+   ],
+   "about": [
+    {
+     "t": "کۆڕی گشتیی چوارەم بوو لە ٤٥١دا، لە نزیک ئیستەنبووڵی ئەمڕۆ.",
+     "e": [
+      [
+       "w1",
+       "was the fourth ecumenical council of the Christian Church"
+      ],
+      [
+       "w1",
+       "modern-day Kadıköy, Istanbul, Turkey) from 8 October to 1 November 451"
+      ]
+     ]
+    },
+    {
+     "t": "بڕیاری دا کە مەسیح دوو سروشتی هەیە، خوایی و مرۆیی. قیبتی و ئەرمەنی و سریانییە ئۆرتۆدۆکسەکان ئەم بڕیارەیان قبووڵ نەکرد.",
+     "e": [
+      [
+       "w2",
+       "issuing a formulation of the hypostatic union between a human and divine nature of Jesus"
+      ],
+      [
+       "w2",
+       "while Oriental Orthodoxy (in Antioch, Alexandria, Ethiopia, Eritrea, and Armenia) reject it"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Council of Chalcedon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Council_of_Chalcedon"
+    },
+    "w2": {
+     "title": "Christology — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christology"
+    }
+   }
+  },
+  {
+   "id": "w-great-schism",
+   "cls": "event",
+   "names": {
+    "ku": "جیابوونەوەی گەورە (١٠٥٤)",
+    "orig": "",
+    "en": "East–West Schism"
+   },
+   "forms": [
+    "جیابوونەوەی گەورە",
+    "جیابوونەوەی ١٠٥٤",
+    "جیابوونەوەی ڕۆژهەڵات و ڕۆژاوا"
+   ],
+   "about": [
+    {
+     "t": "ئەو جیابوونەوەیەیە کە لە ١٠٥٤ەوە کڵێسای کاسۆلیک و کڵێسای ئۆرتۆدۆکسی لێک جیا کردەوە.",
+     "e": [
+      [
+       "w1",
+       "is the break of communion between the Catholic Church and the Eastern Orthodox Church since 1054"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "East–West Schism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/East–West_Schism"
+    }
+   }
+  },
+  {
+   "id": "w-filioque",
+   "cls": "idea",
+   "names": {
+    "ku": "فیلیۆک",
+    "orig": "Filioque",
+    "en": "Filioque"
+   },
+   "forms": [
+    "فیلیۆک",
+    "فیلیۆکوێ",
+    "فیلیۆکوە"
+   ],
+   "about": [
+    {
+     "t": "وشەیەکی لاتینییە بە واتای «هەروەها لە کوڕ». کڵێسای ڕۆژاوا بۆ باوەڕنامەکەی زیاد کرد و ڕۆژهەڵات ڕەتی کردەوە. ئەمە یەکێک بوو لە هۆکارە گەورەکانی جیابوونەوەی ١٠٥٤.",
+     "e": [
+      [
+       "w1",
+       "is a Latin term meaning and the Son"
+      ],
+      [
+       "w1",
+       "a major cause of the schism of 1054 AD between the Western and Eastern churches"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Filioque — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Filioque"
+    }
+   }
+  },
+  {
+   "id": "w-reformation",
+   "cls": "event",
+   "names": {
+    "ku": "چاکسازیی پرۆتستانتی",
+    "orig": "Reformation",
+    "en": "Reformation"
+   },
+   "forms": [
+    "چاکسازیی پرۆتستانتی",
+    "چاکسازیی پرۆتستانت",
+    "چاکسازیی ئایینی",
+    "سەردەمی چاکسازی",
+    "بزووتنەوەی چاکسازی"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی ئایینی بوو لە ئەوروپای سەدەی شازدەیەمدا کە دژی دەسەڵاتی پاپا وەستا. پرۆتستانتەکان لێوەی پەیدا بوون.",
+     "e": [
+      [
+       "w1",
+       "was a major theological movement in Western Christianity in 16th-century Europe that posed a religious and political challenge to the papacy"
+      ],
+      [
+       "w1",
+       "marked the beginning of Protestantism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Reformation — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reformation"
+    }
+   }
+  },
+  {
+   "id": "w-luther",
+   "cls": "person",
+   "names": {
+    "ku": "مارتن لووتەر",
+    "orig": "Martin Luther",
+    "en": "Martin Luther"
+   },
+   "forms": [
+    "مارتن لووتەر",
+    "مارتین لووتەر",
+    "مارتن لوتەر",
+    "مارتین لوتەر",
+    "لووتەر"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "قەشەیەکی ئەڵمانی بوو (١٤٨٣ تا ١٥٤٦) و سەرکردەی سەرەکیی چاکسازیی پرۆتستانتی بوو.",
+     "e": [
+      [
+       "w1",
+       "10 November 1483 – 18 February 1546) was a German priest"
+      ],
+      [
+       "w1",
+       "Luther was the seminal figure of the Protestant Reformation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Martin Luther — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Martin_Luther"
+    }
+   }
+  },
+  {
+   "id": "w-calvin",
+   "cls": "person",
+   "names": {
+    "ku": "جۆن کاڵڤین",
+    "orig": "Jean Calvin",
+    "en": "John Calvin"
+   },
+   "forms": [
+    "جۆن کاڵڤین",
+    "ژان کاڵڤین",
+    "جۆن کالڤین",
+    "ژان کالڤین",
+    "کاڵڤین"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "زانایەکی ئایینیی فەرەنسی بوو (١٥٠٩ تا ١٥٦٤). لە ژنێڤ یەکێک لە پێشەوایانی چاکسازیی پرۆتستانتی بوو.",
+     "e": [
+      [
+       "w1",
+       "10 July 1509 – 27 May 1564) was a French theologian, pastor and reformer in Geneva during the Protestant Reformation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "John Calvin — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/John_Calvin"
+    }
+   }
+  },
+  {
+   "id": "w-predestination",
+   "cls": "idea",
+   "names": {
+    "ku": "چارەنووسی پێشدیاریکراو",
+    "orig": "praedestinatio",
+    "en": "Predestination"
+   },
+   "forms": [
+    "چارەنووسی پێشدیاریکراو",
+    "چارەنووسی پێشوەختە",
+    "پێشدیاریکردنی چارەنووس",
+    "چارەنووس"
+   ],
+   "about": [
+    {
+     "t": "باوەڕ بەوەیە کە خوا هەموو شتێکی لە پێشەوە بڕیار داوە، بەتایبەتی چارەنووسی کۆتاییی هەر کەسێک.",
+     "e": [
+      [
+       "w1",
+       "is the doctrine that all events have been willed by God, usually with reference to the eventual fate of the individual soul"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Predestination — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Predestination"
+    }
+   }
+  },
+  {
+   "id": "w-irenaeus",
+   "cls": "person",
+   "names": {
+    "ku": "ئێرینایۆس",
+    "orig": "Εἰρηναῖος",
+    "en": "Irenaeus"
+   },
+   "forms": [
+    "ئێرینایۆسی لیۆن",
+    "ئێرینایۆس"
+   ],
+   "about": [
+    {
+     "t": "ئەسقەفێکی یۆنانی بوو لە سەدەی دووەمدا لە باشووری فەرەنسای ئەمڕۆ. دژی بۆچوونی گنۆسییەکان نووسیویەتی.",
+     "e": [
+      [
+       "w1",
+       "was a Greek bishop in the second century"
+      ],
+      [
+       "w1",
+       "in the southern regions of present-day France"
+      ],
+      [
+       "w1",
+       "by opposing Gnostic interpretations of Christian Scripture"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Irenaeus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Irenaeus"
+    }
+   }
+  },
+  {
+   "id": "w-epiphanius",
+   "cls": "person",
+   "names": {
+    "ku": "ئەپیفانیۆس",
+    "orig": "Ἐπιφάνιος",
+    "en": "Epiphanius of Salamis"
+   },
+   "forms": [
+    "ئەپیفانیۆس",
+    "ئەپیفانیۆسی سالامیس"
+   ],
+   "about": [
+    {
+     "t": "ئەسقەفی سالامیس بوو لە قوبرس، لە کۆتایی سەدەی چوارەمدا. کتێبی «پاناریۆن»ی لەبارەی هەشتا فیرقەیە کە بە گومڕای دانابوون.",
+     "e": [
+      [
+       "w1",
+       "was the bishop of Salamis, Cyprus, at the end of the 4th century"
+      ],
+      [
+       "w1",
+       "best known for composing the Panarion, a compendium of eighty heresies"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Epiphanius of Salamis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Epiphanius_of_Salamis"
+    }
+   }
+  },
+  {
+   "id": "w-eusebius",
+   "cls": "person",
+   "names": {
+    "ku": "ئەوسابیۆس",
+    "orig": "Εὐσέβιος",
+    "en": "Eusebius"
+   },
+   "forms": [
+    "ئەوسابیۆس",
+    "ئەوسابیۆسی قەیسەریە"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "مێژوونووسی مەسیحییەت بوو (نزیکەی ٢٦٠ تا ٣٣٩) و ئەسقەفی قەیسەریە بوو لە فەلەستین.",
+     "e": [
+      [
+       "w1",
+       "c. AD 260/265 – 30 May AD 339"
+      ],
+      [
+       "w1",
+       "was a historian of Christianity"
+      ],
+      [
+       "w1",
+       "he became the bishop of Caesarea Palaestina"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Eusebius — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eusebius"
+    }
+   }
+  },
+  {
+   "id": "w-hippolytus",
+   "cls": "person",
+   "names": {
+    "ku": "هیپۆلیتۆس",
+    "orig": "Ἱππόλυτος",
+    "en": "Hippolytus of Rome"
+   },
+   "forms": [
+    "هیپۆلیتۆسی ڕۆما",
+    "هیپۆلیتۆس"
+   ],
+   "about": [
+    {
+     "t": "لە نووسەرە گرنگەکانی مەسیحییەت بوو لە سەدەی دووەم و سێیەمدا (نزیکەی ١٦٥ تا ٢٣٥). زانیاری لەبارەی ژیانی ڕوون نییە.",
+     "e": [
+      [
+       "w1",
+       "c. 165 – c. 235 AD) was one of the most important Christian thinkers of the second and third centuries"
+      ],
+      [
+       "w1",
+       "his provenance, identity, and corpus remain elusive"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Hippolytus of Rome — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hippolytus_of_Rome"
+    }
+   }
+  },
+  {
+   "id": "w-tertullian",
+   "cls": "person",
+   "names": {
+    "ku": "تێرتولیان",
+    "orig": "Tertullianus",
+    "en": "Tertullian"
+   },
+   "forms": [
+    "تێرتولیان"
+   ],
+   "about": [
+    {
+     "t": "نووسەرێکی مەسیحی بوو لە کارتاج، لە باکووری ئەفریقا (نزیکەی ١٥٥ تا ٢٢٠). یەکەم نووسەری مەسیحییە کە بەرهەمێکی زۆری بە لاتینی هەبێت.",
+     "e": [
+      [
+       "w1",
+       "c. AD 155 – c. 220) was a prolific early Christian author from Carthage"
+      ],
+      [
+       "w1",
+       "He was the first Christian author to produce an extensive corpus of Latin Christian literature"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Tertullian — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tertullian"
+    }
+   }
+  },
+  {
+   "id": "w-origen",
+   "cls": "person",
+   "names": {
+    "ku": "ئۆریگێن",
+    "orig": "Ὠριγένης",
+    "en": "Origen"
+   },
+   "forms": [
+    "ئۆریگێن"
+   ],
+   "about": [
+    {
+     "t": "زانایەکی ئایینیی مەسیحی بوو لە ئەسکەندەرییە (نزیکەی ١٨٥ تا ٢٥٣). لە کاریگەرترین و مشتومڕاویترین کەسایەتییەکانی سەرەتای مەسیحییەت بوو.",
+     "e": [
+      [
+       "w1",
+       "c. 185 – c. 253), also known as Origen Adamantius, was an early Christian theologian and ascetic"
+      ],
+      [
+       "w1",
+       "one of the most influential and controversial figures in early Christian theology"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Origen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Origen"
+    }
+   }
+  },
+  {
+   "id": "w-justin",
+   "cls": "person",
+   "names": {
+    "ku": "یوستینی شەهید",
+    "orig": "Ἰουστῖνος",
+    "en": "Justin Martyr"
+   },
+   "forms": [
+    "یوستینی شەهید"
+   ],
+   "about": [
+    {
+     "t": "فەیلەسووف و بەرگریکارێکی مەسیحی بوو لە سەدەی دووەمدا (مردنی ١٦٥).",
+     "e": [
+      [
+       "w1",
+       "165 AD), also known as Justin the Philosopher, was an early Christian apologist and philosopher"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Justin Martyr — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Justin_Martyr"
+    }
+   }
+  },
+  {
+   "id": "w-trypho",
+   "cls": "book",
+   "names": {
+    "ku": "گفتوگۆ لەگەڵ تریفۆ",
+    "orig": "Πρὸς Τρύφωνα",
+    "en": "Dialogue with Trypho"
+   },
+   "forms": [
+    "گفتوگۆ لەگەڵ تریفۆ",
+    "گفتوگۆ لەگەڵ تریفۆن",
+    "گفتوگۆی لەگەڵ تریفۆ",
+    "گفتوگۆکەی لەگەڵ تریفۆ"
+   ],
+   "about": [
+    {
+     "t": "کتێبێکی یوستینی شەهیدە لە سەدەی دووەمدا، بە شێوەی گفتوگۆ لەگەڵ جوولەکەیەک بە ناوی تریفۆ.",
+     "e": [
+      [
+       "w1",
+       "is an extant second-century Christian apologetic work by the theologian Justin Martyr"
+      ],
+      [
+       "w1",
+       "is cast as an intellectual dialogue between Justin and Trypho, a Jew"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Dialogue with Trypho — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dialogue_with_Trypho"
+    }
+   }
+  },
+  {
+   "id": "w-augustine",
+   "cls": "person",
+   "names": {
+    "ku": "ئۆگستین",
+    "orig": "Augustinus",
+    "en": "Augustine of Hippo"
+   },
+   "forms": [
+    "ئۆگستین"
+   ],
+   "about": [
+    {
+     "t": "ئەسقەفی هیپۆ بوو لە باکووری ئەفریقا (٣٥٤ تا ٤٣٠) و یەکێکە لە گرنگترین باوکانی کڵێسای لاتینی.",
+     "e": [
+      [
+       "w1",
+       "13 November 354 – 28 August 430"
+      ],
+      [
+       "w1",
+       "the Bishop of Hippo Regius"
+      ],
+      [
+       "w1",
+       "one of the most important Church Fathers of the Latin Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Augustine of Hippo — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+    }
+   }
+  },
+  {
+   "id": "w-nestorius",
+   "cls": "person",
+   "names": {
+    "ku": "نەستۆریۆس",
+    "orig": "Νεστόριος",
+    "en": "Nestorius"
+   },
+   "forms": [
+    "نەستۆریۆس"
+   ],
+   "about": [
+    {
+     "t": "سەرە ئەسقەفی قوستەنتینییە بوو لە ٤٢٨ تا ٤٣١. فێرکارییەکانی لەبارەی سروشتی مەسیح و مەریەمەوە ناکۆکییەکی گەورەیان نایەوە.",
+     "e": [
+      [
+       "w1",
+       "served as Archbishop of Constantinople from 10 April 428 to 11 July 431"
+      ],
+      [
+       "w1",
+       "several of his teachings in the fields of Christology and Mariology were seen as controversial and heretical, causing major disputes"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Nestorius — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nestorius"
+    }
+   }
+  },
+  {
+   "id": "w-theodoret",
+   "cls": "person",
+   "names": {
+    "ku": "تیۆدۆرێت",
+    "orig": "Θεοδώρητος",
+    "en": "Theodoret of Cyrus"
+   },
+   "forms": [
+    "تیۆدۆرێتی کیرۆس",
+    "تیۆدۆرێتۆس",
+    "تیۆدۆرێت"
+   ],
+   "about": [
+    {
+     "t": "ئەسقەف و زانایەکی قوتابخانەی ئەنتاکیا بوو (نزیکەی ٣٩٣ تا ٤٥٨).",
+     "e": [
+      [
+       "w1",
+       "c. 393 – c. 458) was a notable theologian of the School of Antioch, biblical commentator, and bishop of Cyrrhus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Theodoret — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Theodoret"
+    }
+   }
+  },
+  {
+   "id": "w-church-fathers",
+   "cls": "person",
+   "names": {
+    "ku": "باوکانی کڵێسا",
+    "orig": "Patres Ecclesiae",
+    "en": "Church Fathers"
+   },
+   "forms": [
+    "باوکانی کڵێسا",
+    "باوکی کڵێسا"
+   ],
+   "about": [
+    {
+     "t": "زانا و نووسەرە کۆنەکانی مەسیحییەتن کە بنەماکانی باوەڕی مەسیحییان داڕشت، لە کۆتایی سەدەی یەکەمەوە تا ناوەڕاستی سەدەی هەشتەم.",
+     "e": [
+      [
+       "w1",
+       "were ancient and influential Christian theologians and writers who established the intellectual and doctrinal foundations of Christianity"
+      ],
+      [
+       "w1",
+       "from the late 1st to mid-8th centuries"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Church Fathers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_Fathers"
+    }
+   }
+  },
+  {
+   "id": "w-paul",
+   "cls": "person",
+   "names": {
+    "ku": "پۆڵس",
+    "orig": "Παῦλος",
+    "en": "Paul the Apostle"
+   },
+   "forms": [
+    "پۆڵسی نێردراو",
+    "پۆڵس"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "نێردراوێکی مەسیحی بوو لە سەدەی یەکەمدا کە فێرکارییەکانی عیسای بڵاو کردەوە.",
+     "e": [
+      [
+       "w1",
+       "was a Christian apostle who spread the teachings of Jesus in the first century AD"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Paul the Apostle — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Paul_the_Apostle"
+    }
+   }
+  },
+  {
+   "id": "w-apostle",
+   "cls": "idea",
+   "names": {
+    "ku": "حەواری (نێردراو)",
+    "orig": "ἀπόστολος",
+    "en": "Apostle"
+   },
+   "forms": [
+    "دوازدە حەواری",
+    "حەواری",
+    "حەوارییەکان"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "شاگردە سەرەکییەکانی عیسان، بەتایبەتی دوازدە کەسەکە. عیسا ناردنی بۆ ئەوەی فێرکارییەکانی بڵاو بکەنەوە.",
+     "e": [
+      [
+       "w1",
+       "particularly the Twelve Apostles (also known as the Twelve Disciples or simply the Twelve), were the primary disciples of Jesus"
+      ],
+      [
+       "w1",
+       "to spread his teachings to all nations"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Apostles in the New Testament — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apostles_in_the_New_Testament"
+    }
+   }
+  },
+  {
+   "id": "w-gospel",
+   "cls": "book",
+   "names": {
+    "ku": "ئینجیل",
+    "orig": "εὐαγγέλιον",
+    "en": "Gospel"
+   },
+   "forms": [
+    "ئینجیل"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "وشەکە لە بنەڕەتدا واتای پەیامی مەسیحی بوو (مزگێنی). لە سەدەی دووەمەوە بۆ ئەو کتێبانەش بەکار هات کە پەیامەکە دەگێڕنەوە.",
+     "e": [
+      [
+       "w1",
+       "It originally meant the Christian message (\"the gospel\"), but in the second century AD"
+      ],
+      [
+       "w1",
+       "came to be used also for the books in which the message was reported"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Gospel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel"
+    }
+   }
+  },
+  {
+   "id": "w-new-testament",
+   "cls": "book",
+   "names": {
+    "ku": "پەیمانی نوێ",
+    "orig": "Καινὴ Διαθήκη",
+    "en": "New Testament"
+   },
+   "forms": [
+    "پەیمانی نوێ"
+   ],
+   "about": [
+    {
+     "t": "بەشی دووەمی کتێبی پیرۆزی مەسیحییەکانە.",
+     "e": [
+      [
+       "w1",
+       "is the second division of the Christian Bible"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "New Testament — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Testament"
+    }
+   }
+  },
+  {
+   "id": "w-old-testament",
+   "cls": "book",
+   "names": {
+    "ku": "پەیمانی کۆن",
+    "orig": "Παλαιὰ Διαθήκη",
+    "en": "Old Testament"
+   },
+   "forms": [
+    "پەیمانی کۆن"
+   ],
+   "about": [
+    {
+     "t": "بەشی یەکەمی کتێبی پیرۆزی مەسیحییەکانە.",
+     "e": [
+      [
+       "w1",
+       "is the first division of the Christian Bible"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Old Testament — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Testament"
+    }
+   }
+  },
+  {
+   "id": "w-infancy-gospel",
+   "cls": "book",
+   "names": {
+    "ku": "ئینجیلەکانی منداڵی",
+    "orig": "",
+    "en": "Infancy gospels"
+   },
+   "forms": [
+    "ئینجیلی منداڵیی",
+    "ئینجیلەکانی منداڵی",
+    "ئینجیلە منداڵییەکان"
+   ],
+   "about": [
+    {
+     "t": "جۆرێکن لە کتێبی مەسیحی کە باسی لەدایکبوون و منداڵیی عیسا دەکەن. لە سەدەی دووەمەوە سەریان هەڵدا و لەناو کتێبی پیرۆزدا نین.",
+     "e": [
+      [
+       "w1",
+       "arose in the 2nd century"
+      ],
+      [
+       "w1",
+       "provide accounts of the birth and early life of Jesus"
+      ],
+      [
+       "w1",
+       "are generally non-canonical in major modern branches of Christianity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Infancy gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Infancy_gospels"
+    }
+   }
+  },
+  {
+   "id": "w-clementine",
+   "cls": "book",
+   "names": {
+    "ku": "نووسراوە کلێمێنتییەکان",
+    "orig": "",
+    "en": "Clementine literature"
+   },
+   "forms": [
+    "نووسراوە کلێمێنتییەکان",
+    "نووسراوە کلێمێنتیەکان",
+    "کلێمێنتی"
+   ],
+   "about": [
+    {
+     "t": "چیرۆکێکی ئایینیی مەسیحییە لە سەدەی سێیەمدا، لەبارەی کلێمێنتی ڕۆما و گەشتەکانی لەگەڵ پەترۆسدا.",
+     "e": [
+      [
+       "w1",
+       "is a late antique third-century Christian romance"
+      ],
+      [
+       "w1",
+       "his subsequent life and travels with the apostle Peter"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Clementine literature — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Clementine_literature"
+    }
+   }
+  },
+  {
+   "id": "w-coptic",
+   "cls": "idea",
+   "names": {
+    "ku": "زمانی قیبتی",
+    "orig": "ⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ",
+    "en": "Coptic language"
+   },
+   "forms": [
+    "زمانی قیبتی",
+    "زمانی قیبتیی",
+    "قیبتی",
+    "قیبتیی"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "دوایین قۆناغی زمانی میسریی کۆنە. لە سەدەی سێیەمەوە میسرییەکان قسەیان پێ دەکرد.",
+     "e": [
+      [
+       "w1",
+       "representing the most recent developments of the Ancient Egyptian language, and historically spoken by the Egyptians, starting from the third century AD"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Coptic language — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Coptic_language"
+    }
+   }
+  },
+  {
+   "id": "w-koine",
+   "cls": "idea",
+   "names": {
+    "ku": "یۆنانیی کۆینێ",
+    "orig": "ἡ κοινὴ διάλεκτος",
+    "en": "Koine Greek"
+   },
+   "forms": [
+    "یۆنانیی کۆینێ",
+    "کۆینێ"
+   ],
+   "about": [
+    {
+     "t": "شێوەی هاوبەشی زمانی یۆنانییە لە سەردەمی هێلێنیستی و ڕۆمانیدا. پێی دەگوترێت یۆنانیی پەیمانی نوێش.",
+     "e": [
+      [
+       "w1",
+       "New Testament Greek, was the common supra-regional form of Greek spoken and written during the Hellenistic period, the Roman Empire"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Koine Greek — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Koine_Greek"
+    }
+   }
+  },
+  {
+   "id": "w-nag-hammadi",
+   "cls": "book",
+   "names": {
+    "ku": "دەستنووسەکانی نەجع حەممادی",
+    "orig": "نجع حمادي",
+    "en": "Nag Hammadi library"
+   },
+   "forms": [
+    "دەستنووسەکانی نەجع حەممادی",
+    "کتێبخانەی نەجع حەممادی",
+    "نەجع حەممادی",
+    "ناگ حەممادی"
+   ],
+   "about": [
+    {
+     "t": "کۆمەڵێک دەقی مەسیحیی کۆن و گنۆسین کە لە ١٩٤٥دا لە نزیک شارۆچکەی نەجع حەممادی لە میسر دۆزرانەوە.",
+     "e": [
+      [
+       "w1",
+       "is a collection of early Christian and Gnostic texts discovered near the Upper Egyptian town of Nag Hammadi in 1945"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Nag Hammadi library — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nag_Hammadi_library"
+    }
+   }
+  },
+  {
+   "id": "w-gnosticism",
+   "cls": "idea",
+   "names": {
+    "ku": "گنۆسی",
+    "orig": "Γνῶσις",
+    "en": "Gnosticism"
+   },
+   "forms": [
+    "گنۆسی",
+    "گنۆسییەکان",
+    "گنۆسیزم",
+    "گنۆسیس",
+    "گنۆسیی"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "کۆمەڵێک بیرۆکەی ئایینی و فەلسەفی بوو کە لە ناوەڕاستی سەدەی دووەمدا لەناو فیرقە مەسیحییەکاندا گەشەی کرد.",
+     "e": [
+      [
+       "w1",
+       "is a collection of religious and philosophical ideas and systems that fully developed by the mid-second century among sects of early Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "وشەکە لە «گنۆسیس»ی یۆنانییەوە هاتووە، واتە زانین. مەبەست لێی زانینێکی ڕۆحییە کە مرۆڤ ڕزگار دەکات.",
+     "e": [
+      [
+       "w2",
+       "Gnosis is the common Greek noun for knowledge"
+      ],
+      [
+       "w2",
+       "it signifies a spiritual knowledge or insight"
+      ],
+      [
+       "w2",
+       "leading to the deliverance of the divine spark within humanity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Gnosticism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gnosticism"
+    },
+    "w2": {
+     "title": "Gnosis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gnosis"
+    }
+   }
+  },
+  {
+   "id": "w-demiurge",
+   "cls": "idea",
+   "names": {
+    "ku": "دیمیورگ",
+    "orig": "δημιουργός",
+    "en": "Demiurge"
+   },
+   "forms": [
+    "دیمیورگ",
+    "دێمیورگ",
+    "دیمیۆرگ",
+    "دێمیورگۆس",
+    "دیمیورگۆس"
+   ],
+   "about": [
+    {
+     "t": "لە فەلسەفەی یۆنانی و لای گنۆسییەکان ئەو خواوەندەیە کە جیهانی ماددیی دروست کردووە.",
+     "e": [
+      [
+       "w1",
+       "is an artisan-like deity responsible for fashioning and maintaining the physical universe"
+      ],
+      [
+       "w1",
+       "Various schools of Gnostics adopted the term demiurge"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Demiurge — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Demiurge"
+    }
+   }
+  },
+  {
+   "id": "w-holy-spirit",
+   "cls": "idea",
+   "names": {
+    "ku": "ڕۆحی پیرۆز",
+    "orig": "Ἅγιον Πνεῦμα",
+    "en": "Holy Spirit"
+   },
+   "forms": [
+    "ڕۆحی پیرۆز"
+   ],
+   "in": [
+    "christianity"
+   ],
+   "about": [
+    {
+     "t": "لە مەسیحییەتی باودا کەسی سێیەمی سێیەتییە، لەگەڵ باوک و کوڕ.",
+     "e": [
+      [
+       "w1",
+       "In mainstream Trinitarian Christianity, the Holy Spirit"
+      ],
+      [
+       "w1",
+       "is the third Person of the Trinity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Holy Spirit in Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Holy_Spirit_in_Christianity"
+    }
+   }
+  },
+  {
+   "id": "w-incarnation",
+   "cls": "idea",
+   "names": {
+    "ku": "بەرجەستەبوون",
+    "orig": "ἐνσάρκωσις",
+    "en": "Incarnation"
+   },
+   "forms": [
+    "بەرجەستەبوون",
+    "بەرجەستەبوونی خوا",
+    "بوون بە مرۆڤ",
+    "بوونی خوا بە مرۆڤ"
+   ],
+   "in": [
+    "christianity"
+   ],
+   "about": [
+    {
+     "t": "باوەڕێکی مەسیحییە کە دەڵێت کوڕی خوا لە مەریەمەوە بوو بە مرۆڤ، بۆیە عیسا هەم خوایە و هەم مرۆڤ.",
+     "e": [
+      [
+       "w1",
+       "is the belief that the pre-existent divine person of Jesus Christ, God the Son"
+      ],
+      [
+       "w1",
+       "Jesus was at the same time both fully God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Incarnation (Christianity) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Incarnation_(Christianity)"
+    }
+   }
+  },
+  {
+   "id": "w-tongues",
+   "cls": "idea",
+   "names": {
+    "ku": "قسەکردن بە زمانە نەناسراوەکان",
+    "orig": "γλωσσολαλία",
+    "en": "Speaking in tongues"
+   },
+   "forms": [
+    "قسەکردن بە زمانە نەناسراوەکان",
+    "زمانە نەناسراوەکان",
+    "زمانە نەزانراوەکان",
+    "قسەکردن بە زمانەکان"
+   ],
+   "about": [
+    {
+     "t": "واتە کەسێک دەنگ یان وشەی وا بڵێت کە بە زمانێکی نەزانراو دادەنرێت. لای پەنتیکۆستی و کاریزماتیکەکان باوە.",
+     "e": [
+      [
+       "w1",
+       "in which people utter words or speech-like sounds, often thought to be languages unknown to the speaker"
+      ],
+      [
+       "w1",
+       "is practiced in Pentecostal and charismatic Christianity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Speaking in tongues — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Speaking_in_tongues"
+    }
+   }
+  },
+  {
+   "id": "w-pew",
+   "cls": "idea",
+   "names": {
+    "ku": "ناوەندی توێژینەوەی پیو",
+    "orig": "Pew Research Center",
+    "en": "Pew Research Center"
+   },
+   "forms": [
+    "ناوەندی توێژینەوەی پیو",
+    "ناوەندی پیو",
+    "توێژینەوەی پیو",
+    "پیو"
+   ],
+   "about": [
+    {
+     "t": "ناوەندێکی توێژینەوەی بێلایەنی ئەمریکییە لە واشنتن. ڕاپرسی و ئاماری دانیشتووان بڵاو دەکاتەوە.",
+     "e": [
+      [
+       "w1",
+       "is a nonpartisan American think tank based in Washington, D.C."
+      ],
+      [
+       "w1",
+       "conducts public opinion polling, demographic research"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Pew Research Center — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pew_Research_Center"
+    }
+   }
+  },
+  {
+   "id": "w-antioch",
+   "cls": "place",
+   "names": {
+    "ku": "ئەنتاکیا",
+    "orig": "Ἀντιόχεια",
+    "en": "Antioch"
+   },
+   "forms": [
+    "ئەنتاکیا"
+   ],
+   "about": [
+    {
+     "t": "شارێکی کۆنە لە باشووری تورکیای ئەمڕۆ و لە باکووری سووریای کۆندا بوو. لە گرنگترین شارەکانی ڕۆژهەڵاتی دەریای ناوەڕاست بوو.",
+     "e": [
+      [
+       "w1",
+       "was a city located in northern Syria at the site of modern Antakya, Turkey"
+      ],
+      [
+       "w1",
+       "became one of the most important cities of the ancient eastern Mediterranean"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Antioch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Antioch"
+    }
+   }
+  },
+  {
+   "id": "w-constantinople",
+   "cls": "place",
+   "names": {
+    "ku": "قوستەنتینییە",
+    "orig": "Κωνσταντινούπολις",
+    "en": "Constantinople"
+   },
+   "forms": [
+    "قوستەنتینییە"
+   ],
+   "about": [
+    {
+     "t": "ناوی کۆنی ئیستەنبووڵە. لە ٣٣٠ەوە تا ١٤٥٣ پایتەختی ئیمپراتۆریەتیی ڕۆما و بیزەنتە بوو، پاشان بوو بە پایتەختی عوسمانییەکان.",
+     "e": [
+      [
+       "w1",
+       "the modern Istanbul, was the capital of the Roman Empire and Byzantine Empire from 330 until its takeover by the Ottoman Empire in 1453"
+      ],
+      [
+       "w1",
+       "it continued to function as the Ottoman capital"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Constantinople — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Constantinople"
+    }
+   }
+  },
+  {
+   "id": "w-alexandria",
+   "cls": "place",
+   "names": {
+    "ku": "ئەسکەندەرییە",
+    "orig": "Ἀλεξάνδρεια",
+    "en": "Alexandria"
+   },
+   "forms": [
+    "ئەسکەندەرییە"
+   ],
+   "about": [
+    {
+     "t": "شارێکی گەورەی میسرە لە کەناری دەریای ناوەڕاست. ئەسکەندەری گەورە لە ٣٣١ی پێش زایین دایمەزراند و ناوەندێکی گەورەی زانست بوو.",
+     "e": [
+      [
+       "w1",
+       "is a major city in Egypt"
+      ],
+      [
+       "w1",
+       "Founded in 331 BC by Alexander the Great"
+      ],
+      [
+       "w1",
+       "a leading hub for science, culture, and scholarship"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Alexandria — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Alexandria"
+    }
+   }
+  },
+  {
+   "id": "w-anatolia",
+   "cls": "place",
+   "names": {
+    "ku": "ئاسیای بچووک (ئەنەدۆڵ)",
+    "orig": "Ανατολή",
+    "en": "Anatolia"
+   },
+   "forms": [
+    "ئاسیای بچووک",
+    "ئەنەدۆڵ",
+    "ئەنادۆڵ",
+    "ئەنازۆڵ"
+   ],
+   "about": [
+    {
+     "t": "نیمچەدوورگەیەکە لە ڕۆژاوای ئاسیا کە زۆربەی خاکی تورکیای ئەمڕۆ پێک دەهێنێت.",
+     "e": [
+      [
+       "w1",
+       "also known as Asia Minor, is a peninsula in West Asia that makes up the majority of the land area of Turkey"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Anatolia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Anatolia"
+    }
+   }
+  },
+  {
+   "id": "w-gaul",
+   "cls": "place",
+   "names": {
+    "ku": "گال",
+    "orig": "Gallia",
+    "en": "Gaul"
+   },
+   "forms": [
+    "گال",
+    "باشووری گال"
+   ],
+   "about": [
+    {
+     "t": "ناوی کۆنی هەرێمێکە لە ڕۆژاوای ئەوروپا کە فەرەنسا و بەلجیکای ئەمڕۆ و بەشێک لە وڵاتەکانی دەوروبەری دەگرتەوە.",
+     "e": [
+      [
+       "w1",
+       "was a region of Western Europe first clearly described by the Romans, encompassing present-day Belgium, France, Luxembourg"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Gaul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gaul"
+    }
+   }
+  },
+  {
+   "id": "w-byzantine",
+   "cls": "place",
+   "names": {
+    "ku": "ئیمپراتۆریەتیی بیزەنتی",
+    "orig": "Βυζάντιον",
+    "en": "Byzantine Empire"
+   },
+   "forms": [
+    "ئیمپراتۆریەتیی بیزەنتی",
+    "ئیمپراتۆریەتیی بیزەنتە",
+    "دەوڵەتی بیزەنتی",
+    "بیزەنتییەکان",
+    "بیزەنتە"
+   ],
+   "about": [
+    {
+     "t": "بەشی ڕۆژهەڵاتی ئیمپراتۆریەتیی ڕۆما بوو و پایتەختەکەی قوستەنتینییە بوو.",
+     "e": [
+      [
+       "w1",
+       "also known as the Eastern Roman Empire, was the continuation of the Eastern part of the Roman Empire centred on Constantinople"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Byzantine Empire — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+    }
+   }
+  },
+  {
+   "id": "w-second-coming",
+   "cls": "idea",
+   "names": {
+    "ku": "هاتنەوەی مەسیح",
+    "orig": "Παρουσία",
+    "en": "Second Coming"
+   },
+   "forms": [
+    "هاتنەوەی مەسیح",
+    "هاتنەوەی عیسا",
+    "هاتنەوەی عیسای مەسیح",
+    "گەڕانەوەی مەسیح",
+    "گەڕانەوەی عیسا"
+   ],
+   "about": [
+    {
+     "t": "باوەڕ بەوەیە کە عیسا دەگەڕێتەوە سەر زەوی. لە مەسیحییەت و ئیسلامیشدا هەیە.",
+     "e": [
+      [
+       "w1",
+       "is the Christian and Islamic belief that Jesus Christ will return to Earth after his ascension to Heaven"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Second Coming — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Coming"
+    }
+   }
+  },
+  {
+   "id": "w-millennialism",
+   "cls": "idea",
+   "names": {
+    "ku": "پاشایەتیی هەزار ساڵە",
+    "orig": "",
+    "en": "Millennialism"
+   },
+   "forms": [
+    "پاشایەتیی هەزار ساڵە",
+    "هەزارساڵە",
+    "هەزار ساڵەی مەسیح",
+    "فەرمانڕەوایەتیی هەزار ساڵە"
+   ],
+   "about": [
+    {
+     "t": "باوەڕ بەوەیە کە پێش لێپرسینەوەی کۆتایی، سەردەمێکی مەسیحی لەسەر زەوی دادەمەزرێت.",
+     "e": [
+      [
+       "w1",
+       "will be established on Earth prior to the Last Judgment"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Millennialism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Millennialism"
+    }
+   }
+  },
+  {
+   "id": "w-original-sin",
+   "cls": "idea",
+   "names": {
+    "ku": "گوناهی بنەڕەتی",
+    "orig": "peccatum originale",
+    "en": "Original sin"
+   },
+   "forms": [
+    "گوناهی بنەڕەتی",
+    "گوناهی سەرەتایی",
+    "گوناهی ڕەسەن",
+    "گوناهی یەکەم"
+   ],
+   "about": [
+    {
+     "t": "باوەڕێکی مەسیحییە کە دەڵێت هەموو مرۆڤێک گوناهباری لە ئادەم و حەوواوە بە میرات دەگرێت.",
+     "e": [
+      [
+       "w1",
+       "is the condition of sinfulness that all humans share, which they inherit from the Fall of Adam and Eve"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Original sin — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Original_sin"
+    }
+   }
+  },
+  {
+   "id": "w-excommunication",
+   "cls": "idea",
+   "names": {
+    "ku": "دەرکردن لە کڵێسا",
+    "orig": "excommunicatio",
+    "en": "Excommunication"
+   },
+   "forms": [
+    "دەرکردن لە کڵێسا",
+    "لە کڵێسا دەرکرا",
+    "لە کڵێسا دەرکران",
+    "لە کڵێسا دەری کرد",
+    "لە کڵێسا دەریان کرد"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "سزایەکی ئایینییە کە ئەندامێتیی کەسێک لە کڵێسا ڕادەگرێت و لە ڕێوڕەسمە پیرۆزەکان بێبەشی دەکات.",
+     "e": [
+      [
+       "w1",
+       "is an institutional act of religious censure used to deprive, suspend, or limit membership in a religious community"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Excommunication — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Excommunication"
+    }
+   }
+  },
+  {
+   "id": "w-christology",
+   "cls": "idea",
+   "names": {
+    "ku": "سروشتی مەسیح",
+    "orig": "Χριστολογία",
+    "en": "Christology"
+   },
+   "forms": [
+    "سروشتی مەسیح",
+    "سروشتەکانی مەسیح",
+    "دوو سروشتی مەسیح",
+    "دوو سروشت",
+    "یەک سروشت"
+   ],
+   "in": [
+    "christianity"
+   ],
+   "about": [
+    {
+     "t": "ئەو باسەیە کە لە مەسیحییەتدا دەپرسێت عیسا چۆن هەم خوایە و هەم مرۆڤ. چەند سەدەیەک مشتومڕی لەسەر کرا.",
+     "e": [
+      [
+       "w1",
+       "is a branch of Christian theology that concerns the nature of Jesus, which has been the topic of much debate over the centuries"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Christology — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christology"
+    }
+   }
+  },
+  {
+   "id": "w-evangelism",
+   "cls": "idea",
+   "names": {
+    "ku": "بانگەوازی مەسیحی",
+    "orig": "",
+    "en": "Evangelism"
+   },
+   "forms": [
+    "بانگەوازی مەسیحی",
+    "مزگێنیدان",
+    "موژدەدان"
+   ],
+   "about": [
+    {
+     "t": "بڵاوکردنەوەی پەیامی عیسایە، بەزۆری بۆ ئەوەی خەڵک ببنە مەسیحی.",
+     "e": [
+      [
+       "w1",
+       "is the act of sharing the Christian gospel, the message and teachings of Jesus Christ"
+      ],
+      [
+       "w1",
+       "with the intention of converting others to Christianity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Evangelism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Evangelism"
+    }
+   }
+  },
+  {
+   "id": "w-book-of-mormon",
+   "cls": "book",
+   "names": {
+    "ku": "کتێبی مۆرمۆن",
+    "orig": "",
+    "en": "Book of Mormon"
+   },
+   "forms": [
+    "کتێبی مۆرمۆن"
+   ],
+   "about": [
+    {
+     "t": "کتێبێکی پیرۆزی مۆرمۆنەکانە. جۆزێف سمیس لە ١٨٣٠دا یەکەم جار بڵاوی کردەوە.",
+     "e": [
+      [
+       "w1",
+       "is a religious text of the Latter Day Saint movement, first published in 1830 by Joseph Smith"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Book of Mormon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Mormon"
+    }
+   }
+  },
+  {
+   "id": "w-joseph-smith",
+   "cls": "person",
+   "names": {
+    "ku": "جۆزێف سمیس",
+    "orig": "",
+    "en": "Joseph Smith"
+   },
+   "forms": [
+    "جۆزێف سمیس",
+    "جۆزێف سمیث",
+    "جۆزیف سمیس"
+   ],
+   "bare": true,
+   "about": [
+    {
+     "t": "پێشەوایەکی ئایینیی ئەمریکی بوو (١٨٠٥ تا ١٨٤٤) و دامەزرێنەری مۆرمۆنییەت بوو.",
+     "e": [
+      [
+       "w1",
+       "December 23, 1805 – June 27, 1844) was an American religious and political leader and the founder of Mormonism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Joseph Smith — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Joseph_Smith"
+    }
+   }
+  },
+  {
+   "id": "w-azusa",
+   "cls": "event",
+   "names": {
+    "ku": "کۆبوونەوەکانی شەقامی ئازووزا",
+    "orig": "",
+    "en": "Azusa Street Revival"
+   },
+   "forms": [
+    "شەقامی ئازووزا"
+   ],
+   "about": [
+    {
+     "t": "زنجیرەیەک کۆبوونەوەی نوێژ بوو لە لۆس ئەنجلێس کە لە ١٩٠٦ەوە تا نزیکەی ١٩١٥ بەردەوام بوو. قەشەیەکی ڕەشپێست بە ناوی ویلیەم سەیمۆر سەرکردایەتیی کرد.",
+     "e": [
+      [
+       "w1",
+       "was a historic series of revival meetings that took place in Los Angeles, California. It was led by William J. Seymour, an African-American preacher"
+      ],
+      [
+       "w1",
+       "began on April 9, 1906, and continued until roughly 1915"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Azusa Street Revival — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Azusa_Street_Revival"
+    }
+   }
+  },
+  {
+   "id": "w-heresy",
+   "cls": "idea",
+   "names": {
+    "ku": "بیدعە (هێرێسی)",
+    "orig": "αἵρεσις",
+    "en": "Heresy in Christianity"
+   },
+   "forms": [
+    "بیدعە",
+    "هێرێسی",
+    "هەرتەقە",
+    "گومڕایی"
+   ],
+   "in": [
+    "christianity",
+    "common"
+   ],
+   "about": [
+    {
+     "t": "ناوێکە کە کڵێسا بۆ باوەڕێک بەکاری دەهێنێت کە بنەمایەکی سەرەکیی باوەڕی مەسیحی ڕەت بکاتەوە.",
+     "e": [
+      [
+       "w1",
+       "is the formal denial or doubt of a core doctrine of the Christian faith as defined by one or more of the Christian churches"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w1": {
+     "title": "Heresy in Christianity — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Heresy_in_Christianity"
+    }
+   }
+  }
+ ]
+}

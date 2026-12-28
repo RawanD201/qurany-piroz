@@ -1,0 +1,3435 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "rabbinic-judaism",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "pharisees",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی ڕەببانی",
+    "orig": "יהדות רבנית",
+    "en": "Rabbinic Judaism",
+    "aka": [
+     "ڕەببانییەکان",
+     "Rabbanites",
+     "الربانيون"
+    ]
+   },
+   "begin": {
+    "t": "دوای ڕووخانی پەرستگای ئۆرشەلیم لە ساڵی ٧٠ی زایینی گەشەی کرد و دواتر بوو بە شێوەی باوی یەهوودییەت.",
+    "e": [
+     [
+      "wrj",
+      "Mainly developing after the destruction of the Jerusalem Temple in 70 CE"
+     ],
+     [
+      "wrj",
+      "it eventually became the normative form of Judaism"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناوی «ڕەببانی» بۆ جیاکردنەوەیان لە قەرائییەکان بەکار هاتووە: ڕەببانییەکان تەوراتی زارەکی وەردەگرن، قەرائییەکان ڕەتی دەکەنەوە.",
+    "e": [
+     [
+      "rab",
+      "Name used to designate the opponents of the Karaites in the Jewish religion"
+     ],
+     [
+      "rab",
+      "those Jews who accepted the oral law in contrast to the Karaites who rejected it"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕەگەکەی دەگەڕێتەوە بۆ قوتابخانەی فەریسییەکانی سەردەمی پەرستگای دووەم.",
+     "e": [
+      [
+       "wrj",
+       "It has its roots in the Pharisaic school of Second Temple Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "یۆحەنان بن زەکای، کە یەکێک لە پێشەواکانی فەریسییەکان بوو، دوای ڕووخانی پەرستگا بە یەکەم سەرۆکی ئایینی (ناسی) دانرا.",
+     "e": [
+      [
+       "wrj",
+       "A former leading Pharisee, Yohanan ben Zakkai, was appointed the first Patriarch"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی ڕەوتە ئایینییەکانی ئەمڕۆی جوولەکە لەمەوە هاتوون.",
+     "e": [
+      [
+       "wj",
+       "most of which emerged from Rabbinic Judaism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مووسا لە کێوی سینا دوو تەوراتی لە خواوە وەرگرت: یەکێکی نووسراو و یەکێکی زارەکی.",
+     "e": [
+      [
+       "wrj",
+       "based on the claim that Moses at Mount Sinai received both"
+      ],
+      [
+       "oral",
+       "regarded as given to Moses on Sinai"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن تەوراتی نووسراو بەبێ تەوراتی زارەکی جێبەجێ ناکرێت، چونکە زۆر فەرمانی وردەکارییان تێدا نییە.",
+     "e": [
+      [
+       "oral",
+       "there can be no real existence for the Written Law without the Oral"
+      ]
+     ]
+    },
+    {
+     "t": "ڕابییەکان بە بەڵگە و گفتوگۆ حوکمەکان دەردەهێنن، بۆیە لە تەلموودا بۆچوونە جیاوازەکانیش تۆمار کراون.",
+     "e": [
+      [
+       "wrj",
+       "The Oral Law was far from monolithic; rather, it varied among various schools"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "میشنا دەوروبەری ساڵی ٢٠٠ی زایینی لەلایەن ڕابی یەهوودا ها-ناسییەوە ڕێک خرا. تەلموود لە میشنا و گێمارا پێک دێت.",
+     "e": [
+      [
+       "wrj",
+       "recorded by rabbi Judah ha-Nasi (\"Judah the Prince\") in the Mishnah, redacted c. 200 CE"
+      ],
+      [
+       "wrj",
+       "The Talmud was a compilation of both the Mishnah and the Gemara"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموود دوو دانەیە: یەکێک لە خاکی ئیسرائیل و یەکێک لە بابل نووسراوەتەوە.",
+     "e": [
+      [
+       "wrj",
+       "The Gemara originated in two major centers of Jewish scholarship, Syria Palaestina and Babylonia"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wrj": {
+     "title": "Rabbinic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rabbinic_Judaism"
+    },
+    "rab": {
+     "title": "Rabbanites — The Concise Oxford Dictionary of World Religions (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/rabbanites"
+    },
+    "wj": {
+     "title": "Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Judaism"
+    },
+    "oral": {
+     "title": "Oral Law — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/oral-law"
+    }
+   }
+  },
+  {
+   "id": "ananites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "عەنانییەکان",
+    "orig": "ענניים",
+    "en": "Ananites",
+    "aka": [
+     "العنانية",
+     "عەنانییە"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی هەشتەمی زایینیدا دامەزرا. سەرچاوە عەرەبییەکان ساڵانی ٧٥٤ ـ ٧٧٥ و ٧٦٢ ـ ٧٦٧ دەڵێن.",
+    "e": [
+     [
+      "ean",
+      "places his appearance between 754 and 775"
+     ],
+     [
+      "ean",
+      "date the founding of his sect between 762 and 767"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەنانی کوڕی داوود، زانایەکی زاهید لە بابل (عێراقی ئەمڕۆ).",
+    "e": [
+     [
+      "ean",
+      "ascetic sage in Babylonia, founder of the sect of Ananites"
+     ]
+    ]
+   },
+   "end": {
+    "t": "هیچ کاتێک زۆر نەبوون. تا ناوەڕاستی سەدەی دەیەم کەمیان مابوو و دواتر لەناو قەرائییەکاندا توانەوە.",
+    "e": [
+     [
+      "ean",
+      "were never numerous. Not many remained by the mid-tenth century"
+     ],
+     [
+      "ean",
+      "were absorbed into the later Karaites"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بەپێی گێڕانەوەیەکی ڕەببانی، عەنان لە پۆستی ڕێش گالووتا (سەرۆکی جوولەکەی تاراوگە) بێبەش کرا و ئینجا فیرقەکەی دامەزراند. مێژوونووسان دەڵێن ڕاستی و ئەفسانە لەم گێڕانەوەیەدا تێکەڵن.",
+    "e": [
+     [
+      "ean",
+      "The last account may well be mixed of factual and legendary elements"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت لە شەممە و جەژنەکاندا لەگەڵ جوولەکەکانی تر جیاواز بوون و خواردنی باڵندە و ئاسک و ماسی و کوللەیان قەدەغە دەکرد.",
+     "e": [
+      [
+       "sh254",
+       "يخالفون سائر اليهود في السبت والأعياد، وينهون عن أكل الطير والظباء والسمك والجراد"
+      ]
+     ]
+    },
+    {
+     "t": "شوێنکەوتووانی لە سەرەتادا بە عەنانی ناسران، بەڵام خودی عەنانییەت لە سەدەی دەیەمدا نەما و قەرائییەت مایەوە.",
+     "e": [
+      [
+       "jka",
+       "his followers were at first called Ananites"
+      ],
+      [
+       "jka",
+       "while Ananism entirely disappeared in the tenth century, Karaism still exists"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "میشنا و تەلموودیان ڕەت دەکردەوە و پشتیان بە تەورات دەبەست.",
+     "e": [
+      [
+       "ean",
+       "Forsake ye the words of the Mishnah and of the Talmud"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەڵێت ئامۆژگارییەکانی عیسایان بە ڕاست دەزانی، بەڵام دەیانگوت پێغەمبەر نەبووە.",
+     "e": [
+      [
+       "sh254",
+       "ويصدقون عيسى عليه السلام في مواعظه وإشاراته"
+      ],
+      [
+       "sh254",
+       "إلا أنهم لا يقولون بنبوته ورسالته"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "عەنان کتێبێکی یاسای بۆ شوێنکەوتووانی نووسی. نەیارەکانی قسەیەکی لێ دەگێڕنەوە: «تەلموودێکی تایبەتی خۆمتان بۆ دادەنێم» کە مەبەستی هەمان کتێبە.",
+     "e": [
+      [
+       "ean",
+       "I will compose for you a Talmud of my own"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ean": {
+     "title": "Anan ben David — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/anan-ben-david"
+    },
+    "sh254": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢٠ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/254"
+    },
+    "jka": {
+     "title": "Karaites and Karaism — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/9211-karaites-and-karaism"
+    }
+   }
+  },
+  {
+   "id": "karaites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "ananites",
+   "type": "مەزهەب",
+   "status": "living",
+   "names": {
+    "ku": "قەرائییەکان",
+    "orig": "קראים",
+    "en": "Karaites",
+    "aka": [
+     "القرّاؤون",
+     "بەنێ میقرا",
+     "Karaite Judaism"
+    ]
+   },
+   "begin": {
+    "t": "ئینسایکلۆپیدیای جودایکا دەڵێت دەوروبەری ناوەڕاستی سەدەی نۆیەمی زایینی دروست بوون و پێش ئەو سەدەیە ناوی «قەرائی» بەکار نەهاتووە.",
+    "e": [
+     [
+      "eka",
+      "Jewish sect which came into being toward the middle of the ninth century"
+     ],
+     [
+      "eka",
+      "was not applied to the sect until the ninth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زۆر جار عەنانی کوڕی داوود بە دامەزرێنەریان دادەنرێت. قەرائییەکان خۆیان سەرەتاکەیان دەگەڕێننەوە بۆ یەکەم دابەشبوونی گەلی ئیسرائیل لە سەردەمی یاربعامدا.",
+    "e": [
+     [
+      "wka",
+      "is widely considered to be a major founder of the Karaite movement"
+     ],
+     [
+      "eka",
+      "trace their origin to the first split among the Jewish people, at the time of *Jeroboam"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان ئەمڕۆ لە ئیسرائیلن و گەورەترین کۆمەڵگایان لە شاری ئەشدۆدە. لە ئەمریکاش کۆمەڵگایەکیان هەیە.",
+    "e": [
+     [
+      "wka",
+      "The largest Karaite community today resides in Ashdod"
+     ],
+     [
+      "wka",
+      "There are about 1,500 Karaites living in the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "خەمڵاندنێکی ساڵی ٢٠١٣ دەڵێت ٣٠ تا ٥٠ هەزار قەرائی لە ئیسرائیل دەژین. ئینسایکلۆپیدیای جودایکا دەڵێت خۆیان ٣٠ هەزار دەڵێن و لەوانەیە ژمارەی ڕاستەقینە کەمتر بێت.",
+    "e": [
+     [
+      "wka",
+      "as of 2013, an estimated 30,000 to 50,000 Karaites resided in Israel"
+     ],
+     [
+      "eka",
+      "According to their own estimate there are 30,000 Karaites in Israel. The actual number is probably lower"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناکۆکیی سەرەکییان لەگەڵ ڕەببانییەکان لەسەر تەوراتی زارەکییە: قەرائییەکان نەریتی تەلموود وەک سەرچاوەی یاسا وەرناگرن.",
+    "e": [
+     [
+      "eka",
+      "denial of the talmudic-rabbinic tradition"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەنێوان ساڵانی ٩٠٠ و ١١٠٠دا، کە بە سەردەمی زێڕینی قەرائییەکان دادەنرێت، لە هەموو جیهانی ئیسلامیدا کتێبی زۆریان نووسی.",
+     "e": [
+      [
+       "wka",
+       "\"Golden Age of Karaism\" (900–1100)"
+      ],
+      [
+       "wka",
+       "a large number of Karaite works were produced in all parts of the Muslim world"
+      ]
+     ]
+    },
+    {
+     "t": "لە میسر کۆمەڵگایەکی کۆنیان هەبوو. دوای شەڕی سوێس لە ساڵی ١٩٥٦ و دواتر لە ١٩٦٢ زۆربەیان کۆچیان کرد و تەنیا چەند بەساڵاچوویەک لە قاهیرە مانەوە.",
+     "e": [
+      [
+       "eka",
+       "following the Suez Canal crisis (Operation Kadesh ) in 1956 and in 1962"
+      ],
+      [
+       "eka",
+       "There are still a few Karaites in Cairo, mostly older people"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک لە ڕابییەکان قەرائییەکان بە جوولەکە دادەنێن و هەندێکی تریان نا. مووسای کوڕی مەیموون دەڵێت ئەوانەی لە ماڵی قەرائیدا گەورە بوون بێتاوانن.",
+     "e": [
+      [
+       "wka",
+       "Some recent Ashkenazi Ḥaredi scholars have held that Karaites should be regarded as Gentiles in all respects"
+      ],
+      [
+       "wka",
+       "Maimonides decreed that Jews raised in a Karaite household are considered to be Tinoq"
+      ]
+     ]
+    },
+    {
+     "t": "قەرائییەکان ڕەخنە لە دەسەڵاتی ڕابییەکانی ئیسرائیل دەگرن. مۆشە فیروز، سەرۆکی ئەنجومەنی زاناکانیان، دەڵێت ئازادیی ئایینییان لێ زەوت دەکرێت.",
+     "e": [
+      [
+       "wka",
+       "saying that \"the rabbinate is denying us our religious freedom"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنەخ بە تاکە سەرچاوەی ڕاستەوخۆی یاسای ئایینی دەزانن.",
+     "e": [
+      [
+       "eka",
+       "the recognition of the Scriptures as the sole and direct source of law"
+      ]
+     ]
+    },
+    {
+     "t": "جگە لە دەق، بە کۆدەنگی و بەو نەریتەش کار دەکەن کە لە باوانەوە ماوەتەوە. ئەم نەریتە بە عیبری «باری میرات» ناو دەنێن.",
+     "e": [
+      [
+       "eka",
+       "sevel ha-yerushah (\"burden of inheritance\")"
+      ]
+     ]
+    },
+    {
+     "t": "تەفیللین (سندووقچە چەرمینەکانی نوێژ) نابەستن، چونکە ئەو ئایەتانە بە خوازە لێک دەدەنەوە.",
+     "e": [
+      [
+       "wka",
+       "Karaite Jews do not wear tefillin in any form"
+      ],
+      [
+       "wka",
+       "the Biblical passages cited for this practice are metaphorical"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان ڕەگەزی جوولەکەبوون لە باوکەوە دەزانن، نەک لە دایکەوە.",
+     "e": [
+      [
+       "wka",
+       "Most Karaites follow patrilineal descent"
+      ]
+     ]
+    },
+    {
+     "t": "جەژنی شاڤوعۆت هەمیشە لە ڕۆژی یەکشەممەدا دەکەن.",
+     "e": [
+      [
+       "wka",
+       "They celebrate Shavu‘ot on that Sunday"
+      ]
+     ]
+    },
+    {
+     "t": "لە مێژوودا لە شەوی شەممەدا ماڵیان تاریک دەکرد، چونکە لایان وابوو داگیرساندنی ئاگر لەو ڕۆژەدا بەڕەهایی قەدەغەیە.",
+     "e": [
+      [
+       "vka",
+       "the Bible specifically prohibits lighting a flame on the Sabbath, so they kept their houses dark"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "تەنەخ کتێبی سەرەکییانە. کۆنترین بنەماکانی باوەڕیان یەهوودا هەداسی لە سەدەی دوازدەیەمدا نووسیوە.",
+     "e": [
+      [
+       "eka",
+       "the recognition of the Scriptures as the sole and direct source of law"
+      ],
+      [
+       "wka",
+       "The oldest Karaite articles of faith were formulated by the 12th century scholar"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eka": {
+     "title": "Karaites — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karaites"
+    },
+    "wka": {
+     "title": "Karaite Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Karaite_Judaism"
+    },
+    "vka": {
+     "title": "Karaites — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/karaites"
+    }
+   }
+  },
+  {
+   "id": "crimean-karaites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "karaites",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "قەرائییەکانی کریمیا",
+    "orig": "Кърымкъарайлар",
+    "en": "Crimean Karaites",
+    "aka": [
+     "قەرایم",
+     "Karaim",
+     "Qrımqaraylar"
+    ]
+   },
+   "begin": {
+    "t": "سەرەتایان ڕوون نییە. کۆمەڵگایەکی تورکیزمانی کریمیان کە ئایینەکەیان لە تەوراتەوە هاتووە.",
+    "e": [
+     [
+      "wck",
+      "a traditionally Turkic-speaking Judaic ethnoreligious group native to Crimea"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە کریمیا و لیتوانیا (تراکای و ڤیلنیووس) و پۆڵەندا هەن.",
+    "e": [
+     [
+      "wck",
+      "The Lithuanian Karaites settled primarily in Vilnius and Trakai"
+     ],
+     [
+      "wka",
+      "Karaites live primarily in and around Warsaw, Wrocław and Tricity"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سەرژمێریی ڕووسیای ساڵی ١٨٩٧ دەڵێت ١٢ هەزار و ٨٩٤ کەس بوون. گەڕیدەیەک لە ساڵی ١٩٩١ ژمارەیانی لە ئەوروپای ڕۆژهەڵاتدا بە نزیکەی ١٤٠٠ دانا، کە ٨٠٠یان لە کریمیا بوون.",
+    "e": [
+     [
+      "wck",
+      "The 1897 Russian census recorded 12,894 Karaites (by faith) in the Russian empire"
+     ],
+     [
+      "eka",
+      "who visited the Karaite communities of Eastern Europe in 1991"
+     ],
+     [
+      "eka",
+      "the overall number of Karaites there was approximately 1,400, with 800 of them living in the Crimea"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئیمپراتۆرە کاترینی دووەم لە ساڵی ١٧٩٥ باجی دوو قاتی جوولەکەی لەسەر لابردن. لە ساڵی ١٨٦٣شدا هەمان مافی دراوسێ مەسیحی و تاتارەکانیان پێ درا.",
+    "e": [
+     [
+      "eka",
+      "In 1795, Empress Catherine ii relieved the Karaites of the double tax imposed upon the Jews"
+     ],
+     [
+      "wck",
+      "in 1863 Karaites were granted the same rights as their Christian and Tatar neighbors"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەردەمی دەسەڵاتی نازییەکاندا وەزارەتی ناوخۆی ئەڵمانیا بڕیاری دا بەشێک لە کۆمەڵگای ئایینیی جوولەکە نین. بەمە لە کوشتاری جوولەکە پارێزران.",
+     "e": [
+      [
+       "eka",
+       "the German Ministry of the Interior expressly stipulated that the Karaites did not belong to the Jewish religious community"
+      ],
+      [
+       "eka",
+       "received orders to spare the Karaites"
+      ]
+     ]
+    },
+    {
+     "t": "لە لیتوانیا و پۆڵەندا پەرستگاکەیان «کێنێسا»ی پێ دەگوترێت، وەک ئەوەی شاری تراکای.",
+     "e": [
+      [
+       "wck",
+       "There is also a kenesa in Trakai"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنەخ دەخوێننەوە و تەلموود وەرناگرن، وەک قەرائییەکانی تر. تۆماری ڕووسیا بە «ئایین» ئەوانی لە جوولەکە جیا کردووەتەوە.",
+     "e": [
+      [
+       "eka",
+       "denial of the talmudic-rabbinic tradition"
+      ],
+      [
+       "wck",
+       "recorded 12,894 Karaites (by faith)"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان ئەمڕۆ خۆیان بە جوولەکە نازانن، بەڵکوو بە گەلێکی سەربەخۆی تورکیزمان.",
+     "e": [
+      [
+       "wck",
+       "Most Karaites in the region do not consider themselves to be Jews"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ڕەچەڵەکیان جێی مشتومڕە. بەشێک لە بزووتنەوەکەیان دەیەوێت هەموو پەیوەندییەک لەگەڵ یەهوودییەتدا بپچڕێنێت، بەڵام مێژوونووسان وەک لقێکی قەرائییەتی جوولەکە باسیان دەکەن.",
+    "e": [
+     [
+      "eka",
+      "severing all links to Judaism"
+     ],
+     [
+      "wck",
+      "also known more broadly as Eastern European Karaites"
+     ]
+    ]
+   },
+   "sources": {
+    "wck": {
+     "title": "Crimean Karaites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Crimean_Karaites"
+    },
+    "wka": {
+     "title": "Karaite Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Karaite_Judaism"
+    },
+    "eka": {
+     "title": "Karaites — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karaites"
+    }
+   }
+  },
+  {
+   "id": "benjaminites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "karaites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بنیامینییەکان",
+    "orig": "בנימין אלנהאונדי",
+    "en": "Benjaminites",
+    "aka": [
+     "شوێنکەوتووانی بنیامینی نەهاوەندی",
+     "Followers of Benjamin al-Nahawandi"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا، دەوروبەری ساڵانی ٨٣٠ ـ ٨٦٠، دەرکەوت.",
+    "e": [
+     [
+      "eka",
+      "from Nehavend, Persia; c. 830–860"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بنیامینی کوڕی مووسای نەهاوەندی، خەڵکی نەهاوەند لە ئێرانی ئەمڕۆ.",
+    "e": [
+     [
+      "eka",
+      "The outstanding representative of the new movement in the ninth century was Benjamin b. Moses"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی هەندێک سەرچاوە یەکەم نووسەری قەرائییە کە ناوی «قەرائی» بەکار هێناوە.",
+     "e": [
+      [
+       "eka",
+       "the first Karaite writer to employ, according to some sources, the term Kara'im"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆر لە ڕێساکانی ڕابییەکانی وەرگرتەوە کە قەرائییەکانی پێش خۆی ڕەتیان کردبووەوە.",
+     "e": [
+      [
+       "wbn",
+       "the adoption of many rabbinic ordinances, previously rejected by the Karaites"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەڵێت گرووپێک لایان وابوو خوا بە هۆی فریشتەیەکەوە لەگەڵ پێغەمبەران دواوە و دەگوترێت ئەم قسەیە هی بنیامینی نەهاوەندییە.",
+     "e": [
+      [
+       "sh258",
+       "وزعمت فرقة من المقاربة أن الله تعالى خاطب الأنبياء عليهم السلام، بواسطة ملك اختاره"
+      ],
+      [
+       "sh258",
+       "وقيل صاحب هذه المقالة هو بنيامين النهاوندي"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eka": {
+     "title": "Karaites — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karaites"
+    },
+    "wbn": {
+     "title": "Benjamin Nahawandi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Benjamin_Nahawandi"
+    },
+    "sh258": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢٢ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/258"
+    }
+   }
+  },
+  {
+   "id": "ukbarites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "karaites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "عوکبەرییەکان",
+    "orig": "עכבריים",
+    "en": "Ukbarites",
+    "aka": [
+     "العكبرية",
+     "Okbarites"
+    ]
+   },
+   "begin": {
+    "t": "لە سەردەمی خەلیفە موعتەسەمدا (٨٣٣ ـ ٨٤٢) لە عوکبەرا، شارێکی نزیکی بەغدا، دروست بوون.",
+    "e": [
+     [
+      "eka",
+      "near Baghdad, at the time of the caliph"
+     ],
+     [
+      "eka",
+      "al-Mu?ta?im (833–842)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسماعیلی عوکبەری.",
+    "e": [
+     [
+      "eka",
+      "whose founder was *Ishmael of"
+     ]
+    ]
+   },
+   "end": {
+    "t": "قەرقەسانی دەڵێت لە سەردەمی ئەودا (سەدەی دەیەم) کەسیان نەمابوو.",
+    "e": [
+     [
+      "eis",
+      "in his day (tenth century) none was left"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیسماعیل دژی عەنانی کوڕی داوود بوو.",
+     "e": [
+      [
+       "wka",
+       "believed he was the prophet Elijah, and hated ʻAnan"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیسماعیل دەیگوت دەبێت دەقی تەنەخ وەک نووسراوە بخوێنرێتەوە و ڕاستکردنەوەکانی «ماسۆرەتەکان»ی قبووڵ نەدەکرد، واتە ئەو زانایانەی دەقی تەنەخیان دەپاراست.",
+     "e": [
+      [
+       "eis",
+       "did not recognize the Masoretic emendations (keri) in the biblical text"
+      ]
+     ]
+    },
+    {
+     "t": "گۆشتخواردنی قەدەغە کرد. ڕێگەی دەدا جوولەکە لە شەممەدا ئەو خواردنە بخوات کە کەسانی ئایینی تر لەو ڕۆژەدا لێیان ناوە.",
+     "e": [
+      [
+       "eis",
+       "He also prohibited the consumption of meat"
+      ],
+      [
+       "eis",
+       "food cooked or gathered on that day by persons of other faiths"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی ئەوەی لەبارەی ئیسماعیلەوە دەزانرێت لە قەرقەسانییەوەیە. ئەو دەڵێت هەندێک لە بۆچوونەکانی ئیسماعیل جێی پێکەنین بوون.",
+    "e": [
+     [
+      "eis",
+      "some of his own teachings were so absurd as to cause ridicule"
+     ]
+    ]
+   },
+   "sources": {
+    "eka": {
+     "title": "Karaites — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karaites"
+    },
+    "eis": {
+     "title": "Ishmael of ʿUkbara — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ishmael-ukbara"
+    },
+    "wka": {
+     "title": "Karaite Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Karaite_Judaism"
+    }
+   }
+  },
+  {
+   "id": "mishawites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "ukbarites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "میشەوییەکان",
+    "orig": "משויים",
+    "en": "Mishawites",
+    "aka": [
+     "شوێنکەوتووانی میشەوەیهی عوکبەری",
+     "Meshwites"
+    ]
+   },
+   "begin": {
+    "t": "میشەوەیهی عوکبەری، قوتابیی ئیسماعیلی عوکبەری، لە سەدەی نۆیەمدا دایمەزراند.",
+    "e": [
+     [
+      "wka",
+      "who was a disciple of Isma‘il al-‘Ukbari and the founder of the Mishawites"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میشەوەیهی عوکبەری.",
+    "e": [
+     [
+      "wka",
+      "the founder of the Mishawites"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە هەموو شتێکی جێی ناکۆکیدا بە نەریتی ڕەببانییەکان کاریان دەکرد.",
+     "e": [
+      [
+       "eka",
+       "the Rabbanite practice was to be followed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا ساڵژمێری هەتاوییان بەکار دەهێنا: ساڵ ٣٦٤ ڕۆژ و مانگ سی ڕۆژە.",
+     "e": [
+      [
+       "wka",
+       "to use a purely solar calendar of 364 days and 30-day months"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت ڕۆژی ئایینی لە خۆرهەڵاتنەوە دەست پێ دەکات، نەک لە خۆراوابوونەوە.",
+     "e": [
+      [
+       "eka",
+       "the day, in the religious sense, begins at sunrise"
+      ]
+     ]
+    },
+    {
+     "t": "لە نوێژدا ڕوویان لە ڕۆژاوا دەکرد.",
+     "e": [
+      [
+       "jme",
+       "He ordered his followers to turn to the West in praying"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wka": {
+     "title": "Karaite Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Karaite_Judaism"
+    },
+    "eka": {
+     "title": "Karaites — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karaites"
+    },
+    "jme": {
+     "title": "Meshwi al-ʿUkbari — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/10723-meshwi-al-ukbari"
+    }
+   }
+  },
+  {
+   "id": "tiflisites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "karaites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "تفلیسییەکان",
+    "orig": "תפליסים",
+    "en": "Tiflisites",
+    "aka": [
+     "التفليسية"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا لە تفلیسی جۆرجیا دامەزرا.",
+    "e": [
+     [
+      "eti",
+      "founder of a Jewish religious sect in the ninth century. He emigrated from Iraq to *Tiflis, in Georgia"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو عیمرانی تفلیسی (مووسا ئەلزەعفەرانی)، کە لە عێراقەوە کۆچی کردبوو.",
+    "e": [
+     [
+      "eti",
+      "He emigrated from Iraq to *Tiflis, in Georgia"
+     ]
+    ]
+   },
+   "end": {
+    "t": "فیرقەکە چەند نەوەیەک دوای مردنی دامەزرێنەرەکەی مایەوە.",
+    "e": [
+     [
+      "eti",
+      "The sect of Tiflisites survived several generations after the death of its founder"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زانیارییەکان لەبارەیەوە لە نووسینی نەیارە قەرائییەکانیدا ماونەتەوە.",
+     "e": [
+      [
+       "eti",
+       "Information about him is to be found in the writings of his Karaite opponents"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێگایەکی تایبەتی خۆی بۆ دیاریکردنی سەرەتای مانگ هەبوو.",
+     "e": [
+      [
+       "eti",
+       "devised his own method of determining the occurrence of Rosh ?odesh"
+      ]
+     ]
+    },
+    {
+     "t": "لە زۆر شتدا وەک قەرائییەکان بوو، وەک قەدەغەکردنی هاوسەرگیری لەگەڵ ئامۆزا و خاڵۆزا.",
+     "e": [
+      [
+       "eti",
+       "the prohibitions of the marriage of first cousins"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "یافێتی کوڕی عەلی دەڵێت ئەبو عیمران باوەڕی بە زیندووبوونەوە نەبوو. ئینسایکلۆپیدیاکە ئەمە بە جێی گومان دەزانێت.",
+    "e": [
+     [
+      "eti",
+      "This, however, is doubtful, for his other opponents would have attacked"
+     ]
+    ]
+   },
+   "sources": {
+    "eti": {
+     "title": "Abu Imran al-Tiflisi — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/abu-imran-al-tiflisi"
+    }
+   }
+  },
+  {
+   "id": "malikites-ramla",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "karaites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مالیکییە جوولەکەکانی ڕەملە",
+    "orig": "מאלך אלרמלי",
+    "en": "Malikites (Ramlites)",
+    "aka": [
+     "ڕەملییەکان",
+     "الرملية",
+     "Ramlites"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی نۆیەمدا لە ڕەملە لە فەلەستین دامەزرا.",
+    "e": [
+     [
+      "ema",
+      "mid-ninth century), founder of the sect of Ramlites or Malikites"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مالیکی ڕەملی. لەگەڵ مەزهەبی مالیکیی ئیسلامیدا هیچ پەیوەندییەکی نییە، تەنیا ناوەکەیان لە یەک دەچێت.",
+    "e": [
+     [
+      "ema",
+      "founder of the sect of Ramlites or Malikites"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ماوەی نزیکەی سەدەیەکدا نەمان. لەوانەیە لەناو قەرائییەکاندا توابنەوە.",
+    "e": [
+     [
+      "ema",
+      "Within a century or so the Ramlites vanished, probably having been absorbed into the larger sect"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەگێڕنەوە مالیک لە شوێنی پەرستگای ئۆرشەلیم سوێندی خواردووە کە لەوێ مریشک کراوەتە قوربانی.",
+     "e": [
+      [
+       "eka",
+       "declared on oath on the Temple site in Jerusalem that chickens had been sacrificed at the Temple altar"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت جەژنی شاڤوعۆت دەبێت تەنیا لە ڕۆژی یەکشەممەدا بێت.",
+     "e": [
+      [
+       "ema",
+       "Shavuot must fall only on a Sunday"
+      ]
+     ]
+    },
+    {
+     "t": "هاوسەرگیری لەگەڵ کچی برا یان خوشکیان قەدەغە دەکرد. چەوریی دووگی مەڕیشیان بە حەرام دەزانی.",
+     "e": [
+      [
+       "ema",
+       "marriage to a niece is incestuous"
+      ],
+      [
+       "ema",
+       "the fat tail of the sheep comes under the heading of forbidden fat"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ema": {
+     "title": "Malik al-Ramli — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/malik-al-ramli"
+    },
+    "eka": {
+     "title": "Karaites — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karaites"
+    }
+   }
+  },
+  {
+   "id": "isawiyya",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "عیسەوییەکان",
+    "orig": "العيسوية",
+    "en": "Isawiyya",
+    "aka": [
+     "ئیسفەهانییەکان",
+     "Isunians",
+     "Isawites"
+    ]
+   },
+   "begin": {
+    "t": "سەرچاوەکان لەسەر سەردەمەکەی کۆک نین: قەرقەسانی دەڵێت لە سەردەمی عەبدولمەلیکی کوڕی مەڕوان (٦٨٥ ـ ٧٠٥) بووە، شەهرستانی دەڵێت لە سەردەمی مەڕوانی دووەمەوە تا مەنسوور.",
+    "e": [
+     [
+      "wai",
+      "Qirqisani places the events in the reign of the Umayyad Caliph Abd al-Malik (685 - 705 CE)"
+     ],
+     [
+      "sh255",
+      "كان في زمن المنصور، وابتدأ دعوته في زمن آخر ملوك بني أمية"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو عیسا ئیسحاقی کوڕی یەعقووبی ئیسفەهانی.",
+    "e": [
+     [
+      "sh255",
+      "نسبوا إلى أبي عيسى إسحاق بن يعقوب الأصفهاني"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئەبو عیسا دژی خەلیفە ڕاپەڕی و بە گێڕانەوەی شەهرستانی لە ڕەی کوژرا. لە سەدەی دەیەمدا تەنیا نزیکەی بیست کەسیان لە دیمەشق مابوون.",
+    "e": [
+     [
+      "jis",
+      "raised a revolt against the calif"
+     ],
+     [
+      "sh256",
+      "وقيل إنه لما حارب أصحاب المنصور بالري قتل وقتل أصحابه"
+     ],
+     [
+      "jis",
+      "the sect survived in Damascus only, and numbered not more than twenty persons"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەهرستانی دەڵێت خەڵکێکی زۆری جوولەکە شوێنی کەوتن.",
+     "e": [
+      [
+       "sh255",
+       "فاتبعه بشر كثير من اليهود"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئەبو عیسا دەیگوت پێغەمبەرە و نێردراوی مەسیحی چاوەڕوانکراوە. دەیگوت پێش مەسیح پێنج نێردراو دێن.",
+     "e": [
+      [
+       "sh256",
+       "زعم أبو عيسى أنه نبي؛ وأنه رسول المسيح المنتظر"
+      ],
+      [
+       "sh256",
+       "وزعم أن للمسيح خمسة من الرسل يأتون قبله"
+      ]
+     ]
+    },
+    {
+     "t": "عیسا و محەمەد ﷺیان بە پێغەمبەر دەزانی کە هەریەکەیان بۆ گەلی خۆی نێردراوە.",
+     "e": [
+      [
+       "jis",
+       "were recognized by the sect as prophets, each of whom had been sent as a missionary to his nation"
+      ]
+     ]
+    },
+    {
+     "t": "گۆشت و شەرابیان حەرام دەکرد.",
+     "e": [
+      [
+       "jis",
+       "They abstained from wine and animal food"
+      ],
+      [
+       "sh256",
+       "وحرم في كتابه الذبائح كلها"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژی ڕۆژانەیان لە سێوە زیاد کرد: سەرچاوەیەک دەڵێت حەوت و شەهرستانی دەڵێت دە.",
+     "e": [
+      [
+       "jis",
+       "instituted seven daily prayers in place of the three rabbinical ones"
+      ],
+      [
+       "sh256",
+       "وأوجب عشر صلوات"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیچ نووسینێکی خۆیان نەماوە و تەنیا لە ڕێگەی چەند سەرچاوەیەکی عەرەبی و عیبرییەوە ناسراون.",
+    "e": [
+     [
+      "jis",
+      "known only through quotations in several Arabic sources and in one Hebrew source"
+     ]
+    ]
+   },
+   "sources": {
+    "wai": {
+     "title": "Abu Isa — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_Isa"
+    },
+    "sh255": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢٠ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/255"
+    },
+    "jis": {
+     "title": "Isḥaḳ ben Yaʿḳub (Abu ʿIsa al-Isfahani) — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/8249-ishak-ben-yakub-obadiah-abu-isa-al-isfahani"
+    },
+    "sh256": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢١ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/256"
+    }
+   }
+  },
+  {
+   "id": "yudghanites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "isawiyya",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "یودغانییەکان",
+    "orig": "اليوذعانية",
+    "en": "Yudghanites",
+    "aka": [
+     "المقاربة",
+     "یوودغانییە"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەشتەمدا، دوای ئەبو عیسا، دەرکەوتن. لە ساڵی ٩٣٨دا هێشتا ژمارەیەکی کەمیان لە ئیسفەهان مابوو.",
+    "e": [
+     [
+      "eyu",
+      "A small number of Yudghanites still lived in *Isfahan in the year 938"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یودغانی خەڵکی هەمەدان، کە دەگوترێت ناوی ڕاستەقینەی یەهوودا بووە.",
+    "e": [
+     [
+      "sh257",
+      "نسبوا إلى يوذعان من همدان. وقيل: كان اسمه يهوذا"
+     ],
+     [
+      "eyu",
+      "sectarian of *Hamadan (Iran)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی فیرقەکە لە ناوی دامەزرێنەرەکەیەوە هاتووە.",
+     "e": [
+      [
+       "jyu",
+       "Members of the Jewish sect called \"Al-Yudghaniyyah,\" after the name of its founder"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خەڵکی بۆ زوهد و زۆریی نوێژ هان دەدا و گۆشت و شەرابی قەدەغە دەکرد.",
+     "e": [
+      [
+       "sh257",
+       "كان يحث على الزهد، وتكثير الصلاة، وينهى عن اللحوم والأنبذة"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت تەورات واتای ڕواڵەتی و واتای شاراوەی هەیە، بۆیە ئایەتەکانی بە واتای ڕۆحی لێک دەدایەوە.",
+     "e": [
+      [
+       "sh257",
+       "وكان يزعم أن للتوراة ظاهراً وباطناً"
+      ],
+      [
+       "jyu",
+       "set aside the literal meaning of the words of the Torah in favor of a mystic or spiritual interpretation"
+      ]
+     ]
+    },
+    {
+     "t": "لای وابوو مرۆڤ لە هەڵبژاردنی چاکە و خراپەدا تەواو ئازادە.",
+     "e": [
+      [
+       "jyu",
+       "declared that man is absolutely free in the choice of good and evil"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت شەممە و جەژنەکان لە تاراوگەدا فەرز نین.",
+     "e": [
+      [
+       "jyu",
+       "the laws concerning the Sabbath and the festivals were not binding in the Diaspora"
+      ]
+     ]
+    },
+    {
+     "t": "عیسا و محەمەد ﷺیان بە پێغەمبەر دەزانی.",
+     "e": [
+      [
+       "jyu",
+       "declared that Jesus and Mohammed were prophets"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eyu": {
+     "title": "Yudghan — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/yudghan"
+    },
+    "sh257": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢١ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/257"
+    },
+    "jyu": {
+     "title": "Yudghanites — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/15131-yudghanites"
+    }
+   }
+  },
+  {
+   "id": "mushkanites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "yudghanites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مووشکانییەکان",
+    "orig": "الموشكانية",
+    "en": "Mushkanites",
+    "aka": [
+     "Mushkhanites"
+    ]
+   },
+   "begin": {
+    "t": "لە یودغانییەکان جیا بوونەوە و موشکا، شوێنکەوتەیەکی یودغان، دایمەزراند.",
+    "e": [
+     [
+      "jyu",
+      "a follower of his named Mushka founded a new sect called \"Al-Mushkaniyyah."
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مووشکان (یان موشکا).",
+    "e": [
+     [
+      "sh258",
+      "ومنهم الموشكانية، أصحاب موشكان"
+     ]
+    ]
+   },
+   "end": {
+    "t": "شەهرستانی دەڵێت مووشکان بە نۆزدە پیاوەوە ڕاپەڕی و لە ناوچەی قوم کوژرا.",
+    "e": [
+     [
+      "sh258",
+      "فخرج في تسعة عشر رجلا، فقتل بناحية قم"
+     ]
+    ]
+   },
+   "split": {
+    "t": "جیاوازییان لەگەڵ یودغانییەکان ئەوە بوو کە دەیانویست بە هێز بیروباوەڕەکە بەسەر هەموو جوولەکەدا بسەپێنن.",
+    "e": [
+     [
+      "sh258",
+      "غير أنه كان يوجب الخروج على مخالفيه، ونصب القتال معهم"
+     ],
+     [
+      "jyu",
+      "forcibly impose the doctrines of Yudghan upon all Jews"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئینسایکلۆپیدیای جوولەکەش دەڵێت هەموویان لە نزیک قوم کوژران.",
+     "e": [
+      [
+       "jyu",
+       "they were all killed in the vicinity of Koom"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەندێکیان دەیانگوت محەمەد ﷺ پێغەمبەرە بۆ عەرەب و هەموو خەڵکی تر، جگە لە جوولەکە.",
+     "e": [
+      [
+       "sh258",
+       "أثبتوا نبوة المصطفى محمد عليه الصلاة والسلام إلى العرب وسائر الناس سوى اليهود"
+      ],
+      [
+       "eyu",
+       "believed that Muhammad was a prophet sent by God to the Arabs and others but not to the Jews"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "jyu": {
+     "title": "Yudghanites — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/15131-yudghanites"
+    },
+    "sh258": {
+     "title": "الملل والنحل للشهرستاني، ج٢ ص٢٢ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/258"
+    },
+    "eyu": {
+     "title": "Yudghan — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/yudghan"
+    }
+   }
+  },
+  {
+   "id": "shadganites",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "فیرقە",
+   "status": "unknown",
+   "names": {
+    "ku": "شادگانییەکان",
+    "orig": "שאדגאנים",
+    "en": "Shadganites",
+    "aka": [
+     "Shādgānites"
+    ]
+   },
+   "begin": {
+    "t": "سەعدیا گائۆن (سەدەی دەیەم) لەگەڵ یودغانییەکاندا ناویان دەبات.",
+    "e": [
+     [
+      "eyu",
+      "mentions another sect, the Shadganites, about whom nothing is known"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لە ناوەکەیانەوە وا دەردەکەوێت شوێنکەوتووی کەسێک بە ناوی شادگان بووبن.",
+    "e": [
+     [
+      "jan",
+      "the Yudganites, and the Shadganites (followers of Yudgan and Shadgan)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئینسایکلۆپیدیای جوولەکە لەو فیرقانەیان دادەنێت کە پێش عەنان یان لە سەردەمی ئەودا هەبوون.",
+     "e": [
+      [
+       "jan",
+       "the Yudganites, and the Shadganites (followers of Yudgan and Shadgan)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هیچ شتێک لەبارەی باوەڕەکانیانەوە نازانرێت.",
+     "e": [
+      [
+       "eyu",
+       "about whom nothing is known"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eyu": {
+     "title": "Yudghan — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/yudghan"
+    },
+    "jan": {
+     "title": "Anan ben David — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/1460-anan-ben-david"
+    }
+   }
+  },
+  {
+   "id": "mourners-of-zion",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "ماتەمبارانی زایۆن",
+    "orig": "אבלי ציון",
+    "en": "Mourners of Zion",
+    "aka": [
+     "ئاڤێلێی زایۆن",
+     "Avelei Zion",
+     "Shoshanim"
+    ]
+   },
+   "begin": {
+    "t": "نەریتەکەیان دەگەڕێتەوە بۆ دوای ڕووخانی پەرستگای دووەم. دوای فەتحی ئیسلامی کە جوولەکە گەڕانەوە ئۆرشەلیم، سەرلەنوێ گەشایەوە.",
+    "e": [
+     [
+      "eav",
+      "can be traced to the period immediately following the destruction of the Second Temple"
+     ],
+     [
+      "eav",
+      "this led to the revival of the Avelei Zion"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەکەم قەرائی کە بەم مەبەستە چووە ئۆرشەلیم دانیال ئەلقوومیسی بوو، دەوروبەری ساڵی ٨٧٥.",
+    "e": [
+     [
+      "wmz",
+      "The first Karaite to move to Jerusalem was Daniel al-Qumisi, in around 875 CE"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بە گرتنی ئۆرشەلیم لەلایەن سەلجووقییەکان (١٠٧١) و خاچدروشمانەوە (١٠٩٩) لەو شارەدا نەمان.",
+    "e": [
+     [
+      "eav",
+      "With the conquest of Palestine by the Seljuks (1071) and by the Crusaders (1099) the Avelei Zion disappeared from Jerusalem"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئۆرشەلیم بوون. گرووپی هاوشێوە لە ئەڵمانیا و ئیتاڵیا و یەمەنیشدا هەبووە.",
+    "e": [
+     [
+      "eav",
+      "existed also in Germany, Italy, Yemen, and other Oriental countries"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەم ڕەببانی و هەم قەرائیان تێدا بوو. قەرائییەکان لە ئۆرشەلیم ژیانیان بە یارمەتیی جوولەکەی دەرەوە بەڕێ دەکرد.",
+     "e": [
+      [
+       "wmz",
+       "The Karaites were followed by the Rabbinic Palestinian Gaonate about a century later"
+      ],
+      [
+       "eav",
+       "they depended on the charity of Diaspora communities and pilgrims"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ماتەمیان بۆ ڕووخانی پەرستگا دەگرت و بۆ ڕزگاریی زایۆن دەپاڕانەوە.",
+     "e": [
+      [
+       "eav",
+       "devoted to mourning the destruction of the Temple and to praying for the redemption of Zion"
+      ]
+     ]
+    },
+    {
+     "t": "جلی ڕەشیان لەبەر دەکرد، بەڕۆژوو دەبوون و گۆشت و شەرابیان نەدەخوارد.",
+     "e": [
+      [
+       "jaz",
+       "dress in black, live in caves, keep fasts during the week-days, and abstain from meat and wine"
+      ]
+     ]
+    },
+    {
+     "t": "قەرائییەکانیان باوەڕیان وابوو ئەم ژیانە زاهیدانەیە و نیشتەجێبوون لە ئۆرشەلیم هاتنی مەسیح نزیک دەکاتەوە.",
+     "e": [
+      [
+       "wmz",
+       "In the belief that it would help bring the Messiah, the community adopted ascetic practices"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eav": {
+     "title": "Avelei Zion — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/avelei-zion"
+    },
+    "wmz": {
+     "title": "Mourners of Zion (Karaite Movement) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mourners_of_Zion_(Karaite_Movement)"
+    },
+    "jaz": {
+     "title": "Abele Zion — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/227-abele-zion"
+    }
+   }
+  },
+  {
+   "id": "hiwi-al-balkhi",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "شوێنکەوتووانی حیوی بەلخی",
+    "orig": "חיוי אלבלכי",
+    "en": "Followers of Hiwi al-Balkhi",
+    "aka": [
+     "حیوی بەلخی"
+    ]
+   },
+   "begin": {
+    "t": "حیوی لە نیوەی دووەمی سەدەی نۆیەمی زایینیدا ژیاوە و خەڵکی بەلخ (ئەفغانستانی ئەمڕۆ) بوو.",
+    "e": [
+     [
+      "ehi",
+      "of Balkh, in Khorasan, *Persia, now *Afghanistan"
+     ],
+     [
+      "ehi",
+      "second half of ninth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "حیوی بەلخی، کە نە لە ڕەببانییەکان بوو، نە لە قەرائییەکان.",
+    "e": [
+     [
+      "ehi",
+      "belonged neither to the Rabbanites nor to the Karaites"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبێکی نووسی کە دوو سەد ڕەخنەی لە تەنەخ تێدا بوو. کتێبەکە نەماوە و تەنیا لە وتەی ڕەخنەگرەکانیدا پارچەی لێ ماوەتەوە.",
+     "e": [
+      [
+       "ehi",
+       "contained 200 criticisms of the Bible"
+      ],
+      [
+       "ehi",
+       "its contents have to be reconstructed from the quotations by later Rabbanite and Karaite critics"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک مامۆستا لە فێرکردنی منداڵاندا کتێبی وایان بەکار دەهێنا کە لەسەر ڕەخنەکانی ئەو دانرابوون.",
+     "e": [
+      [
+       "jhi",
+       "used elementary text-books which were based upon Ḥiwi's criticisms"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕەخنەی لەو وێنەیە دەگرت کە تەنەخ لە خوای دەکێشێت و پرسیاری لەبارەی فەرمان و چیرۆکەکانی دەکرد.",
+     "e": [
+      [
+       "ehi",
+       "He censured the biblical concepts of God and the biblical commandments and stories"
+      ]
+     ]
+    },
+    {
+     "t": "ڕەببانییەکان و قەرائییەکان هەردووکیان سەرزەنشتیان کرد.",
+     "e": [
+      [
+       "ehi",
+       "both of these factions of Judaism condemned him"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ڕوون نییە فیرقەیەکی ڕێکخراو بووبن. سۆلۆمۆن شێختەر چەند پارچە دەستنووسێکی بە بەرهەمی قوتابخانەکەی ئەو داناوە.",
+    "e": [
+     [
+      "jhi",
+      "emanated from the school of Ḥiwi"
+     ]
+    ]
+   },
+   "sources": {
+    "ehi": {
+     "title": "Hiwi al-Balkhi — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hiwi-al-balkhi"
+    },
+    "jhi": {
+     "title": "Hiwi al-Balkhi — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/7777-hiwi-al-balkhi"
+    }
+   }
+  },
+  {
+   "id": "hasidei-ashkenaz",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "حەسیدەکانی ئەشکەناز",
+    "orig": "חסידי אשכנז",
+    "en": "Hasidei Ashkenaz",
+    "aka": [
+     "Ashkenazi Hasidim",
+     "German Pietists"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەکانی دوازدەیەم و سێزدەیەمدا لە شارەکانی ئەڵمانیا دەرکەوتن: ڕێگنسبورگ، شپایەر، ڤۆرمس و ماینتس.",
+    "e": [
+     [
+      "eha",
+      "Regensburg in southern Germany and the communities of Speyer, Worms, and Mainz"
+     ],
+     [
+      "wah",
+      "ascetic movement in the German Rhineland during the 12th and 13th centuries"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پێشەواکانی زۆربەیان لە بنەماڵەی کالۆنیمۆس بوون: ساموێلی لەخواترس، کوڕەکەی یەهوودا (مردووی ١٢١٧) و قوتابییەکەی ئیلعازاری ڤۆرمس.",
+    "e": [
+     [
+      "eha",
+      "Most of the prominent leaders of the ?asidei Ashkenaz were members of this family"
+     ],
+     [
+      "eha",
+      "he-?asid (d. 1217)"
+     ],
+     [
+      "eha",
+      "*Eleazar b. Judah b. Kalonymus of Worms (d. c. 1230)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کوشتاری جوولەکە لە سەردەمی خاچدروشماندا و گیانبەختکردن لە پێناوی باوەڕدا کاریگەریی گەورەیان لەسەر دروستبوونی هەبوو.",
+     "e": [
+      [
+       "eha",
+       "(martyrdom) was an extremely important factor in its formation"
+      ]
+     ]
+    },
+    {
+     "t": "مووسای تاکوو، زانایەکی هاوسەردەمیان، ڕەخنەی لە بیروباوەڕیان گرت.",
+     "e": [
+      [
+       "eha",
+       "aroused some controversy in Ashkenazi Jewry"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەختیان لەسەر یەکتایی و بێجەستەییی خوا دەکردەوە. ئەو ئایەتانەی وەک مرۆڤ باسی خوا دەکەن، بە «شکۆی خوا» (کاڤۆد) لێکیان دەدانەوە.",
+     "e": [
+      [
+       "eha",
+       "the unity and incorporeality of God, opposing all anthropomorphic descriptions of God"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وابوو خوا لەناو هەموو دروستکراوەکاندا ئامادەیە.",
+     "e": [
+      [
+       "eha",
+       "the Godhead is itself present within all created things"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "بەناوبانگترین کتێبیان «سێفەر حەسیدیم»ە (کتێبی لەخواترسان)، کە کتێبێکی ڕەوشتییە.",
+     "e": [
+      [
+       "eha",
+       "which continued to influence Jewish ethical thought throughout the centuries"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زاناکان کۆک نین ئایا بزووتنەوەیەکی کۆمەڵایەتیی بەرفراوان بوون یان نموونەیەکی ناو کتێب.",
+    "e": [
+     [
+      "wah",
+      "whether the movement was a widespread social phenomenon or a literary ideal"
+     ]
+    ]
+   },
+   "sources": {
+    "eha": {
+     "title": "Hasidei Ashkenaz — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hasidei-ashkenaz"
+    },
+    "wah": {
+     "title": "Ashkenazi Hasidim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ashkenazi_Hasidim"
+    }
+   }
+  },
+  {
+   "id": "kabbalah",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "کابالا",
+    "orig": "קבלה",
+    "en": "Kabbalah",
+    "aka": [
+     "عیرفانی جوولەکە",
+     "قەبالا",
+     "Cabala"
+    ]
+   },
+   "begin": {
+    "t": "ئەم شێوازە لە سەدەی دوازدەیەمەوە لە پرۆڤانس (باشووری فەرەنسا) گەشەی کرد، بەڵام ڕەگەکانی لە بیری نهێنیی کۆنترەوە هاتوون.",
+    "e": [
+     [
+      "ekb",
+      "especially the forms which it assumed in the Middle Ages from the 12th century onward"
+     ],
+     [
+      "wkb",
+      "Kabbalah emerged from earlier forms of Jewish mysticism in 12th to 13th-century Occitania"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کابالا فیرقەیەکی جیا نییە، بەڵکوو ڕەوتێکی بیری نهێنی و عیرفانییە لەناو یەهوودییەتدا. ناوەکەی واتای «وەرگیراو» دەگەیەنێت.",
+     "e": [
+      [
+       "ekb",
+       "traditional and most commonly used term for the esoteric teachings of Judaism and for Jewish mysticism"
+      ],
+      [
+       "jkb",
+       "literally, \"the received or traditional lore\""
+      ]
+     ]
+    },
+    {
+     "t": "دوو بەشی هەیە: کابالای تیۆری و کابالای کرداری.",
+     "e": [
+      [
+       "jkb",
+       "The Cabala is divided into a theosophical or theoretical system"
+      ]
+     ]
+    },
+    {
+     "t": "دواتر ئەم بۆچوونە بڵاو بووەوە کە کابالا بەشی نهێنیی تەوراتی زارەکییە.",
+     "e": [
+      [
+       "ekb",
+       "It became widely accepted that the Kabbalah was the esoteric part of the Oral Law"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خوا لە زاتی خۆیدا نەناسراوە، بەڵام لە ڕێگەی دە «سەفیرە» (تیشک یان سیفەت) جیهان بەڕێوە دەبات.",
+     "e": [
+      [
+       "jkb",
+       "These are the ten principles that mediate between God and the universe"
+      ]
+     ]
+    },
+    {
+     "t": "فەرمانەکانی تەورات بە هێمای نهێنیی خوا و گەردوون دەزانن و دەیانەوێت کلیلی تێگەیشتنیان بدۆزنەوە.",
+     "e": [
+      [
+       "ekb",
+       "a system of mystical symbols reflecting the mystery of God and the universe"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانەوێت نهێنییەکانی خوا و پەیوەندیی خوا لەگەڵ مرۆڤ و بوونەوەراندا بزانن.",
+     "e": [
+      [
+       "ekb",
+       "which seeks to reveal the mysteries of the hidden life of God"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "زۆهار گرنگترین کتێبیانە. لە کۆتاییی سەدەی سێزدەیەمدا دەرکەوت و زاناکان بە نووسینی مووسای لێئۆنی دادەنێن.",
+     "e": [
+      [
+       "wkb",
+       "likely authored by Rabbi Moses de León in the late 13th century"
+      ],
+      [
+       "jkb",
+       "around the Zohar as its holy book"
+      ]
+     ]
+    },
+    {
+     "t": "سێفەر ها-باهیر لەنێوان ساڵانی ١١٥٠ و ١٢٠٠ لە پرۆڤانس دەرکەوت.",
+     "e": [
+      [
+       "ekb",
+       "appeared in Provence some time between 1150 and 1200 but no earlier"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ekb": {
+     "title": "Kabbalah — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kabbalah"
+    },
+    "wkb": {
+     "title": "Kabbalah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kabbalah"
+    },
+    "jkb": {
+     "title": "Cabala — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/3878-cabala"
+    }
+   }
+  },
+  {
+   "id": "lurianic-kabbalah",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": "kabbalah",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "کابالای لووریا",
+    "orig": "קבלת האר\"י",
+    "en": "Lurianic Kabbalah",
+    "aka": [
+     "کابالای ئاری",
+     "Kabbalat ha-Ari"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شازدەیەمدا لە شاری سەفەد لە جەلیل پەیدا بوو.",
+    "e": [
+     [
+      "wlk",
+      "Under the influence of the mystical renaissance in 16th-century Safed"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسحاق لووریا (١٥٣٤ ـ ١٥٧٢)، ناسراو بە «ها-ئاری» کە واتای «شێر» دەدات.",
+    "e": [
+     [
+      "elu",
+      "LURIA, ISAAC BEN SOLOMON (1534–1572), kabbalist, referred to as Ha-Ari"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لووریا خۆی کەمی نووسی. قوتابییەکانی، بەتایبەتی حاییم ڤیتال، فێرکارییەکانیان کۆ کردەوە.",
+     "e": [
+      [
+       "wlk",
+       "the compiled teachings written by Luria's school after his death"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەکانی دواتردا بوو بە بیری ئایینیی باوی نزیکەی هەموو جوولەکە.",
+     "e": [
+      [
+       "wlk",
+       "Lurianism became the near-universal mainstream Jewish theology in the early-modern era"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خوا بۆ ئەوەی جیهان دروست بکات، شوێنێکی بەتاڵی هێشتەوە (تزیمتزوم). ئینجا دەفرەکانی ڕووناکی شکان و پریشکەکانی بڵاو بوونەوە.",
+     "e": [
+      [
+       "wlk",
+       "Primordial Tzimtzum (contraction) and the Shevira (shattering)"
+      ],
+      [
+       "esz",
+       "The sparks of Divinity are dispersed everywhere"
+      ]
+     ]
+    },
+    {
+     "t": "جوولەکە بە جێبەجێکردنی فەرمانەکان و نوێژ ئەو پریشکانە کۆ دەکاتەوە و جیهان چاک دەکاتەوە (تیکوون)، تا مەسیح دێت.",
+     "e": [
+      [
+       "esz",
+       "both the process by which the shattered elements of the world would be restored to harmony"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە گەڕانەوەی ڕۆح بۆ جەستەیەکی تر (گیلگوول) هەیە.",
+     "e": [
+      [
+       "wlk",
+       "so that Luria was able to explain messianism, Divine aspects, and reincarnation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wlk": {
+     "title": "Lurianic Kabbalah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lurianic_Kabbalah"
+    },
+    "elu": {
+     "title": "Luria, Isaac ben Solomon — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/luria-isaac-ben-solomon"
+    },
+    "esz": {
+     "title": "Shabbetai Zevi — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shabbetai-zevi"
+    }
+   }
+  },
+  {
+   "id": "maimonideans",
+   "religion": "judaism",
+   "group": "judaism-medieval",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "لایەنگرانی مەیموونی",
+    "orig": "מימונים",
+    "en": "Maimonideans",
+    "aka": [
+     "فەیلەسووفەکان",
+     "Philosophers",
+     "پەیڕەوانی ڕامبام"
+    ]
+   },
+   "begin": {
+    "t": "مشتومڕەکە لە کۆتاییی سەدەی دوازدەیەمەوە، لە ژیانی خودی مووسای کوڕی مەیمووندا (١١٣٥ ـ ١٢٠٤) دەستی پێ کرد و دەوروبەری ساڵانی ١٣٠٠ ـ ١٣٠٦ گەیشتە لووتکەی کۆتایی.",
+    "e": [
+     [
+      "emc",
+      "Some of the elements of this controversy considerably antedate *Maimonides (1135–1204)"
+     ],
+     [
+      "emc",
+      "around 1300–06, involving Abba Mari b. Moses"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی ئەو زانایانەیە کە لایەنگری خوێندنی فەلسەفە و کتێبەکانی مووسای کوڕی مەیموون بوون. بەرانبەریان نەریتپارێزەکان بوون.",
+     "e": [
+      [
+       "emc",
+       "among proponents and opponents of philosophy and Maimonides"
+      ],
+      [
+       "wmc",
+       "disputes between so-called"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٣٠٥ ڕابییەکانی بارسێلۆنا خوێندنی فەلسەفەیان بۆ گەنجان سنووردار کرد.",
+     "e": [
+      [
+       "emc",
+       "who played a major role in promoting the limited Barcelona ban on philosophy in the fourth and final climax of the controversy (1305)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت عەقڵ و فەلسەفە لەگەڵ باوەڕ و تەورات دژ نین.",
+     "e": [
+      [
+       "emc",
+       "reason and philosophy in their relation to faith and tradition"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان لە ژیانیاندا پابەندی تەواوی شەریعەت بوون.",
+     "e": [
+      [
+       "emc",
+       "Many of the rationalist camp were strictly observant in their personal life"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ڕێبەری سەرگەردانان»ی کوڕی مەیموون لە ناوەڕاستی مشتومڕەکەدا بوو.",
+     "e": [
+      [
+       "emc",
+       "his Guide of the Perplexed and Book of Knowledge"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "فیرقەیەکی ڕێکخراو نەبوون، تەنیا دوو لایەنی مشتومڕێک بوون. زۆر زانا بەتەواوی ناخرێنە پاڵ هیچ لایەکیان.",
+    "e": [
+     [
+      "emc",
+      "many Jewish intellectuals did not fall into either extreme camp"
+     ],
+     [
+      "wmc",
+      "can often not be ascribed to one camp"
+     ]
+    ]
+   },
+   "sources": {
+    "emc": {
+     "title": "Maimonidean Controversy — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/maimonidean-controversy"
+    },
+    "wmc": {
+     "title": "Maimonidean Controversy — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maimonidean_Controversy"
+    }
+   }
+  },
+  {
+   "id": "bar-kokhba-movement",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "بزووتنەوەی بار کۆخبا",
+    "orig": "בר כוכבא",
+    "en": "Bar Kokhba movement",
+    "aka": [
+     "شۆڕشی بار کۆخبا",
+     "Simeon bar Koseva"
+    ]
+   },
+   "begin": {
+    "t": "شۆڕشێکی جوولەکە بوو دژی ڕۆما لە ساڵانی ١٣٢ ـ ١٣٥ی زایینیدا.",
+    "e": [
+     [
+      "eav",
+      "After the Bar Kokhba War (132–5) Jews were no longer allowed to live in Jerusalem"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شیمعۆن بار کۆسێڤا. ناسناوی بار کۆخبا (کوڕی ئەستێرە) لە کاتی شۆڕشەکەدا پێی درا.",
+    "e": [
+     [
+      "ebk",
+      "he is referred to as Simeon bar Kosevah"
+     ],
+     [
+      "ebk",
+      "was apparently given to him during the revolt"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ڕۆما شۆڕشەکەی تێک شکاند. دیۆ کاسیۆس دەڵێت ٩٨٥ گوند وێران کران و ٥٨٠ هەزار کەس کوژران.",
+    "e": [
+     [
+      "ebk",
+      "destroyed 985 villages, and killed 580,000 people"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەسەر پارەکانی شۆڕشەکە و لە نامەکانیدا «ناسی ئیسرائیل» (سەرۆکی ئیسرائیل) نووسراوە.",
+     "e": [
+      [
+       "ebk",
+       "the former occurring also on coins of the revolt"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕابی عەقیڤا، گەورە زانای سەردەمەکە، دەیگوت ئەو پاشای مەسیحە. یۆحەنان بن تۆرتا ڕەتی کردەوە.",
+     "e": [
+      [
+       "ebk",
+       "Akiva said: \"This is the king messiah\" whereupon Johanan b. Torta answered him derisively"
+      ],
+      [
+       "jbk",
+       "R. Akiba said of him, \"This is the King Messiah\""
+      ]
+     ]
+    },
+    {
+     "t": "مووسای کوڕی مەیموون دەڵێت زاناکانی سەردەمەکەی بە پاشای مەسیحیان دەزانی، تا کوژرا.",
+     "e": [
+      [
+       "ebk",
+       "He and all the contemporary sages regarded him as the king messiah"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زاناکان لەسەر ئەوە کۆک نین کە ئایا بار کۆخبا خۆی بە مەسیح زانیوە یان نا. لە بەڵگەنامەکانیدا هیچ ئاماژەیەک بۆ مەسیحبوون نییە.",
+    "e": [
+     [
+      "ebk",
+      "But the documents contain no hint of a messianic reference"
+     ]
+    ]
+   },
+   "sources": {
+    "eav": {
+     "title": "Avelei Zion — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/avelei-zion"
+    },
+    "ebk": {
+     "title": "Bar Kokhba — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bar-kokhba"
+    },
+    "jbk": {
+     "title": "Bar Kokba and Bar Kokba War — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/2471-bar-kokba-and-bar-kokba-war"
+    }
+   }
+  },
+  {
+   "id": "serenus-movement",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "بزووتنەوەی سێرێنۆس",
+    "orig": "סריני",
+    "en": "Movement of Serenus",
+    "aka": [
+     "Serene",
+     "Severus",
+     "Sari‘a"
+    ]
+   },
+   "begin": {
+    "t": "دەوروبەری ساڵی ٧٢٠ی زایینی لە سەردەمی یەزیدی دووەمدا لە سووریا دەرکەوت.",
+    "e": [
+     [
+      "jse",
+      "(c. 720 C.E.), which was during the reign of Yazid II"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سێرێنۆس، خەڵکی سووریا، کە خۆی بە مەسیح دەناساند.",
+    "e": [
+     [
+      "jse",
+      "represented himself as the Messiah, establishing certain religious observances opposed to the rabbinical law"
+     ]
+    ]
+   },
+   "end": {
+    "t": "گیرا و برایە لای یەزیدی دووەم. شوێنکەوتووانی بە ڕێنماییی ناترۆنای گائۆن وەرگیرانەوە ناو کۆمەڵگاکانیان.",
+    "e": [
+     [
+      "jse",
+      "He was finally captured and taken before Yazid II"
+     ],
+     [
+      "jse",
+      "on the advice of Naṭronai Gaon were received again into their communities"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئیسپانیا زۆر جوولەکە ماڵ و سامانیان بەجێ هێشت تا بچنە لای.",
+     "e": [
+      [
+       "jse",
+       "in Spain many Jews abandoned all their property and prepared to join the supposed Messiah"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەڵێنی دەدا خاکی پیرۆز بۆ جوولەکە بگەڕێنێتەوە. هەندێک لە ڕێساکانی ڕابییەکانی لابرد، وەک گرێبەستی هاوسەرگیری (کەتووبا).",
+     "e": [
+      [
+       "jse",
+       "his promise to put the Jews in possession of the Holy Land"
+      ],
+      [
+       "jse",
+       "abolishing both the ketubah and certain incest laws established by the scribes"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکانی لە نووسینی ڕابییەکان و مێژوونووسانی مەسیحییەوەن، نەک لە شوێنکەوتووانییەوە.",
+    "e": [
+     [
+      "jse",
+      "Naṭronai states in his responsum"
+     ]
+    ]
+   },
+   "sources": {
+    "jse": {
+     "title": "Serene (Serenus) — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/13439-serene-serenus"
+    }
+   }
+  },
+  {
+   "id": "menahemites",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "مەناحیمییەکان",
+    "orig": "מנחמים",
+    "en": "Menahemites (David Alroy's movement)",
+    "aka": [
+     "بزووتنەوەی داوود ئەلڕۆیی",
+     "David Alroy",
+     "ابن الروحي"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دوازدەیەمدا لە کوردستان سەری هەڵدا. سەرچاوەکان لەسەر ساڵەکەی کۆک نین: هەندێک پێش ١١٢١ و هەندێکی تر نیوەی دووەمی سەدەکە دەڵێن.",
+    "e": [
+     [
+      "eda",
+      "leader of a messianic movement in *Kurdistan"
+     ],
+     [
+      "eda",
+      "northeast Caucasus before 1121"
+     ],
+     [
+      "eda",
+      "although some sources and historians place its beginnings in the second half of the century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "داوود ئەلڕۆیی، کە ناوی ڕاستەقینەی مەناحیمی کوڕی سلێمانە و لە ئامێدی لەدایک بووە. باوکی سلێمان، کە دەیگوت پێغەمبەر ئیلیاسە، لە سەرەتادا پێشەوای سەرەکی بوو.",
+    "e": [
+     [
+      "eda",
+      "Alroy was born in Amadiya, east of Mosul"
+     ],
+     [
+      "eda",
+      "Solomon, Alroy's father, who claimed to be the prophet Elijah"
+     ]
+    ]
+   },
+   "end": {
+    "t": "داوود کوژرا. گێڕانەوەیەک دەڵێت بە فەرمانی دەسەڵات و یەکێکی تر دەڵێت خەزووری بەرتیلی وەرگرت و کوشتی.",
+    "e": [
+     [
+      "eda",
+      "he was murdered – according to one version by order of the authorities"
+     ],
+     [
+      "eda",
+      "by his father-in-law, who had been bribed"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندی بزووتنەوەکە ئامێدی بوو، ئەمڕۆ لە باشووری کوردستان. لە بەغدا و ئازەربایجانیش شوێنکەوتووی هەبوو.",
+    "e": [
+     [
+      "eda",
+      "reestablished his center in Amadiya"
+     ],
+     [
+      "eda",
+      "A number of his followers in Azerbaijan"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە بەغدا خوێندبووی و شارەزای زمان و نەریتی موسڵمانان و عیرفانی جوولەکە بوو.",
+     "e": [
+      [
+       "eda",
+       "had excelled in his studies in the Baghdad academy, was acquainted with Muslim customs"
+      ]
+     ]
+    },
+    {
+     "t": "هەوڵی دا قەڵای ئامێدی بگرێت. لایەنگرانی دەبوو بە چەکی شاراوەوە بچنە شارەکە.",
+     "e": [
+      [
+       "eda",
+       "Alroy now proposed to capture Amadiya"
+      ],
+      [
+       "eda",
+       "They were to come with weapons concealed in their garments"
+      ]
+     ]
+    },
+    {
+     "t": "سەمەوئەلی مەغریبیی مێژوونووس دەڵێت دوای کوژرانی، جوولەکەی شارەکانی تەورێز، خۆی و مەراغە هەر بە مەسیحیان دەزانی.",
+     "e": [
+      [
+       "wda",
+       "continued to regard David Alroy as their messiah according to mathematician and historian Al-Samawal al-Maghribi"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕایدەگەیاند کە کاتی ئەوە هاتووە خوا گەلەکەی لە هەموو وڵاتێکەوە لە ئۆرشەلیم کۆ بکاتەوە.",
+     "e": [
+      [
+       "eda",
+       "the time has come in which the Almighty will gather together His people Israel"
+      ]
+     ]
+    },
+    {
+     "t": "شوێنکەوتووانی بە مەسیحیان دەزانی. دوای مردنی ئەوانەی هێشتا باوەڕیان پێی مابوو بە مەناحیمی ناسران.",
+     "e": [
+      [
+       "eda",
+       "The young Menahem was declared the Messiah"
+      ],
+      [
+       "eda",
+       "continued to believe in him after his death became known as Menahemites"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان بە بەڕۆژووبوون و پاڕانەوە بۆ ڕزگاربوون ئامادە دەکرد.",
+     "e": [
+      [
+       "eda",
+       "They emphasized penitential preparation by fasting and praying"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکان ناکۆک و لایەندارن و ڕووداوەکان لەگەڵ ئەفسانەدا تێکەڵن، وەک چیرۆکی دەربازبوونی بە جادوو.",
+    "e": [
+     [
+      "eda",
+      "The available information about the movement and its initiators is contradictory and tendentious"
+     ],
+     [
+      "wda",
+      "each tell a different tale in which events are interwoven with legend"
+     ]
+    ]
+   },
+   "sources": {
+    "eda": {
+     "title": "Alroy, David — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/alroy-david"
+    },
+    "wda": {
+     "title": "David Alroy — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/David_Alroy"
+    }
+   }
+  },
+  {
+   "id": "sabbateans",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "سەبەتەییەکان",
+    "orig": "שבתאים",
+    "en": "Sabbateans",
+    "aka": [
+     "شوێنکەوتووانی شەبەتای زێڤی",
+     "مەئامینیم",
+     "Shabbateans"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٦٥ لە غەزە دەستی پێ کرد، کاتێک ناتانی غەزەیی ڕایگەیاند کە شەبەتای زێڤی مەسیحە.",
+    "e": [
+     [
+      "esz",
+      "the specific conditions contributing to the impetus of the movement that began in 1665"
+     ],
+     [
+      "wsb",
+      "was proclaimed to be the Jewish Messiah in 1666 by Nathan of Gaza"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شەبەتای زێڤی (١٦٢٦ ـ ١٦٧٦)، ڕابییەکی خەڵکی ئیزمیر، لەگەڵ ناتانی غەزەیی کە بیرۆکەکانی دایناوە.",
+    "e": [
+     [
+      "esz",
+      "the central figure of Shabbateanism, the messianic movement named after him"
+     ],
+     [
+      "wsb",
+      "believers in Sabbatai Zevi (1626–1676)"
+     ],
+     [
+      "wsb",
+      "Sabbatai Zevi was a Sephardic ordained rabbi from Smyrna"
+     ]
+    ]
+   },
+   "end": {
+    "t": "تا سەدەی نۆزدەیەم سەبەتەییەکانی ناو جوولەکە بۆ چەند گرووپێکی بچووکی شاراوە کەم بوونەوە.",
+    "e": [
+     [
+      "wsb",
+      "By the 19th century, Jewish Sabbateans had been reduced to small groups of hidden followers"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ١٦٦٦ سوڵتان محەمەدی چوارەم شەبەتای لەنێوان مردن و موسڵمانبووندا سەرپشک کرد و ئەویش موسڵمان بوو. هەندێک وازیان هێنا، هەندێک مانەوە و هەندێکیش بەدوایدا موسڵمان بوون.",
+    "e": [
+     [
+      "edn",
+      "converted to Islam in September 1666"
+     ],
+     [
+      "wsb",
+      "the choice of either facing death by some type of ordeal, or of converting to Islam"
+     ],
+     [
+      "wsb",
+      "many of his adherents still tenaciously clung to him"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە گەورەترین بزووتنەوەی مەسیحخوازی لە مێژووی جوولەکەدا دادەنرێت دوای شۆڕشی بار کۆخبا.",
+     "e": [
+      [
+       "esz",
+       "Shabbateanism was the largest and most momentous *messianic movement in Jewish history"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی هەژدەیەمدا ڕابی یەعقووب ئێمدێن دژی سەبەتەییە شاراوەکان جەنگا و ڕابی یۆناتان ئایبەشوتزی بەوە تۆمەتبار کرد.",
+     "e": [
+      [
+       "wsb",
+       "a notable dispute between Rabbi Jacob Emden (Ya'avetz) and Jonathan Eybeschuetz"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان بە «باوەڕداران» (مەئامینیم) ناو دەبرد و باوەڕیان وابوو شەبەتای زێڤی مەسیحە.",
+     "e": [
+      [
+       "wsb",
+       "Sabbatai Zevi's followers, both during his proclaimed messiahship and after his forced conversion"
+      ]
+     ]
+    },
+    {
+     "t": "موسڵمانبوونەکەی لای ئەوان بەشێک بوو لە نەخشەی مەسیح.",
+     "e": [
+      [
+       "wsb",
+       "claiming that his conversion was a part of the Messianic scheme"
+      ]
+     ]
+    },
+    {
+     "t": "بنەمای بیریان کابالای لووریا بوو: پریشکەکانی خوا لە جیهاندا بڵاون و دەبێت ڕزگار بکرێن.",
+     "e": [
+      [
+       "esz",
+       "especially in its Lurianic forms, wedded striking concepts to messianic ideas"
+      ],
+      [
+       "esz",
+       "The sparks of Divinity are dispersed everywhere"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "esz": {
+     "title": "Shabbetai Zevi — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shabbetai-zevi"
+    },
+    "wsb": {
+     "title": "Sabbateans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sabbateans"
+    },
+    "edn": {
+     "title": "Doenmeh — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/doenmeh"
+    }
+   }
+  },
+  {
+   "id": "donmeh",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": "sabbateans",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "مەئامینیم (دۆنمە)",
+    "orig": "מאמינים / Dönme",
+    "en": "Dönmeh",
+    "aka": [
+     "باوەڕداران",
+     "سەلانیکلی",
+     "Doenmeh",
+     "Dönme"
+    ]
+   },
+   "begin": {
+    "t": "دوای موسڵمانبوونی شەبەتای زێڤی لە ساڵی ١٦٦٦، گرووپێک لە شوێنکەوتووانی وەک ئەو موسڵمان بوون. تا مردنی لە ١٦٧٦ نزیکەی دوو سەد خێزان بوون.",
+    "e": [
+     [
+      "edn",
+      "After Shabbetai ?evi converted to Islam in September 1666"
+     ],
+     [
+      "edn",
+      "death in 1676 the sect"
+     ],
+     [
+      "edn",
+      "numbered some 200 families"
+     ]
+    ]
+   },
+   "place": {
+    "t": "تا ساڵی ١٩٢٤ ناوەندیان سەلانیک بوو. دوای ئاڵوگۆڕی دانیشتووانی یۆنان و تورکیا زۆربەیان چوونە ئەستەمبووڵ.",
+    "e": [
+     [
+      "edn",
+      "center of activities moved to *Salonika and remained there until 1924"
+     ],
+     [
+      "edn",
+      "the Doenmeh were compelled to leave Salonika. Most of them settled in Istanbul"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "خەمڵاندنێکی ساڵی ٢٠١٦ دەڵێت نزیکەی ٢٠٠٠ دۆنمە لە تورکیا ماون کە لەناو خەڵکی تردا نەتواونەتەوە.",
+    "e": [
+     [
+      "wdn",
+      "As of 2016, there were an estimated 2,000 non-assimilated Dönmeh in Turkey"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بوون بە سێ لق: ئیزمیرلی (کاپانجی)، یەعقووبی و قەرەقاش (کۆنیۆسۆ).",
+    "e": [
+     [
+      "edn",
+      "the Izmirlis, who were called Cavalleros in Ladino or Kapanjilar in Turkish"
+     ],
+     [
+      "edn",
+      "there were distinct differences among the three sub-sects"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەی «دۆنمە» تورکییە و بە واتای «گەڕاوە لە ئایین» بەکار دێت و سووکایەتیی تێدایە. خۆیان ناوی «باوەڕداران» بەکار دەهێنن.",
+     "e": [
+      [
+       "wdn",
+       "the term Dönme itself remains one of opprobrium"
+      ],
+      [
+       "jdn",
+       "The members call themselves \"Ma'aminim\" (Believers)"
+      ]
+     ]
+    },
+    {
+     "t": "بەئاشکرا موسڵمان بوون: دەچوونە مزگەوت، بەڕۆژوو دەبوون و جار جار یەکێکیان دەنارد بۆ حەج.",
+     "e": [
+      [
+       "jdn",
+       "They are assiduous in visiting the mosque and in fasting during Ramadhan"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەنهێنی باوەڕیان وابوو شەبەتای زێڤی مەسیحە و هەندێک نەریتی جوولەکەیان دەپاراست.",
+     "e": [
+      [
+       "jdn",
+       "but in secret observes certain Jewish rites"
+      ]
+     ]
+    },
+    {
+     "t": "«هەژدە فەرمان»یان هەبوو کە دەدرانە پاڵ شەبەتای زێڤی. یەکێکیان هاوسەرگیری لەگەڵ موسڵمانی تری قەدەغە دەکرد.",
+     "e": [
+      [
+       "edn",
+       "based as early as the 1670s or 1680s on \"the 18 precepts\""
+      ],
+      [
+       "edn",
+       "Intermarriage with true Muslims is strictly and emphatically forbidden"
+      ]
+     ]
+    },
+    {
+     "t": "پیرۆزترین جەژنیان نۆی ئاب بوو، کە ڕۆژی لەدایکبوونی شەبەتایە.",
+     "e": [
+      [
+       "jdn",
+       "the most sacred of which are the Ninth of Ab, the birthday of Shabbethai"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی زانیارییەکان لە دەرەوەی کۆمەڵگاکەوە هاتوون. ئەمڕۆ زۆربەیان وازیان لە نەریتەکانیان هێناوە.",
+    "e": [
+     [
+      "wdn",
+      "the great majority of the community's members abandoned their practices"
+     ]
+    ]
+   },
+   "sources": {
+    "edn": {
+     "title": "Doenmeh — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/doenmeh"
+    },
+    "wdn": {
+     "title": "Dönmeh — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dönmeh"
+    },
+    "jdn": {
+     "title": "Dönmeh — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/5278-donmeh"
+    }
+   }
+  },
+  {
+   "id": "donmeh-izmirli",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": "donmeh",
+   "type": "لقی دۆنمە",
+   "status": "unknown",
+   "names": {
+    "ku": "ئیزمیرلی (کاپانجی)",
+    "orig": "İzmirli / Kapancı",
+    "en": "Izmirlis (Kapancı)",
+    "aka": [
+     "کاڤالیێرۆ",
+     "Kapanjilar",
+     "Cavalleros"
+    ]
+   },
+   "begin": {
+    "t": "ئەندامانی کۆمەڵگای یەکەم بوون: ئەوانەی پابەندی ڕێگای شەبەتای خۆی مانەوە کاتێک یەعقووبییەکان جیا بوونەوە.",
+    "e": [
+     [
+      "edn",
+      "consisted of members of the original community"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرەتای سەدەی بیستەمدا ٢٥٠٠ کەس دادەنران.",
+    "e": [
+     [
+      "jdn",
+      "the Ismirlis, or direct followers of Shabbethai Ẓebi of Smyrna, numbering 2,500"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چینی سەرووی کۆمەڵگاکە بوون: بازرگانە گەورەکان و زۆربەی خوێندەواران.",
+     "e": [
+      [
+       "edn",
+       "The aristocrats of Doenmeh society were the Izmirlis"
+      ]
+     ]
+    },
+    {
+     "t": "یەکەم لق بوون کە لە کۆتاییی سەدەی نۆزدەیەمەوە لەناو تورکەکاندا دەتوانەوە.",
+     "e": [
+      [
+       "edn",
+       "a marked tendency toward assimilation with the Turks"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شوێنکەوتووی ڕاستەوخۆی شەبەتای زێڤی بوون و جێنشینەکانی دواتری (یەعقووب کێریدۆ و بەرووخیا) وەک مەسیح وەرنەدەگرت.",
+     "e": [
+      [
+       "jdn",
+       "or direct followers of Shabbethai Ẓebi of Smyrna"
+      ],
+      [
+       "wdn",
+       "was the original sect, from which two others eventually split"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "edn": {
+     "title": "Doenmeh — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/doenmeh"
+    },
+    "jdn": {
+     "title": "Dönmeh — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/5278-donmeh"
+    },
+    "wdn": {
+     "title": "Dönmeh — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dönmeh"
+    }
+   }
+  },
+  {
+   "id": "donmeh-yakubi",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": "donmeh",
+   "type": "لقی دۆنمە",
+   "status": "unknown",
+   "names": {
+    "ku": "یەعقووبی",
+    "orig": "Yakubi",
+    "en": "Yakubis (Jakoblar)",
+    "aka": [
+     "یەعقووبییەکان",
+     "Ya'akoviyyim",
+     "Jacobites"
+    ]
+   },
+   "begin": {
+    "t": "لە دەوروبەری ساڵانی ١٦٨٣ ـ ١٦٨٦، دوای موسڵمانبوونی سێ سەد خێزان لە سەلانیک، پەیدا بوون.",
+    "e": [
+     [
+      "edn",
+      "two to three hundred families, under the leadership of two rabbis"
+     ],
+     [
+      "edn",
+      "One dates it in the year 1683, and the other at the end of 1686"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەعقووب کێریدۆ، ژنبرای شەبەتای زێڤی، کە بە گەڕانەوەی ڕۆحی ئەو دادەنرا.",
+    "e": [
+     [
+      "edn",
+      "as the reincarnation of the soul of Shabbetai ?evi"
+     ],
+     [
+      "jdn",
+      "followers of Jacob Querido, brother-in-law of Shabbethai"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرەتای سەدەی بیستەمدا ٤٠٠٠ کەس دادەنران.",
+    "e": [
+     [
+      "jdn",
+      "brother-in-law of Shabbethai, who number 4,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەعقووب لەگەڵ چەند کەسێکی خۆیدا چوو بۆ حەج و لە گەڕانەوەدا مرد.",
+     "e": [
+      [
+       "edn",
+       "making the pilgrimage to Mecca with several of his followers"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان فەرمانبەری تورک لە چینی خواروو و ناوەڕاست بوون.",
+     "e": [
+      [
+       "edn",
+       "included a large number of lower- or middle-class Turkish officials"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو ڕۆحی شەبەتای زێڤی گواستراوەتەوە بۆ یەعقووب.",
+     "e": [
+      [
+       "wdn",
+       "Querido claimed to be Tzevi's reincarnation and proclaimed himself as a Messiah in his own right"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "edn": {
+     "title": "Doenmeh — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/doenmeh"
+    },
+    "jdn": {
+     "title": "Dönmeh — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/5278-donmeh"
+    },
+    "wdn": {
+     "title": "Dönmeh — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dönmeh"
+    }
+   }
+  },
+  {
+   "id": "donmeh-karakash",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": "donmeh",
+   "type": "لقی دۆنمە",
+   "status": "unknown",
+   "names": {
+    "ku": "قەرەقاش (کۆنیۆسۆ)",
+    "orig": "Karakaş",
+    "en": "Karakaş (Konyosos)",
+    "aka": [
+     "قەرەقاشلار",
+     "Karakashi",
+     "Konioso"
+    ]
+   },
+   "begin": {
+    "t": "دەوروبەری ساڵی ١٧٠٠ لە ئیزمیرلییەکان جیا بوونەوە.",
+    "e": [
+     [
+      "edn",
+      "when around 1700 a new young leader, Baruchiah Russo, appeared among them"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بەرووخیا ڕووسۆ (عوسمان بابا)، کە لە ساڵی ١٧١٦ شوێنکەوتووانی بە بەرجەستەبوونی خوایان دانا.",
+    "e": [
+     [
+      "edn",
+      "In 1716 his disciples proclaimed him as the Divine Incarnation"
+     ],
+     [
+      "edn",
+      "After his conversion he was called \"Osman Baba.\""
+     ]
+    ]
+   },
+   "end": {
+    "t": "چارەنووسی ئەمڕۆیان ڕوون نییە. تا ساڵی ١٩٦٠ زۆر خێزان هێشتا لە ڕێکخستنەکەدا بوون.",
+    "e": [
+     [
+      "edn",
+      "as late as 1960 many families still belonged to this organization"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرەتای سەدەی بیستەمدا ٣٥٠٠ کەس دادەنران.",
+    "e": [
+     [
+      "jdn",
+      "The lastnamed sect numbers 3,500"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نێردەیان نارد بۆ پۆڵەندا و ئەڵمانیا و نەمسا. فرانکییەکان دواتر لەم لقەوە هاتن.",
+     "e": [
+      [
+       "edn",
+       "Branches of this sect, from which the Frankists later emerged"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان کرێکار و پیشەوەر بوون، وەک حەمباڵ و پێڵاوچی.",
+     "e": [
+      [
+       "edn",
+       "mainly of the proletariat and artisan classes"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەرووخیایان بە جێنشینی شەبەتای زێڤی دەزانی. ڕەوتێکی توندڕەویان هەبوو کە زۆر لە قەدەغەکانی تەوراتی هەڵوەشاندەوە.",
+     "e": [
+      [
+       "wdn",
+       "which claimed to be Tzevi's successor"
+      ],
+      [
+       "wsb",
+       "which sought to abolish many biblical prohibitions"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "edn": {
+     "title": "Doenmeh — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/doenmeh"
+    },
+    "jdn": {
+     "title": "Dönmeh — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/5278-donmeh"
+    },
+    "wdn": {
+     "title": "Dönmeh — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dönmeh"
+    },
+    "wsb": {
+     "title": "Sabbateans — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sabbateans"
+    }
+   }
+  },
+  {
+   "id": "frankists",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": "donmeh-karakash",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "فرانکییەکان",
+    "orig": "פרנקיסטים",
+    "en": "Frankists",
+    "aka": [
+     "دژە تەلموودەکان",
+     "زۆهارییەکان",
+     "Contra-Talmudists"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی هەژدەیەمدا لە پۆدۆلیا (ئۆکرانیای ئەمڕۆ، ئەوسا پۆڵەندا) لەناو سەبەتەییەکاندا دروست بوو.",
+    "e": [
+     [
+      "jfr",
+      "came into being among the Jews of Poland about the middle of the eighteenth century"
+     ],
+     [
+      "efr",
+      "the last stage in the development of the Shabbatean movement"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەعقووب فرانک (١٧٢٦ ـ ١٧٩١).",
+    "e": [
+     [
+      "efr",
+      "Jacob Frank (1726–1791) was the founder of a Jewish sect named after him"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای مردنی ئێڤای کچی لاواز بوون و پاش کۆبوونەوەیەک لە کارلسباد لە ساڵی ١٨٢٣ بڵاو بوونەوە.",
+    "e": [
+     [
+      "efr",
+      "On Eva Frank's death the organization weakened"
+     ],
+     [
+      "efr",
+      "although in 1823 Elias Kaplinski"
+     ],
+     [
+      "efr",
+      "which took place in Carlsbad. After this the sect broke up"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە لووتکەیدا لەوانەیە گەیشتبێتە ٥٠ هەزار شوێنکەوتوو. لە شاری لڤۆڤ تا کۆتاییی ١٧٦٠ زیاتر لە پێنج سەد کەسیان بە فەرمی بوونە کاسۆلیک.",
+    "e": [
+     [
+      "wfr",
+      "At its height, Frankism claimed perhaps 50,000 followers"
+     ],
+     [
+      "efr",
+      "In Lvov alone more than 500 Frankists (including women and children) had been baptized by the end of 1760"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕابییەکان لە کۆمەڵگای جوولەکە دەریان کردن. ئەوانیش پەنایان بۆ کڵێسای کاسۆلیک برد و لە لڤۆڤ گفتوگۆیەکی گشتییان لەگەڵ ڕابییەکان کرد (١٧٥٩).",
+    "e": [
+     [
+      "efr",
+      "they sought the protection of the Church from their persecutors"
+     ],
+     [
+      "efr",
+      "July 16, 1759, to be held in Lvov Cathedral"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "فرانک خۆی لە ساڵی ١٧٥٩ بوو بە کاسۆلیک، بەڵام شوێنکەوتووانی بە زۆری تەنیا لەناو خۆیاندا هاوسەرگیرییان دەکرد.",
+     "e": [
+      [
+       "efr",
+       "He himself was the first to be baptized on Sept. 17, 1759"
+      ],
+      [
+       "efr",
+       "most of them married only among themselves"
+      ]
+     ]
+    },
+    {
+     "t": "سەرەتای ساڵی ١٧٥٦ لە شاری لانسکرۆن لە کاتی ڕێوڕەسمێکی نهێنیدا دۆزرانەوە. نەیارەکانیان تۆمەتی بێڕەوشتییان دایە پاڵیان و لەسەر داوای ڕابییەکان لێکۆڵینەوە دەستی پێ کرد.",
+     "e": [
+      [
+       "efr",
+       "he was discovered conducting a Shabbatean ritual with his followers in a locked house"
+      ],
+      [
+       "efr",
+       "The opponents of the Shabbateans claimed"
+      ],
+      [
+       "efr",
+       "At the request of the rabbis an enquiry was instituted"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "فرانک بە گەڕانەوەی ڕۆحی شەبەتای زێڤی و بەرووخیا دادەنرا.",
+     "e": [
+      [
+       "efr",
+       "a new transmigration or a reincarnation of the divine soul which had previously resided in"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموودیان ڕەت دەکردەوە و دەیانگوت خوا یەکە و سێ «ڕووخسار»ی یەکسانی هەیە.",
+     "e": [
+      [
+       "efr",
+       "belief in the trinity of the three equal \"faces\" within the one God"
+      ]
+     ]
+    },
+    {
+     "t": "فرانک دەیگوت هەموو یاساکان دەکەون و شکاندنی سنوورەکان پێویستە.",
+     "e": [
+      [
+       "wfr",
+       "all laws and teachings will fall"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«کتێبی وشەکانی گەورە» وتەکانی فرانکی تێدایە و بە پۆڵەندی نووسراوە.",
+     "e": [
+      [
+       "wfr",
+       "It is written in Polish in an elementary, almost folk style"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "jfr": {
+     "title": "Frank, Jacob, and the Frankists — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/6279-frank-jacob-and-the-frankists"
+    },
+    "efr": {
+     "title": "Frank, Jacob, and the Frankists — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/frank-jacob-and-frankists"
+    },
+    "wfr": {
+     "title": "Frankism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Frankism"
+    }
+   }
+  },
+  {
+   "id": "shukr-kuhayl-movement",
+   "religion": "judaism",
+   "group": "judaism-messianic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "بزووتنەوەی شوکر کوحەیل",
+    "orig": "שכר כחיל",
+    "en": "Movement of Shukr Kuhayl",
+    "aka": [
+     "شكر بن سالم كحيل",
+     "Judah ben Shalom"
+    ]
+   },
+   "begin": {
+    "t": "لە یەمەن لە ناوەڕاستی سەدەی نۆزدەیەمدا بوو: یەکەمیان لە ١٨٥٩ ـ ١٨٦٣ و دووەمیان لە ١٨٦٨ ـ ١٨٧٠ چالاک بوون.",
+    "e": [
+     [
+      "ekh",
+      "The first was active between 1859 and 1863 and the other between 1868 and 1870"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شوکری کوڕی سالم کوحەیل، پیاوێکی زاهید کە لە سەنعا مەشکە و پێڵاوی چاک دەکردەوە. دوای کوژرانی، یەهوودای کوڕی شالۆم گوتی ئەو هەمان شوکرە و گەڕاوەتەوە.",
+    "e": [
+     [
+      "ekh",
+      "made his humble living by repairing leather buckets and shoes"
+     ],
+     [
+      "wkh",
+      "claiming to be the self-same recently deceased Shukr Kuhayl"
+     ]
+    ]
+   },
+   "end": {
+    "t": "یەکەمیان بە فەرمانی ئیمام کوژرا. دووەمیان گیرا و دواتر لە ساڵی ١٨٧٨ لە سەنعا مرد.",
+    "e": [
+     [
+      "ekh",
+      "he was later killed by the messengers of the Imam"
+     ],
+     [
+      "ekh",
+      "he returned to San'a where he died in solitude in 1878"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەعقووب سافیری گەڕیدە نووسیویەتی نزیکەی هەموو جوولەکەی یەمەن باوەڕیان بە یەکەمیان هەبوو. هەندێک موسڵمانیش شوێنی کەوتن.",
+     "e": [
+      [
+       "wkh",
+       "almost all the Jews of Yemen at that time believed the messianic claims"
+      ],
+      [
+       "ekh",
+       "Since he had some Muslim adherents"
+      ]
+     ]
+    },
+    {
+     "t": "سەرانی کۆمەڵگای جوولەکەی سەنعا بانگەشەی هەردووکیانیان ڕەت کردەوە.",
+     "e": [
+      [
+       "ekh",
+       "rejected the false claims of Shukr Kuhayl the first and the second"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شوکر خەڵکی بۆ تەوبە بانگ دەکرد، چونکە لای وابوو ڕزگاری نزیکە.",
+     "e": [
+      [
+       "ekh",
+       "heralding the forthcoming of salvation and redemption and urging the Jews to repent"
+      ]
+     ]
+    },
+    {
+     "t": "سەرەتا دەیگوت نێردراوی مەسیحە، دواتر گوتی خۆی مەسیحە.",
+     "e": [
+      [
+       "wkh",
+       "he was no longer the messenger of the Messiah, but rather the Messiah himself"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکان دووەمیان بە فێڵباز و پارەپەرست وەسف دەکەن. ئەم وەسفە لە نەیارەکانییەوە هاتووە.",
+    "e": [
+     [
+      "ekh",
+      "the second Shukr Ku?ayl was a con man who presented himself as a transfiguration of the former"
+     ]
+    ]
+   },
+   "sources": {
+    "ekh": {
+     "title": "Kuhayl, Shukr ben Sālim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kuhayl-shukr-ben-salim"
+    },
+    "wkh": {
+     "title": "Shukr Kuhayl I — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shukr_Kuhayl_I"
+    }
+   }
+  }
+ ]
+}

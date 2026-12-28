@@ -1,0 +1,2965 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "shia",
+   "religion": "islam",
+   "group": "islam-shia",
+   "parent": null,
+   "type": "لقی سەرەکیی ئیسلام",
+   "status": "living",
+   "names": {
+    "ku": "شیعە",
+    "orig": "الشيعة",
+    "en": "Shia Islam",
+    "aka": [
+     "Shi‘a",
+     "Shiism",
+     "شیعەی عەلی"
+    ]
+   },
+   "begin": {
+    "t": "ڕیشەکەی بۆ پرسی جێنشینیی پێغەمبەر ﷺ دەگەڕێتەوە: دوای کۆچی دواییی لە ساڵی ٦٣٢دا کێ سەرکردایەتیی موسڵمانان بکات؟ لە یەکەم شەڕی ناوخۆیی موسڵماناندا (٦٥٦ ـ ٦٦١) وەک بزووتنەوەیەکی دیار دەرکەوتن.",
+    "e": [
+     [
+      "e-shi",
+      "over the question of who would succeed the prophet Muhammad"
+     ],
+     [
+      "e-shi",
+      "FOUNDED: 632 c.e."
+     ],
+     [
+      "e-early",
+      "identifiable movement in Islamic history during the First Civil War (fitna), which tore the Muslim community apart between 656 and 661"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ناوەندی Pew لە ساڵی ٢٠٠٩دا، ١٠ بۆ ١٣ لە سەدی موسڵمانان شیعەن: لەنێوان ١٥٤ و ٢٠٠ ملیۆن کەس. زۆربەیان لە ئێران، پاکستان، هیندستان و عێراق دەژین.",
+    "e": [
+     [
+      "pew",
+      "10-13% are Shia Muslims and 87-90% are Sunni Muslims"
+     ],
+     [
+      "pew",
+      "there are between 154 million and 200 million Shia Muslims in the world today"
+     ],
+     [
+      "pew",
+      "live in just four countries: Iran, Pakistan, India and Iraq"
+     ],
+     [
+      "pew",
+      "October 7, 2009"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سوننە ئەو کەسەیان قبووڵ کرد کە سەرەتا بە جێنشین هەڵبژێردرا. شیعە دەڵێن سەرکردایەتی مافی ماڵباتی پێغەمبەرە ﷺ.",
+    "e": [
+     [
+      "e-early",
+      "united by a belief that the leader (caliph or imam) of the Muslim community (umma) should be a member of the Prophet's family"
+     ],
+     [
+      "e-alawi",
+      "The majority of Muslims, called Sunnīs, accepted the early settlement on the succession"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە «شیعەی عەلی»یەوە هاتووە، واتە لایەنگرانی عەلی.",
+     "e": [
+      [
+       "ash",
+       "وإنما قيل لهم الشيعة لأنهم شيعوا علياً"
+      ],
+      [
+       "naw",
+       "المسمون بشيعة علي عليه السلام في زمان النبي وبعده"
+      ]
+     ]
+    },
+    {
+     "t": "کوژرانی حوسێنی کوڕی عەلی لە کەربەلا لایان ڕووداوێکی بنەڕەتییە. لە مانگی موحەڕەمدا شیوەنی بۆ دەگێڕن.",
+     "e": [
+      [
+       "e-shi",
+       "martyrdom of Husayn are commemorated every year during the month of Muharram"
+      ],
+      [
+       "e-imami",
+       "This affection is expressed annually in the action of matam (displays of grief for the Karbala martyrs)"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی شیعە بە پێنج بەشی سەرەکی دادەنێت: کەیسانییە، زەیدییە، ئیمامییە، غولات (واتە «زیادەڕۆکان») و ئیسماعیلییە.",
+     "e": [
+      [
+       "sh174",
+       "وهم خمس فرق: كيسانية، وزيدية، وإمامية، وغلاة، وإسماعيلية"
+      ]
+     ]
+    },
+    {
+     "t": "لقە زیندووە گەورەکانی ئەمڕۆ شیعەی دوازدە ئیمامی، ئیسماعیلی و زەیدین. نزیکەی ٨٠ لە سەدیان دوازدە ئیمامین.",
+     "e": [
+      [
+       "e-shi",
+       "representing about 80 percent of all Shiites, are the Twelvers"
+      ],
+      [
+       "e-shi",
+       "about 20 percent, are members of the Sevener (Ismailiyah) or Fiver (Zaydiyah) subgroups"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە پێغەمبەر ﷺ لە غەدیر خوم عەلیی بە جێنشینی خۆی دیاری کرد. زانایانی سوننە ئەم وتارە بە پەسندانی گشتیی عەلی لێک دەدەنەوە، نەک بە دیاریکردنی جێنشین.",
+     "e": [
+      [
+       "e-early",
+       "Tradition holds that the Prophet designated his cousin as heir in a speech made at Ghadir Khumm"
+      ],
+      [
+       "w-shia",
+       "while Sunni scholars tend to interpret it as a general affirmation of ʿAlī's merit"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان باوەڕیان وایە هەر ئیمامێک بە ئیلهامی خوا جێنشینەکەی خۆی دیاری دەکات.",
+     "e": [
+      [
+       "e-shi",
+       "Through divine inspiration each imam designates his successor during his lifetime"
+      ]
+     ]
+    },
+    {
+     "t": "لقە جیاوازەکان لەسەر ئەوە ناکۆکن کە ئیمامەت دوای هەر ئیمامێک بۆ کێ دەگوازرێتەوە. شەهرستانی دەڵێت لە هەر گواستنەوەیەکدا مەزهەبێکی نوێ پەیدا بووە.",
+     "e": [
+      [
+       "sh174",
+       "وعند كل تعدية وتوقف: مقالة، ومذهب، وخبط"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-shi": {
+     "title": "Islam: Shiism — Worldmark Encyclopedia of Religious Practices (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/islam-shiism"
+    },
+    "e-early": {
+     "title": "Shi‘a: Early — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-early"
+    },
+    "pew": {
+     "title": "Mapping the Global Muslim Population (2009) — Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population/"
+    },
+    "e-alawi": {
+     "title": "ʿAlawīyūn — Encyclopedia of Religion (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/alawiyun"
+    },
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "e-imami": {
+     "title": "Shi‘a: Imami (Twelver) — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-imami-twelver"
+    },
+    "sh174": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص147 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/174"
+    },
+    "w-shia": {
+     "title": "Shia Islam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shia_Islam"
+    }
+   }
+  },
+  {
+   "id": "twelver",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "shia",
+   "type": "گەورەترین لقی شیعە",
+   "status": "living",
+   "names": {
+    "ku": "شیعەی دوازدە ئیمامی",
+    "orig": "الشيعة الاثنا عشرية",
+    "en": "Twelver Shia (Imamiyya)",
+    "aka": [
+     "ئیمامی",
+     "الإمامية",
+     "Ithna ‘Ashariyya",
+     "جەعفەری"
+    ]
+   },
+   "begin": {
+    "t": "لەو شیعانەوە هاتوون کە «قەتعییە»یان پێ دەگوترا، چونکە دڵنیا بوون ئیمام مووسای کازم مردووە و چاوەڕێی گەڕانەوەی نەدەبوون. دوای مردنی ئیمامی یازدەیەم لە ساڵی ٨٧٤ی زایینیدا باوەڕەکە بە دوازدە ئیمام جێگیر بوو.",
+    "e": [
+     [
+      "sh199",
+      "إن الذين قطعوا بموت موسى"
+     ],
+     [
+      "sh199",
+      "وهو الثاني عشر. هذا هو طريق الاثنا عشرية في زماننا"
+     ],
+     [
+      "e-imami",
+      "the eleventh imam (d. 874)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خۆیان عەلی بە یەکەم ئیمام دەزانن. جەعفەری سادق، ئیمامی شەشەم، بناغەی فیقهەکەیانی دانا.",
+    "e": [
+     [
+      "w-12",
+      "Ali was the first Imam of this line, and in the Twelvers' view, the rightful successor to Muhammad"
+     ],
+     [
+      "e-shi",
+      "Jafar al-Sadiq (702–65), the sixth imam and founder of the Shiite school of law and theology"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەی دانیشتووانی ئێران و عێراق و ئازەربایجان لەمانن. لە بەحرەین، لوبنان، هیندستان، پاکستان، ئەفغانستان و کەنداویش هەن.",
+    "e": [
+     [
+      "w-12",
+      "most of the inhabitants of Iran, Iraq, and Azerbaijan, about half of the Muslim population of Bahrain and Lebanon"
+     ],
+     [
+      "w-12",
+      "sizeable minorities in India, Pakistan, Afghanistan, Saudi Arabia, Kuwait, Oman, the United Arab Emirates, and Qatar"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٧٠ بۆ ٢٢٠ ملیۆن کەس، واتە نزیکەی ٨٠ لە سەدی شیعە.",
+    "e": [
+     [
+      "w-12",
+      "Globally, there are about 170–220 million Twelvers"
+     ],
+     [
+      "e-shi",
+      "representing about 80 percent of all Shiites, are the Twelvers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە باوەڕ بە دوازدە ئیمام لە نەوەی پێغەمبەرەوە ﷺ هاتووە.",
+     "e": [
+      [
+       "w-12",
+       "The term Twelver is based on the belief that twelve male descendants from the family of Muhammad"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٥٠١دا شا ئیسماعیلی سەفەوی کردی بە ئایینی فەرمیی دەوڵەت لە ئێران.",
+     "e": [
+      [
+       "e-imami",
+       "Safavid dynasty in Iran beginning in 1501 under Shah Isma?il. This monarch established Imami Shi?ism as Iran's state religion"
+      ]
+     ]
+    },
+    {
+     "t": "ئێران تاکە وڵاتە کە ئەم لقە تێیدا ئایینی فەرمیی دەوڵەتە.",
+     "e": [
+      [
+       "w-12",
+       "Iran is the only country where Twelver Shi'ism is the state religion"
+      ]
+     ]
+    },
+    {
+     "t": "زانا گەورەکانیان «مەرجەع»یان پێ دەگوترێت. خەڵک لە فەتوادا پەیڕەوی لە یەکێکیان دەکەن.",
+     "e": [
+      [
+       "e-shi",
+       "The opinions and verdicts of a marja are binding upon his followers"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ئیمامەکان لە گوناه و هەڵە پارێزراون (عیسمەت).",
+     "e": [
+      [
+       "w-12",
+       "must be free from error and sin, a doctrine known as Ismah"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە ئیمامی دوازدەیەم، محەمەدی کوڕی حەسەن، زیندووە و شاراوەیە (غەیبە). لە کۆتاییی زەماندا وەک مەهدی دەگەڕێتەوە.",
+     "e": [
+      [
+       "e-imami",
+       "To protect the twelfth imam from his persecutors, God concealed the young man from the world at large"
+      ],
+      [
+       "ash",
+       "وهو الغائب المنتظر عندهم الذي يدعون أنه يظهر فيملأ الأرض عدلاً"
+      ]
+     ]
+    },
+    {
+     "t": "غەیبەکە دوو قۆناغە: بچووک لە ٨٧٤ەوە بۆ ٩٤١، کە نوێنەرەکانی پەیوەندییان پێوە هەبوو. گەورە لە ٩٤١ەوە تا ئەمڕۆ.",
+     "e": [
+      [
+       "e-imami",
+       "The period from 874 to 941 is known as the Lesser Occultation"
+      ],
+      [
+       "e-imami",
+       "The period from 941 to the present day is known as the Greater Occultation"
+      ]
+     ]
+    },
+    {
+     "t": "یاساییبوونی هاوسەرگیریی کاتی (موتعە) لە خاڵە جیاوازەکانیانە لەگەڵ سوننە و زەیدی و ئیسماعیلیدا.",
+     "e": [
+      [
+       "w-jaf",
+       "Zaidi Shias, Ismaili Shias, and Sunni Muslims do not practice nikah mut'ah"
+      ]
+     ]
+    },
+    {
+     "t": "سەردانی مەزارگەی ئیمامەکان لە نەجەف و کەربەلا و قوم و مەشهەد بەشێکی گرنگی ژیانی ئایینییانە.",
+     "e": [
+      [
+       "w-12",
+       "The most popular destinations for Shi'a pilgrims include Najaf and Karbala in Iraq, Qom and Mashhad in Iran"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "جگە لە قورئان، چوار کتێبی فەرموودەیان هەیە کە بە بناغە دادەنرێن، وەک «ئەلکافی»ی کولەینی.",
+     "e": [
+      [
+       "e-akh",
+       "\"canonical four books\" of Twelver Shi?ite hadith"
+      ],
+      [
+       "w-12",
+       "Kitab al-Kafi"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "sh199": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص169 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/199"
+    },
+    "e-imami": {
+     "title": "Shi‘a: Imami (Twelver) — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-imami-twelver"
+    },
+    "w-12": {
+     "title": "Twelver Shi‘ism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Twelver_Shi%27ism"
+    },
+    "e-shi": {
+     "title": "Islam: Shiism — Worldmark Encyclopedia of Religious Practices (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/islam-shiism"
+    },
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "w-jaf": {
+     "title": "Ja‘fari school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ja%27fari_school"
+    },
+    "e-akh": {
+     "title": "Akhbariyya — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/akhbariyya"
+    }
+   }
+  },
+  {
+   "id": "jafari",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "مەزهەبی جەعفەری",
+    "orig": "المذهب الجعفري",
+    "en": "Ja‘fari school of law",
+    "aka": [
+     "فیقهی جەعفەری",
+     "Imami law"
+    ]
+   },
+   "begin": {
+    "t": "ناوەکە بۆ ئیمامی شەشەم، جەعفەری سادق (٧٠٢ ـ ٧٦٥ی زایینی)، دەگەڕێتەوە.",
+    "e": [
+     [
+      "w-jaf",
+      "named after the sixth Imam, Ja'far al-Sadiq"
+     ],
+     [
+      "e-shi",
+      "Jafar al-Sadiq (702–65)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جەعفەری سادق.",
+    "e": [
+     [
+      "e-shi",
+      "the sixth imam and founder of the Shiite school of law and theology"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئێران لە دەستووردا هاتووە. لە لوبنانیش لە ٢٧ـی ١ـی ١٩٢٦دا بە فەرمی ناسێنرا.",
+    "e": [
+     [
+      "w-jaf",
+      "In Iran, Jaʽfari jurisprudence is enshrined in the constitution"
+     ],
+     [
+      "w-jaf",
+      "On January 27, 1926, during the French Mandate, the state issued a formal decree"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "فیقهی شیعەی دوازدە ئیمامییە. دوو ڕێبازی هەیە: ئوسوولی و ئەخباری.",
+     "e": [
+      [
+       "w-jaf",
+       "This school of thought utilizes ijtihad by adopting reasoned argumentation"
+      ],
+      [
+       "w-jaf",
+       "This school of thought takes a restrictive approach to ijtihad"
+      ]
+     ]
+    },
+    {
+     "t": "زانکۆی ئەزهەر لە ساڵی ١٩٥٩ەوە لەگەڵ چوار مەزهەبە سوننییەکەدا بە «مەزهەبی پێنجەم» دەیناسێت.",
+     "e": [
+      [
+       "w-jaf",
+       "Since 1959, Jaʿfari jurisprudence has been afforded the status of \"fifth school\""
+      ]
+     ]
+    },
+    {
+     "t": "پەیامی عەممان لە ساڵی ٢٠٠٤دا بە یەکێک لە هەشت مەزهەبە دانپێدانراوەکەی ئیسلامی دانا.",
+     "e": [
+      [
+       "w-jaf",
+       "one of the eight recognized madhhabs listed in the Amman Message of 2004"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە میرات، باجی ئایینی و هاوسەرگیریی کاتیدا لە مەزهەبە سوننییەکان جیایە.",
+     "e": [
+      [
+       "w-jaf",
+       "as well as on matters of inheritance, religious taxes, commerce, personal status, and the allowing of temporary marriage"
+      ]
+     ]
+    },
+    {
+     "t": "پشت بە ئیجتیهاد دەبەستێت.",
+     "e": [
+      [
+       "w-jaf",
+       "its reliance on ijtihad"
+      ]
+     ]
+    },
+    {
+     "t": "شاردنەوەی باوەڕ لە کاتی مەترسیدا تێیدا ڕێگەپێدراوە. ئەمەیان بە «تەقییە» ناو دەبەن.",
+     "e": [
+      [
+       "w-jaf",
+       "taqiyah (تقیة taqiyyah/taqīyah) is a form of religious veil, or a legal dispensation"
+      ],
+      [
+       "w-jaf",
+       "especially while they are in fear or at risk of significant persecution"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-jaf": {
+     "title": "Ja‘fari school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ja%27fari_school"
+    },
+    "e-shi": {
+     "title": "Islam: Shiism — Worldmark Encyclopedia of Religious Practices (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/islam-shiism"
+    }
+   }
+  },
+  {
+   "id": "usuli",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "jafari",
+   "type": "ڕێبازی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "ئوسوولی",
+    "orig": "الأصولية",
+    "en": "Usuliyya (Usulism)",
+    "aka": [
+     "Usuli"
+    ]
+   },
+   "begin": {
+    "t": "بناغەکەی لە سەدەی سێزدەیەمی زایینیدا لەگەڵ موحەققیقی حیللی (مردووی ١٢٧٧) دانرا. لە کۆتاییی سەدەی هەژدەیەمدا بەسەر ئەخبارییەکاندا زاڵ بوو.",
+    "e": [
+     [
+      "e-usu",
+      "The Usuli doctrinal movement truly began with al-Muhaqqiq al-Hilli (d. 1277), who was the first to open a chapter of ijtihad"
+     ],
+     [
+      "e-shi",
+      "In the late eighteenth century, with the dominance of the Usuli school of jurisprudence over the Akhbari school"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "موحەققیقی حیللی بە داڕێژەری بناغەکەی دادەنرێت. وەحید بەهبەهانی لە سەدەی هەژدەیەمدا زیندووی کردەوە.",
+    "e": [
+     [
+      "e-usu",
+      "al-Muhaqqiq al-Hilli (d. 1277), who was the first to open a chapter of ijtihad"
+     ],
+     [
+      "e-usu",
+      "Bihbihani succeeded in re-establishing Usulism in the shrine cities"
+     ],
+     [
+      "w-12",
+      "came in last half of the 18th century when Behbahani led Usulis to dominance"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئەمڕۆ زۆربەی شیعەی دوازدە ئیمامی ئوسوولین.",
+    "e": [
+     [
+      "w-usu",
+      "is the majority school of Twelver Shia Islam in opposition to the minority Akhbarism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پلەی «مەرجەعی تەقلید» لەگەڵ زاڵبوونی ئەم ڕێبازەدا دامەزرا.",
+     "e": [
+      [
+       "e-shi",
+       "a leadership position called the marja al-taqlid (source of emulation) was established"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چوار سەرچاوەی یاسا دادەنێن: قورئان، فەرموودە، ئیجماع و ئەقڵ.",
+     "e": [
+      [
+       "w-usu",
+       "there are four valid sources of law: the Quran, hadith, ijma' and 'aql"
+      ]
+     ]
+    },
+    {
+     "t": "موجتەهید بە ئیجتیهاد بڕیار دەدات و خەڵکی ئاسایی تەقلیدی دەکەن.",
+     "e": [
+      [
+       "e-usu",
+       "placed the doctrine of ijtihad and taqlid at the heart of the Shi?ite juristic structure"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-usu": {
+     "title": "Usuliyya — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/usuliyya"
+    },
+    "e-shi": {
+     "title": "Islam: Shiism — Worldmark Encyclopedia of Religious Practices (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/islam-shiism"
+    },
+    "w-12": {
+     "title": "Twelver Shi‘ism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Twelver_Shi%27ism"
+    },
+    "w-usu": {
+     "title": "Usulism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Usulism"
+    }
+   }
+  },
+  {
+   "id": "akhbari",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "jafari",
+   "type": "ڕێبازی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "ئەخباری",
+    "orig": "الأخبارية",
+    "en": "Akhbariyya (Akhbarism)",
+    "aka": [
+     "Akhbari"
+    ]
+   },
+   "begin": {
+    "t": "لەگەڵ نووسینەکانی محەمەد ئەمینی ئەستەرابادیدا (مردووی ١٦٢٦) دەرکەوت. شوێنکەوتووانی دەڵێن ڕێبازەکە هەر لە سەرەتاوە هەبووە.",
+    "e": [
+     [
+      "e-akh",
+      "with the work of Muhammad Amin al-Astarabadi (d. 1626)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەد ئەمینی ئەستەرابادی (مردووی ١٦٢٦). بەڵام خۆی تەنیا بە زیندووکەرەوەی ڕێبازێکی کۆن دادەنا.",
+    "e": [
+     [
+      "e-akh",
+      "with the work of Muhammad Amin al-Astarabadi (d. 1626)"
+     ],
+     [
+      "e-akh",
+      "Astarabadi viewed himself as its \"reviver\""
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ئێران و عێراق لە سەرەتای سەدەی نۆزدەیەمدا نەما. کۆمەڵی بچووک لە بەحرەین و باشووری ئێران ماون.",
+    "e": [
+     [
+      "e-akh",
+      "the Akhbariyya died out in Iran and Iraq in the early nineteenth century"
+     ],
+     [
+      "w-akh",
+      "The vast majority of Akhbaris today are to be found in Bahrain"
+     ],
+     [
+      "e-akh",
+      "particularly in the Persian Gulf area and southern Iran"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە شیعەی ڕەسەن دادەنێن و دەڵێن زانایانی دواتر لاسایی سوننەیان کردووەتەوە.",
+     "e": [
+      [
+       "e-akh",
+       "see their movement as the original Shi?ism, which was later corrupted by scholars who had imitated Sunni methods"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەگەڕێنەوە بۆ دەقی قورئان و فەرموودەی ئیمامەکان. بە گومانەوە لە ئیجتیهاد دەڕوانن.",
+     "e": [
+      [
+       "e-akh",
+       "Akhbariyya was a movement in Twelver Shi?ism that emphasized a return to the sources of the law"
+      ],
+      [
+       "w-jaf",
+       "This school of thought takes a restrictive approach to ijtihad"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو فەرموودەکانی چوار کتێبە بنەڕەتییەکە بە ڕاست دادەنێن.",
+     "e": [
+      [
+       "e-akh",
+       "they viewed the \"canonical four books\" of Twelver Shi?ite hadith as containing only \"sound\" (sahih) traditions"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-akh": {
+     "title": "Akhbariyya — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/akhbariyya"
+    },
+    "w-akh": {
+     "title": "Akhbarism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Akhbarism"
+    },
+    "w-jaf": {
+     "title": "Ja‘fari school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ja%27fari_school"
+    }
+   }
+  },
+  {
+   "id": "shaykhi",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "ڕێبازی کەلامی و عیرفانی",
+   "status": "living",
+   "names": {
+    "ku": "شەیخی",
+    "orig": "الشيخية",
+    "en": "Shaykhiyya (Shaykhism)",
+    "aka": [
+     "Shaykhism",
+     "الكشفية"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمی زایینیدا لە ئێران دەرکەوت.",
+    "e": [
+     [
+      "e-shk",
+      "Shaykhiyya was a nineteenth-century Iranian, mystical, sectarian movement within Shi?ism"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شێخ ئەحمەدی ئەحسائی (١٧٥٣ ـ ١٨٢٦).",
+    "e": [
+     [
+      "e-shk",
+      "Shaykh Ahmad (1753–1826)"
+     ],
+     [
+      "e-shk",
+      "that was inspired by Shaykh Ahmad al-Ahsa?i"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمڕۆ لە ئێران، عێراق، سعوودیە، کوەیت و پاکستان شوێنکەوتوویان هەیە.",
+    "e": [
+     [
+      "w-shk",
+      "there remained a following in Iran, Iraq, Saudi Arabia, Kuwait and Pakistan"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دواتر بوون بە دوو لقی سەرەکی: کرمانی و تەبرێزی.",
+    "e": [
+     [
+      "e-shk",
+      "Two branches of Shaykhiyya have survived in Tabriz and Kerman"
+     ],
+     [
+      "w-shk",
+      "came to be known as the Kermani and Tabrizi Schools"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بیرۆکەکانیان کاریگەرییان لەسەر دەرکەوتنی بابی و بەهائی هەبوو.",
+     "e": [
+      [
+       "e-shk",
+       "eventually inspiring Babi and Baha?ism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە «شیعەی تەواو» هەبوو: تاکە کەسێک کە بە شێوەیەکی عیرفانی ئاگای لە ئیمامی شاراوەیە.",
+     "e": [
+      [
+       "e-shk",
+       "envisaged a \"perfect Shi?a,\" the only person on Earth who could become aware (through mystical intuition) of the Hidden Imam"
+      ]
+     ]
+    },
+    {
+     "t": "لقی کرمان ئیجتیهاد ڕەت دەکاتەوە و نزیکە لە ئەخبارییەکان. لقی تەبرێز ئیجتیهاد و تەقلید قبووڵ دەکات.",
+     "e": [
+      [
+       "wf-shk",
+       "شیخیه کرمان در مسائل فقهی روش اخباریگری را برگزیدند و با اجتهاد مخالفت کردند"
+      ],
+      [
+       "wf-shk",
+       "به اجتهاد و تقلید معتقدند و رکن رابع را انکار می‌کنند"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-shk": {
+     "title": "Shaykhiyya — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shaykhiyya"
+    },
+    "w-shk": {
+     "title": "Shaykhism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shaykhism"
+    },
+    "wf-shk": {
+     "title": "شیخیه — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/شیخیه"
+    }
+   }
+  },
+  {
+   "id": "wilayat-al-faqih",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "usuli",
+   "type": "بیردۆزی فیقهی و سیاسی",
+   "status": "living",
+   "names": {
+    "ku": "ویلایەتی فەقیه",
+    "orig": "ولاية الفقيه",
+    "en": "Guardianship of the Jurist (Wilayat al-Faqih)",
+    "aka": [
+     "Velayat-e Faqih"
+    ]
+   },
+   "begin": {
+    "t": "مەلا ئەحمەدی نەراقی (١٧٧١ ـ ١٨٢٩) بیرۆکەکەی سەرلەنوێ داڕشتەوە. خومەینی لە ساڵی ١٩٧٠دا کردی بە بیردۆزی دەسەڵاتی دەوڵەت.",
+    "e": [
+     [
+      "w-wil",
+      "Molla Ahmad Naraqi (1771–1829 C.E.)"
+     ],
+     [
+      "e-usu",
+      "the reformulation of the doctrine of juristic mandate (velayat-e faqih)"
+     ],
+     [
+      "w-wil",
+      "In a series of lectures in 1970, Khomeini advanced the idea of guardianship in its \"absolute\" form"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ساڵی ١٩٧٩ەوە بنەمای دەستووری کۆماری ئیسلامیی ئێرانە.",
+    "e": [
+     [
+      "w-wil",
+      "adopted by referendum on 2 and 3 December 1979"
+     ],
+     [
+      "w-wil",
+      "now forms the basis of the Constitution of the Islamic Republic of Iran"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئێران «ڕابەر» ئەم دەسەڵاتەی هەیە. دوای خومەینی، عەلی خامنەیی و لە ساڵی ٢٠٢٦ەوە موجتەبا خامنەییی کوڕی.",
+     "e": [
+      [
+       "w-wil",
+       "Mojtaba Khamenei, was elected Supreme Leader in 2026 after his father's death"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لایەنگرانی دەڵێن هەتا گەڕانەوەی ئیمامی دوازدەیەم دەبێت فەقیهە دادپەروەرەکان کاروباری کۆمەڵگە بەڕێوە ببەن.",
+     "e": [
+      [
+       "w-wil",
+       "until the reappearance of the \"infallible Imam\""
+      ],
+      [
+       "w-wil",
+       "should be administered by righteous Shi'i jurists"
+      ]
+     ]
+    },
+    {
+     "t": "زانای تری شیعە لەگەڵیدا نین و دەسەڵاتەکە بە بوارێکی زۆر بچووکتر سنووردار دەکەن.",
+     "e": [
+      [
+       "w-wil",
+       "Other Shi'i Islamic scholars disagree, with some limiting guardianship to a much narrower scope"
+      ],
+      [
+       "e-usu",
+       "Ansari rejected the application of \"juristic mandate\" beyond religious matters"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-wil": {
+     "title": "Guardianship of the Islamic Jurist — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Guardianship_of_the_Islamic_Jurist"
+    },
+    "e-usu": {
+     "title": "Usuliyya — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/usuliyya"
+    }
+   }
+  },
+  {
+   "id": "hojjatiyeh",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "ڕێکخراوی ئایینی",
+   "status": "unknown",
+   "names": {
+    "ku": "ئەنجومەنی حوججەتییە",
+    "orig": "الحجتية",
+    "en": "Hojjatieh Society",
+    "aka": [
+     "Anjoman-e Hojjatieh"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٥٣دا لە تاران دامەزرا.",
+    "e": [
+     [
+      "w-hoj",
+      "The organization was founded in 1953 in Tehran"
+     ],
+     [
+      "wf-hoj",
+      "انجمنی ضد بهائیت را در تهران تشکیل داد"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شێخ مەحموودی حەلەبی.",
+    "e": [
+     [
+      "w-hoj",
+      "founded in 1953 in Tehran by a member of the Shiʿi clergy, Shaikh Mahmoud Halabi"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای هەڕەشەی خومەینی ڕێکخراوەکە لە ساڵی ١٣٦٢ی هەتاویدا (١٩٨٣) چالاکییەکانی ڕاگرت.",
+    "e": [
+     [
+      "wf-hoj",
+      "و در سال ۱۳۶۲ش تعطیل شد"
+     ],
+     [
+      "w-hoj",
+      "suspended the operation of the society and all its activities in 1983"
+     ],
+     [
+      "w-hoj",
+      "After Ruhollah Khomeini threatened the Hojjatieh Society and accused them of treason and reaction, the Society dissolved itself"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئامانجی سەرەکیی بەرەنگاربوونەوەی ئایینی بەهائی بوو. ئەندامێکی دەڵێت سەرکردەکەیان شوێنکەوتووانی لە چەوساندنەوەی بەهائییەکان ئاگادار دەکردەوە، بەڵام ویکیپیدیا دەڵێت کۆمەڵەکە لە ترساندن و چەوساندنەوەیاندا دەورێکی گەورەی هەبوو.",
+     "e": [
+      [
+       "w-hoj",
+       "in the 1950s to counter pioneers of the Baha'i Faith"
+      ],
+      [
+       "w-hoj",
+       "Hojjatieh Society played a significant role in intimidating, and persecuting Baha'is"
+      ],
+      [
+       "w-hoj",
+       "repeatedly warned his followers against persecution"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دژی بیردۆزی ویلایەتی فەقیه و تێکەڵکردنی ئایین و سیاسەت بوون هەتا دەرکەوتنی مەهدی.",
+     "e": [
+      [
+       "w-hoj",
+       "opposition to the Khomeini doctrine of Velayat-e faqih"
+      ],
+      [
+       "w-hoj",
+       "involvement by the religious in politics in general (until the appearance of the Mahdi)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-hoj": {
+     "title": "Hojjatie Society — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hojjatieh"
+    },
+    "wf-hoj": {
+     "title": "انجمن حجتیه — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/انجمن_حجتیه"
+    }
+   }
+  },
+  {
+   "id": "qizilbash",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "بزووتنەوەی ئایینی و سەربازی",
+   "status": "extinct",
+   "names": {
+    "ku": "قزڵباش",
+    "orig": "القزلباش",
+    "en": "Qizilbash",
+    "aka": [
+     "سوورسەر",
+     "Kizilbash"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی پازدەیەمی زایینیدا لە دەوری تەریقەتی سەفەوی و شێخ حەیدەر کۆ بوونەوە.",
+    "e": [
+     [
+      "w-qiz",
+      "The origin of the Qizilbash can be dated from the 15th century onward, when the spiritual grandmaster of the movement, Shaykh Haydar"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان خێڵی تورکمان بوون لە ئەنادۆڵ، ئازەربایجان و قەوقاز. یارمەتیی دامەزراندنی دەوڵەتی سەفەوییان دا.",
+     "e": [
+      [
+       "w-qiz",
+       "array of mainly Turkoman Shia militant groups that flourished in Iranian Azerbaijan, Anatolia, the Armenian highlands, and the Caucasus"
+      ],
+      [
+       "w-qiz",
+       "contributed to the foundation of the Safavid dynasty in early modern Iran"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە بە تورکی واتە «سوورسەر» و لە کڵاوە سوورەکەیانەوە هاتووە. سەرەتا ناوێکی سووکایەتیئامێز بوو کە عوسمانییەکان لێیان نابوون، دواتر خۆیان شانازییان پێوە کرد.",
+     "e": [
+      [
+       "w-qiz",
+       "derives from Turkish Qızılbaş, meaning \"red head\""
+      ],
+      [
+       "w-qiz",
+       "derived from their distinctive twelve-gored crimson headwear"
+      ],
+      [
+       "w-qiz",
+       "The name was originally a pejorative label given to them by their Sunni Ottoman foes, but soon it was adopted as a mark of pride"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە دوازدە ئیمامەکە هەبوو. فەرمانڕەواکانی خۆیان بە کەسایەتیی خوایی دەزانی، بۆیە لە ڕیزی غولات (زیادەڕۆکان) دانران.",
+     "e": [
+      [
+       "w-qiz",
+       "indicating their adherence to the Twelve Imams"
+      ],
+      [
+       "w-qiz",
+       "They regarded their rulers as divine figures, and so were classified as ghulat"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بۆ عەلەوییەکانی تورکیاش ئەم ناوە بەکار هاتووە، بە زۆری وەک سووکایەتی.",
+    "e": [
+     [
+      "e-alevi",
+      "The pejorative sobriquet kizilbaş (redhead)"
+     ],
+     [
+      "w-alev",
+      "also known as Qizilbashism"
+     ]
+    ]
+   },
+   "sources": {
+    "w-qiz": {
+     "title": "Qizilbash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Qizilbash"
+    },
+    "e-alevi": {
+     "title": "Alevi — Encyclopedia of the Modern Middle East and North Africa (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/alevi"
+    },
+    "w-alev": {
+     "title": "Alevism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Alevism"
+    }
+   }
+  },
+  {
+   "id": "mushasha",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "بزووتنەوە و دەوڵەت",
+   "status": "extinct",
+   "names": {
+    "ku": "موشەعشەعی",
+    "orig": "المشعشعية",
+    "en": "Musha‘sha‘iyya",
+    "aka": [
+     "آل مشعشع"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٤٣٥ی زایینیدا لە خوزستان دامەزرا.",
+    "e": [
+     [
+      "w-msh",
+      "ruling from 1435 to 1736"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی فەلاح.",
+    "e": [
+     [
+      "w-msh",
+      "founded and led by Muhammad ibn Falah"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دەسەڵاتی سەربەخۆیان تا ساڵی ١٥٠٨ بوو. دواتر تا ساڵی ١٧٣٦ وەک والیی سەفەوییەکان لە خوزستان مانەوە.",
+    "e": [
+     [
+      "w-msh",
+      "ruling from 1435 to 1736"
+     ],
+     [
+      "ws-mus",
+      "from 845/1436 until 914/1508"
+     ],
+     [
+      "ws-mus",
+      "After the emergence of the Safavids, the Musha'sha'a ruled in Khuzestan until 1150/173"
+     ]
+    ]
+   },
+   "place": {
+    "t": "حوەیزە لە خوزستان.",
+    "e": [
+     [
+      "w-msh",
+      "based in the town of Huwaizah in Khuzestan"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی شیعیی سۆفی و زنجیرەیەک فەرمانڕەوا بوون لە خوزستان.",
+     "e": [
+      [
+       "ws-mus",
+       "a dynasty of Shiite Sufi rulers reigning in Khuzestan"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "محەمەدی کوڕی فەلاح خۆی بە مەهدی ناساند.",
+     "e": [
+      [
+       "ws-mus",
+       "his claim to Mahdawiyya"
+      ]
+     ]
+    },
+    {
+     "t": "دەگێڕنەوە کە کوڕەکەی، مەولا عەلی، دەیگوت ڕۆحی ئیمام عەلی لە جەستەی ئەودایە.",
+     "e": [
+      [
+       "ws-mus",
+       "claimed that the Imam's (a) soul, which is identical to God, had incarnated in his body"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-msh": {
+     "title": "Musha‘sha‘ — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musha%27sha%27"
+    },
+    "ws-mus": {
+     "title": "Musha‘sha‘iyya — WikiShia",
+     "url": "https://en.wikishia.net/view/Musha%27sha%27iyya"
+    }
+   }
+  },
+  {
+   "id": "ansar-al-mahdi",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "بزووتنەوەی مەهدیخواز",
+   "status": "living",
+   "names": {
+    "ku": "ئەنساری ئیمام مەهدی (یەمانییەکان)",
+    "orig": "أنصار الإمام المهدي",
+    "en": "Ansar al-Imam al-Mahdi (Yamani movement)",
+    "aka": [
+     "Ahmed al-Hasan movement"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٢٠٠٢دا لە عێراق بە ئاشکرا دەستی بە بانگەواز کرد.",
+    "e": [
+     [
+      "w-aah",
+      "started his call in 1999 and began a public \"religious call\" in 2002"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەحمەد ئەلحەسەن، لە بەسرە لەدایک بووە.",
+    "e": [
+     [
+      "w-aah",
+      "Ahmed al-Hasan was born in Basra, Iraq"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ٢٠٠٧ەوە بە ئاشکرا نەبینراوە. نووسینگەیەک لە نەجەف دەڵێت تەنیا ئەو بە ناویەوە قسە دەکات.",
+     "e": [
+      [
+       "w-aah",
+       "He was last seen, photographed, and interviewed in 2007"
+      ],
+      [
+       "w-aah",
+       "An office in Najaf claims to exclusively speak for him"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شوێنکەوتووانی باوەڕیان وایە ئەو «یەمانی»یەکەی فەرموودەکانە و نێردراوی ئیمامی شاراوەیە.",
+     "e": [
+      [
+       "w-aah",
+       "He claims he is the Yamani, who paves the way for the appearance of Imam Mahdi"
+      ],
+      [
+       "wf-aah",
+       "احمد الحسن مدعی است که سید یمانی موعود است"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن دوای دوازدە ئیمامەکە دوازدە مەهدی دێن.",
+     "e": [
+      [
+       "w-aah",
+       "there will be twelve Imams after me, and after them there will be twelve Mahdis"
+      ],
+      [
+       "wf-aah",
+       "دوازده امام جانشینان پیامبرند و دوازده مهدی جانشینان امام دوازدهم"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-aah": {
+     "title": "Ahmed al-Hassan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahmed_al-Hassan"
+    },
+    "wf-aah": {
+     "title": "احمد الحسن — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/احمد_اسماعیل_بصری"
+    }
+   }
+  },
+  {
+   "id": "soldiers-of-heaven",
+   "religion": "islam",
+   "group": "islam-shia-twelver",
+   "parent": "twelver",
+   "type": "کۆمەڵی چەکداری مەهدیخواز",
+   "status": "unknown",
+   "names": {
+    "ku": "سەربازانی ئاسمان",
+    "orig": "جند السماء",
+    "en": "Soldiers of Heaven (Jund al-Samaa)"
+   },
+   "begin": {
+    "t": "لە عێراق لە کۆمەڵەکەی ئەحمەد ئەلحەسەن جیا بوونەوە.",
+    "e": [
+     [
+      "w-soh",
+      "separated from another group called the \"Supporters of the Imam Mahdi\" led by Ahmed al-Hasan"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زیا عەبدولزەهرا کازم.",
+    "e": [
+     [
+      "w-soh",
+      "Led by Dia Abdul Zahra Kadim, who was killed in the battle"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە شەڕی نەجەف لە مانگی ١ـی ٢٠٠٧دا سەرکردەکەیان کوژرا. هەندێک سەرچاوە دەڵێن کۆمەڵەکە لەناو چوو، هەندێکی تر دەڵێن چالاکییان بەردەوام بوو.",
+    "e": [
+     [
+      "w-soh",
+      "known for fighting in the Battle of Najaf in January 2007"
+     ],
+     [
+      "w-soh",
+      "there was continued activity by the sect"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٠٠٠ کەس بوون.",
+    "e": [
+     [
+      "w-soh",
+      "which numbered around 1,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان جووتیاری هەژار بوون. نزیکەی هەموو زانیارییەکان لە کاربەدەستانی عێراقەوە هاتوون.",
+     "e": [
+      [
+       "w-soh",
+       "appeared to be mostly poor Shi'a farmers"
+      ],
+      [
+       "w-soh",
+       "Virtually all information about the group and the battle has come from Iraqi officials"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەگێڕنەوە کە باوەڕیان وابووە بڵاوکردنەوەی ئاژاوە گەڕانەوەی ئیمامی دوازدەیەم خێراتر دەکات.",
+     "e": [
+      [
+       "w-soh",
+       "were said to believe that spreading chaos would hasten the return of the 12th Imam/Mahdi"
+      ]
+     ]
+    },
+    {
+     "t": "سەرکردەکەیان خۆی بە مەهدی دەزانی.",
+     "e": [
+      [
+       "w-soh",
+       "claimed to be the Mahdi, a messiah-like figure in Islam"
+      ],
+      [
+       "wa-jund",
+       "قائد التنظيم ادعى بأنه المهدي المنتظر"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-soh": {
+     "title": "Soldiers of Heaven — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Soldiers_of_Heaven"
+    },
+    "wa-jund": {
+     "title": "جند السماء — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/جند_السماء"
+    }
+   }
+  },
+  {
+   "id": "zaydiyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "shia",
+   "type": "لقی سەرەکیی شیعە",
+   "status": "living",
+   "names": {
+    "ku": "زەیدی",
+    "orig": "الزيدية",
+    "en": "Zaydi Shia (Zaydiyya)",
+    "aka": [
+     "Zaydism",
+     "Fivers",
+     "پێنج ئیمامی (ناوی ڕۆژاوایی)"
+    ]
+   },
+   "begin": {
+    "t": "لە ڕاپەڕینی زەیدی کوڕی عەلییەوە لە کووفە لە ساڵی ٧٤٠ی زایینی (١٢٢ی کۆچی) دەستی پێ کرد.",
+    "e": [
+     [
+      "saet",
+      "in Kufa in Ṣafar 122/January 740"
+     ],
+     [
+      "e-zaydi",
+      "raised an army against Ummayad rule in an aborted uprising in 740"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زەیدی کوڕی عەلیی کوڕی حوسێن، نەوەی ئیمام عەلی.",
+    "e": [
+     [
+      "sh183",
+      "أتباع زيد بن علي بن الحسين بن علي بن أبي طالب"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمڕۆ لە باکووری ڕۆژاوای یەمەن و نەجرانی سعوودیە. لە مێژوودا کۆمەڵێکی بچووکی کوردی زەیدیش لەنێوان ئێران و عێراقدا هەبوو.",
+    "e": [
+     [
+      "w-zay",
+      "Most of the world's Zaydis are located in northwestern Yemen and Najran in Saudi Arabia"
+     ],
+     [
+      "w-zay",
+      "Historically, there was a small community of Zaydi Kurds between Iran and Iraq"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا بە ١٥ بۆ ٢٠ ملیۆن کەسیان دادەنێت. ڕێژەیان لە یەمەن جێی ناکۆکییە: وەزارەتی دەرەوەی ئەمریکا دەڵێت ٣٤ لە سەد، «ویکیشیعە» (ئینسایکلۆپیدیایەکی شیعییە) دەڵێت نزیکەی ٤٥ لە سەد.",
+    "e": [
+     [
+      "w-houthi",
+      "Zaydis form about 34% of the population"
+     ],
+     [
+      "w-zay",
+      "15-20 million"
+     ],
+     [
+      "saet",
+      "Zaydīs make up thirty-four percent of Yemen’s population according to the US Department of State"
+     ],
+     [
+      "wa-zay",
+      "وتشكّل الزيدية اليوم ما يقرب الـ 45 بالمئة من سكان اليمن"
+     ]
+    ]
+   },
+   "split": {
+    "t": "شیعەکانی تر دوای زەینولعابیدین محەمەدی باقیریان بە ئیمامی پێنجەم دانا. ئەمان زەیدی برایان هەڵبژارد، چونکە دژی ستەم ڕاپەڕی.",
+    "e": [
+     [
+      "saet",
+      "whom the Ismāʿīlī and Twelver Shīʿa consider to be their fifth imām"
+     ],
+     [
+      "saet",
+      "whom Zaydīs take as their imām, primarily because he raised a revolt against an unjust ruler"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم دەوڵەتەکانیان لە کۆتاییی سەدەی نۆیەمدا لە ناوچەی دەریای قەزوین و لە باکووری یەمەن دامەزران.",
+     "e": [
+      [
+       "saet",
+       "The first polities ruled by Zaydī imāms formed in the late ninth century, in the Caspian region of northern Iran and in northern Yemen"
+      ]
+     ]
+    },
+    {
+     "t": "ئیمامەتی یەمەن، کە لە ساڵی ٨٩٧دا دامەزرا، بە پچڕپچڕی تا شۆڕشی ساڵی ١٩٦٢ مایەوە.",
+     "e": [
+      [
+       "saet",
+       "established the first Zaydī Imāmate in Yemen in 284/897"
+      ],
+      [
+       "saet",
+       "intermittently, in parts of northern Yemen until the 1962 revolution"
+      ]
+     ]
+    },
+    {
+     "t": "زۆر جار بە نزیکترین لقی شیعە لە سوننە دادەنرێن.",
+     "e": [
+      [
+       "w-zay",
+       "Zaydism is typically considered the Shia branch that is closest to Sunni Islam"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەر کەسێک لە نەوەی فاتیمە، ئەگەر زانا و ئازا و بەخشندە بێت و بۆ ئیمامەت ڕاپەڕێت، دەتوانێت ببێتە ئیمام.",
+     "e": [
+      [
+       "sh183",
+       "جوزوا أن يكون كل فاطمي عالم شجاع سخي خرج بالإمامة، أن يكون إماما واجب الطاعة"
+      ]
+     ]
+    },
+    {
+     "t": "مەرج نییە ئیمامی پێشوو جێنشینەکەی دیاری بکات. هەندێک کاتیش جیهان بێ ئیمام دەبێت.",
+     "e": [
+      [
+       "e-zaydi",
+       "It is not essential that the imam be designated by the previous imam"
+      ],
+      [
+       "e-zaydi",
+       "there may be times when the world is entirely bereft of an imam"
+      ]
+     ]
+    },
+    {
+     "t": "زەید دەیگوت دەکرێت کەسێکی کەمتر لە باشترین ببێتە ئیمام، بۆیە خەلافەتی ئەبو بەکر و عومەری ڕەت نەکردەوە.",
+     "e": [
+      [
+       "sh184",
+       "وكان من مذهبه جواز إمامة المفضول مع قيام الأفضل"
+      ]
+     ]
+    },
+    {
+     "t": "لە کەلامدا نزیکن لە موعتەزیلە.",
+     "e": [
+      [
+       "e-zaydi",
+       "The theological writings of the Zaydiyya show the imprint of the Mu?tazili school"
+      ]
+     ]
+    },
+    {
+     "t": "هاوسەرگیریی کاتی بە حەرام دەزانن. پلەی «مەرجەعی تەقلید»یشیان نییە.",
+     "e": [
+      [
+       "saet",
+       "prohibition of temporary marriage (mutʿa)"
+      ],
+      [
+       "saet",
+       "or a hierarchy of scholars at the head of which are a small number of ‘sources of emulation’"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«مەجمووع»ی زەیدی کوڕی عەلی کۆنترین کتێبی فیقهییانە. «ئەحکام»ی ئیمام هادییش بناغەی مەزهەبی یەمەنە.",
+     "e": [
+      [
+       "wa-zay",
+       "يعدّ كتاب مجموع الحديث ومجموع الفقه المعروفين بالمجموع الكبير أقدم المصنفات الزيدية في الفقه"
+      ],
+      [
+       "saet",
+       "Kitāb al-Aḥkām (Book of Laws), formed the foundation of the predominant school of Zaydī law"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "saet": {
+     "title": "Zaydī Shīʿism — St Andrews Encyclopaedia of Theology",
+     "url": "https://www.saet.ac.uk/Islam/ZaydiShiism"
+    },
+    "e-zaydi": {
+     "title": "Shi‘a: Zaydi (Fiver) — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-zaydi-fiver"
+    },
+    "sh183": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص154 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/183"
+    },
+    "w-zay": {
+     "title": "Zaydism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zaydism"
+    },
+    "w-houthi": {
+     "title": "Houthis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Houthis"
+    },
+    "wa-zay": {
+     "title": "الزيدية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الزيدية"
+    },
+    "sh184": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص155 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/184"
+    }
+   }
+  },
+  {
+   "id": "jarudiyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "living",
+   "names": {
+    "ku": "جاروودییە",
+    "orig": "الجارودية",
+    "en": "Jarudiyya",
+    "aka": [
+     "السرحوبية"
+    ]
+   },
+   "begin": {
+    "t": "لە یەکەم لقەکانی زەیدییەن. دوای کوژرانی زەیدی کوڕی عەلی لە نزیکەی ساڵی ١٢١ی کۆچیدا دەرکەوتن.",
+    "e": [
+     [
+      "w-jar",
+      "is among the first branches of Zaydi Islam"
+     ],
+     [
+      "wa-jar",
+      "ظهرت بعد استشهاد أبو الحسين زيد ابن الإمام زين العابدين سنة 121 هـ"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو جاروود زیادی کوڕی ئەبو زیاد.",
+    "e": [
+     [
+      "maf",
+      "الجارودية، نسبوا إلى أبي الجارود زياد بن أبي زياد"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمڕۆ لەناو زەیدییەکانی یەمەندا باوەڕەکانیان ماون.",
+    "e": [
+     [
+      "w-jar",
+      "These beliefs are found among Yemeni Zaydis today"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تا کۆتاییی سەدەی نۆیەمی زایینی باوەڕەکانیان لەناو زەیدییەکاندا زاڵ بوو.",
+     "e": [
+      [
+       "w-jar",
+       "represents the predominant beliefs among Zaydis by the end of the ninth century"
+      ]
+     ]
+    },
+    {
+     "t": "نەوبەختی دەڵێت بە «سەرحووبییە»ش ناویان دەبردن.",
+     "e": [
+      [
+       "naw",
+       "وهم الذين سموا السرحوبية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن پێغەمبەر ﷺ عەلیی بە وەسف دیاری کردووە، بەبێ ئەوەی ناوی بهێنێت.",
+     "e": [
+      [
+       "sh187",
+       "على علي رضي الله عنه بالوصف دون التسمية، وهو الإمام بعده"
+      ]
+     ]
+    },
+    {
+     "t": "ئیمامەتیان جگە لە عەلی بۆ کەسی تر بەڕەوا نەدەزانی. دەیانگوت خەڵک کەمتەرخەم بوون کە بەدوای ئەو وەسفەدا نەگەڕان.",
+     "e": [
+      [
+       "sh187",
+       "والناس قصروا حيث لم يتعرفوا الوصف، ولم يطلبوا الموصوف"
+      ],
+      [
+       "naw",
+       "قالوا بتفضيل علي عليه السلام ولم يروا مقامه يجوز لأحد سواه"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-jar": {
+     "title": "Jarudiyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jarudiyya"
+    },
+    "wa-jar": {
+     "title": "الجارودية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الجارودية"
+    },
+    "maf": {
+     "title": "الخوارزمي، مفاتيح العلوم — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مفاتيح_العلوم/المقالة_الأولى/الباب_الثاني"
+    },
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "sh187": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص158 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/187"
+    }
+   }
+  },
+  {
+   "id": "sulaymaniyya-zaydi",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "سلێمانییە (جەریرییە)",
+    "orig": "السليمانية (الجريرية)",
+    "en": "Sulaymaniyya (Jaririyya)",
+    "aka": [
+     "الجريرية"
+    ]
+   },
+   "begin": {
+    "t": "کاتەکەیان بە وردی دیار نییە. یەکێکن لە سێ لقە کۆنەکەی زەیدییە لای شەهرستانی.",
+    "e": [
+     [
+      "sh186",
+      "ثلاثة: جارودية، وسليمانية، وبترية"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سلێمانی کوڕی جەریری ڕەققی.",
+    "e": [
+     [
+      "sh188",
+      "أصحاب سليمان بن جرير"
+     ],
+     [
+      "naw",
+      "وقال سليمان بن جرير الرقي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "فەخرەددینی ڕازی دەڵێت ڕێزیان لە ئەبو بەکر و عومەر دەگرت.",
+     "e": [
+      [
+       "raz",
+       "هو سليمان بن جرير وهم يعظمون أبا بكر وعمر"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیمامەتیان بە ڕاوێژی خەڵک دادەنا. دوو پیاوی باش بەس بوون بۆ دیاریکردنی.",
+     "e": [
+      [
+       "sh188",
+       "وكان يقول إن الإمامة شورى فيما بين الخلق"
+      ],
+      [
+       "ash",
+       "وأنها تصلح بعقد رجلين من خيار المسلمين"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت عەلی باشترین بوو و بەیعەتی ئەبو بەکر و عومەر هەڵە بوو، بەڵام هەڵەیەک نییە ببێتە هۆی فاسقبوونیان.",
+     "e": [
+      [
+       "naw",
+       "وإن بيعة أبي بكر وعمر كانت خطأ ولا يستحقان اسم الفسق"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "sh186": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص157 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/186"
+    },
+    "sh188": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص159 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/188"
+    },
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "raz": {
+     "title": "فخر الدين الرازي، اعتقادات فرق المسلمين والمشركين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/اعتقادات_فرق_المسلمين"
+    },
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    }
+   }
+  },
+  {
+   "id": "butriyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "بوترییە (ساڵحییە)",
+    "orig": "البترية (الصالحية)",
+    "en": "Butriyya / Batriyya (Salihiyya)",
+    "aka": [
+     "الأبترية",
+     "الصالحية"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەشتەمی زایینیدا لە کووفە دەرکەوتن.",
+    "e": [
+     [
+      "w-bat",
+      "group of moderates who emerged in Kūfa and played a significant role in the formation of early Zaydism in the 8th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کەسیری نەووا و حەسەنی کوڕی ساڵح.",
+    "e": [
+     [
+      "naw",
+      "وهم أصحاب كثير النواء والحسن بن صالح بن حي"
+     ]
+    ]
+   },
+   "end": {
+    "t": "وەک فیرقە نەمان، بەڵام هەندێک لە بیرۆکەکانیان تێکەڵ بە زەیدییەی گشتی بوون.",
+    "e": [
+     [
+      "w-zay",
+      "While the Batriyyah sect is extinct, some forms of their theology were integrated to mainstream Zaydi theology"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە ناسناوی کەسیرەوە هاتووە، کە «ئەبتەر» بوو.",
+     "e": [
+      [
+       "ash",
+       "وإنما سموا بترية لأن كثيراً كان يلقب بالأبتر"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "عەلییان بە باشترین دەزانی، بەڵام خەلافەتی ئەبو بەکر و عومەریشیان قبووڵ بوو.",
+     "e": [
+      [
+       "naw",
+       "وهم الذين دعوا الناس إلى ولاية علي عليه السلام ثم خلطوها بولاية أبي بكر وعمر"
+      ]
+     ]
+    },
+    {
+     "t": "لەبارەی عوسمانەوە بێدەنگ بوون و بڕیاریان نەدا.",
+     "e": [
+      [
+       "sh190",
+       "توقفوا في أمر عثمان"
+      ]
+     ]
+    },
+    {
+     "t": "پشتگیریی هەر کەسێکیان لە نەوەی عەلی دەکرد کە ڕاپەڕێت.",
+     "e": [
+      [
+       "naw",
+       "ويرون الخروج مع كل من ولد علي عليه السلام"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-bat": {
+     "title": "Batriyya — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Batriyya"
+    },
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "w-zay": {
+     "title": "Zaydism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zaydism"
+    },
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "sh190": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص161 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/190"
+    }
+   }
+  },
+  {
+   "id": "ijliyya-zaydi",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی بچووک",
+   "status": "extinct",
+   "names": {
+    "ku": "عیجلییە (زەیدی)",
+    "orig": "العجلية",
+    "en": "‘Ijliyya (Zaydi)"
+   },
+   "begin": {
+    "t": "نەوبەختی وەک کۆمەڵێکی زەیدیی سەردەمی سەرەتا باسیان دەکات.",
+    "e": [
+     [
+      "naw",
+      "فأما الضعفاء منهم فسموا العجلية"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هاروونی کوڕی سەعیدی عیجلی. شەهرستانیش لە پیاوە دیارەکانی زەیدییە ناوی دەهێنێت.",
+    "e": [
+     [
+      "naw",
+      "وهم أصحاب هارون بن سعيد العجلي"
+     ],
+     [
+      "sh221",
+      "ومنصور بن الأسود، وهارون بن سعد العجلي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەوبەختی زەیدییەکان دەکات بە دوو بەش: ئەوانەی بە «بەهێز» و ئەوانەی بە «لاواز» ناو دەبرێن. ئەمانە لە بەشی دووەمن.",
+     "e": [
+      [
+       "naw",
+       "وهذا قول الزيدية الأقوياء منهم والضعفاء"
+      ],
+      [
+       "naw",
+       "فأما الضعفاء منهم فسموا العجلية وهم أصحاب هارون بن سعيد العجلي"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت زانست لەناو ئەهلی بەیت و خەڵکی ئاساییدا بڵاوە. ئەگەر دەقێک نەبوو، خەڵک دەتوانن خۆیان ئیجتیهاد بکەن.",
+     "e": [
+      [
+       "naw",
+       "فقالوا العلم مبثوث مشترك فيهم وفي عوام الناس"
+      ],
+      [
+       "naw",
+       "فجائز للناس الاجتهاد والاختيار والقول بآرائهم"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "naw": {
+     "title": "النوبختي، فرق الشيعة — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/فرق_الشيعة_للنوبختي"
+    },
+    "sh221": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص190 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/221"
+    }
+   }
+  },
+  {
+   "id": "nuaymiyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "نوعەیمییە",
+    "orig": "النعيمية",
+    "en": "Nu‘aymiyya"
+   },
+   "begin": {
+    "t": "کاتەکەیان بە وردی دیار نییە. ئەشعەری (٨٧٤ ـ ٩٣٦ی زایینی) بە چوارەم فیرقەی زەیدییان دادەنێت.",
+    "e": [
+     [
+      "ash",
+      "والفرقة الرابعة من الزيدية النعيمية"
+     ],
+     [
+      "w-asha",
+      "Muslim theologian (874–936)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نوعەیمی کوڕی یەمان.",
+    "e": [
+     [
+      "ash",
+      "النعيمية أصحاب نعيم بن اليمان"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ویکیشیعەش لە لقەکانی زەیدییە ناویان دەهێنێت.",
+     "e": [
+      [
+       "wa-zay",
+       "القاسمية الهادويةالناصرية الصباحية العقبية النعيمية واليعقوبية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت دوای پێغەمبەر ﷺ عەلی باشترین کەس بوو. خەڵک بە هەڵبژاردنی ئەبو بەکر و عومەر هەڵەیان کرد، بەڵام گوناهبار نەبوون.",
+     "e": [
+      [
+       "ash",
+       "وأنه أفضل الناس بعد رسول الله"
+      ],
+      [
+       "ash",
+       "وأن الأمة ليست بمخطئة خطأ إثم في أن ولت أبا بكر وعمر"
+      ]
+     ]
+    },
+    {
+     "t": "لە عوسمان و ئەوانەی دژی عەلی جەنگان بەری دەبوون.",
+     "e": [
+      [
+       "ash",
+       "وتبرءوا من عثمان ومن محارب علي"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "w-asha": {
+     "title": "Abu al-Hasan al-Ash‘ari — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Ash%27ari"
+    },
+    "wa-zay": {
+     "title": "الزيدية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الزيدية"
+    }
+   }
+  },
+  {
+   "id": "yaqubiyya-zaydi",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "یەعقووبییە (زەیدی)",
+    "orig": "اليعقوبية",
+    "en": "Ya‘qubiyya (Zaydi)"
+   },
+   "begin": {
+    "t": "کاتەکەیان بە وردی دیار نییە. ئەشعەری (٨٧٤ ـ ٩٣٦ی زایینی) بە شەشەم فیرقەی زەیدییان دادەنێت.",
+    "e": [
+     [
+      "ash",
+      "والفرقة السادسة من الزيدية يتولون أبا بكر وعمر"
+     ],
+     [
+      "w-asha",
+      "Muslim theologian (874–936)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پیاوێک بە ناوی یەعقووب.",
+    "e": [
+     [
+      "ash",
+      "وهم اليعقوبية أصحاب رجل يدعى يعقوب"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ویکیشیعەش لە لقەکانی زەیدییە ناویان دەهێنێت.",
+     "e": [
+      [
+       "wa-zay",
+       "القاسمية الهادويةالناصرية الصباحية العقبية النعيمية واليعقوبية"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێزیان لە ئەبو بەکر و عومەر دەگرت، بەڵام لەوانەش بەری نەدەبوون کە دژیان بوون.",
+     "e": [
+      [
+       "ash",
+       "يتولون أبا بكر وعمر ولا يتبرءون ممن برئ منهما"
+      ]
+     ]
+    },
+    {
+     "t": "گەڕانەوەی مردووان پێش قیامەتیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "ash",
+       "وينكرون رجعة الأموات ويتبرءون ممن دان بها"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ash": {
+     "title": "الأشعري، مقالات الإسلاميين — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مقالات_الإسلاميين"
+    },
+    "w-asha": {
+     "title": "Abu al-Hasan al-Ash‘ari — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Ash%27ari"
+    },
+    "wa-zay": {
+     "title": "الزيدية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الزيدية"
+    }
+   }
+  },
+  {
+   "id": "khalafiyya-zaydi",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "خەلەفییە (زەیدی)",
+    "orig": "الخلفية",
+    "en": "Khalafiyya (Zaydi)"
+   },
+   "begin": {
+    "t": "کاتەکەیان بە وردی دیار نییە. خوارزمیی نووسەر لە سەدەی دەیەمی زایینیدا بە پێنجەم بەشی زەیدییان دادەنێت.",
+    "e": [
+     [
+      "maf",
+      "الصنف الخامس من الزيدية: الخلفية"
+     ],
+     [
+      "w-khw",
+      "10th-century Islamic encyclopedist"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خەلەفی کوڕی عەبدوسەمەد.",
+    "e": [
+     [
+      "maf",
+      "وهم أصحاب خلف بن عبد الصمد"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەلەف لە دەستی ئەمەوییەکان بۆ خاکی تورکان هەڵات.",
+     "e": [
+      [
+       "w-kha",
+       "Khalaf ibn Abd al-Samad (who fled from the Umayyads to the land of the Turks)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت دوای زەید ئیمامەت بۆ عەبدوسەمەد و پاشان نەوەکانی ڕۆیشتووە.",
+     "e": [
+      [
+       "w-ext",
+       "who believed in a unique line of Imams after Zayd ibn Ali"
+      ],
+      [
+       "w-ext",
+       "starting with a man named Abd al-Samad and continuing with his descendants"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وابوو مەهدی لە نەوەی ئەوانە و لە خاکی تورکانەوە دێت.",
+     "e": [
+      [
+       "w-kha",
+       "still residing in the land of the Turks"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت زانستی ئیمام بە ئیلهامە، نەک بە فێربوون.",
+     "e": [
+      [
+       "w-kha",
+       "knowledge comes to him by inspiration, not by acquisition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "maf": {
+     "title": "الخوارزمي، مفاتيح العلوم — ويكي مصدر",
+     "url": "https://ar.wikisource.org/wiki/مفاتيح_العلوم/المقالة_الأولى/الباب_الثاني"
+    },
+    "w-khw": {
+     "title": "Muhammad ibn Ahmad al-Khwarizmi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muhammad_ibn_Ahmad_al-Khwarizmi"
+    },
+    "w-kha": {
+     "title": "Khalafiyya Shia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Khalafiyya_Shia"
+    },
+    "w-ext": {
+     "title": "List of extinct Shia sects — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_extinct_Shia_sects"
+    }
+   }
+  },
+  {
+   "id": "dukayniyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "دوکەینییە",
+    "orig": "الدكينية",
+    "en": "Dukayniyya"
+   },
+   "begin": {
+    "t": "کاتەکەیان بە وردی دیار نییە. لە لیستی فیرقە نەماوەکانی شیعەدا هاتوون.",
+    "e": [
+     [
+      "w-ext",
+      "believed Muhammad's followers fell into unbelief after his death"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو نوعەیم فەزڵی کوڕی دوکەین و ئیبراهیمی کوڕی حەکەم سەرکردەیان بوون. شەهرستانیش فەزڵ لە پیاوانی زەیدییە دەژمێرێت.",
+    "e": [
+     [
+      "w-duk",
+      "were led by Abu Nu'aym al-Fadl ibn al-Dukayn and Ibrahim ibn al-Hakam"
+     ],
+     [
+      "sh221",
+      "وعلي بن صالح، والفضل ابن دكين"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لە فەزڵی کوڕی دوکەینەوەیە.",
+     "e": [
+      [
+       "w-duk",
+       "named for one of its leaders, Abu Nu'aym al-Fadl ibn al-Dukayn"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت شوێنکەوتووانی پێغەمبەر ﷺ دوای مردنی بێباوەڕ بوون، چونکە ئیمامەتی عەلییان قبووڵ نەکرد.",
+     "e": [
+      [
+       "w-duk",
+       "because they did not uphold the Imamate of Ali"
+      ]
+     ]
+    },
+    {
+     "t": "لە بابەتی یەکێتی و دادپەروەریی خوادا وەک موعتەزیلە و جاروودییە بیریان دەکردەوە.",
+     "e": [
+      [
+       "w-duk",
+       "They had similar beliefs to the Jarudiyya Zaydis and the Mu'tazilites"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکان تەنیا لە یەک سەرچاوەوە وەرگیراون، بۆیە بە وریاییەوە بیانخوێنەوە.",
+    "e": [
+     [
+      "w-duk",
+      "This article relies largely or entirely on a single source"
+     ]
+    ]
+   },
+   "sources": {
+    "w-ext": {
+     "title": "List of extinct Shia sects — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_extinct_Shia_sects"
+    },
+    "w-duk": {
+     "title": "Dukayniyya Shia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dukayniyya_Shia"
+    },
+    "sh221": {
+     "title": "الشهرستاني، الملل والنحل، ج١ ص190 — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/11812/221"
+    }
+   }
+  },
+  {
+   "id": "qasimiyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "قاسمییە",
+    "orig": "القاسمية",
+    "en": "Qasimiyya (Zaydi law school)"
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا لەسەر نووسینەکانی قاسمی ڕەسسی دامەزرا.",
+    "e": [
+     [
+      "saet",
+      "Imām al-Qāsim b. Ibrāhīm (d. 246/860), synthesized the legal and theological teachings of his ancestors"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیمام قاسمی کوڕی ئیبراهیمی ڕەسسی (مردووی ٨٦٠).",
+    "e": [
+     [
+      "e-zaydi",
+      "Al-Qasim b. Ibrahim al-Rassi (d.860), an early imam and supposed founder of the Zaydi legal school"
+     ]
+    ]
+   },
+   "place": {
+    "t": "قاسم لە مەدینە گەورە بوو. مەزهەبەکە لە تەبەرستان، ڕۆیان و ڕۆژهەڵاتی دەیلەم لە ئێران بڵاو بووەوە.",
+    "e": [
+     [
+      "wa-zay",
+      "القاسمية أتباع القاسم والهادي في رويان وشرق الديلم"
+     ],
+     [
+      "w-utr",
+      "adopted in Tabaristan following the teachings of Qasim ibn Ibrahim"
+     ],
+     [
+      "wa-zay",
+      "وقد دخلت التعاليم الزيدية لأوّل مرّة إيران على يد أتباع القاسم بن إبراهيم الرسي"
+     ],
+     [
+      "saet",
+      "Imām al-Qāsim b. Ibrāhīm was a direct descendant of Imām al-Ḥasan b. ʿAlī and grew up in Medina"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هادەوییەی یەمەن لەم مەزهەبەوە هاتووە، چونکە هادی کوڕەزای قاسم بوو.",
+     "e": [
+      [
+       "saet",
+       "was the grandson of Imām al-Qāsim b. Ibrāhīm and founder of the Zaydī Imāmate in Yemen"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە یەکێتی و دادپەروەریی خوا و بە بەڵێن و هەڕەشەکانی خوا، بە شێوازی موعتەزیلە، دەردەبڕی.",
+     "e": [
+      [
+       "e-zaydi",
+       "support of standard Mu?tazili principles such as the unity of God (tawhid), the justice of God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "saet": {
+     "title": "Zaydī Shīʿism — St Andrews Encyclopaedia of Theology",
+     "url": "https://www.saet.ac.uk/Islam/ZaydiShiism"
+    },
+    "e-zaydi": {
+     "title": "Shi‘a: Zaydi (Fiver) — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-zaydi-fiver"
+    },
+    "wa-zay": {
+     "title": "الزيدية — ويكي شيعة",
+     "url": "https://ar.wikishia.net/view/الزيدية"
+    },
+    "w-utr": {
+     "title": "Hasan al-Utrush — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasan_al-Utrush"
+    }
+   }
+  },
+  {
+   "id": "hadawiyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "qasimiyya",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "هادەوییە",
+    "orig": "الهادوية",
+    "en": "Hadawiyya (Zaydi law of al-Hadi)",
+    "aka": [
+     "Hadawi school"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی نۆیەمی زایینیدا، لەگەڵ دامەزراندنی ئیمامەتی یەمەن لە ساڵی ٨٩٧دا، دەستی پێ کرد.",
+    "e": [
+     [
+      "saet",
+      "established the first Zaydī Imāmate in Yemen in 284/897"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیمام هادی یەحیای کوڕی حوسێن (مردووی ٩١١).",
+    "e": [
+     [
+      "saet",
+      "Yaḥyā b. al-Ḥusayn (d. 298/911)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یەمەن.",
+    "e": [
+     [
+      "saet",
+      "the legal school in Yemen is frequently called ‘Hādawī’ after him"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەمڕۆ مەزهەبی سەرەکیی زەیدییەکانە.",
+     "e": [
+      [
+       "wf-hus",
+       "پدید آمدن مکتبی فقهی و کلامی در میان زیدیه بود که، در انتساب به او، هادَویه نامیده شده است"
+      ],
+      [
+       "saet",
+       "formed the foundation of the predominant school of Zaydī law"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هادی لە کەلامدا هەر پێنج بنەمای موعتەزیلەی قبووڵ کرد، جگە لە پرسی ئیمامەت کە تێیدا جیا بوو.",
+     "e": [
+      [
+       "saet",
+       "to be the first Zaydī imām to align entirely with the five principles of the Muʿtazilī theologians"
+      ],
+      [
+       "saet",
+       "although he differed from them regarding the topic of the Imāmate"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ئەلئەحکام» گرنگترین کتێبی هادییە.",
+     "e": [
+      [
+       "saet",
+       "Kitāb al-Aḥkām (Book of Laws)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "saet": {
+     "title": "Zaydī Shīʿism — St Andrews Encyclopaedia of Theology",
+     "url": "https://www.saet.ac.uk/Islam/ZaydiShiism"
+    },
+    "wf-hus": {
+     "title": "فرقه حسینیه — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/فرقه_حسینیه"
+    }
+   }
+  },
+  {
+   "id": "nasiriyya-zaydi",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "ناسرییە",
+    "orig": "الناصرية",
+    "en": "Nasiriyya (Caspian Zaydi school)"
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی دەیەمی زایینیدا لە گیلان و دەیلەم لە باکووری ئێران دامەزرا.",
+    "e": [
+     [
+      "w-utr",
+      "the mountain Daylamites and the Gilites east of the Safid Rud river recognized him as their imam"
+     ],
+     [
+      "w-utr",
+      "were converted to his own branch of Zaydi Islam, which was named after him as the Nasiriyya"
+     ],
+     [
+      "e-zaydi",
+      "al-Nasir Hasan al-Utrush in the tenth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناسر حەسەنی ئوتروش (مردووی ٩١٧)، فەرمانڕەوای تەبەرستان.",
+    "e": [
+     [
+      "saet",
+      "al-Nāṣir lil-Ḥaqq al-Ḥasan b. ʿAlī al-Uṭrūsh (d. 304/917)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "زەیدییەکانی دەریای قەزوین لە سەدەی شازدەیەمدا لە سەردەمی سەفەوییەکاندا کران بە دوازدە ئیمامی.",
+    "e": [
+     [
+      "w-zay",
+      "The Zaydis on the Caspian Sea were forcefully converted to Twelver Shi'ism in the 16th century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەگەڵ قاسمییەی تەبەرستاندا لە هەندێک ڕێوڕەسمدا جیا بوون.",
+     "e": [
+      [
+       "w-utr",
+       "differed in some practices from the \"mainstream\" Qasimiyya branch"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئوتروش کتێبی فیقهی و کەلامی سەربەخۆی هەبوو. بۆچوونەکانی لەبارەی تەڵاقەوە جێی مشتومڕ بوون.",
+     "e": [
+      [
+       "saet",
+       "who composed works of theology and law that were independent"
+      ],
+      [
+       "e-zaydi",
+       "in particular his doctrine that three statements of divorce announced by the husband in one session"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-utr": {
+     "title": "Hasan al-Utrush — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasan_al-Utrush"
+    },
+    "e-zaydi": {
+     "title": "Shi‘a: Zaydi (Fiver) — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-zaydi-fiver"
+    },
+    "saet": {
+     "title": "Zaydī Shīʿism — St Andrews Encyclopaedia of Theology",
+     "url": "https://www.saet.ac.uk/Islam/ZaydiShiism"
+    },
+    "w-zay": {
+     "title": "Zaydism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zaydism"
+    }
+   }
+  },
+  {
+   "id": "mutarrifiyya",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "hadawiyya",
+   "type": "فیرقەی زەیدی",
+   "status": "extinct",
+   "names": {
+    "ku": "موتەڕریفییە",
+    "orig": "المطرفية",
+    "en": "Mutarrifiyya"
+   },
+   "begin": {
+    "t": "لە سەدەی یازدەیەمی زایینیدا لە یەمەن دەرکەوت.",
+    "e": [
+     [
+      "e-zaydi",
+      "a Yemeni Zaydi movement that emerged in the eleventh century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "موتەڕریفی کوڕی شیهاب (مردووی ١٠٦٧).",
+    "e": [
+     [
+      "e-zaydi",
+      "was named after its founder Mutarrif b. Shihab (d. 1067)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئیمام مەنسوور عەبدوڵڵای کوڕی حەمزە (١١٩٧ ـ ١٢١٧) بە بیدعەچی دانان و لەناوی بردن.",
+    "e": [
+     [
+      "w-mansur",
+      "was mercilessly crushed and its mosque near San'a was torn down on the orders of al-Mansur"
+     ],
+     [
+      "saet",
+      "(r. 593–614/1197–1217)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ناوەڕاستی سەدەی چوارەمی کۆچییەوە مشتومڕی کەلامی لەناو زەیدییەدا زیاد بوو. بەم هۆیەوە شوێنکەوتووانی هادی بوون بە موتەڕریفییە و موختەریعە.",
+    "e": [
+     [
+      "wf-hus",
+      "از اواسط قرن چهارم به بعد مجادلات کلامی در میان زیدیه بالا گرفت"
+     ],
+     [
+      "wf-hus",
+      "دسته‌بندی جدید پیروان الهادی در دو فرقه مُطَرِّفیه و مُختَرِعه"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێش مەنسوور، ئەییووبییە سوننەکان لاوازیان کردبوون.",
+     "e": [
+      [
+       "w-ext",
+       "they were weakened by Sunni Ayyubids and later famously exterminated as heretics"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ئێمە تەنیا پەیڕەوی فێرکارییەکانی قاسمی ڕەسسی دەکەین. هەندێک لە بنەماکانی موعتەزیلەی بەسرەیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "e-zaydi",
+       "adhering strictly to the teachings of al-Qasim b. Ibrahim in rejecting certain elements of Basran Mu?tazilism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "e-zaydi": {
+     "title": "Shi‘a: Zaydi (Fiver) — Encyclopedia of Islam and the Muslim World (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shia-zaydi-fiver"
+    },
+    "w-mansur": {
+     "title": "Al-Mansur Abdallah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Mansur_Abdallah"
+    },
+    "saet": {
+     "title": "Zaydī Shīʿism — St Andrews Encyclopaedia of Theology",
+     "url": "https://www.saet.ac.uk/Islam/ZaydiShiism"
+    },
+    "wf-hus": {
+     "title": "فرقه حسینیه — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/فرقه_حسینیه"
+    },
+    "w-ext": {
+     "title": "List of extinct Shia sects — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_extinct_Shia_sects"
+    }
+   }
+  },
+  {
+   "id": "husayniyya-zaydi",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "فیرقەی مەهدیخواز",
+   "status": "extinct",
+   "names": {
+    "ku": "حوسێنییە (یەمەن)",
+    "orig": "الحسينية",
+    "en": "Husayniyya (Zaydi, Yemen)"
+   },
+   "begin": {
+    "t": "دوای کوژرانی ئیمام حوسێنی کوڕی قاسمی عیانی لە ساڵی ٤٠٤ی کۆچیدا دروست بوو.",
+    "e": [
+     [
+      "wf-hus",
+      "در سال ۴۰۴ هجری قمری در میدان نبرد به قتل رسید"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکە لە حوسێنی کوڕی قاسمی عیانییەوە هاتووە، کە ئیمامی زەیدییەکانی یەمەن بوو.",
+    "e": [
+     [
+      "wf-hus",
+      "حسینیه، یکی از فرقه‌های زیدیه قائل به رجعت حسین بن قاسم عِیانی"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی پێنجەمەوە تا حەوتەمی کۆچی هەبوون. لە سەدەی نۆیەمی کۆچیدا نەمابوون.",
+    "e": [
+     [
+      "wf-hus",
+      "فرقه حسینیه از قرن پنجم تا هفتم، در کنار جریان سنتّی زیدیه در یمن، حضور داشته"
+     ],
+     [
+      "wf-hus",
+      "در قرن نهم خبری از این فرقه نبوده و منقرض شده بودند"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شوێنکەوتووانی مردنی ئەویان قبووڵ نەکرد.",
+     "e": [
+      [
+       "wf-hus",
+       "ولی گروهی از پیروان او مرگش را نپذیرفتند و مدعی شدند که او همان مهدی موعودی است"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "حوسێنیان بە مەهدی دەزانی و دەیانگوت دەگەڕێتەوە.",
+     "e": [
+      [
+       "wf-hus",
+       "مدعی شدند که او همان مهدی موعودی است"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ویکیشیعە حوسێنیان لە هەموو پێغەمبەران بە گەورەتر دادەنا.",
+     "e": [
+      [
+       "wf-hus",
+       "برتری وی بر همه پیامبران"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wf-hus": {
+     "title": "فرقه حسینیه — ویکی‌شیعه",
+     "url": "https://fa.wikishia.net/view/فرقه_حسینیه"
+    }
+   }
+  },
+  {
+   "id": "houthis",
+   "religion": "islam",
+   "group": "islam-shia-zaydi",
+   "parent": "zaydiyya",
+   "type": "بزووتنەوەی ئایینی و سیاسی",
+   "status": "living",
+   "names": {
+    "ku": "حووسییەکان (ئەنساروڵڵا)",
+    "orig": "الحوثيون (أنصار الله)",
+    "en": "Houthis (Ansar Allah)",
+    "aka": [
+     "Ansar Allah"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٩٩٠دا لە سەعدەی یەمەن لە بزووتنەوەی زیندووکردنەوەی زەیدییەوە سەریان هەڵدا. سەرچاوەیەکی تر سەرەتاکەیان بە ساڵی ٢٠٠١ دادەنێت.",
+    "e": [
+     [
+      "w-houthi",
+      "was founded in 1992 in Saada Governorate"
+     ],
+     [
+      "saet",
+      "The Ḥūthī movement started in 2001, a few months after the September 11 attacks"
+     ],
+     [
+      "w-houthi",
+      "are a Zaydi revivalist and Shia Islamist political and paramilitary organization that emerged from Yemen in the 1990s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "حوسێن حووسی (کوژراو لە ٢٠٠٤). ئێستا عەبدولمەلیکی برای سەرکردایەتییان دەکات.",
+    "e": [
+     [
+      "w-houthi",
+      "the movement has been mostly led by his brother Abdul-Malik al-Houthi"
+     ],
+     [
+      "saet",
+      "Ḥusayn al-Ḥūthī (d. 2004), the founder of the influential Ḥūthī movement"
+     ],
+     [
+      "saet",
+      "under the leadership of ʿAbd al-Malik al-Ḥūthī"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سەعدە لە باکووری یەمەن. لە مانگی ٩ـی ٢٠١٤دا سەنعایان گرت.",
+    "e": [
+     [
+      "saet",
+      "in northern Yemen, in the areas of Saʿda and Najran"
+     ],
+     [
+      "saet",
+      "capturing Sanaa in September 2014"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک دەوڵەت بە ڕێکخراوی تیرۆریستییان ناساندووە.",
+     "e": [
+      [
+       "w-houthi",
+       "The movement is designated as a terrorist organization by some countries"
+      ]
+     ]
+    },
+    {
+     "t": "بارەها لەگەڵ زانایانی دیاری زەیدیدا ناکۆک بوون.",
+     "e": [
+      [
+       "w-houthi",
+       "resulting in repeated disputes with established Zaydi religious leaders"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕەکانیان لەسەر زەیدییە دامەزراوە، بەڵام وتارەکانی حوسێن حووسی (مەلازم) لایان لە کتێبە کۆنەکانی زەیدی گرنگترن.",
+     "e": [
+      [
+       "w-houthi",
+       "centered its belief system on the Zaydi branch of Islam"
+      ],
+      [
+       "w-houthi",
+       "a work treated by Houthis as more important than older Zaydi theological traditions"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w-houthi": {
+     "title": "Houthis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Houthis"
+    },
+    "saet": {
+     "title": "Zaydī Shīʿism — St Andrews Encyclopaedia of Theology",
+     "url": "https://www.saet.ac.uk/Islam/ZaydiShiism"
+    }
+   }
+  }
+ ]
+}

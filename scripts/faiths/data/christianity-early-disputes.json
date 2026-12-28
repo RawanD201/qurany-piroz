@@ -1,0 +1,5026 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "dynamic-monarchians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "ئادۆپشنیستەکان (بەکوڕکردن)",
+    "orig": "Δυναμικός Μοναρχιανισμός",
+    "en": "Adoptionists (Dynamic Monarchians)",
+    "aka": [
+     "Adoptionism",
+     "Dynamic Monarchianism",
+     "بەکوڕکردن"
+    ]
+   },
+   "begin": {
+    "t": "یەکەم گرووپی ناسراویان لە کۆتاییی سەدەی دووەمدا لە ڕۆما دەرکەوت. هەندێک توێژەر دەڵێن بیرەکە هی یەکەم شوێنکەوتووانی عیسایە و هەندێکی تر ڕەتی دەکەنەوە.",
+    "e": [
+     [
+      "ce",
+      "He came to Rome under Pope Victor (c. 190-200) or earlier"
+     ],
+     [
+      "w",
+      "Some scholars see adoptionism as the belief of the earliest followers of Jesus"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی چوارەم و پێنجەمدا زۆر کەم بوونەوە، کاتێک کڵێسا وەک لادان مەحکوومی کرد.",
+    "e": [
+     [
+      "w",
+      "adoptionist views sharply declined in prominence in the fourth and fifth centuries, as Church leaders condemned it as a heresy"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوێکی توێژەرانەیە بۆ ئەو گرووپانەی کە پێیان وابوو عیسا مرۆڤێک بوو و خوا کردی بە کوڕی خۆی. تیۆدۆتۆس، ئارتێمۆن و پۆڵسی سومەیساتی لەم ڕەوتەدا دادەنرێن.",
+     "e": [
+      [
+       "w",
+       "holds that Jesus was adopted as the Son of God at his baptism, his resurrection, or his ascension"
+      ],
+      [
+       "ce",
+       "distinguished as Dynamistic, or Adoptionist, Monarchians"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک توێژەری نوێ دەڵێن «بەکوڕکردن» و «مۆنارکیانیزمی هێز» یەک شت نین، هەرچەندە زۆر جار تێکەڵ دەکرێن.",
+     "e": [
+      [
+       "w",
+       "as different christologies, while being commonly conflated"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا یەکە و ئەویش باوکە. عیسا مرۆڤ بوو و لە ڕێگەی ڕۆحی پیرۆزەوە هێزی خوایی وەرگرت.",
+     "e": [
+      [
+       "w",
+       "holds there is one God, the Father, and Jesus was a man"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت عیسا پێش لەدایکبوونی وەک کەسێکی خواییی جیا بوونی نەبووە.",
+     "e": [
+      [
+       "w",
+       "but not a pre-existent distinct divine person"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ce": {
+     "title": "Monarchians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10448a.htm"
+    },
+    "w": {
+     "title": "Adoptionism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Adoptionism"
+    }
+   }
+  },
+  {
+   "id": "theodotians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "dynamic-monarchians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "تیۆدۆتۆسییەکان",
+    "orig": "Θεοδοτιανοί",
+    "en": "Theodotians",
+    "aka": [
+     "شوێنکەوتووانی تیۆدۆتۆسی بیزەنتی"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٩٠ لە ڕۆما.",
+    "e": [
+     [
+      "ce",
+      "He came to Rome under Pope Victor (c. 190-200) or earlier"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "تیۆدۆتۆسی بیزەنتی، کە پیشەی چەرمسازی بوو. پاپا ڤیکتۆر لە کڵێسا دەری کرد.",
+    "e": [
+     [
+      "ce",
+      "The founder of the sect was a leather-seller of Byzantium named Theodotus"
+     ],
+     [
+      "w",
+      "was declared heretical by Pope Victor I, and Theodotus was excommunicated"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرووپێکی بچووک بوون و بایەخیان بە زانستە دنیاییەکان دەدا. هەوڵیان دا کڵێسایەکی سەربەخۆ لە ڕۆما دابمەزرێنن، بەڵام سەرکەوتوو نەبوون.",
+     "e": [
+      [
+       "ce",
+       "a sect in which we are told much secular study was carried on"
+      ],
+      [
+       "w",
+       "seems to have been quite small"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تیۆدۆتۆس دەیگوت عیسا مرۆڤێک بوو کە لە کچێکی پاکیزە لەدایک بوو. لە کاتی تەعمیدیدا ڕۆح، کە تیۆدۆتۆس پێی دەگوت مەسیح، لە شێوەی کۆترێکدا هاتە سەری و ئەوسا توانای موعجیزەی پەیدا کرد.",
+     "e": [
+      [
+       "ce",
+       "that at His baptism in the Jordan the Christ came down upon Him in the likeness of a dove"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "دژەکانی دەیانگوت تیۆدۆتۆس لە کاتی چەوساندنەوەدا نکووڵیی لە مەسیح کردبوو و ئەم بیرەی بۆ پاساوی خۆی داهێنا.",
+    "e": [
+     [
+      "ce",
+      "had invented his heresy in order to excuse his fall"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Monarchians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10448a.htm"
+    },
+    "w": {
+     "title": "Theodotus of Byzantium — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Theodotus_of_Byzantium"
+    }
+   }
+  },
+  {
+   "id": "melchizedekians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "theodotians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "مەلکیسادەقییەکان",
+    "orig": "Μελχισεδεκιανοί",
+    "en": "Melchizedekians",
+    "aka": [
+     "Melchisedechians"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی سێیەمدا.",
+    "e": [
+     [
+      "ms",
+      "about the beginning of the 3d century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "تیۆدۆتۆسی بانکدار، قوتابیی تیۆدۆتۆسی چەرمساز.",
+    "e": [
+     [
+      "ce",
+      "his namesake Theodotus the banker"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەپیفانیۆس لە کتێبەکەیدا وەک فیرقەیەکی جیا باسیان دەکات.",
+     "e": [
+      [
+       "ce",
+       "it is refuted at length by St. Epiphanius as Heresy 55"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مەلکیسادەق (پاشا و کاهینەکەی سەردەمی ئیبراهیم لە تەوراتدا) هێزێکی ئاسمانییە و لە عیسا باڵاترە: ئەو تکاکاری فریشتەکانە و عیسا تکاکاری مرۆڤەکان.",
+     "e": [
+      [
+       "ce",
+       "who was the advocate for the angels in heaven, as Jesus Christ was for men upon earth"
+      ],
+      [
+       "ms",
+       "a heavenly power superior to Jesus Christ"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Melchizedekians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/M/melchizedekians.html"
+    },
+    "ce": {
+     "title": "Monarchians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10448a.htm"
+    }
+   }
+  },
+  {
+   "id": "artemonites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "dynamic-monarchians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئارتێمۆنییەکان",
+    "orig": "Ἀρτεμωνῖται",
+    "en": "Artemonites",
+    "aka": [
+     "شوێنکەوتووانی ئارتێمۆن"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٢٣٠ لە ڕۆما.",
+    "e": [
+     [
+      "w",
+      "(fl. c. 230 AD), a prominent Christian teacher in Rome"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئارتێمۆن (ئارتێماس).",
+    "e": [
+     [
+      "w",
+      "a prominent Christian teacher in Rome, who held Adoptionist, or Nontrinitarian views"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەوسابیۆس دەڵێت پۆڵسی سومەیساتی دواتر هەوڵی دا بیرەکەیان زیندوو بکاتەوە.",
+     "e": [
+      [
+       "na",
+       "which Paul of Samosata attempted to revive again in our day"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت باوەڕی یەکەم مامۆستایان و نێردراوان هەمان باوەڕی ئەوانە و تا سەردەمی پاپا ڤیکتۆر پارێزراو بووە. دوای ئەو، لە سەردەمی زێفیرینۆسەوە، گۆڕدراوە.",
+     "e": [
+      [
+       "na",
+       "the truth of the Gospel was preserved until the times of Victor"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکان زۆرتر لەو کتێبەوەن کە ئەوسابیۆس لێی وەرگرتووە و دژیان نووسراوە.",
+    "e": [
+     [
+      "w",
+      "Eusebius' main account of Artemon is found in Ecclesiastical History"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Artemon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Artemon"
+    },
+    "na": {
+     "title": "Church History, Book V (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250105.htm"
+    }
+   }
+  },
+  {
+   "id": "paulianists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "dynamic-monarchians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "پۆڵسییە سومەیساتییەکان",
+    "orig": "Παυλιανισταί",
+    "en": "Paulianists",
+    "aka": [
+     "Paulians",
+     "شوێنکەوتووانی پۆڵسی سومەیساتی"
+    ]
+   },
+   "begin": {
+    "t": "لە شەستەکانی سەدەی سێیەمدا لە ئەنتاکیا.",
+    "e": [
+     [
+      "w",
+      "was patriarch of Antioch from 260 to 268 and the originator of the Paulianist heresy"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پۆڵسی سومەیساتی، پاتریارکی ئەنتاکیا، خەڵکی شاری سومەیسات لەسەر ڕووباری فورات. زەینەب (زێنۆبیا)، شاژنی پاڵمیرا، پشتگیریی دەکرد.",
+    "e": [
+     [
+      "ce",
+      "was protected by Zenobia, the famous Queen of Palmyra"
+     ],
+     [
+      "w",
+      "Paul was born at Samosata into a family of humble origin"
+     ]
+    ]
+   },
+   "end": {
+    "t": "هێشتا لە ساڵی ٣٢٥دا هەبوون: کۆڕی نیقیە بڕیاری دا ئەوانەی دەگەڕێنەوە بۆ کڵێسا دەبێت دووبارە تەعمید بکرێنەوە.",
+    "e": [
+     [
+      "na",
+      "it has been decreed that they must by all means be rebaptized"
+     ],
+     [
+      "na",
+      "First Council of Nicaea (A.D. 325)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆڕێک لە ئەنتاکیا لای برد، بەڵام هەتا ئیمپراتۆر ئۆرێلیان لە ٢٧٢دا شارەکەی نەگرت، لە باڵەخانەی کڵێسا دەرنەچوو.",
+     "e": [
+      [
+       "ce",
+       "Paul could not be driven from his see until the emperor Aurelian took possession of Antioch in 272"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پۆڵس دەیگوت عیسا وەک مرۆڤێکی ئاسایی لەدایک بوو، بەڵام «وشە»ی خوا تێیدا نیشتەجێ بوو و لەبەر پاکییەکەی لەگەڵ خوا یەک بوو.",
+     "e": [
+      [
+       "w",
+       "Paul taught that Jesus was born a mere man, but that he was infused with the divine Logos"
+      ],
+      [
+       "w",
+       "having kept himself free from sin was united with God"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زانیارییەکان لەبارەی ژیانی خۆشگوزەرانی ئەو لە نامەی ئەو ئەسقەفانەوەن کە لایان برد.",
+    "e": [
+     [
+      "ce",
+      "The letter accuses Paul of acquiring great wealth by illicit means"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Paulianists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Paulianists"
+    },
+    "ce": {
+     "title": "Paul of Samosata — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/11589a.htm"
+    },
+    "na": {
+     "title": "First Council of Nicaea (A.D. 325) — New Advent",
+     "url": "https://www.newadvent.org/fathers/3801.htm"
+    }
+   }
+  },
+  {
+   "id": "modalists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "سابێلییەکان (مۆدالیستەکان)",
+    "orig": "Σαβελλιανοί",
+    "en": "Sabellians (Modalists)",
+    "aka": [
+     "Sabellianism",
+     "Modalism",
+     "Monarchians",
+     "Patripassians",
+     "مۆنارکیانی"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی دووەمدا لە ئاسیای بچووک و ڕۆما.",
+    "e": [
+     [
+      "w",
+      "Sabellianism appeared for the first time in the second century in the form of Monarchianism"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سابێلیۆس، کە لە سەرەتای سەدەی سێیەمدا لە ڕۆما وانەی دەگوتەوە، ناسراوترین کەسیان بوو. پێش ئەو نۆئێتۆس و پراکسێئاس هەبوون.",
+    "e": [
+     [
+      "w",
+      "named after Sabellius (fl. c. 215), who taught a form of it in Rome in the 3rd century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «مۆنارکیان» ناو دەبرد، واتە لایەنگرانی یەک دەسەڵاتدار. دژەکانیان لە ڕۆژهەڵات پێیان دەگوتن سابێلی و لە ڕۆژاوا «باوک-ئازارکێش» (پاتریپاسیان).",
+     "e": [
+      [
+       "w",
+       "this movement called themselves 'Monarchians', the Greek Fathers called them 'Sabellians'"
+      ],
+      [
+       "dcb",
+       "the Eastern name for the movement designated Patripassianism in the West"
+      ]
+     ]
+    },
+    {
+     "t": "پاپا کالیستۆس دوای ساڵی ٢١٧ سابێلیۆسی لە کڵێسا دەرکرد.",
+     "e": [
+      [
+       "dcb2",
+       "Soon after his accession Callistus (a.d. 217) excommunicated Sabellius"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت خوا یەک کەسە: باوک، کوڕ و ڕۆحی پیرۆز سێ شێوەی دەرکەوتنی هەمان خوان، نەک سێ کەس.",
+     "e": [
+      [
+       "ce",
+       "the distinctions in the Holy Trinity are energies or modes, not Persons"
+      ],
+      [
+       "w",
+       "three modes or aspects of one divine existence"
+      ]
+     ]
+    },
+    {
+     "t": "بۆیە دژەکانیان دەیانگوت ئەمە واتە باوک خۆی لەسەر خاچ ئازاری چێشت.",
+     "e": [
+      [
+       "ms",
+       "a title given by their opponents to those Christians who deny the distinct personality"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک توێژەر دەڵێن بیری سابێلیۆس خۆی جیاواز بووە لەوەی دواتر دراوەتە پاڵی.",
+    "e": [
+     [
+      "w",
+      "is not the same as Monarchianism"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Sabellianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sabellianism"
+    },
+    "dcb": {
+     "title": "Sabellianism, or Patripassianism — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Sabellianism,_or_Patripassianism"
+    },
+    "dcb2": {
+     "title": "Sabellius, heretic — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Sabellius,_heretic"
+    },
+    "ce": {
+     "title": "Monarchians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10448a.htm"
+    },
+    "ms": {
+     "title": "Patripassians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/patripassians.html"
+    }
+   }
+  },
+  {
+   "id": "noetians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "modalists",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "نۆئێتۆسییەکان",
+    "orig": "Νοητιανοί",
+    "en": "Noetians",
+    "aka": [
+     "شوێنکەوتووانی نۆئێتۆس"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٢٣٠ یان پێش ئەو لە سمیرنا (ئیزمیری ئەمڕۆ).",
+    "e": [
+     [
+      "w",
+      "was a presbyter of the church of Asia Minor about AD 230"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نۆئێتۆس، کە قەشانی شارەکەی دەریان کرد.",
+    "e": [
+     [
+      "w",
+      "which led to his excommunication by local presbyters"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "قوتابییەکانی، ئێپیگۆنۆس و کلیۆمینیس، لە ڕۆما بیرەکەیان بڵاو کردەوە.",
+     "e": [
+      [
+       "dcb",
+       "where he converted Epigonus and Cleomenes"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مەسیح خودی باوکە، واتە باوک خۆی لەدایک بوو، ئازاری چێشت و مرد.",
+     "e": [
+      [
+       "dcb",
+       "Christ was the Father, and that the Father was born and suffered and died"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بیروڕاکانی زۆرتر لە ڕێگەی نووسینەکانی هیپۆلیتۆسەوە ناسراون، کە دژی بوو.",
+    "e": [
+     [
+      "w",
+      "are known chiefly through the writings of Hippolytus"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Noetus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Noetus"
+    },
+    "dcb": {
+     "title": "Noetus, a native of Smyrna — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Noetus,_a_native_of_Smyrna"
+    }
+   }
+  },
+  {
+   "id": "praxeans",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "modalists",
+   "type": "گرووپ",
+   "status": "unknown",
+   "names": {
+    "ku": "پراکسێئاسییەکان",
+    "orig": "Πραξέας",
+    "en": "Praxeans",
+    "aka": [
+     "شوێنکەوتووانی پراکسێئاس"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٢٠٠ لە ڕۆما و قەرتاج.",
+    "e": [
+     [
+      "ms",
+      "The first to whom it was applied were the followers of Praxeas, against whom Tertullian published, about the year 200"
+     ],
+     [
+      "ce",
+      "who went on to Carthage some time before 206-208"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پراکسێئاس، کە لە ئاسیای بچووکەوە هاتبوو.",
+    "e": [
+     [
+      "w",
+      "was a Monarchian from Asia Minor"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دژی مۆنتانییەکان (بزووتنەوەی «پێغەمبەرایەتیی نوێ») بوو و ڕێگری کرد لەوەی کڵێسای ڕۆما دانیان پێدا بنێت. تێرتولیان، کە مەیلی مۆنتانیی هەبوو، کتێبێکی لە دژی نووسی.",
+     "e": [
+      [
+       "w",
+       "was influential in preventing the Roman Church from granting recognition to the New Prophecy"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی تێرتولیان، دەیگوت باوک خۆی هاتە ناو مەریەم، لێی لەدایک بوو و ئازاری چێشت.",
+     "e": [
+      [
+       "na",
+       "He says that the Father Himself came down into the Virgin, was Himself born of her, Himself suffered"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تەنیا لە کتێبی تێرتولیانەوە ناسراوە. هەندێک توێژەر پێیان وایە «پراکسێئاس» تەنیا ناسناوی کەسێکی تر بووە.",
+    "e": [
+     [
+      "dcb",
+      "Some have regarded Praxeas as simply a nick-name"
+     ],
+     [
+      "w",
+      "he is known only by virtue of Tertullian's book"
+     ]
+    ]
+   },
+   "sources": {
+    "ms": {
+     "title": "Patripassians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/patripassians.html"
+    },
+    "ce": {
+     "title": "Monarchians — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10448a.htm"
+    },
+    "w": {
+     "title": "Praxeas — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Praxeas"
+    },
+    "na": {
+     "title": "Against Praxeas (Tertullian) — New Advent",
+     "url": "https://www.newadvent.org/fathers/0317.htm"
+    },
+    "dcb": {
+     "title": "Praxeas, a heretic — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Praxeas,_a_heretic"
+    }
+   }
+  },
+  {
+   "id": "beryllians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "بیریلۆسی بوسرا و لایەنگرانی",
+    "orig": "Βήρυλλος",
+    "en": "Beryllus of Bostra",
+    "aka": [
+     "Beryllians"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی سێیەمدا لە بوسرا، لە باشووری سووریای ئەمڕۆ (ئەو کات هەرێمی عەرەبستان).",
+    "e": [
+     [
+      "na",
+      "whom we mentioned recently as bishop of Bostra in Arabia"
+     ],
+     [
+      "w",
+      "followers of the third-century Alexandrian theologian Origen"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بیریلۆس، ئەسقەفی بوسرا.",
+    "e": [
+     [
+      "dcb",
+      "known in his day as one of the most learned teachers of the church"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئۆریگێن لە کۆڕێکدا وتووێژی لەگەڵ کرد و قایلی کرد بگەڕێتەوە.",
+    "e": [
+     [
+      "dcb",
+      "in leading him back to the orthodox faith"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕوون نییە فیرقەیەکی ڕێکخراو هەبووبێت. ئەوسابیۆس تەنیا باسی ئەسقەفەکە و کۆڕەکە دەکات.",
+     "e": [
+      [
+       "na",
+       "There are still extant writings of Beryllus and of the synod held on his account"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت عیسا پێش ئەوەی ببێتە مرۆڤ بوونێکی جیای نەبووە و خواییبوونەکەی هی خۆی نییە، بەڵکوو هی باوکە کە تێیدا نیشتەجێیە.",
+     "e": [
+      [
+       "na",
+       "did not pre-exist in a distinct form of being of his own"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "na": {
+     "title": "Church History, Book VI (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250106.htm"
+    },
+    "dcb": {
+     "title": "Beryllus, bp. of Bostra — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Beryllus,_bp._of_Bostra"
+    },
+    "w": {
+     "title": "Origenist Crises — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Origenist_Crises"
+    }
+   }
+  },
+  {
+   "id": "arabici",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "عەرەبییەکان (باوەڕدارانی مردنی ڕۆح)",
+    "orig": "Θνητοψυχῖται",
+    "en": "Arabici (Thnetopsychites)",
+    "aka": [
+     "Arabici",
+     "Thnetopsychites"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی سێیەمدا لە هەرێمی عەرەبستانی ڕۆمانی.",
+    "e": [
+     [
+      "w",
+      "were a small Christian sect of the 3rd century"
+     ],
+     [
+      "na",
+      "About the same time others arose in Arabia, putting forward a doctrine foreign to the truth"
+     ]
+    ]
+   },
+   "end": {
+    "t": "بەپێی ئەوسابیۆس، ئۆریگێن لە کۆڕێکدا قسەی بۆ کردن و ڕای پێ گۆڕین.",
+    "e": [
+     [
+      "w",
+      "Origen preached against their view and converted the present Arabici back"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی دامەزرێنەرەکەیان نازانرێت.",
+     "e": [
+      [
+       "w",
+       "The name of their founder is lost to history"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ڕۆح لەگەڵ جەستە دەمرێت و لە ڕۆژی دواییدا هەردووکیان پێکەوە زیندوو دەبنەوە.",
+     "e": [
+      [
+       "w",
+       "the soul was to perish with the body, though both soul and body would be revived again on Judgement Day"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Arabici — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arabici"
+    },
+    "na": {
+     "title": "Church History, Book VI (Eusebius) — New Advent",
+     "url": "https://www.newadvent.org/fathers/250106.htm"
+    }
+   }
+  },
+  {
+   "id": "arians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "ئاریۆسییەکان",
+    "orig": "Ἀρειανοί",
+    "en": "Arians",
+    "aka": [
+     "Arianism",
+     "الآريوسية",
+     "ئاریانیزم"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی چوارەمدا لە ئەسکەندەرییە.",
+    "e": [
+     [
+      "w",
+      "It is traditionally first attributed to Arius, a Christian presbyter who preached and studied in Alexandria, Egypt"
+     ],
+     [
+      "w",
+      "The ecumenical First Council of Nicaea of 325 declared Arianism to be a heresy"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاریۆس (لەدایکبووی ٢٥٠ یان ٢٥٦، مردووی ٣٣٦)، قەشە و زاهیدێک بە ڕەچەڵەک خەڵکی کیرینایکا (لیبیای ئەمڕۆ).",
+    "e": [
+     [
+      "w2",
+      "was a Cyrenaic presbyter and ascetic who became the central catalyst for the Arian controversy"
+     ],
+     [
+      "w2",
+      "250 or 256 – 336) was a Cyrenaic presbyter"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لەناو ئیمپراتۆریەتیی ڕۆمادا دوای ئیمپراتۆر ڤالێنس (مردووی ٣٧٨) لاواز بوو، بەڵام لەناو گۆت، ڤاندال و لۆمباردەکاندا مایەوە: ڤیزیگۆتەکانی ئیسپانیا تا ٥٨٩ و لۆمباردەکان تا سەدەی حەوتەم.",
+    "e": [
+     [
+      "w",
+      "The ruling elite of Visigothic Spain was Arian until 589"
+     ],
+     [
+      "w",
+      "the Lombards were also Arians or Semi-Arians until the 7th century"
+     ],
+     [
+      "w",
+      "Constantius II (337–361) and Valens (364–378) were Arians or Semi-Arians"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆڕی نیقیە (٣٢٥) باوەڕەکەی ڕەت کردەوە. ناکۆکییەکە بەوە نەبڕایەوە: ئیمپراتۆران کۆنستانتیۆسی دووەم و ڤالێنس لایەنگری ئەم ڕەوتە بوون.",
+     "e": [
+      [
+       "w",
+       "The ecumenical First Council of Nicaea of 325 declared Arianism to be a heresy"
+      ],
+      [
+       "w",
+       "The Roman Emperors Constantius II (337–361) and Valens (364–378) were Arians or Semi-Arians"
+      ]
+     ]
+    },
+    {
+     "t": "ئولفیلاس، کە ئەسقەفێکی ئەم ڕەوتە بوو، مەسیحییەتی بۆ گۆتەکان برد و کتێبی پیرۆزی وەرگێڕایە سەر زمانی گۆتی.",
+     "e": [
+      [
+       "ce",
+       "who translated the Scriptures into Maeso-Gothic"
+      ],
+      [
+       "w",
+       "became a missionary to the Goths"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت کوڕ دروستکراوی خوایە: خوا پێش هەموو شتێک دروستی کردووە و کوڕ وەک خوا هەتاهەتایی نییە.",
+     "e": [
+      [
+       "w2",
+       "was rather created directly by God the Father before anything else as the true Firstborn"
+      ],
+      [
+       "w2",
+       "Arius held that Jesus Christ was not coeternal with God the Father"
+      ]
+     ]
+    },
+    {
+     "t": "ڕستە بەناوبانگەکەی ئاریۆس: «کاتێک هەبوو کە کوڕ نەبوو.»",
+     "e": [
+      [
+       "w2",
+       "that there was a time when the Son was not"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت کوڕ لەژێر دەسەڵاتی باوکدایە و لە هەمان گەوهەری ئەو نییە.",
+     "e": [
+      [
+       "w",
+       "holds that the Son is distinct from the Father and therefore subordinate to him"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "«ئاریۆسی» ناوێکە دژەکانیان داویانە و خۆیان بەکاریان نەهێناوە. توێژەرانی نوێ دەڵێن لایەنێکی یەکگرتووی «ئاریۆسی» هەرگیز نەبووە، بەڵکوو چەند گرووپێکی جیاواز بوون.",
+    "e": [
+     [
+      "w",
+      "it was not what the followers of Arius's teachings called themselves"
+     ],
+     [
+      "w",
+      "no single, coherent \"Arian\" party existed"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Arianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arianism"
+    },
+    "w2": {
+     "title": "Arius — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arius"
+    },
+    "ce": {
+     "title": "Arianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01707c.htm"
+    }
+   }
+  },
+  {
+   "id": "semi-arians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "arians",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "نیمچەئاریۆسییەکان (هۆمۆیئووسی)",
+    "orig": "Ὁμοιουσιανοί",
+    "en": "Homoiousians (Semi-Arians)",
+    "aka": [
+     "Semi-Arians",
+     "Homoiousians"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٣٥٨دا وەک لایەنێکی ڕێکخراو دەرکەوتن.",
+    "e": [
+     [
+      "ce",
+      "for the party of reaction headed by Basil of Ancyra in 358"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "باسیلی ئەنقەرە.",
+    "e": [
+     [
+      "ce",
+      "for the party of reaction headed by Basil of Ancyra in 358"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕێگەیەکی ناوەڕاستیان دەویست لەنێوان نیقیەییەکان و ئاریۆسییە توندەکاندا.",
+     "e": [
+      [
+       "ce2",
+       "These men of the Via Media were named Semi-Arians"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت کوڕ گەوهەرێکی «هاوشێوە»ی هەیە لەگەڵ باوک (homoiousios)، نەک «هەمان» گەوهەر (homoousios). جیاوازیی دوو وشەکە لە یۆنانیدا تەنیا یەک پیتە.",
+     "e": [
+      [
+       "w",
+       "Semi-Arians asserted that the Son was \"of a similar substance\" (homoiousios) as the Father"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "«نیمچەئاریۆسی» ناوێکە دژەکانیان بۆیان داناوە و بۆ گرووپی جیاوازیش بەکار هاتووە.",
+    "e": [
+     [
+      "ce",
+      "A name frequently given to the conservative majority in the East in the fourth century"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Semiarians and Semiarianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/13693b.htm"
+    },
+    "ce2": {
+     "title": "Arianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01707c.htm"
+    },
+    "w": {
+     "title": "Semi-Arianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Semi-Arianism"
+    }
+   }
+  },
+  {
+   "id": "homoians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "arians",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "هۆمۆیییەکان (ئاکاکیۆسییەکان)",
+    "orig": "Ὅμοιοι",
+    "en": "Homoians (Acacians)",
+    "aka": [
+     "Acacians",
+     "Homoeans"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٣٥٧دا لە کۆڕێکی شاری سیرمیۆم (سربیای ئەمڕۆ).",
+    "e": [
+     [
+      "w",
+      "we cannot with confidence detect it before the year 357, when it appears in the Second Sirmian Creed"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاکاکیۆس، ئەسقەفی قەیسەرییەی فەلەستین.",
+    "e": [
+     [
+      "w",
+      "Akakius of Caesarea is usually regarded as the leader of the Homoian Arians par excellence"
+     ],
+     [
+      "ms",
+      "followers of Acacius, Monophthalmus, bishop of Cesarea"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بۆ ماوەیەکی زۆری ناکۆکیی سەدەی چوارەم باڵادەست بوون و لە مەسیحیکردنی گۆتەکاندا ڕۆڵی گەورەیان هەبوو.",
+     "e": [
+      [
+       "w",
+       "that dominated the church during much of the fourth-century Arian Controversy"
+      ],
+      [
+       "w",
+       "played a major role in the Christianization of the Goths"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا دەیانگوت کوڕ «وەک» باوکە (homoios) و باسی گەوهەریان نەدەکرد.",
+     "e": [
+      [
+       "ce",
+       "and the later homoios of the Acacians"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Homoian — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Homoian"
+    },
+    "ms": {
+     "title": "Acacians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/acacians.html"
+    },
+    "ce": {
+     "title": "Eunomianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05605a.htm"
+    }
+   }
+  },
+  {
+   "id": "anomoeans",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "arians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئانۆمۆیییەکان (یونۆمیۆسییەکان)",
+    "orig": "Ἀνόμοιοι",
+    "en": "Anomoeans (Eunomians)",
+    "aka": [
+     "Eunomians",
+     "Aetians",
+     "Heterousians"
+    ]
+   },
+   "begin": {
+    "t": "لە پەنجاکانی سەدەی چوارەمدا.",
+    "e": [
+     [
+      "ce",
+      "Ordained deacon at Antioch in 350"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئایتیۆس و قوتابییەکەی یونۆمیۆس، کە لە ٣٦٠دا بوو بە ئەسقەفی کیزیکۆس.",
+    "e": [
+     [
+      "ce",
+      "The history of the new school coincides with the life-history of Aëtius and Eunomius"
+     ],
+     [
+      "dcb",
+      "bp. of Cyzicus (360-364) after the expulsion of Eleusius"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی پێنجەمدا هێشتا هەبوون: فیلۆستۆرگیۆس مێژووی کڵێسای لە دیدی ئەوانەوە نووسی.",
+    "e": [
+     [
+      "w",
+      "In the 5th century, the Anomoean presbyter Philostorgius wrote an Anomoean church history"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "توندترین باڵی دژ بە نیقیە بوون. ناویان لە وشەیەکی یۆنانییەوە هاتووە کە واتای «جیاواز» دەگەیەنێت.",
+     "e": [
+      [
+       "w",
+       "were a sect that held to an extreme form of Arianism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت کوڕ لە گەوهەردا و لە هەموو شتێکی تردا لە باوک ناچێت.",
+     "e": [
+      [
+       "ce",
+       "they asserted that in substance and in all else the Son is unlike the Father"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ce": {
+     "title": "Eunomianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05605a.htm"
+    },
+    "dcb": {
+     "title": "Eunomius, bp. of Cyzicus — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Eunomius,_bp._of_Cyzicus"
+    },
+    "w": {
+     "title": "Anomoeanism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Anomoeanism"
+    }
+   }
+  },
+  {
+   "id": "pneumatomachi",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "arians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "دژانی ڕۆحی پیرۆز (مەقدۆنییەکان)",
+    "orig": "Πνευματομάχοι",
+    "en": "Pneumatomachi (Macedonians)",
+    "aka": [
+     "Macedonians",
+     "Tropici"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی چوارەمدا.",
+    "e": [
+     [
+      "w",
+      "during the latter half of the 4th, and the beginning of the 5th centuries"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بە مەقدۆنیۆس، ئەسقەفی قوستەنتینییە، دەبەسترێنەوە، کە لە ٣٦٠دا لابرا.",
+    "e": [
+     [
+      "ce",
+      "caused him to be deposed by the Acacian party and succeeded by Eudoxius in 360"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوچەکانی دەوروبەری دەردەنیل. لە میسریش گرووپێکی هاوشێوە بە ناوی «ترۆپیکی» هەبوو.",
+    "e": [
+     [
+      "w",
+      "flourished in the regions adjacent to the Hellespont"
+     ],
+     [
+      "w",
+      "the Tropici in Alexandria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە بە یۆنانی واتای «ئەوانەی دژی ڕۆح دەجەنگن» دەگەیەنێت.",
+     "e": [
+      [
+       "ce",
+       "hence the name Pneumatomachi or Combators against the Spirit"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خواییبوونی ڕۆحی پیرۆزیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "ce",
+       "They denied the divinity of the Holy Ghost"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Pneumatomachi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pneumatomachi"
+    },
+    "ce": {
+     "title": "Pneumatomachi — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/12174a.htm"
+    }
+   }
+  },
+  {
+   "id": "photinians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "dynamic-monarchians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "فۆتینۆسییەکان",
+    "orig": "Φωτεινιανοί",
+    "en": "Photinians",
+    "aka": [
+     "شوێنکەوتووانی فۆتینۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی چوارەمدا، پێش ساڵی ٣٤٤.",
+    "e": [
+     [
+      "ce",
+      "condemned them both at the Synod of Antioch (344)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فۆتینۆس، ئەسقەفی سیرمیۆم (سربیای ئەمڕۆ) و قوتابیی مارسێلۆسی ئەنقەرە. لە ٣٧٦دا مرد.",
+    "e": [
+     [
+      "w",
+      "was a Christian bishop of Sirmium in Pannonia Secunda"
+     ],
+     [
+      "w",
+      "where he was a student and later a deacon of bishop Marcellus"
+     ],
+     [
+      "w",
+      "Photinus (Greek: Φωτεινός; died 376) was a Christian bishop"
+     ]
+    ]
+   },
+   "end": {
+    "t": "تا بەشێک لە سەدەی پێنجەم مانەوە.",
+    "e": [
+     [
+      "ms",
+      "They flourished in the 4th and part of the 5th century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە چەند کۆڕێکدا مەحکووم کرا، بەڵام خەڵکی شارەکەی پشتیان گرت و سەرەتا نەتوانرا لاببرێت.",
+     "e": [
+      [
+       "ce",
+       "this was impossible owing to an outbreak of the populace in his favour"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "فۆتینۆس دەیگوت عیسا خوا نەبوو و «وشە»ی خوا پێش دووگیانبوونی مەریەم وەک کەسێک بوونی نەبوو.",
+     "e": [
+      [
+       "w",
+       "Jesus was not divine and the Logos did not exist before the conception of Jesus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ce": {
+     "title": "Photinus — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/12043a.htm"
+    },
+    "w": {
+     "title": "Photinus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Photinus"
+    },
+    "ms": {
+     "title": "Photinians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/photinians.html"
+    }
+   }
+  },
+  {
+   "id": "marcellians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "modalists",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "مارسێلۆسییەکانی ئەنقەرە",
+    "orig": "Μαρκελλιανοί",
+    "en": "Marcellians of Ancyra",
+    "aka": [
+     "شوێنکەوتووانی مارسێلۆس"
+    ]
+   },
+   "begin": {
+    "t": "پێش ساڵی ٣٣٦ لە ئەنقەرە.",
+    "e": [
+     [
+      "w",
+      "Marcellus was deposed at Constantinople in 336"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مارسێلۆس، ئەسقەفی ئەنقەرە، کە دژێکی توندی ئاریۆس بوو. نزیکەی ساڵی ٣٧٤ مرد.",
+    "e": [
+     [
+      "ce",
+      "a strong opponent of Arianism"
+     ],
+     [
+      "w",
+      "died c. 374) was a Greek Christian prelate"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە قوستەنتینییە مەحکووم کرا، بەڵام پاپا یولیۆسی یەکەم لە ڕۆما بێتاوانی کرد.",
+     "e": [
+      [
+       "ce",
+       "declared Marcellus innocent of the charges brought against him"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تۆمەتبار کرا بەوەی کە دەڵێت سێیەتی لە خوادا تەنیا قۆناغێکی کاتییە.",
+     "e": [
+      [
+       "w",
+       "Marcellus was accused of maintaining that the Trinity of persons in the Godhead was but a transitory dispensation"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لە سەردەمی خۆیشیدا ناکۆکی هەبوو کە ئایا ئەم تۆمەتە ڕاستە.",
+    "e": [
+     [
+      "ms",
+      "great diversity of opinion prevailed in his day on the justness of charging Marcellus"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Marcellus of Ancyra — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Marcellus_of_Ancyra"
+    },
+    "ce": {
+     "title": "Marcellus of Ancyra — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/09642a.htm"
+    },
+    "ms": {
+     "title": "Marcellians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/M/marcellians.html"
+    }
+   }
+  },
+  {
+   "id": "apollinarists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئاپۆلیناریۆسییەکان",
+    "orig": "Ἀπολλιναρισταί",
+    "en": "Apollinarists",
+    "aka": [
+     "Apollinarians",
+     "Dimoeritae"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی چوارەمدا.",
+    "e": [
+     [
+      "ce",
+      "flourished in the latter half of the fourth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاپۆلیناریۆس، ئەسقەفی لازقیە لە سووریا. سەرەتا لای گەورە مامۆستایانی نیقیەیی زۆر بەڕێز بوو.",
+    "e": [
+     [
+      "ce",
+      "was at first highly esteemed by men like St. Athanasius, St. Basil, and St. Jerome"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی یەکەمی قوستەنتینییە (٣٨١) ڕەتی کردەوە و لە چەند دەیەیەکدا نەما.",
+    "e": [
+     [
+      "w",
+      "deemed heretical by the First Council of Constantinople in 381 and virtually died out within the following decades"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە «دیمۆیریتای»یش (دوو لە سێ) ناسراون، چونکە دەیانگوت مەسیح تەنیا دوو بەش لە سێ بەشی مرۆڤی وەرگرت.",
+     "e": [
+      [
+       "dcb",
+       "another name for the followers of Apollinarius"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مەسیح جەستە و هەستی مرۆڤی هەبوو، بەڵام عەقڵی مرۆییی نەبوو: «وشە»ی خوایی جێی ئەوی گرتبووەوە.",
+     "e": [
+      [
+       "ce",
+       "but no human rational mind, the Divine Logos taking the place of this last"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ce": {
+     "title": "Apollinarianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01615b.htm"
+    },
+    "w": {
+     "title": "Apollinarism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apollinarism"
+    },
+    "dcb": {
+     "title": "Dimoeritae, followers of Apollinarius — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Dimoeritae,_followers_of_Apollinarius"
+    }
+   }
+  },
+  {
+   "id": "antidicomarianites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "unknown",
+   "names": {
+    "ku": "دژانی پاکیزەیی هەمیشەیی مەریەم (ئانتیدیکۆماریانی)",
+    "orig": "Ἀντιδικομαριανῖται",
+    "en": "Antidicomarianites",
+    "aka": [
+     "Antidicomarians"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان سەدەی سێیەم و پێنجەمدا.",
+    "e": [
+     [
+      "w",
+      "a Christian sect active from the 3rd to the 5th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژهەڵات، بەتایبەتی عەرەبستان بەپێی ئەپیفانیۆس.",
+    "e": [
+     [
+      "ce",
+      "An Eastern sect which flourished about A.D. 200 to 400"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە ئەپیفانیۆس دایناوە و واتاکەی «دژانی مەریەم»ە.",
+     "e": [
+      [
+       "w",
+       "Their name was invented by an opponent, Epiphanius of Salamis"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت دوای لەدایکبوونی عیسا، مەریەم و یوسف وەک ژن و مێرد ژیاون و منداڵیان بووە.",
+     "e": [
+      [
+       "ce",
+       "afterwards Joseph and Mary lived in wedlock and had many other children"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "گومان لەوە هەیە کە فیرقەیەکی ڕێکخراو بووبن، چونکە تەنیا ئەپیفانیۆس باسیان دەکات.",
+    "e": [
+     [
+      "w",
+      "The existence of the Antidicomarians as an organized sect may be doubted"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Antidicomarians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Antidicomarians"
+    },
+    "ce": {
+     "title": "Antidicomarianites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01562a.htm"
+    }
+   }
+  },
+  {
+   "id": "helvidians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "هێلڤیدیۆس و لایەنگرانی",
+    "orig": "Helvidius",
+    "en": "Helvidians",
+    "aka": [
+     "Helvidiani"
+    ]
+   },
+   "begin": {
+    "t": "پێش ساڵی ٣٨٣ لە ڕۆما.",
+    "e": [
+     [
+      "w",
+      "the author of a work written prior to 383 against the belief in the perpetual virginity of Mary"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هێلڤیدیۆس. کتێبەکەی نەماوە و تەنیا لە وەڵامەکەی جیرۆمەوە ناسراوە.",
+    "e": [
+     [
+      "dcb",
+      "The only extant contemporary notice of him is the short tract against him by St. Jerome"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جیرۆم کتێبێکی لەسەر پاکیزەیی هەمیشەیی مەریەم لە وەڵامیدا نووسی.",
+     "e": [
+      [
+       "w",
+       "wrote a treatise known under the title The Perpetual Virginity of Blessed Mary"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هێلڤیدیۆس دەیگوت «برا و خوشکەکانی عیسا» لە ئینجیلدا منداڵی مەریەم و یوسفن.",
+     "e": [
+      [
+       "w",
+       "Mary had normal marital relations with Joseph and additional children after the miraculous conception and birth of Jesus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Helvidius — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Helvidius"
+    },
+    "dcb": {
+     "title": "Helvidius, a Western writer — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Helvidius,_a_Western_writer"
+    }
+   }
+  },
+  {
+   "id": "bonosians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بۆنۆسۆسییەکان",
+    "orig": "Bonosiani",
+    "en": "Bonosians",
+    "aka": [
+     "شوێنکەوتووانی بۆنۆسۆس"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی چوارەمدا.",
+    "e": [
+     [
+      "dcb",
+      "was bp. of Sardica in Illyria at the end of the 4th cent"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بۆنۆسۆس، ئەسقەفی ساردیکا (سۆفیای ئەمڕۆ).",
+    "e": [
+     [
+      "w",
+      "Bonosus was a Bishop of Sardica in the latter part of the fourth century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆڕی کاپوا (٣٩١) کێشەکەی دایە دەست ئەسقەفانی دراوسێی. ئەوان مەحکوومیان کرد و لایان برد. دوای ئەوە فیرقەیەکی سەربەخۆی دامەزراند و ئەوانەی دەهاتنە لایان دووبارە تەعمید دەکرانەوە.",
+     "e": [
+      [
+       "dcb",
+       "The synod was unwilling to consider the question, and transferred it to Anysius"
+      ],
+      [
+       "dcb",
+       "Bonosus was condemned for heretical teaching, deposed"
+      ],
+      [
+       "w",
+       "After the condemnation of Bonosus, he started his own sect"
+      ],
+      [
+       "w",
+       "The Bonosians rebaptized converts"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک هێلڤیدیۆس دەیگوت مەریەم دوای عیسا منداڵی تری لە یوسف بووە.",
+     "e": [
+      [
+       "dcb",
+       "whom he affirmed to have been the natural offspring of Joseph and Mary"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "dcb": {
+     "title": "Bonosus, founder of Bonosiani sect — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Bonosus,_founder_of_Bonosiani_sect"
+    },
+    "w": {
+     "title": "Bonosus of Sardica — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bonosus_of_Sardica"
+    }
+   }
+  },
+  {
+   "id": "collyridians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "گرووپ",
+   "status": "unknown",
+   "names": {
+    "ku": "کۆلیریدییەکان",
+    "orig": "Κολλυριδιανοί",
+    "en": "Collyridians",
+    "aka": [
+     "Collyridianism",
+     "الكليريدية",
+     "المريميون"
+    ]
+   },
+   "begin": {
+    "t": "ئەپیفانیۆس نزیکەی ساڵی ٣٧٥ باسیان دەکات.",
+    "e": [
+     [
+      "w",
+      "they are only mentioned in the Panarion of Epiphanius and possibly in the Quran"
+     ],
+     [
+      "ms",
+      "a sect of heretics which arose towards the close of the fourth century"
+     ],
+     [
+      "w2",
+      "It was written in Koine Greek beginning in AD 374 or 375"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەپیفانیۆس دەڵێت لە تراکیا (باشووری ڕۆژهەڵاتی بەلکان)ەوە هاتنە عەرەبستان.",
+    "e": [
+     [
+      "dcb",
+      "certain women who had brought from Thrace into Arabia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی ئەپیفانیۆس، گرووپێکی ژنان بوون. لە ڕۆژی دیاریکراودا کولێرەیەکیان پێشکەشی مەریەم دەکرد و دواتر دەیانخوارد. ناوەکە لە وشەی یۆنانیی «کۆلیریس»ەوە هاتووە، واتە کولێرە.",
+     "e": [
+      [
+       "dcb",
+       "the chief being the offering of a cake (κολλυρίς), and the partaking of it by the worshippers"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەگوترێت مەریەمیان وەک خواوەند پەرستووە.",
+     "e": [
+      [
+       "w",
+       "described as having worshipped Mary, the mother of Jesus, as a goddess"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆر توێژەر گومانیان لە بوونیان هەیە، چونکە تاکە سەرچاوە ئەپیفانیۆسە. هەندێک نووسەر ئایەتی ١١٦ی سوورەتی «المائدة»یان پێوە بەستوون، کە تێیدا خوا لە عیسا دەپرسێت ئایا بە خەڵکی گوتووە خۆی و دایکی بکەن بە دوو خوا. هەندێک توێژەری تر دەڵێن ئایەتەکە مەرج نییە باسی فیرقەیەکی دیاریکراو بکات.",
+    "e": [
+     [
+      "w",
+      "The existence of this sect is seen as doubtful by many scholars"
+     ],
+     [
+      "w",
+      "Some have connected these references to the Collyridian sect"
+     ],
+     [
+      "w",
+      "can be understood as a rhetorical statement"
+     ],
+     [
+      "w",
+      "in Surah 5 (5:73, 5:75, 5:116)"
+     ],
+     [
+      "quran",
+      "did you say to the people, 'Take me and my mother as deities besides Allah?"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Collyridianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Collyridianism"
+    },
+    "ms": {
+     "title": "Collyridians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/C/collyridians.html"
+    },
+    "dcb": {
+     "title": "Collyridians — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Collyridians"
+    },
+    "w2": {
+     "title": "Panarion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Panarion"
+    },
+    "quran": {
+     "title": "Quran 5:116 – Quran.com",
+     "url": "https://quran.com/5/116"
+    }
+   }
+  },
+  {
+   "id": "psathyrians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "arians",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "پساتیرییەکان (لایەنگرانی مارینۆس)",
+    "orig": "Ψαθυριανοί",
+    "en": "Psathyrians",
+    "aka": [
+     "Psatyrians",
+     "Douleians",
+     "Marinus"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی چوارەمدا لە قوستەنتینییە.",
+    "e": [
+     [
+      "ms",
+      "Brought to trial in the Council of Antioch, A.D. 360"
+     ],
+     [
+      "ms",
+      "a zealous pastry-cook (ψαθυροπώλης) of Constantinople"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مارینۆس، ئەسقەفێکی خەڵکی تراکیا.",
+    "e": [
+     [
+      "na",
+      "But Marinus whom they had summoned out of Thrace before Dorotheus"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای ٣٥ ساڵ جیابوونەوە لەگەڵ ئاریۆسییەکانی تر یەکیان گرتەوە.",
+    "e": [
+     [
+      "na",
+      "continued thus divided among themselves during the space of thirty-five years, were reunited"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئاریۆسییەکان پرسیاریان لە یەکتر دەکرد: ئایا دەکرێت بە خوا بگوترێت «باوک» پێش ئەوەی کوڕ هەبێت؟ دۆرۆتیۆس گوتی نەخێر و مارینۆس گوتی بەڵێ.",
+    "e": [
+     [
+      "na",
+      "it was asked whether God could be called 'Father' before the Son had subsistence"
+     ],
+     [
+      "na",
+      "Dorotheus therefore being sent for by them from Antioch maintained that God neither was nor could be called Father"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناویان لە پیشەی لایەنگرێکیانەوە هاتووە: تیۆکتیستۆسی سووری، کە کێکفرۆش بوو. سێلیناس، ئەسقەفی گۆتەکانیش، لایەنگرییان بوو.",
+     "e": [
+      [
+       "na",
+       "was Theoctistus, a Syrian by birth, and a cake-seller"
+      ],
+      [
+       "na",
+       "Selenas bishop of the Goths adopted the views of this party"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت باوک هەمیشە باوک بووە، تەنانەت کاتێک کوڕ هێشتا نەبوو. دەشیانگوت کوڕ لە نەبوونەوە دروست کراوە.",
+     "e": [
+      [
+       "na",
+       "asserted that the Father had always been Father, even when the Son was not"
+      ],
+      [
+       "ms",
+       "that he was taken from nothing, or made of nothing"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Psathyrians or Psatyrians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/P/psathyrians-or-psatyrians.html"
+    },
+    "na": {
+     "title": "Church History, Book V (Socrates Scholasticus) — New Advent",
+     "url": "https://www.newadvent.org/fathers/26015.htm"
+    }
+   }
+  },
+  {
+   "id": "melitians-egypt",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "کڵێسای جیابووەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "میلیتییەکانی میسر",
+    "orig": "Μελιτιανοί",
+    "en": "Melitians of Egypt",
+    "aka": [
+     "کڵێسای شەهیدان",
+     "Church of the Martyrs"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٣٠٦ لە میسر.",
+    "e": [
+     [
+      "w",
+      "They were founded about 306 by Bishop Melitius of Lycopolis"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میلیتیۆس، ئەسقەفی لیکۆپۆلیس (ئەسیووتی ئەمڕۆ).",
+    "e": [
+     [
+      "w2",
+      "Melitius or Meletius (died 327) was bishop of Lycopolis in Egypt"
+     ]
+    ]
+   },
+   "end": {
+    "t": "وەک گرووپێکی بچووک تا سەدەی هەشتەم مانەوە.",
+    "e": [
+     [
+      "w",
+      "survived as a small group into the eighth century"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لەسەر ئەوە بوو چۆن مامەڵە لەگەڵ ئەو مەسیحییانە بکرێت کە لە کاتی چەوساندنەوەکەی دیۆکلێتیاندا نکووڵییان لە باوەڕەکەیان کردبوو و دەیانویست بگەڕێنەوە.",
+    "e": [
+     [
+      "w",
+      "the ease with which lapsed Christians were received back into communion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە «کڵێسای شەهیدان» ناو دەبرد. کۆڕێکی ئەسقەفانی میسر لە ٣٠٦دا میلیتیۆسی لابرد.",
+     "e": [
+      [
+       "w",
+       "sometimes called the Church of the Martyrs"
+      ],
+      [
+       "dcb",
+       "A synod of Egyptian bishops under Peter deposed Meletius (a.d. 306)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا لەگەڵ کڵێسای گەورە جیاواز نەبوون. دەیانگوت نابێت بەئاسانی ڕێگە بە هەڵگەڕاوەکان بدرێت بگەڕێنەوە.",
+     "e": [
+      [
+       "w2",
+       "Melitius began to refuse to accept in communion those Christians who had renounced their faith"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لەگەڵ «ملێتیۆسییەکانی ئەنتاکیا» تێکەڵ نەکرێن، کە کێشەیەکی جیاوازە.",
+    "e": [
+     [
+      "w3",
+      "For the similarly-named schism in Egypt, see Melitians"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Melitians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Melitians"
+    },
+    "w2": {
+     "title": "Melitius of Lycopolis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Melitius_of_Lycopolis"
+    },
+    "dcb": {
+     "title": "Meletius, bp. of Lycopolis — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Meletius,_bp._of_Lycopolis"
+    },
+    "w3": {
+     "title": "Meletius of Antioch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Meletius_of_Antioch"
+    }
+   }
+  },
+  {
+   "id": "meletians-antioch",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "لایەن",
+   "status": "extinct",
+   "names": {
+    "ku": "ملێتیۆسییەکان و ئوستاتیۆسییەکانی ئەنتاکیا",
+    "orig": "Μελετιανοί",
+    "en": "Meletians and Eustathians of Antioch",
+    "aka": [
+     "Meletian schism",
+     "Paulinians"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٣٦٠دا، کاتێک ملێتیۆس کرا بە پاتریارکی ئەنتاکیا.",
+    "e": [
+     [
+      "w",
+      "was a Christian patriarch of Antioch from 360 until his death in 381"
+     ]
+    ]
+   },
+   "end": {
+    "t": "نزیکەی ساڵی ٤١٣، لە سەردەمی ئەلێکساندەری ئەسقەفدا، کێشەکە چارەسەر بوو.",
+    "e": [
+     [
+      "dcb",
+      "was not finally healed till Alexander became bp, of Antioch, a.d. 413"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هەردوو لا لایەنگری نیقیە بوون. ئوستاتیۆسییەکان ملێتیۆسیان ڕەت دەکردەوە، چونکە ئەسقەفە ئاریۆسییەکان دەستنیشانیان کردبوو و پاولینۆسیان وەک ئەسقەف دانا.",
+    "e": [
+     [
+      "dcb",
+      "with whom they were doctrinally agreed, in consequence of his having been appointed and consecrated by Arians"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناکۆکییەکە مەسیحییەکانی جیهانی کرد بە دوو بەش: ڕۆما و میسر پشتی پاولینۆسیان گرت و زۆربەی ڕۆژهەڵات پشتی ملێتیۆس.",
+     "e": [
+      [
+       "ms",
+       "the Occidentals and Egyptians recognising Paulinus as the true bishop of Antioch"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جیاوازییەکەیان لەسەر کەسی ئەسقەف بوو، نەک لەسەر باوەڕ.",
+     "e": [
+      [
+       "ms",
+       "In this way two parties were formed among the Nicenes at Antioch"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Meletius of Antioch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Meletius_of_Antioch"
+    },
+    "dcb": {
+     "title": "Paulinus, bp. Eustathian party at Antioch — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Paulinus,_bp._Eustathian_party_at_Antioch"
+    },
+    "ms": {
+     "title": "Meletians — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/M/meletians.html"
+    }
+   }
+  },
+  {
+   "id": "nestorius-party",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "لایەن",
+   "status": "extinct",
+   "names": {
+    "ku": "لایەنی نەستۆریۆس",
+    "orig": "Νεστοριανοί",
+    "en": "Party of Nestorius",
+    "aka": [
+     "Nestorians (in the Roman Empire)",
+     "نەستۆری"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٤٢٨دا، کاتێک نەستۆریۆس بوو بە ئەسقەفی گەورەی قوستەنتینییە.",
+    "e": [
+     [
+      "w",
+      "served as Archbishop of Constantinople from 10 April 428 to 11 July 431"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نەستۆریۆس، کە لە قوتابخانەی ئەنتاکیا پێگەیشتبوو.",
+    "e": [
+     [
+      "w",
+      "He was a Christian theologian from the Catechetical School of Antioch"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی ئەفەسۆس (٤٣١) لای برد. لە ٤٣٥دا فەرمان درا کتێبەکانی بسووتێنرێن و خۆیشی بۆ میسر دوور خرایەوە.",
+    "e": [
+     [
+      "w",
+      "he was condemned and deposed from his see by the Council of Ephesus"
+     ],
+     [
+      "ce",
+      "An edict of Theodosius II, 30 July, 435, condemned his writings to be burnt"
+     ],
+     [
+      "dcb",
+      "though he was actually taken to Egypt instead"
+     ],
+     [
+      "w",
+      "Archbishop of Constantinople from 10 April 428 to 11 July 431"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە هەمان کاتدا کۆڕێکی دژ بەو، بە سەرۆکایەتیی یۆحەنای ئەنتاکیا، نەستۆریۆسی بێتاوان کرد و سیریلی ئەسکەندەرییەی لابرد.",
+     "e": [
+      [
+       "w",
+       "the counter-council led by John I of Antioch vindicated him and deposed Cyril in return"
+      ]
+     ]
+    },
+    {
+     "t": "کڵێسای ڕۆژهەڵات (ئاشووری) زۆر جار بە «نەستۆری» ناو براوە، بەڵام توێژەران ئەم ناوە بە نادروست دەزانن. ئەو کڵێسایە لە شوێنی خۆیدا باس کراوە.",
+     "e": [
+      [
+       "w2",
+       "the \"Nestorian\" appellation has been called \"a lamentable misnomer\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نەستۆریۆس پێی باش بوو مەریەم بە «دایکی مەسیح» (Christotokos) ناو ببرێت، بۆ ئەوەی سروشتی خوایی و مرۆیی تێکەڵ نەکرێن.",
+     "e": [
+      [
+       "w",
+       "He proposed instead the title of Christotokos (\"Christ-bearer\")"
+      ],
+      [
+       "w",
+       "in order that Christ's human and divine natures not be confused"
+      ]
+     ]
+    },
+    {
+     "t": "دژەکانی دەیانگوت مەسیحی کردووە بە دوو کەس. خۆی ئەمەی ڕەت دەکردەوە و دەیگوت دوو سروشت لە یەک کەسدا دەپەرسترێن.",
+     "e": [
+      [
+       "ce",
+       "two Natures which are adored in the one Person of the Only-begotten"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«بازاڕی هێراکلیدێس» کە لە دوورخراوەییدا نووسیویەتی.",
+     "e": [
+      [
+       "w3",
+       "the Bazaar of Heracleides, composed during his exile"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Nestorius — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nestorius"
+    },
+    "ce": {
+     "title": "Nestorius and Nestorianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10755a.htm"
+    },
+    "dcb": {
+     "title": "Nestorius and Nestorianism — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Nestorius_and_Nestorianism"
+    },
+    "w2": {
+     "title": "Church of the East — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_the_East"
+    },
+    "w3": {
+     "title": "Nestorianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nestorianism"
+    }
+   }
+  },
+  {
+   "id": "eutychians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "یوتیکییەکان",
+    "orig": "Εὐτυχιανισταί",
+    "en": "Eutychians",
+    "aka": [
+     "Eutychianism"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٤٤٨دا لە قوستەنتینییە.",
+    "e": [
+     [
+      "dcb",
+      "due the definite charges first brought against him at Constantinople in 448"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یوتیکیس، سەرۆکی دێرێک لە نزیک قوستەنتینییە کە سێ سەد ڕاهیبی لەژێر دەستدا بوو.",
+    "e": [
+     [
+      "dcb",
+      "Eutyches was archimandrite of a monastery near Constantinople"
+     ],
+     [
+      "dcb",
+      "had presided over his 300 monks"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆڕی خەلقیدۆن (٤٥١) ڕەتی کردەوە و کڵێسا میافیزییەکانیش هەمان بیریان ڕەت کردووەتەوە.",
+     "e": [
+      [
+       "w",
+       "Eutychianism was rejected at the Fourth Ecumenical Council in Chalcedon in 451"
+      ],
+      [
+       "w",
+       "Miaphysites condemned Eutychianism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یوتیکیس لە دادگاییکردنەکەیدا گوتی: پێش یەکگرتن دوو سروشت و دوای یەکگرتن یەک سروشت.",
+     "e": [
+      [
+       "dcb",
+       "speak of two natures before the union, but of one nature after the union"
+      ]
+     ]
+    },
+    {
+     "t": "دژەکانی دەیانگوت لای ئەو مرۆڤبوونی مەسیح لە خواییبوونەکەیدا توابووەوە، وەک دڵۆپێک سرکە لە زەریادا.",
+     "e": [
+      [
+       "w",
+       "Christ's divinity consumed his humanity as the ocean consumes a drop of vinegar"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیچ گرووپێک یوتیکیسی بە دامەزرێنەر یان سەرۆکی خۆی نەزانیوە: ناوەکە ناسناوێک بوو کە دژەکان بۆ هەموو ئەوانەیان بەکار دەهێنا کە «دوو سروشت»یان ڕەت دەکردەوە.",
+    "e": [
+     [
+      "ce",
+      "Eutychian is but a nickname"
+     ]
+    ]
+   },
+   "sources": {
+    "dcb": {
+     "title": "Eutyches and Eutychianism — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Eutyches_and_Eutychianism"
+    },
+    "w": {
+     "title": "Eutychianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eutychianism"
+    },
+    "ce": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    }
+   }
+  },
+  {
+   "id": "monophysites-miaphysites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "زاراوە",
+   "status": "living",
+   "names": {
+    "ku": "میافیزی و مۆنۆفیزی (یەک سروشت)",
+    "orig": "Μιαφυσιτισμός",
+    "en": "Miaphysites / Monophysites (terms)",
+    "aka": [
+     "Monophysites",
+     "Miaphysites",
+     "یەعقووبی",
+     "الطبيعة الواحدة"
+    ]
+   },
+   "begin": {
+    "t": "دوای کۆڕی خەلقیدۆن (٤٥١)، کە بڕیاری دا مەسیح «لە دوو سروشتدا» ناسراوە.",
+    "e": [
+     [
+      "w",
+      "the dyophysitism of the 451 Council of Chalcedon"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«مۆنۆفیزی» ناوێکە دژەکان بۆ هەموو ئەوانەیان دانا کە خەلقیدۆنیان ڕەت کردەوە. کڵێسا ئۆرتۆدۆکسە ڕۆژهەڵاتییەکان (قیبتی، سریانی، ئەرمەنی، حەبەشی) خۆیان «میافیزی»یان پێ دروستترە.",
+     "e": [
+      [
+       "w2",
+       "It is the position held by the Oriental Orthodox Churches"
+      ],
+      [
+       "w",
+       "as well by Oriental Orthodoxy, which holds to miaphysitism"
+      ]
+     ]
+    },
+    {
+     "t": "هەر دوو وشەکە بە یۆنانی باسی «یەک سروشت» دەکەن: «مۆنۆس» واتە تەنیا و «میا» واتە یەک.",
+     "e": [
+      [
+       "w",
+       "from Greek μόνος monos, \"solitary\" and φύσις physis, \"nature\""
+      ],
+      [
+       "w2",
+       "μία (mía, 'one') and φύσις (phýsis, 'nature')"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "میافیزییەکان دەڵێن مەسیح بەتەواوی خوا و بەتەواوی مرۆڤە لە یەک سروشتدا.",
+     "e": [
+      [
+       "w2",
+       "is fully divine and fully human, in one nature or physis"
+      ]
+     ]
+    },
+    {
+     "t": "مۆنۆفیزی بە واتا توندەکەی ئەوەیە کە مەسیح تەنیا یەک سروشتی هەیە، کە خواییە. میافیزییەکان ئەمە ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "there was only one nature—the divine—in the person of Jesus Christ"
+      ],
+      [
+       "w3",
+       "as miaphysites condemn monophysitism and vice versa"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هەندێک ڕاگەیەندراوی هاوبەشی نوێی کڵێساکان دەڵێن جیاوازییەکە زۆرتر لە وشەکاندایە تا لە باوەڕ.",
+    "e": [
+     [
+      "w2",
+      "does not reflect any significant difference in belief about the nature of Christ"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Monophysitism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monophysitism"
+    },
+    "w2": {
+     "title": "Miaphysitism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Miaphysitism"
+    },
+    "w3": {
+     "title": "Apollinarism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apollinarism"
+    }
+   }
+  },
+  {
+   "id": "acephali",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "monophysites-miaphysites",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "بێسەرەکان (ئەکێفالی)",
+    "orig": "Ἀκέφαλοι",
+    "en": "Acephali",
+    "aka": [
+     "Acephaloi",
+     "Haesitantes"
+    ]
+   },
+   "begin": {
+    "t": "دوای ساڵی ٤٨٢ لە میسر.",
+    "e": [
+     [
+      "dcb",
+      "the Henoticon of the emperor Zeno, issued in 482 to the Christians of Egypt"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕێک لە قوستەنتینییە لە ٥٣٦دا مەحکوومی کردن.",
+    "e": [
+     [
+      "dcb",
+      "They were condemned, under Justinian, by a synod of Constantinople, 536"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پاتریارک پەترۆس مۆنگۆس «هێنۆتیکۆن»ی ئیمپراتۆر زینۆنی واژۆ کرد، کە فەرمانێکی یەکخستن بوو. ڕاهیبە توندەکان بەمە ڕازی نەبوون و لێی جیا بوونەوە.",
+    "e": [
+     [
+      "dcb",
+      "Peter Mongus, the Monophysite patriarch of Alexandria, subscribed this compromise"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە واتای «بێ سەر» دەگەیەنێت، چونکە پاتریارکیان نەبوو. هەمان ناو بۆ چەند گرووپی تریش بەکار هاتووە.",
+     "e": [
+      [
+       "dcb",
+       "those without a head or leader"
+      ],
+      [
+       "w",
+       "has been applied to several sects that supposedly had no leader"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نە کۆڕی خەلقیدۆنیان قبووڵ بوو و نە فەرمانی یەکخستنەکە.",
+     "e": [
+      [
+       "dcb",
+       "who rejected not only the oecumenical council of Chalcedon in 451, but also the Henoticon"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "dcb": {
+     "title": "Acephali — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Acephali"
+    },
+    "w": {
+     "title": "Acephali — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Acephali"
+    }
+   }
+  },
+  {
+   "id": "barsanuphians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "acephali",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "بارسانۆفییەکان",
+    "orig": "Βαρσανουφῖται",
+    "en": "Barsanuphians",
+    "aka": [
+     "Barsanuphites"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی شەشەمدا لە بێسەرەکان جیا بوونەوە.",
+    "e": [
+     [
+      "w",
+      "They developed a distinct hierarchy, separating from the Akephaloi, during the time of the Patriarch Damian (578–607)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بارسانۆفیۆس، کە خۆی کرد بە ئەسقەف. لەگەڵ زاهیدە هاوناوەکەی فەلەستین تێکەڵ نەکرێت.",
+    "e": [
+     [
+      "w",
+      "a certain Barsanuphius who assumed the title of bishop"
+     ],
+     [
+      "ms",
+      "was a different person from the Palestinian anchoret"
+     ]
+    ]
+   },
+   "end": {
+    "t": "نزیکەی ساڵی ٨١٠ لە سەردەمی پاتریارک مارک (مەرقۆس)دا گەڕانەوە ناو کڵێسای قیبتی.",
+    "e": [
+     [
+      "ms",
+      "were reunited to them in the time of the patriarch Mark, about 810"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەسکەندەرییە و چەند گوندێکی دەلتای نیل.",
+    "e": [
+     [
+      "w",
+      "were limited to Alexandria and a few villages in the eastern Nile Delta"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرووپێکی زۆر بچووک بوون. وا دیارە هەرگیز لە سێ ئەسقەف زیاتریان نەبووبێت.",
+     "e": [
+      [
+       "w",
+       "They do not seem to have had more than three bishops"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک بێسەرەکان کۆڕی خەلقیدۆن و هێنۆتیکۆنیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "w",
+       "were a monophysite non-Chalcedonian Christian sect in Egypt"
+      ],
+      [
+       "w",
+       "on account of the Henoticon (482)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Barsanuphians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Barsanuphians"
+    },
+    "ms": {
+     "title": "Barsanuphians (or Barsanuphites) — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/B/barsanuphians-(or-barsanuphites).html"
+    }
+   }
+  },
+  {
+   "id": "severans",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "monophysites-miaphysites",
+   "type": "لایەن",
+   "status": "extinct",
+   "names": {
+    "ku": "سێڤێرییەکان (تیۆدۆسییەکان)",
+    "orig": "Σεουηριανοί",
+    "en": "Severans (Theodosians)",
+    "aka": [
+     "Theodosians",
+     "Phthartolatrae",
+     "Corrupticolae"
+    ]
+   },
+   "begin": {
+    "t": "دوای ساڵی ٥١٨ لە میسر، کاتێک سێڤێرۆس و یولیان لێک جیا بوونەوە.",
+    "e": [
+     [
+      "dcb",
+      "On the accession of Justin I. in 518, severe measures were taken against the Monophysites"
+     ],
+     [
+      "dcb",
+      "Shortly afterwards a monk appealed to Severus as to whether the body of our Lord should be called corruptible"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سێڤێرۆسی ئەنتاکیا (پاتریارک ٥١٢ ـ ٥١٩).",
+    "e": [
+     [
+      "dcb2",
+      "Monophysite patriarch of Antioch a.d. 512–519"
+     ],
+     [
+      "w",
+      "Severus of Antioch, who insisted that Christ's body was passible"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای تیۆدۆسیۆس، پاتریارکی ئەسکەندەرییە، بە «تیۆدۆسی»ش ناسران. کڵێسای قیبتی و سریانیی ئەمڕۆ درێژەی ئەم لایەنەن.",
+     "e": [
+      [
+       "ce",
+       "The Severians of Alexandria were called Theodosians after him"
+      ],
+      [
+       "w2",
+       "The Oriental Orthodox, or Severians"
+      ]
+     ]
+    },
+    {
+     "t": "دژەکانیان بە گاڵتەوە بە «پەرستیارانی شتی لەناوچوون» ناویان دەبردن.",
+     "e": [
+      [
+       "dcb3",
+       "Worshippers of the Corruptible"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت جەستەی مەسیح پێش هەستانەوە وەک جەستەی ئێمە ئازاری دەچێشت و دەکرا لەناو بچێت. تەنیا دوای هەستانەوە بوو بە نەمر.",
+     "e": [
+      [
+       "w",
+       "was corruptible, and only became incorruptible following the resurrection"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "dcb": {
+     "title": "Julianus, bishop of Halicarnassus — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Julianus,_bishop_of_Halicarnassus"
+    },
+    "dcb2": {
+     "title": "Severus, patriarch of Antioch — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Severus,_patriarch_of_Antioch"
+    },
+    "w": {
+     "title": "Aphthartodocetae — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Aphthartodocetae"
+    },
+    "ce": {
+     "title": "Monophysites and Monophysitism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10489b.htm"
+    },
+    "w2": {
+     "title": "Monophysitism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monophysitism"
+    },
+    "dcb3": {
+     "title": "Aphthartodocetae, a sect of Monophysites — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Aphthartodocetae,_a_sect_of_Monophysites"
+    }
+   }
+  },
+  {
+   "id": "julianists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "monophysites-miaphysites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "یولیانییەکان (ئەفتارتۆدۆسێتی)",
+    "orig": "Ἀφθαρτοδοκῆται",
+    "en": "Julianists (Aphthartodocetae)",
+    "aka": [
+     "Aphthartodocetae",
+     "Phantasiasts",
+     "Incorrupticolae"
+    ]
+   },
+   "begin": {
+    "t": "دوای ساڵی ٥١٨ لە میسر.",
+    "e": [
+     [
+      "dcb",
+      "On the accession of Justin I. in 518, severe measures were taken against the Monophysites and Julian was driven from his see"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یولیان، ئەسقەفی هالیکارناسۆس (بۆدرومی ئەمڕۆ).",
+    "e": [
+     [
+      "w",
+      "Their leader, Julian of Halicarnassus"
+     ],
+     [
+      "w2",
+      "Theatre of Halicarnassus in modern Bodrum"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە میسر، بە ناوی گایانی، تا سەدەی نۆیەم مانەوە.",
+    "e": [
+     [
+      "w3",
+      "were a Julianist faction within the Egyptian miaphysite church between the sixth and ninth centuries"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دژەکانیان ناوی «فانتازیاست»یان لێ نابوون، واتە ئەوانەی جەستەی مەسیح بە خەیاڵ دەزانن.",
+     "e": [
+      [
+       "dcb2",
+       "because they appeared to acknowledge only a seeming body of Christ"
+      ]
+     ]
+    },
+    {
+     "t": "ئیمپراتۆر یوستینیان لە کۆتاییی ژیانیدا فەرمانێکی بۆ پشتگیریی ئەم بیرە دەرکرد.",
+     "e": [
+      [
+       "ms",
+       "Emperor Justinian issued a decree, which, by favoring this doctrine"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت جەستەی مەسیح لە یەکەم ساتی دووگیانبوونی مەریەمەوە نەمر و دوور لە ڕزین بوو. ئازار و مردنەکەی بە ویستی خۆی بوو.",
+     "e": [
+      [
+       "w2",
+       "from the very moment of his conception, was incorruptible, immortal and impassible"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "dcb": {
+     "title": "Julianus, bishop of Halicarnassus — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Julianus,_bishop_of_Halicarnassus"
+    },
+    "w": {
+     "title": "Aphthartodocetae — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Aphthartodocetae"
+    },
+    "w2": {
+     "title": "Julian of Halicarnassus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Julian_of_Halicarnassus"
+    },
+    "w3": {
+     "title": "Gaianites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gaianites"
+    },
+    "dcb2": {
+     "title": "Aphthartodocetae, a sect of Monophysites — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Aphthartodocetae,_a_sect_of_Monophysites"
+    },
+    "ms": {
+     "title": "Aphthartodocetae — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/aphthartodocetae.html"
+    }
+   }
+  },
+  {
+   "id": "gaianites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "julianists",
+   "type": "لایەن",
+   "status": "extinct",
+   "names": {
+    "ku": "گایانییەکان",
+    "orig": "Γαϊανῖται",
+    "en": "Gaianites",
+    "aka": [
+     "Gaianitae"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٥٣٥دا لە ئەسکەندەرییە.",
+    "e": [
+     [
+      "w",
+      "In 535, the Julianists elected as patriarch the archdeacon Gaianus"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "گایانۆس، پاتریارکی ئەسکەندەرییە بۆ ماوەی سێ مانگ.",
+    "e": [
+     [
+      "w2",
+      "was the Patriarch of Alexandria for three months in 535"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی نۆیەمدا نەمان.",
+    "e": [
+     [
+      "w",
+      "between the sixth and ninth centuries"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە شەڕی نێوان لایەنگرانی گایانۆس و تیۆدۆسیۆسدا سێ هەزار کەس لە ئەسکەندەرییە کوژران.",
+     "e": [
+      [
+       "w",
+       "In the rioting that followed, 3 000 Alexandrians died"
+      ]
+     ]
+    },
+    {
+     "t": "خەڵکی ئاسایی و ڕاهیبەکان زۆرتر لەگەڵ گایانۆس بوون و دەسەڵاتی ئیمپراتۆریش لەگەڵ تیۆدۆسیۆس.",
+     "e": [
+      [
+       "w2",
+       "the magnates of the city were with Theodosius; the people with Gaianus"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک یولیان، جەستەی مەسیحیان بە دوور لە لاوازیی مرۆڤ دەزانی.",
+     "e": [
+      [
+       "ms",
+       "subject to any of the infirmities of human nature"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Gaianites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gaianites"
+    },
+    "w2": {
+     "title": "Gaianus of Alexandria — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gaianus_of_Alexandria"
+    },
+    "ms": {
+     "title": "Gaianitae — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/G/gaianitae.html"
+    }
+   }
+  },
+  {
+   "id": "actistetae",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "julianists",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەکتیستیتەکان (باوەڕداران بە جەستەی دروستنەکراو)",
+    "orig": "Ἀκτιστῆται",
+    "en": "Actistetae",
+    "aka": [
+     "Actistetes",
+     "Aktistetai"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شەشەمدا لەناو یولیانییەکاندا.",
+    "e": [
+     [
+      "ms",
+      "a sect of the Julianists, who took this name from their dogma"
+     ],
+     [
+      "dcb",
+      "a sect of the Monophysites, which arose in the 6th cent"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەوان بە دژەکانیان دەگوت «پەرستیارانی دروستکراو».",
+     "e": [
+      [
+       "ce",
+       "worshippers of a creature"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت جەستەی مەسیح دوای یەکگرتنی لەگەڵ خوا، چیتر بە دروستکراو دانانرێت.",
+     "e": [
+      [
+       "ce",
+       "by the union the Humanity obtained the prerogative of being uncreate"
+      ],
+      [
+       "ms",
+       "ought not to be spoken of as a created being"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Actistetes — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/actistetes.html"
+    },
+    "ce": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    },
+    "dcb": {
+     "title": "Aphthartodocetae, a sect of Monophysites — Dictionary of Christian Biography (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/Dictionary_of_Christian_Biography_and_Literature_to_the_End_of_the_Sixth_Century/Aphthartodocetae,_a_sect_of_Monophysites"
+    }
+   }
+  },
+  {
+   "id": "agnoetae",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "severans",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەگنۆئیتەکان (تێمیستییەکان)",
+    "orig": "Ἀγνοηταί",
+    "en": "Agnoetae (Themistians)",
+    "aka": [
+     "Themistians",
+     "Agnoites"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ٥٣٤ لە ئەسکەندەرییە.",
+    "e": [
+     [
+      "w",
+      "Around 534, a Severan deacon of Alexandria in Egypt, Themistius Calonymus, published his views"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "تێمیستیۆس کالۆنیمۆس، شەمماسێکی ئەسکەندەرییە.",
+    "e": [
+     [
+      "ce",
+      "from Themistus Calonymus, an Alexandrian deacon, their chief writer"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی یۆنانیی «نەزانین»ەوە هاتووە. تێمیستیۆس وای دەزانی بەرگری لە بیری سێڤێرۆس دەکات.",
+     "e": [
+      [
+       "w",
+       "Although he saw himself as defending the Severan view, he ended up founding a new sect"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت زانینی مەسیح وەک مرۆڤ سنووردار بوو. بەڵگەیان ڕستەکەی ئینجیل بوو کە دەڵێت کوڕیش نازانێت ڕۆژی دوایی کەی دێت (مەرقۆس ١٣:٣٢).",
+     "e": [
+      [
+       "ms",
+       "They maintained that Christ was ignorant of many things, and particularly of the day of judgment"
+      ],
+      [
+       "ms",
+       "in vindication of their opinion, Mr 13:32"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "گرووپێکی تر بە هەمان ناو نزیکەی ساڵی ٣٧٠ هەبوو، شوێنکەوتووانی تیۆفرۆنیۆسی کەپەدۆکیا، کە باسیان لە سنووری زانینی خوا دەکرد.",
+    "e": [
+     [
+      "ms",
+      "a sect which appeared about A.D. 370, adopting the opinions of Theophronius of Cappadocia"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Agnoetae — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Agnoetae"
+    },
+    "ce": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    },
+    "ms": {
+     "title": "Agnoetae — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/agnoetae.html"
+    }
+   }
+  },
+  {
+   "id": "tritheists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "monophysites-miaphysites",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "سێخواییەکان (تریتێیست)",
+    "orig": "Τριθεῖται",
+    "en": "Tritheists",
+    "aka": [
+     "Philoponists",
+     "Condobaudites"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شەشەمدا.",
+    "e": [
+     [
+      "ms",
+      "a sect which appeared in the 6th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆحەنا ئاسکۆناگیسی قوستەنتینییە. نووسەری سەرەکیشیان یۆحەنا فیلۆپۆنۆس بوو، فەیلەسووفی ئەسکەندەرییە.",
+    "e": [
+     [
+      "ce",
+      "were founded by a Constantinopolitan philosopher, John Asconagus"
+     ],
+     [
+      "ce2",
+      "But the principal writer was John Philoponus, the great Aristotelean commentator"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەر دوو کڵێسای خەلقیدۆنی و میافیزی دژیان بوون. ئیمپراتۆر فەرمانی دژیان دەرکرد و پاتریارکی میافیزیی ئەسکەندەرییەش دەری کردن.",
+     "e": [
+      [
+       "ce3",
+       "and the emperor issued an edict against the sect"
+      ],
+      [
+       "ce",
+       "The Tritheites were excommunicated by the Jacobite Patriarch of Alexandria, Damian (577)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت باوک، کوڕ و ڕۆحی پیرۆز سێ بوونی جیان کە یەک ویستیان هەیە.",
+     "e": [
+      [
+       "ms",
+       "were three coequal, distinct Beings, united by one. common will and purpose"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "«سێخوایی» ناوێکە دژەکانیان بۆیان داناوە. بەگشتی زیاتر ناسناوێکی ڕەخنەگرانە بووە تا باوەڕێک کە کەسێک بەئاشکرا هەڵیگرتبێت.",
+    "e": [
+     [
+      "w",
+      "It was usually \"little more than a hostile label\""
+     ]
+    ]
+   },
+   "sources": {
+    "ms": {
+     "title": "Tritheists — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/T/tritheists.html"
+    },
+    "ce": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    },
+    "ce2": {
+     "title": "Tritheists — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/15061b.htm"
+    },
+    "ce3": {
+     "title": "Monophysites and Monophysitism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10489b.htm"
+    },
+    "w": {
+     "title": "Tritheism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tritheism"
+    }
+   }
+  },
+  {
+   "id": "cononites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "tritheists",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆنۆنییەکان",
+    "orig": "Κονωνῖται",
+    "en": "Cononites",
+    "aka": [
+     "شوێنکەوتووانی کۆنۆن"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی شەشەمدا.",
+    "e": [
+     [
+      "ms",
+      "followers of Conon, bishop of Tarsus, in Cilicia, in the 6th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کۆنۆن، ئەسقەفی تەرسووس، کە سەرەتا قوتابیی فیلۆپۆنۆس بوو.",
+    "e": [
+     [
+      "ce",
+      "who eventually anathematized his teacher Philoponus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جیاوازییان لەگەڵ فیلۆپۆنۆس لەسەر هەستانەوەی جەستە بوو.",
+     "e": [
+      [
+       "ms",
+       "Conon differed from Philoponus in the doctrine of the resurrection"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت بە مردن تەنیا شێوەی جەستە تێک دەچێت، نەک ماددەکەی. لە هەستانەوەدا ڕۆح لەگەڵ هەمان جەستە یەک دەگرێتەوە، بەڵام جەستەکە گۆڕاوە.",
+     "e": [
+      [
+       "ms",
+       "affected only the form, not the matter of the body"
+      ],
+      [
+       "ms",
+       "the soul was reunited with the same, though transformed body"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکان لێرەدا یەک ناگرنەوە: ئینسایکلۆپیدیای کاسۆلیک پێچەوانەکەی دەڵێت، واتە ماددە لەناو دەچێت و شێوە نا.",
+    "e": [
+     [
+      "ce",
+      "though the matter of the body is corruptible, its form is not"
+     ]
+    ]
+   },
+   "sources": {
+    "ms": {
+     "title": "Cononites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/C/cononites.html"
+    },
+    "ce": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    }
+   }
+  },
+  {
+   "id": "damianites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "severans",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "دامیانییەکان",
+    "orig": "Δαμιανῖται",
+    "en": "Damianites",
+    "aka": [
+     "Tetradites",
+     "Angelites"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان ٥٧٨ و ٥٩١دا، کاتێک پەترۆسی ئەنتاکیا دژیان نووسی.",
+    "e": [
+     [
+      "ce",
+      "Peter of Callinicus, Patriarch of Antioch (578-591), wrote against the Damianists"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامیان، پاتریارکی قیبتیی ئەسکەندەرییە لە ٥٧٦ەوە، کە دژی سێخواییەکان نووسی.",
+    "e": [
+     [
+      "w",
+      "was the Coptic pope and patriarch of Alexandria from 576"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پاتریارکی ئەنتاکیا، پەترۆسی کالینیکۆس، دژی نووسی و ناکۆکی کەوتە نێوان دوو کڵێسای هاوباوەڕ.",
+     "e": [
+      [
+       "ce2",
+       "Peter Callinicus, Patriarch of Antioch (578-91), opposed them"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت یەکێتیی خوا لە «بوون»ێکدا دەبینرێت کە جیایە لە سێ کەسەکە.",
+     "e": [
+      [
+       "ce2",
+       "distinct from the three Persons, which he called autótheos"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "دژەکانی بە گاڵتەوە ناوی «چوارخوایی»یان لێ نابوون.",
+    "e": [
+     [
+      "ce2",
+      "His disciples were taunted with believing in four Gods"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Monophysites and Monophysitism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10489b.htm"
+    },
+    "w": {
+     "title": "Damian of Alexandria — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Damian_of_Alexandria"
+    },
+    "ce2": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    }
+   }
+  },
+  {
+   "id": "niobites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "severans",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "نیۆبییەکان",
+    "orig": "Νιοβῖται",
+    "en": "Niobites",
+    "aka": [
+     "شوێنکەوتووانی ستیفانۆس نیۆبیس"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی شەشەمدا لە ئەسکەندەرییە.",
+    "e": [
+     [
+      "ms",
+      "a party of Alexandrian Monophysites formed under the leadership of an Alexandrian rhetorician"
+     ],
+     [
+      "ce",
+      "Peter Callinicus, Patriarch of Antioch (578-91), opposed them, and both he and Damian attacked the Alexandrian philosopher"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ستیفانۆس نیۆبیس، مامۆستای ڕەوانبێژی.",
+    "e": [
+     [
+      "ce",
+      "the Alexandrian philosopher Stephen Niobes, founder of the Niobites"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دژی دامیانی پاتریارک وەستانەوە، چونکە پێیان وابوو باوەڕی یەک سروشتی نەرم کردووەتەوە.",
+     "e": [
+      [
+       "ms",
+       "in opposition to the modified form of it maintained by Damian"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت دوای ئەوەی «وشە» بوو بە مرۆڤ، هیچ جیاوازییەک لەنێوان سروشتی خوایی و مرۆییی مەسیحدا نەماوە.",
+     "e": [
+      [
+       "ce",
+       "no distinction whatever between the Divine Nature and the Human after the Incarnation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ms": {
+     "title": "Niobites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/N/niobites.html"
+    },
+    "ce": {
+     "title": "Eutychianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/05633a.htm"
+    }
+   }
+  },
+  {
+   "id": "theopaschites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "تیۆپاسکیتەکان (خوا ئازاری چێشت)",
+    "orig": "Θεοπασχῖται",
+    "en": "Theopaschites",
+    "aka": [
+     "Theopaschism",
+     "Scythian Monks"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی پێنجەمدا.",
+    "e": [
+     [
+      "w",
+      "was Patriarch of Antioch (471–488) and a Non-Chalcedonian"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پەترۆسی جلشۆر، پاتریارکی ئەنتاکیا، ڕستەی «ئەوەی لە پێناوماندا لە خاچ درا»ی خستە سەر سروودی «سێ جار پیرۆز».",
+    "e": [
+     [
+      "w",
+      "added to the Trisagion the words \"Who was crucified for us\""
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوێک بوو بۆ ئەوانەی دەیانگوت خوا ئازاری چێشت و لە خاچ درا. ڕاهیبە سکیتییەکان دەربڕینی «یەکێک لە سێ کەسەکەی سێیەتی ئازاری چێشت»یان بەکار دەهێنا. کۆڕی قوستەنتینییە (٥٥٣) دەربڕینی «یەکێک لە سێ کەسەکەی سێیەتی لە خاچ درا»ی پەسەند کرد.",
+     "e": [
+      [
+       "ms",
+       "in favor of the formula that God had suffered and been crucified"
+      ],
+      [
+       "w2",
+       "Unus ex Trinitate passus est (meaning \"One of the Trinity suffered\")"
+      ],
+      [
+       "ms",
+       "was subsequently approved by the Fifth (Ecumenical Synod of Constantinople in 553"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ئەوەی لەسەر خاچ مرد، خۆی «وشە»ی خوا بوو کە بووبوو بە مرۆڤ. بۆیە دەکرێت بگوترێت خوا لە خاچ درا.",
+     "e": [
+      [
+       "w3",
+       "was the crucifixion of Jesus a crucifixion of God?"
+      ],
+      [
+       "w3",
+       "Theopaschism is the belief that the divine nature can suffer"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Peter the Fuller — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Peter_the_Fuller"
+    },
+    "ms": {
+     "title": "Theopaschites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/T/theopaschites.html"
+    },
+    "w2": {
+     "title": "Scythian Monks — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Scythian_Monks"
+    },
+    "w3": {
+     "title": "Theopaschism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Theopaschism"
+    }
+   }
+  },
+  {
+   "id": "monoenergists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "یەکوزەییەکان (مۆنۆئێنێرگیزم)",
+    "orig": "Μονοενεργητισμός",
+    "en": "Monoenergists",
+    "aka": [
+     "Monoenergism",
+     "Monergism (Christology)"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی حەوتەمدا.",
+    "e": [
+     [
+      "w",
+      "was propagated during the first half of the seventh century by Patriarch Sergius I of Constantinople"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پاتریارک سێرگیۆسی یەکەمی قوستەنتینییە، بە پشتگیریی ئیمپراتۆر هیراکلیۆس.",
+    "e": [
+     [
+      "w",
+      "similar efforts were renewed by Heraclius (610–641)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی شەشەمی جیهانی (٦٨٠ ـ ٦٨١) ڕەتی کردەوە.",
+    "e": [
+     [
+      "w",
+      "monoenergism was rejected as heresy"
+     ],
+     [
+      "w2",
+      "the 680–681 Third Council of Constantinople"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەوڵێک بوو بۆ ئاشتکردنەوەی لایەنگرانی خەلقیدۆن لەگەڵ میافیزییەکان. لە جێی ئەوە، دواتر باسی «یەک ویست» هاتە پێشەوە.",
+     "e": [
+      [
+       "w",
+       "who attempted to solve the schism between the Chalcedonian"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مەسیح دوو سروشتی هەیە، بەڵام تەنیا یەک وزە (energeia)ی کارکردنی هەیە.",
+     "e": [
+      [
+       "w",
+       "the belief that Christ had only one \"energy\" (energeia)"
+      ],
+      [
+       "ce",
+       "only one kind of activity or operation (energeia)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Monoenergism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monoenergism"
+    },
+    "w2": {
+     "title": "Monothelitism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monothelitism"
+    },
+    "ce": {
+     "title": "Monothelitism and Monothelites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10502a.htm"
+    }
+   }
+  },
+  {
+   "id": "monothelites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "یەکویستییەکان (مۆنۆتێلیتەکان)",
+    "orig": "Μονοθελῆται",
+    "en": "Monothelites",
+    "aka": [
+     "Monothelitism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی حەوتەمدا لە قوستەنتینییە.",
+    "e": [
+     [
+      "w",
+      "a theological doctrine in Christianity that was proposed in the 7th century"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی لاتران (٦٤٩) و کۆڕی سێیەمی قوستەنتینییە (٦٨٠ ـ ٦٨١) ڕەتیان کردەوە.",
+    "e": [
+     [
+      "w",
+      "denounced as heresy by the Lateran Council of 649 and the 680–681 Third Council of Constantinople"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیمپراتۆرەکانی بیزەنتە پشتیان گرت، بۆ ئەوەی میافیزییەکان بگەڕێننەوە ناو کڵێسای ئیمپراتۆریا.",
+     "e": [
+      [
+       "ce",
+       "in order to conciliate the Monophysites, in hopes of reunion"
+      ],
+      [
+       "w",
+       "In spite of strong imperial support, those attempts failed"
+      ]
+     ]
+    },
+    {
+     "t": "ماکسیمۆسی دانپێدانەر ناسراوترین دژیان بوو.",
+     "e": [
+      [
+       "w",
+       "a monk, Maximus the Confessor, carried on a furious campaign against monothelitism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مەسیح دوو سروشتی هەیە، بەڵام تەنیا یەک ویستی هەیە.",
+     "e": [
+      [
+       "w",
+       "It held Christ as having only one will and was thus contrary to dyothelitism"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کڵێسا میافیزییەکان دەڵێن هەرگیز یەکویستی نەبوون. لەبارەی مارۆنییەکانەوە ناکۆکی هەیە.",
+    "e": [
+     [
+      "w",
+      "the Oriental Orthodox have denied that they ever held the monothelite view"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Monothelitism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monothelitism"
+    },
+    "ce": {
+     "title": "Monothelitism and Monothelites — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/10502a.htm"
+    }
+   }
+  },
+  {
+   "id": "three-chapters-schism",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "جیابوونەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "جیابوونەوەی سێ بابەتەکە",
+    "orig": "Τρία Κεφάλαια",
+    "en": "Schism of the Three Chapters",
+    "aka": [
+     "Istrian schism",
+     "Three-Chapter Controversy"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٥٥٣دا لە باکووری ئیتاڵیا.",
+    "e": [
+     [
+      "w",
+      "lasting from 553 to 698 AD and in some areas to 715 AD"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ٦٩٨دا کۆتایی هات و لە هەندێک شوێن تا ٧١٥ مایەوە.",
+    "e": [
+     [
+      "w",
+      "lasting from 553 to 698 AD and in some areas to 715 AD"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەکویلیا، لیگوریا، ئێمیلیا، میلانۆ و نیمچەدوورگەی ئیستریا.",
+    "e": [
+     [
+      "w",
+      "the bishops of Aquileia, Liguria, Aemilia, Milan and of the Istrian peninsula"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئیمپراتۆر یوستینیان، بۆ ڕازیکردنی میافیزییەکان، نووسینەکانی سێ مامۆستای مەحکووم کرد: تیۆدۆری مۆپسووئێستیا، تیۆدۆرێتی کیرۆس و ئیباسی ئیدێسا. کۆڕی قوستەنتینییە پشتی گرت، بەڵام ئەسقەفەکانی باکووری ئیتاڵیا ڕەتیان کردەوە.",
+    "e": [
+     [
+      "ce",
+      "Justinian's purpose was to facilitate the return of the Monophysites to the Church"
+     ],
+     [
+      "w",
+      "such as Theodoret of Cyrus, Ibas of Edessa, and Theodore of Mopsuestia"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەگەڵ پاپای ڕۆما و قوستەنتینییە پەیوەندییان پچڕاند. درێژترینیان جیابوونەوەی ئەکویلیا و میلانۆ بوو.",
+     "e": [
+      [
+       "w",
+       "They broke off communion with Rome"
+      ],
+      [
+       "ce",
+       "The most enduring of these were those of Aquileia and Milan"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان هەمان باوەڕی خەلقیدۆن بوو. دەیانگوت مەحکوومکردنی ئەم نووسینانە ناپاکییە بەرانبەر بە کۆڕی خەلقیدۆن.",
+     "e": [
+      [
+       "w",
+       "arguing that to do so would be to betray Chalcedon"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Schism of the Three Chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Schism_of_the_Three_Chapters"
+    },
+    "ce": {
+     "title": "Three Chapters — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/14707b.htm"
+    }
+   }
+  },
+  {
+   "id": "iconoclasts",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "وێنەشکێنەکان",
+    "orig": "Εἰκονοκλάσται",
+    "en": "Iconoclasts",
+    "aka": [
+     "Iconoclasm",
+     "ئایکۆنشکێن"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان ٧٢٦ و ٧٣٠دا لە بیزەنتە.",
+    "e": [
+     [
+      "w",
+      "sometime between 726 and 730 the Byzantine Emperor Leo III the Isaurian ordered the removal of an image of Christ"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیمپراتۆر لیۆنی سێیەم و دواتر کوڕەکەی، قوستەنتینی پێنجەم.",
+    "e": [
+     [
+      "w2",
+      "His son, Constantine V (741–775)"
+     ],
+     [
+      "ce",
+      "the ear of the Emperor Leo III (the Isaurian, 716-41)"
+     ],
+     [
+      "w",
+      "promulgated by the Byzantine Emperor Leo III the Isaurian, and continued under his successors"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی نیقیە لە ٧٨٧ ڕەتی کردەوە. جاری دووەم لە ٨١٤ەوە تا ٨٤٢ گەڕایەوە.",
+    "e": [
+     [
+      "w2",
+      "The Council assembled in 787 AD in Nicaea"
+     ],
+     [
+      "w",
+      "the Second Iconoclasm occurred between 814 and 842"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆڕی هییێریا (٧٥٤)، بە بەشداریی ٣٣٨ ئەسقەف، وێنەی پیرۆزی ڕەت کردەوە.",
+     "e": [
+      [
+       "w2",
+       "supported by his Council of Hieria (754 AD)"
+      ],
+      [
+       "w",
+       "with 338 assembled bishops declaring"
+      ]
+     ]
+    },
+    {
+     "t": "ئایا ئیسلام کاریگەریی لەسەریان هەبووە؟ توێژەران ناکۆکن: هەندێک دەڵێن لیۆن، کە بە ڕەچەڵەک خەڵکی سووریا بوو، لەوانەیە کاریگەر بووبێت.",
+     "e": [
+      [
+       "w",
+       "because of his Syrian background, could have been influenced by Islamic beliefs and practices"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ڕێزگرتن لە وێنەی پیرۆزەکان پێچەوانەی فەرمانی دووەمی تەوراتە، کە پەیکەر قەدەغە دەکات.",
+     "e": [
+      [
+       "w",
+       "was in direct opposition to Mosaic Law as shown in the Second Commandment"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت ناکرێت سروشتی خواییی مەسیح لە وێنەدا بکێشرێت و وێنەکێشانی سووکایەتییە بەو باوەڕەی کە خوا بووە بە مرۆڤ.",
+     "e": [
+      [
+       "w",
+       "blasphemed the fundamental doctrine of our salvation--namely, the Incarnation of Christ"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی نووسینەکانیان لەناو براون. بەڵگەکانیان لە وەڵامی دژەکانیانەوە کۆ کراونەتەوە.",
+    "e": [
+     [
+      "w",
+      "reconstructed with difficulty from their vehement rebuttals by iconodules"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Byzantine Iconoclasm — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Byzantine_Iconoclasm"
+    },
+    "w2": {
+     "title": "Second Council of Nicaea — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Council_of_Nicaea"
+    },
+    "ce": {
+     "title": "Iconoclasm — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/07620a.htm"
+    }
+   }
+  },
+  {
+   "id": "iconodules",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "لایەنگرانی وێنەی پیرۆز (ئایکۆنۆدوولەکان)",
+    "orig": "Εἰκονόδουλοι",
+    "en": "Iconodules",
+    "aka": [
+     "Iconophiles",
+     "Iconodulism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەشتەمدا، لە بەرانبەر وێنەشکێنەکاندا.",
+    "e": [
+     [
+      "w",
+      "to restore the use and veneration of icons (or holy images), which had been suppressed by imperial edict"
+     ],
+     [
+      "w",
+      "during the reign of Leo III (717–741)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناسراوترین نووسەریان یۆحەنای دیمەشقی بوو، لەگەڵ تیۆدۆری ستودیۆسی و پاتریارک نیکیفۆرۆس.",
+    "e": [
+     [
+      "w2",
+      "the writings of John of Damascus, Theodore the Studite, and the Patriarch Nikephoros, all of them iconodules"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوو شاژن لایەنگرییان کردن و کۆتاییان بە وێنەشکێنی هێنا: ئیرینی و تیۆدۆرا.",
+     "e": [
+      [
+       "ce",
+       "stands the figure of an image-worshipping Empress (Irene and Theodora)"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕەکەیان ئەمڕۆ باوەڕی فەرمیی کڵێسای ئۆرتۆدۆکس و کاسۆلیکە، چونکە کۆڕەکەی نیقیە بە کۆڕی جیهانی دەزانن.",
+     "e": [
+      [
+       "w",
+       "Ecumenical council of the Eastern Orthodox Church and the Catholic Church (787 AD)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ڕێزگرتن لە وێنەکان ڕێگەپێدراوە، بەڵام پەرستنی ڕاستەقینە تەنیا بۆ خوایە.",
+     "e": [
+      [
+       "w",
+       "the true adoration (alēthinē latreia) was reserved for God alone"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Second Council of Nicaea — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_Council_of_Nicaea"
+    },
+    "w2": {
+     "title": "Byzantine Iconoclasm — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Byzantine_Iconoclasm"
+    },
+    "ce": {
+     "title": "Iconoclasm — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/07620a.htm"
+    }
+   }
+  },
+  {
+   "id": "spanish-adoptionists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "ئادۆپشنیستەکانی ئیسپانیا",
+    "orig": "Adoptiani",
+    "en": "Spanish Adoptionists",
+    "aka": [
+     "Hispanic Adoptionism",
+     "Felicians"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی هەشتەمدا لە تۆلێدۆ (طليطلة)، کە لەژێر دەسەڵاتی موسڵماناندا بوو.",
+    "e": [
+     [
+      "ce",
+      "towards the end of the eighth century by Elipandus, Archbishop of Toledo, then under the Mohammedan rule"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەلیپاندۆس، ئەسقەفی گەورەی تۆلێدۆ (٧١٧ ـ ٨٠٥) و فێلیکس، ئەسقەفی ئورخێڵ.",
+    "e": [
+     [
+      "w",
+      "Elipandus (717–805) was a Spanish theologian and the archbishop of Toledo from 782"
+     ],
+     [
+      "ce",
+      "by Felix, Bishop of Urgel, then under the Frankish dominion"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی فرانکفۆرت لە ٧٩٤دا ڕەتی کردەوە.",
+    "e": [
+     [
+      "w2",
+      "officially in Carolingian territory by the Council of Frankfurt (794)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شارلمان، پاپا هادریانی یەکەم و ئەلکوینی یۆرک دژیان وەستانەوە.",
+     "e": [
+      [
+       "w2",
+       "condemned by Pope Hadrian I, Alcuin of York, Agobard"
+      ],
+      [
+       "w",
+       "A letter dated to 792 from Charlemagne to Elipandus concerning Adoptionism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مەسیح وەک خوا کوڕی سروشتیی خوایە، بەڵام وەک مرۆڤ کوڕی «بەکوڕکراو»ە.",
+     "e": [
+      [
+       "ce",
+       "the former being the natural, and the latter merely the adoptive Son of God"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لەگەڵ ئادۆپشنیستە کۆنەکان جیاوازن: ئەلیپاندۆس باوەڕی بە خواییبوون و مرۆڤبوونی تەواوی مەسیح هەبوو.",
+    "e": [
+     [
+      "w2",
+      "Elipandus accepted the full humanity and divinity of the person of Jesus Christ"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Adoptionism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01150a.htm"
+    },
+    "w": {
+     "title": "Elipando — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Elipando"
+    },
+    "w2": {
+     "title": "Spanish Adoptionism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spanish_Adoptionism"
+    }
+   }
+  },
+  {
+   "id": "migetians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "فیرقە",
+   "status": "extinct",
+   "names": {
+    "ku": "میگێتییەکان",
+    "orig": "Migetiani",
+    "en": "Migetians",
+    "aka": [
+     "Cassianists"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای هەشتاکانی سەدەی هەشتەمدا لە ئیسپانیای ژێر دەسەڵاتی موسڵمانان.",
+    "e": [
+     [
+      "w",
+      "had its origins in the teaching of Migetius in the early 780s"
+     ],
+     [
+      "w",
+      "a rigorist Christian sect in Muslim Spain"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میگێتیۆس، کە کڵێسای ئیسپانیا پێش ساڵی ٧٨٥ مەحکوومی کرد.",
+    "e": [
+     [
+      "w",
+      "was condemned as a heretic by the Spanish church before 785"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ٨٣٩دا جارێکی تر مەحکووم کران و دواتر باسیان نەماوە.",
+    "e": [
+     [
+      "w",
+      "and again in 839"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دژی سەرۆکایەتیی کڵێسای ئیسپانیا بوون و خۆیان بە دڵسۆزی تەواوی ڕۆما دەزانی.",
+     "e": [
+      [
+       "w",
+       "declaring absolute loyalty to Rome"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی ئینسایکلۆپیدیای کاسۆلیک، میگێتیۆس دەیگوت کەسی دووەمی سێیەتی پێش بوون بە مرۆڤ بوونی نەبووە.",
+     "e": [
+      [
+       "ce",
+       "the Second Person of the Blessed Trinity did not exist before the Incarnation"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نووسینەکانیان نەماون و تەنیا لە نامەی دژەکانیانەوە ناسراون.",
+    "e": [
+     [
+      "w",
+      "Their writings are lost and they are known primarily through the letters of their opponents"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Migetius — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Migetius"
+    },
+    "ce": {
+     "title": "Adoptionism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01150a.htm"
+    }
+   }
+  },
+  {
+   "id": "origenists",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "ئۆریگێنییەکان",
+    "orig": "Ὠριγενισταί",
+    "en": "Origenists",
+    "aka": [
+     "Isochristoi",
+     "Protoktistoi",
+     "Origenism"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی چوارەمدا لەناو ڕاهیبەکانی میسر و فەلەستیندا.",
+    "e": [
+     [
+      "w",
+      "The first Origenist crisis began in the late fourth century, coinciding with the beginning of monasticism in Palestine"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "بیرەکانیان بۆ ئۆریگێنی ئەسکەندەرییە (نزیکەی ١٨٤ ـ ٢٥٣) دەگەڕێننەوە، هەرچەندە خۆی فیرقەی دانەمەزراندووە.",
+    "e": [
+     [
+      "w",
+      "followers of the third-century Alexandrian theologian Origen (c. 184 – c. 253)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی شەشەمدا، لە سەردەمی یوستینیاندا، ڕەت کرانەوە. توێژەران ناکۆکن لەوەی ئایا کۆڕی ٥٥٣ خۆی ئۆریگێنی مەحکووم کردووە.",
+    "e": [
+     [
+      "w",
+      "occurred in the 6th century during the reign of Justinian I"
+     ],
+     [
+      "w",
+      "possibly issuing an anathema against Origen in 553, although scholars dispute whether the Council actually issued"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "قەیرانی یەکەم: تیۆفیلۆسی ئەسکەندەرییە لە ساڵی ٤٠٠دا ئۆریگێنی مەحکووم کرد و ڕاهیبەکانی دەرکرد. یۆحەنای زێڕیندەم، کە پەنای دان، لە ٤٠٣دا لابرا.",
+     "e": [
+      [
+       "w",
+       "In the year 400, Theophilus summoned a council in Alexandria, which condemned Origen"
+      ],
+      [
+       "w",
+       "being removed from his position at the Synod of the Oak in 403 for harboring Origenist monks"
+      ]
+     ]
+    },
+    {
+     "t": "قەیرانی دووەم: ڕاهیبەکانی فەلەستین بوون بە دوو لایەن. یەکێکیان بە «یەکسانەکان لەگەڵ مەسیح» ناو دەبرا و ئەوی تر، کە میانڕەوتر بوو، بە «یەکەم دروستکراوەکان» ناسرا.",
+     "e": [
+      [
+       "w",
+       "referred to by their enemies as \"Isochristoi\" (meaning \"those who would assume equality with Christ\")"
+      ],
+      [
+       "w",
+       "they were referred to by their opponents as \"Protoktistoi\" (\"First Createds\")"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت ڕۆحەکان پێش جەستە هەبوون و بەهۆی هەڵەیەکەوە خرانە ناو جەستەوە.",
+     "e": [
+      [
+       "ms",
+       "A pre-existent state of human souls, prior to the Mosaic creation"
+      ],
+      [
+       "ms",
+       "in order to expiate faults they had committed in a pre-existent state"
+      ]
+     ]
+    },
+    {
+     "t": "باڵە توندەکەیان دەیگوت لە کۆتاییدا هەموو ڕۆحەکان وەک مەسیح دەبنەوە.",
+     "e": [
+      [
+       "w",
+       "would become equal again at the end of time"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت خوا جەستەی نییە و شێوەی مرۆڤی نییە.",
+     "e": [
+      [
+       "w",
+       "openly preached the Origenist teaching that God was incorporeal"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Origenist Crises — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Origenist_Crises"
+    },
+    "ms": {
+     "title": "Origenists — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/O/origenists.html"
+    }
+   }
+  },
+  {
+   "id": "anthropomorphites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەنترۆپۆمۆرفییەکان (باوەڕداران بە شێوەی مرۆیی خوا)",
+    "orig": "Ἀνθρωπομορφῖται",
+    "en": "Anthropomorphites",
+    "aka": [
+     "Anthropomorphism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی سێیەم و چوارەمدا لەناو هەندێک ڕاهیبی میسردا.",
+    "e": [
+     [
+      "ms",
+      "Origen wrote against certain monks in Egypt who were Anthropomorphites"
+     ],
+     [
+      "w",
+      "The First Origenist Crisis began in the late fourth century in Palestine and later spread to Egypt"
+     ],
+     [
+      "w",
+      "followers of the third-century Alexandrian theologian Origen"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە قەیرانی ئۆریگێنیدا ڕاهیبەکان لە شەقامەکانی ئەسکەندەرییە خۆپیشاندانیان کرد و تیۆفیلۆسی ئەسقەف لایەنگریی کردن.",
+     "e": [
+      [
+       "w",
+       "A large mob of Alexandrian monks who regarded God as anthropomorphic rioted in the streets"
+      ],
+      [
+       "w",
+       "Theophilus condemned Origen's incorporeal, non-anthropomorphic conception of God"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕستەی «خوا مرۆڤی لەسەر وێنەی خۆی دروست کرد» بە واتای ڕاستەوخۆ دەخوێندەوە و دەیانگوت خوا شێوەی مرۆڤی هەیە.",
+     "e": [
+      [
+       "ms",
+       "Hence they maintained that God had a human shape"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ڕوون نییە پەیوەندییان لەگەڵ ئاودییەکانی سووریا هەبووبێت.",
+    "e": [
+     [
+      "ms",
+      "whether they inherited their views from Audius, or professed them independently of him, is still doubtful"
+     ]
+    ]
+   },
+   "sources": {
+    "ms": {
+     "title": "Anthropomorphites — McClintock & Strong, Cyclopedia (1880)",
+     "url": "https://www.biblicalcyclopedia.com/A/anthropomorphites.html"
+    },
+    "w": {
+     "title": "Origenist Crises — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Origenist_Crises"
+    }
+   }
+  },
+  {
+   "id": "johannites",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "لایەن",
+   "status": "extinct",
+   "names": {
+    "ku": "یۆحەناییەکان (لایەنگرانی یۆحەنای زێڕیندەم)",
+    "orig": "Ἰωαννῖται",
+    "en": "Johannites",
+    "aka": [
+     "Ioannites",
+     "Joannites"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ٤٠٣ ـ ٤٠٤دا، کاتێک یۆحەنای زێڕیندەم لە پاتریارکیی قوستەنتینییە لابرا.",
+    "e": [
+     [
+      "w",
+      "being removed from his position at the Synod of the Oak in 403"
+     ],
+     [
+      "w2",
+      "from Cucusus (where he stayed from 404 to 407)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "سی ساڵ دواتر هێشتا هەندێکیان جیا بوون، تا پاتریارک پڕۆکلۆس (٤٣٤ ـ ٤٤٦) هەوڵی ئاشتکردنەوەیانی دا.",
+    "e": [
+     [
+      "w2",
+      "But three decades later, some of his adherents in Constantinople remained in schism"
+     ],
+     [
+      "w2",
+      "Proclus, archbishop of Constantinople (434–446), hoping to bring about the reconciliation of the Johannites"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای دوورخستنەوەی یۆحەنا ڕازی نەبوون لەگەڵ جێنشینەکانی یەک بگرن. لەبەر ئەمە ماڵیان دەستی بەسەردا گیرا و دوور خرانەوە.",
+     "e": [
+      [
+       "ce",
+       "Whoever refused to enter into communion with them was punished by confiscation of property and exile"
+      ],
+      [
+       "w2",
+       "a struggle between Johannite and anti-Johannite camps in Constantinople soon after John's departure"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ناکۆکییەکە لەسەر کەسی پاتریارک بوو: ئەوان یۆحەنایان دەویست و دان بە جێنشینەکانیدا نەدەنا.",
+     "e": [
+      [
+       "ce",
+       "Arsacius, an old man, was appointed successor of Chrysostom, but was soon succeeded by the cunning Atticus"
+      ],
+      [
+       "w2",
+       "a struggle between Johannite and anti-Johannite camps in Constantinople"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Origenist Crises — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Origenist_Crises"
+    },
+    "w2": {
+     "title": "John Chrysostom — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/John_Chrysostom"
+    },
+    "ce": {
+     "title": "St. John Chrysostom — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/08452b.htm"
+    }
+   }
+  },
+  {
+   "id": "pelagians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "پێلاگیۆسییەکان",
+    "orig": "Pelagiani",
+    "en": "Pelagians",
+    "aka": [
+     "Pelagianism",
+     "Caelestians"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی پێنجەمدا. پێلاگیۆس لە هەشتاکانی سەدەی چوارەمەوە لە ڕۆما دەژیا.",
+    "e": [
+     [
+      "w",
+      "who moved to Rome in the early 380s"
+     ],
+     [
+      "ce",
+      "designates a heresy of the fifth century, which denied original sin as well as Christian grace"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پێلاگیۆس (نزیکەی ٣٥٥ ـ ٤٢٠)، زاهیدێک کە لە دوورگەکانی بەریتانیاوە هاتبوو، لەگەڵ قوتابییەکەی سێلێستیۆس و یولیانی ئێکلانۆم.",
+    "e": [
+     [
+      "w",
+      "Pelagius (c. 355 – c. 420 AD), an ascetic and philosopher from the British Isles"
+     ],
+     [
+      "w",
+      "excommunicating both Pelagius and Caelestius"
+     ],
+     [
+      "w",
+      "Eighteen Italian bishops, including Julian of Eclanum"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی قەرتاج (٤١٨) و کۆڕی ئەفەسۆس (٤٣١) ڕەتیان کردەوە و لە ڕۆژاوادا نەما.",
+    "e": [
+     [
+      "w",
+      "This doctrine was condemned at the Council of Carthage (418) and the Council of Ephesus (431)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئۆگستین دژی سەرەکییان بوو و بەشی زۆری وێنەی «پێلاگیانیزم» ئەو دایڕشتووە.",
+     "e": [
+      [
+       "w",
+       "To a large degree, \"Pelagianism\" was defined by its opponent Augustine"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت گوناهی ئادەم سروشتی مرۆڤی تێک نەداوە و منداڵ بێگوناه لەدایک دەبێت.",
+     "e": [
+      [
+       "w",
+       "that the fall did not taint human nature"
+      ],
+      [
+       "w",
+       "therefore, infants are born blameless"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت خوا فەرمانی شتێک نادات کە نەتوانرێت بکرێت، کەواتە مرۆڤ بە ویستی خۆی دەتوانێت هەموو فەرمانەکان جێبەجێ بکات.",
+     "e": [
+      [
+       "w",
+       "taught that God could not command believers to do the impossible"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "توێژەرانی نوێ پرسیار دەکەن کە بیری پێلاگیۆس بەڕاستی چەندە لە هی دژەکانی جیاواز بووە.",
+    "e": [
+     [
+      "w",
+      "has questioned how strongly Pelagius's beliefs differed from those of his opponents"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Pelagianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pelagianism"
+    },
+    "ce": {
+     "title": "Pelagius and Pelagianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/11604a.htm"
+    }
+   }
+  },
+  {
+   "id": "semi-pelagians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "pelagians",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "نیمچەپێلاگیۆسییەکان (مامۆستایانی مارسێلیا)",
+    "orig": "Massilienses",
+    "en": "Semi-Pelagians (Massilians)",
+    "aka": [
+     "Semi-Pelagianism",
+     "Massilians"
+    ]
+   },
+   "begin": {
+    "t": "دوای ساڵی ٤٢٨ لە مارسێلیا و دەوروبەری، لە باشووری گال (فەرەنسای ئەمڕۆ).",
+    "e": [
+     [
+      "ce",
+      "advocated by monks of Southern Gaul at and around Marseilles after 428"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناسراوترینیان یۆحەنا کاسیان بوو.",
+    "e": [
+     [
+      "w",
+      "the views of those monks, most notably John Cassian"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی ئۆرانژ لە ٥٢٩دا ڕەتی کردەوە.",
+    "e": [
+     [
+      "w",
+      "was labeled heresy by the Western Church at the Second Council of Orange in 529"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕێگەیەکی ناوەڕاستیان دەویست لەنێوان پێلاگیۆس و ئۆگستیندا.",
+     "e": [
+      [
+       "ce",
+       "It aimed at a compromise between the two extremes of Pelagianism and Augustinism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت سەرەتای باوەڕ بە ویستی ئازادی مرۆڤە، بەڵام گەشەکردنی کاری خوایە.",
+     "e": [
+      [
+       "w",
+       "while the beginning of faith is an act of free will, with grace supervening only later"
+      ],
+      [
+       "w",
+       "growing in faith – is the work of God"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناوەکە لە سەدەی شازدەیەمدا داهێنراوە و زۆر توێژەر بە نادروستی دەزانن.",
+    "e": [
+     [
+      "w",
+      "a 16th-century coinage, is considered a misnomer by many modern scholars"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Semipelagianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/13703a.htm"
+    },
+    "w": {
+     "title": "Semi-Pelagianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Semi-Pelagianism"
+    }
+   }
+  },
+  {
+   "id": "predestinarians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "لایەنگرانی دوو چارەنووس (گۆتشاڵک)",
+    "orig": "Praedestinatiani",
+    "en": "Predestinarians (Gottschalk)",
+    "aka": [
+     "Praedestinati",
+     "Predestinatians"
+    ]
+   },
+   "begin": {
+    "t": "ناسراوترین نوێنەری گۆتشاڵکی ئۆربایس بوو، کە لە ساڵی ٨٤٨ەوە ناکۆکییەکی گەورەی نایەوە.",
+    "e": [
+     [
+      "w",
+      "an issue that ripped through both Italy and Francia from 848 into the 850s and 860s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "گۆتشاڵک (نزیکەی ٨٠٨ ـ ٨٦٨)، ڕاهیب و شاعیرێکی سەکسۆنی.",
+    "e": [
+     [
+      "w",
+      "c. 808 – 30 October 868) was a Saxon theologian, monk and poet"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کۆڕی ماینتس (٨٤٨) و کۆڕی کیێرزی (٨٤٩) مەحکوومیان کرد و تا مردن لە دێرێکدا بەند کرا.",
+    "e": [
+     [
+      "w",
+      "his doctrine was condemned as heresy at the 848 council of Mainz and 849 council of Quierzy"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆی دەیگوت شوێنکەوتووی ئۆگستینە. ئەسقەفی گەورە هینکماری ڕایمس دژی وەستایەوە.",
+     "e": [
+      [
+       "w",
+       "Led by his own interpretation of Augustine's teachings on the matter"
+      ],
+      [
+       "ce",
+       "he was delivered for punishment to his metropolitan, Hincmar of Reims"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەپێی ئەم باوەڕە، خوا لە هەتاهەتاوە هەندێک کەسی بۆ ڕزگاری و هەندێکی بۆ سزا هەڵبژاردووە. دژەکان دەڵێن ئەمە شوێن بۆ ویستی مرۆڤ ناهێڵێتەوە.",
+     "e": [
+      [
+       "ce2",
+       "the eternal salvation of the elect as well as the eternal damnation of the reprobate to one cause alone"
+      ],
+      [
+       "ce2",
+       "thereby excludes the free co-operation of man"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "وەک فیرقەیەکی ڕێکخراو نەبوون. ناوەکە زۆر جار بۆ تۆمەتبارکردنی دژەکان بەکار هاتووە.",
+    "e": [
+     [
+      "ce2",
+      "a heresy not unfrequently met with in the course of the centuries"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Gottschalk of Orbais — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gottschalk_of_Orbais"
+    },
+    "ce": {
+     "title": "Gottschalk of Orbais — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/06682a.htm"
+    },
+    "ce2": {
+     "title": "Predestinarianism — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/12376b.htm"
+    }
+   }
+  },
+  {
+   "id": "acacian-schism",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "جیابوونەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "جیابوونەوەی ئەکاکیۆس",
+    "orig": "Ἀκακιανὸν σχίσμα",
+    "en": "Acacian schism",
+    "aka": [
+     "Henotikon"
+    ]
+   },
+   "begin": {
+    "t": "لە ٤٨٤دا لەنێوان ڕۆما و قوستەنتینییەدا.",
+    "e": [
+     [
+      "w",
+      "lasted 35 years, from 484 to 519"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەکاکیۆس، پاتریارکی قوستەنتینییە (مردووی ٤٨٩).",
+    "e": [
+     [
+      "w",
+      "Acacius died in 489, and his successor Flavitas tried to reconcile himself with Rome"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ساڵی ٥١٩دا، لە سەردەمی ئیمپراتۆر یوستینی یەکەم و پاپا هۆرمیسداسدا، کۆتایی هات.",
+    "e": [
+     [
+      "ce",
+      "was ended only by the return of the Emperor Justin to unity, under Pope Hormisdas in 519"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم جیابوونەوەی درێژخایەنی نێوان کڵێسای ڕۆژهەڵات و ڕۆژاوا بوو: ٣٥ ساڵی خایاند.",
+     "e": [
+      [
+       "w",
+       "between the Eastern and Western Christian Churches, lasted 35 years"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیمپراتۆر زینۆن دەقێکی بە ناوی «هێنۆتیکۆن» دەرکرد بۆ ئاشتکردنەوەی خەلقیدۆنی و میافیزییەکان. ئەکاکیۆس قبووڵی کرد و ڕۆما ڕەتی کردەوە.",
+     "e": [
+      [
+       "w",
+       "Emperor Zeno's unsuccessful attempt to reconcile the parties with the Henotikon"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Acacian schism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Acacian_schism"
+    },
+    "ce": {
+     "title": "Acacius (Patriarch of Constantinople) — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/01082a.htm"
+    }
+   }
+  },
+  {
+   "id": "henanians",
+   "religion": "christianity",
+   "group": "christianity-early-disputes",
+   "parent": "christianity",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "لایەنگرانی حەنانای حەدیاب",
+    "orig": "ܚܢܢܐ ܚܕܝܒܝܐ",
+    "en": "Followers of Henana of Adiabene",
+    "aka": [
+     "Henana",
+     "Ḥenana",
+     "Hnana"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی شەشەمدا لە نەسیبین، لەناو کڵێسای ڕۆژهەڵاتدا.",
+    "e": [
+     [
+      "ce",
+      "Henana of Adiabene at the end of the sixth century drew to Nisibis a large number of disciples"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "حەنانا، خەڵکی حەدیاب (ناوچەی هەولێر)، بەڕێوەبەری قوتابخانەی نەسیبین لە ٥٧١ەوە تا مردنی لە ٦١٠.",
+    "e": [
+     [
+      "w",
+      "Henana of Adiabene (died 610) was a Christian theologian, and headmaster of the School of Nisibis"
+     ],
+     [
+      "w",
+      "the main theological center of the Church of the East (571–610)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوای مردنی، قوتابخانەکە لاواز بوو. کڵێسا بۆچوونەکانی بابای گەورەی قبووڵ کرد، کە دژی بوو.",
+    "e": [
+     [
+      "w2",
+      "after the death of Henana in c. 610, the school seems to have entered terminal decline"
+     ],
+     [
+      "w2",
+      "Babai's attacks on Henana's one-qnoma theology came to be generally accepted by the Church of the East"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٨٠٠ قوتابی شوێنی کەوتبوون.",
+    "e": [
+     [
+      "gedsh",
+      "He had a following of some 800 students and updated"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناکۆکییەکە کڵێسای ڕۆژهەڵاتی دابەش کرد و زۆر مامۆستا و قوتابی قوتابخانەکەیان بەجێ هێشت.",
+     "e": [
+      [
+       "w2",
+       "The controversy over Henana divided the Church of the East, and led to the departure of many of the school"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "حەنانا دەیگوت دوو سروشتی مەسیح لە یەک قنۆما (هیپۆستاسیس)دا یەکیان گرتووە. ئەم بیرە لە باوەڕی خەلقیدۆنەوە نزیک بوو. ناسناوی «دایکی خوا»شی بۆ مەریەم بە دروست دەزانی.",
+     "e": [
+      [
+       "w",
+       "favored the concept of a hypostatic union of the two natures, as specified by the Council of Chalcedon"
+      ],
+      [
+       "w",
+       "believing that the term 'mother of God' was appropriate for the Virgin Mary"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت ئادەم سەرەتا نەمر بوو و بەهۆی گوناهەوە مردنی بەسەردا هات.",
+     "e": [
+      [
+       "w",
+       "Adam was initially immortal, and that he became mortal through sin"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "دژەکانی بە شوێنکەوتووی ئۆریگێنیان ناو دەبرد. کتێبەکانی قەدەغە کران و زۆربەیان نەماون.",
+    "e": [
+     [
+      "w",
+      "he was accused by his opponents for possible tendencies towards Origenism"
+     ],
+     [
+      "gedsh",
+      "and theological tracts, but his works were banned and mainly lost"
+     ]
+    ]
+   },
+   "sources": {
+    "ce": {
+     "title": "Syriac Language and Literature — Catholic Encyclopedia (1907–12)",
+     "url": "https://www.newadvent.org/cathen/14408a.htm"
+    },
+    "w": {
+     "title": "Henana of Adiabene — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Henana_of_Adiabene"
+    },
+    "w2": {
+     "title": "School of Nisibis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/School_of_Nisibis"
+    },
+    "gedsh": {
+     "title": "Ḥenana – Gorgias Encyclopedic Dictionary of the Syriac Heritage",
+     "url": "https://gedsh.bethmardutho.org/Henana"
+    }
+   }
+  }
+ ]
+}

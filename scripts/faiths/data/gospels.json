@@ -1,0 +1,5906 @@
+{
+ "kind": "gospels",
+ "entries": [
+  {
+   "id": "matthew",
+   "names": {
+    "ku": "ئینجیلی مەتا",
+    "orig": "Κατὰ Ματθαῖον",
+    "en": "Gospel of Matthew"
+   },
+   "class": "canonical",
+   "survives": "complete",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران نووسینی دەگەڕێننەوە بۆ نزیکەی ساڵانی ٨٠ تا ٩٠ی زایینی.",
+    "e": [
+     [
+      "wmt",
+      "c. 80–90 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانیی کۆینێ نووسراوە، واتە یۆنانیی ڕۆژانەی ئەو سەردەمە.",
+    "e": [
+     [
+      "wmt",
+      "Koinē Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم کتێبی پەیمانی نوێیە و یەکێکە لە چوار ئینجیلەکەی کە کڵێساکان دانیان پێدا ناوە.",
+     "e": [
+      [
+       "wmt",
+       "is the first book of the New Testament, one of the four canonical Gospels"
+      ]
+     ]
+    },
+    {
+     "t": "باسی لەدایکبوونی عیسا، وتار و کارەکانی، لەخاچدان و هەستانەوەی دەکات.",
+     "e": [
+      [
+       "wmt",
+       "recording his birth, his ministry from his baptism by John the Baptist, his crucifixion, his resurrection"
+      ]
+     ]
+    },
+    {
+     "t": "نەریتی کڵێسا دەیداتە پاڵ مەتای هاوەڵی عیسا، بەڵام زۆربەی لێکۆڵەران پێیان وایە کە نووسەرەکەی نەناسراوە.",
+     "e": [
+      [
+       "wmt",
+       "Most scholars view it as an anonymous composition"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Matthew 1 (Greek, English, Latin) — New Advent",
+    "url": "https://www.newadvent.org/bible/mat001.htm"
+   },
+   "sources": {
+    "wmt": {
+     "title": "Gospel of Matthew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Matthew"
+    }
+   }
+  },
+  {
+   "id": "mark",
+   "names": {
+    "ku": "ئینجیلی مەرقۆس",
+    "orig": "Κατὰ Μᾶρκον",
+    "en": "Gospel of Mark"
+   },
+   "class": "canonical",
+   "survives": "complete",
+   "date": {
+    "t": "نزیکەی ساڵی ٧٠ی زایینی نووسراوە.",
+    "e": [
+     [
+      "wmk",
+      "It is dated to around 70 CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە و زۆرتر بۆ خوێنەری ناجوولەکە.",
+    "e": [
+     [
+      "wmk",
+      "was written in Greek for a primarily non-Jewish audience"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەی لێکۆڵەران پێیان وایە کە کۆنترینی چوار ئینجیلەکەیە و ئەوانی تر سوودیان لێ وەرگرتووە.",
+     "e": [
+      [
+       "wmk",
+       "in which Mark was the first gospel written and used by Matthew, Luke, and John"
+      ]
+     ]
+    },
+    {
+     "t": "ناوی نووسەرەکەی لە دەقەکەدا نەهاتووە و لێکۆڵەران لەسەری ناکۆکن.",
+     "e": [
+      [
+       "wmk",
+       "The author is not named, and scholars debate the identity of the author"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Mark 1 (Greek, English, Latin) — New Advent",
+    "url": "https://www.newadvent.org/bible/mar001.htm"
+   },
+   "sources": {
+    "wmk": {
+     "title": "Gospel of Mark — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"
+    }
+   }
+  },
+  {
+   "id": "luke",
+   "names": {
+    "ku": "ئینجیلی لۆقا",
+    "orig": "Κατὰ Λουκᾶν",
+    "en": "Gospel of Luke"
+   },
+   "class": "canonical",
+   "survives": "complete",
+   "date": {
+    "t": "باوترین مێژوو بۆ نووسینی نزیکەی ساڵانی ٨٠ تا ٩٠ی زایینییە.",
+    "e": [
+     [
+      "wlk",
+      "The most common dating for its composition is around AD 80–90"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانیی کۆینێ نووسراوە.",
+    "e": [
+     [
+      "wlk",
+      "Koine Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی ڕەچەڵەک، لەدایکبوون، کار، مردن، هەستانەوە و بەرزبوونەوەی عیسا دەکات.",
+     "e": [
+      [
+       "wlk",
+       "It tells of the origins, birth, ministry, death, resurrection, and ascension of Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "لەگەڵ کتێبی «کرداری نێردراوان» یەک نووسەری هەیە و پێکەوە کارێکی دوو بەرگین.",
+     "e": [
+      [
+       "wlk",
+       "it makes up a two-volume work called Luke–Acts"
+      ]
+     ]
+    },
+    {
+     "t": "نەریت دەیداتە پاڵ لۆقای پزیشک، کە هاوڕێی پۆڵس بوو، بەڵام دەقەکە خۆی ناوی نووسەر نابات.",
+     "e": [
+      [
+       "wlk",
+       "Tradition identifies the writer as Luke the Evangelist, a doctor who travelled with Paul the Apostle"
+      ],
+      [
+       "wlk",
+       "though the text does not name its author"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Luke 1 (Greek, English, Latin) — New Advent",
+    "url": "https://www.newadvent.org/bible/luk001.htm"
+   },
+   "sources": {
+    "wlk": {
+     "title": "Gospel of Luke — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Luke"
+    }
+   }
+  },
+  {
+   "id": "john",
+   "names": {
+    "ku": "ئینجیلی یۆحەنا",
+    "en": "Gospel of John"
+   },
+   "class": "canonical",
+   "survives": "complete",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران نووسینی دەگەڕێننەوە بۆ نێوان ساڵانی ٩٠ و ١٠٠ی زایینی.",
+    "e": [
+     [
+      "wjn",
+      "The scholarly consensus dates the writing of the gospel between AD 90–100"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانیی کۆینێ نووسراوە.",
+    "e": [
+     [
+      "wjn",
+      "Koinē Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چوارەم ئینجیلە لە پەیمانی نوێدا و حەوت «نیشانە»ی عیسا دەگێڕێتەوە، واتە حەوت موعجیزە.",
+     "e": [
+      [
+       "wjn",
+       "is the fourth gospel of the canonical gospels in the New Testament"
+      ],
+      [
+       "wjn",
+       "account of the ministry of Jesus, with seven signs"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی ڕاڤەکاران پێیان وایە کە لە شاری ئەفەسۆس نووسراوە.",
+     "e": [
+      [
+       "wjn",
+       "agree the gospel was likely composed in Ephesus"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "John 1 (Greek, English, Latin) — New Advent",
+    "url": "https://www.newadvent.org/bible/joh001.htm"
+   },
+   "sources": {
+    "wjn": {
+     "title": "Gospel of John — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_John"
+    }
+   }
+  },
+  {
+   "id": "protevangelium-of-james",
+   "names": {
+    "ku": "ئینجیلی یەعقووب (پێشئینجیلی یەعقووب)",
+    "en": "Protoevangelium of James"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "پێ دەچێت دوای نزیکەی ساڵی ١٥٠ی زایینی بڵاو بووبێتەوە.",
+    "e": [
+     [
+      "wja",
+      "is assumed to have been in circulation soon after circa 150 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "لێکۆڵەران بەگشتی پێیان وایە کە بە یۆنانی نووسراوە. زیاتر لە ١٠٠ دەستنووسی یۆنانیی ماوە.",
+    "e": [
+     [
+      "wja",
+      "Scholars generally accept that the Gospel of James was originally composed in Greek"
+     ],
+     [
+      "wja",
+      "Over 100 Greek manuscripts have survived"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی لەدایکبوونی مەریەم لە حەننە و یواکیم، گەورەبوونی لە پەرستگادا، مارەکردنی لە یوسف و لەدایکبوونی عیسا دەکات.",
+     "e": [
+      [
+       "wja",
+       "her upbringing and marriage to Joseph, the journey of the couple to Bethlehem, the birth of Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "نووسەرەکەی خۆی بە یاقوبی برای عیسا دەناسێنێت، بەڵام ناسنامەی ڕاستەقینەی نەزانراوە.",
+     "e": [
+      [
+       "wja",
+       "The author claims to be James the brother of Jesus by an earlier marriage of Joseph, but his identity is unknown"
+      ]
+     ]
+    },
+    {
+     "t": "پاپا ئینۆسێنتی یەکەم لە ساڵی ٤٠٥دا ڕەتی کردەوە، بەڵام کاریگەرییەکی زۆری لەسەر باوەڕ بە مەریەم هەبوو.",
+     "e": [
+      [
+       "wja",
+       "despite being condemned by Pope Innocent I in 405"
+      ],
+      [
+       "wja",
+       "became a widely influential source for Mariology"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "لە چەند شوێنێکدا لە قورئان نزیکە: نەزری دایکی مەریەم، خواردنی مەریەم لە دەستی فریشتە و تیروپشک بۆ دیاریکردنی سەرپەرشتیاری.",
+    "e": [
+     [
+      "wja",
+      "Mary fed by angels, the choice of her guardian (Joseph) through the casting of lots"
+     ],
+     [
+      "nja",
+      "if I beget either male or female, I will bring it as a gift to the Lord my God"
+     ],
+     [
+      "q344",
+      "إِذْ يُلْقُونَ أَقْلَامَهُمْ أَيُّهُمْ يَكْفُلُ مَرْيَمَ"
+     ]
+    ]
+   },
+   "read": {
+    "title": "Protoevangelium of James — New Advent",
+    "url": "https://www.newadvent.org/fathers/0847.htm"
+   },
+   "sources": {
+    "wja": {
+     "title": "Gospel of James — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_James"
+    },
+    "nja": {
+     "title": "Protoevangelium of James — New Advent",
+     "url": "https://www.newadvent.org/fathers/0847.htm"
+    },
+    "q344": {
+     "title": "Qur'an 3:44",
+     "url": "https://quran.com/3/44"
+    }
+   }
+  },
+  {
+   "id": "infancy-gospel-of-thomas",
+   "names": {
+    "ku": "ئینجیلی منداڵیی تۆماس",
+    "orig": "παιδικὰ τοῦ κυρίου ἡμῶν",
+    "en": "Infancy Gospel of Thomas"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "بەگشتی دەگەڕێنرێتەوە بۆ سەدەی دووەمی زایینی.",
+    "e": [
+     [
+      "wit",
+      "Its creation is generally dated to the second century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "کۆنترین پارچەی ماوەی بە یۆنانییە. وەرگێڕانی لاتینی و سریانیشی هەیە.",
+    "e": [
+     [
+      "wit",
+      "The oldest extant fragmentary writing is in Koine Greek"
+     ],
+     [
+      "wit",
+      "Latin and Syriac attestations to a short form exist from the fifth or sixth century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی منداڵیی عیسایە لە تەمەنی پێنج ساڵییەوە تا دوازدە ساڵی.",
+     "e": [
+      [
+       "ce",
+       "it describes a part of the hidden life of Our Lord between the ages of five and twelve"
+      ]
+     ]
+    },
+    {
+     "t": "لەگەڵ ئینجیلی تۆماسی قیبتیدا تێکەڵ مەکە، چونکە ئەوان دوو کتێبی جیاوازن.",
+     "e": [
+      [
+       "wit",
+       "Not to be confused with the Coptic Gospel of Thomas"
+      ]
+     ]
+    },
+    {
+     "t": "عیسای منداڵ تێیدا موعجیزەی میهرەبانانە دەکات، بەڵام جاری وایە بە توندی سزای خەڵکیش دەدات.",
+     "e": [
+      [
+       "ce",
+       "sometimes, from beneficence; but again from a kind of harsh retribution"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "چیرۆکی باڵندەی قوڕی تێدایە، کە قورئانیش لە دوو ئایەتدا باسی دەکات.",
+    "e": [
+     [
+      "wit",
+      "One of them is Jesus transforming clay into a bird"
+     ],
+     [
+      "q349",
+      "أَنِّي أَخْلُقُ لَكُمْ مِنَ الطِّينِ كَهَيْئَةِ الطَّيْرِ"
+     ]
+    ]
+   },
+   "read": {
+    "title": "Infancy Gospel of Thomas — New Advent",
+    "url": "https://www.newadvent.org/fathers/0846.htm"
+   },
+   "sources": {
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "wit": {
+     "title": "Infancy Gospel of Thomas — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Infancy_Gospel_of_Thomas"
+    },
+    "q349": {
+     "title": "Qur'an 3:49",
+     "url": "https://quran.com/3/49"
+    }
+   }
+  },
+  {
+   "id": "pseudo-matthew",
+   "names": {
+    "ku": "ئینجیلی مەتای ساختە (پسێودۆ مەتا)",
+    "orig": "Liber de nativitate Mariae et infancia Salvatoris",
+    "en": "Gospel of Pseudo-Matthew"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "کۆنترین دەستنووسەکانی هی سەدەی نۆیەمن. هەندێک لێکۆڵەر پێیان وایە کە لە نزیکەی ساڵانی ٦٠٠ تا ٦٢٥دا نووسراوە.",
+    "e": [
+     [
+      "wpm",
+      "Surviving manuscripts of the Gospel of Pseudo-Matthew date from the 9th century to the 16th century"
+     ],
+     [
+      "wpm",
+      "around 600 to 625 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە لاتینی نووسراوە و دواتر بۆ زۆر زمانی ئەوروپا وەرگێڕدراوە.",
+    "e": [
+     [
+      "wpm",
+      "The work was written in Latin, but was translated to many vernacular languages across Europe"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەشی زۆری داڕشتنەوەی ئینجیلی یەعقووبە و چیرۆکی کۆچی خێزانەکەی بۆ میسر دەخاتە سەر.",
+     "e": [
+      [
+       "wpm",
+       "Much of the core of the work is an adaptation of the Gospel of James"
+      ],
+      [
+       "wpm",
+       "To this it adds an account of the Flight into Egypt"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەکانی ناوەڕاستدا یەکێک بوو لە باوترین نووسینە نافەرمییەکان لە کڵێسای ڕۆژاوادا.",
+     "e": [
+      [
+       "wpm",
+       "The work was among the most popular apocryphal writings in the Middle Ages in the Western"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "چیرۆکی دارخورما و کانییەکەی لە سوورەتی مەریەم نزیکە، بەڵام لێرەدا لە ڕێگای میسردایە و لە قورئاندا لە کاتی لەدایکبووندا.",
+    "e": [
+     [
+      "mou",
+      "the Qur'an associates it with Mary's labor, whereas Pseudo-Matthew relates it to Jesus' childhood"
+     ]
+    ]
+   },
+   "read": {
+    "title": "The Gospel of Pseudo-Matthew — New Advent",
+    "url": "https://www.newadvent.org/fathers/0848.htm"
+   },
+   "sources": {
+    "wpm": {
+     "title": "Gospel of Pseudo-Matthew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Pseudo-Matthew"
+    },
+    "mou": {
+     "title": "S. A. Mourad, The Origin of the Palm Tree Story — Smith College",
+     "url": "https://sophia.smith.edu/~smourad/SA%20Mourad--From%20Hellenism%20to%20Christianity%20&%20Islam%20Origin%20of%20Palm%20Tree%20in%20Quran.pdf"
+    }
+   }
+  },
+  {
+   "id": "arabic-infancy-gospel",
+   "names": {
+    "ku": "ئینجیلی منداڵیی عەرەبی",
+    "orig": "إنجيل الطفولة العربي",
+    "en": "Arabic Infancy Gospel"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "ڕەنگە لە سەدەی شەشەمدا کۆ کرابێتەوە، بەڵام دەستنووسە عەرەبییەکانی هی ساڵی ١٢٩٩ و سەدەی پازدەیەم یان شازدەیەمن.",
+    "e": [
+     [
+      "war",
+      "It may have been compiled as early as the sixth century"
+     ],
+     [
+      "war",
+      "The only two surviving manuscripts date from 1299 AD and the 15th/16th century in Arabic"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی ماوەتەوە. زۆربەی چیرۆکەکانی لە کتێبێکی سریانیشدا هەن کە ناوی «مێژووی پاکیزە»یە.",
+    "e": [
+     [
+      "jar",
+      "The greater part of the book, however, is also embodied in a Syriac History of the Virgin"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێ بەشە: لەدایکبوونی عیسا، موعجیزەکان لە ڕێگای میسر و موعجیزەکانی سەردەمی منداڵی.",
+     "e": [
+      [
+       "war",
+       "It consists of three parts:"
+      ],
+      [
+       "war",
+       "Miracles during the Flight into Egypt"
+      ]
+     ]
+    },
+    {
+     "t": "لێکۆڵەران دەڵێن دەستنووسە عەرەبییەکان کاریگەریی قورئانیان پێوە دیارە، بۆیە ناتوانرێت هەموو وشەیەکی بە پێش قورئان دابنرێت.",
+     "e": [
+      [
+       "war",
+       "They were copied in the area of northern Iraq and show influence from the Quran"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "قسەکردنی عیسا لە بێشکەدا و باڵندەی قوڕی تێدایە، کە هەردووکیان لە قورئانیشدا هەن.",
+    "e": [
+     [
+      "nar",
+      "when He was lying in His cradle said to Mary His mother"
+     ],
+     [
+      "nar",
+      "He had made figures of birds and sparrows, which flew when He told"
+     ]
+    ]
+   },
+   "read": {
+    "title": "The Arabic Gospel of the Infancy — New Advent",
+    "url": "https://www.newadvent.org/fathers/0806.htm"
+   },
+   "sources": {
+    "war": {
+     "title": "Arabic Infancy Gospel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syriac_Infancy_Gospel"
+    },
+    "nar": {
+     "title": "The Arabic Gospel of the Infancy — New Advent",
+     "url": "https://www.newadvent.org/fathers/0806.htm"
+    },
+    "jar": {
+     "title": "M. R. James, The Arabic Gospel of the Infancy — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Infancy_Gospels/The_Arabic_Gospel_of_the_Infancy"
+    }
+   }
+  },
+  {
+   "id": "syriac-history-of-the-virgin",
+   "names": {
+    "ku": "مێژووی پاکیزەی سریانی (ئینجیلی منداڵیی سریانی)",
+    "en": "Syriac History of the Virgin (Syriac Infancy Gospel)"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "لێکۆڵەران پێیان وایە کە سەرچاوە سریانییەکەی هی سەدەی شەشەم یان پێشترە.",
+    "e": [
+     [
+      "war",
+      "a Syriac language Infancy Gospel dating to the sixth century or earlier"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە سریانیی ڕۆژهەڵاتی نووسراوە.",
+    "e": [
+     [
+      "war",
+      "an older East Syriac work titled the History of the Virgin"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یان سەرچاوەی ئینجیلی منداڵیی عەرەبییە، یان هەردووکیان لە یەک سەرچاوەی کۆنترەوە هاتوون.",
+     "e": [
+      [
+       "war",
+       "it is either an Arabic translation of it or both of them are derived from a common source"
+      ]
+     ]
+    },
+    {
+     "t": "واڵیس بەج لە ساڵی ١٨٩٩دا دەقەکەی بڵاو کردەوە و وەری گێڕایە سەر ئینگلیزی.",
+     "e": [
+      [
+       "jar",
+       "which was edited and translated by Sir E. A. Wallis Budge in 1899"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Budge, The History of the Blessed Virgin Mary (1899) — archive.org",
+    "url": "https://archive.org/stream/historyofblessed02budg/historyofblessed02budg_djvu.txt"
+   },
+   "sources": {
+    "war": {
+     "title": "Arabic Infancy Gospel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syriac_Infancy_Gospel"
+    },
+    "jar": {
+     "title": "M. R. James, The Arabic Gospel of the Infancy — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Infancy_Gospels/The_Arabic_Gospel_of_the_Infancy"
+    }
+   }
+  },
+  {
+   "id": "armenian-infancy-gospel",
+   "names": {
+    "ku": "ئینجیلی منداڵیی ئەرمەنی",
+    "en": "Armenian Infancy Gospel"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "زۆر جار دەگەڕێنرێتەوە بۆ سەدەی شەشەم. لێکۆڵەر م. ڕ. جەیمس دەڵێت ئینجیلێکی منداڵی لە ساڵی ٥٩٠دا گەیشتووەتە ئەرمەنستان، بەڵام ئەم دەقە ئەو نییە.",
+    "e": [
+     [
+      "wam",
+      "is a sixth-century apocryphal infancy gospel"
+     ],
+     [
+      "jam",
+      "An Infancy Gospel was brought into Armenia by Nestorian missionaries in 590. This cannot be the present text"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئەرمەنییە و لە سریانییەوە وەرگێڕدراوە.",
+    "e": [
+     [
+      "jam",
+      "It comes into Armenian from Syriac"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەقێکی زۆر درێژە و لە ئینجیلی یەعقووب و ئینجیلی منداڵیی تۆماسەوە هاتووە، بەڵام زۆر فراوان کراوە.",
+     "e": [
+      [
+       "jam",
+       "it is ultimately dependent on the Protevangelium and the Gospel of Thomas, but the data of both are enormously amplified"
+      ]
+     ]
+    },
+    {
+     "t": "سێ مەجووسییەکەی تێدا بە ناو هاتوون: مێلکۆن پاشای فارس، گەسپار پاشای هیند و بەلتازار پاشای عەرەب.",
+     "e": [
+      [
+       "jam",
+       "The Magi, Melkon, king of Persia, Gaspar, of India, Balthasar, of Arabia"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, The Armenian Gospel of the Infancy (summary) — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Infancy_Gospels/The_Armenian_Gospel_of_the_Infancy"
+   },
+   "sources": {
+    "wam": {
+     "title": "Armenian Infancy Gospel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Infancy_Gospel"
+    },
+    "jam": {
+     "title": "M. R. James, The Armenian Gospel of the Infancy — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Infancy_Gospels/The_Armenian_Gospel_of_the_Infancy"
+    }
+   }
+  },
+  {
+   "id": "history-of-joseph-the-carpenter",
+   "names": {
+    "ku": "مێژووی یوسفی دارتاش",
+    "en": "History of Joseph the Carpenter"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "لە کۆتاییی سەدەی شەشەم یان سەرەتای سەدەی حەوتەمدا نووسراوە.",
+    "e": [
+     [
+      "wjo",
+      "in the late sixth or early seventh centuries"
+     ]
+    ]
+   },
+   "language": {
+    "t": "پێ دەچێت بە یۆنانی نووسرابێت، بەڵام تەنیا وەرگێڕانە قیبتی و عەرەبییەکەی بە تەواوی ماوە.",
+    "e": [
+     [
+      "wjo",
+      "but surviving only in Coptic and Arabic language translation"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عیسا لەسەر کێوی زەیتوون ژیان و مردنی یوسفی دارتاش بۆ شاگردەکانی دەگێڕێتەوە.",
+     "e": [
+      [
+       "wjo",
+       "The text is framed as an explanation by Jesus on the Mount of Olives concerning the life of Joseph"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ئەم کتێبە، یوسف لە هاوسەرگیرییەکی پێشووتر منداڵی هەبووە و لە تەمەنی ١١١ ساڵیدا مردووە.",
+     "e": [
+      [
+       "wjo",
+       "by a previous marriage"
+      ],
+      [
+       "wjo",
+       "dying at the age of 111"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The History of Joseph the Carpenter — New Advent",
+    "url": "https://www.newadvent.org/fathers/0805.htm"
+   },
+   "sources": {
+    "wjo": {
+     "title": "History of Joseph the Carpenter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History_of_Joseph_the_Carpenter"
+    }
+   }
+  },
+  {
+   "id": "nativity-of-mary",
+   "names": {
+    "ku": "کتێبی لەدایکبوونی مەریەم",
+    "orig": "Libellus de Nativitate Sanctae Mariae",
+    "en": "Gospel of the Nativity of Mary"
+   },
+   "class": "medieval",
+   "survives": "complete",
+   "date": {
+    "t": "لە فەرەنسای سەدەکانی ناوەڕاستدا نووسراوە، بە زۆری لە سەدەی دەیەمدا.",
+    "e": [
+     [
+      "wln",
+      "The text was composed in medieval France, probably in the 10th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە لاتینی نووسراوە.",
+    "e": [
+     [
+      "wln",
+      "is a Medieval Latin text of New Testament apocrypha"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "داڕشتنەوەی دوازدە بەشی یەکەمی پسێودۆ مەتایە و تەنیا باسی مەریەم دەکات.",
+     "e": [
+      [
+       "wln",
+       "It is an adaptation of the first twelve chapters of the Gospel of Pseudo-Matthew"
+      ],
+      [
+       "wln",
+       "the narrative focuses exclusively on Mary"
+      ]
+     ]
+    },
+    {
+     "t": "بە هەڵە درابووە پاڵ قەشە جیرۆم. زیاتر لە ١٥٠ دەستنووسی ماوە.",
+     "e": [
+      [
+       "wln",
+       "it circulated under the name of Saint Jerome"
+      ],
+      [
+       "wln",
+       "surviving in more than 150 manuscripts"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of the Nativity of Mary — New Advent",
+    "url": "https://www.newadvent.org/fathers/0849.htm"
+   },
+   "sources": {
+    "wln": {
+     "title": "Libellus de Nativitate Sanctae Mariae — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Libellus_de_Nativitate_Sanctae_Mariae"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-thomas",
+   "names": {
+    "ku": "ئینجیلی تۆماس",
+    "en": "Gospel of Thomas"
+   },
+   "class": "sayings",
+   "survives": "complete",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران دەیگەڕێننەوە بۆ سەدەی دووەمی زایینی، هەندێکیش هەندێک بەشی دەگەڕێننەوە بۆ نزیکەی ساڵی ٦٠.",
+    "e": [
+     [
+      "wth",
+      "Most scholars place the composition during the second century, while some have traced signs of origins to 60 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا دەقە تەواوەکەی بە قیبتییە و لە یۆنانییەوە وەرگێڕدراوە. سێ پارچەی یۆنانیشی دۆزراونەتەوە.",
+    "e": [
+     [
+      "wth",
+      "The only complete surviving text is written in the Coptic language and is a translation from Koine Greek"
+     ],
+     [
+      "eth",
+      "is extant in three Greek fragments and one Coptic manuscript"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵێک گوتەیە کە دەدرێنە پاڵ عیسا و چیرۆکی ژیانی نییە.",
+     "e": [
+      [
+       "wth",
+       "it is not a narrative account of Jesus' life but a collection of sayings"
+      ]
+     ]
+    },
+    {
+     "t": "جووتیاران لە مانگی دوازدەی ساڵی ١٩٤٥دا لە نزیک شاری نەجع حەممادیی میسر دۆزییانەوە.",
+     "e": [
+      [
+       "wth",
+       "was discovered by farmers near Nag Hammadi, Egypt, in December 1945"
+      ]
+     ]
+    },
+    {
+     "t": "باسی لەخاچدان، هەستانەوە و ڕۆژی دوایی ناکات.",
+     "e": [
+      [
+       "wth",
+       "but does not mention his crucifixion, his resurrection, or the Last Judgment"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "هەندێک لە گوتەکانی لە قورئان و فەرموودەوە نزیکن، وەک پێچرانەوەی ئاسمان و زەوی یان بەخشینی نهێنی.",
+    "e": [
+     [
+      "gth",
+      "The heavens and the earth will be rolled up in your presence"
+     ],
+     [
+      "gth",
+      "Do not let your left (hand) know what your right (hand) is doing"
+     ]
+    ]
+   },
+   "read": {
+    "title": "The Gospel of Thomas (T. O. Lambdin) — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/gthlamb.html"
+   },
+   "sources": {
+    "wth": {
+     "title": "Gospel of Thomas — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Thomas"
+    },
+    "eth": {
+     "title": "The Gospel of Thomas — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/thomas.html"
+    },
+    "gth": {
+     "title": "The Gospel of Thomas (T. O. Lambdin) — gnosis.org",
+     "url": "http://www.gnosis.org/naghamm/gthlamb.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-peter",
+   "names": {
+    "ku": "ئینجیلی پەترۆس",
+    "orig": "Εὐαγγέλιον κατὰ Πέτρον",
+    "en": "Gospel of Peter"
+   },
+   "class": "passion",
+   "survives": "partial",
+   "date": {
+    "t": "بەپێی ئینسایکلۆپیدیای کاسۆلیکی، لە چارەکی یەکەمی سەدەی دووەمدا یان لە ناوەڕاستیدا نووسراوە.",
+    "e": [
+     [
+      "ce",
+      "Its composition must be assigned to the first quarter or the middle of the second century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانیی کۆینێ نووسراوە.",
+    "e": [
+     [
+      "wpe",
+      "Originally written in Koine Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پارچەیەکی درێژی لە زستانی ساڵی ١٨٨٦دا لە ئەخمیمی میسر دۆزرایەوە.",
+     "e": [
+      [
+       "ce",
+       "the discovery of a long fragment of it at Akhmîn in Upper Egypt, in the winter of 1886-87"
+      ]
+     ]
+    },
+    {
+     "t": "باسی لەخاچدانی عیسا دەکات و بەرپرسیارییەکە دەداتە پاڵ هێرۆدس، نەک پیلاتۆس.",
+     "e": [
+      [
+       "wpe",
+       "ascribes responsibility for the crucifixion of Jesus to Herod Antipas rather than to Pontius Pilate"
+      ]
+     ]
+    },
+    {
+     "t": "کڵێسا لە کۆڕەکانی قەرتاج و ڕۆمادا ڕەتی کردەوە.",
+     "e": [
+      [
+       "wpe",
+       "was rejected as apocryphal by the Church's synods of Carthage and Rome"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "دەڵێت عیسا «بەرز کرایەوە» و وشەی «مرد» بەکار ناهێنێت. لێکۆڵەر ف. ف. برووس دەڵێت دەنگدانەوەی ئەم بیرۆکەیە لە قورئانیشدا هەیە.",
+    "e": [
+     [
+      "epe",
+      "It carefully avoids saying that he died, preferring to say that he 'was taken up'"
+     ],
+     [
+      "epe",
+      "We shall see an echo of this idea in the Qur'an"
+     ]
+    ]
+   },
+   "read": {
+    "title": "The Gospel of Peter — gnosis.org",
+    "url": "http://www.gnosis.org/library/gospete.htm"
+   },
+   "sources": {
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "wpe": {
+     "title": "Gospel of Peter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Peter"
+    },
+    "epe": {
+     "title": "Gospel of Peter — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelpeter.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-mary",
+   "names": {
+    "ku": "ئینجیلی مەریەم (مەجدەلی)",
+    "en": "Gospel of Mary"
+   },
+   "class": "gnostic",
+   "survives": "partial",
+   "date": {
+    "t": "زۆر جار دەگەڕێنرێتەوە بۆ سەدەی دووەمی زایینی.",
+    "e": [
+     [
+      "wl",
+      "a 2nd-century Gnostic text"
+     ]
+    ]
+   },
+   "language": {
+    "t": "پارچە یۆنانییەکانی کۆنترن و یۆنانی زمانی ڕەسەنیەتی. دەقە درێژەکەی بە قیبتیی سەعیدییە.",
+    "e": [
+     [
+      "ema",
+      "they are earlier and are written in the original language of the text"
+     ],
+     [
+      "wma",
+      "in a fifth-century papyrus codex written in Sahidic Coptic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مەریەمی تێیدا مەریەمی مەجدەلییە، نەک دایکی عیسا. ئەم ئینجیلە پلەی ئەو لە سەرووی شاگردە پیاوەکانەوە دادەنێت.",
+     "e": [
+      [
+       "ema",
+       "The Gospel of Mary exalts Mary Magdalene over the male disciples of Jesus"
+      ]
+     ]
+    },
+    {
+     "t": "تا ئێستا دانەیەکی تەواوی نەدۆزراوەتەوە، چونکە هەموو دەستنووسەکانی چەند پەڕەیەکیان لێ ونە.",
+     "e": [
+      [
+       "wma",
+       "There is no full copy of the book that has been found"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of Mary — gnosis.org",
+    "url": "http://gnosis.org/library/marygosp.htm"
+   },
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wma": {
+     "title": "Gospel of Mary — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Mary"
+    },
+    "ema": {
+     "title": "Gospel of Mary — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelmary.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-philip",
+   "names": {
+    "ku": "ئینجیلی فیلیپ",
+    "en": "Gospel of Philip"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران پێیان وایە کە هی سەدەی سێیەمە.",
+    "e": [
+     [
+      "wph",
+      "Most scholars hold a 3rd-century date of composition"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا یەک دەستنووسی قیبتیی ماوە، بەڵام پێ دەچێت بە یۆنانی نووسرابێت.",
+    "e": [
+     [
+      "wph",
+      "A single manuscript of the Gospel of Philip, in Coptic (CG II), was found in the Nag Hammadi library"
+     ],
+     [
+      "eph",
+      "Probably the language of composition of all the excerpts was Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵێک پارچەی کورتە لەبارەی مرۆڤ و ڕێوڕەسمە پیرۆزەکانی وەک نقومکردن لە ئاودا، چەورکردن بە زەیت و هاوسەرگیری.",
+     "e": [
+      [
+       "wph",
+       "the sacraments it refers to as baptism, unction and marriage"
+      ]
+     ]
+    },
+    {
+     "t": "دەقەکە خۆی ناڵێت فیلیپ نووسیویەتی. ناوەکە تەنیا لە کۆتاییی دەستنووسەکەدا هاتووە.",
+     "e": [
+      [
+       "wph",
+       "The text proper makes no claim to be from Philip"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of Philip — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/gop.html"
+   },
+   "sources": {
+    "wph": {
+     "title": "Gospel of Philip — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Philip"
+    },
+    "eph": {
+     "title": "Gospel of Philip — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelphilip.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-philip-lost",
+   "names": {
+    "ku": "ئینجیلی فیلیپ (ئەوەی ئەپیفانیۆس باسی دەکات)",
+    "en": "Gospel of Philip (quoted by Epiphanius)"
+   },
+   "class": "gnostic",
+   "survives": "fragment",
+   "date": {
+    "t": "پێش کۆتاییی سەدەی چوارەم نووسراوە، چونکە ئەپیفانیۆس لەو سەردەمەدا لێی گێڕاوەتەوە.",
+    "e": [
+     [
+      "jfr",
+      "They produce a Gospel forged in the name of Philip the holy disciple"
+     ],
+     [
+      "eeb",
+      "Epiphanius (a church writer who lived at the end of the fourth century C.E.)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا لە نووسینێکی یۆنانیی ئەپیفانیۆسەوە زانراوە.",
+    "e": [
+     [
+      "jfr",
+      "They produce a Gospel forged in the name of Philip the holy disciple"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەپیفانیۆس، کە نەیاری گنۆسییەکان بوو، تەنیا یەک پارچەی لێ دەگێڕێتەوە: باسی ئەوەی ڕۆح چی بڵێت کاتێک بەرەو ئاسمان بەرز دەبێتەوە.",
+     "e": [
+      [
+       "jfr",
+       "The Lord revealed unto me what the soul must say as it goeth"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+   },
+   "sources": {
+    "eeb": {
+     "title": "Gospel of the Ebionites — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelebionites.html"
+    },
+    "jfr": {
+     "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-judas",
+   "names": {
+    "ku": "ئینجیلی یەهوزا",
+    "en": "Gospel of Judas"
+   },
+   "class": "gnostic",
+   "survives": "partial",
+   "date": {
+    "t": "دەقەکەی هی سەدەی دووەمە و دەستنووسەکەی بە پشکنینی کاربۆن دەگەڕێتەوە بۆ نێوان ساڵانی ٢٢٠ و ٣٤٠ی زایینی.",
+    "e": [
+     [
+      "wju",
+      "radiocarbon dated to 220–340 CE"
+     ],
+     [
+      "wju",
+      "composed by an anonymous author in the Greek language by Gnostic Christians in the 2nd century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوەتەوە و بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "wju",
+      "The only copy of it known to exist is a Coptic language text"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گفتوگۆی نێوان عیسا و شاگردەکانیەتی، بەتایبەتی یەهوزای ئیسخەریوتی.",
+     "e": [
+      [
+       "wju",
+       "consists of conversations between Jesus and his disciples, especially Judas Iscariot"
+      ]
+     ]
+    },
+    {
+     "t": "ئێرینایۆس لە نزیکەی ساڵی ١٨٠دا باسی ئینجیلێکی بەم ناوەی کردووە.",
+     "e": [
+      [
+       "eju",
+       "composed before 180, the date at which it is mentioned for the first time by Irenaeus"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵانی حەفتاکاندا لە میسر دۆزرایەوە و لە ساڵی ٢٠٠٦دا وەرگێڕانە ئینگلیزییەکەی بڵاو کرایەوە.",
+     "e": [
+      [
+       "wju",
+       "the document was rediscovered in Egypt in the 1970s"
+      ],
+      [
+       "wju",
+       "was first published in early 2006 by the National Geographic Society"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Gospel of Judas (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/gospeljudas.html"
+   },
+   "sources": {
+    "wju": {
+     "title": "Gospel of Judas — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Judas"
+    },
+    "eju": {
+     "title": "Gospel of Judas — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospeljudas.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-truth",
+   "names": {
+    "ku": "ئینجیلی ڕاستی",
+    "orig": "ⲡⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ ⲛⲧⲙⲏⲉ",
+    "en": "Gospel of Truth"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "لەوانەیە لەنێوان ساڵانی ١٤٠ و ١٨٠ی زایینیدا نووسرابێت.",
+    "e": [
+     [
+      "wtr",
+      "It may have been written in Greek between 140 and 180 by Valentinian Gnostics"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە و بە دوو وەرگێڕانی قیبتی ماوەتەوە.",
+    "e": [
+     [
+      "etr",
+      "Although the work was composed in Greek before it was translated into Coptic"
+     ],
+     [
+      "wtr",
+      "It exists in two Coptic translations"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەقێکی گنۆسییە و زۆربەی لێکۆڵەران دەیدەنە پاڵ قوتابخانەی ڤالێنتینۆس.",
+     "e": [
+      [
+       "wtr",
+       "the similarity of the work to others thought to be by Valentinus and his followers has made many scholars agree"
+      ]
+     ]
+    },
+    {
+     "t": "ئێرینایۆس ناوی بردووە و بە بیدعەی داناوە. دەڵێت لەگەڵ ئینجیلی نێردراوەکان لە هیچدا یەک ناگرێتەوە.",
+     "e": [
+      [
+       "wtr",
+       "who objected to its Gnostic content and declared it heresy"
+      ],
+      [
+       "wtr",
+       "though it agrees in nothing with the Gospels of the apostles"
+      ]
+     ]
+    },
+    {
+     "t": "تێرتولیان باسی «ئینجیلی ڤالێنتینۆس» دەکات. پێ دەچێت مەبەستی هەمان کتێب بێت.",
+     "e": [
+      [
+       "wl",
+       "Mentioned by Tertullian in Adversus Valentinianos, according to Irenaeus, it is the same as the Gospel of Truth"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of Truth — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/got.html"
+   },
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wtr": {
+     "title": "Gospel of Truth — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Truth"
+    },
+    "etr": {
+     "title": "Gospel of Truth — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospeltruth.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-egyptians-greek",
+   "names": {
+    "ku": "ئینجیلی میسرییەکان (یۆنانی)",
+    "orig": "Ἑλληνικὸν Εὐαγγέλιον τῶν Αἰγυπτίων",
+    "en": "Greek Gospel of the Egyptians"
+   },
+   "class": "sayings",
+   "survives": "fragment",
+   "date": {
+    "t": "پێ دەچێت لە چارەکی دووەمی سەدەی دووەمدا نووسرابێت.",
+    "e": [
+     [
+      "weg",
+      "is believed to have been written in the second quarter of the 2nd century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی بووە.",
+    "e": [
+     [
+      "weg",
+      "Ἑλληνικὸν Εὐαγγέλιον τῶν Αἰγυπτίων"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبەکە نەماوە و زۆربەی پارچەکانی لە نووسینەکانی کلێمێنتی ئەسکەندەرییەوە گەیشتوون.",
+     "e": [
+      [
+       "eeg",
+       "is no longer extant but was mentioned by Hippolytus and Epiphanius"
+      ],
+      [
+       "eeg",
+       "Most of our citations come from Clement of Alexandria"
+      ]
+     ]
+    },
+    {
+     "t": "پارچە ماوەکانی گفتوگۆی عیسا و سالۆمێن و هانی دوورکەوتنەوە لە هاوسەرگیری دەدەن.",
+     "e": [
+      [
+       "eeg",
+       "each fragment endorses sexual asceticism"
+      ],
+      [
+       "eeg",
+       "it seems that Salome, mentioned only by Mark in the New Testament, played a prominent place"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+   },
+   "sources": {
+    "weg": {
+     "title": "Greek Gospel of the Egyptians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Gospel_of_the_Egyptians"
+    },
+    "eeg": {
+     "title": "Gospel of the Egyptians — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelegyptians.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-egyptians-coptic",
+   "names": {
+    "ku": "ئینجیلی میسرییەکانی قیبتی (کتێبی پیرۆزی ڕۆحی گەورەی نەبینراو)",
+    "en": "Coptic Gospel of the Egyptians (Holy Book of the Great Invisible Spirit)"
+   },
+   "class": "gnostic",
+   "survives": "partial",
+   "date": {
+    "t": "ڕێکەوتی نووسینەکەی بە دڵنیایی نەزانراوە. لە پەڕتووکی سێیەم و چوارەمی نەجع حەممادیدا ماوەتەوە.",
+    "e": [
+     [
+      "wec",
+      "is a Sethian Gnostic text found in Codices III and IV of the Nag Hammadi library"
+     ]
+    ]
+   },
+   "language": {
+    "t": "دوو وەرگێڕانی قیبتیی لە یەک دەقی یۆنانییەوە ماوە.",
+    "e": [
+     [
+      "eec",
+      "are copies of independent translations of basically the same Greek text"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەردوو دەستنووسەکەی زیانیان پێ گەیشتووە، بەڵام نزیکەی لەسەدا ٩٠ی دەقەکە خوێنراوەتەوە.",
+     "e": [
+      [
+       "eec",
+       "enough survives in them to be able to reconstruct about 90 percent of the text"
+      ]
+     ]
+    },
+    {
+     "t": "باسی سەرەتای سێ هێزەکە (باوک، دایک و کوڕ) و سیت دەکات. لەگەڵ ئینجیلە یۆنانییەکەی میسرییەکاندا یەک کتێب نین.",
+     "e": [
+      [
+       "wec",
+       "The text describes the origin of three powers: the Father, the Mother, and the Son"
+      ],
+      [
+       "weg",
+       "distinct from the later, wholly Gnostic Coptic Gospel of the Egyptians"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of the Egyptians — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/goseqypt.html"
+   },
+   "sources": {
+    "weg": {
+     "title": "Greek Gospel of the Egyptians — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Gospel_of_the_Egyptians"
+    },
+    "wec": {
+     "title": "Holy Book of the Great Invisible Spirit — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Coptic_Gospel_of_the_Egyptians"
+    },
+    "eec": {
+     "title": "The Holy Book of the Great Invisible Spirit — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/greatspirit.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-hebrews",
+   "names": {
+    "ku": "ئینجیلی عیبرانییەکان",
+    "orig": "τὸ καθ᾽ Ἑβραίους εὐαγγέλιον",
+    "en": "Gospel of the Hebrews"
+   },
+   "class": "jewish-christian",
+   "survives": "fragment",
+   "date": {
+    "t": "پێ دەچێت لە دەیە یەکەمەکانی سەدەی دووەمدا نووسرابێت.",
+    "e": [
+     [
+      "whe",
+      "It was probably composed in Greek in the first decades of the 2nd century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی بووە و پێ دەچێت مەسیحییە جوولەکەکانی میسر بەکاریان هێنابێت.",
+    "e": [
+     [
+      "whe",
+      "is believed to have been used by Greek-speaking Jewish Christians in Egypt during that century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا چەند پارچەیەکی لە نووسینی باوکانی کڵێسادا ماوە. لیستێکی کۆن دەڵێت ٢٢٠٠ دێڕ بووە.",
+     "e": [
+      [
+       "whe",
+       "with only fragments of it surviving as brief quotations by the early Church Fathers"
+      ],
+      [
+       "ehe",
+       "contained 2200 lines, only 300 fewer than Matthew"
+      ]
+     ]
+    },
+    {
+     "t": "لەم ئینجیلەدا عیسا ڕۆحی پیرۆز بە «دایکم» ناو دەبات.",
+     "e": [
+      [
+       "jfr",
+       "Even now did my mother the Holy Spirit take me by one of mine hairs"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێت یەکەم جار دوای هەستانەوەی خۆی نیشانی یەعقووبی برای داوە.",
+     "e": [
+      [
+       "whe",
+       "a first resurrection appearance to James, the brother of Jesus"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+   },
+   "sources": {
+    "whe": {
+     "title": "Gospel of the Hebrews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Hebrews"
+    },
+    "ehe": {
+     "title": "Gospel of the Hebrews — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelhebrews.html"
+    },
+    "jfr": {
+     "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-nazarenes",
+   "names": {
+    "ku": "ئینجیلی ناسرییەکان",
+    "en": "Gospel of the Nazarenes"
+   },
+   "class": "jewish-christian",
+   "survives": "fragment",
+   "date": {
+    "t": "یەکەم ئاماژە بۆی دەگەڕێتەوە بۆ نزیکەی ساڵی ١٨٠ی زایینی.",
+    "e": [
+     [
+      "ena",
+      "The first reference to the Gospel of the Nazoreans was made ca. 180 C.E. by Hegesippus"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئارامی یان سریانی بووە.",
+    "e": [
+     [
+      "ena",
+      "translated from Greek into Aramaic or Syriac"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی ئەم بۆچوونە، فراوانکردنی ئینجیلی مەتا بووە و بە زۆری لە ڕۆژاوای سووریا نووسراوە.",
+     "e": [
+      [
+       "ena",
+       "is an expansion of the Gospel of Matthew"
+      ],
+      [
+       "ena",
+       "Its provenance is most likely western Syria"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە لێکۆڵەرانی نوێ دایانناوە بۆ هەندێک پارچە کە لە ئینجیلێکی مەسیحییە جوولەکەکانەوە هاتوون.",
+     "e": [
+      [
+       "wna",
+       "is the traditional but hypothetical name given by some scholars"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+   },
+   "sources": {
+    "wna": {
+     "title": "Gospel of the Nazarenes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Nazarenes"
+    },
+    "ena": {
+     "title": "Gospel of the Nazoreans — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelnazoreans.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-ebionites",
+   "names": {
+    "ku": "ئینجیلی ئێبیۆنییەکان",
+    "en": "Gospel of the Ebionites"
+   },
+   "class": "jewish-christian",
+   "survives": "fragment",
+   "date": {
+    "t": "بەپێی ڕۆن کامرۆن، لە ناوەڕاستی سەدەی دووەمدا لە سووریا یان فەلەستین نووسراوە.",
+    "e": [
+     [
+      "eeb",
+      "was written in the mid-second century in Syria or Palestine"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە و ئینجیلەکانی مەتا و لۆقا تێکەڵ دەکات.",
+    "e": [
+     [
+      "eeb",
+      "is a harmony, composed in Greek, of the Gospels Matthew and Luke"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا حەوت پارچەی کورتی ماوە کە ئەپیفانیۆسی نەیاریان گێڕاویەتییەوە.",
+     "e": [
+      [
+       "web",
+       "The gospel survives only in seven brief quotations by Epiphanius"
+      ]
+     ]
+    },
+    {
+     "t": "یەحیا و عیسا تێیدا گۆشت ناخۆن و عیسا دەڵێت بۆ هەڵوەشاندنەوەی قوربانی هاتووە.",
+     "e": [
+      [
+       "eeb",
+       "presents both John the Baptist and Jesus as vegetarians, and Jesus says that he has come to abolish sacrifices"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە نوێیە و لە هیچ بەڵگەنامەیەکی کڵێسای کۆندا نەهاتووە.",
+     "e": [
+      [
+       "web",
+       "is a modern convention; no surviving document of the early church mentions a gospel by that name"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "ئەوانەی بەکاریان دەهێنا عیسایان بە مرۆڤێکی هەڵبژێردراو و پێغەمبەر دەزانی، نەک خوا. ئەمە لە بۆچوونی قورئان نزیکە.",
+    "e": [
+     [
+      "web",
+      "Jesus has been elected to be the end-time prophet, the Chosen One"
+     ]
+    ]
+   },
+   "read": {
+    "title": "M. R. James, Fragments of Early Gospels — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Early_Gospels"
+   },
+   "sources": {
+    "web": {
+     "title": "Gospel of the Ebionites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Ebionites"
+    },
+    "eeb": {
+     "title": "Gospel of the Ebionites — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelebionites.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-twelve",
+   "names": {
+    "ku": "ئینجیلی دوازدە نێردراوەکە (ون)",
+    "orig": "τὸ τῶν δώδεκα εὐαγγέλιον",
+    "en": "Gospel of the Twelve"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "پێش سەدەی سێیەم نووسراوە، چونکە ئۆریگێن لەو سەدەیەدا ناسیویەتی.",
+    "e": [
+     [
+      "ce",
+      "A Gospel of the Twelve Apostles was known to Origen (third century)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "ناوەکەی بە یۆنانی گەیشتووە، بەڵام خودی دەقەکە نەماوە.",
+    "e": [
+     [
+      "wtw",
+      "τὸ τῶν δώδεκα εὐαγγέλιον"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئۆریگێن لە لیستێکی کتێبی «بیدعە»دا ناوی دەبات.",
+     "e": [
+      [
+       "wtw",
+       "is a lost gospel mentioned by Origen in Homilies on Luke as part of a list of heretical works"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک لێکۆڵەر پێیان وایە کە پەیوەندیی بە ئینجیلی ئێبیۆنییەکانەوە هەیە.",
+     "e": [
+      [
+       "wtw",
+       "A relationship has been postulated between this otherwise unknown gospel and the Gospel of the Ebionites"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "wtw": {
+     "title": "Gospel of the Twelve — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Twelve"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-twelve-syriac",
+   "names": {
+    "ku": "ئینجیلی دوازدە نێردراوەکە (سریانی)",
+    "en": "Gospel of the Twelve Apostles (Syriac)"
+   },
+   "class": "medieval",
+   "survives": "partial",
+   "date": {
+    "t": "هی نیوەی دووەمی سەدەی حەوتەمە، واتە سەردەمی دەسەڵاتی موسڵمانان. دەستنووسەکەی هی ناوەڕاستی سەدەی هەشتەمە.",
+    "e": [
+     [
+      "wta",
+      "coping with Muslim rule in the second half of the seventh century"
+     ],
+     [
+      "wta",
+      "J. Rendel Harris dates it to the middle of the eighth-century AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە سریانییە.",
+    "e": [
+     [
+      "wl",
+      "a Syriac-language gospel titled the Gospel of the Twelve"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کورتەی چوار ئینجیلەکە و سێ خەونی ئاخیرزەمانە. تەنیا یەک دەستنووسی ماوە.",
+     "e": [
+      [
+       "wta",
+       "summarizes the four canonical gospels and the beginning of the Acts of the Apostles followed by three apocalypses"
+      ],
+      [
+       "wta",
+       "It survives only in a single manuscript"
+      ]
+     ]
+    },
+    {
+     "t": "نووسەرەکەی داوا لە مەسیحییەکان دەکات کە نەبنە موسڵمان و لەسەر باوەڕی خۆیان بمێننەوە.",
+     "e": [
+      [
+       "wta",
+       "not have them convert to Islam but have the community keep the true faith"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێندڵ هاریس لە ساڵی ١٩٠٠دا بڵاوی کردەوە.",
+     "e": [
+      [
+       "ce",
+       "published by J. Rendel Harris (Cambridge, 1900)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "wta": {
+     "title": "Gospel of the Twelve Apostles — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Twelve_Apostles"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-nicodemus",
+   "names": {
+    "ku": "ئینجیلی نیقۆدیمۆس (کارەکانی پیلاتۆس)",
+    "orig": "Πράξεις Πιλάτου, Evangelium Nicodemi",
+    "en": "Gospel of Nicodemus (Acts of Pilate)"
+   },
+   "class": "passion",
+   "survives": "complete",
+   "date": {
+    "t": "شێوەی ئێستای نزیکەی سەدەی چوارەم یان پێنجەمی زایینییە.",
+    "e": [
+     [
+      "wni",
+      "the work in its existing form is thought to date to around the 4th or 5th century AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "کۆنترین بەشەکانی بە یۆنانین. بە لاتینی، سریانی، قیبتی و زمانی تریش هەیە.",
+    "e": [
+     [
+      "wni",
+      "The oldest sections of the book appear first in Greek"
+     ],
+     [
+      "wni",
+      "the versions in Latin, Syriac, Coptic, Georgian, Slavonic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی دادگاییکردنی عیسا لەلایەن پیلاتۆسەوە و دابەزینی بۆ جیهانی مردووان دەکات.",
+     "e": [
+      [
+       "epi",
+       "a supposed official report of the procurator concerning Jesus"
+      ],
+      [
+       "epi",
+       "while chapters 17 to 27 are called the \"Decensus Christi ad Inferos.\""
+      ]
+     ]
+    },
+    {
+     "t": "ناوی «ئینجیلی نیقۆدیمۆس» لە سەدەکانی ناوەڕاستدا دانراوە.",
+     "e": [
+      [
+       "wni",
+       "The title \"Gospel of Nicodemus\" is medieval in origin"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of Nicodemus (Acts of Pilate) — gnosis.org",
+    "url": "http://www.gnosis.org/library/gosnic.htm"
+   },
+   "sources": {
+    "wni": {
+     "title": "Gospel of Nicodemus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Nicodemus"
+    },
+    "epi": {
+     "title": "Acts of Pilate — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/actspilate.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-bartholomew",
+   "names": {
+    "ku": "ئینجیلی بەرتۆلۆماوس (ون)",
+    "orig": "Evangelia nomine Bartholomaei",
+    "en": "Gospel of Bartholomew"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "کۆنترین ئاماژە بۆی لە نووسینێکی جیرۆمدایە لە نزیکەی ساڵی ٣٩٨دا.",
+    "e": [
+     [
+      "wba",
+      "as the commentary was written around 398 CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نازانرێت، چونکە تەنیا ناوەکەی لە سەرچاوەی تردا ماوە.",
+    "e": [
+     [
+      "wba",
+      "known only from mentions by other sources"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەوانەیە هەمان «پرسیارەکانی بەرتۆلۆماوس» بێت، یان کتێبە قیبتییەکەی، یان کتێبێکی تر کە بە تەواوی ون بووە.",
+     "e": [
+      [
+       "wba",
+       "It might be the same as the Questions of Bartholomew, the Coptic Book of Bartholomew, or neither"
+      ]
+     ]
+    },
+    {
+     "t": "بڕیاری گێلاسی «ئینجیلەکان بە ناوی بەرتۆلۆماوس»ی لە لیستی کتێبە ڕەتکراوەکاندا داناوە.",
+     "e": [
+      [
+       "gd",
+       "the Gospels in the name of Bartholomew"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "gd": {
+     "title": "Decretum Gelasianum (English) — tertullian.org",
+     "url": "http://www.tertullian.org/decretum_eng.htm"
+    },
+    "wba": {
+     "title": "Gospel of Bartholomew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Bartholomew"
+    }
+   }
+  },
+  {
+   "id": "questions-of-bartholomew",
+   "names": {
+    "ku": "پرسیارەکانی بەرتۆلۆماوس",
+    "en": "Questions of Bartholomew"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "دەستنووسەکانی دواترن، بەڵام لێکۆڵەر م. ڕ. جەیمس پێی وایە کە دەقە یۆنانییەکە لەوانەیە هی سەدەی پێنجەم بێت.",
+    "e": [
+     [
+      "gqb",
+      "The Greek text may be as old as the fifth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی، لاتینی و سلاڤی ماوە.",
+    "e": [
+     [
+      "wqb",
+      "The text survives as Greek, Latin, and Old Church Slavonic manuscripts"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گفتوگۆی نێوان عیسا و بەرتۆلۆماوسە لەبارەی دۆزەخ، مەریەم و شەیتان.",
+     "e": [
+      [
+       "wqb",
+       "describes a dialogue between Jesus and Bartholomew the Apostle"
+      ],
+      [
+       "wqb",
+       "notably an expansion on the role of the Devil and a version of the Harrowing of Hell"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "شەیتان تێیدا دەڵێت لە ئاگر دروست کراوە، بۆیە کڕنۆش بۆ قوڕ نابات. ئەمە لە گێڕانەوەی قورئان نزیکە.",
+    "e": [
+     [
+      "gqb",
+      "I am fire of fire, I was the first angel formed, and shall worship clay and matter"
+     ]
+    ]
+   },
+   "read": {
+    "title": "M. R. James, The Gospel (Questions) of Bartholomew — gnosis.org",
+    "url": "http://gnosis.org/library/gosbart.htm"
+   },
+   "sources": {
+    "wqb": {
+     "title": "Questions of Bartholomew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Questions_of_Bartholomew"
+    },
+    "gqb": {
+     "title": "M. R. James, The Gospel (Questions) of Bartholomew — gnosis.org",
+     "url": "http://gnosis.org/library/gosbart.htm"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-gamaliel",
+   "names": {
+    "ku": "ئینجیلی گامالیێل",
+    "en": "Gospel of Gamaliel"
+   },
+   "class": "passion",
+   "survives": "partial",
+   "date": {
+    "t": "ئەو دەقەی ئێستا ماوە لە سەدەی پێنجەم یان شەشەم کۆنتر نییە.",
+    "e": [
+     [
+      "ega",
+      "The text as we now have it appears to be no older than the 5th or 6th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی نووسراوە. وەرگێڕانی حەبەشیشی ماوە.",
+    "e": [
+     [
+      "ega",
+      "composed in Coptic by an orthodox Christian"
+     ],
+     [
+      "ega",
+      "handed down in the Ethiopic MSS"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەناو وتارێکدا ماوە کە «شیوەنی مەریەم»ی پێ دەڵێن. گامالیێلی مامۆستای جوولەکە تێیدا چیرۆکی لەخاچدان دەگێڕێتەوە.",
+     "e": [
+      [
+       "ega",
+       "the \"Lament of Mary\""
+      ],
+      [
+       "ega",
+       "which mixes the narrative written from the perspective of Gamiliel with the words of the homilist"
+      ]
+     ]
+    },
+    {
+     "t": "پیلاتۆس بە کەسێکی باش پیشان دەدات، چونکە لە کڵێسای قیبتیدا بە قەدیس دادەنرێت.",
+     "e": [
+      [
+       "ega",
+       "to present Pilate, who in the Coptic Church is revered as a saint"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Gospel of Gamaliel (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/gospelgamaliel.html"
+   },
+   "sources": {
+    "ega": {
+     "title": "Gospel of Gamaliel — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelgamaliel.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-marcion",
+   "names": {
+    "ku": "ئینجیلی مارسیۆن (ئینجیلی خاوەن شکۆ)",
+    "orig": "Evangelion",
+    "en": "Gospel of Marcion"
+   },
+   "class": "lost",
+   "survives": "fragment",
+   "date": {
+    "t": "ناوەڕاستی سەدەی دووەمی زایینی.",
+    "e": [
+     [
+      "wa",
+      "Gospel of Marcion (mid-2nd century)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "دەقەکەی نەماوە. لە وەڵامی نەیارەکانییەوە داڕێژراوەتەوە.",
+    "e": [
+     [
+      "emc",
+      "We can reconstruct Marcion's writings through the references in Tertullian's Adversus Marcionem and Epiphanius' Panarion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تاکە ئینجیلێک بوو کە مارسیۆن دانی پێدا دەنا.",
+     "e": [
+      [
+       "wmc",
+       "was a text used by the mid-2nd-century Christian teacher Marcion of Sinope to the exclusion of the other gospels"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی لێکۆڵەران پێیان وایە کە شێوەیەکی دەستکاریکراوی ئینجیلی لۆقایە.",
+     "e": [
+      [
+       "wmc",
+       "The majority of scholars agree that this gospel was a later revised version of the Gospel of Luke"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of Marcion (reconstruction) — gnosis.org",
+    "url": "http://www.gnosis.org/library/marcion/Gospel1.html"
+   },
+   "sources": {
+    "wa": {
+     "title": "New Testament apocrypha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Testament_apocrypha"
+    },
+    "wmc": {
+     "title": "Gospel of Marcion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Marcion"
+    },
+    "emc": {
+     "title": "Marcion — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/marcion.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-basilides",
+   "names": {
+    "ku": "ئینجیلی باسیلیدێس (ون)",
+    "en": "Gospel of Basilides"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "ناوەڕاستی سەدەی دووەمی زایینی.",
+    "e": [
+     [
+      "wa",
+      "Gospel of Basilides (mid-2nd century)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زمانەکەی نازانرێت، چونکە هیچ پارچەیەکی نەماوە.",
+    "e": [
+     [
+      "wbs",
+      "none of these authors report any quotations from the supposed gospel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئۆریگێن دەڵێت باسیلیدێسیش «وێرای» ئینجیلێک بە ناوی خۆیەوە بنووسێت.",
+     "e": [
+      [
+       "wbs",
+       "Basilides too dared to write a Gospel According to Basilides"
+      ]
+     ]
+    },
+    {
+     "t": "باسیلیدێس مامۆستایەکی گنۆسی بوو لە ئەسکەندەرییە.",
+     "e": [
+      [
+       "wbs",
+       "a leading theologian of Gnostic tendencies, who had taught in Alexandria"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wa": {
+     "title": "New Testament apocrypha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Testament_apocrypha"
+    },
+    "wbs": {
+     "title": "Gospel of Basilides — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Basilides"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-apelles",
+   "names": {
+    "ku": "ئینجیلی ئەپێلێس (ون)",
+    "en": "Gospel of Apelles"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "ناوەڕاست تا کۆتاییی سەدەی دووەمی زایینی.",
+    "e": [
+     [
+      "wa",
+      "Gospel of Apelles (mid–late 2nd century, similar to Marcion)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نازانرێت، چونکە دەقەکە نەماوە و تەنیا جیرۆم باسی کردووە.",
+    "e": [
+     [
+      "wap",
+      "referred to by Jerome as the Gospel of Apelles"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەپێلێس قوتابیی مارسیۆن بوو و دواتر لێی جیا بووەوە. دەڵێن ئینجیلەکەی لە هی مارسیۆن نزیک بووە.",
+     "e": [
+      [
+       "wap",
+       "He began his ministry as a disciple of Marcion of Sinope"
+      ],
+      [
+       "wl",
+       "an edited version of Marcion's Gospel"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wa": {
+     "title": "New Testament apocrypha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Testament_apocrypha"
+    },
+    "wap": {
+     "title": "Apelles — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apelles_(gnostic)"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-bardesanes",
+   "names": {
+    "ku": "ئینجیلی باردەیسان (ون)",
+    "en": "Gospel of Bardesanes"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "کۆتاییی سەدەی دووەم یان سەرەتای سەدەی سێیەمی زایینی.",
+    "e": [
+     [
+      "wa",
+      "Gospel of Bardesanes (late 2nd–early 3rd century)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "دەقەکە نەماوە. باردەیسان کتێبەکانی بە سریانی دەنووسی.",
+    "e": [
+     [
+      "eba",
+      "a most skillful disputant in the Syriac tongue"
+     ],
+     [
+      "eba",
+      "committed them to writing in his own language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە لیستی کتێبە نافەرمییەکاندا ناوی هاتووە و دەیدەنە پاڵ باردەیسانی فەیلەسووف، کە لە ساڵی ١٥٤دا لە شاری ئێدێسا (ئورفە) لەدایک بووە.",
+     "e": [
+      [
+       "wa",
+       "Gospel of Bardesanes (late 2nd–early 3rd century)"
+      ],
+      [
+       "wbd",
+       "was a Syriac author born on 11 July 154 in Edessa"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wa": {
+     "title": "New Testament apocrypha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Testament_apocrypha"
+    },
+    "wbd": {
+     "title": "Bardaisan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bardaisan"
+    },
+    "eba": {
+     "title": "Bardesanes — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/bardesanes.html"
+    }
+   }
+  },
+  {
+   "id": "living-gospel-of-mani",
+   "names": {
+    "ku": "ئینجیلی زیندووی مانی",
+    "orig": "ܐܘܢܓܠܝܘܢ",
+    "en": "Living Gospel of Mani"
+   },
+   "class": "lost",
+   "survives": "fragment",
+   "date": {
+    "t": "سەدەی سێیەمی زایینی.",
+    "e": [
+     [
+      "wlg",
+      "was a 3rd-century gospel written by the Manichaean prophet Mani"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە سریانی نووسراوە.",
+    "e": [
+     [
+      "wlg",
+      "It was originally written in Syriac"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێک بوو لە حەوت کتێبە پیرۆزەکەی ئایینی مانەوی.",
+     "e": [
+      [
+       "wlg",
+       "was one of the seven original scriptures of Manichaeism"
+      ]
+     ]
+    },
+    {
+     "t": "پارچەکانی لە پەڕتووکی مانیی کۆڵن و لە تورفانی چیندا دۆزراونەتەوە.",
+     "e": [
+      [
+       "wlg",
+       "A number of fragments are preserved in the Cologne Mani-Codex (discovered 1969) and on manuscript fragments found in Turfan"
+      ]
+     ]
+    },
+    {
+     "t": "بیروونی دەقە تەواوەکەی بینیوە. دەڵێت لە سەرەتاوە تا کۆتایی پێچەوانەی باوەڕی مەسیحییەکانە.",
+     "e": [
+      [
+       "wlg",
+       "who still had access to the full text at his time of writing"
+      ],
+      [
+       "emn",
+       "contains the opposite of what the Christians hold"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Living Gospel of Mani (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/gospelmani.html"
+   },
+   "sources": {
+    "wlg": {
+     "title": "Living Gospel (Mani) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Living_Gospel"
+    },
+    "emn": {
+     "title": "The Living Gospel of Mani — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelmani.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-matthias",
+   "names": {
+    "ku": "ئینجیلی مەتیاس (نەریتەکانی مەتیاس)",
+    "orig": "Evangelium nomine Mathiae",
+    "en": "Gospel (Traditions) of Matthias"
+   },
+   "class": "lost",
+   "survives": "fragment",
+   "date": {
+    "t": "نیوەی یەکەمی سەدەی دووەم، پێ دەچێت لە میسر.",
+    "e": [
+     [
+      "emh",
+      "probably was composed in Egypt in the first half of the 2d century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "پارچەکانی لە نووسینە یۆنانییەکانی کلێمێنتی ئەسکەندەرییەوە گەیشتوون.",
+    "e": [
+     [
+      "emh",
+      "is known only from a few quotations provided by Clement of Alexandria"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دراوەتە پاڵ مەتیاس، ئەو نێردراوەی کە بە تیروپشک شوێنی یەهوزای گرتەوە.",
+     "e": [
+      [
+       "wmh",
+       "ascribed to Matthias, the apostle chosen by lots to replace Judas Iscariot"
+      ]
+     ]
+    },
+    {
+     "t": "ڕوون نییە کە «ئینجیل» و «نەریتەکان» یەک کتێب بن.",
+     "e": [
+      [
+       "emh",
+       "there is too little evidence to decide this question definitively"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Traditions of Matthias (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/traditionsmatthias.html"
+   },
+   "sources": {
+    "wmh": {
+     "title": "Gospel of Matthias — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Matthias"
+    },
+    "emh": {
+     "title": "The Traditions of Matthias — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/traditionsmatthias.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-eve",
+   "names": {
+    "ku": "ئینجیلی حەوا",
+    "en": "Gospel of Eve"
+   },
+   "class": "gnostic",
+   "survives": "fragment",
+   "date": {
+    "t": "نزیکەی ساڵانی ١٠٠ تا ٢٠٠ی زایینی.",
+    "e": [
+     [
+      "ena",
+      "Gospel of Eve (100-200 A.D.)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا چەند پارچەیەکی لە کتێبێکی ئەپیفانیۆسدا ماوە.",
+    "e": [
+     [
+      "wev",
+      "The only known content from it are a few quotations by Epiphanius"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە پارچە بەناوبانگەکەیدا دەنگێک بە بینەرەکە دەڵێت «من تۆم و تۆ منیت» و لە هەر کوێ بیت منیش لەوێم.",
+     "e": [
+      [
+       "eev",
+       "I am thou and thou art I, and where thou art there am I"
+      ]
+     ]
+    },
+    {
+     "t": "ئەپیفانیۆس، کە نەیاریان بوو، دەیداتە پاڵ بۆربۆرییەکان.",
+     "e": [
+      [
+       "wev",
+       "a Church Father who criticised how the Borborites used it"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Gospel of Eve (quotations) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/gospeleve.html"
+   },
+   "sources": {
+    "ena": {
+     "title": "Gospel of the Nazoreans — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelnazoreans.html"
+    },
+    "wev": {
+     "title": "Gospel of Eve — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Eve"
+    },
+    "eev": {
+     "title": "The Gospel of Eve — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospeleve.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-perfection",
+   "names": {
+    "ku": "ئینجیلی تەواوبوون",
+    "orig": "evangelium consummationis",
+    "en": "Gospel of Perfection"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "ئادۆلف فۆن هارناک پێی وایە کە هی سەدەی دووەمە.",
+    "e": [
+     [
+      "epf",
+      "Harnack's opinion is that this is a gospel of the second century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نازانرێت. تەنیا ناوە یۆنانی و لاتینییەکەی ماوە.",
+    "e": [
+     [
+      "epf",
+      "The two heresiologues are content to adduce the title of the work"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک دەیدەنە پاڵ ئۆفیتەکان و هەندێکی تر پێیان وایە هەمان ئینجیلی حەوایە.",
+     "e": [
+      [
+       "wpf",
+       "It is thought to be a gnostic text of the Ophites, and is believed by some to be the same as the Gospel of Eve"
+      ]
+     ]
+    },
+    {
+     "t": "ئینجیلی منداڵیی عەرەبیش ناوی دەبات.",
+     "e": [
+      [
+       "wpf",
+       "is also briefly discussed in the Arabic Infancy Gospel"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wpf": {
+     "title": "Gospel of Perfection — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Perfection"
+    },
+    "epf": {
+     "title": "The Gospel of Perfection — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/perfection.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-four-heavenly-realms",
+   "names": {
+    "ku": "ئینجیلی چوار جیهانە ئاسمانییەکە (ون)",
+    "en": "Gospel of the Four Heavenly Realms"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "نەزانراوە. تەنیا لە باسی باوکانی کڵێساوە دەیناسین.",
+    "e": [
+     [
+      "w4h",
+      "The content has been surmised from various descriptions of it in ancient works by Church Fathers"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە، چونکە دەقەکە ونە.",
+    "e": [
+     [
+      "w4h",
+      "is a lost text from the New Testament apocrypha"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێ دەچێت گنۆسی بووبێت و بە شێوەی گفتوگۆی عیسا و نێردراوەکان نووسرابێت.",
+     "e": [
+      [
+       "w4h",
+       "probably framed in the form of a dialogue between Jesus and the Apostles"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w4h": {
+     "title": "Gospel of the Four Heavenly Realms — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Four_Heavenly_Realms"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-seventy",
+   "names": {
+    "ku": "ئینجیلی حەفتا شاگردەکە",
+    "en": "Gospel of the Seventy"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "ویکیپیدیا دەیگەڕێنێتەوە بۆ سەدەی هەشتەم یان نۆیەم.",
+    "e": [
+     [
+      "wl",
+      "a lost 8th or 9th-century Manichean work"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە. تەنیا لە نووسینەکانی بیروونیدا ناوی ماوە.",
+    "e": [
+     [
+      "w70",
+      "The only surviving reference to the text is in the writings of al-Biruni"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێ دەچێت مانەوییەکان ئینجیلی مانییان بەم ناوەوە ناو نابێت.",
+     "e": [
+      [
+       "w70",
+       "The Manicheans appear to have referred to the Gospel of Mani by this title"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن نەدیم بە ساختەی داناوە. دەڵێت لە سەرەتاکەیدا دەیداتە پاڵ عەبدوڵڵای کوڕی سەلام و سەلمانی فارسی.",
+     "e": [
+      [
+       "w70",
+       "Ibn al-Nadim regarded it as an obvious forgery"
+      ],
+      [
+       "w70",
+       "written down by Abd Allah ibn Salam at the request of Salman the Persian"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "w70": {
+     "title": "Gospel of the Seventy — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Seventy"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-barnabas",
+   "names": {
+    "ku": "ئینجیلی بەرنابا (سەدەکانی ناوەڕاست)",
+    "orig": "Vangelo di Barnaba",
+    "en": "Gospel of Barnabas"
+   },
+   "class": "medieval",
+   "survives": "complete",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران دەیگەڕێننەوە بۆ سەدەکانی کۆتاییی ناوەڕاست، دەوروبەری سەدەی سێزدەیەم تا شازدەیەم.",
+    "e": [
+     [
+      "wbn",
+      "written during the Late Middle Ages"
+     ],
+     [
+      "wbn",
+      "it is commonly asserted to date to the 13-15th centuries"
+     ],
+     [
+      "wl",
+      "a 16th-century harmony of the canonical gospels with Islamic elements"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئیتاڵی و ئیسپانی ماوە.",
+    "e": [
+     [
+      "wbn",
+      "each dated to the Middle Ages"
+     ],
+     [
+      "jlo",
+      "is in Italian, a forgery of the late fifteenth or sixteenth century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی چوار ئینجیلەکە لەگەڵ بابەتی ئیسلامیدا تێکەڵ دەکات.",
+     "e": [
+      [
+       "wbn",
+       "harmonizes stories in the canonical gospels with Islamic elements such as the denial of Jesus' crucifixion"
+      ]
+     ]
+    },
+    {
+     "t": "لێکۆڵەران لەبەر چەند هەڵەیەکی مێژوویی بە نووسینێکی درەنگی دادەنێن. بۆ نموونە، دەڵێت یۆبیل هەر سەد ساڵ جارێکە، بەڵام یۆبیلی جوولەکە هەر پەنجا ساڵە.",
+     "e": [
+      [
+       "wbn",
+       "it is said that a jubilee occurs every hundred years; the Jewish jubilee is every fifty years"
+      ]
+     ]
+    },
+    {
+     "t": "کۆنترین ئاماژە بۆی لە دەستنووسێکی ساڵی ١٦٣٤ی مۆریسکییەکدایە، واتە موسڵمانێکی ئیسپانیا کە بە زۆر کرابووە مەسیحی.",
+     "e": [
+      [
+       "wbn",
+       "has been discovered in a 1634 manuscript by a Morisco"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک نووسەری موسڵمان بە بەڵگەی دادەنێن، بەڵام عەبباس مەحموود عەققاد و هی تر ڕەتیان کردووەتەوە.",
+     "e": [
+      [
+       "wbn",
+       "Egyptian literary critic Abbas Mahmoud al-Aqqad cited several reasons to reject the gospel"
+      ]
+     ]
+    }
+   ],
+   "quran": {
+    "t": "دەڵێت یەهوزا لە جیاتی عیسا لە خاچ درا. ئەمە لە تەفسیری باوی ئایەتی ١٥٧ی سوورەتی نیساوە نزیکە.",
+    "e": [
+     [
+      "wbn",
+      "Judas Iscariot replaced Jesus at the crucifixion"
+     ],
+     [
+      "wbn",
+      "This agrees with the mainstream interpretations of An-Nisa 157–158"
+     ]
+    ]
+   },
+   "read": {
+    "title": "L. & L. Ragg, The Gospel of Barnabas (1907) — archive.org",
+    "url": "https://archive.org/stream/thegospelofbarn00unknuoft/thegospelofbarn00unknuoft_djvu.txt"
+   },
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "jlo": {
+     "title": "M. R. James, Lost Heretical Books — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+    },
+    "wbn": {
+     "title": "Gospel of Barnabas — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Barnabas"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-barnabas-lost",
+   "names": {
+    "ku": "ئینجیلی بەرنابا (ونی کۆن)",
+    "orig": "Evangelium nomine Barnabae",
+    "en": "Gospel of Barnabas (ancient, lost)"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "لە بڕیاری گێلاسیدا ناوی هاتووە، کە لە سەدەی شەشەم درەنگتر نییە.",
+    "e": [
+     [
+      "gd",
+      "the Gospel in the name of Barnabas"
+     ],
+     [
+      "jlo",
+      "it cannot be later than the sixth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە، چونکە هیچی لێ نەماوە.",
+    "e": [
+     [
+      "jlo",
+      "the existence of a Gospel of Barnabas is most doubtful"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا ناوێکە لە لیستی کتێبە ڕەتکراوەکاندا. لێکۆڵەر م. ڕ. جەیمس گومانی هەیە لەوەی هەر هەبووبێت و دەڵێت ئینجیلە ئیتاڵییەکەی بەم ناوە کتێبێکی ترە.",
+     "e": [
+      [
+       "jlo",
+       "Both the above occur in the Greek list of the Sixty Books, but the existence of a Gospel of Barnabas is most doubtful"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "gd": {
+     "title": "Decretum Gelasianum (English) — tertullian.org",
+     "url": "http://www.tertullian.org/decretum_eng.htm"
+    },
+    "jlo": {
+     "title": "M. R. James, Lost Heretical Books — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+    }
+   }
+  },
+  {
+   "id": "secret-gospel-of-mark",
+   "names": {
+    "ku": "ئینجیلی نهێنیی مەرقۆس",
+    "orig": "τὸ μυστικὸν εὐαγγέλιον",
+    "en": "Secret Gospel of Mark"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "ڕێکەوتەکەی ناکۆکیی لەسەرە. نامەکە دەدرێتە پاڵ کلێمێنتی ئەسکەندەرییە (نزیکەی ١٥٠ تا ٢١٥ی زایینی) و دەستنووسەکەی هی سەدەی هەژدەیەمە.",
+    "e": [
+     [
+      "wsm",
+      "which is said to have been written by Clement of Alexandria (c. AD 150–215)"
+     ],
+     [
+      "wsm",
+      "seemingly transcribed in the 18th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی ماوە.",
+    "e": [
+     [
+      "wsm",
+      "preserved only in photographs of a Greek handwritten copy"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مۆرتن سمیس لە ساڵی ١٩٥٨دا نامەیەکی لە دێری مار سابا دۆزییەوە کە باسی ئەم ئینجیلە دەکات.",
+     "e": [
+      [
+       "wsm",
+       "found a previously unknown letter of Clement of Alexandria in the monastery of Mar Saba"
+      ],
+      [
+       "wsm",
+       "In 1958, Morton Smith, a professor of ancient history at Columbia University"
+      ]
+     ]
+    },
+    {
+     "t": "ڕاستیی نامەکە جێی مشتومڕە. هەندێک بە ساختەی دادەنێن و هەندێک بە ڕاستەقینە.",
+     "e": [
+      [
+       "wsm",
+       "a document of disputed authenticity"
+      ],
+      [
+       "esm",
+       "accusations of forgery and fraud"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Secret Mark (text) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/secretmark.html"
+   },
+   "sources": {
+    "wsm": {
+     "title": "Secret Gospel of Mark — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Secret_Gospel_of_Mark"
+    },
+    "esm": {
+     "title": "Secret Mark — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/secretmark.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-saviour",
+   "names": {
+    "ku": "ئینجیلی ڕزگارکەر (ئینجیلی نەناسراوی بەرلین)",
+    "orig": "P. Berolinensis 22220",
+    "en": "Gospel of the Saviour (Unknown Berlin Gospel)"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "دەستنووسەکەی هی سەدەی شەشەمە و دەگەڕێنرێتەوە بۆ دەقێکی کۆتاییی سەدەی دووەم یان سەرەتای سێیەم.",
+    "e": [
+     [
+      "wl",
+      "a highly fragmentary 6th-century manuscript based on a late 2nd- or early 3rd-century original"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە.",
+    "e": [
+     [
+      "wsv",
+      "is a fragmentary Coptic text from an otherwise unknown gospel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چارڵز هێدریک و پۆڵ میرێکی لە ساڵی ١٩٩٩دا بڵاویان کردەوە.",
+     "e": [
+      [
+       "esv",
+       "It was discovered by Charles W. Hedrick and Paul Allan Mirecki, who published a book on it in 1999"
+      ]
+     ]
+    },
+    {
+     "t": "گفتوگۆی «ڕزگارکەر» و شاگردەکانیەتی. ئالین سوچیو پێی وایە ئینجیل نییە و دوای ساڵی ٤٥١ نووسراوە.",
+     "e": [
+      [
+       "wsv",
+       "Alin Suciu has argued that the Gospel of the Saviour is not in fact a gospel"
+      ],
+      [
+       "wsv",
+       "was written after the Council of Chalcedon in 451"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Gospel of the Savior (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/gospelsavior.html"
+   },
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wsv": {
+     "title": "Gospel of the Saviour — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Saviour"
+    },
+    "esv": {
+     "title": "Gospel of the Savior — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelsavior.html"
+    }
+   }
+  },
+  {
+   "id": "egerton-gospel",
+   "names": {
+    "ku": "ئینجیلی ئێگەرتۆن",
+    "orig": "Papyrus Egerton 2",
+    "en": "Egerton Gospel"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پاپیرۆسەکە هی کۆتاییی سەدەی دووەمە، بەڵام پێشتر دەیانگەڕاندەوە بۆ نیوەی یەکەمی سەدەکە.",
+    "e": [
+     [
+      "weg2",
+      "the physical fragments are now dated to the very end of the 2nd century CE"
+     ],
+     [
+      "ege",
+      "the papyrus has been assigned a date in the first half of the second century C.E."
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "ege",
+      "Length of Text: Greek Original Language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چەند پارچەیەکی پەڕتووکێکە کە لە میسر دۆزراوەتەوە و لە ساڵی ١٩٣٤دا فرۆشراوەتە مۆزەخانەی بەریتانی.",
+     "e": [
+      [
+       "weg2",
+       "found in Egypt and sold to the British Museum in 1934"
+      ]
+     ]
+    },
+    {
+     "t": "لێکۆڵەران ناکۆکن لەوەی کە لە ئینجیلی یۆحەنا وەرگیراوە یان سەربەخۆیە.",
+     "e": [
+      [
+       "weg2",
+       "though others contend that it is independent"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Egerton Gospel (introduction and links) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/egerton.html"
+   },
+   "sources": {
+    "weg2": {
+     "title": "Egerton Gospel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Egerton_Gospel"
+    },
+    "ege": {
+     "title": "Egerton Gospel — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/egerton.html"
+    }
+   }
+  },
+  {
+   "id": "oxyrhynchus-840",
+   "names": {
+    "ku": "ئینجیلی ئۆکسیرینخۆس ٨٤٠",
+    "orig": "P. Oxy. V 840",
+    "en": "Oxyrhynchus 840 Gospel"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پارچەکە هی سەدەی چوارەمە، بەڵام دەقەکەی پێ دەچێت پێش ساڵی ٢٠٠ نووسرابێت.",
+    "e": [
+     [
+      "wox",
+      "that dates it to the 4th century"
+     ],
+     [
+      "wox",
+      "The text probably predates 200"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "e84",
+      "Length of Text: Greek Original Language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پەڕەیەکی زۆر بچووکی پێستە و لە ساڵی ١٩٠٥دا دۆزرایەوە.",
+     "e": [
+      [
+       "wox",
+       "found in 1905, is a single small vellum parchment leaf with 45 lines of text"
+      ]
+     ]
+    },
+    {
+     "t": "عیسا لەناو پەرستگادا لەگەڵ کاهینێکی فەریسی لەبارەی پاکی و خۆشووشتن دەمەقاڵێ دەکات.",
+     "e": [
+      [
+       "e84",
+       "where they meet a Pharisaic high priest"
+      ],
+      [
+       "e84",
+       "The priest reproaches them for entering without properly purifying themselves"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Oxyrhynchus 840 (introduction and links) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/oxyrhynchus840.html"
+   },
+   "sources": {
+    "wox": {
+     "title": "Oxyrhynchus Gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_840"
+    },
+    "e84": {
+     "title": "The Oxyrhynchus 840 Gospel — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/oxyrhynchus840.html"
+    }
+   }
+  },
+  {
+   "id": "oxyrhynchus-1224",
+   "names": {
+    "ku": "ئینجیلی ئۆکسیرینخۆس ١٢٢٤",
+    "orig": "P. Oxy. X 1224",
+    "en": "Oxyrhynchus 1224 Gospel"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پاپیرۆسەکە هی کۆتاییی سەدەی سێیەم یان سەرەتای چوارەمە. کرۆسان پێی وایە دەقەکەی زۆر کۆنترە.",
+    "e": [
+     [
+      "e12",
+      "consists of two small fragments from the late third or early fourth century"
+     ],
+     [
+      "e12",
+      "the document might have been written as early as the mid-first century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "لەسەر پاپیرۆس ماوە و هیچ دێڕێکی تەواو نییە.",
+    "e": [
+     [
+      "e12",
+      "not even a single complete line anywhere extant"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وتە و دەمەقاڵێی عیسای تێدایە، بەڵام دەقەکە زۆر تێکچووە و تەواوکردنی پشت بە گریمانە دەبەستێت.",
+     "e": [
+      [
+       "e12",
+       "Restorations are therefore highly conjectural"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Oxyrhynchus 1224 (introduction and links) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/oxyrhynchus1224.html"
+   },
+   "sources": {
+    "e12": {
+     "title": "The Oxyrhynchus 1224 Gospel — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/oxyrhynchus1224.html"
+    }
+   }
+  },
+  {
+   "id": "oxyrhynchus-5575",
+   "names": {
+    "ku": "پاپیرۆسی ئۆکسیرینخۆس ٥٥٧٥",
+    "orig": "P. Oxy. LXXXVII 5575",
+    "en": "Papyrus Oxyrhynchus 5575"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پاپیرۆسەکە هی سەدەی دووەمی زایینییە.",
+    "e": [
+     [
+      "w55",
+      "is a second century papyrus fragment written in Greek"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "w55",
+      "is a second century papyrus fragment written in Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گوتەی وەک هی ئینجیلەکانی مەتا، لۆقا و تۆماسی تێدایە.",
+     "e": [
+      [
+       "w55",
+       "quotes that appear to parallel multiple Gospels: Matthew, Luke, and Thomas"
+      ]
+     ]
+    },
+    {
+     "t": "لە ٣١ـی ٨ـی ٢٠٢٣دا بڵاو کرایەوە.",
+     "e": [
+      [
+       "w55",
+       "by the Egypt Exploration Society on August 31, 2023"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Papyrus Oxyrhynchus 5575 (text and translation) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_5575"
+   },
+   "sources": {
+    "w55": {
+     "title": "Papyrus Oxyrhynchus 5575 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_5575"
+    }
+   }
+  },
+  {
+   "id": "fayyum-fragment",
+   "names": {
+    "ku": "پارچەی فەییووم",
+    "orig": "P. Vindob. G 2325",
+    "en": "Fayyum Fragment"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پێ دەچێت لە دەوروبەری کۆتاییی سەدەی سێیەمدا نووسرابێتەوە.",
+    "e": [
+     [
+      "wfa",
+      "it is believed to have been copied around the end of the third century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانییە و نزیکەی ١٠٠ پیتی ماوە.",
+    "e": [
+     [
+      "wfa",
+      "consists of only about 100 Greek letters"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێشبینیی عیسایە بۆ نکۆڵیکردنی پەترۆس، بە کورتی.",
+     "e": [
+      [
+       "wfa",
+       "The text seems to parallel Mark 14:26–31, appearing to present a more abbreviated account"
+      ]
+     ]
+    },
+    {
+     "t": "بیکڵ لە ساڵی ١٨٨٥دا لە کۆکراوەی پاپیرۆسی ڤییەننا دۆزییەوە.",
+     "e": [
+      [
+       "efa",
+       "was discovered in 1885 by G. Bickell in the papyrus collection of Archduke Rainer in Vienna"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, The Fayoum Gospel-Fragment — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Gospels/The_Fayoum_Gospel-Fragment"
+   },
+   "sources": {
+    "wfa": {
+     "title": "Fayyum Fragment — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fayyum_Fragment"
+    },
+    "efa": {
+     "title": "Fayyum Fragment — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/fayyum.html"
+    }
+   }
+  },
+  {
+   "id": "diatessaron",
+   "names": {
+    "ku": "دیاتێسارۆن (ئینجیلی تێکەڵکراوی تاتیان)",
+    "orig": "ܐܘܢܓܠܝܘܢ ܕܡܚܠܛܐ",
+    "en": "Diatessaron"
+   },
+   "class": "lost",
+   "survives": "partial",
+   "date": {
+    "t": "نزیکەی ساڵانی ١٦٦ تا ١٦٩ی زایینی.",
+    "e": [
+     [
+      "wdi",
+      "c. 166–169 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بەپێی ویکیپیدیا بە سریانی نووسراوە. دەقە ڕەسەنەکەی نەماوە.",
+    "e": [
+     [
+      "wdi",
+      "It was created in the Syriac language by Tatian"
+     ],
+     [
+      "wdi",
+      "the original text has not survived"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تاتیان هەر چوار ئینجیلەکەی کردووە بە یەک چیرۆک.",
+     "e": [
+      [
+       "wdi",
+       "Tatian sought to combine all the textual material he found in the four gospels"
+      ],
+      [
+       "edi",
+       "is a harmony of the four gospels, created in the second century, and attributed to Tatian"
+      ]
+     ]
+    },
+    {
+     "t": "لەناو مەسیحییە سریانییەکاندا زۆر باو بوو. دەقەکەی لە وەرگێڕان و ڕاڤەکانەوە داڕێژراوەتەوە.",
+     "e": [
+      [
+       "wdi",
+       "Although widely used by early Syriac Christians"
+      ],
+      [
+       "wdi",
+       "It was reconstructed in 1881 by Theodor Zahn from translations and commentaries"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Diatessaron of Tatian — New Advent",
+    "url": "https://www.newadvent.org/fathers/1002.htm"
+   },
+   "sources": {
+    "wdi": {
+     "title": "Diatessaron — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Diatessaron"
+    },
+    "edi": {
+     "title": "Diatessaron — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/diatessaron.html"
+    }
+   }
+  },
+  {
+   "id": "dura-europos-harmony",
+   "names": {
+    "ku": "ئینجیلی تێکەڵکراوی دورا ئۆرۆپۆس",
+    "orig": "P. Dura 24 (0212)",
+    "en": "Dura-Europos Gospel Harmony"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پێش نزیکەی ساڵی ٢٥٥ی زایینی نووسراوە، پێ دەچێت لە کۆتاییی سەدەی دووەمدا.",
+    "e": [
+     [
+      "edu",
+      "the building of the embankment [c. 255 CE]"
+     ],
+     [
+      "edu",
+      "we would prefer a late second century date"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "edu",
+      "We conclude that 0212 was originally composed in Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٣٣دا لە پاشماوەکانی شاری دورا ئۆرۆپۆس دۆزرایەوە.",
+     "e": [
+      [
+       "wdu",
+       "On March 5, 1933, during the excavations conducted by Clark Hopkins amongst the ruins of a Roman border-town"
+      ]
+     ]
+    },
+    {
+     "t": "پێشتر بە پارچەیەکی دیاتێسارۆنیان دادەنا، بەڵام لێکۆڵینەوەیەکی دواتر دەڵێت بەشێکی ئەو نییە.",
+     "e": [
+      [
+       "wdu",
+       "It is possibly the only surviving manuscript of the Greek Diatessaron"
+      ],
+      [
+       "edu",
+       "It is not part of Tatian's Diatessaron"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Dura-Europos Gospel Harmony — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/dura.html"
+   },
+   "sources": {
+    "wdu": {
+     "title": "Dura Parchment 24 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dura_Parchment_24"
+    },
+    "edu": {
+     "title": "The Dura-Europos Gospel Harmony — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/dura.html"
+    }
+   }
+  },
+  {
+   "id": "dialogue-of-the-saviour",
+   "names": {
+    "ku": "گفتوگۆی ڕزگارکەر",
+    "en": "Dialogue of the Saviour"
+   },
+   "class": "gnostic",
+   "survives": "partial",
+   "date": {
+    "t": "شێوەی کۆتاییی نزیکەی ساڵی ١٥٠ی زایینی تەواو بووە.",
+    "e": [
+     [
+      "wds",
+      "Its final form was likely completed c. 150 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا یەک دانەی قیبتیی پچڕپچڕی ماوە.",
+    "e": [
+     [
+      "wds",
+      "The only existing copy, written in Coptic, is fragmentary"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گفتوگۆی عیسا و شاگردەکانیەتی و لە شێوازدا لە ئینجیلی تۆماس دەچێت.",
+     "e": [
+      [
+       "wds",
+       "resembles other Gnostic dialogues between the Savior and the disciples, such as the Gospel of Thomas"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Dialogue of the Savior — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/dialog.html"
+   },
+   "sources": {
+    "wds": {
+     "title": "Dialogue of the Saviour — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dialogue_of_the_Saviour"
+    }
+   }
+  },
+  {
+   "id": "apocryphon-of-james",
+   "names": {
+    "ku": "کتێبی نهێنیی یەعقووب",
+    "en": "Apocryphon of James"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "نێوان ساڵانی ١٠٠ و ٢٠٠ی زایینی.",
+    "e": [
+     [
+      "waj",
+      "with estimates of the date ranging from c. 100 AD to c. 200 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە و لە یۆنانییەوە وەرگێڕدراوە.",
+    "e": [
+     [
+      "waj",
+      "The tractate is a Coptic translation of a Greek original"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سرووشێکی تایبەتە کە عیسا بە یەعقووب و پەترۆسی داوە.",
+     "e": [
+      [
+       "waj",
+       "a special revelation that Jesus gave to James and Peter"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Apocryphon of James — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/jam.html"
+   },
+   "sources": {
+    "waj": {
+     "title": "Apocryphon of James — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apocryphon_of_James"
+    }
+   }
+  },
+  {
+   "id": "apocryphon-of-john",
+   "names": {
+    "ku": "کتێبی نهێنیی یۆحەنا",
+    "en": "Apocryphon of John"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "ناوەرۆکی سەرەکیی پێش ساڵی ١٨٥ی زایینی هەبووە.",
+    "e": [
+     [
+      "eaj",
+      "it is certain that the main teachings of the tractate existed before 185 C.E."
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە. دەستنووسەکەی نەجع حەممادی هی نزیکەی ساڵانی ٣٣٠ تا ٣٥٠ە.",
+    "e": [
+     [
+      "wao",
+      "The Nag Hammadi manuscript of the Apocryphon of John (c. 330–350 AD), discovered in 1945"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عیسا دوای هەستانەوەی زانستێکی نهێنی لەبارەی خوا، جیهان و ئادەم فێری یۆحەنا دەکات.",
+     "e": [
+      [
+       "gaj",
+       "The teaching of the savior, and the revelation of the mysteries"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Apocryphon of John — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/apocjn.html"
+   },
+   "sources": {
+    "wao": {
+     "title": "Apocryphon of John — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apocryphon_of_John"
+    },
+    "gaj": {
+     "title": "The Apocryphon of John — gnosis.org",
+     "url": "http://www.gnosis.org/naghamm/apocjn.html"
+    },
+    "eaj": {
+     "title": "Apocryphon of John — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/apocryphonjohn.html"
+    }
+   }
+  },
+  {
+   "id": "epistula-apostolorum",
+   "names": {
+    "ku": "نامەی نێردراوەکان",
+    "en": "Epistula Apostolorum"
+   },
+   "class": "sayings",
+   "survives": "complete",
+   "date": {
+    "t": "پێ دەچێت لە سەدەی دووەمدا نووسرابێت.",
+    "e": [
+     [
+      "wea",
+      "The epistle was likely written in the 2nd century CE in Koine Greek"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە، بەڵام تەنیا بە قیبتی و حەبەشی ماوە.",
+    "e": [
+     [
+      "wea",
+      "a more complete Ethiopic language manuscript was published in 1913"
+     ],
+     [
+      "wea",
+      "A partial Coptic language manuscript was discovered in 1895"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەرچەندە ناوی «نامە»یە، زیاتر لە ئینجیل دەچێت.",
+     "e": [
+      [
+       "wea",
+       "Despite its name, it is more a gospel or an apocalypse than an epistle"
+      ]
+     ]
+    },
+    {
+     "t": "بەرگری لە باوەڕی کڵێسا دەکات و وەڵامی گنۆسییەکان دەداتەوە.",
+     "e": [
+      [
+       "wea",
+       "to uphold early orthodox Christian doctrine, refuting Gnosticism and docetism"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, The Epistle of the Apostles — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Epistles/The_Epistle_of_the_Apostles"
+   },
+   "sources": {
+    "wea": {
+     "title": "Epistula Apostolorum — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Epistula_Apostolorum"
+    }
+   }
+  },
+  {
+   "id": "sophia-of-jesus-christ",
+   "names": {
+    "ku": "حیکمەتی عیسای مەسیح",
+    "en": "Sophia of Jesus Christ"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "پارچە یۆنانییەکانی هی سەدەی سێیەمن، بۆیە دەقەکە لەوە کۆنترە یان هاوچەرخیەتی.",
+    "e": [
+     [
+      "wsj",
+      "these are complemented by a few fragments in Greek dating from the 200s, indicating an earlier date for the contents"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە و چەند پارچەیەکی یۆنانیشی هەیە.",
+    "e": [
+     [
+      "wsj",
+      "was first discovered in the Berlin Codex"
+     ],
+     [
+      "wsj",
+      "a few fragments in Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عیسا وەڵامی پرسیاری شاگردەکانی دەداتەوە. وەڵامەکان لە نامەیەکی کۆنترەوە وەرگیراون.",
+     "e": [
+      [
+       "wsj",
+       "in which Jesus answers questions from his disciples by quoting from Eugnostos verbatim"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Sophia of Jesus Christ — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/sjc.html"
+   },
+   "sources": {
+    "wsj": {
+     "title": "Sophia of Jesus Christ — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sophia_of_Jesus_Christ"
+    }
+   }
+  },
+  {
+   "id": "pistis-sophia",
+   "names": {
+    "ku": "پیستیس سۆفیا",
+    "orig": "Πίστις Σοφία",
+    "en": "Pistis Sophia"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "نێوان سەدەی سێیەم و چوارەمی زایینی.",
+    "e": [
+     [
+      "wps",
+      "possibly written between the 3rd and 4th centuries AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "ناوەکەی یۆنانییە. دەستنووسەکەی، کە قیبتییە، پێ دەچێت هی کۆتاییی سەدەی چوارەم بێت.",
+    "e": [
+     [
+      "wps",
+      "Koine Greek: Πίστις Σοφία"
+     ],
+     [
+      "wps",
+      "The existing manuscript, which some scholars place in the late 4th century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عیسا دوای هەستانەوەی یازدە ساڵ فێری شاگردەکانی دەکات.",
+     "e": [
+      [
+       "wps",
+       "the risen Jesus had spent eleven years speaking with his disciples"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "G. R. S. Mead, Pistis Sophia — gnosis.org",
+    "url": "http://www.gnosis.org/library/pistis-sophia/index.htm"
+   },
+   "sources": {
+    "wps": {
+     "title": "Pistis Sophia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pistis_Sophia"
+    }
+   }
+  },
+  {
+   "id": "books-of-jeu",
+   "names": {
+    "ku": "دوو کتێبەکەی یێئوو",
+    "en": "Books of Jeu"
+   },
+   "class": "gnostic",
+   "survives": "partial",
+   "date": {
+    "t": "سەرەتای سەدەی سێیەمی زایینی.",
+    "e": [
+     [
+      "wje",
+      "the original was written in Koine Greek in the early 3rd century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە و بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "wje",
+      "in Sahidic Coptic, in the Bruce Codex"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تێکەڵەیەکە لە ئینجیل و سرووشی نهێنی. گفتوگۆی عیسا لەگەڵ شاگردە پیاو و ژنەکانی دەگێڕێتەوە.",
+     "e": [
+      [
+       "wje",
+       "They are a combination of a gospel and an esoteric revelation"
+      ],
+      [
+       "wje",
+       "conversations Jesus had with both the male apostles and his female disciples"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Books of Jeu (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/jeu.html"
+   },
+   "sources": {
+    "wje": {
+     "title": "Books of Jeu — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Books_of_Jeu"
+    }
+   }
+  },
+  {
+   "id": "book-of-thomas-the-contender",
+   "names": {
+    "ku": "کتێبی تۆماسی تێکۆشەر",
+    "en": "Book of Thomas the Contender"
+   },
+   "class": "gnostic",
+   "survives": "complete",
+   "date": {
+    "t": "سەرەتای سەدەی سێیەمی زایینی، پێ دەچێت لە سووریا.",
+    "e": [
+     [
+      "wtc",
+      "likely composed in Syria during the early 200s AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە و لە یۆنانییەوە وەرگێڕدراوە.",
+    "e": [
+     [
+      "wtc",
+      "The tractate is a Coptic translation of a Greek original"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گفتوگۆی عیسا و یەهوزا تۆماسە، کە عیسا بە «دوانەم» و «برام» بانگی دەکات.",
+     "e": [
+      [
+       "wtc",
+       "whom Jesus calls \"my twin\" and \"my brother.\""
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Book of Thomas the Contender — gnosis.org",
+    "url": "http://www.gnosis.org/naghamm/bookt.html"
+   },
+   "sources": {
+    "wtc": {
+     "title": "Book of Thomas the Contender — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Thomas_the_Contender"
+    }
+   }
+  },
+  {
+   "id": "greater-questions-of-mary",
+   "names": {
+    "ku": "پرسیارەکانی مەریەم (گەورە و بچووک)",
+    "en": "Greater and Lesser Questions of Mary"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "پێش کۆتاییی سەدەی چوارەم، چونکە ئەپیفانیۆس لەو سەردەمەدا باسی کردووە.",
+    "e": [
+     [
+      "eqm",
+      "They publish certain 'Questions of Mary'"
+     ],
+     [
+      "eeb",
+      "Epiphanius (a church writer who lived at the end of the fourth century C.E.)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە، چونکە تەنیا لە کتێبەکەی ئەپیفانیۆسەوە زانراوە.",
+    "e": [
+     [
+      "eqm",
+      "this is our only source for the contents"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا لە زاری نەیارێکەوە زانراوە: ئەپیفانیۆس بە کتێبێکی گنۆسیی ساختە و ئابڕووبەری دادەنێت.",
+     "e": [
+      [
+       "eqm",
+       "Epiphanius writes the following about the Gnostics, and this is our only source for the contents"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eeb": {
+     "title": "Gospel of the Ebionites — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelebionites.html"
+    },
+    "eqm": {
+     "title": "The Questions of Mary — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/questionsmary.html"
+    }
+   }
+  },
+  {
+   "id": "genna-marias",
+   "names": {
+    "ku": "لەدایکبوونی مەریەم (گنۆسی)",
+    "orig": "Genna Marias",
+    "en": "Genna Marias (Birth of Mary)"
+   },
+   "class": "lost",
+   "survives": "fragment",
+   "date": {
+    "t": "بەگشتی دەگەڕێنرێتەوە بۆ سەدەی دووەمی زایینی.",
+    "e": [
+     [
+      "egm",
+      "Others place it, broadly, in the second century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە، چونکە تەنیا کورتەیەکی لە کتێبەکەی ئەپیفانیۆسدا ماوە.",
+    "e": [
+     [
+      "egm",
+      "this is our only source for the contents"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی ئەپیفانیۆس، کتێبەکە دەڵێت زەکەریا لەبەر ئەو خەونەی لە پەرستگادا بینیی کوژراوە.",
+     "e": [
+      [
+       "egm",
+       "they say that Zacharias was killed in the temple because he had seen a vision"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Genna Marias (quotation) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/gennamarias.html"
+   },
+   "sources": {
+    "egm": {
+     "title": "Genna Marias — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gennamarias.html"
+    }
+   }
+  },
+  {
+   "id": "book-of-the-resurrection-by-bartholomew",
+   "names": {
+    "ku": "کتێبی هەستانەوەی مەسیح، نووسینی بەرتۆلۆماوس",
+    "en": "Book of the Resurrection of Christ by Bartholomew"
+   },
+   "class": "passion",
+   "survives": "partial",
+   "date": {
+    "t": "لێکۆڵەر م. ڕ. جەیمس دەیگەڕێنێتەوە بۆ سەدەی پێنجەم یان شەشەم، ئەوپەڕی حەوتەم.",
+    "e": [
+     [
+      "gqb",
+      "to the fifth and sixth centuries; and I think this, or at latest the seventh century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا بە قیبتی ماوە.",
+    "e": [
+     [
+      "gqb",
+      "This exists in Coptic only"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی دابەزینی عیسا بۆ جیهانی مردووان، هەستانەوەی و خۆپیشاندانی بۆ شاگردەکانی دەکات.",
+     "e": [
+      [
+       "gqb",
+       "Then Jesus appeared, and made Thomas touch his wounds: and departed into heaven"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, The Book of the Resurrection of Christ (summary) — gnosis.org",
+    "url": "http://gnosis.org/library/gosbart.htm"
+   },
+   "sources": {
+    "gqb": {
+     "title": "M. R. James, The Gospel (Questions) of Bartholomew — gnosis.org",
+     "url": "http://gnosis.org/library/gosbart.htm"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-twelve-coptic",
+   "names": {
+    "ku": "پارچە قیبتییەکانی «ئینجیلی دوازدە نێردراوەکە»",
+    "en": "Coptic Gospel of the Twelve Apostles (fragments)"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "لێکۆڵەر م. ڕ. جەیمس پێی وایە پارچەکان لە سەدەی پێنجەم کۆنتر نین، بەڵام ویکیپیدیا دەقەکە دەگەڕێنێتەوە بۆ کۆتاییی سەدەی دووەم.",
+    "e": [
+     [
+      "jcn",
+      "the fragments themselves cannot, I think, be earlier in date than the fifth century"
+     ],
+     [
+      "wl",
+      "late 2nd-century Coptic language work"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتیی سەعیدی.",
+    "e": [
+     [
+      "jcn",
+      "There is a large mass of fragments in Coptic (Sahidic)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئۆژێن ڕیڤییۆ پێی وابوو ئەمانە پارچەی ئینجیلە ونبووەکەی دوازدە نێردراوەکەن، بەڵام باومشتارک ئەم بۆچوونەی ڕەت کردەوە.",
+     "e": [
+      [
+       "ce",
+       "that the lost Gospel has been in a considerable measure recovered in several Coptic fragments"
+      ],
+      [
+       "ce",
+       "this position has been successfully combated by Dr. Baumstark"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Coptic Narratives of the Ministry and the Passion — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Passion_Gospels/Coptic_Narratives_of_the_Ministry_and_Passion"
+   },
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "jcn": {
+     "title": "M. R. James, Coptic Narratives of the Ministry and the Passion — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Passion_Gospels/Coptic_Narratives_of_the_Ministry_and_Passion"
+    }
+   }
+  },
+  {
+   "id": "strasbourg-coptic-gospel",
+   "names": {
+    "ku": "پارچە قیبتییەکەی ستراسبۆرگ",
+    "en": "Strasbourg Coptic Gospel fragment"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "پاپیرۆسەکە هی سەدەی چوارەم یان پێنجەمە.",
+    "e": [
+     [
+      "jco",
+      "A fragmentary papyrus of the fourth or fifth century at Strasburg"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی ماوە.",
+    "e": [
+     [
+      "jco",
+      "The Apocryphal New Testament — Coptic Fragments"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عیسا پێش گیرانی دوعا دەکات و دڵنەوایی نێردراوەکان دەداتەوە.",
+     "e": [
+      [
+       "jco",
+       "The scene is evidently the garden of Gethsemane"
+      ]
+     ]
+    },
+    {
+     "t": "لێکۆڵەری نوێ پێی وایە لەگەڵ ئینجیلی ڕزگارکەری بەرلیندا یەک دەقن.",
+     "e": [
+      [
+       "wsv",
+       "The Berlin-Strasbourg Apocryphon: A Coptic Apostolic Memoir"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Coptic Fragments — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Gospels/Coptic_Fragments"
+   },
+   "sources": {
+    "jco": {
+     "title": "M. R. James, Coptic Fragments — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Fragments_of_Gospels/Coptic_Fragments"
+    },
+    "wsv": {
+     "title": "Gospel of the Saviour — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Saviour"
+    }
+   }
+  },
+  {
+   "id": "merton-51",
+   "names": {
+    "ku": "پاپیرۆسی مێرتۆن ٥١",
+    "orig": "P. Merton 51",
+    "en": "Papyrus Merton 51"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "بڵاوکەرەوەکانی دەیانگەڕاندەوە بۆ سەدەی سێیەم، بەڵام ڤان هالست بۆ سەدەی چوارەم.",
+    "e": [
+     [
+      "4ca",
+      "Dated 3rd c. in ed. pr. but assigned to 4th c. in Van Haelst 1976"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "4ca",
+      "Papyrus Writing medium Codex Text content Literary, Subliterary Language Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پارچەیەکی بچووکی پەڕتووکێکە. یان لە ئینجیلێکی نەناسراوەوەیە، یان لە وتارێک لەسەر ئینجیلی لۆقا.",
+     "e": [
+      [
+       "wl",
+       "fragment from an apocryphal gospel or a homily on Luke 6:7"
+      ],
+      [
+       "4ca",
+       "it has been suggested that it presents a homily or commentary on Luke"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "4ca": {
+     "title": "P. Merton 51 — 4CARE database, MF Oslo",
+     "url": "https://4care-skos.mf.no/4care-artefacts/831"
+    }
+   }
+  },
+  {
+   "id": "book-of-the-cock",
+   "names": {
+    "ku": "کتێبی کەڵەشێر",
+    "orig": "መጽሐፈ፡ ዶርሆ፡",
+    "en": "Ethiopic Book of the Cock"
+   },
+   "class": "passion",
+   "survives": "complete",
+   "date": {
+    "t": "پێ دەچێت لە سەدەی پێنجەم یان شەشەمدا نووسرابێت.",
+    "e": [
+     [
+      "wck",
+      "It was likely written in the fifth or sixth centuries"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە گیعزییە، واتە زمانی کۆنی حەبەشە. لە دەقێکی عەرەبی یان یۆنانییەوە هاتووە.",
+    "e": [
+     [
+      "wck",
+      "is based on an earlier version in Arabic or Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی سێ ڕۆژی کۆتاییی ژیانی عیسا دەکات. کەڵەشێرێک هەواڵی پیلانەکەی یەهوزای پێ ڕادەگەیەنێت.",
+     "e": [
+      [
+       "wck",
+       "It describes the final three days of Jesus's life, including a sequence where he reanimates a rooster"
+      ]
+     ]
+    },
+    {
+     "t": "تا ئێستاش هەندێک لە مەسیحییەکانی حەبەشە بەکاری دەهێنن.",
+     "e": [
+      [
+       "wck",
+       "It has contemporary use among some Ethiopian Christians"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wck": {
+     "title": "Book of the Cock — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_the_Cock"
+    }
+   }
+  },
+  {
+   "id": "latin-infancy-gospel",
+   "names": {
+    "ku": "ئینجیلی منداڵیی لاتینی (نووسراوی J)",
+    "en": "Latin Infancy Gospel (J Composition)"
+   },
+   "class": "infancy",
+   "survives": "complete",
+   "date": {
+    "t": "لە لیستی ئینجیلە نافەرمییەکاندا وەک دەقێکی دواتر باس کراوە و ڕێکەوتی دیاریکراوی بۆ دانەنراوە.",
+    "e": [
+     [
+      "wl",
+      "is a later account of the births and early lives of Mary and Jesus"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە لاتینی.",
+    "e": [
+     [
+      "wl",
+      "Latin Infancy Gospel – also known as the \"J Composition\""
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی لەدایکبوون و سەرەتای ژیانی مەریەم و عیسا دەکات.",
+     "e": [
+      [
+       "wl",
+       "is a later account of the births and early lives of Mary and Jesus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-lots-of-mary",
+   "names": {
+    "ku": "ئینجیلی تیروپشکەکانی مەریەم",
+    "en": "Gospel of the Lots of Mary"
+   },
+   "class": "sayings",
+   "survives": "complete",
+   "date": {
+    "t": "سەدەی پێنجەم یان شەشەمی زایینی.",
+    "e": [
+     [
+      "nda",
+      "is a Coptic writing dating to the fifth or sixth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتی.",
+    "e": [
+     [
+      "nda",
+      "manuscript or booklet written in the Coptic language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا بە ناو ئینجیلە. ٣٧ وەڵامی تێدایە و بۆ فاڵگرتنەوە بەکار هێنراوە.",
+     "e": [
+      [
+       "nda",
+       "used for divination or bibliomancy. It contains 37 answers to questions"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "nda": {
+     "title": "Gospel of the Lots of Mary — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_the_Lots_of_Mary"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-cerinthus",
+   "names": {
+    "ku": "ئینجیلی کێرینسۆس (مێرینسۆس)",
+    "en": "Gospel of Cerinthus (Merinthus)"
+   },
+   "class": "jewish-christian",
+   "survives": "lost",
+   "date": {
+    "t": "بەپێی ئەپیفانیۆس، نزیکەی ساڵانی ٩٠ تا ١٢٠ی زایینی.",
+    "e": [
+     [
+      "wl",
+      "around 90–120 AD according to Epiphanius"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە، چونکە دەقەکە ونە.",
+    "e": [
+     [
+      "wce",
+      "Lost text used by Carpocrates"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەڵێن لە ئینجیلی مەتا وەرگیراوە، بەڵام کورتتر بووە.",
+     "e": [
+      [
+       "wl",
+       "it was apparently a truncated version of the Gospel of Matthew"
+      ]
+     ]
+    },
+    {
+     "t": "«ئینجیلی مێرینسۆس»یش پێ دەچێت هەمان کتێب بێت و ناوەکەی بە هەڵە نووسرابێتەوە.",
+     "e": [
+      [
+       "wl",
+       "It is thought by most to be the Gospel of Cerinthus, with the confusion due to a scribal error"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wce": {
+     "title": "Gospel of Cerinthus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Cerinthus"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-andrew",
+   "names": {
+    "ku": "ئینجیلی ئەندرێ (ون)",
+    "orig": "Evangelia nomine Andreae",
+    "en": "Gospel of Andrew"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "لە سەدەی پێنجەمدا دوو سەرچاوە ناویان بردووە.",
+    "e": [
+     [
+      "wl",
+      "mentioned by two 5th-century sources (Augustine and Pope Innocent I) who list it as apocryphal"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە. لە بڕیاری گێلاسیشدا تەنیا ناوەکەی هەیە.",
+    "e": [
+     [
+      "gd",
+      "the Gospels in the name of Andrew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەوانەیە هەمان کتێبی گنۆسیی «کردارەکانی ئەندرێ» بێت.",
+     "e": [
+      [
+       "ce",
+       "There was a Gospel of St. Andrew, probably identical with the Gnostic \"Acts of Andrew\""
+      ],
+      [
+       "wan",
+       "It is perhaps identical with the Acts of Andrew"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "gd": {
+     "title": "Decretum Gelasianum (English) — tertullian.org",
+     "url": "http://www.tertullian.org/decretum_eng.htm"
+    },
+    "wan": {
+     "title": "Gospel of Andrew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Andrew"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-thaddaeus",
+   "names": {
+    "ku": "ئینجیلی تەدایۆس (ون)",
+    "en": "Gospel of Thaddaeus"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "دەڵێن لە بڕیاری گێلاسیدا باسی کراوە، کە لە سەدەی شەشەم درەنگتر نییە.",
+    "e": [
+     [
+      "eju",
+      "a Gospel of Thaddeus, mentioned in the decree of Pope Gelasius"
+     ],
+     [
+      "jlo",
+      "it cannot be later than the sixth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە، چونکە تەنیا ناوەکەی ماوە.",
+    "e": [
+     [
+      "ce",
+      "a Gospel of Thaddeus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا ناوێکە لە لیستی کتێبە نافەرمییەکاندا.",
+     "e": [
+      [
+       "ce",
+       "a Gospel of Barnabas, a Gospel of Thaddeus, a Gospel of Eve, and even one of Judas Iscariot"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ce": {
+     "title": "Apocrypha — Catholic Encyclopedia",
+     "url": "https://www.newadvent.org/cathen/01601a.htm"
+    },
+    "eju": {
+     "title": "Gospel of Judas — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospeljudas.html"
+    },
+    "jlo": {
+     "title": "M. R. James, Lost Heretical Books — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-james-the-younger",
+   "names": {
+    "ku": "ئینجیلی یەعقووبی بچووک",
+    "orig": "Evangelium nomine Iacobi minoris",
+    "en": "Gospel of James the Younger"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "لە بڕیاری گێلاسیدا ناوی هاتووە، کە لە سەدەی شەشەم درەنگتر نییە.",
+    "e": [
+     [
+      "gd",
+      "the Gospel in the name of James the younger"
+     ],
+     [
+      "jlo",
+      "it cannot be later than the sixth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا ناوەکەی ماوە.",
+    "e": [
+     [
+      "gd",
+      "the Gospel in the name of James the younger"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوێکە لە لیستی کتێبە ڕەتکراوەکاندا. لێکۆڵەر م. ڕ. جەیمس پێی وایە مەبەست لێی پێشئینجیلی یەعقووبە.",
+     "e": [
+      [
+       "gd",
+       "the Gospel in the name of James the younger"
+      ],
+      [
+       "jlo",
+       "Probably the Protevangelium"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "gd": {
+     "title": "Decretum Gelasianum (English) — tertullian.org",
+     "url": "http://www.tertullian.org/decretum_eng.htm"
+    },
+    "jlo": {
+     "title": "M. R. James, Lost Heretical Books — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+    }
+   }
+  },
+  {
+   "id": "gospels-of-hesychius-and-lucian",
+   "names": {
+    "ku": "ئینجیلەکانی هێسیکیۆس و لوکیان",
+    "orig": "Evangelia quae falsavit Lucianus, Hesychius",
+    "en": "Gospels of Hesychius and Lucian"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "لە سەدەی پێنجەمدا جیرۆم باسی کردوون.",
+    "e": [
+     [
+      "wl",
+      "mentioned by two 5th-century sources, Jerome and Gelasian Decree"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە چی بوون.",
+    "e": [
+     [
+      "wl",
+      "What they were is uncertain"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بڕیاری گێلاسی دەڵێت هێسیکیۆس و لوکیان ئینجیلی ساختەیان نووسیوە.",
+     "e": [
+      [
+       "gd",
+       "the Gospels which Hesychius forged"
+      ],
+      [
+       "gd",
+       "the Gospels which Lucianus forged"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "gd": {
+     "title": "Decretum Gelasianum (English) — tertullian.org",
+     "url": "http://www.tertullian.org/decretum_eng.htm"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-encratites",
+   "names": {
+    "ku": "ئینجیلی ئێنکراتییەکان",
+    "en": "Gospel of the Encratites"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "ئەپیفانیۆس لە سەدەی چوارەمدا باسی کردووە.",
+    "e": [
+     [
+      "wl",
+      "Epiphanius ascribed a gospel to the sect of Encratites"
+     ],
+     [
+      "eeb",
+      "Epiphanius (a church writer who lived at the end of the fourth century C.E.)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە.",
+    "e": [
+     [
+      "wl",
+      "It is more probable however, that he referred to the Gospel of Tatian"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێ دەچێت مەبەست لێی دیاتێسارۆنەکەی تاتیان بووبێت، نەک کتێبێکی جیاواز.",
+     "e": [
+      [
+       "wl",
+       "It is more probable however, that he referred to the Gospel of Tatian"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "eeb": {
+     "title": "Gospel of the Ebionites — Early Christian Writings",
+     "url": "https://www.earlychristianwritings.com/gospelebionites.html"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-adversary",
+   "names": {
+    "ku": "ئینجیلی دژی تەورات و پێغەمبەران",
+    "en": "Gospel of the Adversary of the Law and the Prophets"
+   },
+   "class": "lost",
+   "survives": "fragment",
+   "date": {
+    "t": "پێش سەردەمی ئۆگستین نووسراوە، چونکە ئەو وەڵامی داوەتەوە.",
+    "e": [
+     [
+      "jlo",
+      "was used by the nameless 'Adversary of the Law and the Prophets' whom Augustine refutes"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا یەک پارچەی لە وەڵامەکەی ئۆگستیندا ماوە.",
+    "e": [
+     [
+      "jlo",
+      "from which the following is quoted"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هی کەسێکی نەناسراو بووە کە پێی وابوو نابێت مەسیحی گوێ لە پێغەمبەرانی جوولەکە بگرێت.",
+     "e": [
+      [
+       "jlo",
+       "Ye have given up (let go) the living one who is before your eyes, and talk idly of the dead"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Lost Heretical Books — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+   },
+   "sources": {
+    "jlo": {
+     "title": "M. R. James, Lost Heretical Books — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+    }
+   }
+  },
+  {
+   "id": "memoria-of-the-apostles",
+   "names": {
+    "ku": "یادنامەی نێردراوەکان",
+    "en": "Memoria of the Apostles"
+   },
+   "class": "lost",
+   "survives": "fragment",
+   "date": {
+    "t": "لە سەدەی چوارەمدا لەناو پریسکیلییەکانی ئیسپانیا بڵاو بوو.",
+    "e": [
+     [
+      "jlo",
+      "It was current among the Priscillianists who had their head-quarters in Spain in the fourth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تاکە پارچەی لە نووسینێکی لاتینیی ئۆرۆسیۆسدا ماوە.",
+    "e": [
+     [
+      "jlo",
+      "From a Latin writer, Orosius, comes our only fragment of another heretical apocryphon"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لێکۆڵەر م. ڕ. جەیمس پێی وایە لە ڕەسەندا مانەوی بووە. لەم کتێبەدا دەگوترێت جووتیارەکەی نموونەی تۆوچێنەر باش نەبووە.",
+     "e": [
+      [
+       "jlo",
+       "no doubt Manichaean in origin"
+      ],
+      [
+       "jlo",
+       "the sower was not good"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "M. R. James, Lost Heretical Books — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+   },
+   "sources": {
+    "jlo": {
+     "title": "M. R. James, Lost Heretical Books — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Lost_Heretical_Books"
+    }
+   }
+  },
+  {
+   "id": "memoirs-of-the-apostles-justin",
+   "names": {
+    "ku": "یادداشتەکانی نێردراوەکان (یوستینی شەهید)",
+    "orig": "ἀπομνημονεύματα τῶν ἀποστόλων",
+    "en": "Memoirs of the Apostles (Justin Martyr)"
+   },
+   "class": "lost",
+   "survives": "lost",
+   "date": {
+    "t": "پێش نزیکەی ساڵانی ١٥٥ تا ١٦٠ی زایینی، چونکە یوستین لەو ساڵانەدا لێیان دەگێڕێتەوە.",
+    "e": [
+     [
+      "wjm",
+      "in his First Apology (c. 155) and Dialogue with Trypho (c. 160), sometimes refers to written sources"
+     ]
+    ]
+   },
+   "language": {
+    "t": "یوستین بە یۆنانی ناویان دەبات.",
+    "e": [
+     [
+      "wjm",
+      "Greek: ἀπομνημονεύματα τῶν ἀποστόλων"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک لێکۆڵەر پێیان وایە کۆکراوەیەکی تێکەڵی سێ ئینجیلە هاوشێوەکە بووە کە یوستین یان قوتابخانەکەی ئامادەیان کردووە.",
+     "e": [
+      [
+       "wl",
+       "may have originated from a gospel harmony of the Synoptic Gospels composed by Justin or his school"
+      ]
+     ]
+    },
+    {
+     "t": "یوستین دەڵێت هەموو ڕۆژی یەکشەممە دەخوێنرانەوە.",
+     "e": [
+      [
+       "wjm",
+       "which, Justin says, were read every Sunday"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wjm": {
+     "title": "Justin Martyr — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Justin_Martyr"
+    }
+   }
+  },
+  {
+   "id": "q-source",
+   "names": {
+    "ku": "سەرچاوەی Q",
+    "orig": "Logienquelle Q",
+    "en": "Q source"
+   },
+   "class": "hypothesis",
+   "survives": "lost",
+   "date": {
+    "t": "گریمانە دەکرێت پێش ئینجیلەکانی مەتا و لۆقا نووسرابێت.",
+    "e": [
+     [
+      "wqs",
+      "proposes that the Gospels of Matthew and Luke were written independently, each using Mark and a second hypothetical document called \"Q\""
+     ]
+    ]
+   },
+   "language": {
+    "t": "ناوی Q لە وشەی ئەڵمانیی Quelle هاتووە، کە بە واتای سەرچاوەیە. هیچ دەستنووسێکی نەدۆزراوەتەوە.",
+    "e": [
+     [
+      "wqs",
+      "from German: Quelle, meaning \"source\""
+     ],
+     [
+      "wqs",
+      "Hypothetical source of gospel contents"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لێکۆڵەران بەم گریمانەیە ئەو گوتانە ڕوون دەکەنەوە کە لە مەتا و لۆقادا هەن و لە مەرقۆسدا نین.",
+     "e": [
+      [
+       "wqs",
+       "found in the Gospel of Matthew and the Gospel of Luke but not in the Gospel of Mark"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Lost Sayings Gospel Q (introduction) — Early Christian Writings",
+    "url": "https://www.earlychristianwritings.com/q.html"
+   },
+   "sources": {
+    "wqs": {
+     "title": "Q source — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Q_source"
+    }
+   }
+  },
+  {
+   "id": "m-source",
+   "names": {
+    "ku": "سەرچاوەی M",
+    "orig": "M-Material",
+    "en": "M source"
+   },
+   "class": "hypothesis",
+   "survives": "lost",
+   "date": {
+    "t": "گریمانەیە و ڕێکەوتی بۆ دانانرێت.",
+    "e": [
+     [
+      "wms",
+      "It is a hypothetical textual source for the Gospel of Matthew"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە.",
+    "e": [
+     [
+      "wms",
+      "It is a hypothetical textual source for the Gospel of Matthew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مەبەست لێی ئەو بەشانەی مەتایە کە لە ئینجیلەکانی تردا نین. ئەمڕۆ زۆربەی لێکۆڵەران ڕەتی دەکەنەوە کە کتێبێکی یەکگرتوو بووبێت.",
+     "e": [
+      [
+       "wms",
+       "the existence of a unified M source is largely rejected in scholarship today"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wms": {
+     "title": "M source — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/M_source"
+    }
+   }
+  },
+  {
+   "id": "l-source",
+   "names": {
+    "ku": "سەرچاوەی L",
+    "en": "L source"
+   },
+   "class": "hypothesis",
+   "survives": "lost",
+   "date": {
+    "t": "گریمانەیە و ڕێکەوتی بۆ دانانرێت.",
+    "e": [
+     [
+      "wls",
+      "the L source is a hypothetical oral or textual tradition"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نەزانراوە. زۆر جار بە نەریتێکی زارەکی دادەنرێت.",
+    "e": [
+     [
+      "wls",
+      "probably comes from the oral tradition"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەو بەشانەی لۆقایە کە لە ئینجیلەکانی تردا نین. پشتگیریی ئەم بیرۆکەیە ئەمڕۆ کەم بووەتەوە.",
+     "e": [
+      [
+       "wls",
+       "Support for a distinct L source has largely faded in modern scholarship"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wls": {
+     "title": "L source — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/L_source"
+    }
+   }
+  },
+  {
+   "id": "signs-gospel",
+   "names": {
+    "ku": "ئینجیلی نیشانەکان",
+    "en": "Signs Gospel"
+   },
+   "class": "hypothesis",
+   "survives": "lost",
+   "date": {
+    "t": "ئەگەر هەبووبێت، پێش ئینجیلی یۆحەنا نووسراوە.",
+    "e": [
+     [
+      "wsg",
+      "could have been a primary source document for the Gospel of John"
+     ]
+    ]
+   },
+   "language": {
+    "t": "گریمانەیە، بۆیە زمانی دڵنیا نییە.",
+    "e": [
+     [
+      "wsg",
+      "is a hypothetical gospel account of the life of Jesus Christ"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک لێکۆڵەر پێیان وایە حەوت موعجیزەکەی ئینجیلی یۆحەنا لەم سەرچاوەیەوە هاتوون.",
+     "e": [
+      [
+       "wl",
+       "the narrative of the Seven Signs and the source of the discourse material, respectively, in John"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wsg": {
+     "title": "Signs Gospel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Signs_Gospel"
+    }
+   }
+  },
+  {
+   "id": "book-of-the-secret-supper",
+   "names": {
+    "ku": "کتێبی شێوی نهێنی (پرسیارەکانی یۆحەنا)",
+    "orig": "Interrogatio Iohannis, Cena Secreta",
+    "en": "Book of the Secret Supper"
+   },
+   "class": "medieval",
+   "survives": "complete",
+   "date": {
+    "t": "لە سەدەی دوازدەیەمدا لە بولگاریاوە گەیشتە ئیتاڵیا.",
+    "e": [
+     [
+      "wss",
+      "introduced to Italy in the late 12th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە لاتینی ماوە.",
+    "e": [
+     [
+      "wss",
+      "The book was translated into Latin"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبی بۆگۆمیلەکان و کاتارەکان بوو، دوو گرووپی مەسیحی کە کڵێسا بە بیدعەی دادەنان.",
+     "e": [
+      [
+       "wss",
+       "was a Bogomil apocryphal text from Bulgaria"
+      ],
+      [
+       "wss",
+       "which also became an important Cathar scripture"
+      ]
+     ]
+    },
+    {
+     "t": "یۆحەنا لە شێوێکی ئاسمانیدا پرسیار لە عیسا دەکات.",
+     "e": [
+      [
+       "wss",
+       "John the Evangelist poses a series of questions to Jesus at a secret supper in the kingdom of heaven"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Interrogatio Johannis — gnosis.org",
+    "url": "http://www.gnosis.org/library/Interrogatio_Johannis.html"
+   },
+   "sources": {
+    "wss": {
+     "title": "Book of the Secret Supper — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_the_Secret_Supper"
+    }
+   }
+  },
+  {
+   "id": "jefferson-bible",
+   "names": {
+    "ku": "ژیان و ئاکاری عیسای ناسری (کتێبی جێفرسۆن)",
+    "orig": "The Life and Morals of Jesus of Nazareth",
+    "en": "Jefferson Bible"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٨٢٠دا تەواو بوو.",
+    "e": [
+     [
+      "wjb",
+      "was completed in 1820 by cutting and pasting, with a razor and glue"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی، لاتینی، فەرەنسی و ئینگلیزی.",
+    "e": [
+     [
+      "wjb",
+      "Greek, Latin, French, and English"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تۆماس جێفرسۆن، سەرۆکی ئەمریکا، بەشەکانی ئینجیلی بڕی و لێکی دا و موعجیزەکانی لێ دەرهێنا.",
+     "e": [
+      [
+       "wjb",
+       "numerous sections from the New Testament as extractions of the doctrine of Jesus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wjb": {
+     "title": "Jefferson Bible — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jefferson_Bible"
+    }
+   }
+  },
+  {
+   "id": "great-gospel-of-john",
+   "names": {
+    "ku": "ئینجیلی گەورەی یۆحەنا (لۆربەر)",
+    "orig": "Das große Evangelium Johannis",
+    "en": "Great Gospel of John"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٨٥١ تا ١٨٦٤ نووسراوە.",
+    "e": [
+     [
+      "wgg",
+      "from August 1851 until July 1864"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئەڵمانی لە شاری گراتسی نەمسا.",
+    "e": [
+     [
+      "wgg",
+      "in the original German published as Das große Evangelium Johannis"
+     ],
+     [
+      "wgg",
+      "It was written in Austria, in the town Graz"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یاکۆب لۆربەر دەیگوت دەنگێکی ناوەکی ئەم کتێبەی بۆ گوتووە. نزیکەی ٥٥٠٠ لاپەڕەیە.",
+     "e": [
+      [
+       "wgg",
+       "extending to about 5,500 pages in print, published in ten volumes"
+      ],
+      [
+       "wgg",
+       "based on interior locution"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wgg": {
+     "title": "Great Gospel of John — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Great_Gospel_of_John"
+    }
+   }
+  },
+  {
+   "id": "unknown-life-of-jesus-christ",
+   "names": {
+    "ku": "ژیانی نەناسراوی عیسای مەسیح (نۆتۆڤیچ)",
+    "orig": "La vie inconnue de Jésus-Christ",
+    "en": "The Unknown Life of Jesus Christ"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٨٩٤دا بڵاو کرایەوە.",
+    "e": [
+     [
+      "wuk",
+      "is known for his 1894 book"
+     ]
+    ]
+   },
+   "language": {
+    "t": "نۆتۆڤیچ دەیگوت لە دەستنووسێکی تەبەتییەوە وەری گرتووە.",
+    "e": [
+     [
+      "wuk",
+      "he learned of the Tibetan manuscript Life of Saint Issa"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەڵێت عیسا لە گەنجیدا چووەتە هیندستان. لێکۆڵەران کۆدەنگن کە ساختەیە.",
+     "e": [
+      [
+       "wuk",
+       "he left Galilee for India and studied with Buddhists and Hindus"
+      ],
+      [
+       "wuk",
+       "The consensus view amongst modern scholars is that Notovitch's account of the travels of Jesus to India was a hoax"
+      ]
+     ]
+    },
+    {
+     "t": "لێکۆڵەر م. ڕ. جەیمسیش بە ساختەی نوێی داناوە.",
+     "e": [
+      [
+       "jmo",
+       "connected with the name of Notovich as discoverer or translator"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "jmo": {
+     "title": "M. R. James, A Modern Infancy Gospel, and other modern forgeries — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Infancy_Gospels/A_modern_Infancy_Gospel"
+    },
+    "wuk": {
+     "title": "Nicolas Notovitch — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Unknown_Life_of_Jesus_Christ"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-childhood-mendes",
+   "names": {
+    "ku": "ئینجیلی منداڵیی عیسا بەپێی پەترۆس (مێندێس)",
+    "orig": "L'Évangile de la jeunesse de Notre-Seigneur Jésus-Christ d'après S. Pierre",
+    "en": "Gospel of the Childhood according to St Peter (Mendès)"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٨٩٤دا لە پاریس بڵاو کرایەوە.",
+    "e": [
+     [
+      "jmo",
+      "Paris, Armand Colin, 1894"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە لاتینی و فەرەنسی.",
+    "e": [
+     [
+      "jmo",
+      "Latin text and French version by Catulle Mendés"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کاتوول مێندێس دەیگوت دەستنووسێکی کۆنی دۆزیوەتەوە، بەڵام ڕوون بووەوە خۆی نووسیویەتی.",
+     "e": [
+      [
+       "wl",
+       "the manuscript was quickly proved to be a hoax as it was written by Mendes"
+      ]
+     ]
+    },
+    {
+     "t": "بەڵگەکەی: لاتینییەکەی ڕستەی وەرگێڕانێکی ساڵی ١٦٩٧ی ئینجیلی عەرەبیی تێدایە.",
+     "e": [
+      [
+       "jmo",
+       "the Latin contains many phrases from Sike's Latin version of the Arabic Gospel, which was written in 1697"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "jmo": {
+     "title": "M. R. James, A Modern Infancy Gospel, and other modern forgeries — Wikisource",
+     "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Infancy_Gospels/A_modern_Infancy_Gospel"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-the-holy-twelve",
+   "names": {
+    "ku": "ئینجیلی دوازدە پیرۆزەکە (ئوسلی)",
+    "en": "The Gospel of the Holy Twelve"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٨٩٨ تا ١٩٠١ بە زنجیرە بڵاو کرایەوە.",
+    "e": [
+     [
+      "wht",
+      "between July 30, 1898 and March 10, 1901"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئینگلیزی.",
+    "e": [
+     [
+      "wht",
+      "first serialised in The Lindsey and Lincolnshire Star newspaper"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گیدیۆن ئوسلی، قەشەیەکی پێشوو، نووسیویەتی و عیسا تێیدا گۆشت ناخوات.",
+     "e": [
+      [
+       "wht",
+       "presents vegetarian versions of traditional teachings and events"
+      ],
+      [
+       "wht",
+       "a former clergyman, Rev. Gideon Jasper Richard Ouseley"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wht": {
+     "title": "The Gospel of the Holy Twelve — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Gospel_of_the_Holy_Twelve"
+    }
+   }
+  },
+  {
+   "id": "archko-volume",
+   "names": {
+    "ku": "بەرگی ئارکۆ",
+    "en": "The Archko Volume"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "یەکەم بەشی لە ساڵی ١٨٧٩دا بڵاو کرایەوە.",
+    "e": [
+     [
+      "war2",
+      "In 1879, the Rev. William Dennes Mahan"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئینگلیزی. نووسەرەکەی دەیگوت وەرگێڕانی بەڵگەنامەی کۆنە.",
+    "e": [
+     [
+      "war2",
+      "19th-century American book claimed to be a translation of ancient writings about Jesus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دادگای کڵێسا نووسەرەکەی بە درۆ و دزینی نووسین تاوانبار کرد.",
+     "e": [
+      [
+       "war2",
+       "the author was convicted by an ecclesiastical court of falsehood and plagiarism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "war2": {
+     "title": "The Archko Volume — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Archko_Volume"
+    }
+   }
+  },
+  {
+   "id": "aquarian-gospel",
+   "names": {
+    "ku": "ئینجیلی سەردەمی دەڵوو",
+    "en": "The Aquarian Gospel of Jesus the Christ"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٩٠٨دا بڵاو کرایەوە.",
+    "e": [
+     [
+      "waq",
+      "It was first published on 1 December 1908"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئینگلیزی.",
+    "e": [
+     [
+      "waq",
+      "Language English Published 1 December 1908"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لیڤای داولینگ دەیگوت لە «تۆماری ئاکاشا»وە وەری گرتووە، کە بەپێی باوەڕی خۆی کتێبخانەیەکی نهێنیی نامادییە.",
+     "e": [
+      [
+       "waq",
+       "Dowling said he had transcribed the text of the book from the akashic records"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "waq": {
+     "title": "The Aquarian Gospel of Jesus the Christ — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Aquarian_Gospel"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-josephus",
+   "names": {
+    "ku": "ئینجیلی یۆسیفۆس",
+    "en": "Gospel of Josephus"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٩٢٧دا دروست کرا.",
+    "e": [
+     [
+      "wgj",
+      "The gospel was created in 1927"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "wgj",
+      "The manuscript was written by Moccia in Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لویجی مۆچا ساختەی کرد بۆ ڕیکلامکردن بۆ ڕۆمانێکی خۆی.",
+     "e": [
+      [
+       "wgj",
+       "was a modern pseudepigraph created by Luigi Moccia to raise publicity for a novel"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wgj": {
+     "title": "Gospel of Josephus — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Josephus"
+    }
+   }
+  },
+  {
+   "id": "essene-gospel-of-peace",
+   "names": {
+    "ku": "ئینجیلی ئاشتیی ئێسێنییەکان",
+    "orig": "The Essene Gospel of Peace",
+    "en": "Essene Gospel of Peace"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٩٣٧دا بڵاو کرایەوە.",
+    "e": [
+     [
+      "wl",
+      "Essene Gospel of Peace (1937; 1974)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زێکەلی دەیگوت لە دەقێکی کۆنەوە وەری گێڕاوە.",
+    "e": [
+     [
+      "wes",
+      "which he alleged to have translated from an ancient text he discovered in the 1920s"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لێکۆڵەران بە ساختەی دادەنێن.",
+     "e": [
+      [
+       "wes",
+       "Scholars consider the text a forgery"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    },
+    "wes": {
+     "title": "Edmond Bordeaux Szekely — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Essene_Gospel_of_Peace"
+    }
+   }
+  },
+  {
+   "id": "gospel-of-jesus-wife",
+   "names": {
+    "ku": "ئینجیلی ژنەکەی عیسا",
+    "orig": "Gospel of Jesus' Wife (papyrus)",
+    "en": "Gospel of Jesus' Wife"
+   },
+   "class": "modern",
+   "survives": "fragment",
+   "date": {
+    "t": "لە ساڵی ٢٠١٢دا ناسێنرا. پێشتر دەیانگەڕاندەوە بۆ سەدەی چوارەم، بەڵام ئێستا بە ساختەیەکی نوێ دادەنرێت.",
+    "e": [
+     [
+      "wjw",
+      "Though initially dated to the 4th century, it is now regarded as a modern forgery"
+     ],
+     [
+      "wjw",
+      "The text received widespread attention when first publicized in 2012"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە قیبتییە.",
+    "e": [
+     [
+      "wjw",
+      "is a forged papyrus fragment with Coptic text"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پڕۆفیسۆر کارین کینگ ناساندی. دوای لێکۆڵینەوەیەکی ڕۆژنامەوانی لە ساڵی ٢٠١٦دا دانی بەوەدا نا کە بەڵگەکان بەرەو ساختەیی دەڕۆن.",
+     "e": [
+      [
+       "wjw",
+       "The fragment was first presented by Harvard Divinity School Professor Karen L. King"
+      ],
+      [
+       "wjw",
+       "King conceded that the evidence now \"presses in the direction of forgery.\""
+      ],
+      [
+       "wjw",
+       "by Ariel Sabar published online in June 2016"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wjw": {
+     "title": "Gospel of Jesus' Wife — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Jesus%27_Wife"
+    }
+   }
+  },
+  {
+   "id": "papyrus-berolinensis-11710",
+   "names": {
+    "ku": "پاپیرۆسی بەرلین ١١٧١٠",
+    "orig": "P. Berol. 11710",
+    "en": "Papyrus Berolinensis 11710"
+   },
+   "class": "fragment",
+   "survives": "fragment",
+   "date": {
+    "t": "هی سەدەی شەشەمی زایینییە.",
+    "e": [
+     [
+      "bpd",
+      "Date: 6. Jh. n.Chr."
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی و قیبتی نووسراوە.",
+    "e": [
+     [
+      "bpd",
+      "Language: Griechisch-Koptisch"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گفتوگۆی عیسا و ناتانائیلی تێدایە. لەوانەیە لە ئینجیلێکی نەناسراوەوە بێت کە لە ئینجیلی یۆحەنا نزیکە، یان نووشتەیەک بێت.",
+     "e": [
+      [
+       "bpd",
+       "in Kodexform mit Gespräch zwischen Jesus und Nathanael, vielleicht aus einem Apokryphon mit Einflüssen aus dem Evangelium nach Johannes"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "P. 11710 — Berlin Papyrus Database",
+    "url": "https://berlpap.smb.museum/03270/?lang=en"
+   },
+   "sources": {
+    "bpd": {
+     "title": "P. 11710 — Berlin Papyrus Database",
+     "url": "https://berlpap.smb.museum/03270/?lang=en"
+    }
+   }
+  },
+  {
+   "id": "arabic-apocryphal-gospel-of-john",
+   "names": {
+    "ku": "ئینجیلی نافەرمیی یۆحەنا (عەرەبی)",
+    "en": "Arabic Apocryphal Gospel of John"
+   },
+   "class": "medieval",
+   "survives": "complete",
+   "date": {
+    "t": "لە سەدەی دەیەم یان یازدەیەمدا نووسراوە.",
+    "e": [
+     [
+      "bk50",
+      "an Arabic Gospel of John (CANT 44) written in the tenth or eleventh century from Syriac sources"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە و لە سەرچاوەی سریانییەوە وەرگیراوە.",
+    "e": [
+     [
+      "bk50",
+      "an Arabic Gospel of John (CANT 44) written in the tenth or eleventh century from Syriac sources"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بناغەی کتێبی حەبەشیی «موعجیزەکانی عیسا»یە و پێ دەچێت لە سەدەی چواردەیەمدا بۆ حەبەشی وەرگێڕدرابێت.",
+     "e": [
+      [
+       "bk50",
+       "it has been determined that the compilation derives from an Arabic Gospel of John"
+      ],
+      [
+       "bk50",
+       "perhaps translated into Ethiopic in the fourteenth century"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "bk50": {
+     "title": "T. Burke, The Infancy Gospel of Thomas: Ethiopic — tonyburke.ca",
+     "url": "https://www.tonyburke.ca/?p=50"
+    }
+   }
+  },
+  {
+   "id": "ethiopic-miracles-of-jesus",
+   "names": {
+    "ku": "موعجیزەکانی عیسا (حەبەشی)",
+    "orig": "Ta’amra ’Iyasus",
+    "en": "Ethiopic Miracles of Jesus"
+   },
+   "class": "medieval",
+   "survives": "complete",
+   "date": {
+    "t": "پێ دەچێت لە سەدەی چواردەیەمدا وەرگێڕدرابێتە سەر حەبەشی.",
+    "e": [
+     [
+      "bk50",
+      "perhaps translated into Ethiopic in the fourteenth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە حەبەشی کۆن (گیعز) ماوە.",
+    "e": [
+     [
+      "bk50",
+      "Ta’amra ’Iyasus (Miracles of Jesus), a large biographical work"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ژیاننامەیەکی گەورەی عیسایە و لە سەرچاوەی فەرمی و نافەرمییەوە کۆ کراوەتەوە.",
+     "e": [
+      [
+       "bk50",
+       "a large biographical work compiled from various canonical and noncanonical sources"
+      ]
+     ]
+    },
+    {
+     "t": "بەشی هەشتەمی ئینجیلی منداڵیی تۆماسی تێدایە.",
+     "e": [
+      [
+       "bk50",
+       "The Ethiopic version of IGT comprises chapter eight of"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "bk50": {
+     "title": "T. Burke, The Infancy Gospel of Thomas: Ethiopic — tonyburke.ca",
+     "url": "https://www.tonyburke.ca/?p=50"
+    }
+   }
+  },
+  {
+   "id": "crucifixion-by-an-eyewitness",
+   "names": {
+    "ku": "لەخاچدانی عیسا، لە زاری شایەتێکەوە",
+    "en": "The Crucifixion of Jesus, by an Eyewitness"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە ساڵی ١٩٠٧دا بڵاو کرایەوە.",
+    "e": [
+     [
+      "wl",
+      "It was published in 1907 by John Richardson"
+     ]
+    ]
+   },
+   "language": {
+    "t": "دەیانگوت لە دەستنووسێکی کتێبخانەیەکی کۆنی ئەسکەندەرییەوە وەرگیراوە، بەڵام ئەو دەستنووسە دیار نییە.",
+    "e": [
+     [
+      "wl",
+      "purports to be an old manuscript found in an old Alexandria Library"
+     ],
+     [
+      "wl",
+      "but since then, the document has disappeared"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەڵێت عیسا لەسەر خاچ نەمردووە و شەش مانگ دواتر مردووە.",
+     "e": [
+      [
+       "wl",
+       "states that Jesus did not die on the cross, but died six months later"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    }
+   }
+  },
+  {
+   "id": "fifth-gospel-steiner",
+   "names": {
+    "ku": "ئینجیلی پێنجەم (شتاینەر)",
+    "orig": "Das Fünfte Evangelium",
+    "en": "The Fifth Gospel (Rudolf Steiner)"
+   },
+   "class": "modern",
+   "survives": "complete",
+   "date": {
+    "t": "لە لیستی ویکیپیدیادا بە ساڵی ١٩٠٨ تۆمار کراوە.",
+    "e": [
+     [
+      "wl",
+      "The Fifth Gospel (1908, Steiner)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "سێزدە وتاری ڕۆدۆڵف شتاینەرە.",
+    "e": [
+     [
+      "wl",
+      "The gospel is in the form of 13 lectures"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شتاینەر دەیگوت لە «تۆماری ئاکاشا»وە وەری گرتووە، واتە لە سەرچاوەیەکی نامادی. ڕاستییەکەی جێی گومانە.",
+     "e": [
+      [
+       "wl",
+       "The Fifth Gospel by Rudolf Steiner is another gospel obtained from Akashic records"
+      ],
+      [
+       "wl",
+       "The gospel's authenticity is doubted"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wl": {
+     "title": "List of gospels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_gospels"
+    }
+   }
+  }
+ ]
+}

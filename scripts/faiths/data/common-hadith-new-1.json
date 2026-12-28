@@ -1,0 +1,3749 @@
+{
+ "kind": "common",
+ "entries": [
+  {
+   "id": "citron-date-and-four-kinds-of-people",
+   "cat": "wisdom",
+   "title": "چوار جۆر مرۆڤ وەک چوار ڕووەک: ترنج، خورما و ئەوانی تر",
+   "common": [
+    {
+     "t": "هەردوو دەقەکە خەڵک دەکەن بە چوار جۆر، بەپێی ئەوەی ڕووەکەکە تام و بۆنی هەیە یان نا.",
+     "e": [
+      [
+       "h-bukhari-5020",
+       "كَمَثَلِ الرَّيْحَانَةِ رِيحُهَا طَيِّبٌ وَطَعْمُهَا مُرٌّ"
+      ],
+      [
+       "s-leviticus-rabbah-30-12",
+       "just as the myrtle has fragrance but has no taste"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا ترنج نموونەی باشترین کەسە چونکە تام و بۆنی خۆشە، خورماش تامی هەیە و بۆنی نییە.",
+     "e": [
+      [
+       "h-bukhari-5020",
+       "كَالأُتْرُجَّةِ طَعْمُهَا طَيِّبٌ وَرِيحُهَا طَيِّبٌ"
+      ],
+      [
+       "h-bukhari-5020",
+       "كَالتَّمْرَةِ طَعْمُهَا طَيِّبٌ وَلاَ رِيحَ لَهَا"
+      ],
+      [
+       "s-leviticus-rabbah-30-12",
+       "just as the citron has taste and has fragrance"
+      ],
+      [
+       "s-leviticus-rabbah-30-12",
+       "just as the date palm has taste but has no fragrance"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا تام باوەڕە و بۆن خوێندنی قورئانە. لە میدراشەکەدا تام زانینی تەوراتە و بۆن کرداری باشە.",
+     "e": [
+      [
+       "h-bukhari-5020",
+       "وَمَثَلُ الْفَاجِرِ الَّذِي يَقْرَأُ الْقُرْآنَ كَمَثَلِ الرَّيْحَانَةِ"
+      ],
+      [
+       "s-leviticus-rabbah-30-12",
+       "Israel has people among them who have Torah and have good deeds"
+      ]
+     ]
+    },
+    {
+     "t": "دوو ڕووەکەکەی کۆتایی جیاوازن: لە فەرموودەکەدا ڕێحانە و گوژاڵکن کە تاڵن، لە میدراشەکەدا مۆردە و داربییە کە هیچیان تامیان نییە.",
+     "e": [
+      [
+       "h-bukhari-5020",
+       "كَمَثَلِ الْحَنْظَلَةِ طَعْمُهَا مُرٌّ وَلاَ رِيحَ لَهَا"
+      ],
+      [
+       "s-leviticus-rabbah-30-12",
+       "just as the willow has no taste and has no fragrance"
+      ]
+     ]
+    },
+    {
+     "t": "میدراشەکە باسی چوار ڕووەکی جەژنی کەپرەکانە و دەڵێت با هەموویان پێکەوە ببەسترێنەوە تا کەفارەت بۆ یەکتر بدەن. ئەم کۆتاییە لە فەرموودەکەدا نییە.",
+     "e": [
+      [
+       "s-leviticus-rabbah-30-12",
+       "Let them all be bound together in a single bundle and they will atone for one another"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بیلال محەمەد، توێژەرێکی موسڵمان، ئەم دوو دەقە لە تەنیشت یەک دادەنێت. دەڵێت ڤایکرا ڕەبا وا پێ دەچێت بۆ سەدەی پێنجەمی زایینی بگەڕێتەوە.",
+     "e": [
+      [
+       "bliis",
+       "a midrash of Leviticus that probably goes back to the fifth century AD"
+      ],
+      [
+       "bliis",
+       "has a similar tradition"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥٠٢٠",
+     "work": "Sahih al-Bukhari 5020",
+     "orig": "مَثَلُ الَّذِي يَقْرَأُ الْقُرْآنَ كَالأُتْرُجَّةِ طَعْمُهَا طَيِّبٌ وَرِيحُهَا طَيِّبٌ وَالَّذِي لاَ يَقْرَأُ الْقُرْآنَ كَالتَّمْرَةِ طَعْمُهَا طَيِّبٌ وَلاَ رِيحَ لَهَا",
+     "ku": "نموونەی ئەوەی قورئان دەخوێنێت وەک ترنجە: تامی خۆشە و بۆنیشی خۆشە. نموونەی ئەوەی قورئان ناخوێنێت وەک خورمایە: تامی خۆشە و بۆنی نییە.",
+     "url": "https://sunnah.com/bukhari:5020",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "midrash",
+     "ref": "ڤایکرا ڕەبا ٣٠:١٢",
+     "work": "Leviticus Rabbah 30:12",
+     "orig": "מָה אֶתְרוֹג זֶה יֵשׁ בּוֹ טַעַם וְיֵשׁ בּוֹ רֵיחַ … מָה הַתְּמָרָה הַזּוֹ יֵשׁ בּוֹ טַעַם וְאֵין בּוֹ רֵיחַ, כָּךְ הֵם יִשְׂרָאֵל יֵשׁ בָּהֶם שֶׁיֵּשׁ בָּהֶם תּוֹרָה וְאֵין בָּהֶם מַעֲשִׂים טוֹבִים",
+     "ku": "هەر وەک ئەم ترنجە تامی هەیە و بۆنی هەیە … هەر وەک ئەم خورمایە تامی هەیە و بۆنی نییە، بەو شێوەیە لە ئیسرائیلیشدا کەسانێک هەن تەوراتیان هەیە و کرداری باشیان نییە.",
+     "url": "https://www.sefaria.org/Vayikra_Rabbah.30.12"
+    }
+   ],
+   "sources": {
+    "h-bukhari-5020": {
+     "title": "Sahih al-Bukhari 5020 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:5020"
+    },
+    "s-leviticus-rabbah-30-12": {
+     "title": "Leviticus Rabbah 30:12 (Sefaria)",
+     "url": "https://www.sefaria.org/Vayikra_Rabbah.30.12"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "hole-in-the-shared-ship",
+   "cat": "ethics",
+   "title": "کونکردنی کەشتییەکی هاوبەش: گوناهی یەکێک زیانی هەمووانە",
+   "common": [
+    {
+     "t": "هەردووکیان هەمان نموونە دەهێننەوە: کەسانێک لە کەشتییەکدان و هەندێکیان دەیانەوێت لە شوێنی خۆیاندا کەشتییەکە کون بکەن.",
+     "e": [
+      [
+       "h-bukhari-2493",
+       "لَوْ أَنَّا خَرَقْنَا فِي نَصِيبِنَا خَرْقًا"
+      ],
+      [
+       "s-leviticus-rabbah-4-6",
+       "One of them took a drill and began drilling a hole"
+      ]
+     ]
+    },
+    {
+     "t": "کونکەرەکە وا دەزانێت کارەکەی تەنیا هی خۆیەتی و پەیوەندیی بە کەسی ترەوە نییە. وەڵامەکەش ئەوەیە کە هەمووان نوقم دەبن.",
+     "e": [
+      [
+       "h-bukhari-2493",
+       "وَلَمْ نُؤْذِ مَنْ فَوْقَنَا"
+      ],
+      [
+       "h-bukhari-2493",
+       "هَلَكُوا جَمِيعًا"
+      ],
+      [
+       "s-leviticus-rabbah-4-6",
+       "Am I not drilling under myself"
+      ],
+      [
+       "s-leviticus-rabbah-4-6",
+       "the water will rise and flood the ship we are on"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە لەسەر ئەوەیە کە خەڵک دەبێت ڕێگا لە خراپە بگرن. میدراشەکە لەسەر ئەوەیە کە گوناهی یەک کەس کار لە هەموو گەلی ئیسرائیل دەکات.",
+     "e": [
+      [
+       "h-bukhari-2493",
+       "وَإِنْ أَخَذُوا عَلَى أَيْدِيهِمْ نَجَوْا وَنَجَوْا جَمِيعًا"
+      ],
+      [
+       "s-leviticus-rabbah-4-6",
+       "one of them sins and all of them feel it"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا کەشتییەکە دوو نهۆمە و خەڵکی خوارەوە بۆ ئاوهێنان کونی دەکەن. لە میدراشەکەدا یەک کەسە و هۆکارەکەی باس نەکراوە.",
+     "e": [
+      [
+       "h-bukhari-2493",
+       "فَأَصَابَ بَعْضُهُمْ أَعْلاَهَا وَبَعْضُهُمْ أَسْفَلَهَا"
+      ],
+      [
+       "s-leviticus-rabbah-4-6",
+       "people who were sitting in a ship"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "توێژەر زونز ڤایکرا ڕەبا بۆ ناوەڕاستی سەدەی حەوتەمی زایینی دەگەڕێنێتەوە، بەڵام نیوزنەر و ئینسایکلۆپیدیا جودایکا بۆ سەدەی پێنجەم.",
+     "e": [
+      [
+       "w-wiki-leviticus-rabbah",
+       "Zunz dates it to the middle of the 7th century, but The Encyclopaedia Judaica and Jacob Neusner date it to the 5th century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٤٩٣",
+     "work": "Sahih al-Bukhari 2493",
+     "orig": "فَقَالُوا لَوْ أَنَّا خَرَقْنَا فِي نَصِيبِنَا خَرْقًا، وَلَمْ نُؤْذِ مَنْ فَوْقَنَا. فَإِنْ يَتْرُكُوهُمْ وَمَا أَرَادُوا هَلَكُوا جَمِيعًا، وَإِنْ أَخَذُوا عَلَى أَيْدِيهِمْ نَجَوْا وَنَجَوْا جَمِيعًا",
+     "ku": "گوتیان: ئەگەر لە بەشەکەی خۆماندا کونێک بکەین، زیان بەوانەی سەرەوەمان ناگەیەنین. جا ئەگەر لێیان بگەڕێن چییان دەوێت بیکەن، هەموو دەفەوتێن. ئەگەر ڕێیان لێ بگرن، خۆیان ڕزگار دەبن و هەمووانیش ڕزگار دەبن.",
+     "url": "https://sunnah.com/bukhari:2493",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "midrash",
+     "ref": "ڤایکرا ڕەبا ٤:٦",
+     "work": "Leviticus Rabbah 4:6",
+     "orig": "מָשָׁל לִבְנֵי אָדָם שֶׁהָיוּ יוֹשְׁבִין בִּסְפִינָה נָטַל אֶחָד מֵהֶן מַקְדֵּחַ וְהִתְחִיל קוֹדֵחַ תַּחְתָּיו … אָמְרוּ לוֹ שֶׁהַמַּיִם עוֹלִין וּמְצִיפִין עָלֵינוּ אֶת הַסְּפִינָה",
+     "ku": "وەک خەڵکێک وان لە کەشتییەکدا دانیشتبوون. یەکێکیان مەتەیەکی هەڵگرت و دەستی کرد بە کونکردنی ژێر خۆی … پێیان گوت: ئاوەکە هەڵدەکشێت و کەشتییەکەمان نوقم دەکات.",
+     "url": "https://www.sefaria.org/Vayikra_Rabbah.4.6"
+    },
+    {
+     "book": "quran",
+     "ref": "الأنفال ٢٥",
+     "orig": "وَاتَّقُوا فِتْنَةً لَا تُصِيبَنَّ الَّذِينَ ظَلَمُوا مِنْكُمْ خَاصَّةً",
+     "ku": "خۆتان لە بەڵایەک بپارێزن کە تەنیا تووشی ستەمکارەکانتان نابێت.",
+     "url": "https://quran.com/8/25"
+    }
+   ],
+   "sources": {
+    "h-bukhari-2493": {
+     "title": "Sahih al-Bukhari 2493 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:2493"
+    },
+    "s-leviticus-rabbah-4-6": {
+     "title": "Leviticus Rabbah 4:6 (Sefaria)",
+     "url": "https://www.sefaria.org/Vayikra_Rabbah.4.6"
+    },
+    "w-wiki-leviticus-rabbah": {
+     "title": "Leviticus Rabbah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Leviticus_Rabbah"
+    }
+   }
+  },
+  {
+   "id": "treasure-in-the-field-and-the-wedding",
+   "cat": "ethics",
+   "title": "گەنجینەیەک کە نە کڕیار دەیوێت نە فرۆشیار",
+   "common": [
+    {
+     "t": "کەسێک زەوییەک (لە تەلموودا زبڵدانێک) دەکڕێت و گەنجینەیەکی تێدا دەدۆزێتەوە. دەڵێت: من زەوییەکەم کڕیوە نەک گەنجینە. فرۆشیارەکەش دەڵێت: خۆی و هەرچی تێدایە فرۆشتوومە.",
+     "e": [
+      [
+       "h-bukhari-3472",
+       "إِنَّمَا اشْتَرَيْتُ مِنْكَ الأَرْضَ، وَلَمْ أَبْتَعْ مِنْكَ الذَّهَبَ"
+      ],
+      [
+       "h-bukhari-3472",
+       "إِنَّمَا بِعْتُكَ الأَرْضَ وَمَا فِيهَا"
+      ],
+      [
+       "s-jerusalem-talmud-bava-metzia-2-5-7",
+       "I bought a garbage heap, I did not buy a treasure"
+      ],
+      [
+       "s-jerusalem-talmud-bava-metzia-2-5-7",
+       "I sold a garbage heap and all it contains"
+      ]
+     ]
+    },
+    {
+     "t": "دادوەرەکە دەپرسێت منداڵتان هەیە، پاشان کوڕی یەکێکیان لە کچی ئەوی تر مارە دەکات و گەنجینەکە بۆ ئەوان دادەنێت.",
+     "e": [
+      [
+       "h-bukhari-3472",
+       "أَنْكِحُوا الْغُلاَمَ الْجَارِيَةَ"
+      ],
+      [
+       "s-jerusalem-talmud-bava-metzia-2-5-7",
+       "marry them to each other and the treasure should belong to both"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە تەلموودا دادوەرەکە پاشایەکە و ئەسکەندەری مەقدۆنی گوێی لێیە. ئەسکەندەر دەڵێت لای ئێمە هەردووکیان دەکوژرێن و گەنجینەکە دەبێتە هی پاشا. لە فەرموودەکەدا ناوی کەس نییە و باسی ئەسکەندەر نەکراوە.",
+     "e": [
+      [
+       "s-jerusalem-talmud-bava-metzia-2-5-7",
+       "one kills both of them and the treasure falls to the king"
+      ],
+      [
+       "h-bukhari-3472",
+       "فَتَحَاكَمَا إِلَى رَجُلٍ"
+      ]
+     ]
+    },
+    {
+     "t": "فەرموودەکە فەرمان بە خێرکردنیش دەدات لەو زێڕە. ئەمە لە تەلموودا نییە.",
+     "e": [
+      [
+       "h-bukhari-3472",
+       "وَأَنْفِقُوا عَلَى أَنْفُسِهِمَا مِنْهُ، وَتَصَدَّقَا"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "توێژەری موسڵمان بیلال محەمەد دەڵێت هەمان چیرۆکی بنەڕەتی لە تەلموودی ئۆرشەلیمدا گێڕدراوەتەوە.",
+     "e": [
+      [
+       "bliis",
+       "In the Jerusalem Talmud, the same basic story is recounted"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموودی ئۆرشەلیم لەنێوان کۆتاییی سەدەی چوارەم و نیوەی یەکەمی سەدەی پێنجەمی زایینیدا کۆ کراوەتەوە.",
+     "e": [
+      [
+       "w-wiki-jerusalem-talmud",
+       "It was compiled between the late fourth century to the first half of the fifth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٤٧٢",
+     "work": "Sahih al-Bukhari 3472",
+     "orig": "فَقَالَ لَهُ الَّذِي اشْتَرَى الْعَقَارَ خُذْ ذَهَبَكَ مِنِّي … قَالَ أَحَدُهُمَا لِي غُلاَمٌ. وَقَالَ الآخَرُ لِي جَارِيَةٌ. قَالَ أَنْكِحُوا الْغُلاَمَ الْجَارِيَةَ، وَأَنْفِقُوا عَلَى أَنْفُسِهِمَا مِنْهُ، وَتَصَدَّقَا",
+     "ku": "کڕیاری زەوییەکە پێی گوت: زێڕەکەی خۆتم لێ وەربگرەوە … یەکێکیان گوتی: کوڕێکم هەیە. ئەوی تریان گوتی: کچێکم هەیە. گوتی: کوڕەکە و کچەکە لە یەکتر مارە بکەن، لەو زێڕە بۆ خۆیان خەرج بکەن و خێریشی لێ بکەن.",
+     "url": "https://sunnah.com/bukhari:3472",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی ئۆرشەلیم، باڤا مێتسیا ٢:٥:٧",
+     "work": "Jerusalem Talmud, Bava Metzia 2:5:7",
+     "orig": "אֲמַר לְחַבְרֵיהּ. אִית לָךְ בְּרַת נוּקְבָה. אֲמַר לֵיהּ. אִין. אֲמַר לוֹן. אַסְבּוֹן דֵּין לְדֵין וְסִימָא יְהַוֵּי לִתְרַוֵּיהוֹן",
+     "ku": "[پاشاکە] بە ئەوی تریانی گوت: کچت هەیە؟ گوتی: بەڵێ. پێی گوتن: لە یەکتریان مارە بکەن و با گەنجینەکە بۆ هەردووکیان بێت.",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Metzia.2.5.7"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3472": {
+     "title": "Sahih al-Bukhari 3472 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3472"
+    },
+    "s-jerusalem-talmud-bava-metzia-2-5-7": {
+     "title": "Jerusalem Talmud, Bava Metzia 2:5:7 (Sefaria)",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Metzia.2.5.7"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    },
+    "w-wiki-jerusalem-talmud": {
+     "title": "Jerusalem Talmud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jerusalem_Talmud"
+    }
+   }
+  },
+  {
+   "id": "burn-me-and-scatter-my-ashes",
+   "cat": "afterlife",
+   "title": "«بمسووتێنن و خۆڵەمێشەکەم بڵاو بکەنەوە»",
+   "common": [
+    {
+     "t": "کەسێک لە سەرەمەرگدا وەسیەت دەکات بیسووتێنن و خۆڵەمێشەکەی بڵاو بکەنەوە، چونکە لە دادگایی خوا دەترسێت.",
+     "e": [
+      [
+       "h-bukhari-3481",
+       "ثُمَّ اطْحَنُونِي ثُمَّ ذَرُّونِي فِي الرِّيحِ"
+      ],
+      [
+       "s-babylonian-talmud-gittin-56b",
+       "scatter his ashes across the seven seas, so that the God of the Jews should not find me"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا خوا کۆی دەکاتەوە، لێی دەپرسێت بۆچی وای کرد و لەبەر ئەو ترسەی لێی خۆش دەبێت.",
+     "e": [
+      [
+       "h-bukhari-3481",
+       "اجْمَعِي مَا فِيكِ مِنْهُ"
+      ],
+      [
+       "h-bukhari-3481",
+       "يَا رَبِّ، خَشْيَتُكَ. فَغَفَرَ لَهُ"
+      ]
+     ]
+    },
+    {
+     "t": "لە تەلموودا ئەو کەسە تیتوسە، ئەو سەرکردە ڕۆمییەی پەرستگای ئۆرشەلیمی وێران کرد. دەیەوێت لە دادگایی خوا ڕا بکات و باسی لێبوردنی ناکرێت.",
+     "e": [
+      [
+       "s-babylonian-talmud-gittin-56b",
+       "When Titus was dying, he said to his attendants"
+      ],
+      [
+       "s-babylonian-talmud-gittin-56b",
+       "stand me for judgment"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٤٨١",
+     "work": "Sahih al-Bukhari 3481",
+     "orig": "إِذَا أَنَا مُتُّ فَأَحْرِقُونِي ثُمَّ اطْحَنُونِي ثُمَّ ذَرُّونِي فِي الرِّيحِ، فَوَاللَّهِ لَئِنْ قَدَرَ عَلَىَّ رَبِّي لَيُعَذِّبَنِّي عَذَابًا مَا عَذَّبَهُ أَحَدًا",
+     "ku": "کاتێک مردم بمسووتێنن، پاشان بمهاڕن، پاشان بمدەنە دەم باوە. سوێند بە خوا، ئەگەر پەروەردگارم دەستی پێم بگات، سزایەکم دەدات کە کەسی وا سزا نەدابێت.",
+     "url": "https://sunnah.com/bukhari:3481",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، گیتین ٥٦b",
+     "work": "Babylonian Talmud, Gittin 56b",
+     "orig": "לִיקְלְיוּהּ לְהָהוּא גַּבְרָא וּבַדַּרוּ לְקִיטְמֵיהּ אַשַּׁב יַמִּי, דְּלָא לַשְׁכְּחֵיהּ אֱלָהָא דִיהוּדָאֵי וְלוֹקְמֵיהּ בְּדִינָא",
+     "ku": "ئەو پیاوە [واتە خۆم] بسووتێنن و خۆڵەمێشەکەی بەسەر حەوت دەریادا بڵاو بکەنەوە، تا خوای جوولەکەکان نەیدۆزێتەوە و بۆ دادگایی ڕای نەگرێت.",
+     "url": "https://www.sefaria.org/Gittin.56b"
+    },
+    {
+     "book": "quran",
+     "ref": "القيامة ٣",
+     "orig": "أَيَحْسَبُ الْإِنْسَانُ أَلَّنْ نَجْمَعَ عِظَامَهُ",
+     "ku": "ئایا مرۆڤ وا دەزانێت ئێسقانەکانی کۆ ناکەینەوە؟",
+     "url": "https://quran.com/75/3"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3481": {
+     "title": "Sahih al-Bukhari 3481 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3481"
+    },
+    "s-babylonian-talmud-gittin-56b": {
+     "title": "Babylonian Talmud, Gittin 56b (Sefaria)",
+     "url": "https://www.sefaria.org/Gittin.56b"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "three-friends-at-death",
+   "cat": "afterlife",
+   "title": "سێ هاوڕێ لە کاتی مردندا: خێزان، سامان و کردەوە",
+   "common": [
+    {
+     "t": "هەردووکیان هەمان سێ شت ناو دەبەن کە لە کاتی مردندا لەگەڵ مرۆڤن: خێزان، سامان و کردەوە.",
+     "e": [
+      [
+       "h-bukhari-6514",
+       "يَتْبَعُهُ أَهْلُهُ وَمَالُهُ وَعَمَلُهُ"
+      ],
+      [
+       "s-pirkei-de-rabbi-eliezer-34-8",
+       "his sons and his household, his money, and his good deeds"
+      ]
+     ]
+    },
+    {
+     "t": "خێزان و سامان لەگەڵی نامێننەوە و ڕزگاری ناکەن، تەنیا کردەوەکانی لەگەڵیدان.",
+     "e": [
+      [
+       "h-bukhari-6514",
+       "فَيَرْجِعُ أَهْلُهُ وَمَالُهُ، وَيَبْقَى عَمَلُهُ"
+      ],
+      [
+       "s-pirkei-de-rabbi-eliezer-34-8",
+       "Before thou goest, verily, we will go in advance of thee"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە میدراشەکەدا چیرۆکێکی درێژە: مرۆڤەکە لە هەر سێکیان دەپاڕێتەوە لە مردن ڕزگاری بکەن. فەرموودەکە کورتە و باسی گەڕانەوەیە لەسەر گۆڕ.",
+     "e": [
+      [
+       "s-pirkei-de-rabbi-eliezer-34-8",
+       "I beg of you to come and save me from the judgment of this evil death"
+      ],
+      [
+       "h-bukhari-6514",
+       "فَيَرْجِعُ اثْنَانِ وَيَبْقَى مَعَهُ وَاحِدٌ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "پیرقێی ڕابی ئەلیعەزەر لە سەدەی هەشتەمی زایینیدا نووسراوە، واتە دوای ئیسلام. بۆیە ناتوانرێت بگوترێت دەقەکەی لە فەرموودەکە کۆنترە.",
+     "e": [
+      [
+       "w-wiki-pirkei-de-rabbi-eliezer",
+       "the widely accepted opinion in research is that the midrash was written around the eighth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٦٥١٤",
+     "work": "Sahih al-Bukhari 6514",
+     "orig": "يَتْبَعُ الْمَيِّتَ ثَلاَثَةٌ، فَيَرْجِعُ اثْنَانِ وَيَبْقَى مَعَهُ وَاحِدٌ، يَتْبَعُهُ أَهْلُهُ وَمَالُهُ وَعَمَلُهُ، فَيَرْجِعُ أَهْلُهُ وَمَالُهُ، وَيَبْقَى عَمَلُهُ",
+     "ku": "سێ شت دوای مردوو دەکەون: دوانیان دەگەڕێنەوە و یەکێکیان لەگەڵیدا دەمێنێتەوە. خێزانی و سامانی و کردەوەی دوای دەکەون. خێزان و سامانەکەی دەگەڕێنەوە و کردەوەکەی دەمێنێتەوە.",
+     "url": "https://sunnah.com/bukhari:6514",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "midrash",
+     "ref": "پیرقێی ڕابی ئەلیعەزەر ٣٤:٨",
+     "work": "Pirkei de-Rabbi Eliezer 34:8",
+     "orig": "שְׁלֹשָׁה אֲהוּבִים יֵשׁ לוֹ לָאָדָם בְּחַיָּיו, וְאֵלּוּ הֵן: בָּנָיו וּבְנֵי בֵיתוֹ וּמָמוֹנוֹ וּמַעֲשִׂים טוֹבִים",
+     "ku": "مرۆڤ لە ژیانیدا سێ خۆشەویستی هەیە. ئەوانیش ئەمانەن: کوڕەکانی و خێزانەکەی، سامانەکەی، هەروەها کردەوە باشەکانی.",
+     "url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer.34.8"
+    }
+   ],
+   "sources": {
+    "h-bukhari-6514": {
+     "title": "Sahih al-Bukhari 6514 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:6514"
+    },
+    "s-pirkei-de-rabbi-eliezer-34-8": {
+     "title": "Pirkei de-Rabbi Eliezer 34:8 (Sefaria)",
+     "url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer.34.8"
+    },
+    "w-wiki-pirkei-de-rabbi-eliezer": {
+     "title": "Pirkei De-Rabbi Eliezer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pirkei_De-Rabbi_Eliezer"
+    }
+   }
+  },
+  {
+   "id": "a-third-for-food-a-third-for-drink",
+   "cat": "wisdom",
+   "title": "سێیەکێک بۆ خواردن، سێیەکێک بۆ خواردنەوە",
+   "common": [
+    {
+     "t": "هەردووکیان گەدە دەکەن بە سێ بەش: سێیەکێک بۆ خواردن، سێیەکێک بۆ خواردنەوە و سێیەکێک بە بەتاڵی دەهێڵنەوە.",
+     "e": [
+      [
+       "h-tirmidhi-2380",
+       "فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ"
+      ],
+      [
+       "s-babylonian-talmud-gittin-70a",
+       "Eat a third of your fill, and drink a third of your fill, and leave a third of your fill"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "هۆکاری سێیەکی بەتاڵ جیاوازە: لە فەرموودەکەدا بۆ هەناسەیە، لە تەلموودا بۆ ئەوەیە کە کاتی تووڕەیی جێگەی هەبێت.",
+     "e": [
+      [
+       "h-tirmidhi-2380",
+       "وَثُلُثٌ لِنَفَسِهِ"
+      ],
+      [
+       "s-babylonian-talmud-gittin-70a",
+       "so that when you become angry you will become full"
+      ]
+     ]
+    },
+    {
+     "t": "لە تەلموودا ئەمە ئامۆژگاریی پێغەمبەر ئیلیاسە بۆ ڕابی ناتان. فەرموودەکە بۆ هەموو مرۆڤێکە و سەرەتا دەڵێت چەند پاروویەک بەسە، ئەم سێ بەشە تەنیا بۆ کەسێکە کە هەر دەبێت زیاتر بخوات.",
+     "e": [
+      [
+       "s-babylonian-talmud-gittin-70a",
+       "Elijah the prophet said to Rabbi Natan"
+      ],
+      [
+       "h-tirmidhi-2380",
+       "بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی تیرمیزی ٢٣٨٠",
+     "work": "Jami at-Tirmidhi 2380",
+     "orig": "بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ",
+     "ku": "چەند پاروویەک بەسە بۆ مرۆڤ کە پشتی پێ ڕاست ڕابگرێت. ئەگەر هەر ناچار بوو [زیاتر بخوات]، با سێیەکێک بۆ خواردنی بێت، سێیەکێک بۆ خواردنەوەی و سێیەکێک بۆ هەناسەی.",
+     "url": "https://sunnah.com/tirmidhi:2380",
+     "grade": "سەحیح لای ئەحمەد شاکر، ئەلبانی و زوبەیر عەلی زەی؛ حەسەن سەحیح لای بەششار عەوواد"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، گیتین ٧٠a",
+     "work": "Babylonian Talmud, Gittin 70a",
+     "orig": "אֱכוֹל שְׁלִישׁ וּשְׁתֵה שְׁלִישׁ וְהַנַּח שְׁלִישׁ",
+     "ku": "سێیەکێک بخۆ، سێیەکێک بخۆرەوە و سێیەکێک [بە بەتاڵی] بهێڵەرەوە.",
+     "url": "https://www.sefaria.org/Gittin.70a"
+    },
+    {
+     "book": "quran",
+     "ref": "الأعراف ٣١",
+     "orig": "وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا",
+     "ku": "بخۆن و بخۆنەوە، بەڵام زیادەڕەوی مەکەن.",
+     "url": "https://quran.com/7/31"
+    }
+   ],
+   "sources": {
+    "h-tirmidhi-2380": {
+     "title": "Jami at-Tirmidhi 2380 (sunnah.com)",
+     "url": "https://sunnah.com/tirmidhi:2380"
+    },
+    "s-babylonian-talmud-gittin-70a": {
+     "title": "Babylonian Talmud, Gittin 70a (Sefaria)",
+     "url": "https://www.sefaria.org/Gittin.70a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "soft-stalk-and-stiff-cedar",
+   "cat": "wisdom",
+   "title": "لاسکی نەرم و داری سیداری ڕەق لەبەردەم بادا",
+   "common": [
+    {
+     "t": "هەردووکیان ڕووەکێکی نەرم بەرانبەر داری سیدار دادەنێن: نەرمەکە لەگەڵ بادا دەچەمێتەوە و دەمێنێت، سیدارە ڕەقەکە لەپڕ هەڵدەکەندرێت.",
+     "e": [
+      [
+       "h-bukhari-5643",
+       "كَالْخَامَةِ مِنَ الزَّرْعِ تُفَيِّئُهَا الرِّيحُ مَرَّةً، وَتَعْدِلُهَا مَرَّةً"
+      ],
+      [
+       "h-bukhari-5643",
+       "حَتَّى يَكُونَ انْجِعَافُهَا مَرَّةً وَاحِدَةً"
+      ],
+      [
+       "s-babylonian-talmud-taanit-20a",
+       "A person should always be soft like a reed, and he should not be stiff like a cedar"
+      ],
+      [
+       "s-babylonian-talmud-taanit-20a",
+       "once the southern wind blows against it, it uproots the cedar"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا نموونەکە لەبارەی تاقیکردنەوەیە: باوەڕدار تووشی ناخۆشی دەبێت و هەڵدەستێتەوە. لە تەلموودا لەبارەی خووە: مرۆڤ با نەرم بێت و لووتبەرز نەبێت.",
+     "e": [
+      [
+       "h-bukhari-5643",
+       "مَثَلُ الْمُؤْمِنِ كَالْخَامَةِ مِنَ الزَّرْعِ"
+      ],
+      [
+       "s-babylonian-talmud-taanit-20a",
+       "his head was swollen with pride"
+      ]
+     ]
+    },
+    {
+     "t": "ڕووەکە نەرمەکە لە فەرموودەکەدا لاسکی دەغڵە، لە تەلموودا قامیشی ناو ئاوە.",
+     "e": [
+      [
+       "h-bukhari-5643",
+       "كَالْخَامَةِ مِنَ الزَّرْعِ"
+      ],
+      [
+       "s-babylonian-talmud-taanit-20a",
+       "the Lord will smite Israel as a reed is shaken in the water"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥٦٤٣",
+     "work": "Sahih al-Bukhari 5643",
+     "orig": "مَثَلُ الْمُؤْمِنِ كَالْخَامَةِ مِنَ الزَّرْعِ تُفَيِّئُهَا الرِّيحُ مَرَّةً، وَتَعْدِلُهَا مَرَّةً، وَمَثَلُ الْمُنَافِقِ كَالأَرْزَةِ لاَ تَزَالُ حَتَّى يَكُونَ انْجِعَافُهَا مَرَّةً وَاحِدَةً",
+     "ku": "نموونەی باوەڕدار وەک لاسکی نەرمی دەغڵ وایە: با جارێک دەیچەمێنێتەوە و جارێک ڕاستی دەکاتەوە. نموونەی دووڕوو وەک داری سیدارە: هەر ڕاست دەوەستێت تا بە یەک جار هەڵدەکەندرێت.",
+     "url": "https://sunnah.com/bukhari:5643",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، تەعەنیت ٢٠a",
+     "work": "Babylonian Talmud, Taanit 20a",
+     "orig": "כֵּיוָן שֶׁנָּשְׁבָה בּוֹ רוּחַ דְּרוֹמִית — עוֹקַרְתּוֹ וְהוֹפַכְתּוֹ עַל פָּנָיו … לְעוֹלָם יְהֵא אָדָם רַךְ כְּקָנֶה וְאַל יְהֵא קָשֶׁה כְּאֶרֶז",
+     "ku": "هەر کە بای باشوور لێی دا، هەڵی دەکەنێت و دەمەوڕووی دەکات … با مرۆڤ هەمیشە وەک قامیش نەرم بێت و وەک سیدار ڕەق نەبێت.",
+     "url": "https://www.sefaria.org/Taanit.20a"
+    }
+   ],
+   "sources": {
+    "h-bukhari-5643": {
+     "title": "Sahih al-Bukhari 5643 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:5643"
+    },
+    "s-babylonian-talmud-taanit-20a": {
+     "title": "Babylonian Talmud, Taanit 20a (Sefaria)",
+     "url": "https://www.sefaria.org/Taanit.20a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "right-shoe-first",
+   "cat": "law",
+   "title": "پێڵاوی ڕاست پێش چەپ",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن لە لەپێکردندا پێڵاوی ڕاست پێش دەکەوێت و لە داکەندندا پێڵاوی چەپ.",
+     "e": [
+      [
+       "h-bukhari-5855",
+       "فَلْيَبْدَأْ بِالْيَمِينِ وَإِذَا نَزَعَ فَلْيَبْدَأْ بِالشِّمَالِ"
+      ],
+      [
+       "s-babylonian-talmud-shabbat-61a",
+       "When one puts on his shoes, he puts on the right shoe first"
+      ],
+      [
+       "s-babylonian-talmud-shabbat-61a",
+       "removes the left"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە تەلموودا ئەمە جێی مشتومڕە: ڕابی یۆحانان بە پێچەوانەوە لە چەپەوە دەست پێ دەکات. لە فەرموودەکەدا فەرمانێکی ڕوونە بۆ هەمووان.",
+     "e": [
+      [
+       "s-babylonian-talmud-shabbat-61a",
+       "one must always put on his left shoe first"
+      ],
+      [
+       "h-bukhari-5855",
+       "لِتَكُنِ الْيُمْنَى أَوَّلَهُمَا تُنْعَلُ وَآخِرَهُمَا تُنْزَعُ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥٨٥٥",
+     "work": "Sahih al-Bukhari 5855",
+     "orig": "إِذَا انْتَعَلَ أَحَدُكُمْ فَلْيَبْدَأْ بِالْيَمِينِ وَإِذَا نَزَعَ فَلْيَبْدَأْ بِالشِّمَالِ، لِتَكُنِ الْيُمْنَى أَوَّلَهُمَا تُنْعَلُ وَآخِرَهُمَا تُنْزَعُ",
+     "ku": "کاتێک یەکێکتان پێڵاو لە پێ دەکات با لە ڕاستەوە دەست پێ بکات. کاتێک دای دەکەنێت با لە چەپەوە دەست پێ بکات. با هی ڕاست یەکەمیان بێت کە لە پێ دەکرێت و دوایەمیان بێت کە دادەکەنرێت.",
+     "url": "https://sunnah.com/bukhari:5855",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، شەبات ٦١a",
+     "work": "Babylonian Talmud, Shabbat 61a",
+     "orig": "כְּשֶׁהוּא נוֹעֵל — נוֹעֵל שֶׁל יָמִין וְאַחַר כָּךְ נוֹעֵל שֶׁל שְׂמֹאל … כְּשֶׁהוּא חוֹלֵץ — חוֹלֵץ שֶׁל שְׂמֹאל וְאַחַר כָּךְ חוֹלֵץ שֶׁל יָמִין",
+     "ku": "کاتێک پێڵاو لە پێ دەکات، سەرەتا هی ڕاست لە پێ دەکات، پاشان هی چەپ … کاتێک دای دەکەنێت، سەرەتا هی چەپ دادەکەنێت، پاشان هی ڕاست.",
+     "url": "https://www.sefaria.org/Shabbat.61a"
+    }
+   ],
+   "sources": {
+    "h-bukhari-5855": {
+     "title": "Sahih al-Bukhari 5855 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:5855"
+    },
+    "s-babylonian-talmud-shabbat-61a": {
+     "title": "Babylonian Talmud, Shabbat 61a (Sefaria)",
+     "url": "https://www.sefaria.org/Shabbat.61a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "two-places-in-paradise-and-in-the-fire",
+   "cat": "afterlife",
+   "title": "هەر کەس دوو شوێنی هەیە: یەکێک لە بەهەشت و یەکێک لە دۆزەخ",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن هەر مرۆڤێک دوو شوێنی هەیە: یەکێک لە بەهەشت و یەکێک لە دۆزەخ.",
+     "e": [
+      [
+       "h-ibnmajah-4341",
+       "لَهُ مَنْزِلاَنِ مَنْزِلٌ فِي الْجَنَّةِ وَمَنْزِلٌ فِي النَّارِ"
+      ],
+      [
+       "s-babylonian-talmud-chagigah-15a",
+       "Each and every person has two portions, one in the Garden of Eden and one in Gehenna"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی هەردوو دەقەکە، ئەوەی دەچێتە بەهەشت شوێنی ئەو کەسەش وەردەگرێت کە چووەتە دۆزەخ.",
+     "e": [
+      [
+       "h-ibnmajah-4341",
+       "وَرِثَ أَهْلُ الْجَنَّةِ مَنْزِلَهُ"
+      ],
+      [
+       "s-babylonian-talmud-chagigah-15a",
+       "he takes his portion and the portion of his wicked colleague in the Garden of Eden"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "تەلموود پێچەوانەکەشی دەڵێت: خراپەکار بەشی هاوڕێ چاکەکەی لە دۆزەخدا وەردەگرێت. فەرموودەکە تەنیا باسی میراتی بەهەشت دەکات و دەیبەستێتەوە بە ئایەتی «ئەوانە میراتگرەکانن».",
+     "e": [
+      [
+       "s-babylonian-talmud-chagigah-15a",
+       "he takes his portion and the portion of his colleague in Gehenna"
+      ],
+      [
+       "h-ibnmajah-4341",
+       "فَذَلِكَ قَوْلُهُ تَعَالَى {أُولَئِكَ هُمُ الْوَارِثُونَ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی ئیبن ماجە ٤٣٤١",
+     "work": "Sunan Ibn Majah 4341",
+     "orig": "مَا مِنْكُمْ مِنْ أَحَدٍ إِلاَّ لَهُ مَنْزِلاَنِ مَنْزِلٌ فِي الْجَنَّةِ وَمَنْزِلٌ فِي النَّارِ فَإِذَا مَاتَ فَدَخَلَ النَّارَ وَرِثَ أَهْلُ الْجَنَّةِ مَنْزِلَهُ",
+     "ku": "هیچ کەسێک لە ئێوە نییە دوو جێگەی نەبێت: جێگەیەک لە بەهەشت و جێگەیەک لە ئاگر. جا ئەگەر مرد و چووە ناو ئاگر، خەڵکی بەهەشت جێگەکەی بە میرات دەبەن.",
+     "url": "https://sunnah.com/ibnmajah:4341",
+     "grade": "سەحیح لای ئەلبانی، محەمەد فوئاد عەبدولباقی و شوعەیب ئەرنائووت؛ لاواز لای زوبەیر عەلی زەی"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، حەگیگا ١٥a",
+     "work": "Babylonian Talmud, Chagigah 15a",
+     "orig": "כׇּל אֶחָד וְאֶחָד יֵשׁ לוֹ שְׁנֵי חֲלָקִים, אֶחָד בְּגַן עֵדֶן וְאֶחָד בְּגֵיהִנָּם. זָכָה צַדִּיק — נָטַל חֶלְקוֹ וְחֵלֶק חֲבֵרוֹ בְּגַן עֵדֶן",
+     "ku": "هەر یەکێک دوو بەشی هەیە: یەکێک لە باخی عەدەن و یەکێک لە گێهیننۆم [دۆزەخ]. ئەگەر شایستە بوو و چاک بوو، بەشی خۆی و بەشی هاوڕێکەی لە باخی عەدەندا دەبات.",
+     "url": "https://www.sefaria.org/Chagigah.15a"
+    },
+    {
+     "book": "quran",
+     "ref": "المؤمنون ١٠",
+     "orig": "أُولَٰئِكَ هُمُ الْوَارِثُونَ",
+     "ku": "ئەوانە میراتگرەکانن.",
+     "url": "https://quran.com/23/10"
+    }
+   ],
+   "sources": {
+    "h-ibnmajah-4341": {
+     "title": "Sunan Ibn Majah 4341 (sunnah.com)",
+     "url": "https://sunnah.com/ibnmajah:4341"
+    },
+    "s-babylonian-talmud-chagigah-15a": {
+     "title": "Babylonian Talmud, Chagigah 15a (Sefaria)",
+     "url": "https://www.sefaria.org/Chagigah.15a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "plague-stay-where-you-are",
+   "cat": "law",
+   "title": "لە کاتی تاعووندا لە شوێنی خۆت بمێنەرەوە",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن کاتێک تاعوون لە شوێنێکدا هەیە، ئەوانەی لەوێن با بمێننەوە و نەڕۆنە دەرەوە.",
+     "e": [
+      [
+       "h-bukhari-5728",
+       "وَإِذَا وَقَعَ بِأَرْضٍ وَأَنْتُمْ بِهَا فَلاَ تَخْرُجُوا مِنْهَا"
+      ],
+      [
+       "s-babylonian-talmud-bava-kamma-60b",
+       "If there is plague in the city, gather your feet"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە لەبارەی ئەو خاکەیە کە تاعوونی تێدایە: نە بچنە ناوی و نە لێی بچنە دەرەوە. تەلموود لەبارەی مانەوەیە لە ماڵدا و بەڵگەی لە شەوی دەرچوون لە میسر هێناوەتەوە.",
+     "e": [
+      [
+       "h-bukhari-5728",
+       "إِذَا سَمِعْتُمْ بِالطَّاعُونِ بِأَرْضٍ فَلاَ تَدْخُلُوهَا"
+      ],
+      [
+       "s-babylonian-talmud-bava-kamma-60b",
+       "limit the time you spend out of the house"
+      ],
+      [
+       "s-exodus-12-22",
+       "None of you shall go outside the door of your house until morning"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥٧٢٨",
+     "work": "Sahih al-Bukhari 5728",
+     "orig": "إِذَا سَمِعْتُمْ بِالطَّاعُونِ بِأَرْضٍ فَلاَ تَدْخُلُوهَا، وَإِذَا وَقَعَ بِأَرْضٍ وَأَنْتُمْ بِهَا فَلاَ تَخْرُجُوا مِنْهَا",
+     "ku": "ئەگەر بیستتان تاعوون لە خاکێکدا هەیە، مەچنە ناوی. ئەگەر لە خاکێکدا بڵاو بووەوە و ئێوە لەوێ بوون، لێی مەچنە دەرەوە.",
+     "url": "https://sunnah.com/bukhari:5728",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، باڤا قەما ٦٠b",
+     "work": "Babylonian Talmud, Bava Kamma 60b",
+     "orig": "דֶּבֶר בָּעִיר – כַּנֵּס רַגְלֶיךָ, שֶׁנֶּאֱמַר: ״וְאַתֶּם לֹא תֵצְאוּ אִישׁ מִפֶּתַח בֵּיתוֹ עַד בֹּקֶר",
+     "ku": "ئەگەر تاعوون لە شارەکەدا بوو، پێیەکانت کۆ بکەرەوە [لە ماڵەوە بمێنەرەوە]، چونکە گوتراوە: «کەستان تا بەیانی لە دەرگای ماڵی خۆی نەچێتە دەرەوە».",
+     "url": "https://www.sefaria.org/Bava_Kamma.60b"
+    },
+    {
+     "book": "torah",
+     "ref": "دەرچوون ١٢:٢٢",
+     "work": "Exodus 12:22",
+     "orig": "וְאַתֶּ֗ם לֹ֥א תֵצְא֛וּ אִ֥ישׁ מִפֶּֽתַח־בֵּית֖וֹ עַד־בֹּֽקֶר",
+     "ku": "کەستان تا بەیانی لە دەرگای ماڵی خۆی نەچێتە دەرەوە.",
+     "url": "https://www.sefaria.org/Exodus.12.22"
+    }
+   ],
+   "sources": {
+    "h-bukhari-5728": {
+     "title": "Sahih al-Bukhari 5728 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:5728"
+    },
+    "s-babylonian-talmud-bava-kamma-60b": {
+     "title": "Babylonian Talmud, Bava Kamma 60b (Sefaria)",
+     "url": "https://www.sefaria.org/Bava_Kamma.60b"
+    },
+    "s-exodus-12-22": {
+     "title": "Exodus 12:22 (Sefaria)",
+     "url": "https://www.sefaria.org/Exodus.12.22"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "animals-see-the-unseen",
+   "cat": "angels",
+   "title": "ئاژەڵ شتێک دەبینێت کە مرۆڤ نایبینێت",
+   "common": [
+    {
+     "t": "ئاژەڵ هەست بە بوونەوەرێکی نادیار دەکات کە مرۆڤ نایبینێت، بۆیە دەنگ یان ڕەفتاری نیشانەیە.",
+     "e": [
+      [
+       "h-bukhari-3303",
+       "فَإِنَّهَا رَأَتْ مَلَكًا"
+      ],
+      [
+       "s-babylonian-talmud-bava-kamma-60b",
+       "it is a sign that they feel the Angel of Death has come to the city"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان جیاوازی لەنێوان نیشانەی باش و نیشانەی خراپدا دەکەن.",
+     "e": [
+      [
+       "h-bukhari-3303",
+       "فَإِنَّهُ رَأَى شَيْطَانًا"
+      ],
+      [
+       "s-babylonian-talmud-bava-kamma-60b",
+       "it is a sign that they feel that Elijah the prophet has come to the city"
+      ]
+     ]
+    },
+    {
+     "t": "لە تەوراتیشدا ماکەرەکەی بەلعام فریشتەکە دەبینێت، کاتێک خاوەنەکەی نایبینێت و لێی دەدات.",
+     "e": [
+      [
+       "s-numbers-22-23",
+       "caught sight of the angel"
+      ],
+      [
+       "s-numbers-22-23",
+       "Balaam beat the jenny to turn her back onto the road"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ئاژەڵەکان و ئەوەی دەیبینن جیاوازن: لە فەرموودەکەدا کەڵەشێر فریشتە دەبینێت و کەر شەیتان. لە تەلموودا سەگ هەست بە فریشتەی مردن یان بە ئیلیاس دەکات. فەرموودەکە دەڵێت لەو کاتەدا چ نزایەک بکرێت، لە تەلموودا ئەمە نییە.",
+     "e": [
+      [
+       "h-bukhari-3303",
+       "فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ"
+      ],
+      [
+       "s-babylonian-talmud-bava-kamma-60b",
+       "If the dogs in a certain place are crying for no reason"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٣٠٣",
+     "work": "Sahih al-Bukhari 3303",
+     "orig": "إِذَا سَمِعْتُمْ صِيَاحَ الدِّيَكَةِ فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ، فَإِنَّهَا رَأَتْ مَلَكًا، وَإِذَا سَمِعْتُمْ نَهِيقَ الْحِمَارِ فَتَعَوَّذُوا بِاللَّهِ مِنَ الشَّيْطَانِ، فَإِنَّهُ رَأَى شَيْطَانًا",
+     "ku": "کاتێک دەنگی کەڵەشێرتان بیست، داوای فەزڵی خوا بکەن، چونکە فریشتەیەکی بینیوە. کاتێک زەڕەی کەرتان بیست، پەنا بە خوا بگرن لە شەیتان، چونکە شەیتانێکی بینیوە.",
+     "url": "https://sunnah.com/bukhari:3303",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، باڤا قەما ٦٠b",
+     "work": "Babylonian Talmud, Bava Kamma 60b",
+     "orig": "כְּלָבִים בּוֹכִים – מַלְאַךְ הַמָּוֶת בָּא לָעִיר. כְּלָבִים מְשַׂחֲקִים – אֵלִיָּהוּ הַנָּבִיא בָּא לָעִיר",
+     "ku": "کە سەگەکان بگرین، فریشتەی مردن هاتووەتە شار. کە سەگەکان یاری بکەن، پێغەمبەر ئیلیاس هاتووەتە شار.",
+     "url": "https://www.sefaria.org/Bava_Kamma.60b"
+    },
+    {
+     "book": "torah",
+     "ref": "ژمارەکان ٢٢:٢٣",
+     "work": "Numbers 22:23",
+     "orig": "וַתֵּ֣רֶא הָאָתוֹן֩ אֶת־מַלְאַ֨ךְ יְהֹוָ֜ה נִצָּ֣ב בַּדֶּ֗רֶךְ וְחַרְבּ֤וֹ שְׁלוּפָה֙ בְּיָד֔וֹ",
+     "ku": "ماکەرەکە فریشتەی یەهوەی بینی کە لە ڕێگاکەدا وەستابوو و شمشێری ڕووت بە دەستییەوە بوو.",
+     "url": "https://www.sefaria.org/Numbers.22.23"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3303": {
+     "title": "Sahih al-Bukhari 3303 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3303"
+    },
+    "s-babylonian-talmud-bava-kamma-60b": {
+     "title": "Babylonian Talmud, Bava Kamma 60b (Sefaria)",
+     "url": "https://www.sefaria.org/Bava_Kamma.60b"
+    },
+    "s-numbers-22-23": {
+     "title": "Numbers 22:23 (Sefaria)",
+     "url": "https://www.sefaria.org/Numbers.22.23"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "reward-for-steps-to-prayer",
+   "cat": "worship",
+   "title": "پاداشتی هەنگاوەکان بەرەو شوێنی نوێژ",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن ڕێگای دوور بۆ شوێنی نوێژ زیان نییە، چونکە هەر هەنگاوێک پاداشتی خۆی هەیە.",
+     "e": [
+      [
+       "h-muslim-665",
+       "دِيَارَكُمْ تُكْتَبْ آثَارُكُمْ"
+      ],
+      [
+       "s-babylonian-talmud-sotah-22a",
+       "don’t I attain a reward for all the steps I take"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا دەکرا ڕێگاکە کورتتر بێت، بەڵام ڕێگا دوورەکە بە باشتر دادەنرێت.",
+     "e": [
+      [
+       "h-muslim-665",
+       "أَنَّكُمْ تُرِيدُونَ أَنْ تَنْتَقِلُوا قُرْبَ الْمَسْجِدِ"
+      ],
+      [
+       "s-babylonian-talmud-sotah-22a",
+       "is there not a synagogue in your neighborhood"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا پێغەمبەر ﷺ خۆی ئەمە بە هۆزێک دەڵێت کە دەیانەوێت ماڵیان بگوازنەوە. لە تەلموودا بێوەژنێک ئەمە بە ڕابی یۆحانان دەڵێت و ئەو لێیەوە فێر دەبێت.",
+     "e": [
+      [
+       "h-muslim-665",
+       "يَا بَنِي سَلِمَةَ دِيَارَكُمْ تُكْتَبْ آثَارُكُمْ"
+      ],
+      [
+       "s-babylonian-talmud-sotah-22a",
+       "the significance of receiving divine reward from a widow"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٦٦٥",
+     "work": "Sahih Muslim 665",
+     "orig": "إِنَّهُ بَلَغَنِي أَنَّكُمْ تُرِيدُونَ أَنْ تَنْتَقِلُوا قُرْبَ الْمَسْجِدِ … يَا بَنِي سَلِمَةَ دِيَارَكُمْ تُكْتَبْ آثَارُكُمْ دِيَارَكُمْ تُكْتَبْ آثَارُكُمْ",
+     "ku": "بیستوومە دەتانەوێت بگوازنەوە بۆ نزیکی مزگەوتەکە … ئەی نەوەی سەلیمە، لە ماڵەکانی خۆتاندا بمێننەوە، شوێنپێیەکانتان دەنووسرێن. لە ماڵەکانی خۆتاندا بمێننەوە، شوێنپێیەکانتان دەنووسرێن.",
+     "url": "https://sunnah.com/muslim:665",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، سۆتا ٢٢a",
+     "work": "Babylonian Talmud, Sotah 22a",
+     "orig": "בִּתִּי, לֹא בֵּית הַכְּנֶסֶת בְּשִׁיבָבוּתִיךְ? אֲמַרָה לֵיהּ: רַבִּי, וְלֹא שְׂכַר פְּסִיעוֹת יֵשׁ לִי",
+     "ku": "کچم، ئایا لە گەڕەکی خۆت کەنیشت نییە؟ ئەویش پێی گوت: ڕابی، ئایا پاداشتی هەنگاوەکانم نییە؟",
+     "url": "https://www.sefaria.org/Sotah.22a"
+    },
+    {
+     "book": "quran",
+     "ref": "يس ١٢",
+     "orig": "وَنَكْتُبُ مَا قَدَّمُوا وَآثَارَهُمْ",
+     "ku": "ئەوەی پێشیان خستووە و شوێنپێیەکانیشیان دەنووسین.",
+     "url": "https://quran.com/36/12"
+    }
+   ],
+   "sources": {
+    "h-muslim-665": {
+     "title": "Sahih Muslim 665 (sunnah.com)",
+     "url": "https://sunnah.com/muslim:665"
+    },
+    "s-babylonian-talmud-sotah-22a": {
+     "title": "Babylonian Talmud, Sotah 22a (Sefaria)",
+     "url": "https://www.sefaria.org/Sotah.22a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "money-given-to-a-woman-in-need",
+   "cat": "ethics",
+   "title": "پارە بە ژنێکی ناچار دەدات و لە گوناه دوور دەکەونەوە، بۆیە نزاکەی وەردەگیرێت",
+   "common": [
+    {
+     "t": "ژنێک لە تەنگانەدا بۆ پارە ناچار دەبێت. پیاوێک پارەکەی پێ دەدات و ناهێڵێت بەهۆیەوە تووشی گوناه ببێت.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "أَلَمَّتْ بِهَا سَنَةٌ مِنَ السِّنِينَ"
+      ],
+      [
+       "h-bukhari-2272",
+       "وَتَرَكْتُ الذَّهَبَ الَّذِي أَعْطَيْتُهَا"
+      ],
+      [
+       "s-jerusalem-talmud-taanit-1-4-6",
+       "this is yours; free your husband and do not sin"
+      ]
+     ]
+    },
+    {
+     "t": "هەر لەبەر ئەم یەک کارە، نزای ئەو پیاوە لای خوا قبووڵ دەبێت.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "فَانْفَرَجَتِ الصَّخْرَةُ"
+      ],
+      [
+       "s-jerusalem-talmud-taanit-1-4-6",
+       "you are worthy to pray and be heard"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا پیاوەکە خۆی داوای گوناهی لە ژنەکە کردبوو و لە دوا ساتدا لە ترسی خوا دەستی هەڵگرت. لە تەلموودا پیاوەکە هیچ داوایەکی نەکردبوو، کەلوپەلی ماڵی خۆی فرۆشت تا ژنەکە ناچار نەبێت.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "فَأَرَدْتُهَا عَنْ نَفْسِهَا"
+      ],
+      [
+       "s-jerusalem-talmud-taanit-1-4-6",
+       "I sold my bed, and my bed-spread, gave her its value"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا نزاکە بۆ لاچوونی بەردی سەر دەمی ئەشکەوتێکە. لە تەلموودا پیاوێکی ناسراو بە گوناهە و نزای باران دەکات.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "فَانْحَدَرَتْ صَخْرَةٌ مِنَ الْجَبَلِ فَسَدَّتْ عَلَيْهِمُ الْغَارَ"
+      ],
+      [
+       "s-jerusalem-talmud-taanit-1-4-6",
+       "Pantokaka shall pray and rain will come"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی ئۆرشەلیم لەنێوان کۆتاییی سەدەی چوارەم و نیوەی یەکەمی سەدەی پێنجەمی زایینیدا کۆ کراوەتەوە.",
+     "e": [
+      [
+       "w-wiki-jerusalem-talmud",
+       "It was compiled between the late fourth century to the first half of the fifth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٢٧٢",
+     "work": "Sahih al-Bukhari 2272",
+     "orig": "فَتَحَرَّجْتُ مِنَ الْوُقُوعِ عَلَيْهَا، فَانْصَرَفْتُ عَنْهَا وَهْىَ أَحَبُّ النَّاسِ إِلَىَّ وَتَرَكْتُ الذَّهَبَ الَّذِي أَعْطَيْتُهَا، اللَّهُمَّ إِنْ كُنْتُ فَعَلْتُ ذَلِكَ ابْتِغَاءَ وَجْهِكَ فَافْرُجْ عَنَّا مَا نَحْنُ فِيهِ. فَانْفَرَجَتِ الصَّخْرَةُ",
+     "ku": "ترسام تووشی گوناه بم لەگەڵیدا. وازم لێ هێنا، لەگەڵ ئەوەی لە هەموو کەس زیاترم خۆش دەویست، هەروەها ئەو زێڕەشم بۆ بەجێ هێشت کە پێم دابوو. خوایە، ئەگەر ئەمەم لەبەر ڕەزامەندیی تۆ کردووە، ئەم تەنگانەیەمان لەسەر لابە. ئیتر بەردەکە [کەمێک] لاچوو.",
+     "url": "https://sunnah.com/bukhari:2272",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی ئۆرشەلیم، تەعەنیت ١:٤:٦",
+     "work": "Jerusalem Talmud, Taanit 1:4:6",
+     "orig": "וְזָבְנִית עַרְסִי וּפְרוֹס עַרְסִי וְיָבִית לָהּ טִימִיתֵיהּ. וְאָמְרִית לָהּ. הָא לִיךְ. פְּנַיי בַּעֲלִיךְ וְלָא תֵיחַטִּיי. אֲמַר לֵיהּ. כְּדַיי אַתְּ מַצְלַיָיא וּמִתְעַנְיָיא",
+     "ku": "جێی نووستنەکەم و سەرجێیەکەم فرۆشت و پارەکەم پێی دا. پێم گوت: ئەمە بۆ تۆ، مێردەکەت ئازاد بکە و گوناه مەکە. پێی گوت: تۆ شایستەی ئەوەیت نزا بکەیت و وەڵامت بدرێتەوە.",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Taanit.1.4.6"
+    }
+   ],
+   "sources": {
+    "h-bukhari-2272": {
+     "title": "Sahih al-Bukhari 2272 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:2272"
+    },
+    "s-jerusalem-talmud-taanit-1-4-6": {
+     "title": "Jerusalem Talmud, Taanit 1:4:6 (Sefaria)",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Taanit.1.4.6"
+    },
+    "w-wiki-jerusalem-talmud": {
+     "title": "Jerusalem Talmud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jerusalem_Talmud"
+    }
+   }
+  },
+  {
+   "id": "waiting-beside-the-sleeping-parent",
+   "cat": "ethics",
+   "title": "ڕاوەستان بەدیار دایک یان باوکی خەوتووەوە تا خۆیان هەڵدەستن",
+   "common": [
+    {
+     "t": "کوڕێک خواردنەوە بۆ باوک یان دایکی دەهێنێت و دەبینێت خەوتوون. خەبەریان ناکاتەوە، هەر لەوێ ڕادەوەستێت تا خۆیان هەڵدەستن.",
+     "e": [
+      [
+       "h-bukhari-2215",
+       "فَكَرِهْتُ أَنْ أُوقِظَهُمَا"
+      ],
+      [
+       "s-babylonian-talmud-kiddushin-31b",
+       "Avimi bent over and stood over him until his father awoke"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا ئەم چاکەیە لای خوا پاداشتی هەیە: لە فەرموودەکەدا بەردەکە لادەچێت، لە تەلموودا کوڕەکە لە تێگەیشتنی زەبوورێکدا یارمەتی دەدرێت.",
+     "e": [
+      [
+       "h-bukhari-2215",
+       "فَافْرُجْ عَنَّا فُرْجَةً"
+      ],
+      [
+       "s-babylonian-talmud-kiddushin-31b",
+       "Avimi succeeded in homiletically interpreting the psalm"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا شیرە و دایک و باوکە و هەموو شەوێکە، منداڵەکانیش لە برسان دەگرین. لە تەلموودا ئاوە و تەنیا باوکە و ماوەیەکی کورتە.",
+     "e": [
+      [
+       "h-bukhari-2215",
+       "لِي أَبَوَانِ شَيْخَانِ كَبِيرَانِ"
+      ],
+      [
+       "h-bukhari-2215",
+       "وَالصِّبِيْةُ يَتَضَاغَوْنَ عِنْدَ رِجْلَىَّ"
+      ],
+      [
+       "s-babylonian-talmud-kiddushin-31b",
+       "Give me water to drink"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٢١٥",
+     "work": "Sahih al-Bukhari 2215",
+     "orig": "فَجِئْتُ فَإِذَا هُمَا نَائِمَانِ ـ قَالَ ـ فَكَرِهْتُ أَنْ أُوقِظَهُمَا، وَالصِّبِيْةُ يَتَضَاغَوْنَ عِنْدَ رِجْلَىَّ، فَلَمْ يَزَلْ ذَلِكَ دَأْبِي وَدَأْبَهُمَا، حَتَّى طَلَعَ الْفَجْرُ",
+     "ku": "کە هاتم بینیم خەوتوون. پێم ناخۆش بوو خەبەریان بکەمەوە، منداڵەکانیش لەبەر پێم لە برسان دەگریان. ئیتر من و ئەوان بەو شێوەیە ماینەوە تا بەرەبەیان.",
+     "url": "https://sunnah.com/bukhari:2215",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، قیدوشین ٣١b",
+     "work": "Babylonian Talmud, Kiddushin 31b",
+     "orig": "אֲמַר לֵיהּ: אַשְׁקְיַין מַיָּא. אַדְּאַיְיתִי לֵיהּ נַמְנֵם. גָּחֵין קָאֵי עֲלֵיהּ עַד דְּאִיתְּעַר",
+     "ku": "پێی گوت: ئاوم بدەرێ. تا ئاوەکەی بۆ هێنا، باوکی خەوی لێ کەوت. بەسەریدا چەمایەوە و وەستا تا خەبەری بووەوە.",
+     "url": "https://www.sefaria.org/Kiddushin.31b"
+    }
+   ],
+   "sources": {
+    "h-bukhari-2215": {
+     "title": "Sahih al-Bukhari 2215 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:2215"
+    },
+    "s-babylonian-talmud-kiddushin-31b": {
+     "title": "Babylonian Talmud, Kiddushin 31b (Sefaria)",
+     "url": "https://www.sefaria.org/Kiddushin.31b"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "anothers-property-grows-into-a-herd",
+   "cat": "ethics",
+   "title": "شتی کەسێکی تر دەپارێزرێت و زیاد دەکات تا دەبێتە مێگەل، پاشان هەمووی دەدرێتەوە",
+   "common": [
+    {
+     "t": "کەسێک شتێکی خۆی بەجێ دەهێڵێت و دەڕوات. پیاوێکی خواناس بۆی دەپارێزێت و زیادی دەکات تا دەبێتە ئاژەڵی زۆر، پاشان هەمووی دەداتەوە.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "فَثَمَّرْتُ أَجْرَهُ حَتَّى كَثُرَتْ مِنْهُ الأَمْوَالُ"
+      ],
+      [
+       "h-bukhari-2272",
+       "فَأَخَذَهُ كُلَّهُ فَاسْتَاقَهُ فَلَمْ يَتْرُكْ مِنْهُ شَيْئًا"
+      ],
+      [
+       "s-babylonian-talmud-taanit-25a",
+       "they sold them and bought goats with their proceeds"
+      ],
+      [
+       "s-babylonian-talmud-taanit-25a",
+       "He gave him the sign and took the goats"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا کرێی کرێکارێکە و لە تەلموودا چەند مریشکێکە کە ڕێبوارێک لەبەر دەرگا بەجێی هێشتوون. لە تەلموودا خاوەنەکە دەبێت نیشانە بدات تا بسەلمێنێت هی ئەون.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "اسْتَأْجَرْتُ أُجَرَاءَ فَأَعْطَيْتُهُمْ أَجْرَهُمْ"
+      ],
+      [
+       "s-babylonian-talmud-taanit-25a",
+       "left chickens there"
+      ],
+      [
+       "s-babylonian-talmud-taanit-25a",
+       "Do you have a sign by which to identify them"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا پیاوەکە ئەم کارەی دەکاتە هۆی نزا و دەرگای ئەشکەوتەکە دەکرێتەوە. لە تەلموودا ئەمە تەنیا ڕوونکردنەوەیە بۆ ئەوەی بزنەکانی ڕابی حەنینا لە کوێوە هاتوون.",
+     "e": [
+      [
+       "h-bukhari-2272",
+       "فَانْفَرَجَتِ الصَّخْرَةُ فَخَرَجُوا يَمْشُونَ"
+      ],
+      [
+       "s-babylonian-talmud-taanit-25a",
+       "from where did he have goats"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٢٧٢",
+     "work": "Sahih al-Bukhari 2272",
+     "orig": "غَيْرَ رَجُلٍ وَاحِدٍ تَرَكَ الَّذِي لَهُ وَذَهَبَ فَثَمَّرْتُ أَجْرَهُ حَتَّى كَثُرَتْ مِنْهُ الأَمْوَالُ … فَقُلْتُ لَهُ كُلُّ مَا تَرَى مِنْ أَجْرِكَ مِنَ الإِبِلِ وَالْبَقَرِ وَالْغَنَمِ وَالرَّقِيقِ",
+     "ku": "تەنیا یەک پیاو نەبێت، بەشەکەی خۆی بەجێ هێشت و ڕۆیشت. منیش کرێکەیم بۆ خستە کار تا سامانێکی زۆری لێ پەیدا بوو … پێم گوت: ئەوەی دەیبینیت لە وشتر و مانگا و مەڕ و کۆیلە، هەمووی کرێکەی تۆیە.",
+     "url": "https://sunnah.com/bukhari:2272",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، تەعەنیت ٢٥a",
+     "work": "Babylonian Talmud, Taanit 25a",
+     "orig": "וְהִרְבּוּ בֵּיצִים וְתַרְנְגוֹלִין וְהָיוּ מְצַעֲרִין אוֹתָם, וּמְכָרָן וְקָנָה בִּדְמֵיהֶן עִזִּים … נָתַן לוֹ סִימָן וְנָטַל אֶת הָעִיזִּין",
+     "ku": "هێلکە و مریشک زۆر بوون و بێزاریان کردن، بۆیە فرۆشتنی و بە پارەکەیان بزنی کڕی … نیشانەکەی پێی دا و بزنەکانی برد.",
+     "url": "https://www.sefaria.org/Taanit.25a"
+    }
+   ],
+   "sources": {
+    "h-bukhari-2272": {
+     "title": "Sahih al-Bukhari 2272 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:2272"
+    },
+    "s-babylonian-talmud-taanit-25a": {
+     "title": "Babylonian Talmud, Taanit 25a (Sefaria)",
+     "url": "https://www.sefaria.org/Taanit.25a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "god-honours-the-chaste-and-the-secret-giver",
+   "cat": "ethics",
+   "title": "ئەوانەی خوا بەتایبەتی ڕێزیان لێ دەگرێت: داوێنپاک و خێرکەری نهێنی",
+   "common": [
+    {
+     "t": "هەردووکیان لیستێکن لەو کەسانەی خوا بەتایبەتی ڕێزیان لێ دەگرێت. لە هەردووکیاندا کەسێک هەیە دەتوانێت زینا بکات و نایکات، هەروەها کەسێک هەیە بە نهێنی خێر دەکات.",
+     "e": [
+      [
+       "h-bukhari-660",
+       "فَقَالَ إِنِّي أَخَافُ اللَّهَ"
+      ],
+      [
+       "h-bukhari-660",
+       "أَخْفَى حَتَّى لاَ تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ"
+      ],
+      [
+       "s-babylonian-talmud-pesachim-113a",
+       "a bachelor who lives in a city and does not sin with women"
+      ],
+      [
+       "s-babylonian-talmud-pesachim-113a",
+       "a wealthy person who tithes his produce in private"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە حەوت کەس ناو دەبات و پاداشتەکەیان سێبەری خوایە لە ڕۆژی قیامەتدا. تەلموود سێ کەس ناو دەبات و پاداشتەکەیان ئەوەیە خوا هەموو ڕۆژێک ستایشیان دەکات.",
+     "e": [
+      [
+       "h-bukhari-660",
+       "سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ"
+      ],
+      [
+       "s-babylonian-talmud-pesachim-113a",
+       "proclaims about the goodness of three kinds of people every day"
+      ]
+     ]
+    },
+    {
+     "t": "هەژارێک کە شتی ونبوو دەگەڕێنێتەوە تەنیا لە تەلموودایە. فەرمانڕەوای دادپەروەر و دوو هاوڕێ لەبەر خوا تەنیا لە فەرموودەکەدان.",
+     "e": [
+      [
+       "s-babylonian-talmud-pesachim-113a",
+       "a poor person who returns a lost object to its owners despite his poverty"
+      ],
+      [
+       "h-bukhari-660",
+       "وَرَجُلاَنِ تَحَابَّا فِي اللَّهِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٦٦٠",
+     "work": "Sahih al-Bukhari 660",
+     "orig": "سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ … وَرَجُلٌ طَلَبَتْهُ امْرَأَةٌ ذَاتُ مَنْصِبٍ وَجَمَالٍ فَقَالَ إِنِّي أَخَافُ اللَّهَ. وَرَجُلٌ تَصَدَّقَ أَخْفَى حَتَّى لاَ تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ",
+     "ku": "حەوت کەس هەن خوا لە سێبەری خۆیدا دەیانحەوێنێتەوە … پیاوێک کە ژنێکی خاوەن پلە و جوان بۆ لای خۆی بانگی کردووە و ئەو گوتوویەتی: من لە خوا دەترسم. پیاوێک کە بە نهێنی خێری کردووە تا دەستی چەپی نەزانێت دەستی ڕاستی چی بەخشیوە.",
+     "url": "https://sunnah.com/bukhari:660",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، پێساحیم ١١٣a",
+     "work": "Babylonian Talmud, Pesachim 113a",
+     "orig": "שְׁלֹשָׁה מַכְרִיז עֲלֵיהֶן הַקָּדוֹשׁ בָּרוּךְ הוּא בְּכׇל יוֹם: עַל רַוּוֹק הַדָּר בִּכְרַךְ וְאֵינוֹ חוֹטֵא, וְעַל עָנִי הַמַּחֲזִיר אֲבֵידָה לִבְעָלֶיהָ, וְעַל עָשִׁיר הַמְעַשֵּׂר פֵּירוֹתָיו בְּצִינְעָה",
+     "ku": "سێ کەس هەن خوا هەموو ڕۆژێک ناویان بە باشی ڕادەگەیەنێت: پیاوێکی سەڵت کە لە شار دەژی و گوناه ناکات، هەژارێک کە شتی ونبوو بۆ خاوەنەکەی دەگەڕێنێتەوە، دەوڵەمەندێک کە دەیەکی بەرهەمی بە نهێنی دەدات.",
+     "url": "https://www.sefaria.org/Pesachim.113a"
+    }
+   ],
+   "sources": {
+    "h-bukhari-660": {
+     "title": "Sahih al-Bukhari 660 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:660"
+    },
+    "s-babylonian-talmud-pesachim-113a": {
+     "title": "Babylonian Talmud, Pesachim 113a (Sefaria)",
+     "url": "https://www.sefaria.org/Pesachim.113a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "both-are-the-word-of-god",
+   "cat": "wisdom",
+   "title": "دوو خوێندنەوەی جیاواز، هەردووکیان لە خواوەن",
+   "common": [
+    {
+     "t": "دوو لا لەسەر دەقێک یان حوکمێک ناکۆکن. وەڵامەکە ئەوەیە کە هەردووکیان ڕاستن و لە خواوە هاتوون.",
+     "e": [
+      [
+       "h-bukhari-4992",
+       "كَذَلِكَ أُنْزِلَتْ، إِنَّ هَذَا الْقُرْآنَ أُنْزِلَ عَلَى سَبْعَةِ أَحْرُفٍ"
+      ],
+      [
+       "s-babylonian-talmud-eruvin-13b",
+       "Both these and those are the words of the living God"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە لەبارەی خوێندنەوەی یەک سوورەتە و پێغەمبەر ﷺ خۆی بڕیار دەدات. تەلموود لەبارەی حوکمی شەرعییە و دەنگێکی ئاسمانی بڕیار دەدات.",
+     "e": [
+      [
+       "h-bukhari-4992",
+       "فَإِذَا هُوَ يَقْرَأُ عَلَى حُرُوفٍ كَثِيرَةٍ"
+      ],
+      [
+       "s-babylonian-talmud-eruvin-13b",
+       "For three years Beit Shammai and Beit Hillel disagreed"
+      ],
+      [
+       "h-bukhari-4992",
+       "كَذَلِكَ أُنْزِلَتْ"
+      ],
+      [
+       "s-babylonian-talmud-eruvin-13b",
+       "Ultimately, a Divine Voice emerged and proclaimed"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا هەر کەس بە کامیان بخوێنێتەوە دروستە. لە تەلموودا هەردووکیان وشەی خوان، بەڵام کار تەنیا بە یەکێکیان دەکرێت.",
+     "e": [
+      [
+       "h-bukhari-4992",
+       "فَاقْرَءُوا مَا تَيَسَّرَ مِنْهُ"
+      ],
+      [
+       "s-babylonian-talmud-eruvin-13b",
+       "the halakha is in accordance with the opinion of Beit Hillel"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٤٩٩٢",
+     "work": "Sahih al-Bukhari 4992",
+     "orig": "كَذَلِكَ أُنْزِلَتْ، إِنَّ هَذَا الْقُرْآنَ أُنْزِلَ عَلَى سَبْعَةِ أَحْرُفٍ فَاقْرَءُوا مَا تَيَسَّرَ مِنْهُ",
+     "ku": "بەم شێوەیە دابەزیوە. ئەم قورئانە لەسەر حەوت «حەرف» [شێوەی خوێندنەوە] دابەزێنراوە، جا کامیانتان بۆ ئاسانە بەوە بیخوێننەوە.",
+     "url": "https://sunnah.com/bukhari:4992",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، عێروڤین ١٣b",
+     "work": "Babylonian Talmud, Eruvin 13b",
+     "orig": "יָצְאָה בַּת קוֹל וְאָמְרָה: אֵלּוּ וָאֵלּוּ דִּבְרֵי אֱלֹהִים חַיִּים הֵן, וַהֲלָכָה כְּבֵית הִלֵּל",
+     "ku": "دەنگێک لە ئاسمانەوە هات و گوتی: ئەمە و ئەوەش، هەردووکیان وشەی خوای زیندوون، بەڵام حوکم بەپێی قوتابخانەی هیللێلە.",
+     "url": "https://www.sefaria.org/Eruvin.13b"
+    }
+   ],
+   "sources": {
+    "h-bukhari-4992": {
+     "title": "Sahih al-Bukhari 4992 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:4992"
+    },
+    "s-babylonian-talmud-eruvin-13b": {
+     "title": "Babylonian Talmud, Eruvin 13b (Sefaria)",
+     "url": "https://www.sefaria.org/Eruvin.13b"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "adam-says-it-was-decreed-before-me",
+   "cat": "adam-noah",
+   "title": "ئادەم دەڵێت: ئەمە پێش دروستبوونم لەسەرم نووسرابوو",
+   "common": [
+    {
+     "t": "ئادەم بەرگری لە خۆی دەکات و دەڵێت مردن یان دەرچوونی لە بەهەشت پێش دروستبوونی خۆی بڕیاری لەسەر درابوو.",
+     "e": [
+      [
+       "h-bukhari-6614",
+       "قَدَّرَ اللَّهُ عَلَىَّ قَبْلَ أَنْ يَخْلُقَنِي بِأَرْبَعِينَ سَنَةً"
+      ],
+      [
+       "s-midrash-tanhuma-vayeshev-4",
+       "two thousand years before You created the world, You had the Torah as an artisan"
+      ]
+     ]
+    },
+    {
+     "t": "لە هەردووکیاندا تەورات لە بەڵگەکەدایە: ئادەم لە فەرموودەکەدا بە مووسا دەڵێت خوا بە دەستی خۆی بۆی نووسیویت، لە میدراشدا دەڵێت مردن پێشتر لە تەوراتدا نووسرابوو.",
+     "e": [
+      [
+       "h-bukhari-6614",
+       "وَخَطَّ لَكَ بِيَدِهِ"
+      ],
+      [
+       "s-midrash-tanhuma-vayeshev-4",
+       "וּכְתִיב בָּהּ, זֹאת הַתּוֹרָה אָדָם כִּי יָמוּת בְּאֹהֶל"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا ئادەم لەگەڵ مووسادا مشتومڕ دەکات و تێیدا سەردەکەوێت. لە میدراشەکەدا ڕاستەوخۆ لەگەڵ خوا قسە دەکات و گلەیی دەکات.",
+     "e": [
+      [
+       "h-bukhari-6614",
+       "احْتَجَّ آدَمُ وَمُوسَى"
+      ],
+      [
+       "h-bukhari-6614",
+       "فَحَجَّ آدَمُ مُوسَى"
+      ],
+      [
+       "s-midrash-tanhuma-vayeshev-4",
+       "that is what Adam told the Holy One, blessed be He"
+      ]
+     ]
+    },
+    {
+     "t": "ماوەکەش جیاوازە: لە فەرموودەکەدا چل ساڵ پێش دروستبوونی ئادەمە، لە میدراشەکەدا دوو هەزار ساڵ پێش دروستبوونی جیهان.",
+     "e": [
+      [
+       "h-bukhari-6614",
+       "بِأَرْبَعِينَ سَنَةً"
+      ],
+      [
+       "s-midrash-tanhuma-vayeshev-4",
+       "two thousand years before You created the world"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئەو چاپەی تانحوما کە ئەم دەقەی تێدایە، دوای هاتنی ئیسلام شێوەی ئێستای وەرگرتووە. بەڵام هەندێک توێژەر دەڵێن بەشێکی زۆری بابەتەکانی هی پێش ئیسلامە و کاریگەریی ئیسلامی تێدا نییە.",
+     "e": [
+      [
+       "w-wiki-midrash-tanhuma",
+       "the formation of the printed edition is dated to after the Islamic conquests"
+      ],
+      [
+       "w-wiki-midrash-tanhuma",
+       "a significant portion of the Tanhuma material can be dated as pre-Islamic"
+      ],
+      [
+       "w-wiki-midrash-tanhuma",
+       "Islamic influences are entirely absent from the text"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٦٦١٤",
+     "work": "Sahih al-Bukhari 6614",
+     "orig": "أَتَلُومُنِي عَلَى أَمْرٍ قَدَّرَ اللَّهُ عَلَىَّ قَبْلَ أَنْ يَخْلُقَنِي بِأَرْبَعِينَ سَنَةً. فَحَجَّ آدَمُ مُوسَى",
+     "ku": "لۆمەم دەکەیت لەسەر شتێک کە خوا چل ساڵ پێش ئەوەی دروستم بکات بڕیاری لەسەر دابووم؟ ئیتر ئادەم بە بەڵگە بەسەر مووسادا زاڵ بوو.",
+     "url": "https://sunnah.com/bukhari:6614",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "midrash",
+     "ref": "تانحوما، ڤایێشێڤ ٤",
+     "work": "Midrash Tanhuma, Vayeshev 4",
+     "orig": "אִלּוּלֵי שֶׁהִתְקַנְתָּ מָוֶת לַבְּרִיּוֹת, הָיִיתָ כּוֹתֵב בָּהּ כָּךְ. אֶלָּא בָּאתָ לִתְלוֹת בִּי אֶת הָעֲלִילָה",
+     "ku": "ئەگەر مردنت بۆ بوونەوەرەکان ئامادە نەکردبایە، ئایا لەوێدا [لە تەوراتدا] وات دەنووسی؟ بەڵام هاتوویت تاوانەکە بخەیتە ملی من.",
+     "url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev.4.2"
+    }
+   ],
+   "sources": {
+    "h-bukhari-6614": {
+     "title": "Sahih al-Bukhari 6614 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:6614"
+    },
+    "s-midrash-tanhuma-vayeshev-4": {
+     "title": "Midrash Tanhuma, Vayeshev 4 (Sefaria)",
+     "url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev.4.2"
+    },
+    "w-wiki-midrash-tanhuma": {
+     "title": "Midrash Tanhuma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Midrash_Tanhuma"
+    }
+   }
+  },
+  {
+   "id": "bodies-of-the-prophets-do-not-decay",
+   "cat": "afterlife",
+   "title": "لاشەی پێغەمبەران لە گۆڕدا ناڕزێت",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن لاشەی هەندێک لە خۆشەویستانی خوا لە گۆڕدا ناڕزێت و خاک یان کرم نایانخوات.",
+     "e": [
+      [
+       "h-abudawud-1047",
+       "حَرَّمَ عَلَى الأَرْضِ أَجْسَادَ الأَنْبِيَاءِ"
+      ],
+      [
+       "s-babylonian-talmud-bava-batra-17a",
+       "seven people over whom the worm and the maggot had no sway"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبراهیم، ئیسحاق، یەعقووب، مووسا و هاروون کە تەلموود ناویان دەبات، لە ئیسلامیشدا پێغەمبەرن.",
+     "e": [
+      [
+       "s-babylonian-talmud-bava-batra-17a",
+       "Abraham, Isaac, and Jacob, Moses, Aaron and Miriam, and Benjamin, son of Jacob"
+      ],
+      [
+       "q-4-163",
+       "وَأَوْحَيْنَا إِلَىٰ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ وَيَعْقُوبَ"
+      ],
+      [
+       "q-4-163",
+       "وَيُونُسَ وَهَارُونَ وَسُلَيْمَانَ"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە لەبارەی هەموو پێغەمبەرانەوەیە. تەلموود حەوت کەسی دیاریکراو ناو دەبات کە مەریەمی خوشکی مووسا و بنیامینیشیان تێدایە.",
+     "e": [
+      [
+       "h-abudawud-1047",
+       "أَجْسَادَ الأَنْبِيَاءِ"
+      ],
+      [
+       "s-babylonian-talmud-bava-batra-17a",
+       "Benjamin, son of Jacob, as it is written"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی ئەبو داوود ١٠٤٧",
+     "work": "Sunan Abi Dawud 1047",
+     "orig": "إِنَّ اللَّهَ عَزَّ وَجَلَّ حَرَّمَ عَلَى الأَرْضِ أَجْسَادَ الأَنْبِيَاءِ",
+     "ku": "خوای گەورە و باڵادەست لاشەی پێغەمبەرانی لە زەوی حەرام کردووە [واتە خاک نایانخوات].",
+     "url": "https://sunnah.com/abudawud:1047",
+     "grade": "سەحیح لای ئەلبانی، محەمەد موحیەددین عەبدولحەمید و شوعەیب ئەرنائووت؛ لاواز لای زوبەیر عەلی زەی"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، باڤا بەترا ١٧a",
+     "work": "Babylonian Talmud, Bava Batra 17a",
+     "orig": "שִׁבְעָה לֹא שָׁלַט בָּהֶן רִמָּה וְתוֹלֵעָה, וְאֵלּוּ הֵן: אַבְרָהָם, יִצְחָק וְיַעֲקֹב, מֹשֶׁה, אַהֲרֹן וּמִרְיָם, וּבִנְיָמִין בֶּן יַעֲקֹב",
+     "ku": "حەوت کەس هەن کرم دەستی بەسەریاندا نەڕۆیشتووە: ئیبراهیم، ئیسحاق و یەعقووب، مووسا، هاروون و مەریەم، هەروەها بنیامینی کوڕی یەعقووب.",
+     "url": "https://www.sefaria.org/Bava_Batra.17a"
+    }
+   ],
+   "sources": {
+    "h-abudawud-1047": {
+     "title": "Sunan Abi Dawud 1047 (sunnah.com)",
+     "url": "https://sunnah.com/abudawud:1047"
+    },
+    "s-babylonian-talmud-bava-batra-17a": {
+     "title": "Babylonian Talmud, Bava Batra 17a (Sefaria)",
+     "url": "https://www.sefaria.org/Bava_Batra.17a"
+    },
+    "q-4-163": {
+     "title": "قورئان، النساء ١٦٣",
+     "url": "https://quran.com/4/163"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "dew-that-raises-the-dead",
+   "cat": "afterlife",
+   "title": "بارانێک یان شەونمێک کە مردووان زیندوو دەکاتەوە",
+   "common": [
+    {
+     "t": "بەپێی فەرموودەکە و تەلموود، خوا شەونمێک یان بارانێکی وەک شەونم دەنێرێت و مردووان پێی زیندوو دەبنەوە. ئیشایاش هەستانەوەی مردووان بە شەونمی خواوە دەبەستێتەوە.",
+     "e": [
+      [
+       "h-muslim-2940",
+       "مَطَرًا كَأَنَّهُ الطَّلُّ أَوِ الظِّلُّ"
+      ],
+      [
+       "h-muslim-2940",
+       "فَتَنْبُتُ مِنْهُ أَجْسَادُ النَّاسِ"
+      ],
+      [
+       "s-babylonian-talmud-chagigah-12b",
+       "the dew that the Holy One, Blessed be He, will use to revive the dead"
+      ],
+      [
+       "s-isaiah-26-19",
+       "For Your dew is like the dew on fresh growth"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "گێڕەرەوەی فەرموودەکە دڵنیا نییە وشەکە «شەونم» بوو یان «سێبەر». لە تەلموودا بە ئاشکرا شەونمە و لە حەوتەم ئاسماندا هەڵگیراوە.",
+     "e": [
+      [
+       "h-muslim-2940",
+       "مَطَرًا كَأَنَّهُ الطَّلُّ أَوِ الظِّلُّ - نُعْمَانُ الشَّاكُّ"
+      ],
+      [
+       "s-babylonian-talmud-chagigah-12b",
+       "Aravot , skies, is the firmament that contains righteousness"
+      ],
+      [
+       "s-babylonian-talmud-chagigah-12b",
+       "There are seven firmaments, and they are as follows"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا دوای بارانەکە فوو دەکرێتە کەڕەنادا و خەڵک هەڵدەستن. تەلموود لەم شوێنەدا باسی کەڕەنا ناکات.",
+     "e": [
+      [
+       "h-muslim-2940",
+       "ثُمَّ يُنْفَخُ فِيهِ أُخْرَى فَإِذَا هُمْ قِيَامٌ يَنْظُرُونَ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٢٩٤٠",
+     "work": "Sahih Muslim 2940",
+     "orig": "ثُمَّ يُرْسِلُ اللَّهُ - أَوْ قَالَ يُنْزِلُ اللَّهُ - مَطَرًا كَأَنَّهُ الطَّلُّ أَوِ الظِّلُّ - نُعْمَانُ الشَّاكُّ - فَتَنْبُتُ مِنْهُ أَجْسَادُ النَّاسِ",
+     "ku": "پاشان خوا بارانێک دەنێرێت، یان گوتی: دای دەبەزێنێت، وەک شەونم وایە یان وەک سێبەر [نوعمانی گێڕەرەوە گومانی هەیە کامیان بوو]، ئیتر لاشەی خەڵکی پێ دەڕوێتەوە.",
+     "url": "https://sunnah.com/muslim:2940",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، حەگیگا ١٢b",
+     "work": "Babylonian Talmud, Chagigah 12b",
+     "orig": "וְטַל שֶׁעָתִיד הַקָּדוֹשׁ בָּרוּךְ הוּא לְהַחֲיוֹת בּוֹ מֵתִים",
+     "ku": "هەروەها ئەو شەونمەی خوا لە داهاتوودا مردووانی پێ زیندوو دەکاتەوە.",
+     "url": "https://www.sefaria.org/Chagigah.12b"
+    },
+    {
+     "book": "tanakh",
+     "ref": "ئیشایا ٢٦:١٩",
+     "work": "Isaiah 26:19",
+     "orig": "יִֽחְי֣וּ מֵתֶ֔יךָ נְבֵלָתִ֖י יְקוּמ֑וּן הָקִ֨יצוּ וְרַנְּנ֜וּ שֹׁכְנֵ֣י עָפָ֗ר כִּ֣י טַ֤ל אוֹרֹת֙ טַלֶּ֔ךָ",
+     "ku": "مردووەکانت دەژینەوە، لاشەکان هەڵدەستنەوە. ئەی دانیشتووانی خاک، هەستن و هاواری خۆشی بکەن، چونکە شەونمی تۆ شەونمی ڕووناکییە.",
+     "url": "https://www.sefaria.org/Isaiah.26.19"
+    }
+   ],
+   "sources": {
+    "h-muslim-2940": {
+     "title": "Sahih Muslim 2940 (sunnah.com)",
+     "url": "https://sunnah.com/muslim:2940"
+    },
+    "s-babylonian-talmud-chagigah-12b": {
+     "title": "Babylonian Talmud, Chagigah 12b (Sefaria)",
+     "url": "https://www.sefaria.org/Chagigah.12b"
+    },
+    "s-isaiah-26-19": {
+     "title": "Isaiah 26:19 (Sefaria)",
+     "url": "https://www.sefaria.org/Isaiah.26.19"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "wicked-rewarded-only-in-this-world",
+   "cat": "afterlife",
+   "title": "چاکەی بێباوەڕ لەم دنیایەدا پاداشت دەدرێتەوە",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن خوا هیچ چاکەیەک بێ پاداشت ناهێڵێتەوە. پاداشتی چاکەی خراپەکار یان بێباوەڕ هەر لەم دنیایەدا دەدرێتەوە تا بۆ دواڕۆژ هیچی نەمێنێت.",
+     "e": [
+      [
+       "h-muslim-2808",
+       "حَتَّى إِذَا أَفْضَى إِلَى الآخِرَةِ لَمْ تَكُنْ لَهُ حَسَنَةٌ يُجْزَى بِهَا"
+      ],
+      [
+       "s-babylonian-talmud-taanit-11a",
+       "reward is paid to the wicked in this world for even a minor mitzva that they fulfill"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "تەلموود دەڵێت چاکانیش سزای گوناهە بچووکەکانیان لەم دنیایەدا دەدرێت تا لە جیهانی داهاتوودا پاک بن. فەرموودەکە دەڵێت باوەڕدار لە هەردوو جیهاندا پاداشت دەدرێتەوە.",
+     "e": [
+      [
+       "s-babylonian-talmud-taanit-11a",
+       "punishment is exacted from the righteous in this world for a light transgression"
+      ],
+      [
+       "h-muslim-2808",
+       "يُعْطَى بِهَا فِي الدُّنْيَا وَيُجْزَى بِهَا فِي الآخِرَةِ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٢٨٠٨",
+     "work": "Sahih Muslim 2808",
+     "orig": "إِنَّ اللَّهَ لاَ يَظْلِمُ مُؤْمِنًا حَسَنَةً يُعْطَى بِهَا فِي الدُّنْيَا وَيُجْزَى بِهَا فِي الآخِرَةِ وَأَمَّا الْكَافِرُ فَيُطْعَمُ بِحَسَنَاتِ مَا عَمِلَ بِهَا لِلَّهِ فِي الدُّنْيَا",
+     "ku": "خوا ستەم لە هیچ چاکەیەکی باوەڕدار ناکات: لە دنیادا پێی دەدرێت و لە دواڕۆژیشدا پاداشتی دەدرێتەوە. بەڵام بێباوەڕ، لە بەرانبەر ئەو چاکانەی بۆ خوا کردوونی، لە دنیادا ڕۆزیی پێ دەدرێت.",
+     "url": "https://sunnah.com/muslim:2808",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، تەعەنیت ١١a",
+     "work": "Babylonian Talmud, Taanit 11a",
+     "orig": "כְּשֵׁם שֶׁמְּשַׁלְּמִין שָׂכָר לַצַּדִּיקִים לָעוֹלָם הַבָּא אֲפִילּוּ עַל מִצְוָה קַלָּה שֶׁעוֹשִׂין, כָּךְ מְשַׁלְּמִין שָׂכָר לָרְשָׁעִים בָּעוֹלָם הַזֶּה אֲפִילּוּ עַל מִצְוָה קַלָּה שֶׁעוֹשִׂין",
+     "ku": "هەر وەک چۆن پاداشتی چاکان لە جیهانی داهاتوودا دەدرێتەوە، تەنانەت بۆ فەرمانێکی بچووکیش کە جێبەجێی دەکەن، بە هەمان شێوە پاداشتی خراپەکاران لەم جیهانەدا دەدرێتەوە، تەنانەت بۆ فەرمانێکی بچووکیش کە جێبەجێی دەکەن.",
+     "url": "https://www.sefaria.org/Taanit.11a"
+    },
+    {
+     "book": "quran",
+     "ref": "هود ١٥",
+     "orig": "نُوَفِّ إِلَيْهِمْ أَعْمَالَهُمْ فِيهَا وَهُمْ فِيهَا لَا يُبْخَسُونَ",
+     "ku": "[ئەوانەی ژیانی دنیا و جوانییەکەیان دەوێت] کردەوەکانیان لە دنیادا بە تەواوی پێ دەدەینەوە و هیچیان لێ کەم ناکرێتەوە.",
+     "url": "https://quran.com/11/15"
+    }
+   ],
+   "sources": {
+    "h-muslim-2808": {
+     "title": "Sahih Muslim 2808 (sunnah.com)",
+     "url": "https://sunnah.com/muslim:2808"
+    },
+    "s-babylonian-talmud-taanit-11a": {
+     "title": "Babylonian Talmud, Taanit 11a (Sefaria)",
+     "url": "https://www.sefaria.org/Taanit.11a"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "satan-bound-on-holy-days",
+   "cat": "angels",
+   "title": "شەیتان لە ڕۆژە پیرۆزەکاندا دەبەسترێتەوە",
+   "common": [
+    {
+     "t": "لە کاتێکی پیرۆزدا دەستی شەیتان لە خەڵک کورت دەکرێتەوە: لە ڕەمەزاندا زنجیر دەکرێت، لە ڕۆژی کەفارەتدا مۆڵەتی تۆمەتبارکردنی نامێنێت.",
+     "e": [
+      [
+       "h-bukhari-1899",
+       "وَسُلْسِلَتِ الشَّيَاطِينُ"
+      ],
+      [
+       "s-babylonian-talmud-yoma-20a",
+       "Satan, on Yom Kippur, has no license to prosecute"
+      ]
+     ]
+    },
+    {
+     "t": "وێنەی بەستنەوە لە کتێبی یۆبیلەکانیشدا هەیە: لە ڕۆژانی دەرچوون لە میسردا سەرۆکی دیوەکان بەسترایەوە تا تۆمەت نەداتە پاڵ گەلەکە.",
+     "e": [
+      [
+       "jub48",
+       "was bound and imprisoned behind the children of Israel"
+      ],
+      [
+       "jub48",
+       "on the fourteenth we bound him"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا ئەمە هەموو مانگی ڕەمەزان دەگرێتەوە و شەیتانەکان زنجیر دەکرێن. لە تەلموودا یەک ڕۆژە لە ساڵدا و شەیتان وەک داواکارێکە لە دادگای خوادا.",
+     "e": [
+      [
+       "h-bukhari-1899",
+       "إِذَا دَخَلَ شَهْرُ رَمَضَانَ"
+      ],
+      [
+       "s-babylonian-talmud-yoma-20a",
+       "Three hundred and sixty-four days of the solar year"
+      ]
+     ]
+    },
+    {
+     "t": "لە یۆبیلەکاندا ئەمە یەک جار لە مێژوودا ڕووی داوە، نەک هەموو ساڵێک.",
+     "e": [
+      [
+       "jub48",
+       "on the nineteenth we let them loose"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی توێژەران یۆبیلەکان نزیکەی ساڵانی ١٦٠ تا ١٥٠ی پێش زایین نووسراوە.",
+     "e": [
+      [
+       "w-wiki-book-of-jubilees",
+       "the work can be dated to 160–150 BCE"
+      ]
+     ]
+    },
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ١٨٩٩",
+     "work": "Sahih al-Bukhari 1899",
+     "orig": "إِذَا دَخَلَ شَهْرُ رَمَضَانَ فُتِّحَتْ أَبْوَابُ السَّمَاءِ، وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ، وَسُلْسِلَتِ الشَّيَاطِينُ",
+     "ku": "کاتێک مانگی ڕەمەزان دێت، دەرگاکانی ئاسمان دەکرێنەوە، دەرگاکانی دۆزەخ دادەخرێن و شەیتانەکان زنجیر دەکرێن.",
+     "url": "https://sunnah.com/bukhari:1899",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، یۆما ٢٠a",
+     "work": "Babylonian Talmud, Yoma 20a",
+     "orig": "שָׂטָן בְּיוֹמָא דְכִיפּוּרֵי — לֵית לֵיהּ רְשׁוּתָא לְאַסְטוֹנֵי",
+     "ku": "شەیتان لە ڕۆژی کەفارەتدا [یۆم کیپوور] مۆڵەتی تۆمەتبارکردنی نییە.",
+     "url": "https://www.sefaria.org/Yoma.20a"
+    },
+    {
+     "book": "second-temple",
+     "ref": "کتێبی یۆبیلەکان ٤٨:١٥",
+     "work": "Jubilees 48:15",
+     "orig": "the prince Mastêmâ was bound and imprisoned behind the children of Israel",
+     "ku": "میر ماستێما [سەرۆکی دیوەکان] بەسترایەوە و لە پشت نەوەی ئیسرائیلەوە زیندانی کرا.",
+     "url": "http://www.pseudepigrapha.com/jubilees/48.htm"
+    }
+   ],
+   "sources": {
+    "h-bukhari-1899": {
+     "title": "Sahih al-Bukhari 1899 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:1899"
+    },
+    "s-babylonian-talmud-yoma-20a": {
+     "title": "Babylonian Talmud, Yoma 20a (Sefaria)",
+     "url": "https://www.sefaria.org/Yoma.20a"
+    },
+    "jub48": {
+     "title": "Jubilees 48 (R. H. Charles)",
+     "url": "http://www.pseudepigrapha.com/jubilees/48.htm"
+    },
+    "w-wiki-book-of-jubilees": {
+     "title": "Book of Jubilees — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "even-a-thorn-prick-is-atonement",
+   "cat": "ethics",
+   "title": "بچووکترین ناڕەحەتیش لای خوا حیساب دەکرێت",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن تەنانەت شتێکی زۆر بچووکیش بە ناڕەحەتی دادەنرێت: لە فەرموودەکەدا دڕکێک، لە تەلموودا ئەوەی کەسێک سێ دراوی لە گیرفانی بوێت و تەنیا دووان بێتە دەستی.",
+     "e": [
+      [
+       "h-bukhari-5641",
+       "حَتَّى الشَّوْكَةِ يُشَاكُهَا"
+      ],
+      [
+       "s-babylonian-talmud-arakhin-16b",
+       "What is the least amount pain that is included in the definition of suffering"
+      ],
+      [
+       "s-babylonian-talmud-arakhin-16b",
+       "to take out three coins, but two coins came up in his hand"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە بە ئاشکرا دەڵێت ناڕەحەتی گوناه دەسڕێتەوە. لەم بەشەی تەلموودا باسەکە ئەوەیە کەی ناڕەحەتی دەژمێردرێت، نەک سڕینەوەی گوناه.",
+     "e": [
+      [
+       "h-bukhari-5641",
+       "إِلاَّ كَفَّرَ اللَّهُ بِهَا مِنْ خَطَايَاهُ"
+      ],
+      [
+       "s-babylonian-talmud-arakhin-16b",
+       "it is considered a form of suffering"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٥٦٤١",
+     "work": "Sahih al-Bukhari 5641",
+     "orig": "مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلاَ وَصَبٍ وَلاَ هَمٍّ وَلاَ حُزْنٍ وَلاَ أَذًى وَلاَ غَمٍّ حَتَّى الشَّوْكَةِ يُشَاكُهَا، إِلاَّ كَفَّرَ اللَّهُ بِهَا مِنْ خَطَايَاهُ",
+     "ku": "هەر ماندوویی، نەخۆشی، پەژارە، خەم، ئازار یان دڵتەنگییەک تووشی موسڵمان ببێت، تەنانەت دڕکێکیش کە پێیدا بچێت، خوا بەهۆیەوە لە گوناهەکانی دەسڕێتەوە.",
+     "url": "https://sunnah.com/bukhari:5641",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، عەراخین ١٦b",
+     "work": "Babylonian Talmud, Arakhin 16b",
+     "orig": "אֲפִילּוּ הוֹשִׁיט יָדוֹ לַכִּיס לִיטּוֹל שָׁלֹשׁ וְעָלוּ בְּיָדוֹ שְׁתַּיִם",
+     "ku": "تەنانەت ئەگەر دەستی بخاتە گیرفانی سێ دراو دەربهێنێت و دووانی بێتە دەست، [ئەوەش ناڕەحەتییە].",
+     "url": "https://www.sefaria.org/Arakhin.16b"
+    }
+   ],
+   "sources": {
+    "h-bukhari-5641": {
+     "title": "Sahih al-Bukhari 5641 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:5641"
+    },
+    "s-babylonian-talmud-arakhin-16b": {
+     "title": "Babylonian Talmud, Arakhin 16b (Sefaria)",
+     "url": "https://www.sefaria.org/Arakhin.16b"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "silent-before-wrongdoing",
+   "cat": "ethics",
+   "title": "ئەوەی دەتوانێت ڕێگا لە خراپە بگرێت و بێدەنگ دەبێت، بەرپرسیارە",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن ئەوەی دەتوانێت خراپە بگۆڕێت و بێدەنگ دەبێت، سزاکە ئەویش دەگرێتەوە.",
+     "e": [
+      [
+       "h-abudawud-4338",
+       "ثُمَّ يَقْدِرُونَ عَلَى أَنْ يُغَيِّرُوا ثُمَّ لاَ يُغَيِّرُوا"
+      ],
+      [
+       "s-babylonian-talmud-shabbat-54b",
+       "Anyone who had the capability to effectively protest the sinful conduct of the members of his household and did not protest"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە باسی سزایەکی گشتی دەکات کە هەموو گەلەکە دەگرێتەوە. تەلموود بەرپرسیاریی کەسەکە بەپێی توانای دیاری دەکات: ماڵ، شار، پاشان هەموو جیهان.",
+     "e": [
+      [
+       "h-abudawud-4338",
+       "أَنْ يَعُمَّهُمُ اللَّهُ مِنْهُ بِعِقَابٍ"
+      ],
+      [
+       "s-babylonian-talmud-shabbat-54b",
+       "he is apprehended for the sins of the people of his town"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەلموودی بابل پێش ئیسلام، تا سەدەی شەشەمی زایینی، تەواو بووە. بەڵام کۆنترین پارچەی دەستنووسەکانی کە ماوەتەوە هی سەدەی نۆیەمە.",
+     "e": [
+      [
+       "bliis",
+       "While the Talmud was completed by the sixth century AD, the earliest fragments (from the Cairo Geniza) date to the ninth century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی ئەبو داوود ٤٣٣٨",
+     "work": "Sunan Abi Dawud 4338",
+     "orig": "مَا مِنْ قَوْمٍ يُعْمَلُ فِيهِمْ بِالْمَعَاصِي ثُمَّ يَقْدِرُونَ عَلَى أَنْ يُغَيِّرُوا ثُمَّ لاَ يُغَيِّرُوا إِلاَّ يُوشِكُ أَنْ يَعُمَّهُمُ اللَّهُ مِنْهُ بِعِقَابٍ",
+     "ku": "هەر گەلێک گوناهیان تێدا بکرێت و بتوانن بیگۆڕن و نەیگۆڕن، نزیکە خوا سزایەک بنێرێت کە هەموویان بگرێتەوە.",
+     "url": "https://sunnah.com/abudawud:4338",
+     "grade": "سەحیح لای ئەلبانی، محەمەد موحیەددین عەبدولحەمید و زوبەیر عەلی زەی"
+    },
+    {
+     "book": "talmud",
+     "ref": "تەلموودی بابل، شەبات ٥٤b",
+     "work": "Babylonian Talmud, Shabbat 54b",
+     "orig": "כׇּל מִי שֶׁאֶפְשָׁר לִמְחוֹת לְאַנְשֵׁי בֵיתוֹ וְלֹא מִיחָה — נִתְפָּס עַל אַנְשֵׁי בֵיתוֹ. בְּאַנְשֵׁי עִירוֹ — נִתְפָּס עַל אַנְשֵׁי עִירוֹ. בְּכָל הָעוֹלָם כּוּלּוֹ — נִתְפָּס עַל כָּל הָעוֹלָם כּוּלּוֹ",
+     "ku": "هەر کەسێک بتوانێت ڕێگا لە خەڵکی ماڵەکەی بگرێت و نەیکات، بە گوناهی ئەوان دەگیرێت. ئەگەر بتوانێت ڕێگا لە خەڵکی شارەکەی بگرێت، بە گوناهی ئەوان دەگیرێت. ئەگەر لە هەموو جیهان، بە گوناهی هەموو جیهان دەگیرێت.",
+     "url": "https://www.sefaria.org/Shabbat.54b"
+    },
+    {
+     "book": "quran",
+     "ref": "المائدة ٧٩",
+     "orig": "كَانُوا لَا يَتَنَاهَوْنَ عَنْ مُنْكَرٍ فَعَلُوهُ",
+     "ku": "ڕێگایان لە یەکتر نەدەگرت لەو خراپەیەی دەیانکرد.",
+     "url": "https://quran.com/5/79"
+    }
+   ],
+   "sources": {
+    "h-abudawud-4338": {
+     "title": "Sunan Abi Dawud 4338 (sunnah.com)",
+     "url": "https://sunnah.com/abudawud:4338"
+    },
+    "s-babylonian-talmud-shabbat-54b": {
+     "title": "Babylonian Talmud, Shabbat 54b (Sefaria)",
+     "url": "https://www.sefaria.org/Shabbat.54b"
+    },
+    "bliis": {
+     "title": "The Isrāʾīlīyāt Problem — Bilal Muhammad, Berkeley Institute for Islamic Studies",
+     "url": "https://bliis.org/research/the-israiliyat-problem"
+    }
+   }
+  },
+  {
+   "id": "sun-held-back-for-joshua",
+   "cat": "kings-prophets",
+   "title": "خۆر ڕادەوەستێت تا پێغەمبەرێک لە جەنگدا سەردەکەوێت",
+   "common": [
+    {
+     "t": "پێغەمبەرێک لە کاتی جەنگدا داوا دەکات خۆر بوەستێت، خوا گوێی لێ دەگرێت و خۆر ڕادەوەستێت تا جەنگەکە دەبەنەوە.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "اللَّهُمَّ احْبِسْهَا عَلَيْنَا. فَحُبِسَتْ، حَتَّى فَتَحَ اللَّهُ عَلَيْهِ"
+      ],
+      [
+       "s-joshua-10-12-14",
+       "the sun halted in midheaven, and did not press on to set, for a whole day"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ئەم فەرموودەیە ناوی پێغەمبەرەکە ناهێنێت. لە کتێبی پیرۆزدا یەشوعە (یوشەعی کوڕی نوون) و مانگیش دەوەستێت.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "غَزَا نَبِيٌّ مِنَ الأَنْبِيَاءِ"
+      ],
+      [
+       "s-joshua-10-12-14",
+       "Joshua addressed"
+      ],
+      [
+       "s-joshua-10-12-14",
+       "And the moon halted"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا نزیکی عەسرە و دەترسێت خۆر ئاوا ببێت. لە کتێبی یەشوعدا خۆر لە ناوەڕاستی ئاسماندایە.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "فَدَنَا مِنَ الْقَرْيَةِ صَلاَةَ الْعَصْرِ أَوْ قَرِيبًا مِنْ ذَلِكَ"
+      ],
+      [
+       "s-joshua-10-12-14",
+       "the sun halted in midheaven"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "تەفسیرە کۆنەکانی موسڵمانان ئەم موعجیزەیە بە هی یوشەع دەزانن. تەفسیری جەلالەین فەرموودەیەک لە موسنەدی ئەحمەد دەگێڕێتەوە کە دەڵێت خۆر بۆ هیچ مرۆڤێک ڕانەگیراوە جگە لە یوشەع.",
+     "e": [
+      [
+       "w-wiki-joshua",
+       "The traditional Muslim scholastic commentaries has narrated the miracle which shown by Joshua"
+      ],
+      [
+       "w-wiki-joshua",
+       "The sun was never detained for any human, except for Joshua"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣١٢٤",
+     "work": "Sahih al-Bukhari 3124",
+     "orig": "فَقَالَ لِلشَّمْسِ إِنَّكِ مَأْمُورَةٌ وَأَنَا مَأْمُورٌ، اللَّهُمَّ احْبِسْهَا عَلَيْنَا. فَحُبِسَتْ، حَتَّى فَتَحَ اللَّهُ عَلَيْهِ",
+     "ku": "بە خۆرەکەی گوت: تۆ فەرمانت پێ کراوە و منیش فەرمانم پێ کراوە. خوایە، بۆمانی ڕابگرە. ئیتر ڕاگیرا تا خوا سەرکەوتنی پێ بەخشی.",
+     "url": "https://sunnah.com/bukhari:3124",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "tanakh",
+     "ref": "یەشوع ١٠:١٢-١٤",
+     "work": "Joshua 10:12-14",
+     "orig": "שֶׁ֚מֶשׁ בְּגִבְע֣וֹן דּ֔וֹם וְיָרֵ֖חַ בְּעֵ֥מֶק אַיָּלֽוֹן … וַיַּעֲמֹ֤ד הַשֶּׁ֙מֶשׁ֙ בַּחֲצִ֣י הַשָּׁמַ֔יִם וְלֹא־אָ֥ץ לָב֖וֹא כְּי֥וֹם תָּמִֽים",
+     "ku": "ئەی خۆر، لەسەر گیبعۆن بوەستە. ئەی مانگ، لە دۆڵی ئەیالۆن بوەستە … خۆر لە ناوەڕاستی ئاسماندا وەستا و نزیکەی ڕۆژێکی تەواو پەلەی ئاوابوونی نەکرد.",
+     "url": "https://www.sefaria.org/Joshua.10.12-14"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3124": {
+     "title": "Sahih al-Bukhari 3124 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3124"
+    },
+    "s-joshua-10-12-14": {
+     "title": "Joshua 10:12-14 (Sefaria)",
+     "url": "https://www.sefaria.org/Joshua.10.12-14"
+    },
+    "w-wiki-joshua": {
+     "title": "Joshua — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Joshua"
+    }
+   }
+  },
+  {
+   "id": "hidden-booty-found-tribe-by-tribe",
+   "cat": "kings-prophets",
+   "title": "دزی لە دەستکەوتی جەنگ، هۆز بە هۆز دەدۆزرێتەوە",
+   "common": [
+    {
+     "t": "لەنێوان جەنگاوەراندا کەسێک بە نهێنی زێڕی لە دەستکەوت دزیوە و زیانەکەی بە هەمووان دەگات.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "إِنَّ فِيكُمْ غُلُولاً"
+      ],
+      [
+       "h-bukhari-3124",
+       "لِتَأْكُلَهَا، فَلَمْ تَطْعَمْهَا"
+      ],
+      [
+       "s-joshua-7-20-21",
+       "a wedge of gold weighing fifty shekels, and I coveted them and took them"
+      ]
+     ]
+    },
+    {
+     "t": "هۆزەکان یەک بە یەک دێنە پێشەوە تا دیار دەبێت دزییەکە لە کامیاندایە، پاشان زێڕەکە دەدۆزرێتەوە.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "فَلْيُبَايِعْنِي مِنْ كُلِّ قَبِيلَةٍ رَجُلٌ"
+      ],
+      [
+       "h-bukhari-3124",
+       "فَجَاءُوا بِرَأْسٍ مِثْلِ رَأْسِ بَقَرَةٍ مِنَ الذَّهَبِ"
+      ],
+      [
+       "s-joshua-7-14",
+       "you shall present yourselves by tribes"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "نیشانەکە جیاوازە: لە فەرموودەکەدا دەستی پیاوەکە بە دەستی پێغەمبەرەکەوە دەنووسێت، لە کتێبی یەشوعدا خوا هۆزەکە و پاشان کەسەکە دیاری دەکات.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "فَلَزِقَتْ يَدُ رَجُلٍ بِيَدِهِ"
+      ],
+      [
+       "s-joshua-7-14",
+       "the clan that"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکەدا ئاگرێک لە ئاسمانەوە دێت دەستکەوتەکە بخوات و نایخوات تا زێڕەکە دەگەڕێنرێتەوە. لە کتێبی یەشوعدا دزەکە ناوی عاخانە و دزییەکەی دەبێتە هۆی شکستی سوپاکە.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "فَجَاءَتِ النَّارُ فَأَكَلَتْهَا"
+      ],
+      [
+       "s-joshua-7-20-21",
+       "Achan answered Joshua"
+      ],
+      [
+       "w-wiki-joshua",
+       "The defeat was attributed to Achan"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣١٢٤",
+     "work": "Sahih al-Bukhari 3124",
+     "orig": "إِنَّ فِيكُمْ غُلُولاً، فَلْيُبَايِعْنِي مِنْ كُلِّ قَبِيلَةٍ رَجُلٌ. فَلَزِقَتْ يَدُ رَجُلٍ بِيَدِهِ فَقَالَ فِيكُمُ الْغُلُولُ … فَجَاءُوا بِرَأْسٍ مِثْلِ رَأْسِ بَقَرَةٍ مِنَ الذَّهَبِ",
+     "ku": "لەناوتاندا دزی لە دەستکەوت کراوە، با لە هەر هۆزێک پیاوێک بەیعەتم لەگەڵ بکات. دەستی پیاوێک بە دەستییەوە نووسا، گوتی: دزییەکە لەناو ئێوەدایە … ئیتر سەرێکیان لە زێڕ هێنا، وەک سەری مانگا.",
+     "url": "https://sunnah.com/bukhari:3124",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "tanakh",
+     "ref": "یەشوع ٧:١٤",
+     "work": "Joshua 7:14",
+     "orig": "וְנִקְרַבְתֶּ֥ם בַּבֹּ֖קֶר לְשִׁבְטֵיכֶ֑ם וְהָיָ֡ה הַשֵּׁ֩בֶט֩ אֲשֶׁר־יִלְכְּדֶ֨נּוּ יְהֹוָ֜ה יִקְרַ֣ב לַמִּשְׁפָּח֗וֹת",
+     "ku": "بەیانی هۆز بە هۆز وەرنە پێشەوە. ئەو هۆزەی یەهوە دیاری دەکات، با تیرە بە تیرە بێتە پێشەوە.",
+     "url": "https://www.sefaria.org/Joshua.7.14"
+    },
+    {
+     "book": "tanakh",
+     "ref": "یەشوع ٧:٢٠-٢١",
+     "work": "Joshua 7:20-21",
+     "orig": "וּלְשׁ֨וֹן זָהָ֤ב אֶחָד֙ חֲמִשִּׁ֤ים שְׁקָלִים֙ מִשְׁקָל֔וֹ וָאֶחְמְדֵ֖ם וָאֶקָּחֵ֑ם",
+     "ku": "هەروەها پارچە زێڕێکی درێژ کە کێشی پەنجا شیقل بوو. تەماحم تێیان کرد و بردمن.",
+     "url": "https://www.sefaria.org/Joshua.7.20-21"
+    },
+    {
+     "book": "quran",
+     "ref": "آل عمران ١٦١",
+     "orig": "وَمَنْ يَغْلُلْ يَأْتِ بِمَا غَلَّ يَوْمَ الْقِيَامَةِ",
+     "ku": "هەر کەسێک دزی لە دەستکەوت بکات، لە ڕۆژی قیامەتدا بەو شتەوە دێت کە دزیویەتی.",
+     "url": "https://quran.com/3/161"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3124": {
+     "title": "Sahih al-Bukhari 3124 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3124"
+    },
+    "s-joshua-7-20-21": {
+     "title": "Joshua 7:20-21 (Sefaria)",
+     "url": "https://www.sefaria.org/Joshua.7.20-21"
+    },
+    "s-joshua-7-14": {
+     "title": "Joshua 7:14 (Sefaria)",
+     "url": "https://www.sefaria.org/Joshua.7.14"
+    },
+    "w-wiki-joshua": {
+     "title": "Joshua — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Joshua"
+    }
+   }
+  },
+  {
+   "id": "who-stays-home-from-battle",
+   "cat": "law",
+   "title": "کێ نەچێتە جەنگ: ئەوەی ژنی مارە کردووە یان خانووی نوێی هەیە",
+   "common": [
+    {
+     "t": "پێش جەنگ ڕادەگەیەنرێت ئەوەی ژنێکی مارە کردووە و نەیگواستووەتەوە، یان خانوویەکی نوێی دروست کردووە و هێشتا کارێکی ماوە، لەگەڵ سوپادا نەڕوات.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "لاَ يَتْبَعْنِي رَجُلٌ مَلَكَ بُضْعَ امْرَأَةٍ وَهْوَ يُرِيدُ أَنْ يَبْنِيَ بِهَا وَلَمَّا يَبْنِ بِهَا"
+      ],
+      [
+       "h-bukhari-3124",
+       "وَلاَ أَحَدٌ بَنَى بُيُوتًا وَلَمْ يَرْفَعْ سُقُوفَهَا"
+      ],
+      [
+       "s-deuteronomy-20-5-8",
+       "Is there anyone who has built a new house but has not dedicated it"
+      ],
+      [
+       "s-deuteronomy-20-5-8",
+       "Is there anyone who has paid the bride-price for a wife, but who has not yet taken her"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا خانووەکە هێشتا سەقفی نییە. لە تەوراتدا خانووەکە دروست کراوە، بەڵام هێشتا نەکراوەتەوە.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "وَلَمْ يَرْفَعْ سُقُوفَهَا"
+      ],
+      [
+       "s-deuteronomy-20-5-8",
+       "Is there anyone who has built a new house but has not dedicated it"
+      ]
+     ]
+    },
+    {
+     "t": "سێیەمیان جیاوازە: لە فەرموودەکەدا کەسێکە مەڕ یان وشتری ئاوسی کڕیوە و چاوەڕێی زاوزێیانە، لە تەوراتدا کەسێکە ڕەزێکی چاندووە و بەرەکەی نەخواردووە.",
+     "e": [
+      [
+       "h-bukhari-3124",
+       "وَلاَ أَحَدٌ اشْتَرَى غَنَمًا أَوْ خَلِفَاتٍ وَهْوَ يَنْتَظِرُ وِلاَدَهَا"
+      ],
+      [
+       "s-deuteronomy-20-5-8",
+       "Is there anyone who has planted a vineyard but has never harvested it"
+      ]
+     ]
+    },
+    {
+     "t": "تەورات ئەمە وەک یاسایەکی هەمیشەیی دادەنێت و هۆکارەکەی دەڵێت: نەوەک لە جەنگدا بمرێت. فەرموودەکە باسی پێغەمبەرێکی پێشوو دەکات کە بۆ یەک جەنگ وای گوتووە.",
+     "e": [
+      [
+       "s-deuteronomy-20-5-8",
+       "lest he die in battle and another dedicate it"
+      ],
+      [
+       "h-bukhari-3124",
+       "غَزَا نَبِيٌّ مِنَ الأَنْبِيَاءِ فَقَالَ لِقَوْمِهِ"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣١٢٤",
+     "work": "Sahih al-Bukhari 3124",
+     "orig": "لاَ يَتْبَعْنِي رَجُلٌ مَلَكَ بُضْعَ امْرَأَةٍ وَهْوَ يُرِيدُ أَنْ يَبْنِيَ بِهَا وَلَمَّا يَبْنِ بِهَا، وَلاَ أَحَدٌ بَنَى بُيُوتًا وَلَمْ يَرْفَعْ سُقُوفَهَا",
+     "ku": "با پیاوێک دوام نەکەوێت کە ژنێکی مارە کردووە و دەیەوێت بیگوازێتەوە و هێشتا نەیگواستووەتەوە، نە کەسێکیش کە خانووی دروست کردووە و هێشتا سەری نەگرتووە.",
+     "url": "https://sunnah.com/bukhari:3124",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "torah",
+     "ref": "دواوتار ٢٠:٥-٨",
+     "work": "Deuteronomy 20:5-8",
+     "orig": "מִֽי־הָאִ֞ישׁ אֲשֶׁ֨ר בָּנָ֤ה בַֽיִת־חָדָשׁ֙ וְלֹ֣א חֲנָכ֔וֹ יֵלֵ֖ךְ וְיָשֹׁ֣ב לְבֵית֑וֹ … וּמִֽי־הָאִ֞ישׁ אֲשֶׁר־אֵרַ֤שׂ אִשָּׁה֙ וְלֹ֣א לְקָחָ֔הּ יֵלֵ֖ךְ וְיָשֹׁ֣ב לְבֵית֑וֹ",
+     "ku": "کێ خانوویەکی نوێی دروست کردووە و هێشتا نەیکردووەتەوە؟ با بگەڕێتەوە ماڵی خۆی … کێ ژنێکی مارە کردووە و هێشتا نەیگواستووەتەوە؟ با بگەڕێتەوە ماڵی خۆی.",
+     "url": "https://www.sefaria.org/Deuteronomy.20.5-8"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3124": {
+     "title": "Sahih al-Bukhari 3124 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3124"
+    },
+    "s-deuteronomy-20-5-8": {
+     "title": "Deuteronomy 20:5-8 (Sefaria)",
+     "url": "https://www.sefaria.org/Deuteronomy.20.5-8"
+    }
+   }
+  },
+  {
+   "id": "undeserved-curse-returns",
+   "cat": "ethics",
+   "title": "نەفرەتی ناڕەوا کار لەو کەسە ناکات کە نەفرەتی لێ کراوە",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن نەفرەت لە کەسێک کە شایستەی نییە، جێگای خۆی ناگرێت.",
+     "e": [
+      [
+       "h-abudawud-4905",
+       "فَإِنْ كَانَ لِذَلِكَ أَهْلاً وَإِلاَّ رَجَعَتْ إِلَى قَائِلِهَا"
+      ],
+      [
+       "s-proverbs-26-2",
+       "So a gratuitous curse must backfire"
+      ]
+     ]
+    },
+    {
+     "t": "هەردووکیان وشە وەک شتێکی بزۆک وێنا دەکەن: لە فەرموودەکەدا بۆ ئاسمان و زەوی و ڕاست و چەپ دەچێت، لە پەندەکاندا وەک چۆلەکە دەفڕێت. ئینجیلیش هەمان شت بۆ سڵاو دەڵێت: ئەگەر جێگای نەبوو، دەگەڕێتەوە.",
+     "e": [
+      [
+       "h-abudawud-4905",
+       "ثُمَّ تَأْخُذُ يَمِينًا وَشِمَالاً"
+      ],
+      [
+       "h-abudawud-4905",
+       "فَتُغْلَقُ أَبْوَابُ السَّمَاءِ دُونَهَا"
+      ],
+      [
+       "s-proverbs-26-2",
+       "As a sparrow must flit and a swallow fly"
+      ],
+      [
+       "w-luke-10-5-6",
+       "but if not, it will return to you"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "دەقی عیبریی پەندەکان بە دوو شێوە دەخوێنرێتەوە: «نایەتە جێ» یان «بۆ خۆی دێت». تەنیا فەرموودەکە بە ئاشکرا دەڵێت نەفرەتەکە بۆ نەفرەتکارەکە دەگەڕێتەوە.",
+     "e": [
+      [
+       "s-proverbs-26-2",
+       "קִֽלְלַ֥ת חִ֝נָּ֗ם (לא) [ל֣וֹ] תָבֹֽא"
+      ],
+      [
+       "h-abudawud-4905",
+       "رَجَعَتْ إِلَى قَائِلِهَا"
+      ]
+     ]
+    },
+    {
+     "t": "قسەکەی لۆقا لەبارەی سڵاوە، نەک نەفرەت.",
+     "e": [
+      [
+       "w-luke-10-5-6",
+       "Peace be to this house"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی ئەبو داوود ٤٩٠٥",
+     "work": "Sunan Abi Dawud 4905",
+     "orig": "فَإِذَا لَمْ تَجِدْ مَسَاغًا رَجَعَتْ إِلَى الَّذِي لُعِنَ فَإِنْ كَانَ لِذَلِكَ أَهْلاً وَإِلاَّ رَجَعَتْ إِلَى قَائِلِهَا",
+     "ku": "ئەگەر نەفرەتەکە ڕێگایەکی نەدۆزییەوە، دەگەڕێتەوە بۆ ئەو کەسەی نەفرەتی لێ کراوە. ئەگەر شایستەی بوو [بەری دەکەوێت]، ئەگەر نا دەگەڕێتەوە بۆ ئەوەی گوتوویەتی.",
+     "url": "https://sunnah.com/abudawud:4905",
+     "grade": "حەسەن لای ئەلبانی، محەمەد موحیەددین عەبدولحەمید و شوعەیب ئەرنائووت؛ لاواز لای زوبەیر عەلی زەی"
+    },
+    {
+     "book": "tanakh",
+     "ref": "پەندەکان ٢٦:٢",
+     "work": "Proverbs 26:2",
+     "orig": "כַּצִּפּ֣וֹר לָ֭נוּד כַּדְּר֣וֹר לָע֑וּף כֵּ֥ן קִֽלְלַ֥ת חִ֝נָּ֗ם",
+     "ku": "وەک چۆلەکەیەک کە دەفڕێت و وەک پەڕەسێلکەیەک کە هەڵدەفڕێت، نەفرەتی بێ هۆیش بەو شێوەیە ناگاتە جێ.",
+     "url": "https://www.sefaria.org/Proverbs.26.2"
+    },
+    {
+     "book": "gospel",
+     "ref": "لۆقا ١٠:٥-٦",
+     "work": "Luke 10:5-6",
+     "orig": "your peace will rest on him; but if not, it will return to you",
+     "ku": "[ئەگەر کەسێکی ئاشتیخوازی لێ بوو] سڵاوەکەتان لەسەری دادەنیشێت. ئەگەر نا، دەگەڕێتەوە بۆ خۆتان.",
+     "url": "https://www.biblegateway.com/passage/?search=Luke%2010%3A5-6&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-abudawud-4905": {
+     "title": "Sunan Abi Dawud 4905 (sunnah.com)",
+     "url": "https://sunnah.com/abudawud:4905"
+    },
+    "s-proverbs-26-2": {
+     "title": "Proverbs 26:2 (Sefaria)",
+     "url": "https://www.sefaria.org/Proverbs.26.2"
+    },
+    "w-luke-10-5-6": {
+     "title": "Luke 10:5-6 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=Luke%2010%3A5-6&version=WEB"
+    }
+   }
+  },
+  {
+   "id": "like-one-who-returns-to-his-vomit",
+   "cat": "ethics",
+   "title": "وەک ئەوەی بگەڕێتەوە سەر ڕشانەوەکەی خۆی",
+   "common": [
+    {
+     "t": "هەرسێ دەقەکە هەمان وێنە بەکار دەهێنن بۆ کەسێک کە دەگەڕێتەوە سەر شتێک کە دەستی لێ هەڵگرتووە.",
+     "e": [
+      [
+       "h-bukhari-2621",
+       "كَالْعَائِدِ فِي قَيْئِهِ"
+      ],
+      [
+       "s-proverbs-26-11",
+       "As a dog returns to its vomit"
+      ],
+      [
+       "w-2-peter-2-22",
+       "The dog turns to his own vomit again"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "مەبەستەکان جیاوازن: فەرموودەکە لەبارەی وەرگرتنەوەی دیارییە، پەندەکان لەبارەی گێلێکە هەڵەی خۆی دووبارە دەکاتەوە، نامەی پەترۆس لەبارەی ئەوانەیە دەگەڕێنەوە سەر گوناه.",
+     "e": [
+      [
+       "h-bukhari-2621",
+       "الْعَائِدُ فِي هِبَتِهِ"
+      ],
+      [
+       "s-proverbs-26-11",
+       "So a dullard repeats his folly"
+      ],
+      [
+       "w-2-peter-2-22",
+       "it has happened to them according to the true proverb"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٢٦٢١",
+     "work": "Sahih al-Bukhari 2621",
+     "orig": "الْعَائِدُ فِي هِبَتِهِ كَالْعَائِدِ فِي قَيْئِهِ",
+     "ku": "ئەوەی دیارییەکەی خۆی وەردەگرێتەوە، وەک ئەوەیە بگەڕێتەوە سەر ڕشانەوەکەی خۆی.",
+     "url": "https://sunnah.com/bukhari:2621",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "tanakh",
+     "ref": "پەندەکان ٢٦:١١",
+     "work": "Proverbs 26:11",
+     "orig": "כְּ֭כֶלֶב שָׁ֣ב עַל־קֵא֑וֹ כְּ֝סִ֗יל שׁוֹנֶ֥ה בְאִוַּלְתּֽוֹ",
+     "ku": "وەک سەگێک کە دەگەڕێتەوە سەر ڕشانەوەکەی، گێلیش گێلییەکەی دووبارە دەکاتەوە.",
+     "url": "https://www.sefaria.org/Proverbs.26.11"
+    },
+    {
+     "book": "nt",
+     "ref": "پەترۆسی دووەم ٢:٢٢",
+     "work": "2 Peter 2:22",
+     "orig": "The dog turns to his own vomit again",
+     "ku": "سەگ دەگەڕێتەوە سەر ڕشانەوەکەی خۆی.",
+     "url": "https://www.biblegateway.com/passage/?search=2%20Peter%202%3A22&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-bukhari-2621": {
+     "title": "Sahih al-Bukhari 2621 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:2621"
+    },
+    "s-proverbs-26-11": {
+     "title": "Proverbs 26:11 (Sefaria)",
+     "url": "https://www.sefaria.org/Proverbs.26.11"
+    },
+    "w-2-peter-2-22": {
+     "title": "2 Peter 2:22 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=2%20Peter%202%3A22&version=WEB"
+    }
+   }
+  },
+  {
+   "id": "giving-is-better-than-receiving",
+   "cat": "ethics",
+   "title": "بەخشین لە وەرگرتن باشترە",
+   "common": [
+    {
+     "t": "هەردووکیان بەخشین و وەرگرتن بەراورد دەکەن و دەڵێن بەخشین باشترە.",
+     "e": [
+      [
+       "h-bukhari-1429",
+       "الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"
+      ],
+      [
+       "w-acts-20-35",
+       "It is more blessed to give than to receive"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "فەرموودەکە بە وێنەی دوو دەست دەیڵێت و مەبەستی ئەوەیشە مرۆڤ خۆی لە سواڵ بپارێزێت. لە کردارەکاندا پۆڵس دەیڵێت تا گوێگرانی یارمەتیی لاوازان بدەن.",
+     "e": [
+      [
+       "h-bukhari-1429",
+       "وَذَكَرَ الصَّدَقَةَ وَالتَّعَفُّفَ وَالْمَسْأَلَةَ"
+      ],
+      [
+       "w-acts-20-35",
+       "you ought to help the weak"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "پۆڵس ئەم قسەیە دەداتە پاڵ عیسا، بەڵام یەکێکە لەو قسانەی کە لە چوار ئینجیلەکەدا نین. کردارەکان بە زۆری بۆ نێوان ساڵانی ٨٠ تا ٩٠ی زایینی دەگەڕێنرێتەوە.",
+     "e": [
+      [
+       "w-acts-20-35",
+       "remember the words of the Lord Jesus, that he himself said"
+      ],
+      [
+       "w-wiki-agrapha",
+       "are sayings of Jesus that are not found in the canonical Gospels"
+      ],
+      [
+       "w-wiki-agrapha",
+       "It is a more blessed thing to give, rather than to receive"
+      ],
+      [
+       "w-wiki-acts-of-the-apostles",
+       "The book is usually dated to 80–90 AD"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ١٤٢٩",
+     "work": "Sahih al-Bukhari 1429",
+     "orig": "الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى، فَالْيَدُ الْعُلْيَا هِيَ الْمُنْفِقَةُ، وَالسُّفْلَى هِيَ السَّائِلَةُ",
+     "ku": "دەستی سەرەوە لە دەستی خوارەوە باشترە. دەستی سەرەوە ئەوەیە دەبەخشێت و دەستی خوارەوە ئەوەیە داوا دەکات.",
+     "url": "https://sunnah.com/bukhari:1429",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "nt",
+     "ref": "کردارەکان ٢٠:٣٥",
+     "work": "Acts 20:35",
+     "orig": "It is more blessed to give than to receive",
+     "ku": "بەخشین لە وەرگرتن بەرەکەتدارترە.",
+     "url": "https://www.biblegateway.com/passage/?search=Acts%2020%3A35&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-bukhari-1429": {
+     "title": "Sahih al-Bukhari 1429 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:1429"
+    },
+    "w-acts-20-35": {
+     "title": "Acts 20:35 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=Acts%2020%3A35&version=WEB"
+    },
+    "w-wiki-agrapha": {
+     "title": "Agrapha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Agrapha"
+    },
+    "w-wiki-acts-of-the-apostles": {
+     "title": "Acts of the Apostles — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Acts_of_the_Apostles"
+    }
+   }
+  },
+  {
+   "id": "one-coin-that-outweighs-a-fortune",
+   "cat": "ethics",
+   "title": "یەک دراو کە لە سامانێکی زۆر گەورەترە",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن خێری کەسێک کە کەمێکی هەیە لە خێری گەورەی دەوڵەمەندێک زیاترە. پێوەرەکە ئەوەیە چەند لەوەی هەیەتی بەخشیویەتی، نەک ژمارەی دراوەکان.",
+     "e": [
+      [
+       "h-nasai-2527",
+       "سَبَقَ دِرْهَمٌ مِائَةَ أَلْفِ دِرْهَمٍ"
+      ],
+      [
+       "h-nasai-2527",
+       "فَأَخَذَ مِنْهُ مِائَةَ أَلْفِ دِرْهَمٍ فَتَصَدَّقَ بِهَا"
+      ],
+      [
+       "w-mark-12-41-44",
+       "but she, out of her poverty, gave all that she had to live on"
+      ],
+      [
+       "w-mark-12-41-44",
+       "this poor widow gave more than all those who are giving into the treasury"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە ئینجیلدا بێوەژنێکە لە پەرستگا دوو دراوی بچووک دەدات و هیچی بۆ خۆی نامێنێتەوە. لە فەرموودەکەدا پیاوێکە نیوەی ئەوەی هەیەتی دەیدات.",
+     "e": [
+      [
+       "w-mark-12-41-44",
+       "she cast in two small brass coins"
+      ],
+      [
+       "h-nasai-2527",
+       "كَانَ لِرَجُلٍ دِرْهَمَانِ تَصَدَّقَ بِأَحَدِهِمَا"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئینجیلی مەرقۆس نزیکەی ساڵی ٧٠ی زایینی نووسراوە.",
+     "e": [
+      [
+       "w-wiki-gospel-of-mark",
+       "This would place the composition of Mark either immediately after the destruction or during"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی نەسائی ٢٥٢٧",
+     "work": "Sunan an-Nasa'i 2527",
+     "orig": "سَبَقَ دِرْهَمٌ مِائَةَ أَلْفِ دِرْهَمٍ … كَانَ لِرَجُلٍ دِرْهَمَانِ تَصَدَّقَ بِأَحَدِهِمَا وَانْطَلَقَ رَجُلٌ إِلَى عُرْضِ مَالِهِ فَأَخَذَ مِنْهُ مِائَةَ أَلْفِ دِرْهَمٍ فَتَصَدَّقَ بِهَا",
+     "ku": "دیرهەمێک پێش سەد هەزار دیرهەم کەوت … پیاوێک دوو دیرهەمی هەبوو و یەکێکیانی بە خێر دا. پیاوێکی تریش چووە لای سامانە زۆرەکەی، سەد هەزار دیرهەمی لێ هەڵگرت و بە خێری دا.",
+     "url": "https://sunnah.com/nasai:2527",
+     "grade": "حەسەن لای ئەبوو غوددە و ئەلبانی؛ لاواز لای زوبەیر عەلی زەی"
+    },
+    {
+     "book": "gospel",
+     "ref": "مەرقۆس ١٢:٤١-٤٤",
+     "work": "Mark 12:41-44",
+     "orig": "for they all gave out of their abundance, but she, out of her poverty, gave all that she had to live on",
+     "ku": "چونکە ئەوان هەموویان لە زیادیی سامانیان دایان، بەڵام ئەم ژنە لە هەژاریی خۆیەوە هەموو ئەوەی دا کە پێی دەژیا.",
+     "url": "https://www.biblegateway.com/passage/?search=Mark%2012%3A41-44&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-nasai-2527": {
+     "title": "Sunan an-Nasa'i 2527 (sunnah.com)",
+     "url": "https://sunnah.com/nasai:2527"
+    },
+    "w-mark-12-41-44": {
+     "title": "Mark 12:41-44 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=Mark%2012%3A41-44&version=WEB"
+    },
+    "w-wiki-gospel-of-mark": {
+     "title": "Gospel of Mark — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"
+    }
+   }
+  },
+  {
+   "id": "hard-way-to-life-easy-way-to-ruin",
+   "cat": "afterlife",
+   "title": "ڕێگای بەهەشت سەختە و ڕێگای دۆزەخ خۆشە",
+   "common": [
+    {
+     "t": "گەیشتن بە بەهەشت قورسە و مرۆڤ دەبێت شتی ناخۆش قبووڵ بکات. ڕێگای لەناوچوون ئاسان و ڕاکێشەرە.",
+     "e": [
+      [
+       "h-muslim-2822",
+       "حُفَّتِ الْجَنَّةُ بِالْمَكَارِهِ"
+      ],
+      [
+       "h-muslim-2822",
+       "وَحُفَّتِ النَّارُ بِالشَّهَوَاتِ"
+      ],
+      [
+       "w-matthew-7-13-14",
+       "narrow is the gate and the way is restricted that leads to life"
+      ],
+      [
+       "w-matthew-7-13-14",
+       "the gate is wide and the way is broad that leads to destruction"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "وێنەکان جیاوازن: فەرموودەکە باسی دوو شوێنی دەورەدراو دەکات، ئینجیل باسی دوو دەرگا و دوو ڕێگا. ئینجیل دەشڵێت کەم کەس ڕێگای ژیان دەدۆزنەوە.",
+     "e": [
+      [
+       "h-muslim-2822",
+       "حُفَّتِ الْجَنَّةُ بِالْمَكَارِهِ"
+      ],
+      [
+       "w-matthew-7-13-14",
+       "There are few who find it"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "بەپێی توێژەران ئینجیلی مەتا لە چارەکی کۆتاییی سەدەی یەکەمی زایینیدا نووسراوە.",
+     "e": [
+      [
+       "w-wiki-gospel-of-matthew",
+       "The gospel was written in the last quarter of the first century"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی موسلیم ٢٨٢٢",
+     "work": "Sahih Muslim 2822",
+     "orig": "حُفَّتِ الْجَنَّةُ بِالْمَكَارِهِ وَحُفَّتِ النَّارُ بِالشَّهَوَاتِ",
+     "ku": "بەهەشت بە ناخۆشییەکان دەورە دراوە و ئاگر بە ئارەزووەکان دەورە دراوە.",
+     "url": "https://sunnah.com/muslim:2822",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "gospel",
+     "ref": "مەتا ٧:١٣-١٤",
+     "work": "Matthew 7:13-14",
+     "orig": "for the gate is wide and the way is broad that leads to destruction, and there are many who enter in by it",
+     "ku": "چونکە ئەو دەرگایەی بەرەو لەناوچوون دەچێت پانە و ڕێگاکەی فراوانە، زۆر کەسیش لێیەوە دەچنە ژوورەوە.",
+     "url": "https://www.biblegateway.com/passage/?search=Matthew%207%3A13-14&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-muslim-2822": {
+     "title": "Sahih Muslim 2822 (sunnah.com)",
+     "url": "https://sunnah.com/muslim:2822"
+    },
+    "w-matthew-7-13-14": {
+     "title": "Matthew 7:13-14 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=Matthew%207%3A13-14&version=WEB"
+    },
+    "w-wiki-gospel-of-matthew": {
+     "title": "Gospel of Matthew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Matthew"
+    }
+   }
+  },
+  {
+   "id": "hearts-turned-by-gods-hand",
+   "cat": "god",
+   "title": "دڵەکان بە دەستی خوان و چۆنی بوێت دەیانگۆڕێت",
+   "common": [
+    {
+     "t": "هەردووکیان دەڵێن دڵی مرۆڤ لە دەستی خوادایە و خوا چۆنی بوێت ئاراستەی دەکات.",
+     "e": [
+      [
+       "h-tirmidhi-2140",
+       "يُقَلِّبُهَا كَيْفَ يَشَاءُ"
+      ],
+      [
+       "s-proverbs-21-1",
+       "it is directed according to God’s wishes"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "پەندەکان تەنیا باسی دڵی پاشا دەکات و بە جۆگەی ئاو دەیچوێنێت. فەرموودەکە باسی هەموو دڵەکان دەکات و پێغەمبەر ﷺ نزا دەکات دڵی لەسەر دینەکەی بچەسپێت.",
+     "e": [
+      [
+       "s-proverbs-21-1",
+       "Like channeled water is the mind of the king"
+      ],
+      [
+       "h-tirmidhi-2140",
+       "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی تیرمیزی ٢١٤٠",
+     "work": "Jami at-Tirmidhi 2140",
+     "orig": "إِنَّ الْقُلُوبَ بَيْنَ أَصْبُعَيْنِ مِنْ أَصَابِعِ اللَّهِ يُقَلِّبُهَا كَيْفَ يَشَاءُ",
+     "ku": "دڵەکان لەنێوان دوو پەنجە لە پەنجەکانی خوادان، چۆنی بوێت دەیانگۆڕێت.",
+     "url": "https://sunnah.com/tirmidhi:2140",
+     "grade": "سەحیح لای ئەحمەد شاکر و ئەلبانی؛ لاواز لای زوبەیر عەلی زەی"
+    },
+    {
+     "book": "tanakh",
+     "ref": "پەندەکان ٢١:١",
+     "work": "Proverbs 21:1",
+     "orig": "פַּלְגֵי־מַ֣יִם לֶב־מֶ֭לֶךְ בְּיַד־יְהֹוָ֑ה עַֽל־כׇּל־אֲשֶׁ֖ר יַחְפֹּ֣ץ יַטֶּֽנּוּ",
+     "ku": "دڵی پاشا لە دەستی یەهوەدا وەک جۆگەی ئاو وایە، بۆ هەر لایەک بیەوێت دەیبات.",
+     "url": "https://www.sefaria.org/Proverbs.21.1"
+    },
+    {
+     "book": "quran",
+     "ref": "الأنفال ٢٤",
+     "orig": "وَاعْلَمُوا أَنَّ اللَّهَ يَحُولُ بَيْنَ الْمَرْءِ وَقَلْبِهِ",
+     "ku": "بزانن کە خوا دەچێتە نێوان مرۆڤ و دڵی خۆیەوە.",
+     "url": "https://quran.com/8/24"
+    }
+   ],
+   "sources": {
+    "h-tirmidhi-2140": {
+     "title": "Jami at-Tirmidhi 2140 (sunnah.com)",
+     "url": "https://sunnah.com/tirmidhi:2140"
+    },
+    "s-proverbs-21-1": {
+     "title": "Proverbs 21:1 (Sefaria)",
+     "url": "https://www.sefaria.org/Proverbs.21.1"
+    }
+   }
+  },
+  {
+   "id": "mother-bird-and-her-chicks",
+   "cat": "ethics",
+   "title": "بەزەیی بەرانبەر باڵندەی دایک و بێچووەکانی",
+   "common": [
+    {
+     "t": "لە هەردووکیاندا خەڵک لە ڕێگادا تووشی باڵندەیەک و بێچووەکانی دەبن و فەرمان دەکرێت بەزەییان بە دایکەکەدا بێتەوە.",
+     "e": [
+      [
+       "h-abudawud-2675",
+       "مَنْ فَجَعَ هَذِهِ بِوَلَدِهَا"
+      ],
+      [
+       "h-abudawud-2675",
+       "كُنَّا مَعَ رَسُولِ اللَّهِ صلى الله عليه وسلم فِي سَفَرٍ"
+      ],
+      [
+       "s-deuteronomy-22-6-7",
+       "along the road, you chance upon a bird’s nest"
+      ],
+      [
+       "s-deuteronomy-22-6-7",
+       "do not take the mother together with her young"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "تەورات ڕێگا دەدات بێچووەکان ببرێن و دایکەکە بەڕەڵا بکرێت. لە فەرموودەکەدا فەرمان دەکرێت بێچووەکان بۆ دایکیان بگەڕێنرێنەوە.",
+     "e": [
+      [
+       "s-deuteronomy-22-6-7",
+       "Let the mother go, and take only the young"
+      ],
+      [
+       "h-abudawud-2675",
+       "رُدُّوا وَلَدَهَا إِلَيْهَا"
+      ]
+     ]
+    }
+   ],
+   "strength": "medium",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سونەنی ئەبو داوود ٢٦٧٥",
+     "work": "Sunan Abi Dawud 2675",
+     "orig": "فَأَخَذْنَا فَرْخَيْهَا فَجَاءَتِ الْحُمَّرَةُ فَجَعَلَتْ تَفْرُشُ … مَنْ فَجَعَ هَذِهِ بِوَلَدِهَا رُدُّوا وَلَدَهَا إِلَيْهَا",
+     "ku": "دوو بێچووەکەیمان برد. باڵندەکە هات و باڵی لێ دەدا … [پێغەمبەر ﷺ فەرمووی:] کێ بەهۆی بێچووەکانییەوە جەرگی ئەم باڵندەیەی سووتاندووە؟ بێچووەکانی بۆ بگەڕێننەوە.",
+     "url": "https://sunnah.com/abudawud:2675",
+     "grade": "سەحیح لای ئەلبانی و محەمەد موحیەددین عەبدولحەمید؛ حەسەن لای شوعەیب ئەرنائووت و زوبەیر عەلی زەی"
+    },
+    {
+     "book": "torah",
+     "ref": "دواوتار ٢٢:٦-٧",
+     "work": "Deuteronomy 22:6-7",
+     "orig": "וְהָאֵ֤ם רֹבֶ֙צֶת֙ עַל־הָֽאֶפְרֹחִ֔ים א֖וֹ עַל־הַבֵּיצִ֑ים לֹא־תִקַּ֥ח הָאֵ֖ם עַל־הַבָּנִֽים׃ שַׁלֵּ֤חַ תְּשַׁלַּח֙ אֶת־הָאֵ֔ם",
+     "ku": "ئەگەر دایکەکە لەسەر جووجەکان یان هێلکەکان نیشتبوو، دایک و بێچووەکان پێکەوە مەبە. دایکەکە ئازاد بکە.",
+     "url": "https://www.sefaria.org/Deuteronomy.22.6-7"
+    }
+   ],
+   "sources": {
+    "h-abudawud-2675": {
+     "title": "Sunan Abi Dawud 2675 (sunnah.com)",
+     "url": "https://sunnah.com/abudawud:2675"
+    },
+    "s-deuteronomy-22-6-7": {
+     "title": "Deuteronomy 22:6-7 (Sefaria)",
+     "url": "https://www.sefaria.org/Deuteronomy.22.6-7"
+    }
+   }
+  },
+  {
+   "id": "eyes-sleep-heart-awake",
+   "cat": "kings-prophets",
+   "title": "چاو دەخەوێت و دڵ بەئاگایە",
+   "common": [
+    {
+     "t": "هەمان دەربڕینە: لەشەکە دەخەوێت، بەڵام دڵ بەئاگا دەمێنێتەوە.",
+     "e": [
+      [
+       "h-bukhari-3569",
+       "تَنَامُ عَيْنِي وَلاَ يَنَامُ قَلْبِي"
+      ],
+      [
+       "s-song-of-songs-5-2",
+       "But my heart was wakeful"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "مەبەستەکان تەواو جیاوازن: گۆرانیی گۆرانییەکان شیعری دڵدارییە و کچێک دەیڵێت کاتێک خۆشەویستەکەی لە دەرگا دەدات. فەرموودەکە تایبەتمەندییەکی پێغەمبەر ﷺ لە کاتی خەودا باس دەکات.",
+     "e": [
+      [
+       "s-song-of-songs-5-2",
+       "my beloved knocks"
+      ],
+      [
+       "h-bukhari-3569",
+       "تَنَامُ قَبْلَ أَنْ تُوتِرَ"
+      ]
+     ]
+    }
+   ],
+   "strength": "theme",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٣٥٦٩",
+     "work": "Sahih al-Bukhari 3569",
+     "orig": "تَنَامُ عَيْنِي وَلاَ يَنَامُ قَلْبِي",
+     "ku": "چاوم دەخەوێت و دڵم ناخەوێت.",
+     "url": "https://sunnah.com/bukhari:3569",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "tanakh",
+     "ref": "گۆرانیی گۆرانییەکان ٥:٢",
+     "work": "Song of Songs 5:2",
+     "orig": "אֲנִ֥י יְשֵׁנָ֖ה וְלִבִּ֣י עֵ֑ר",
+     "ku": "من خەوتووم، بەڵام دڵم بەئاگایە.",
+     "url": "https://www.sefaria.org/Song_of_Songs.5.2"
+    }
+   ],
+   "sources": {
+    "h-bukhari-3569": {
+     "title": "Sahih al-Bukhari 3569 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:3569"
+    },
+    "s-song-of-songs-5-2": {
+     "title": "Song of Songs 5:2 (Sefaria)",
+     "url": "https://www.sefaria.org/Song_of_Songs.5.2"
+    }
+   }
+  },
+  {
+   "id": "little-food-feeds-a-crowd",
+   "cat": "kings-prophets",
+   "title": "خواردنێکی کەم بەشی خەڵکێکی زۆر دەکات",
+   "common": [
+    {
+     "t": "لە هەرسێ چیرۆکەکەدا خواردنێکی کەم لەبەردەم خەڵکێکی زۆردا دادەنرێت. هەموویان دەیخۆن و تێر دەبن و خواردنەکە هێشتا ماوە.",
+     "e": [
+      [
+       "h-bukhari-4102",
+       "لَقَدْ أَكَلُوا حَتَّى تَرَكُوهُ وَانْحَرَفُوا"
+      ],
+      [
+       "s-2-kings-4-42-44",
+       "when they had eaten, they had some left over"
+      ],
+      [
+       "w-mark-6-38-44",
+       "They all ate and were filled"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەرموودەکە و لە چیرۆکی ئەلیەسەعدا نانەکە لە جۆیە. لە ئینجیل و لە فەرموودەکەدا پێش دابەشکردن بەرەکەت لە خوا داوا دەکرێت.",
+     "e": [
+      [
+       "h-bukhari-4102",
+       "فِيهِ صَاعٌ مِنْ شَعِيرٍ"
+      ],
+      [
+       "h-bukhari-4102",
+       "فَبَصَقَ فِيهِ وَبَارَكَ"
+      ],
+      [
+       "s-2-kings-4-42-44",
+       "twenty loaves of barley bread"
+      ],
+      [
+       "w-mark-6-38-44",
+       "he blessed and broke the loaves"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "ژمارەکان جیاوازن: لە فەرموودەکەدا هەزار کەس و پێوانەیەک (ساعێک) جۆ و بەرخێک، لە پاشایانی دووەمدا سەد کەس و بیست نان، لە مەرقۆسدا پێنج هەزار کەس و پێنج نان و دوو ماسی.",
+     "e": [
+      [
+       "h-bukhari-4102",
+       "وَهُمْ أَلْفٌ، فَأُقْسِمُ بِاللَّهِ"
+      ],
+      [
+       "h-bukhari-4102",
+       "وَلَنَا بُهَيْمَةٌ دَاجِنٌ فَذَبَحْتُهَا"
+      ],
+      [
+       "w-mark-6-38-44",
+       "Those who ate the loaves were"
+      ],
+      [
+       "s-2-kings-4-42-44",
+       "How can I set this before a hundred people"
+      ],
+      [
+       "w-mark-6-38-44",
+       "Five, and two fish"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "فەرموودەکە لە ڕۆژانی جەنگی خەندەقدا ڕوویداوە. ئینجیلی مەرقۆس نزیکەی ساڵی ٧٠ی زایینی نووسراوە.",
+     "e": [
+      [
+       "h-bukhari-4102",
+       "لَمَّا حُفِرَ الْخَنْدَقُ"
+      ],
+      [
+       "w-wiki-gospel-of-mark",
+       "This would place the composition of Mark either immediately after the destruction or during"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٤١٠٢",
+     "work": "Sahih al-Bukhari 4102",
+     "orig": "وَهُمْ أَلْفٌ، فَأُقْسِمُ بِاللَّهِ لَقَدْ أَكَلُوا حَتَّى تَرَكُوهُ وَانْحَرَفُوا، وَإِنَّ بُرْمَتَنَا لَتَغِطُّ كَمَا هِيَ، وَإِنَّ عَجِينَنَا لَيُخْبَزُ كَمَا هُوَ",
+     "ku": "ئەوان هەزار کەس بوون. سوێند بە خوا خواردیان تا بەجێیان هێشت و ڕۆیشتن، مەنجەڵەکەشمان وەک خۆی دەکوڵا و هەویرەکەشمان وەک خۆی نانی لێ دەکرا.",
+     "url": "https://sunnah.com/bukhari:4102",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "tanakh",
+     "ref": "پاشایانی دووەم ٤:٤٢-٤٤",
+     "work": "2 Kings 4:42-44",
+     "orig": "מָ֚ה אֶתֵּ֣ן זֶ֔ה לִפְנֵ֖י מֵ֣אָה אִ֑ישׁ … וַיִּתֵּ֧ן לִפְנֵיהֶ֛ם וַיֹּאכְל֥וּ וַיּוֹתִ֖רוּ כִּדְבַ֥ר יְהֹוָֽה",
+     "ku": "چۆن ئەمە لەبەردەم سەد پیاودا دابنێم؟ … لەبەردەمیاندا داینا، خواردیان و لێشیان مایەوە، وەک یەهوە فەرمووبووی.",
+     "url": "https://www.sefaria.org/II_Kings.4.42-44"
+    },
+    {
+     "book": "gospel",
+     "ref": "مەرقۆس ٦:٣٨-٤٤",
+     "work": "Mark 6:38-44",
+     "orig": "They all ate and were filled … They took up twelve baskets full of broken pieces",
+     "ku": "هەموویان خواردیان و تێر بوون … دوازدە سەبەتەی پڕ لە پارچە نانیان کۆ کردەوە.",
+     "url": "https://www.biblegateway.com/passage/?search=Mark%206%3A38-44&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-bukhari-4102": {
+     "title": "Sahih al-Bukhari 4102 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:4102"
+    },
+    "s-2-kings-4-42-44": {
+     "title": "2 Kings 4:42-44 (Sefaria)",
+     "url": "https://www.sefaria.org/II_Kings.4.42-44"
+    },
+    "w-mark-6-38-44": {
+     "title": "Mark 6:38-44 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=Mark%206%3A38-44&version=WEB"
+    },
+    "w-wiki-gospel-of-mark": {
+     "title": "Gospel of Mark — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"
+    }
+   }
+  },
+  {
+   "id": "eyes-healed-with-saliva",
+   "cat": "mary-jesus",
+   "title": "چاککردنەوەی چاو بە تف",
+   "common": [
+    {
+     "t": "لە فەرموودەکەدا پێغەمبەر ﷺ و لە ئینجیلدا عیسا تفی خۆی دەکاتە چاوی کەسێک و چاوەکانی چاک دەبنەوە.",
+     "e": [
+      [
+       "h-bukhari-4210",
+       "فَبَصَقَ رَسُولُ اللَّهِ صلى الله عليه وسلم فِي عَيْنَيْهِ"
+      ],
+      [
+       "w-mark-8-22-25",
+       "When he had spat on his eyes"
+      ],
+      [
+       "w-mark-8-22-25",
+       "was restored, and saw everyone clearly"
+      ]
+     ]
+    }
+   ],
+   "different": [
+    {
+     "t": "لە فەرموودەکەدا عەلی کوڕی ئەبو تالیبە لە ڕۆژی خەیبەردا و چاوی دێشێت. لە ئینجیلەکاندا پیاوێکی کوێرە و بینایی بۆ دەگەڕێتەوە.",
+     "e": [
+      [
+       "h-bukhari-4210",
+       "يَشْتَكِي عَيْنَيْهِ"
+      ],
+      [
+       "w-mark-8-22-25",
+       "They brought a blind man to him"
+      ],
+      [
+       "w-john-9-6-7",
+       "So he went away, washed, and came back seeing"
+      ]
+     ]
+    },
+    {
+     "t": "لە مەرقۆسدا چاکبوونەوەکە بە دوو قۆناغە، لە یۆحەنادا دەبێت لە گۆمی سیلوامدا خۆی بشوات. لە فەرموودەکەدا یەکسەر چاک دەبێتەوە و نزای بۆ دەکرێت.",
+     "e": [
+      [
+       "w-mark-8-22-25",
+       "Then again he laid his hands on his eyes"
+      ],
+      [
+       "w-john-9-6-7",
+       "wash in the pool of Siloam"
+      ],
+      [
+       "h-bukhari-4210",
+       "وَدَعَا لَهُ، فَبَرَأَ"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "t": "ئینجیلی مەرقۆس نزیکەی ساڵی ٧٠ی زایینی نووسراوە.",
+     "e": [
+      [
+       "w-wiki-gospel-of-mark",
+       "This would place the composition of Mark either immediately after the destruction or during"
+      ]
+     ]
+    }
+   ],
+   "strength": "strong",
+   "texts": [
+    {
+     "book": "hadith",
+     "ref": "سەحیحی بوخاری ٤٢١٠",
+     "work": "Sahih al-Bukhari 4210",
+     "orig": "فَبَصَقَ رَسُولُ اللَّهِ صلى الله عليه وسلم فِي عَيْنَيْهِ، وَدَعَا لَهُ، فَبَرَأَ حَتَّى كَأَنْ لَمْ يَكُنْ بِهِ وَجَعٌ",
+     "ku": "پێغەمبەری خوا ﷺ تفی کردە چاوەکانی و نزای بۆ کرد، ئیتر وا چاک بووەوە وەک ئەوەی هەر ئازاری نەبووبێت.",
+     "url": "https://sunnah.com/bukhari:4210",
+     "grade": "سەحیح"
+    },
+    {
+     "book": "gospel",
+     "ref": "مەرقۆس ٨:٢٢-٢٥",
+     "work": "Mark 8:22-25",
+     "orig": "When he had spat on his eyes, and laid his hands on him, he asked him if he saw anything",
+     "ku": "کاتێک تفی کردە چاوەکانی و دەستی لەسەر دانا، لێی پرسی ئایا شتێک دەبینێت.",
+     "url": "https://www.biblegateway.com/passage/?search=Mark%208%3A22-25&version=WEB"
+    },
+    {
+     "book": "gospel",
+     "ref": "یۆحەنا ٩:٦-٧",
+     "work": "John 9:6-7",
+     "orig": "he spat on the ground, made mud with the saliva, anointed the blind man’s eyes with the mud",
+     "ku": "تفی لە زەوی کرد، بە تفەکە قوڕی گرتەوە و قوڕەکەی لە چاوی کوێرەکە هەڵسوو.",
+     "url": "https://www.biblegateway.com/passage/?search=John%209%3A6-7&version=WEB"
+    }
+   ],
+   "sources": {
+    "h-bukhari-4210": {
+     "title": "Sahih al-Bukhari 4210 (sunnah.com)",
+     "url": "https://sunnah.com/bukhari:4210"
+    },
+    "w-mark-8-22-25": {
+     "title": "Mark 8:22-25 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=Mark%208%3A22-25&version=WEB"
+    },
+    "w-john-9-6-7": {
+     "title": "John 9:6-7 (BibleGateway, WEB)",
+     "url": "https://www.biblegateway.com/passage/?search=John%209%3A6-7&version=WEB"
+    },
+    "w-wiki-gospel-of-mark": {
+     "title": "Gospel of Mark — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,6491 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "catholic-church",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیک",
+    "orig": "Ecclesia Catholica",
+    "en": "Catholic Church",
+    "aka": [
+     "کڵێسای کاسۆلیکی ڕۆمانی",
+     "Roman Catholic Church"
+    ]
+   },
+   "begin": {
+    "t": "خۆی دەڵێت عیسا دایمەزراندووە و پاپاکان جێنشینی پەترۆسی حەوارین. زۆر لە توێژەران دەڵێن دەسەڵاتی تاکە ئەسقەفێک لە ڕۆما تا ناوەڕاستی سەدەی دووەم دەرنەکەوتووە.",
+    "e": [
+     [
+      "w",
+      "is the \"one, holy, catholic and apostolic Church\" founded by Jesus Christ"
+     ],
+     [
+      "w",
+      "Many scholars maintain that a church structure consisting of multiple presbyters/bishops persisted in Rome until the mid-2nd century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی ڤاتیکانە و لە هەموو جیهاندا هەیە. زۆربەی ئەندامەکانی ئێستا لە ئەمریکای لاتین، ئەفریقا و ئاسیان.",
+    "e": [
+     [
+      "w",
+      "The majority of Catholics live in the Global South, reflecting rapid demographic growth in Africa, Asia, and Latin America"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "گەورەترین کڵێسای مەسیحییە: بەپێی مەزەندەی ساڵی ٢٠٢٦ لەنێوان ١٫٢٨ و ١٫٤١ ملیار ئەندامی تەعمیدکراوی هەیە.",
+    "e": [
+     [
+      "w",
+      "is the largest Christian denomination, with an estimated 1.28 to 1.41 billion baptized members worldwide as of 2026"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ٢٤ کڵێسای خۆبەڕێوەبەر پێک دێت کە هەموویان سەر بە پاپان: کڵێسای لاتینی، کە گەورەترینە، لەگەڵ ٢٣ کڵێسای ڕۆژهەڵاتی.",
+     "e": [
+      [
+       "w",
+       "It consists of 24 autonomous (sui iuris) churches. The largest of these churches is the Latin Church"
+      ],
+      [
+       "w",
+       "there are 23 smaller Eastern Catholic Churches"
+      ]
+     ]
+    },
+    {
+     "t": "پاپا سەرۆکی کڵێسایە و لە ڤاتیکان دادەنیشێت. پاپای ئێستا لیۆی چواردەیەمە.",
+     "e": [
+      [
+       "w",
+       "Leo XIV is the current pope, serving as the head of the church"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٠٥٤ەوە ئەم کڵێسایە و کڵێسا ئۆرتۆدۆکسەکان لە یەک جیان. لە سەدەی شازدەیەمدا پرۆتستانتەکان لێی جیا بوونەوە و کڵێساکە لە کۆڕی ترێنت (١٥٤٥ تا ١٥٦٣)دا وەڵامی دانەوە.",
+     "e": [
+      [
+       "x",
+       "has divided Eastern Orthodoxy from Roman Catholicism since the year 1054"
+      ],
+      [
+       "w",
+       "became the driving force behind the Counter-Reformation in response to the Protestant movement"
+      ],
+      [
+       "w",
+       "The Council of Trent (1545–1563) became the driving force"
+      ]
+     ]
+    },
+    {
+     "t": "کۆڕی دووەمی ڤاتیکان (١٩٦٢ تا ١٩٦٥) گەورەترین گۆڕانکاریی چوار سەدەی کرد، وەک ئەوەی نوێژ بە زمانی خەڵک بکرێت نەک تەنیا بە لاتینی.",
+     "e": [
+      [
+       "w",
+       "introduced the most significant changes to Catholic practices since the Council of Trent, four centuries before"
+      ],
+      [
+       "l",
+       "employs the Latin liturgical rites, which since the mid-20th century are very often translated into the vernacular"
+      ],
+      [
+       "w",
+       "The Second Vatican Council (1962–1965) introduced the most significant changes"
+      ]
+     ]
+    },
+    {
+     "t": "گەورەترین دابینکەری ناحکوومیی پەروەردە و تەندروستییە لە جیهاندا.",
+     "e": [
+      [
+       "w",
+       "making it the largest non-governmental provider of education and health care"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە پاپا دەسەڵاتی تەواو و گشتیی بەسەر هەموو کڵێسادا هەیە.",
+     "e": [
+      [
+       "v",
+       "full, supreme, and universal power over the whole Church, a power which he can always exercise unhindered"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن پاپا لە هەڵە پارێزراوە، بەڵام تەنیا کاتێک وەک مامۆستای هەموو مەسیحییەکان بە بڕیارێکی کۆتاییی فێرکارییەکی باوەڕ یان ئاکار ڕادەگەیەنێت.",
+     "e": [
+      [
+       "v",
+       "enjoys this infallibility in virtue of his office, when, as supreme pastor and teacher of all the faithful"
+      ],
+      [
+       "v",
+       "he proclaims by a definitive act a doctrine pertaining to faith or morals"
+      ]
+     ]
+    },
+    {
+     "t": "حەوت «نهێنیی پیرۆز» (سەکرامێنت)یان هەیە، وەک تەعمید و هاوسەرگیری. باوەڕیان وایە نان و شەرابی نوێژ بە ڕاستی دەبن بە جەستە و خوێنی مەسیح.",
+     "e": [
+      [
+       "q",
+       "THE SEVEN SACRAMENTS OF THE CHURCH"
+      ],
+      [
+       "e",
+       "there takes place a change of the whole substance of the bread into the substance of the body of Christ our Lord"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «پاکبوونەوەگە» (پورگاتۆریۆم) هەیە: ئەوەی لە نیعمەتی خوادا بمرێت بەڵام هێشتا تەواو پاک نەبووبێتەوە، دوای مردن پاک دەکرێتەوە.",
+     "e": [
+      [
+       "p",
+       "All who die in God's grace and friendship, but still imperfectly purified, are indeed assured of their eternal salvation"
+      ],
+      [
+       "p",
+       "The Church gives the name Purgatory to this final purification of the elect"
+      ]
+     ]
+    },
+    {
+     "t": "مەریەم بە دایکی خوا دەزانن و باوەڕیان وایە بێ گوناهی سەرەتایی هاتووەتە دنیا و بە جەستە و ڕۆح بۆ ئاسمان بەرز کراوەتەوە.",
+     "e": [
+      [
+       "w",
+       "The Virgin Mary is venerated as the Mother of God and honored through dogmas such as the Immaculate Conception, perpetual virginity, and the Assumption"
+      ],
+      [
+       "k",
+       "the Immaculate Virgin, preserved free from all stain of original sin, when the course of"
+      ],
+      [
+       "k",
+       "her earthly life was finished, was taken up body and soul into heavenly glory"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن ڕۆحی پیرۆز لە باوک و کوڕەوە دەردەچێت و ئەم وشەیەیان بە لاتینی (فیلیۆک) خستووەتە سەر باوەڕنامەکە.",
+     "e": [
+      [
+       "f",
+       "it expresses the Procession of the Holy Ghost from both Father and Son as one Principle"
+      ],
+      [
+       "w",
+       "This belief is expressed in the Filioque clause which was added to the Latin version of the Nicene Creed of 381"
+      ]
+     ]
+    },
+    {
+     "t": "وتەی خوا لە کتێبی پیرۆز و نەریتی کڵێسادا دەبینن و کڵێسا بە مامۆستای لێکدانەوەیان دەزانن.",
+     "e": [
+      [
+       "w",
+       "Apostolic teaching is understood to be transmitted through Scripture and sacred tradition, interpreted by the magisterium"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لەم ساڵانەی دواییدا ڕەخنەی لێ گیراوە لەسەر فێرکارییەکانی لەبارەی سێکس، ڕێگەنەدان بە ژن بۆ قەشەیی و چۆنیەتیی مامەڵەکردنی لەگەڵ تاوانی دەستدرێژیی سێکسیی هەندێک قەشە بۆ سەر منداڵ.",
+    "e": [
+     [
+      "w",
+      "the church has faced criticism of its teachings on sexuality, clerical celibacy, the ordination of women, and its handling of clerical sexual abuse"
+     ],
+     [
+      "w",
+      "the issue of sexual abuse of minors by Catholic clergy"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catholic_Church"
+    },
+    "v": {
+     "title": "Catechism of the Catholic Church: The Hierarchical Constitution of the Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2A.HTM"
+    },
+    "p": {
+     "title": "Catechism of the Catholic Church: The Final Purification, or Purgatory",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2N.HTM"
+    },
+    "e": {
+     "title": "Catechism of the Catholic Church: The Sacrament of the Eucharist",
+     "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
+    },
+    "q": {
+     "title": "Catechism of the Catholic Church: The Seven Sacraments of the Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3E.HTM"
+    },
+    "f": {
+     "title": "Catholic Encyclopedia: Filioque",
+     "url": "https://www.newadvent.org/cathen/06073a.htm"
+    },
+    "x": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    },
+    "l": {
+     "title": "Latin Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Latin_Church"
+    },
+    "k": {
+     "title": "Catechism of the Catholic Church: Mary, Mother of Christ, Mother of the Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM"
+    }
+   }
+  },
+  {
+   "id": "latin-church",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "catholic-church",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای لاتینی",
+    "orig": "Ecclesia Latina",
+    "en": "Latin Church",
+    "aka": [
+     "کڵێسای ڕۆژاوایی",
+     "Western Church"
+    ]
+   },
+   "begin": {
+    "t": "لە ڕۆژاوای ئیمپراتۆریەتی ڕۆمادا گەشەی کرد. دوای جیابوونەوەی ساڵی ١٠٥٤ باوتر بوو بە مەسیحییە ڕۆژاواییەکان بگوترێت لاتین.",
+    "e": [
+     [
+      "w",
+      "it became common to refer to Western Christians as Latins in contrast to Byzantines or Greeks"
+     ],
+     [
+      "w",
+      "until the East–West Schism of Rome and Constantinople in 1054"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەوروپای ڕۆژاوا و ناوەڕاست، ئەمریکا، فلیپین، بەشێکی ئەفریقا و ئۆقیانووسیا.",
+    "e": [
+     [
+      "w",
+      "Mainly in Western Europe, Central Europe, the Americas, the Philippines, pockets of Africa, Madagascar, Oceania"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "زۆربەی هەرە زۆری ١٫٣ ملیار کاسۆلیکی جیهان سەر بەم کڵێسایەن.",
+    "e": [
+     [
+      "w",
+      "whose members constitute the vast majority of the 1.3 billion Catholics"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پاپا ڕاستەوخۆ سەرۆکایەتیی دەکات، چونکە ئەسقەفی ڕۆمایە.",
+     "e": [
+      [
+       "w",
+       "is directly headed by the pope in his role as the bishop of Rome"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەمان بیروباوەڕی گشتیی کاسۆلیکی هەیە. ئەوەی جیای دەکاتەوە نەریتی نوێژەکەیەتی کە زۆربەی «ڕێوڕەسمی ڕۆمانی»یە.",
+     "e": [
+      [
+       "w",
+       "The predominant liturgical rite is the Roman Rite, elements of which have been practiced since the fourth century"
+      ]
+     ]
+    },
+    {
+     "t": "قەشەکان نابێت ژن بهێنن، بەڵام لە زۆربەی کڵێسا ڕۆژهەڵاتییەکاندا پیاوی ژندار دەتوانێت ببێت بە قەشە.",
+     "e": [
+      [
+       "w",
+       "Celibacy, as a consequence of the duty to observe perfect continence, is obligatory for priests in the Latin Church"
+      ],
+      [
+       "x",
+       "which contrasts with the Catholic Church’s general requirement of celibacy for priests"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Latin Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Latin_Church"
+    },
+    "x": {
+     "title": "Orthodox Christianity in the 21st Century | Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2017/11/08/orthodox-christianity-in-the-21st-century/"
+    }
+   }
+  },
+  {
+   "id": "eastern-catholic-churches",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "catholic-church",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسا کاسۆلیکە ڕۆژهەڵاتییەکان",
+    "en": "Eastern Catholic Churches",
+    "aka": [
+     "Greek Catholics",
+     "Uniates (ڕەتی دەکەنەوە)"
+    ]
+   },
+   "begin": {
+    "t": "زۆربەیان لە کاتی جیاوازدا لە کڵێسای ئۆرتۆدۆکسی بیزەنتی، لە کڵێسا میافیزییەکان یان لە کڵێسای ڕۆژهەڵات جیا بوونەوە و لەگەڵ پاپا یەکیان گرت. هەندێکیان، وەک مارۆنییەکان، دەڵێن هەرگیز لە ڕۆما دانەبڕاون.",
+    "e": [
+     [
+      "w",
+      "used to belong to the Eastern Orthodox Church, the Oriental Orthodox Churches, or the Church of the East"
+     ],
+     [
+      "w",
+      "With the exception of the Maronite Church, the Eastern Catholic Churches are groups that,"
+     ],
+     [
+      "w",
+      "at different points in the past, used to belong to the Eastern Orthodox Church"
+     ],
+     [
+      "w",
+      "the Syro-Malabar Church and the Italo-Albanian Catholic Church also claim perpetual communion"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆرتر لە ئەوروپای ڕۆژهەڵات، ڕۆژهەڵاتی ئەفریقا، ڕۆژهەڵاتی ناوەڕاست و هیندستان.",
+    "e": [
+     [
+      "w",
+      "The largest numbers of Eastern Catholics are found in Eastern Europe, Eastern Africa, the Middle East, and India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "٢٣ کڵێسان. بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) نزیکەی ١٨ ملیۆن ئەندامیان هەیە.",
+    "e": [
+     [
+      "w",
+      "are 23 Eastern Christian autonomous (sui iuris) particular churches of the Catholic Church in full communion with the pope in Rome"
+     ],
+     [
+      "w",
+      "The total membership for all Eastern Catholic churches is at least 18,047,000 people"
+     ],
+     [
+      "w",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەریتی نوێژیان جیاوازە: بیزەنتی، ئەسکەندەرانی، ئەرمەنی، سریانیی ڕۆژاوا و سریانیی ڕۆژهەڵات.",
+     "e": [
+      [
+       "w",
+       "Yellow: Countries that have the headquarters of particular churches of other rites (West Syriac, East Syriac and Armenian)"
+      ],
+      [
+       "w",
+       "Deep red: Countries that have the headquarters of Byzantine rite particular churches"
+      ]
+     ]
+    },
+    {
+     "t": "لە مێژوودا فشاریان لێ کراوە لاتینیتر بن. کۆڕی دووەمی ڤاتیکان مافی پاراستنی نەریتی خۆیانی دووپات کردەوە.",
+     "e": [
+      [
+       "w",
+       "led to a degree of encroachment (Latinization) on some of the Eastern Catholic traditions"
+      ],
+      [
+       "w",
+       "to reaffirm the right of Eastern Catholics to maintain their distinct practices"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی کاسۆلیک و دەسەڵاتی پاپا قبووڵ دەکەن، بەڵام نەریت و یاسای کڵێسایی خۆیان دەپارێزن.",
+     "e": [
+      [
+       "w",
+       "Although they are distinct theologically, liturgically, and historically from the Latin Church, they are all in full communion with it and with each other"
+      ],
+      [
+       "x",
+       "famous in the history of the Catholic Church and the Orthodox Church of Russia for the union of the Ruthenians with Catholicism"
+      ]
+     ]
+    },
+    {
+     "t": "لە زۆربەیاندا پیاوی ژندار دەتوانێت ببێت بە قەشە، بەڵام نابێت بە ئەسقەف.",
+     "e": [
+      [
+       "w",
+       "many of the Eastern Catholic Churches regularly allowing the ordination of married men to the priesthood (although not as bishops to the episcopacy)"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "وشەی «یونیات» ئێستا بە سووکایەتی دادەنرێت و بەکار ناهێنرێت.",
+    "e": [
+     [
+      "w",
+      "Since the term is now considered derogatory, it is no longer used"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    },
+    "x": {
+     "title": "Catholic Encyclopedia: Union of Brest",
+     "url": "https://www.newadvent.org/cathen/15130a.htm"
+    }
+   }
+  },
+  {
+   "id": "chaldean-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "church-of-the-east",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کلدانیی کاسۆلیک",
+    "orig": "ܥܕܬܐ ܟܠܕܝܬܐ ܩܬܘܠܝܩܝܬܐ",
+    "en": "Chaldean Catholic Church",
+    "aka": [
+     "كنيسة بابل للكلدان"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٥٥٢ کۆمەڵێک ئەسقەفی کڵێسای ڕۆژهەڵات یۆحەنان سولاقایان وەک پاتریارک هەڵبژارد. ساڵی ١٥٥٣ پاپا لە ڕۆما دانی پێدا نا.",
+    "e": [
+     [
+      "w",
+      "led to the action in 1552 by a group of Assyrian bishops who elected as a rival Patriarch the abbot of Rabban Hormizd Monastery"
+     ],
+     [
+      "g",
+      "traces its patriarchal line to the consecration of Yoḥannan Sullaqa as ‘Patriarch of Babylon’ in 1553"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆحەنان سولاقا، سەرۆکی دێری ڕەبان هورمزد لە نزیک ئەڵقۆش.",
+    "e": [
+     [
+      "w",
+      "a rival Patriarch the abbot of Rabban Hormizd Monastery (the patriarch's residence), Yohannan Sulaqa"
+     ]
+    ]
+   },
+   "place": {
+    "t": "عێراق، بەتایبەتی دەوروبەری مووسڵ و باشووری کوردستان، وەک هەولێر، عەنکاوە، ئەڵقۆش، زاخۆ، ئامێدی، ئاکرێ، کەرکووک و سلێمانی. لە ڕۆژهەڵاتی کوردستانیش لە ورمێ و سەلماس هەن. ڕەوەندێکی گەورەشی هەیە.",
+    "e": [
+     [
+      "g",
+      "there are archdioceses of Arbela , Baṣra, Kirkuk, and Mosul, and dioceses of Alqosh , Amadiyya, ʿAqra, Sulaymaniyya (Duhok), and Zakho"
+     ],
+     [
+      "g",
+      "in Iran: Ahwaz, Salmas and Urmia , and Tehran"
+     ],
+     [
+      "w",
+      "especially in towns such as Alqosh, Ankawa, Araden, Tel Keppe, and Shaqlawa"
+     ],
+     [
+      "w",
+      "Archbishop of Kirkuk-Sulaimaniya (since 2014)"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "گەورەترین کڵێسای عێراقە. بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) لە هەموو جیهاندا ٦٤٦٬٥٨١ ئەندامی هەیە.",
+    "e": [
+     [
+      "g",
+      "which today constitutes the largest Church in Iraq"
+     ],
+     [
+      "e",
+      "Cathedral of St. Joseph, Baghdad, Iraq Patriarchate 23 23 646,581"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەتیان کردەوە پاتریارکایەتی بە میرات لە مامەوە بۆ برازا بگوازرێتەوە.",
+    "e": [
+     [
+      "w",
+      "Dissent over the practice of hereditary succession to the Patriarchate, usually from uncle to nephew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای سولاقا پەیوەندیی لەگەڵ ڕۆما لاواز بوو. ساڵی ١٦٨١ لە ئامەد (دیاربەکر) پاتریارکییەکی تری کاسۆلیک دامەزرا کە تا ساڵی ١٨٢٨ مایەوە. ساڵی ١٨٣٠ یۆحەنان هورمزد، مەترانی مووسڵ، وەک پاتریارک پەسەند کرا.",
+     "e": [
+      [
+       "g",
+       "a second patriarchal line came into being at Amid (Diyarbakır) in 1681"
+      ],
+      [
+       "g",
+       "the Metropolitan of Mosul , Yoḥannan Hormez, was confirmed as patr. in 1830"
+      ],
+      [
+       "g",
+       "came to an end in 1828, and the Metropolitan of Mosul"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٥٠ەوە ناوەندی پاتریارک لە بەغدایە. لویس ساکۆ لە مانگی ٣ـی ٢٠٢٦دا دەستی لە کار کێشایەوە و لە ١٢ـی ٤ـی ٢٠٢٦ ئەمیل نۆنا، کە لە ئەڵقۆش لەدایک بووە، بە ناوی پۆڵسی سێیەم بە پاتریارک هەڵبژێردرا.",
+     "e": [
+      [
+       "g",
+       "the patriarchate was moved from Mosul to Baghdad in 1950"
+      ],
+      [
+       "w",
+       "The current Patriarch is Paul III Nona"
+      ],
+      [
+       "w",
+       "The seat became vacant after the resignation of Louis Raphaël I Sako in March 2026"
+      ],
+      [
+       "v",
+       "has been elected as the new Patriarch of the Chaldean Catholic Church on Sunday, April 12, following the resignation of his predecessor"
+      ],
+      [
+       "v",
+       "Born in 1968 in Alqosh, in northern Iraq"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ٢٠٠٦ لەبەر نائارامیی بەغدا کۆلێژی بابلی خوێندنی ئایینی بۆ عەنکاوە گوازرایەوە.",
+     "e": [
+      [
+       "g",
+       "in 2006, however, owing to the dangerous situation in Baghdad, Babel College had to be transferred to ʿAynkawa (near Arbil)"
+      ]
+     ]
+    },
+    {
+     "t": "سەرە ئەسقەفی مووسڵ، پۆڵس فەرەج ڕەحۆ، لە کۆتاییی مانگی ٢ـی ٢٠٠٨دا ڕفێنرا و چەند ڕۆژێک دواتر کوژرا. بەشێکی زۆری کلدانییەکان لە عێراق ڕۆیشتوون.",
+     "e": [
+      [
+       "w",
+       "Chaldean Archbishop Paulos Faraj Rahho and three companions were abducted on February 29, 2008, in Mosul, and murdered a few days later"
+      ],
+      [
+       "g",
+       "large numbers have left Iraq"
+      ]
+     ]
+    },
+    {
+     "t": "کاتێک داعش مووسڵ و دەشتی نەینەوای گرت، زیاتر لە ١٣ هەزار خێزانی مەسیحی بەرەو باشووری کوردستان هەڵاتن. بە قسەی بەشار وەردە، سەرە ئەسقەفی هەولێر، نزیکەی ٩ هەزاریان گەڕاونەتەوە.",
+     "e": [
+      [
+       "i",
+       "of the 13,200 families that had fled Mosul and Nineveh to Iraqi Kurdistan, around 9000 had returned"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیک و دەسەڵاتی پاپا قبووڵ دەکات، بەڵام نەریتی نوێژی سریانیی ڕۆژهەڵاتی هێشتووەتەوە کە لە کڵێسای ڕۆژهەڵاتەوە بۆی ماوەتەوە.",
+     "e": [
+      [
+       "w",
+       "It is in full communion with the Holy See and the worldwide Catholic Church. It uses the East Syriac Rite in the Syriac language"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "لەسەر ناوەکە گفتوگۆ هەیە. پاتریارک ڕەفائیل بیداوید دەیگوت «کلدانی» ناوی کڵێسایە نەک نەتەوە و خۆی بە ئاشووری دەزانی. هەندێکی تریش خۆیان بە نەتەوەی کلدانی دەزانن.",
+    "e": [
+     [
+      "w",
+      "The name 'Chaldean' does not represent an ethnicity, just a church"
+     ],
+     [
+      "i",
+      "Some are also known by the name of their religious denomination as well as their ethnic identity, such as Chaldean Catholics"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Chaldean Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chaldean_Catholic_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Chaldean Catholic Church",
+     "url": "https://gedsh.bethmardutho.org/Chaldean-Catholic-Church"
+    },
+    "i": {
+     "title": "Christianity in Iraq — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christianity_in_Iraq"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    },
+    "v": {
+     "title": "Archbishop Nona elected new Patriarch of the Chaldean Catholic Church (Vatican News, April 2026)",
+     "url": "https://www.vaticannews.va/en/church/news/2026-04/archbishop-nona-elected-new-patriarch-of-the-chaldean-catholic-c.html"
+    }
+   }
+  },
+  {
+   "id": "syriac-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "syriac-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سریانیی کاسۆلیک",
+    "orig": "ܥܕܬܐ ܣܘܪܝܝܬܐ ܩܬܘܠܝܩܝܬܐ",
+    "en": "Syriac Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٦٦٢ یەکەم پاتریارکی کاسۆلیک، ئەندراوس ئاخیجان، دەستنیشان کرا، بەڵام زۆری نەخایاند. ساڵی ١٧٨٢ میخائیل جەروە لە ماردین کڵێسایەکی بەردەوامی دامەزراند.",
+    "e": [
+     [
+      "g",
+      "The elevation in 1656 of Andrew Akhījān (d. 1677) as Catholic bp. of Aleppo and then as patr. in 1662 was the first major attempt"
+     ],
+     [
+      "g",
+      "four other bishops professed the Catholic faith in 1782 in Mardin , a durable Catholic Church was established"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میخائیل جەروە، ئەسقەفی سریانیی ئۆرتۆدۆکسی حەلەب.",
+    "e": [
+     [
+      "g",
+      "the Syr. Orth. bp. of Aleppo Michael Jarweh (d. 1800)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە سووریا و عێراقن. ناوەندی پاتریارک لە بەیرووتە و مووسڵ و بەغداش سەرە ئەسقەفیان هەیە.",
+    "e": [
+     [
+      "w",
+      "with the majority in Syria and Iraq, along with a smaller community in Lebanon and an overseas diaspora"
+     ],
+     [
+      "g",
+      "6 archdioceses ( Damascus , Aleppo, Ḥimṣ -Nabk, Hasaka- Nisibis , Mosul , Baghdad )"
+     ],
+     [
+      "g",
+      "The patriarchal seat is in Beirut"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٦٠ هەزار کەس، بەڵام ساڵنامەی ڤاتیکان (٢٠٢٣) ژمارەکە بە ١٢٠٬٦٧٩ دادەنێت.",
+    "e": [
+     [
+      "w",
+      "There are about 160,000 Syriac Catholics"
+     ],
+     [
+      "e",
+      "Beirut, Lebanon Patriarchate 16 20 120,679"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ساڵی ١٧٨٢ سینۆدی ئۆرتۆدۆکس جەروەی بە پاتریارک هەڵبژارد، بەڵام ئەو خۆی بە کاسۆلیک ڕاگەیاند و بەرەو لوبنان هەڵات.",
+    "e": [
+     [
+      "w",
+      "Michael Jarweh declared himself in communion with the pope of Rome after being elected by the Syriac Orthodox Holy Synod"
+     ],
+     [
+      "w",
+      "Jarweh took refuge in Lebanon and built the still-extant monastery of Our Lady at Sharfeh"
+     ],
+     [
+      "w",
+      "However, in 1782, the Syriac Orthodox Holy Synod elected Metropolitan Michael Jarweh"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ٣١ـی ١٠ـی ٢٠١٠ هێرش کرایە سەر کڵێسایەکیان لە بەغدا و ٥٨ کەس کوژران.",
+     "e": [
+      [
+       "i",
+       "On 31 October 2010, 58 people, including 41 hostages and priests, were killed after an attack on an Assyrian Syriac Catholic church in Baghdad"
+      ]
+     ]
+    },
+    {
+     "t": "دێری مار بێهنام لە عێراق، کە هی سەدەی دوازدەیەمە، یەکێکە لە شوێنە ناسراوەکانیان.",
+     "e": [
+      [
+       "g",
+       "the 12th-cent. Dayro d-Mor Behnam in Iraq, an architectural jewel"
+      ]
+     ]
+    },
+    {
+     "t": "لە ٤ـی ١٢ـی ٢٠٢٦ پاتریارک یوسف یونان بە بڕیاری سینۆد و ڕەزامەندیی پاپا لە کار لابرا. تا هەڵبژاردنی پاتریارکی نوێ، سەرپەرشتیارێک کڵێساکە بەڕێوە دەبات.",
+     "e": [
+      [
+       "w",
+       "when he was removed from office by the Synod of Bishops with the assent of Pope Leo XIV, leaving the patriarchal see vacant"
+      ],
+      [
+       "w",
+       "was headed by Mor Ignatius Joseph III Younan from 2009 until 4 December 2026"
+      ],
+      [
+       "v",
+       "Ignace Youssif III Younan, Patriarch of Antioch of the Syrians since 2009"
+      ],
+      [
+       "v",
+       "Both patriarchal sees are now vacant and will be governed by Administrators designated in accordance with canon law until the election of their new Patriarchs"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە، لەگەڵ نەریتی نوێژی سریانیی ڕۆژاوا کە لەگەڵ کڵێسای سریانیی ئۆرتۆدۆکسدا هاوبەشە. ئێستا چەند قەشەیەکی ژنداریشی هەیە.",
+     "e": [
+      [
+       "w",
+       "there are now a number of married priests"
+      ],
+      [
+       "g",
+       "The Malankara Catholic Church that emerged shares with the Syriac Catholic Church its liturgy"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Syriac Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syriac_Catholic_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Syriac Catholic Church",
+     "url": "https://gedsh.bethmardutho.org/Syriac-Catholic-Church"
+    },
+    "i": {
+     "title": "Christianity in Iraq — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christianity_in_Iraq"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    },
+    "v": {
+     "title": "Synods remove Patriarchs of Antioch of Syrians and of Cilicia of Armenians (Vatican News, December 2026)",
+     "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html"
+    }
+   }
+  },
+  {
+   "id": "maronite",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "eastern-catholic-churches",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مارۆنی",
+    "orig": "ܥܕܬܐ ܣܘܪܝܝܬܐ ܡܪܘܢܝܬܐ",
+    "en": "Maronite Church",
+    "aka": [
+     "الكنيسة المارونية"
+    ]
+   },
+   "begin": {
+    "t": "بۆ مار مارۆن دەگەڕێتەوە، ڕاهیبێک لە کۆتاییی سەدەی چوارەمدا لەنێوان حەلەب و ئەنتاکیا. لە کۆتاییی سەدەی حەوتەمدا ڕاهیبەکانی دێرەکەی یۆحەنا مارۆنیان بە پاتریارک هەڵبژارد.",
+    "e": [
+     [
+      "g",
+      "Its origins are traced to the late 4th cent. when Syriac-speaking Christians between Aleppo and Antioch gathered around a charismatic monk, St. Maron"
+     ],
+     [
+      "g",
+      "the monks of the monastery of St. Maron elected a patr. , St. Yuḥanon Maron"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مار مارۆن.",
+    "e": [
+     [
+      "w",
+      "with Saint Maron from the Taurus Mountains as an inspirational leader and patron saint"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لوبنان، بەتایبەتی چیاکان، لەگەڵ ڕەوەندێکی گەورە. ناوەندی پاتریارک لە بکێرکێیە.",
+    "e": [
+     [
+      "w",
+      "The seat of the Maronite Patriarchate is in Bkerké, northeast of Beirut, Lebanon"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٣٫٥ ملیۆن کەس (٢٠١٧)، نزیکەی دوو لەسەر سێیان لە دەرەوەی ناوچەکە دەژین.",
+    "e": [
+     [
+      "w",
+      "about two-thirds of the Maronite Church's roughly 3.5 million members in 2017 were located outside"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تاکە کڵێسای سریانییە کە هاوتایەکی ئۆرتۆدۆکسی نییە.",
+     "e": [
+      [
+       "g",
+       "is an eastern Catholic community of Syriac Antiochene origin with no Orthodox counterpart"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ١١٨٢ لە سەردەمی خاچدروشماندا یەکێتییان لەگەڵ ڕۆما ڕاگەیاند. نووسەری ئەو سەردەمە، ویلیەم سووری، دەڵێت ٤٠ هەزار کەس بوون.",
+     "e": [
+      [
+       "w",
+       "formally affirmed their affiliation with the Holy See of Rome in 1182"
+      ],
+      [
+       "c",
+       "relates the conversion of 40,000 Maronites in the year 1182"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەر لە سەرەتاوە لایەنگری کۆڕی خەلقیدۆن بوون: مەسیح یەک کەسە بە دوو سروشتەوە. ئێستا هەموو باوەڕی کاسۆلیکیان هەیە.",
+     "e": [
+      [
+       "g",
+       "the community became identified with its defense of the Christological formulation of the Council of Chalcedon (451)"
+      ]
+     ]
+    },
+    {
+     "t": "نزیکەی نیوەی قەشەکانیان لە ڕۆژهەڵاتی ناوەڕاست ژندارن.",
+     "e": [
+      [
+       "w",
+       "Around 50% of the Maronite diocesan priests in the Middle East are married"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ناکۆکی هەیە لەسەر ئەوەی ئایا جارێک باوەڕیان بە «یەک ویست»ی مەسیح (مۆنۆتیلیتیزم) هەبووە یان نا. سەرچاوە یۆنانی و عەرەبییە کۆنەکان دەڵێن بەڵێ، بەڵام کڵێساکە خۆی ڕەتی دەکاتەوە.",
+    "e": [
+     [
+      "w",
+      "Contemporary Greek and Arab sources suggest the Maronites rejected the Third Council of Constantinople and accepted monothelitism"
+     ],
+     [
+      "w",
+      "The Maronite Church, however, rejects the assertions that the Maronites were ever monothelites"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Maronite Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maronite_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Maronite Church",
+     "url": "https://gedsh.bethmardutho.org/Maronite-Church"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Maronites",
+     "url": "https://www.newadvent.org/cathen/09683c.htm"
+    }
+   }
+  },
+  {
+   "id": "melkite-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "patriarchate-of-antioch",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ڕۆمی کاسۆلیک (مەلکی)",
+    "orig": "كنيسة الروم الملكيين الكاثوليك",
+    "en": "Melkite Greek Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٧٢٤ پاتریارک کیریلۆسی شەشەم لەگەڵ ڕۆما یەکی گرت و پاتریارکگەی ئەنتاکیا بوو بە دوو کڵێسا.",
+    "e": [
+     [
+      "w",
+      "when the former entered into communion with Rome under Patriarch Cyril VI Tanas in 1724"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سووریا، لوبنان، فەلەستین، ئیسرائیل، ئوردن و میسر، لەگەڵ ڕەوەند. پاتریارک لە دیمەشقە.",
+    "e": [
+     [
+      "w",
+      "Egypt, Palestine, Israel, Jordan, Lebanon, Sudan, Syria, Turkey, Iraq"
+     ],
+     [
+      "w",
+      "whose see is the Cathedral of Our Lady of the Dormition in Damascus, Syria"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٫٦ ملیۆن کەس.",
+    "e": [
+     [
+      "w",
+      "the Melkite Church has approximately 1.6 million members worldwide"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «مەلکی» لە وشەی سریانیی «مەلکا» (پاشا)ـەوە هاتووە. نەیارانیان بۆ سووکایەتی بەو کەسانەیان دەگوت کە لەگەڵ ئیمپراتۆر و کۆڕی خەلقیدۆندا بوون.",
+     "e": [
+      [
+       "w",
+       "was originally a pejorative term for Middle Eastern Christians who accepted the authority of the Council of Chalcedon"
+      ],
+      [
+       "c",
+       "who remained faithful to the Council of Chalcedon (451) when the greater part turned Monophysite"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکیان هەیە، بەڵام نوێژ و نەریتیان وەک ئۆرتۆدۆکسەکانی ئەنتاکیا بیزەنتییە و بە عەرەبییە.",
+     "e": [
+      [
+       "w",
+       "the two share the same liturgical, theological, and spiritual heritage"
+      ],
+      [
+       "w",
+       "In Arabic, the official language of the church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Melkite Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Melkite_Greek_Catholic_Church"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Melchites (Melkites)",
+     "url": "https://www.newadvent.org/cathen/10157b.htm"
+    }
+   }
+  },
+  {
+   "id": "ukrainian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "patriarchate-of-constantinople",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی ئۆکرانیا",
+    "orig": "Українська греко-католицька церква",
+    "en": "Ukrainian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "لە یەکگرتنی بریست (١٥٩٥ و ١٥٩٦) ئەسقەفەکانی کڵێساکە، کە ئەو کاتە بە «ڕووسێنی» ناسرابوو، لە قوستەنتینییەوە چوونە ژێر دەسەڵاتی پاپا.",
+    "e": [
+     [
+      "w",
+      "was transferred from the ecclesiastical jurisdiction of the Ecumenical Patriarchate of Constantinople to the jurisdiction of the Holy See in 1596"
+     ],
+     [
+      "c",
+      "In December, 1595, Clement VIII solemnly ratified the union of the two Churches in the Bull \"Magnus Dominus\""
+     ],
+     [
+      "w",
+      "This article is about the Church that was formerly called \"Ruthenian\""
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئۆکرانیا، لەگەڵ ڕەوەند لە ئەمریکا، کەنەدا و پۆڵەندا.",
+    "e": [
+     [
+      "w",
+      "Minority: Canada, the United States, Australia, France, the United Kingdom, Germany, Brazil, Poland, Lithuania and Argentina"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) نزیکەی ٤٫٣ ملیۆن کەس. دووەم گەورەترین کڵێسای کاسۆلیکی ڕۆژهەڵاتییە.",
+    "e": [
+     [
+      "e",
+      "Major archiepiscopate (Kyiv–Galicia) 35 50 4,295,581"
+     ],
+     [
+      "e",
+      "the Syro-Malabar Church is the largest Eastern Catholic church, followed by the Ukrainian Greek Catholic Church"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سۆڤیەت ساڵی ١٩٤٥ سەرۆکی کڵێسا، یۆسیف سلیپی و نۆ ئەسقەفی گرت. مڵکەکانی درانە کڵێسای ڕووسیا و خەڵکەکە بە نهێنی درێژەیان دا.",
+     "e": [
+      [
+       "w",
+       "In 1945, Soviet authorities arrested, deported, and sentenced to forced-labor camps in Siberia"
+      ],
+      [
+       "w",
+       "and elsewhere the church's metropolitan Yosyf Slipyi and nine other Greek Catholic bishops"
+      ],
+      [
+       "w",
+       "Officially all of the church property was transferred to the Russian Orthodox Church"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕ و دەسەڵاتی پاپا قبووڵ دەکات و خۆی بە میراتگری مەترانگەی کۆنی کیێڤ دەزانێت. نوێژی بیزەنتییە.",
+     "e": [
+      [
+       "w",
+       "The church regards itself as a successor to the Metropolis of Kiev and all Rus', which was established in 988"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ukrainian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ukrainian_Greek_Catholic_Church"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Greek Catholics in America",
+     "url": "https://www.newadvent.org/cathen/06744a.htm"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "syro-malabar",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "saint-thomas-christians",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سریانیی مالاباری کاسۆلیک",
+    "orig": "സീറോ മലബാർ സഭ",
+    "en": "Syro-Malabar Church"
+   },
+   "begin": {
+    "t": "بەشی کاسۆلیکی مەسیحییەکانی تۆماسی هیندستانە. لە کۆتاییی سەدەی شازدەیەمدا، بەتایبەتی لە کۆڕی دیامپەر (١٥٩٩)، پۆرتوگالییەکان نەریتی لاتینییان بەسەردا سەپاند.",
+    "e": [
+     [
+      "g",
+      "represents the continuity of the Catholic ecclesial tradition in South India that came into being in the 16th cent"
+     ],
+     [
+      "g",
+      "the local Church became heavily Romanized, especially after the Synod of Diamper (1599)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتی کێراڵا لە باشووری هیندستان، لەگەڵ شارەکانی تر و ڕەوەند.",
+    "e": [
+     [
+      "w",
+      "is an Eastern Catholic church based in Kerala, India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "گەورەترین کڵێسای کاسۆلیکی ڕۆژهەڵاتییە: نزیکەی ٤٫٥ ملیۆن کەس (ساڵنامەی ڤاتیکان ٢٠٢٣).",
+    "e": [
+     [
+      "w",
+      "4.53 million worldwide as estimated in the 2023 Annuario Pontificio"
+     ],
+     [
+      "w",
+      "It is the largest Syriac Christian church and the largest Eastern Catholic church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٨٨٧ پاپا لە دەسەڵاتی لاتینی جیای کردەوە و ساڵی ١٨٩٦ سێ ئەسقەفی هیندی دانران. ساڵی ١٩٩٢ بوو بە سەرە ئەسقەفگەی گەورە.",
+     "e": [
+      [
+       "w",
+       "in 1887 Pope Leo XIII fully emancipated the Syro-Malabars"
+      ],
+      [
+       "g",
+       "it was only in 1896 that three native Indian bishops were again appointed"
+      ],
+      [
+       "g",
+       "On 16 Dec. 1992 Ernakulam-Angamali was raised to the status of a Major Archbishopric"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی سریانیی ڕۆژهەڵات بەکار دەهێنێت. دوای کۆڕی دووەمی ڤاتیکان نوێژەکە کرا بە زمانی مالایالام.",
+     "e": [
+      [
+       "w",
+       "Syro-Malabar is a prefix reflecting the church's use of the East Syriac liturgy and origins in Malabar"
+      ],
+      [
+       "g",
+       "the shift to Malayam as the liturgical language after the Second Vatican Council"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Syro-Malabar Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syro-Malabar_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Malabar Catholic Church",
+     "url": "https://gedsh.bethmardutho.org/Malabar-Catholic-Church"
+    }
+   }
+  },
+  {
+   "id": "syro-malankara",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "malankara-orthodox-syrian",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سریانیی مالانکارای کاسۆلیک",
+    "orig": "മലങ്കര സുറിയാനി കത്തോലിക്കാ സഭ",
+    "en": "Syro-Malankara Catholic Church"
+   },
+   "begin": {
+    "t": "لە ٢٠ـی ٩ـی ١٩٣٠ مار ئیڤانیۆس، ئەسقەفێکی ئۆرتۆدۆکسی مالانکارا، خۆی و هاوکارەکانی لەگەڵ ڕۆما یەکیان گرت.",
+    "e": [
+     [
+      "w",
+      "The Malankara Syrian Catholic Church was formed on 20 September 1930 under the leadership of Ivanios"
+     ],
+     [
+      "g",
+      "came into existence in 1930 when the Syr. Orth. metropolitan Mar Ivanios"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مار ئیڤانیۆس (١٨٨٢ تا ١٩٥٣).",
+    "e": [
+     [
+      "g",
+      "Mar Ivanios (P. T. Geevarghese, 1882–1953)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کێراڵا و تامیل نادو لە هیندستان، لەگەڵ ڕەوەند لە ئەمریکا و ئەوروپا.",
+    "e": [
+     [
+      "g",
+      "1996 (Martandom, in Tamil Nadu)"
+     ],
+     [
+      "w",
+      "Catholicos of the Major Archdiocese of Trivandrum based in Kerala, India"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٤٨٧٬٢٤٧ کەس.",
+    "e": [
+     [
+      "e",
+      "Pattom, Kerala, India Major archiepiscopate 12 14 487,247"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ٢٠٠٥ پاپا یۆحەنا پۆڵسی دووەم پلەکەی بەرز کردەوە و سەرۆکەکەی ناسناوی کاسۆلیکۆسی هەیە.",
+     "e": [
+      [
+       "g",
+       "the status of the Malankara Catholic Church was raised by Pope John Paul II to that of a Major Archiepiscopal Church"
+      ],
+      [
+       "g",
+       "A year earlier, on 10 Feb. 2005, the status of the Malankara Catholic Church was raised"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە، بەڵام نوێژی سریانیی ڕۆژاوای پێشووی هێشتووەتەوە.",
+     "e": [
+      [
+       "w",
+       "is an Eastern Catholic sui iuris particular church that employs the West Syriac Rite"
+      ],
+      [
+       "g",
+       "This independent Catholic Church of W.-Syr. liturgical tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Syro-Malankara Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syro-Malankara_Catholic_Church"
+    },
+    "g": {
+     "title": "Gorgias Encyclopedic Dictionary of the Syriac Heritage: Malankara Catholic Church",
+     "url": "https://gedsh.bethmardutho.org/Malankara-Catholic-Church"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "armenian-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "armenian-apostolic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ئەرمەنیی کاسۆلیک",
+    "orig": "Հայ Կաթողիկէ Եկեղեցի",
+    "en": "Armenian Catholic Church"
+   },
+   "begin": {
+    "t": "لە ٢٦ـی ١١ـی ١٧٤٠ ئەبراهام پەترۆس ئەردزیڤیان بە یەکەم پاتریارکی ئەرمەنیی کاسۆلیک هەڵبژێردرا.",
+    "e": [
+     [
+      "w",
+      "was elected and declared the first Catholicos-Patriarch of the Armenian Catholic Church on November 26, 1740"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبراهام پەترۆسی یەکەم ئەردزیڤیان.",
+    "e": [
+     [
+      "w",
+      "Abraham-Pierre I Ardzivian was elected and declared the first Catholicos-Patriarch"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندەکەی بەیرووتە. لە سەرەتای سەدەی بیستەمدا لە ئەستەمبووڵ بوو.",
+    "e": [
+     [
+      "n",
+      "whose full title is \"the Patriarch of Cilicia of the Armenians\", and whose residence is at Constantinople"
+     ],
+     [
+      "w",
+      "Cathedral of Saint Elias and Saint Gregory the Illuminator, in Beirut, Lebanon"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٧٥٣٬٩٤٥ کەس.",
+    "e": [
+     [
+      "e",
+      "Cathedral of Saint Elias and Saint Gregory, Beirut, Lebanon Patriarchate 18 16 753,945"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە جینۆسایدی ئەرمەنییەکاندا (١٩١٥ تا ١٩١٨) خەڵکی کڵێساکە بەسەر وڵاتانی دراوسێدا، بەتایبەتی لوبنان و سووریادا، بڵاو بوونەوە.",
+     "e": [
+      [
+       "w",
+       "During the Armenian genocide in 1915–1918, the church was scattered in neighboring countries, mainly in Lebanon and Syria"
+      ]
+     ]
+    },
+    {
+     "t": "لە مانگی ١٢ـی ٢٠٢٦ پاتریارک ڕافایێل پەترۆسی بیست و یەکەم میناسیان، کە لە ساڵی ٢٠٢١ەوە پاتریارک بوو، بە بڕیاری سینۆد و ڕەزامەندیی پاپا لە کار لابرا. تا هەڵبژاردنی پاتریارکی نوێ، سەرپەرشتیارێک کڵێساکە بەڕێوە دەبات.",
+     "e": [
+      [
+       "vn-2026-12",
+       "Raphaël Bedros XXI Minassian, Patriarch of Cilicia of the Armenians since 2021, were removed from office"
+      ],
+      [
+       "vn-2026-12",
+       "Both patriarchal sees are now vacant and will be governed by Administrators designated in accordance with canon law until the election of their new Patriarchs"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بە پێچەوانەی کڵێسای نێردراویی ئەرمەنی، دەسەڵاتی پاپا و کۆڕی خەلقیدۆن قبووڵ دەکات. نوێژەکەی هەمان نوێژی ئەرمەنییە.",
+     "e": [
+      [
+       "w",
+       "It accepts the leadership of the bishop of Rome"
+      ],
+      [
+       "w",
+       "is historically common to all Armenian Christians"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Armenian Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Armenian_Catholic_Church"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Armenia",
+     "url": "https://www.newadvent.org/cathen/01736b.htm"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    },
+    "vn-2026-12": {
+     "title": "Synods remove Patriarchs of Antioch of Syrians and of Cilicia of Armenians (Vatican News)",
+     "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html"
+    }
+   }
+  },
+  {
+   "id": "coptic-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "coptic-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای قیبتیی کاسۆلیک",
+    "orig": "الكنيسة القبطية الكاثوليكية",
+    "en": "Coptic Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٧٤١ ئەسقەفێکی قیبتی بە ناوی ئەتاناسیۆس بوو بە کاسۆلیک. ساڵی ١٨٩٥ پاپا لیۆی سێزدەیەم پاتریارکگەکەی زیندوو کردەوە.",
+    "e": [
+     [
+      "w",
+      "In 1741, the Coptic bishop, Anba Athanasius of Jerusalem, became a Catholic"
+     ],
+     [
+      "n",
+      "when the patriarchate of Alexandria was restored by Leo XIII"
+     ],
+     [
+      "w",
+      "Pope Leo XIII in 1895 restored the Catholic patriarchate"
+     ]
+    ]
+   },
+   "place": {
+    "t": "میسر. ناوەندەکەی لە قاهیرەیە.",
+    "e": [
+     [
+      "w",
+      "The offices of the patriarchate are located in Cairo"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٢٥٣٬١٠٠ کەس.",
+    "e": [
+     [
+      "e",
+      "Cathedral of Our Lady, Cairo, Egypt Patriarchate 8 13 253,100"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێش ئەوە، ڕۆما چەند جار هەوڵی یەکگرتنی لەگەڵ قیبتییەکان دابوو، بەڵام سەرکەوتوو نەبوو. تەنانەت ئەتاناسیۆس خۆیشی گەڕایەوە بۆ کڵێسای قیبتیی ئۆرتۆدۆکس.",
+     "e": [
+      [
+       "w",
+       "Eventually, Athanasius returned to the Coptic Orthodox Church"
+      ],
+      [
+       "w",
+       "the Catholic Church has attempted to achieve reunion with the Copts in Egypt many times"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و بە نەریت و زمانی قیبتی نوێژ دەکات.",
+     "e": [
+      [
+       "w",
+       "the Coptic Catholic Church uses the Coptic Rite and the Coptic language (derived from Ancient Egyptian) in its liturgy"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Coptic Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Coptic_Catholic_Church"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Egypt",
+     "url": "https://www.newadvent.org/cathen/05329b.htm"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "ethiopian-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "ethiopian-orthodox-tewahedo",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی ئیتیۆپیا",
+    "en": "Ethiopian Catholic Church"
+   },
+   "begin": {
+    "t": "لە سەدەی حەڤدەیەمدا یەسووعییەکان هەوڵیان دا و ساڵی ١٦٢٢ پاشا سوسنیۆس کاسۆلیکی کرد بە ئایینی دەوڵەت، بەڵام زۆری نەخایاند. کڵێساکە بە شێوەی ئێستای ساڵی ١٩٣٠ دامەزرا.",
+    "e": [
+     [
+      "w",
+      "In 1622, Susenyos made Catholicism the state religion"
+     ],
+     [
+      "n",
+      "Father Paëz, succeeded in converting the Emperor Socinios himself"
+     ],
+     [
+      "w",
+      "Established in 1930, the church is organised under a metropolitan bishop"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیتیۆپیا، بە ناوەندی ئەدیسئەبابا.",
+    "e": [
+     [
+      "w",
+      "with Addis Ababa as the metropolitan see"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٨٠٬٥٦٨ کەس.",
+    "e": [
+     [
+      "e",
+      "Addis Ababa, Ethiopia Metropolitanate 4 4 80,568"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سوسنیۆس بە زۆر نەریتی لاتینی سەپاند. فاسیلیدیس، پاشای دوای ئەو، ساڵی ١٦٣٦ یەکێتیی لەگەڵ ڕۆما هەڵوەشاندەوە و مسیۆنێرەکانی دەرکرد یان کوشت.",
+     "e": [
+      [
+       "w",
+       "Susenyos used force to impose the Latinization"
+      ],
+      [
+       "w",
+       "His successor Fasilides in 1636 removed Mendes from the country, ended the union with Rome and removed or killed the remaining missionaries"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کۆڕی خەلقیدۆن و دەسەڵاتی پاپا قبووڵ دەکات. ئەم دوو خاڵە لە کڵێسای ئۆرتۆدۆکسی تەواحیدۆی جیا دەکەنەوە. نوێژەکەی بە زمانی گیعزە.",
+     "e": [
+      [
+       "w",
+       "It holds to the Christological doctrines defined at the Council of Chalcedon and accepts the universal jurisdiction of the pope"
+      ],
+      [
+       "w",
+       "it uses the Alexandrian Rite in the Geʽez language"
+      ],
+      [
+       "h",
+       "Ethiopian Catholic Church of the Alexandrian Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ethiopian Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ethiopian_Catholic_Church"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Abyssinia",
+     "url": "https://www.newadvent.org/cathen/01075e.htm"
+    },
+    "h": {
+     "title": "Ethiopian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/et.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "eritrean-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "ethiopian-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی ئێریتریا",
+    "en": "Eritrean Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ٢٠١٥ لە کڵێسای کاسۆلیکی ئیتیۆپیا جیا کرایەوە.",
+    "e": [
+     [
+      "w",
+      "It was established in 2015 when its territory was separated from the Ethiopian Catholic Church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئێریتریا، بە ناوەندی ئەسمەرا.",
+    "e": [
+     [
+      "e",
+      "Kidane Mehret Cathedral, Asmara, Eritrea"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ١٧٣٬٢٥١ کەس.",
+    "e": [
+     [
+      "e",
+      "Kidane Mehret Cathedral, Asmara, Eritrea Metropolitanate 4 4 173,251"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سەرەتاکەی بۆ قەشەی ئیتاڵی جوستینۆ دی یاکۆبیس دەگەڕێتەوە کە ساڵی ١٨٣٩ هات و لەجیاتیی لاتینی بە گیعزی نوێژی دەکرد.",
+     "e": [
+      [
+       "w",
+       "In 1839 Giustino de Jacobis, an Italian Vincentian priest, arrived as a missionary"
+      ],
+      [
+       "w",
+       "He preferred to employ the local liturgical rite in Geʽez rather than the Roman Rite in Latin"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەمان نەریتی نوێژی تەواحیدۆی هەیە، بەڵام لەگەڵ پاپای ڕۆما یەکگرتووە.",
+     "e": [
+      [
+       "w",
+       "is in full communion with the Pope of Rome, whereas the Eritrean Orthodox Tewahedo Church is not"
+      ],
+      [
+       "h",
+       "Eritrean Catholic Church of the Alexandrian Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Eritrean Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eritrean_Catholic_Church"
+    },
+    "h": {
+     "title": "Eritrean Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/er.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "romanian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "romanian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی ڕۆمانیا",
+    "orig": "Biserica Română Unită cu Roma, Greco-Catolică",
+    "en": "Romanian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "دوای ئەوەی هابسبورگ ترانسلڤانیای گرت، مەتران ئەتاناسی ئانگێل ساڵی ١٦٩٨ لەگەڵ ڕۆما یەکی گرت و ساڵی ١٧٠٠ سینۆدێک پەسەندی کرد.",
+    "e": [
+     [
+      "w",
+      "Metropolitan Atanasie Anghel entered into full communion with the See of Rome by the Act of"
+     ],
+     [
+      "w",
+      "Union of 1698, that was formalized by a synod of bishops on September 4, 1700"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆمانیا، بەتایبەتی ترانسلڤانیا.",
+    "e": [
+     [
+      "w",
+      "Following the Habsburg conquest of Transylvania in 1687"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەکان زۆر جیاوازن: کڵێسا دەڵێت نزیکەی ٤٧٣ هەزار، بەڵام لە سەرژمێریی ساڵی ٢٠٢١دا ١١٥٬٣٦٤ کەس بوون.",
+    "e": [
+     [
+      "e",
+      "Blaj, Romania Major archiepiscopate (Făgăraș and Alba Iulia) 7 8 473,710"
+     ],
+     [
+      "w",
+      "115,364 in the 2021 Romanian census"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٤٨ دەسەڵاتی کۆمۆنیستی هەر ١٢ ئەسقەفەکەی لادا و کڵێساکەی هەڵوەشاندەوە.",
+     "e": [
+      [
+       "w",
+       "deposed all 12 bishops of the Greek-Catholic Church on Stalin's orders"
+      ],
+      [
+       "w",
+       "After assuming political power in 1948, the Communist regime"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و بە زمانی ڕۆمانی نوێژی بیزەنتی دەکات.",
+     "e": [
+      [
+       "w",
+       "uses the Byzantine liturgical rite in the Romanian language"
+      ],
+      [
+       "h",
+       "Romanian Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Romanian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Romanian_Greek_Catholic_Church"
+    },
+    "h": {
+     "title": "Romanian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/ro.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "ruthenian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "eastern-catholic-churches",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی ڕووسێنی",
+    "orig": "Русиньска ґрекокатолицька церков",
+    "en": "Ruthenian Greek Catholic Church",
+    "aka": [
+     "Byzantine Catholic Church (لە ئەمریکا)"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٦٤٦ لە یەکگرتنی ئوژهۆرۆددا دەستی پێ کرد، کاتێک ڕووسینە ئۆرتۆدۆکسەکانی چیاکانی کارپات لەگەڵ پاپا یەکیان گرت.",
+    "e": [
+     [
+      "w",
+      "The church originated at the Union of Uzhhorod in 1646, when Orthodox East Slavs"
+     ],
+     [
+      "w",
+      "with a Rusyn identity in the Carpathian Mountains returned to communion with the Pope"
+     ],
+     [
+      "n",
+      "Since that time the Ruthenian people (including the Greek Slovaks) in the Kingdom of Hungary have acknowledged the pope as the visible head"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژاوای ئۆکرانیا (موکاچێڤۆ)، کۆماری چیک و ئەمریکا (پیتسبێرگ).",
+    "e": [
+     [
+      "w",
+      "Its numerically largest jurisdiction is in Europe, the Greek Catholic Eparchy of Mukachevo"
+     ],
+     [
+      "w",
+      "The Metropolis of Pittsburgh is the church's self-governing jurisdiction in the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٣٦٥٬٨٨٣ کەس.",
+    "e": [
+     [
+      "e",
+      "Cathedral of Saint John the Baptist, Pittsburgh, United States Metropolitanate 6 8 365,883"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئەمریکا ئەسقەفە لاتینییەکان لە قەشە ژندارەکانیان ناڕازی بوون و ئەمە بوو بە کێشەیەکی گەورە.",
+     "e": [
+      [
+       "w",
+       "Members of the predominant Latin Church Catholic hierarchy were sometimes disturbed by what they"
+      ],
+      [
+       "w",
+       "saw as the innovation, for the United States, of a married Catholic clergy"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نەریت و یاساکانی بیزەنتییە.",
+     "e": [
+      [
+       "w",
+       "It uses the Byzantine Rite for its liturgies, laws, and cultural identity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ruthenian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ruthenian_Greek_Catholic_Church"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Greek Catholics in America",
+     "url": "https://www.newadvent.org/cathen/06744a.htm"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "italo-albanian",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "eastern-catholic-churches",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی ئەلبانییەکانی ئیتاڵیا",
+    "orig": "Chiesa cattolica italo-albanese",
+    "en": "Italo-Albanian Catholic Church"
+   },
+   "begin": {
+    "t": "لە سەدەی پازدەیەمدا ئەو ئەلبانییانە هێنایان بۆ ئیتاڵیا کە لە دەست عوسمانییەکان هەڵاتبوون. گەورەترین کۆچیان لەنێوان ١٤٦٧ و ١٤٧٠دا بوو، دوای مردنی ئەسکەندەربەگ.",
+    "e": [
+     [
+      "w",
+      "The Byzantine rite was brought to Italy in the 15th century by Albanian exiles fleeing from Albania, Epirus and Morea"
+     ],
+     [
+      "c",
+      "Besides the first large emigration of Albanians which took place between 1467 and 1470, after the death of the celebrated Scanderbeg"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کالابریا، سیسیلیا و دێری گرۆتافێراتا لە نزیک ڕۆما.",
+    "e": [
+     [
+      "w",
+      "that of Lungro in Calabria, that of Piana degli Albanesi in Sicily, and a Territorial Abbacy of Saint Mary of Grottaferrata in Lazio"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٥٥٬٩٠٩ کەس.",
+    "e": [
+     [
+      "e",
+      "Italo-Albanian Catholic Church 1577 Several No unified structure 3 2 55,909"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩١٩ەوە ئەسقەفی خۆی هەیە. پێشتر لەژێر دەسەڵاتی ئەسقەفە لاتینییەکاندا بوو.",
+     "e": [
+      [
+       "w",
+       "Until 1919, the Italo-Greeks were subject to the jurisdiction of the Latin diocesan bishops"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و هیچ کات لە پاپا جیا نەبووەتەوە، بەڵام نوێژی بیزەنتییە و بە یۆنانی و ئەلبانی دەکرێت.",
+     "e": [
+      [
+       "w",
+       "The fact that the church has never broken away from the See of Rome is a rare testimony"
+      ],
+      [
+       "w",
+       "It uses two liturgical languages: Koine Greek, the traditional language of the Eastern Churches, and Albanian"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Italo-Albanian Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Italo-Albanian_Catholic_Church"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Italo-Greeks",
+     "url": "https://www.newadvent.org/cathen/08206a.htm"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "slovak-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "ruthenian-greek-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی سلۆڤاکیا",
+    "orig": "Gréckokatolícka cirkev na Slovensku",
+    "en": "Slovak Greek Catholic Church"
+   },
+   "begin": {
+    "t": "لە یەکگرتنی ئوژهۆرۆد (١٦٤٦)ـەوە هاتووە و چەند سەدە لەگەڵ کڵێسای ڕووسێنیدا یەک مێژوویان هەبوو. ئەسقەفگەی پرێشۆڤ ساڵی ١٨١٨ دامەزرا.",
+    "e": [
+     [
+      "w",
+      "was intertwined with that of the Ruthenian Greek Catholic Church"
+     ],
+     [
+      "w",
+      "The eparchy of Prešov, created on September 22, 1818"
+     ],
+     [
+      "w",
+      "the unanimous acceptance of the Union of Uzhhorod in the territory that includes present day eastern Slovakia in 1646"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سلۆڤاکیا.",
+    "e": [
+     [
+      "w",
+      "is a sui iuris (autonomous) Eastern Catholic church based in Slovakia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٢١٠٬٠٦١ کەس.",
+    "e": [
+     [
+      "e",
+      "Prešov, Slovakia Metropolitanate (Prešov) 4 6 210,061"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمۆنیستەکان ساڵی ١٩٥٠ بە زۆر کردیانە ئۆرتۆدۆکس. ساڵی ١٩٦٨ لە بەهاری پراگدا ڕێگەیان درا بگەڕێنەوە.",
+     "e": [
+      [
+       "w",
+       "signed a document declaring that the union with Rome was disbanded"
+      ],
+      [
+       "w",
+       "During the Prague Spring in 1968, the former Greek Catholic parishes were allowed to restore communion with Rome"
+      ],
+      [
+       "w",
+       "After communists seized the country in April 1950"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی بیزەنتییە.",
+     "e": [
+      [
+       "w",
+       "Its liturgical rite is the Byzantine Rite"
+      ],
+      [
+       "h",
+       "Slovak Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Slovak Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Slovak_Greek_Catholic_Church"
+    },
+    "h": {
+     "title": "Slovak Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/sk.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "hungarian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "ruthenian-greek-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی هەنگاریا",
+    "orig": "Magyar görögkatolikus egyház",
+    "en": "Hungarian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "لە ٨ـی ٦ـی ١٩١٢ پاپا پیۆسی دەیەم ئەسقەفگەی هایدوودۆرۆگی بۆ کڵێساکانی هەنگاریزمان دامەزراند.",
+    "e": [
+     [
+      "w",
+      "Finally, on 8 June 1912, Pope Pius X established the Eparchy of Hajdúdorog for the 162 Hungarian-speaking Greek Catholic parishes"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هەنگاریا، بەتایبەتی باکووری ڕۆژهەڵات.",
+    "e": [
+     [
+      "w",
+      "Hungary's Eastern Catholics were originally concentrated in what is now northeastern Hungary"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ساڵنامەی ڤاتیکان (٢٠٢٣) ٢٩٦٬٨٣٠ کەس.",
+    "e": [
+     [
+      "e",
+      "Debrecen, Hungary Metropolitanate (Hajdúdorog) 3 4 296,830"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەدەی نۆزدەیەمدا تێکۆشان بۆ ئەوەی بە هەنگاری نوێژ بکەن. ساڵی ٢٠١٥ پاپا فرانسیس کردی بە مەترانگە.",
+     "e": [
+      [
+       "w",
+       "set up an organization to promote the liturgical use of the Hungarian language"
+      ],
+      [
+       "w",
+       "On 20 March 2015, Pope Francis elevated the Hungarian Church to a metropolitanate with Debrecen as its metropolitan see"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی بیزەنتی بە زمانی هەنگاری دەکات.",
+     "e": [
+      [
+       "w",
+       "Its liturgical usage is that of the Byzantine Rite in the Hungarian language"
+      ],
+      [
+       "h",
+       "Hungarian Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Hungarian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hungarian_Greek_Catholic_Church"
+    },
+    "h": {
+     "title": "Hungarian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/hu.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "bulgarian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "bulgarian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی بولگاریا",
+    "orig": "Българска гръкокатолическа църква",
+    "en": "Bulgarian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٨٦١ یۆسف سۆکۆلسکی لەگەڵ وەفدێک چووە ڕۆما و پاپا پیۆسی نۆیەم کردی بە سەرۆکی کاسۆلیکە ڕۆژهەڵاتییەکانی بولگاریا.",
+    "e": [
+     [
+      "w",
+      "In 1861, archimandrite Joseph Sokolsky led a delegation to Rome, where he was received by Pope Pius IX"
+     ],
+     [
+      "n",
+      "consecrated a priest named Solkolski its first Vicar Apostolic of Uniat Bulgaria"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بولگاریا، بە ناوەندی سۆفیا.",
+    "e": [
+     [
+      "w",
+      "The church is organized as a single eparchy—the Bulgarian Greek Catholic Eparchy of Sofia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٠ هەزار کەس (ساڵنامەی ڤاتیکان ٢٠٢٣).",
+    "e": [
+     [
+      "e",
+      "Cathedral of the Dormition, Sofia, Bulgaria Eparchy (Sofia) 1 1 10,000"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بولگارەکان دەیانویست لە دەسەڵاتی یۆنانیی قوستەنتینییە ڕزگار بن.",
+    "e": [
+     [
+      "w",
+      "in the hope that union with Rome would gain their church the freedom they felt Constantinople was denying them"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم داواکە ساڵی ١٨٥٩ لە شاری کوکوشەوە بۆ پاپا نووسرا.",
+     "e": [
+      [
+       "w",
+       "In 1859, Kukush citizens wrote a letter to the Pope, in which they acknowledged his administrative and spiritual leadership"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و بە بولگاری نوێژی بیزەنتی دەکات.",
+     "e": [
+      [
+       "w",
+       "The church's liturgical usage is that of the Byzantine Rite in the Bulgarian language"
+      ],
+      [
+       "h",
+       "Bulgarian Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Bulgarian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bulgarian_Greek_Catholic_Church"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Bulgaria",
+     "url": "https://www.newadvent.org/cathen/03046a.htm"
+    },
+    "h": {
+     "title": "Bulgarian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/bg.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "croatian-serbian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "serbian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی کرواتیا و سربیا",
+    "orig": "Grkokatolička crkva u Hrvatskoj i Srbiji",
+    "en": "Greek Catholic Church of Croatia and Serbia"
+   },
+   "begin": {
+    "t": "لە یەکگرتنی مارچا لە ساڵی ١٦١١دا دەستی پێ کرد. خەڵکەکە لە دەست عوسمانییەکان لە بۆسنیا و سلاڤۆنیاوە هەڵاتبوون.",
+    "e": [
+     [
+      "w",
+      "The Greek Catholic Church in Croatia and Serbia originated from the Union of Marča in 1611"
+     ],
+     [
+      "w",
+      "who fled before the Turks from Bosnia and Slavonia"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەسقەفگەی کریژێڤتسی بۆ کرواتیا، سلۆڤینیا و بۆسنیا و ئەسقەفگەی ڕوسکی کرستور بۆ سربیا.",
+    "e": [
+     [
+      "w",
+      "It consists of the Greek Catholic Eparchy of Križevci, covering Croatia, Slovenia, Bosnia and Herzegovina, and the Greek Catholic Eparchy of Ruski Krstur, covering Serbia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٤٤ هەزار کەس (ساڵنامەی ڤاتیکان ٢٠٢٣).",
+    "e": [
+     [
+      "e",
+      "Greek Catholic Church in Croatia and Serbia 1611 Several No unified structure 2 2 44,300"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٧٧٧ ئیمپراتۆرە ماریا تێرێزا ئەسقەفگەیەکی تایبەتی بۆ دامەزراندن.",
+     "e": [
+      [
+       "n",
+       "In 1777 Maria Theresa secured the erection of a diocese for the Uniat Greeks"
+      ]
+     ]
+    },
+    {
+     "t": "سەرکردایەتییەکی یەکگرتووی نییە: یەکێکیان سەر بە سەرە ئەسقەفی زاگرێبە و ئەوی تر ڕاستەوخۆ سەر بە پاپایە.",
+     "e": [
+      [
+       "w",
+       "Although the two eparchies are canonically linked, the church has no unified structure"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی بیزەنتییە.",
+     "e": [
+      [
+       "w",
+       "is a particular (sui iuris) Eastern Catholic church in full communion with the Catholic Church"
+      ],
+      [
+       "h",
+       "Križevci Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Greek Catholic Church in Croatia and Serbia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Catholic_Church_of_Croatia_and_Serbia"
+    },
+    "n": {
+     "title": "Catholic Encyclopedia: Croatia",
+     "url": "https://www.newadvent.org/cathen/04510a.htm"
+    },
+    "h": {
+     "title": "Križevci Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/kr.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "macedonian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "croatian-serbian-greek-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی مەکدۆنیا",
+    "orig": "Македонска грчкокатоличка црква",
+    "en": "Macedonian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٨٨٣ یەکەم ئەسقەفی بۆ دانرا. لە مانگی ١ـی ٢٠٠١دا لە ئەسقەفگەی کریژێڤتسی جیا کرایەوە و سەربەخۆ بوو.",
+    "e": [
+     [
+      "w",
+      "An apostolic exarch was appointed for Bulgarian Catholic Apostolic Vicariate of Macedonia as early as 1883"
+     ],
+     [
+      "w",
+      "In January 2001, a separate Greek Catholic Apostolic Exarchate of Macedonia was formed"
+     ]
+    ]
+   },
+   "place": {
+    "t": "مەکدۆنیای باکوور، بە ناوەندی سترومیتسا.",
+    "e": [
+     [
+      "e",
+      "Cathedral of the Assumption, Strumica, North Macedonia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١١ هەزار کەس (٢٠١٧).",
+    "e": [
+     [
+      "w",
+      "As of 2017[update], the church's membership was estimated at approximately 11,374 faithful"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا یەک ئەسقەفگەی هەیە.",
+     "e": [
+      [
+       "w",
+       "comprises a single eparchy, the Macedonian Catholic Eparchy of the Assumption of the Blessed Virgin Mary in Strumica-Skopje"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و بە زمانی مەکدۆنی نوێژ دەکات.",
+     "e": [
+      [
+       "w",
+       "in full union with the Catholic Church, which uses the Macedonian language in its liturgy"
+      ],
+      [
+       "h",
+       "Macedonian Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Macedonian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Macedonian_Greek_Catholic_Church"
+    },
+    "h": {
+     "title": "Macedonian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/mk.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "greek-byzantine-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "church-of-greece",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی بیزەنتیی یۆنان",
+    "orig": "Ελληνόρρυθμη Καθολική Εκκλησία",
+    "en": "Greek Byzantine Catholic Church"
+   },
+   "begin": {
+    "t": "لە هەشتاکانی سەدەی نۆزدەیەمدا یەکەم کڵێسایان لە گوندێکی تراکیا بۆ دروست کرا. ساڵی ١٩١١ یەکەم ئەسقەفیان بۆ دانرا.",
+    "e": [
+     [
+      "w",
+      "it was not until the 1880s that a particular church specifically for Greek Catholics"
+     ],
+     [
+      "w",
+      "who followed the Byzantine rite was built in the village of Malgara in Thrace"
+     ],
+     [
+      "w",
+      "in 1911, he received episcopal consecration and was put in charge of the newly established ordinariate for Greek Byzantine Rite Catholics"
+     ]
+    ]
+   },
+   "place": {
+    "t": "یۆنان و تورکیا (ئەستەمبووڵ).",
+    "e": [
+     [
+      "w",
+      "Its membership includes inhabitants of Greece and Turkey, with some links in Italy and Corsica"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٦ هەزار کەس (ساڵنامەی ڤاتیکان ٢٠٢٣).",
+    "e": [
+     [
+      "e",
+      "Greek Byzantine Catholic Church 1911 Several No unified structure 2 2 6,017"
+     ],
+     [
+      "e",
+      "Membership numbers from Annuario Pontificio (2023)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای جەنگی یۆنان و تورکیا زۆربەیان بەرەو ئەسینا و یانیتسا کۆچیان کرد.",
+     "e": [
+      [
+       "w",
+       "the Greek Catholics of Malgara and of the neighbouring village of Daudeli moved to Giannitsa in Macedonia"
+      ],
+      [
+       "w",
+       "many of those who lived in Istanbul emigrated or fled to Athens"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی بیزەنتی بە زمانی یۆنانی دەکات.",
+     "e": [
+      [
+       "w",
+       "uses the Byzantine Rite in Koine Greek and Modern Greek"
+      ],
+      [
+       "h",
+       "Greek Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Greek Byzantine Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greek_Byzantine_Catholic_Church"
+    },
+    "h": {
+     "title": "Greek Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/gr.html"
+    },
+    "e": {
+     "title": "Eastern Catholic Churches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Catholic_Churches"
+    }
+   }
+  },
+  {
+   "id": "albanian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "italo-albanian",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی ئەلبانیا",
+    "orig": "Kisha Bizantino-Katolike Shqiptare",
+    "en": "Albanian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٨٩٥ چەند گوندێکی نزیک ئێلباسان بڕیاریان دا ببن بە کاسۆلیک. لە سەرەتای سەدەی بیستەمدا قەشە جۆرج گێرمانۆس کۆمەڵەیەکی لە ئێلباسان دامەزراند.",
+    "e": [
+     [
+      "w",
+      "In 1895 a group of villages in Mali Shpati, southeast of Elbasan in central Albania, decided to become Catholic"
+     ],
+     [
+      "w",
+      "concluded a definitive movement of Catholic unity formed in Elbasan"
+     ]
+    ]
+   },
+   "place": {
+    "t": "باشووری ئەلبانیا.",
+    "e": [
+     [
+      "w",
+      "whose members live in Albania under the pastoral governance of the Apostolic Administration of Southern Albania"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٩٨ هیچ کڵێسا و قەشەیەکی بیزەنتییان نەمابوو. دواتر کڵێسایەکی بچووک لە ئێلباسان کرایەوە.",
+     "e": [
+      [
+       "w",
+       "By 1998 there were no parishes or priests for the few Byzantine Catholic faithful"
+      ],
+      [
+       "w",
+       "Later a small Byzantine parish was established in Elbasan"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نەریتی بیزەنتییە. لە مێژوو و نەریتدا نزیکە لە کڵێسای ئەلبانییەکانی ئیتاڵیا.",
+     "e": [
+      [
+       "w",
+       "is closely linked to the Italo-Albanian Catholic Church, the two sharing much of their history, identity and tradition in common"
+      ],
+      [
+       "h",
+       "Albanian Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Albanian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Albanian_Greek_Catholic_Church"
+    },
+    "h": {
+     "title": "Albanian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/al.html"
+    }
+   }
+  },
+  {
+   "id": "russian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "russian-orthodox",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی ڕووسیا",
+    "orig": "Российская грекокатолическая церковь",
+    "en": "Russian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "بیری فەیلەسووف ڤلادیمیر سۆلۆڤیۆڤ (١٨٥٣ تا ١٩٠٠) کاریگەریی زۆری هەبوو. ساڵی ١٩١٧ ناوەندێکی کڵێسایی بۆ دانرا.",
+    "e": [
+     [
+      "w",
+      "The modern Russian Catholic Church owes much to the inspiration of poet and philosopher Vladimir Sergeyevich Solovyov (1853–1900)"
+     ],
+     [
+      "w",
+      "An exarchate was established in 1917, and Soviet repression meant that Eastern Catholics went underground"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٣ هەزار ئەندام (٢٠١٩).",
+    "e": [
+     [
+      "w",
+      "As of 2019[update], there were around 3,000 members of the church"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم سەرۆکیان، لیۆنید فیۆدۆرۆڤ، زیاتر لە دە ساڵ لەلایەن سۆڤیەتەوە زیندانی و دوورخراوە بوو و ساڵی ١٩٣٥ مرد.",
+     "e": [
+      [
+       "w",
+       "Leonid Feodorov was the first Exarch of Russia, and was imprisoned and exiled by the Soviets for over a decade before his death in 1935"
+      ]
+     ]
+    },
+    {
+     "t": "ئێستا ئەسقەفی خۆی نییە.",
+     "e": [
+      [
+       "w",
+       "Since the 1950s both Russian Catholic exarchates have been vacant"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی بیزەنتییە.",
+     "e": [
+      [
+       "w",
+       "is a sui iuris (self-governing) Byzantine Rite Eastern Catholic particular church"
+      ],
+      [
+       "h",
+       "Russian Catholic Church of the Byzantine Tradition"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Russian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Russian_Greek_Catholic_Church"
+    },
+    "h": {
+     "title": "Russian Catholic Church [Catholic-Hierarchy]",
+     "url": "https://www.catholic-hierarchy.org/rite/ru.html"
+    }
+   }
+  },
+  {
+   "id": "belarusian-greek-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "eastern-catholic-churches",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یۆنانیی کاسۆلیکی بێلاڕووس",
+    "orig": "Беларуская грэка-каталіцкая царква",
+    "en": "Belarusian Greek Catholic Church"
+   },
+   "begin": {
+    "t": "لە یەکگرتنی بریست (١٥٩٥ و ١٥٩٦)ـەوە هاتووە و سەرەتا زۆربەی یەکگرتووەکان بێلاڕووسی بوون.",
+    "e": [
+     [
+      "w",
+      "were at first mainly Belarusian"
+     ],
+     [
+      "w",
+      "It is the heir within Belarus to the Union of Brest and the Ruthenian Uniate Church"
+     ],
+     [
+      "c",
+      "for the union of the Ruthenians with Catholicism"
+     ],
+     [
+      "w",
+      "The Christians who, through the Union of Brest (1595–96), entered full communion"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بێلاڕووس و لەندەن.",
+    "e": [
+     [
+      "w",
+      "Church of St Cyril of Turau and All the Patron Saints of the Belarusian People, London, England, U.K. and Minsk, Belarus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەپێی مێژوونووس ئەناتۆل تاراس، ساڵی ١٧٩٥ نزیکەی ٨٠٪ی مەسیحییەکانی بێلاڕووس سەر بەم کڵێسایە بوون. ڕووسیا ساڵی ١٨٣٩ بە زۆر خستیە ناو کڵێسای ئۆرتۆدۆکسەوە.",
+     "e": [
+      [
+       "w",
+       "around 80% of Christians in Belarus were Greek Catholics"
+      ],
+      [
+       "w",
+       "convoked in February 1839 a synod that was held in Polatsk on 25 March 1839"
+      ],
+      [
+       "w",
+       "by 1795, around 80% of Christians in Belarus were Greek Catholics"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٩٠ەوە دووبارە کڵێسای گەڕەکی بۆ کرایەوە.",
+     "e": [
+      [
+       "w",
+       "when in 1990 the first Greek-Catholic parishes could be organized in Belarus"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی کاسۆلیکی هەیە و نوێژی بیزەنتییە.",
+     "e": [
+      [
+       "w",
+       "entered full communion with the See of Rome while keeping their Byzantine liturgy in the Church Slavonic language"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Belarusian Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Belarusian_Greek_Catholic_Church"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Union of Brest",
+     "url": "https://www.newadvent.org/cathen/15130a.htm"
+    }
+   }
+  },
+  {
+   "id": "gallicanism",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "گالیکانیزم (سەربەخۆیی کڵێسای فەرەنسا)",
+    "orig": "Gallicanisme",
+    "en": "Gallicanism"
+   },
+   "begin": {
+    "t": "بیرەکانی لە کۆتاییی سەدەکانی ناوەڕاستەوە لە فەرەنسا هەبوون. «جاڕنامەی قەشەکانی فەرەنسا» لە ساڵی ١٦٨٢دا بە ڕوونترین شێوە نووسیینیەوە.",
+    "e": [
+     [
+      "e",
+      "which characterized the life of the Catholic Church in france from the late Middle Ages to the French Revolution"
+     ],
+     [
+      "c",
+      "a summary of the famous Declaration of the Clergy of France of 1682"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کڵێسای کاسۆلیک لە کۆڕی یەکەمی ڤاتیکان (١٨٦٩ تا ١٨٧٠)دا «پارێزراویی پاپا لە هەڵە»ی کرد بە باوەڕی فەرمی. ئەمە پێچەوانەی بیری گالیکانی بوو.",
+    "e": [
+     [
+      "w",
+      "This eventually led to the definition by the Roman Catholic Church of the dogma of papal infallibility at the First Vatican Council"
+     ],
+     [
+      "v",
+      "the First Vatican Council (1869–1870)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "فەرەنسا. لە سەدەی هەژدەیەمدا گەیشتە هۆڵەندا و دەوروبەریشی.",
+    "e": [
+     [
+      "w",
+      "In the 18th century, it spread to the Low Countries, especially the Netherlands"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە کڵێسا جیا نەبوونەوە. لایەنگرانی دانیان بە پلەی یەکەمی پاپادا دەنا و بیرەکانیان بە بابەتی باوەڕ نەدەزانی.",
+     "e": [
+      [
+       "c",
+       "by no means contested the pope's primacy in the Church, and never claimed for their ideas the force of articles of faith"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت دەسەڵاتی پاپا دەبێت سنووردار بێت، بۆ بەهێزکردنی ئەسقەفەکان و پاشا.",
+     "e": [
+      [
+       "c",
+       "tended chiefly to a restraint of the pope's authority in the Church in favour of that of the bishops and the temporal ruler"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت بڕیاری پاپا تەنیا کاتێک لە هەڵە پارێزراوە کە ئەسقەفەکان لەگەڵیدا بن، هەروەها کۆڕی گشتی لە پاپا سەرتر بوو.",
+     "e": [
+      [
+       "c",
+       "who alone could, by their assent, give to his decrees that infallible authority which, of themselves, they lacked"
+      ],
+      [
+       "w",
+       "It was lawful to appeal from him to a future council"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Gallicanism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gallicanism"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Gallicanism",
+     "url": "https://www.newadvent.org/cathen/06351a.htm"
+    },
+    "e": {
+     "title": "Gallicanism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/gallicanism"
+    },
+    "v": {
+     "title": "Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catholic_Church"
+    }
+   }
+  },
+  {
+   "id": "febronianism",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "gallicanism",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "فێبرۆنیانیزم",
+    "orig": "Febronianismus",
+    "en": "Febronianism"
+   },
+   "begin": {
+    "t": "ساڵی ١٧٦٣ بە کتێبێکی یۆهان نیکۆلاوس فۆن هۆنتهایم دەستی پێ کرد، کە بە ناوی خوازراوی فێبرۆنیوس بڵاوی کردەوە.",
+    "e": [
+     [
+      "e",
+      "under the pseudonym Justinus Febronius, in The State of the Church and the Legitimate Authority of the"
+     ],
+     [
+      "e",
+      "Roman Pontiff, a Book Composed for the Purpose of Uniting in Religion Dissident Christians (Frankfurt 1763)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هۆنتهایم (١٧٠١ تا ١٧٩٠)، یاریدەدەری ئەسقەفی تریێر.",
+    "e": [
+     [
+      "e",
+      "developed by Johann Nikolaus von hontheim (1701–90), Auxiliary Bishop of Trier"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ساڵی ١٧٧٨ داوا لە هۆنتهایم کرا لە بۆچوونەکەی پاشگەز ببێتەوە.",
+    "e": [
+     [
+      "w",
+      "but it was some years later, in 1778, that Hontheim was called to retract"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەڵمانیا.",
+    "e": [
+     [
+      "w",
+      "was a powerful movement within the Catholic Church in Germany, in the latter part of the 18th century"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دەیویست بە کەمکردنەوەی دەسەڵاتی پاپا پرۆتستانتەکان بگەڕێنێتەوە بۆ کڵێسا.",
+     "e": [
+      [
+       "c",
+       "to facilitate the reconciliation of the Protestant bodies with the Church by diminishing the power of the Holy See"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیگوت پاپا زۆر دەسەڵاتی بۆ خۆی داناوە کە مەسیح پێی نەداوە. کڵێسا پاشایەتی نییە و هەموو ئەسقەفەکان یەکسانن.",
+     "e": [
+      [
+       "e",
+       "Its thesis is that the papacy claims many powers not given by Christ or exercised in the Church of the first eight centuries"
+      ],
+      [
+       "e",
+       "The Church is not monarchical"
+      ],
+      [
+       "e",
+       "As all bishops are equal, the pope has no jurisdiction outside his own see"
+      ]
+     ]
+    },
+    {
+     "t": "دەیگوت پاپا لە خوار کۆڕی گشتییەوەیە.",
+     "e": [
+      [
+       "c",
+       "The pope is subordinate to the general council"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Febronianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Febronianism"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Febronianism",
+     "url": "https://www.newadvent.org/cathen/06023a.htm"
+    },
+    "e": {
+     "title": "Febronianism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/febronianism"
+    }
+   }
+  },
+  {
+   "id": "jansenism",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "یانسێنیزم",
+    "orig": "Jansénisme",
+    "en": "Jansenism"
+   },
+   "begin": {
+    "t": "بە کتێبی «ئۆگستین»ی کۆرنێلیوس یانسێن دەستی پێ کرد کە ساڵی ١٦٤٠ دوای مردنی خۆی بڵاو کرایەوە.",
+    "e": [
+     [
+      "e",
+      "Cornelius Jansen's augustinus (published 1640)"
+     ],
+     [
+      "e",
+      "named after Cornelius jan sen, bishop of Ypres (1585–1638)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کۆرنێلیوس یانسێن، ئەسقەفی ئیپەر. دوای ئەو هاوڕێکەی، سەرۆکی دێری سان سیران، لە فەرەنسا بڵاوی کردەوە.",
+    "e": [
+     [
+      "c",
+      "from whom Jansenism derives its origin and name"
+     ],
+     [
+      "e",
+      "abbot of Saint-Cyran, was instrumental in influencing post-Tridentine renewal"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کاریگەرییەکەی لەسەر کڵێسا و سیاسەت تا کۆتاییی سەدەی هەژدەیەم مایەوە.",
+    "e": [
+     [
+      "e",
+      "exerted a deep influence over church, society, and politics until the end of the 18th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "فەرەنسا، بەلجیکا و هۆڵەندا.",
+    "e": [
+     [
+      "c",
+      "it spread rapidly throughout Belgium, Holland, and France"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دژی یەسووعییەکان بوون و پێیان وابوو لە ئاکار و باوەڕدا سستن.",
+    "e": [
+     [
+      "w",
+      "as a rigorist reaction against perceived moral and theological laxity associated particularly with the Society of Jesus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەندیان دێری ژنانی پۆرت ڕۆیاڵ بوو لە نزیک پاریس. ساڵی ١٧٠٨ دێرەکە داخرا.",
+     "e": [
+      [
+       "w",
+       "In 1708, the Abbey of Port-Royal, a center of Jansenist thought, was closed"
+      ]
+     ]
+    },
+    {
+     "t": "پاپا ساڵی ١٦٥٣ پێنج ڕستەی بیرەکانیانی مەحکووم کرد و ساڵی ١٧١٣یش بە بڕیاری «ئونیگێنیتوس» زیاتری مەحکووم کرد.",
+     "e": [
+      [
+       "w",
+       "In 1653, Pope Innocent X condemned five ideas from Jansenism"
+      ],
+      [
+       "w",
+       "In 1713, Clement XI issued the bull Unigenitus, which further condemned Jansenist teachings"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت مرۆڤ تەنیا بە نیعمەتی خوا ڕزگاری دەبێت و ویستی ئازادی مرۆڤ ڕۆڵێکی کەمی هەیە. خۆیان دەیانگوت ئەمە تەنیا فێرکاریی ئۆگستینی پیرۆزە.",
+     "e": [
+      [
+       "w",
+       "which emphasized the necessity of divine grace and the limited role of human"
+      ],
+      [
+       "w",
+       "free will in salvation, drawing heavily on the doctrines of Augustine of Hippo"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانویست ژیانی مەسیحی توند و پڕ لە تۆبە بێت.",
+     "e": [
+      [
+       "w",
+       "the subjection of one's whole life to a demanding form of Christianity"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "گرووپێکی یەکدەست نەبوون. ناوی «یانسێنیست» زۆر جار بۆ کەسانی زۆر جیاواز بەکار هاتووە.",
+    "e": [
+     [
+      "e",
+      "The generic term suggests an ideological homogeneity that never existed"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Jansenism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jansenism"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Jansenius and Jansenism",
+     "url": "https://www.newadvent.org/cathen/08285a.htm"
+    },
+    "e": {
+     "title": "Jansenism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/jansenism"
+    }
+   }
+  },
+  {
+   "id": "quietism",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "کوایتیزم (ئارامخوازان)",
+    "orig": "Quietismus",
+    "en": "Quietism"
+   },
+   "begin": {
+    "t": "لە حەفتاکان و هەشتاکانی سەدەی حەڤدەیەمدا لە ئیتاڵیا، ئیسپانیا و فەرەنسا بڵاو بووەوە.",
+    "e": [
+     [
+      "w",
+      "that rose in popularity in France, Italy, and Spain during the late 1670s and 1680s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشەی ئیسپانی میگێل دی مۆلینۆس، بە کتێبێکی ڕێنمایی ڕۆحی کە ساڵی ١٦٧٥ لە ڕۆما چاپ کرا.",
+    "e": [
+     [
+      "c",
+      "It was the Spaniards Michael de Molinos who developed Quietism in the strictest sense of the term"
+     ],
+     [
+      "c",
+      "from his \"Dux spiritualis\" (Rome, 1675)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "پاپا ئینۆسێنتی یازدەیەم ساڵی ١٦٨٧ مەحکوومی کرد.",
+    "e": [
+     [
+      "w",
+      "were finally condemned by Pope Innocent XI in the papal bull of 1687 entitled Coelestis Pastor"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە فەرەنسا خاتوو گویۆن و ئەسقەف فێنێلۆن شێوەیەکی نەرمتریان هەبوو.",
+     "e": [
+      [
+       "c",
+       "Out of their teaching developed the less radical form known as Semiquietism, whose principle advocates were Fénelon and Madame Guyon"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "مۆلینۆس دەیگوت باشترین نوێژ بێدەنگی و وازهێنانی تەواوی ویستی خۆتە، تا خوا لە ناختدا کار بکات.",
+     "e": [
+      [
+       "w",
+       "Molinos recommended absolute passivity and contemplation in total repose of the spirit"
+      ],
+      [
+       "c",
+       "remains passive while God acts within it"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "وشەی «کوایتیزم» دروستکراوی نەیارەکانیانە. هیچ نووسەرێک هەموو ئەو بیرانەی نەبووە کە دەدرێنە پاڵیان.",
+    "e": [
+     [
+      "w",
+      "\"Quietism\" was a creation of its opponents, a somewhat artificial systematisation"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Quietism (Christian contemplation) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quietism_(Christian_philosophy)"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Quietism",
+     "url": "https://www.newadvent.org/cathen/12608c.htm"
+    }
+   }
+  },
+  {
+   "id": "alumbrados",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەلومبرادۆس (ڕووناککراوەکان)",
+    "orig": "Alumbrados",
+    "en": "Alumbrados"
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی پازدەیەمدا لە ئیسپانیا. ناوەکە یەکەم جار لە نامەیەکی ساڵی ١٤٩٤دا هاتووە.",
+    "e": [
+     [
+      "e",
+      "The name was first so used in a letter from a Franciscan friar to Cardinal ximÉnez de cisneros in 1494"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لە یەکەم سەرکردەکانیان ژنێک بە ناوی ئیسابێل دی لا کرووز بوو، لەگەڵ پێدرۆ ڕویز دی ئالکاراز.",
+    "e": [
+     [
+      "w",
+      "which had emerged from the trials of the alumbrados' first leaders, Isabel de la Cruz and Pedro Ruiz de Alcaraz"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دادگای پشکنین (ئینکیزیسیۆن) لە ساڵی ١٥٢٥ەوە ڕاوی نان و ساڵی ١٦٢٣ دیسان بیرەکانیانی مەحکووم کرد.",
+    "e": [
+     [
+      "w",
+      "In 1525, the Grand Office of the Holy Inquisition issued an Edict on the alumbrados"
+     ],
+     [
+      "e",
+      "in the form of opinions condemned by the Inquisition in 1623"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیسپانیا، لە کاستیل و دواتر لە ناوچەکانی قادیس و ئیشبیلیە.",
+    "e": [
+     [
+      "w",
+      "participants in religious reform movements in Spain, particularly the Crown of Castile"
+     ],
+     [
+      "e",
+      "The movement was confined mostly to the Dioceses of Cadiz and Seville"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەک گرووپ نەبوون؛ لانی کەم سێ کۆمەڵەی جیاواز ناسراون.",
+     "e": [
+      [
+       "w",
+       "at least three distinct groups have been identified"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەگوترێت باوەڕیان وابوو نوێژی دڵ لە هەموو فەرمانێکی تر گرنگترە و ڕۆحی پیرۆز ڕاستەوخۆ ڕووناکیان دەکاتەوە.",
+     "e": [
+      [
+       "e",
+       "They held that mental prayer is commanded by divine law and that in it all other precepts are fulfilled"
+      ],
+      [
+       "e",
+       "deriving from their claim to act always under the immediate illumination of the Holy Spirit"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی زانیارییەکان لە دۆسیەکانی دادگای پشکنینەوە هاتوون، واتە لە زاری نەیارەکانیانەوە.",
+    "e": [
+     [
+      "e",
+      "Its doctrines, which are known in later times chiefly in the form of opinions condemned by the Inquisition"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Alumbrados — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Alumbrados"
+    },
+    "e": {
+     "title": "Alumbrados (Illuminati) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/alumbrados-illuminati"
+    }
+   }
+  },
+  {
+   "id": "old-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کاسۆلیکە کۆنەکان",
+    "orig": "Altkatholiken",
+    "en": "Old Catholics (Union of Utrecht)"
+   },
+   "begin": {
+    "t": "دوای کۆڕی یەکەمی ڤاتیکان (١٨٦٩ تا ١٨٧٠) لە ئەڵمانیا، نەمسا و سویسرا لە ڕۆما جیا بوونەوە. ساڵی ١٨٨٩ لەگەڵ کڵێسای ئوترێخت یەکێتییەکیان دامەزراند.",
+    "e": [
+     [
+      "w",
+      "separated from the See of Rome after the First Vatican Council of 1869–70"
+     ],
+     [
+      "e",
+      "brought together in the Union of Utrecht (1889) under the presidency of the archbishop of Utrecht"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مێژوونووس ئیگناتس فۆن دۆلینگەر سەرکردەی بیرەکە بوو، بەڵام خۆی هەرگیز نەبوو بە ئەندامی کڵێساکە.",
+    "e": [
+     [
+      "w",
+      "Döllinger, an excommunicated Catholic priest and church historian, was a notable leader of the movement but was never a member of an Old Catholic church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هۆڵەندا، ئەڵمانیا، سویسرا، نەمسا، چیک و پۆڵەندا.",
+    "e": [
+     [
+      "u",
+      "the Old Catholic Church of the Netherlands (OKKN), the Catholic Diocese of the Old Catholics in Germany, the Christian Catholic Church of Switzerland"
+     ],
+     [
+      "u",
+      "the Old Catholic Church of Austria, the Old Catholic Church of the Czech Republic, and the Polish Catholic Church in Poland"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ١٩٩٢ نزیکەی ٤٠٠ هەزار ئەندامیان هەبوو. ئاماری ساڵانی ٢٠١٦ تا ٢٠٢٥ باسی ٥٨٬٨٠٦ ئەندام دەکات.",
+    "e": [
+     [
+      "u",
+      "The church had approximately 400,000 members in 1992, yet according to statistics from 2016–2025, the Union of Utrecht's current membership was an estimated 58,806 members"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەتیان کردەوە قبووڵ بکەن کە پاپا لە هەڵە پارێزراوە و دەیانگوت ئەمە فێرکارییەکی نوێیە.",
+    "e": [
+     [
+      "b",
+      "those members of the Roman Catholic Church who refused to accept the decrees of the Vatican Council of 1870 defining the dogma of papal infallibility"
+     ],
+     [
+      "w",
+      "what they saw as the novel teaching in the Catholic dogma of papal infallibility"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٣١ەوە لەگەڵ کڵێسای ئەنگلیکان لە نوێژدا یەکگرتوون.",
+     "e": [
+      [
+       "e",
+       "As a result of an agreement reached in Bonn (1931), intercommunion with the Anglicans has since existed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "حەوت نهێنییە پیرۆزەکە و ئامادەبوونی ڕاستەقینەی مەسیح لە نان و شەرابدا قبووڵ دەکەن.",
+     "e": [
+      [
+       "e",
+       "they admit seven sacraments, acknowledge the Real Presence in the Eucharist, and recognize the apostolic succession"
+      ]
+     ]
+    },
+    {
+     "t": "قەشە دەتوانێت ژن بهێنێت، دانپێدانان بە گوناه لای قەشە ئارەزوومەندانەیە و نوێژ بە زمانی خەڵکە.",
+     "e": [
+      [
+       "e",
+       "Clerical celibacy has been abolished"
+      ],
+      [
+       "e",
+       "Auricular confession is optional"
+      ],
+      [
+       "e",
+       "The liturgy resembles the Roman one and is celebrated in the vernacular"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٩٦ەوە لە ئەڵمانیا ژنیش دەکرێت بە قەشە. ئەمە و پیرۆزکردنی هاوسەرگیریی هاوڕەگەز بوونە هۆی جیابوونەوەی کڵێسا پۆڵەندییەکەی ئەمریکا.",
+     "e": [
+      [
+       "w",
+       "decided to ordain women as priests, and put this into practice on 27 May 1996"
+      ],
+      [
+       "w",
+       "This was done in protest of the older union's decision to ordain women and bless same-sex marriages"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Old Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Catholic_Church"
+    },
+    "u": {
+     "title": "Union of Utrecht (Old Catholic) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Union_of_Utrecht_(Old_Catholic)"
+    },
+    "e": {
+     "title": "Old Catholics — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/old-catholics"
+    },
+    "b": {
+     "title": "Encyclopædia Britannica (1911): Old Catholics",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Old_Catholics"
+    }
+   }
+  },
+  {
+   "id": "old-catholic-netherlands",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "old-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی کۆنی هۆڵەندا (ئوترێخت)",
+    "orig": "Oud-Katholieke Kerk van Nederland",
+    "en": "Old Catholic Church of the Netherlands"
+   },
+   "begin": {
+    "t": "ساڵی ١٧٢٣ قەشە هۆڵەندییەکان بێ ڕەزامەندیی پاپا کۆرنێلیوس ستێنۆڤنیان بە سەرە ئەسقەفی ئوترێخت هەڵبژارد. ساڵی ١٧٢٤ بە فەرمی پلەی ئەسقەفیی وەرگرت.",
+    "e": [
+     [
+      "w",
+      "Finally in 1723, dissatisfied Dutch clergy elected Cornelius Steenoven"
+     ],
+     [
+      "w",
+      "He was consecrated in 1724 without a papal mandate by suspended Bishop Dominique Marie Varlet"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هۆڵەندا.",
+    "e": [
+     [
+      "w",
+      "is an Old Catholic jurisdiction originating from the Archdiocese of Utrecht (695–1580)"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "١٠ هەزار ئەندام (٢٠٢٤).",
+    "e": [
+     [
+      "w",
+      "With membership of 10,000 members as reported to the World Council of Churches for 2024"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕۆما ساڵی ١٧٠٢ سەرۆکەکەیان، پیتەر کۆدە، لە کار ڕاگرت و ساڵی ١٧٠٤ لای برد، چونکە بە یانسێنیزم تۆمەتبار بوو.",
+    "e": [
+     [
+      "e",
+      "When Codde refused, he was suspended (1702) and then dismissed as vicar apostolic (1704)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە دایکی یەکێتیی ئوترێختی کاسۆلیکە کۆنەکان دادەنرێت.",
+     "e": [
+      [
+       "w",
+       "is the mother church of the Old Catholic Union of Utrecht"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان کاسۆلیکییە، بەڵام دەڵێن ئەسقەفگەیەکی ناوخۆیی مافی هەیە بێ ڕەزامەندیی پاپا سەرۆکی خۆی هەڵبژێرێت.",
+     "e": [
+      [
+       "w",
+       "excommunicated for claiming a diocesan see of jurisdiction without the permission of the Roman Pontiff"
+      ],
+      [
+       "e",
+       "A far more important influence was the episcopalism of the Louvain canonist Van espen"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Old Catholic Church of the Netherlands — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Catholic_Church_of_the_Netherlands"
+    },
+    "e": {
+     "title": "Utrecht, Schism of — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/utrecht-schism"
+    }
+   }
+  },
+  {
+   "id": "polish-national-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "old-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی نەتەوەیی پۆڵەندی",
+    "orig": "Polski Narodowy Kościół Katolicki",
+    "en": "Polish National Catholic Church (Union of Scranton)"
+   },
+   "begin": {
+    "t": "لە ١٤ـی ٣ـی ١٨٩٧ لە سکرانتۆن لە پێنسلڤانیا لەلایەن کۆچبەرە پۆڵەندییەکانەوە دامەزرا.",
+    "e": [
+     [
+      "e",
+      "was established on March 14, 1897 in Scranton, Pennsylvania"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشە فرانسیشک هۆدوور (١٨٦٦ تا ١٩٥٣). ساڵی ١٩٠٧ لە ئوترێخت کرا بە ئەسقەف.",
+    "e": [
+     [
+      "w",
+      "Franciszek Hodur (1866–1953), a Polish immigrant to the United States and a Catholic priest"
+     ],
+     [
+      "w",
+      "Hodur was consecrated as a bishop in 1907 in Utrecht, Netherlands, by three Old Catholic bishops"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا و کەنەدا.",
+    "e": [
+     [
+      "w",
+      "five dioceses in the United States and Canada"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٣٠ هەزار ئەندام. لە پەنجاکان و شەستەکانی سەدەی بیستەمدا زیاتر لە ٢٨٠ هەزار بوون.",
+    "e": [
+     [
+      "w",
+      "The church has around 30,000 members in five dioceses"
+     ],
+     [
+      "e",
+      "By the 1950s and 1960s, membership had exceeded 280,000 members"
+     ]
+    ]
+   },
+   "split": {
+    "t": "خەڵکەکە قەشەی پۆڵەندی و مافی خاوەندارێتیی کڵێساکانی خۆیان دەویست، بەڵام ئەسقەفە ئێرلەندی و ئەڵمانییەکان ڕازی نەبوون.",
+    "e": [
+     [
+      "e",
+      "as a result of the resentment of Polish Catholics to the lack of Polish-speaking clergy and disputes over legal, property, and other administrative issues"
+     ],
+     [
+      "e",
+      "The predominantly Irish and German hierarchy and clergy in these areas were unfamiliar with the ways of the Poles"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ٢٠١١ لەگەڵ کڵێسای کاسۆلیکی نۆردیک لە ئەوروپا «یەکێتیی سکرانتۆن»ی دامەزراند، چونکە دژی کردنی ژن بە قەشە و پیرۆزکردنی هاوسەرگیریی هاوڕەگەز بوون.",
+     "e": [
+      [
+       "c",
+       "The Union established in 2011 by the Polish National Catholic Church (North America) and the Nordic Catholic Church (Europe)"
+      ],
+      [
+       "c",
+       "due to their opposition to ordination of women and blessing same-sex unions in the Union of Utrecht"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پارێزراویی پاپا لە هەڵە و دەسەڵاتی گشتیی ئەو ڕەت دەکاتەوە.",
+     "e": [
+      [
+       "c",
+       "reject the dogma of papal infallibility and the universal episcopate of the Bishop of Rome"
+      ]
+     ]
+    },
+    {
+     "t": "بەڕێوەبردنی کڵێسا لە دەست سینۆدێکی گشتیدایە کە هەر چوار ساڵ جارێک کۆ دەبێتەوە.",
+     "e": [
+      [
+       "e",
+       "This is centered in the general Synod, which meets every four years"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Polish National Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Polish_National_Catholic_Church"
+    },
+    "e": {
+     "title": "Polish National Catholic Church — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/polish-national-catholic-church"
+    },
+    "c": {
+     "title": "Union of Scranton — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Union_of_Scranton"
+    }
+   }
+  },
+  {
+   "id": "mariavites",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "ماریاڤییەکان",
+    "orig": "Mariawici",
+    "en": "Mariavites (Old Catholic Mariavite Church)"
+   },
+   "begin": {
+    "t": "فێلیکسا کۆزلۆڤسکا گوتی ساڵی ١٨٩٣ یەکەم بینینی ڕۆحیی بۆ هاتووە. ساڵی ١٩٠٦ پاپا دەری کردن و بوون بە کڵێسایەکی جیا.",
+    "e": [
+     [
+      "w",
+      "In 1893 Kozłowska had her first religious vision"
+     ],
+     [
+      "w",
+      "In December 1906, the Catholic Church excommunicated Kozłowska, Kowalski and their followers"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕاهیبە فێلیکسا کۆزلۆڤسکا (١٨٦٢ تا ١٩٢١) و قەشە یان کۆڤالسکی.",
+    "e": [
+     [
+      "e",
+      "by Jan Kowalski, a diocesan priest, and Sister Maria Felicja Kozłowska (1862–1921)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پۆڵەندا، بە ناوەندی پلۆتسک.",
+    "e": [
+     [
+      "e",
+      "The motherhouse of the sisters was located at Płock"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ١٩١١ نزیکەی ٢٠٠ هەزار کەس بوون. ساڵی ١٩٦٢ گرووپە گەورەکە ٢٥ هەزار بوو.",
+    "e": [
+     [
+      "e",
+      "In 1911 there were about 200,000 Mariavites"
+     ],
+     [
+      "e",
+      "In 1962 the main group comprised 25,000"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناوەکە لە لاتینییەوە هاتووە و واتای «ژیانی مەریەم» دەدات. دەیانویست ژیانی قەشەکان ساکار و پاک بێت، بەڵام ڕۆما بینینەکانی کۆزلۆڤسکای قبووڵ نەکرد.",
+    "e": [
+     [
+      "w",
+      "whose aim was to imitate the simplicity of the life of Mary"
+     ],
+     [
+      "e",
+      "aimed at a religious, moral, and social renewal of clergy and people"
+     ],
+     [
+      "e",
+      "Because of their mystical bent they were not approved by Rome"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٣٥ زۆربەیان کۆڤالسکییان لادا و کڵێساکە بوو بە دوو بەش. کۆڤالسکی دواتر لە ئۆردوگای داخاوی نازییەکان مرد.",
+     "e": [
+      [
+       "e",
+       "In 1935 Archbishop Kowalski was divested of his offices. A split developed among the Mariavites"
+      ],
+      [
+       "e",
+       "The latter was arrested by the Nazis and died in the concentration camp of Dachau"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێزێکی تایبەت لە نان و شەرابی پیرۆزکراو و لە مەریەم دەگرن.",
+     "e": [
+      [
+       "e",
+       "They stressed the veneration of the Eucharist and the Blessed Virgin Mary"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Mariavite Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mariavite_Church"
+    },
+    "e": {
+     "title": "Mariavites — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mariavites"
+    }
+   }
+  },
+  {
+   "id": "catholic-mariavite",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "mariavites",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی ماریاڤی",
+    "orig": "Kościół Katolicki Mariawitów",
+    "en": "Catholic Mariavite Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٣٥ لە کڵێسای ماریاڤی جیا بووەوە، کاتێک زۆربەی قەشەکان کۆڤالسکییان لادا.",
+    "e": [
+     [
+      "w",
+      "resulting from a schism in 1935 within the Old Catholic Mariavite Church"
+     ],
+     [
+      "w",
+      "deemed him to have become a \"dictator\" and deposed Kowalski"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یان کۆڤالسکی. دوای ئەو ژنەکەی، ئیزابێلا ڤیوتسکا، کە ئەسقەف بوو، سەرکردایەتیی کرد.",
+    "e": [
+     [
+      "w",
+      "His leadership in the church passed to his widow, Maria Izabela Wiłucka-Kowalska, who was already a consecrated bishop"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گوندی فێلیتسیانۆڤ لە پۆڵەندا.",
+    "e": [
+     [
+      "w",
+      "installed his headquarters in the village of Felicjanów, named for the foundress"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ١٩٦٢ نزیکەی ٥ هەزار کەس بوون.",
+    "e": [
+     [
+      "e",
+      "The Felicjanów group numbered 5,000, distributed over 22 parishes"
+     ],
+     [
+      "e",
+      "In 1962 the main group comprised 25,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٢٩، زۆر پێش کڵێساکانی تر، ژن کرا بە قەشە و دواتر بە ئەسقەف.",
+     "e": [
+      [
+       "m",
+       "1929: the Ordination of women, introduced in the Catholic Mariavite Church"
+      ],
+      [
+       "w",
+       "later the ordination of women as priests and bishops"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هاوسەرگیریی قەشە و ڕاهیبەیان پێ پیرۆز بوو و دەیانگوت منداڵەکانیان بێ گوناهی سەرەتایی لەدایک دەبن.",
+     "e": [
+      [
+       "e",
+       "\"mystic marriages\" between priests and nuns whose children would be conceived without original sin"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Catholic Mariavite Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catholic_Mariavite_Church"
+    },
+    "m": {
+     "title": "Mariavite Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mariavite_Church"
+    },
+    "e": {
+     "title": "Mariavites — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mariavites"
+    }
+   }
+  },
+  {
+   "id": "liberal-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "old-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی لیبراڵ",
+    "en": "Liberal Catholic Church"
+   },
+   "begin": {
+    "t": "ساڵی ١٩١٦ لە بەریتانیا، کاتێک وێجوود کرا بە ئەسقەف. ناوی ئێستای لە ٦ـی ٩ـی ١٩١٨دا وەرگرت.",
+    "e": [
+     [
+      "w",
+      "would then serve as the chief consecrator for James Ingall Wedgwood in 1916"
+     ],
+     [
+      "e",
+      "which on Sept. 6, 1918, was renamed Liberal Catholic"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جەیمس ئینگاڵ وێجوود و چارلز لێدبیتەر.",
+    "e": [
+     [
+      "w",
+      "descending from James Ingall Wedgwood and Charles Webster Leadbeater"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە چەند وڵاتێکدا هەیە، وەک بەریتانیا، ئەمریکا و ئوسترالیا.",
+    "e": [
+     [
+      "w",
+      "Wedgwood established the seeds for the Liberal Catholic Church in the United States of America, in 1917"
+     ],
+     [
+      "w",
+      "descended from the Old Roman Catholic Church in Great Britain"
+     ],
+     [
+      "w",
+      "Wedgwood then travelled to Australia and ordained and consecrated Charles Webster Leadbeater"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە کڵێسای کاسۆلیکی کۆنی بەریتانیا جیا بوونەوە، چونکە داوایان لێ کرا واز لە کۆمەڵەی تیۆسۆفی بهێنن.",
+    "e": [
+     [
+      "w",
+      "the majority of clergy involved with Mathew were members of the Theosophical Society and the Order of"
+     ],
+     [
+      "w",
+      "the Star in the East; and by 1915, they were informed to separate from these organizations"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٤٧ لە ئەمریکا بوون بە دوو کڵێسا.",
+     "e": [
+      [
+       "e",
+       "There is also a group that splintered from this body in 1947"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نوێژی کاسۆلیکی لەگەڵ ئازادیی بیر کۆ دەکاتەوە: ئەندام ناچار نییە هیچ فێرکارییەک قبووڵ بکات.",
+     "e": [
+      [
+       "o",
+       "they make no demand that anyone accept any of them as a condition of membership or of communion"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە مرۆڤ چەند جار لەدایک دەبێتەوە و کردەوەی ئەم ژیانە کار دەکاتە سەر لەدایکبوونی داهاتووی. ئەم بیرە لە تیۆسۆفییەوە هاتووە.",
+     "e": [
+      [
+       "o",
+       "His doings in each physical incarnation largely determine his experience after death in the intermediate world"
+      ],
+      [
+       "o",
+       "and greatly influence the circumstances of his next birth"
+      ],
+      [
+       "e",
+       "to accept the basic tenets of theosophy (reincarnation, karma, ascended masters, etc.) as well as Catholic Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە سێیەتی هەیە و دەڵێن ئایینە گەورەکانی تریش سەرچاوەیەکی خواییان هەیە.",
+     "e": [
+      [
+       "o",
+       "three Persons in one God, co-equal and co-eternal"
+      ],
+      [
+       "o",
+       "the other great religions of the world are divinely inspired and that all proceed from a common source"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Liberal Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Liberal_Catholic_Church"
+    },
+    "e": {
+     "title": "Liberal Catholic Church — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/liberal-catholic-church"
+    },
+    "o": {
+     "title": "The Liberal Catholic Church, Province of the U.S.A.: Principles and Doctrine",
+     "url": "https://www.thelccusa.org/principals-and-doctrine"
+    }
+   }
+  },
+  {
+   "id": "independent-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "old-catholic",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "کاسۆلیکە سەربەخۆکان",
+    "en": "Independent Catholicism",
+    "aka": [
+     "ئەسقەفە گەڕۆکەکان (episcopi vagantes)"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٠٨ ئاڕنۆڵد هاریس ماتیو، قەشەیەکی کاسۆلیکی پێشوو، لەلایەن سەرە ئەسقەفی ئوترێختەوە بۆ بەریتانیا کرا بە ئەسقەف. ساڵی ١٩١٠ خۆی سەربەخۆ کرد.",
+    "e": [
+     [
+      "h",
+      "by the OKKN Archbishop Gerardus Gul of Utrecht, assisted by two OKKN bishops"
+     ],
+     [
+      "w",
+      "In 1908, the movement that would become Independent Catholicism left continental Europe when"
+     ],
+     [
+      "w",
+      "Arnold Harris Mathew (1852–1919), a former Catholic priest, was consecrated in Great Britain"
+     ],
+     [
+      "w",
+      "Two years later, in 1910, Mathew consecrated two priests to the episcopate"
+     ],
+     [
+      "e",
+      "On April 28, 1908, Arnold Harris Mathew (1852–1919), a former Roman Catholic priest, was consecrated as the Old Catholic Bishop for Great Britain and Ireland"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەوروپا، ئەمریکا، بەڕازیل و وڵاتانی تر.",
+    "e": [
+     [
+      "w",
+      "Independent Catholicism left continental Europe"
+     ],
+     [
+      "b",
+      "is the largest Independent Catholic church in Brazil"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان نازانرێت، چونکە کۆمەڵەکان زۆر بچووکن و هەمیشە دەگۆڕێن.",
+    "e": [
+     [
+      "w",
+      "It is difficult to determine the number of jurisdictions, communities, clergy and members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵێک کڵێسای زۆر بچووکن کە خۆیان بە کاسۆلیک دەزانن بەڵام سەر بە پاپا نین.",
+     "e": [
+      [
+       "w",
+       "form \"micro-churches claiming apostolic succession and valid sacraments\", in spite of not being affiliated with the Catholic Church"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن هەر ئەسقەفێکیان لەلایەن ئەسقەفێکی پێش خۆیەوە دانراوە و ئەم زنجیرەیە دەگاتەوە حەوارییەکان، بۆیە نوێژ و ڕێوڕەسمەکانیان ڕەوان.",
+     "e": [
+      [
+       "w",
+       "These validly-consecrated bishops could claim apostolic succession"
+      ]
+     ]
+    },
+    {
+     "t": "لە نوێژدا زۆر لە کاسۆلیک دەچن، بەڵام هەندێکیان هەندێک فێرکاریی باوی کاسۆلیک ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "while rejecting some traditional Catholic teachings"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Independent Catholicism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Independent_Catholicism"
+    },
+    "e": {
+     "title": "Liberal Catholic Church — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/liberal-catholic-church"
+    },
+    "h": {
+     "title": "Arnold Mathew — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arnold_Harris_Mathew"
+    },
+    "b": {
+     "title": "Brazilian Catholic Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Brazilian_Catholic_Apostolic_Church"
+    }
+   }
+  },
+  {
+   "id": "brazilian-catholic-apostolic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "independent-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی نێردراویی بەڕازیل",
+    "orig": "Igreja Católica Apostólica Brasileira",
+    "en": "Brazilian Catholic Apostolic Church"
+   },
+   "begin": {
+    "t": "لە مانگی ٦ـی ١٩٤٥ لەلایەن ئەسقەفێکی دەرکراوەوە دامەزرا.",
+    "e": [
+     [
+      "w",
+      "In June 1945, Costa established the Brazilian Catholic Apostolic Church"
+     ],
+     [
+      "w",
+      "established in 1945 by excommunicated Brazilian Catholic bishop Carlos Duarte Costa"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کارلۆس دوارتی کۆستا، ئەسقەفی پێشووی کاسۆلیک.",
+    "e": [
+     [
+      "w",
+      "Carlos Duarte Costa, a former bishop of the Catholic Church in Brazil"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەڕازیل، لەگەڵ فلیپین، بۆلیڤیا و ئیکوادۆر.",
+    "e": [
+     [
+      "w",
+      "24 dioceses nationwide (including 1 in the Philippines and 1 each in Bolivia and Ecuador) as of 2026"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "٥٦٠٬٧٨١ ئەندام (٢٠١٠).",
+    "e": [
+     [
+      "w",
+      "with 560,781 members as of 2010"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەخنەی لە حکوومەتی ڤارگاس و پەیوەندیی ڤاتیکان لەگەڵ ڕژێمە فاشیستەکان دەگرت.",
+    "e": [
+     [
+      "w",
+      "was an outspoken critic of the regime of Brazilian president Getúlio Vargas (1930–1945) and of the Vatican's alleged relationship with fascist regimes"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕێزگرتنی لە خاتوو مەریەمی ئاپارێسیدا، پارێزەری بەڕازیل، لە نەریتی کڵێسای ڕۆماوە هێشتووەتەوە.",
+     "e": [
+      [
+       "p",
+       "desde a sua fundação, em 1945, por Dom Carlos Duarte Costa"
+      ],
+      [
+       "p",
+       "manteve a tradição da Nossa Senhora, como símbolo arrebatador de fé"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نە پارێزراویی پاپا لە هەڵە قبووڵ دەکات و نە ئەوەی قەشە نابێت ژن بهێنێت.",
+     "e": [
+      [
+       "w",
+       "papal infallibility and priestly celibacy are rejected"
+      ]
+     ]
+    },
+    {
+     "t": "تەڵاق وەک ڕاستییەکی ژیان قبووڵ دەکات و دوای لێکۆڵینەوە هاوسەرگیری بۆ تەڵاقدراویش دەکات.",
+     "e": [
+      [
+       "w",
+       "The church acknowledges divorce as a reality of life and will marry divorced persons after an ecclesiastical process of investigation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Brazilian Catholic Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Brazilian_Catholic_Apostolic_Church"
+    },
+    "p": {
+     "title": "Último Andar (PUC-SP)",
+     "url": "https://revistas.pucsp.br/index.php/ultimoandar/article/download/37238/25385/103323"
+    }
+   }
+  },
+  {
+   "id": "mexican-catholic-apostolic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "independent-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکی نێردراویی مەکسیک",
+    "orig": "Iglesia Católica Apostólica Mexicana",
+    "en": "Mexican Catholic Apostolic Church"
+   },
+   "begin": {
+    "t": "لە ٢١ـی ٢ـی ١٩٢٥دا، کاتێک کۆمەڵێک چەکدار کڵێسای لا سۆلێدادیان لە شاری مەکسیک گرت و قەشە پێرێز خۆی بە پاتریارک ڕاگەیاند.",
+    "e": [
+     [
+      "m",
+      "El 21 de febrero de 1925 se reunió con sus partidarios sindicalistas en el barrio de La Merced para tomar la Iglesia de La Soledad"
+     ],
+     [
+      "w",
+      "In February 1925, armed intruders calling themselves the \"Knights of the Order of Guadalupe\" occupied the church of María de la Soledad in Mexico City"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خۆسێ خواکین پێرێز بودار، قەشەی پێشووی کاسۆلیک.",
+    "e": [
+     [
+      "w",
+      "a Freemason and former Catholic priest, proclaimed himself the future patriarch of a new national church"
+     ]
+    ]
+   },
+   "place": {
+    "t": "مەکسیک، دواتر باشووری ویلایەتە یەکگرتووەکانیش.",
+    "e": [
+     [
+      "w",
+      "spread to the southern United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لەنێوان ساڵانی ١٩٢٥ و ١٩٣٧دا نزیکەی ٦٠ قەشە و ٧٠ کڵێسای هەبوو.",
+    "e": [
+     [
+      "w",
+      "about 60 priests were ICAM ministers, and between 1925 and 1937, about 70 church buildings"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بە پشتیوانیی سەرۆک کایێس دامەزرا، بۆ ئەوەی شۆڕش بەهێز بکات و کڵێسا لە ڕۆما جیا بێتەوە.",
+    "e": [
+     [
+      "w",
+      "It was created to bolster revolution with the support of the Regional Confederation of Mexican Workers (CROM) and Mexican President Plutarco Elías Calles' approval"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٩٣ەوە لە مەکسیک بە فەرمی تۆمار کراوە.",
+     "e": [
+      [
+       "w",
+       "Since 1993, it has been officially listed in the Mexican Federal Registry of Religious Associations"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هاوسەرگیریی قەشە، نوێژ بە زمانی خەڵک و لێکدانەوەی تاکەکەسیی کتێبی پیرۆزی قبووڵە. سزای هەتاهەتایی و پارێزراویی پاپا لە هەڵە ڕەت دەکاتەوە.",
+     "e": [
+      [
+       "m",
+       "prohibía el celibato y los diezmos, obligaba a los sacerdotes a trabajar y tenía su propio papa"
+      ],
+      [
+       "w",
+       "The ICAM supports clerical marriage, rituals in the vernacular, Communion under both kinds, individual Biblical interpretation"
+      ],
+      [
+       "w",
+       "opposed the Roman Catholic dogma of papal infallibility, denied eternal damnation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Mexican Catholic Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mexican_Catholic_Apostolic_Church"
+    },
+    "m": {
+     "title": "México Desconocido",
+     "url": "https://www.mexicodesconocido.com.mx/cuando-mexico-hizo-su-propia-iglesia-catolica-con-un-papa-autonomo-y-nacionalista.html"
+    }
+   }
+  },
+  {
+   "id": "petite-eglise",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "gallicanism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای بچووک (پەتیت ئێگلیز)",
+    "orig": "Petite Église",
+    "en": "Petite Église",
+    "aka": [
+     "ستێڤێنییەکان (لە بەلجیکا)"
+    ]
+   },
+   "begin": {
+    "t": "دوای ڕێککەوتننامەی ساڵی ١٨٠١ی نێوان پاپا پیۆسی حەوتەم و ناپلیۆن لە فەرەنسا.",
+    "e": [
+     [
+      "w",
+      "because they opposed the reintegration of secularised priests by the Concordat of 1801 between Pope Pius VII and Napoleon Bonaparte"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەسقەف دی تێمین گرنگترین کەسی بوو. ساڵی ١٨٢٩ پێش مردنی گەڕایەوە بۆ لای پاپا.",
+    "e": [
+     [
+      "e",
+      "was the principal figure in the origin of the schism"
+     ],
+     [
+      "e",
+      "Shortly before his death (1829) in exile in Brussels, he submitted to the pope"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڤاندێ و لیۆن لە فەرەنسا و دەوروبەری برۆکسل لە بەلجیکا.",
+    "e": [
+     [
+      "e",
+      "the Petite Église in the Vendée region another 3,500"
+     ],
+     [
+      "e",
+      "the Stevenists, named after Canon Corneille Stevens (d. 1828), in Belgium"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ١٩٥٥ لە لیۆن نزیکەی ٤٠٠، لە ڤاندێ ٣٬٥٠٠ و لە بەلجیکا نزیکەی ٤٠٠ کەس بوون.",
+    "e": [
+     [
+      "e",
+      "In 1955 the Petite Église of Lyons had about 400 members; the Petite Église in the Vendée region another 3,500"
+     ],
+     [
+      "e",
+      "in Belgium approximately 400"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پاپا داوای لە هەموو ئەسقەفە فەرەنسییەکان کرد دەست لە کار بکێشنەوە. هەندێک ڕەتیان کردەوە و گوتیان هێشتا ئەسقەفی ڕاستەقینەن.",
+    "e": [
+     [
+      "e",
+      "requiring the resignation of the entire hierarchy in French territories"
+     ],
+     [
+      "e",
+      "claimed that they alone retained jurisdiction over their dioceses"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٨٥٠ەوە قەشەیان نەماوە و خێزانەکان بێ قەشە نوێژ دەکەن.",
+     "e": [
+      [
+       "e",
+       "By 1850 the communities had lost all their priests"
+      ],
+      [
+       "e",
+       "three groups still existed without priests"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیروباوەڕی کاسۆلیکی کۆنیان هێشتووەتەوە و تەنیا ڕێککەوتنی پاپا لەگەڵ ناپلیۆنیان ڕەت کردەوە.",
+     "e": [
+      [
+       "e",
+       "a schism that arose in France and French-controlled territories in Belgium because of opposition to the concordat of 1801 and the related Organic Articles"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Petite Église — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Petite_Église"
+    },
+    "e": {
+     "title": "Petite Église — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/petite-eglise"
+    }
+   }
+  },
+  {
+   "id": "philippine-independent",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای سەربەخۆی فلیپین (ئاگلیپای)",
+    "orig": "Iglesia Filipina Independiente",
+    "en": "Philippine Independent Church (Aglipayan Church)"
+   },
+   "begin": {
+    "t": "لە ٣ـی ٨ـی ١٩٠٢ لەلایەن ئیسابێلۆ دی لۆس ڕێیێسەوە ڕاگەیەندرا.",
+    "e": [
+     [
+      "e",
+      "proclaimed the establishment of the Philippine Independent Church (Iglesia Filipina Independiente or IFI) on Aug. 3, 1902"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشە گرێگۆریۆ ئاگلیپای (١٨٦٠ تا ١٩٤٠)، یەکەم ئەسقەفی باڵای کڵێساکە.",
+    "e": [
+     [
+      "e",
+      "persuaded Gregorio Aglipay (1860–1940) to head the Church in the Philippines"
+     ]
+    ]
+   },
+   "place": {
+    "t": "فلیپین.",
+    "e": [
+     [
+      "e",
+      "Its national office is located in Manila"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرژمێریی ساڵی ٢٠٢٠دا ٦٤٠٬٠٧٦ کەس ناوی کڵێساکەیان نووسیبوو و ٨١٨٬٩١٦ کەسی تریش تەنیا «ئاگلیپای»یان نووسیبوو. پێکەوە دەکەن ١٬٤٥٨٬٩٩٢ کەس.",
+    "e": [
+     [
+      "w",
+      "while an additional 818,916 persons self-identified as \"Aglipay,\""
+     ],
+     [
+      "w",
+      "In the 2020 census, 640,076 people self-identified as members of the IFI"
+     ],
+     [
+      "w",
+      "self-identified as \"Aglipay,\" totaling 1,458,992 people"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە دژی دەسەڵاتی قەشە ئیسپانییەکان بوو. ڕۆما داوای دانانی ئەسقەفی فلیپینیی ڕەت کردەوە.",
+    "e": [
+     [
+      "w",
+      "was a response to the historical mistreatment and racial discrimination of Filipinos by Spaniard priests"
+     ],
+     [
+      "e",
+      "the establishment of an indigenous hierarchy to replace the discredited Spanish patronato real bishops. Finding themselves rebuffed"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٤٨ کڵێسای ئێپیسکۆپاڵی ئەمریکا سێ کەسی بۆ کردن بە ئەسقەف. لە ساڵی ١٩٦١ەوە لەگەڵ ئەو کڵێسایە یەکگرتووە و لە ساڵی ١٩٦٥ەوە لەگەڵ کاسۆلیکە کۆنەکان.",
+     "e": [
+      [
+       "e",
+       "until 1948, when the U.S. Episcopal Church consecrated three bishops with valid apostolic succession"
+      ],
+      [
+       "e",
+       "It is in communion with the U.S. Episcopal Church since 1961 and the Old Catholic Union of Utrecht since 1965"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئێستا باوەڕی بە سێیەتی هەیە. لە سەرەتادا بۆ ماوەیەک بەرەو یەکخوایی (یونیتاری) چوو و ساڵی ١٩٤٧ گەڕایەوە بۆ سێیەتی.",
+     "e": [
+      [
+       "w",
+       "had unofficially shifted to a Unitarian theological doctrine briefly during its earliest years before reverting to Trinitarianism in 1947"
+      ]
+     ]
+    },
+    {
+     "t": "خۆی بە جیاخواز نازانێت و وشەی «سەربەخۆ»ی پێ باشترە.",
+     "e": [
+      [
+       "w",
+       "prefers the term \"independence\" instead"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Philippine Independent Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Philippine_Independent_Church"
+    },
+    "e": {
+     "title": "Philippine Independent Church — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/philippine-independent-church"
+    }
+   }
+  },
+  {
+   "id": "catholic-modernism",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "ڕەوت",
+   "status": "extinct",
+   "names": {
+    "ku": "مۆدێرنیزمی کاسۆلیک",
+    "en": "Catholic Modernism"
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی نۆزدەیەم و دەوروبەری ساڵی ١٩٠٠دا.",
+    "e": [
+     [
+      "e",
+      "This ideology emerged clearly within the Church c. 1900"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامەزرێنەرێکی نەبوو. ناسراوترینیان ئەلفرێد لوازی لە فەرەنسا و جۆرج تیرێڵ لە بەریتانیا بوون.",
+    "e": [
+     [
+      "w",
+      "Figures such as Alfred Loisy and George Tyrrell adopted historical-critical methods"
+     ]
+    ]
+   },
+   "end": {
+    "t": "پاپا پیۆسی دەیەم ساڵی ١٩٠٧ مەحکوومی کرد و ساڵی ١٩١٠ سوێندێکی دژی مۆدێرنیزمی بەسەر قەشەکاندا سەپاند.",
+    "e": [
+     [
+      "c",
+      "The Encyclical \"Pascendi\" (8 Sept., 1907) put an end to the discussion"
+     ],
+     [
+      "w",
+      "the introduction of the Oath Against Modernism in 1910"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی یەکگرتوو نەبوو و خودی ناوەکە زیاتر لەلایەن ڕەخنەگرەکانیەوە بەکار دەهات.",
+     "e": [
+      [
+       "w",
+       "was generally used by its critics rather than by adherents of positions associated with it"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانویست باوەڕی کاسۆلیک لەگەڵ فەلسەفە، مێژوو و زانستی نوێ بگونجێنن و کتێبی پیرۆز بە ڕێبازی مێژوویی بخوێننەوە.",
+     "e": [
+      [
+       "w",
+       "seeks to reconcile Catholic doctrine with modern philosophy, historical criticism, and contemporary intellectual thought"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت باوەڕە فەرمییەکانی کڵێسا بە تێپەڕینی کات گەشە دەکەن و دەگۆڕێن.",
+     "e": [
+      [
+       "w",
+       "the belief of evolution of dogma in the Catholic Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Modernism in the Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Modernism_in_the_Catholic_Church"
+    },
+    "c": {
+     "title": "Catholic Encyclopedia: Modernism",
+     "url": "https://www.newadvent.org/cathen/10415a.htm"
+    },
+    "e": {
+     "title": "Modernism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/modernism"
+    }
+   }
+  },
+  {
+   "id": "chinese-patriotic-catholic",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "کۆمەڵەی نیشتمانپەروەری کاسۆلیکی چین و کڵێسای ژێرزەمینی",
+    "orig": "中国天主教爱国会",
+    "en": "Chinese Catholic Patriotic Association and the underground church"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٥٧ لە کۆبوونەوەیەکی پەکین لەگەڵ حیزبی کۆمۆنیست دامەزرا.",
+    "e": [
+     [
+      "w",
+      "It was established in 1957 after a group of Chinese Catholics met in Beijing with officials from the Chinese Communist Party (CCP)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "چین.",
+    "e": [
+     [
+      "w",
+      "is the national organization for Catholicism in the People's Republic of China"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کاسۆلیکەکانی چین بە گشتی نزیکەی ١٢ ملیۆن کەسن (مەزەندەی ٢٠١٨) و بەسەر هەردوو لادا دابەش بوون.",
+    "e": [
+     [
+      "h",
+      "China’s estimated 12 million Catholics have been divided between an underground community that pledges allegiance to the pope and a government-run association"
+     ],
+     [
+      "h",
+      "The agreement ends a decades-long standoff over authority to appoint bishops in China"
+     ],
+     [
+      "c",
+      "In September 2018, China and the Holy See reached a provisional agreement"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ١٩٥٨ەوە ئەسقەفی خۆی بێ ڕەزامەندیی پاپا دادەنا. ئەوانەی ئەمەیان قبووڵ نەکرد بوون بە کڵێسای ژێرزەمینی.",
+    "e": [
+     [
+      "w",
+      "By early 1958, the first Catholic bishops were illicitly appointed without reference to Rome or the Pope"
+     ],
+     [
+      "c",
+      "an underground church that which sees itself as loyal to the Holy See and refuses to recognize government-appointed bishops"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ٢٠١٨ ڤاتیکان و چین ڕێککەوتنێکی کاتییان کرد: پاپا دەتوانێت ئەو ئەسقەفانە ڕەت بکاتەوە کە حکوومەت پێشنیاریان دەکات. ڕێککەوتنەکە ساڵی ٢٠٢٤ بۆ جاری سێیەم درێژ کرایەوە.",
+     "e": [
+      [
+       "f",
+       "China and the Vatican have extended an agreement on the appointment of Catholic bishops in China for a third time"
+      ],
+      [
+       "p",
+       "regarding the appointment of bishops, 22.10.2024"
+      ],
+      [
+       "f",
+       "China, Vatican extend controversial deal on appointment of bishops"
+      ],
+      [
+       "c",
+       "In September 2018, China and the Holy See reached a provisional agreement giving"
+      ],
+      [
+       "c",
+       "the Pope the power to veto any bishop which the Chinese government recommends"
+      ]
+     ]
+    },
+    {
+     "t": "«ژێرزەمینی» مانای نهێنی نییە. مەبەست ئەوەیە ڕێگەپێدانی فەرمیی نییە.",
+     "e": [
+      [
+       "c",
+       "\"Underground\" does not mean the underground church is secret (in contemporary China, the community mostly operates openly)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەردوو لا باوەڕی کاسۆلیکیان هەیە. جیاوازییەکە لەسەر ئەوەیە کڵێسا دەبێت سەر بە حکوومەت بێت یان ڕاستەوخۆ سەر بە پاپا.",
+     "e": [
+      [
+       "w",
+       "to establish a new Church that shall be independent in its administration, its resources, and its apostolate"
+      ],
+      [
+       "c",
+       "an underground church which professes loyalty to the pope"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Chinese Catholic Patriotic Association — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chinese_Catholic_Patriotic_Association"
+    },
+    "c": {
+     "title": "Catholic Church in China — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catholicism_in_China"
+    },
+    "h": {
+     "title": "Human Rights Watch (2018)",
+     "url": "https://www.hrw.org/news/2018/10/05/despite-china-vatican-agreement-many-chinese-worry-about-religious-freedom"
+    },
+    "p": {
+     "title": "Holy See Press Office (2024)",
+     "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2024/10/22/241022c.html"
+    },
+    "f": {
+     "title": "Radio Free Asia (2024)",
+     "url": "https://www.rfa.org/english/china/2024/10/23/china-vatican-extend-agreement-bishops/"
+    }
+   }
+  },
+  {
+   "id": "traditionalist-catholics",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "کاسۆلیکە نەریتخوازەکان",
+    "en": "Traditionalist Catholicism"
+   },
+   "begin": {
+    "t": "دوای کۆڕی دووەمی ڤاتیکان (١٩٦٢ تا ١٩٦٥) و گۆڕینی نوێژ دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "associated with the Catholic Church before the Second Vatican Council (1962–1965)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە زۆر وڵاتی جیهاندا، بەتایبەتی فەرەنسا و ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "In 1970, French Archbishop Marcel Lefebvre founded the Society of Saint Pius X (SSPX)"
+     ],
+     [
+      "s",
+      "based in Norwood, Ohio, United States"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای ساڵی ١٩٧١، کە نوێژی کۆنی ترێنتی قەدەغە کرا، بوون بە بزووتنەوەیەکی ڕوونتر.",
+     "e": [
+      [
+       "x",
+       "following the prohibition of the Tridentine Liturgy after November 1971, Catholic traditionalism became a more organizationally and ideologically distinct movement"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان، وەک برایەتیی پەترۆسی پیرۆز، لەگەڵ پاپا ماون. هەندێکیان، وەک کۆمەڵەی پیۆسی دەیەم، جیا بوونەتەوە.",
+     "e": [
+      [
+       "w",
+       "left and founded the Priestly Fraternity of Saint Peter (FSSP), which celebrates the Tridentine Mass and is in full communion with the Holy See"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نوێژی کۆنی لاتینی (ترێنتی)یان لە نوێژی نوێی پاپا پۆڵسی شەشەم پێ باشترە.",
+     "e": [
+      [
+       "w",
+       "particularly emphasize the Tridentine Mass, the Roman Rite liturgy largely replaced in general use by the post–Second Vatican Council Mass of Paul VI"
+      ]
+     ]
+    },
+    {
+     "t": "زۆریان پێیان وایە گفتوگۆی نزیککردنەوەی کڵێساکان جیاوازیی کاسۆلیک و مەسیحییەکانی تر کاڵ دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "Some also see present teachings on ecumenism as blurring the distinction between Catholics and other Christians"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Traditionalist Catholicism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Traditionalist_Catholicism"
+    },
+    "x": {
+     "title": "Catholic Traditionalism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/catholic-traditionalism"
+    },
+    "s": {
+     "title": "Society of Saint Pius V — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Society_of_Saint_Pius_V"
+    }
+   }
+  },
+  {
+   "id": "sspx",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "traditionalist-catholics",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "کۆمەڵەی پیۆسی دەیەمی پیرۆز",
+    "orig": "Fraternitas Sacerdotalis Sancti Pii X",
+    "en": "Society of Saint Pius X (SSPX)"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٧٠ لە سویسرا بە ڕەزامەندیی ئەسقەفی ناوچەکە دامەزرا.",
+    "e": [
+     [
+      "w",
+      "is a traditionalist Catholic organization founded in 1970 by Archbishop Marcel Lefebvre"
+     ],
+     [
+      "t",
+      "was founded in 1970, with the authorization of the bishop of Lausanne, Geneva and Fribourg"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەرە ئەسقەفی فەرەنسی مارسێل لۆفێڤر (١٩٠٥ تا ١٩٩١).",
+    "e": [
+     [
+      "e",
+      "Tourcoing, France, Nov. 29, 1905; d. Martigny, Switzerland, March 25, 1991"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە زۆر وڵاتدا هەیە. ناوەندەکەی لە مێنتسینگن و بەناوبانگترین قوتابخانەی قەشەکانی لە ئێکۆنە، هەردووکیان لە سویسرا.",
+    "e": [
+     [
+      "w",
+      "is associated with a worldwide network of chapels, schools, religious communities, and lay supporters"
+     ],
+     [
+      "e",
+      "in the shadow of his flagship seminary in Econe"
+     ],
+     [
+      "w",
+      "Headquarters Menzingen, Switzerland"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "زیاتر لە ٧٠٠ قەشە و ١٬٤٨٢ ئەندامی ڕێکخراوی هەیە.",
+    "e": [
+     [
+      "w",
+      "It has more than 700 priests among 1,482 total members"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ٣٠ـی ٦ـی ١٩٨٨ لۆفێڤر بێ ڕەزامەندیی پاپا چوار ئەسقەفی دانا و ڕۆما دەرکردنیانی ڕاگەیاند. ساڵی ٢٠٠٩ دەرکردنەکە لابرا.",
+    "e": [
+     [
+      "w",
+      "On 30 June 1988, Archbishop Lefebvre proceeded to ordain to the episcopate four priests of SSPX"
+     ],
+     [
+      "w",
+      "in 2009 the Holy See remitted the excommunications of the SSPX's bishops"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ١ـی ٧ـی ٢٠٢٦ دیسان بێ ڕەزامەندیی پاپا چوار ئەسقەفیان دانا. ڤاتیکان ڕایگەیاند کۆمەڵەکە لە کڵێسا جیا بووەتەوە، ئەسقەف و قەشەکانی دەرکرد و لایەنگرەکانی ئاگادار کردەوە. کۆمەڵەکە بڕیارەکە قبووڵ ناکات.",
+     "e": [
+      [
+       "w",
+       "formally declared the SSPX and its adherents to be in schism and excommunicated"
+      ],
+      [
+       "w",
+       "them in 1988 and in 2026, each time following illicit consecrations of bishops"
+      ],
+      [
+       "w",
+       "On 2 February 2026, the Superior General announced their plans to proceed with consecrating bishops"
+      ],
+      [
+       "n",
+       "It excommunicated its bishops and priests, and warned its faithful that they too face the harshest sanctions in the church"
+      ],
+      [
+       "w",
+       "proceeded with the consecrations to the episcopate of the four aforementioned priests of the SSPX"
+      ],
+      [
+       "w",
+       "The SSPX continues to deny both the charge of schism and the validity of any excommunications"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دان بە پاپادا دەنێن، بەڵام چەند فێرکارییەکی کۆڕی دووەمی ڤاتیکان ڕەت دەکەنەوە، وەک ئازادیی ئایینی. لۆفێڤر واژووی لەسەر ئەو بەڵگەنامەیە نەکرد.",
+     "e": [
+      [
+       "e",
+       "refused to sign the conciliar documents on the Church in the Modern World"
+      ],
+      [
+       "e",
+       "(Gaudium et Spes ) and the Declaration on Religious Liberty (Dignitatis Humanae )"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا نوێژی لاتینیی کۆن دەکەن.",
+     "e": [
+      [
+       "t",
+       "made up of priests who would say only the Traditional Latin Mass"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "خۆیان ناوی «لۆفێڤری» قبووڵ ناکەن.",
+    "e": [
+     [
+      "w",
+      "Adherents to the SSPX are called Lefebvrists, Lefebvrians, or Lefebvrites, terms SSPX rejects"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Society of Saint Pius X — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Society_of_Saint_Pius_X"
+    },
+    "e": {
+     "title": "Lefebvre, Marcel — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/lefebvre-marcel"
+    },
+    "t": {
+     "title": "Traditionalist Catholicism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Traditionalist_Catholicism"
+    },
+    "n": {
+     "title": "Vatican excommunicates schismatic bishops and priests, and warns their followers (AP, Anchorage Daily News, 2 July 2026)",
+     "url": "https://www.adn.com/nation-world/2026/07/02/vatican-excommunicates-schismatic-bishops-and-priests-and-warns-their-followers/"
+    }
+   }
+  },
+  {
+   "id": "sspv",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "sspx",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "کۆمەڵەی پیۆسی پێنجەمی پیرۆز",
+    "orig": "Societas Sacerdotalis Sancti Pii Quinti",
+    "en": "Society of Saint Pius V (SSPV)"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٨٣ نۆ قەشە لە کۆمەڵەی پیۆسی دەیەم جیا بوونەوە.",
+    "e": [
+     [
+      "w",
+      "is a traditionalist Catholic society of priests, formed in 1983"
+     ],
+     [
+      "w",
+      "Four expelled priests plus five who voluntarily left the SSPX"
+     ],
+     [
+      "z",
+      "established in New York in 1983 by nine priests who left the Society of Saint Pius X"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەکێک لە دامەزرێنەرەکانی ئەسقەف کلارێنس کێڵی بوو (ساڵی ٢٠٢٣ مرد).",
+    "e": [
+     [
+      "w",
+      "The society was headed by one of its co-founders, Bishop Clarence Kelly, until his death on December 2, 2023"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا، بە ناوەندی نۆروود لە ئۆهایۆ.",
+    "e": [
+     [
+      "w",
+      "based in Norwood, Ohio, United States"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کتێبی نوێژی ساڵی ١٩٦٢یان ڕەت کردەوە، چونکە پێیان وابوو لە نەریتی کۆن لای داوە.",
+    "e": [
+     [
+      "w",
+      "refused to accept Lefebvre's insistence on the 1962 Missal"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی لە پاپا پیۆسی پێنجەمەوە وەرگرتووە کە نوێژی ترێنتی ڕاگەیاند.",
+     "e": [
+      [
+       "w",
+       "It is named after Pope Pius V, who promulgated the Tridentine Mass"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە لە مردنی پاپا پیۆسی دوازدەیەمەوە کورسیی پاپا چۆڵە.",
+     "e": [
+      [
+       "w",
+       "is sedevacantist, believing that the papacy has been vacant since the death of Pope Pius XII"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Society of Saint Pius V — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Society_of_Saint_Pius_V"
+    },
+    "z": {
+     "title": "CESNUR: The Current Status of Catholic Sedevacantism and Antipopes (PierLuigi Zoccatelli)",
+     "url": "https://cesnur.org/2009/plz_sedevacantism.htm"
+    }
+   }
+  },
+  {
+   "id": "sedevacantists",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "traditionalist-catholics",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "سێدێڤاکانتییەکان (باوەڕداران بە چۆڵیی کورسیی پاپا)",
+    "orig": "Sede vacante",
+    "en": "Sedevacantism"
+   },
+   "begin": {
+    "t": "دوای کۆڕی دووەمی ڤاتیکان (١٩٦٢ تا ١٩٦٥) سەری هەڵدا. قەشەی مەکسیکی ساێنز ئاریاگا ساڵی ١٩٧٣ یەکەم کتێبی گرنگی لەسەر نووسی.",
+    "e": [
+     [
+      "w",
+      "owes its origins to the rejection of the theological and disciplinary changes implemented following the Second Vatican Council (1962–1965)"
+     ],
+     [
+      "w",
+      "originated from a 1973 work, Sede Vacante: Paul VI is Not a Legitimate Pope, by the Mexican Jesuit priest Joaquín Sáenz Arriaga"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا، مەکسیک، فەرەنسا، ئیتاڵیا، ئەڵمانیا و چیک.",
+    "e": [
+     [
+      "z",
+      "with the most important centers in the United States, Mexico, France, Italy, Germany, and the Czech Republic"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بە دڵنیایی نازانرێت. توێژەرێکی ئیتاڵی بە نزیکەی ١٠ هەزاری داناون. مەزەندەکانی تر لە دەیان هەزارەوە تا سەدان هەزارن.",
+    "e": [
+     [
+      "z",
+      "There may be some ten thousand Sedevacantists throughout the world"
+     ],
+     [
+      "w",
+      "estimates range from tens of thousands to hundreds of thousands"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بزووتنەوەیەکی یەکگرتوو نین و لە کۆمەڵێک گرووپی بچووک پێک دێن. زۆر لە ئەسقەفەکانیان لەلایەن سەرە ئەسقەفی ڤێتنامی تووکەوە دانراون.",
+     "e": [
+      [
+       "z",
+       "Sedevacantism was never a well-organized movement, consisting as it did of several small groups"
+      ],
+      [
+       "z",
+       "Many Sedevacantist leaders were consecrated as bishops in the late 1970s and early 1980s by arch-conservative Vietnamese archbishop Pierre-Martin Ngô-Dhinh Thuc"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان کۆبوونەوەیان کردووە و پاپای خۆیان هەڵبژاردووە. بەمانە دەگوترێت کۆنکلاڤی، بەڵام زۆر لە سێدێڤاکانتییەکان وا ناکەن.",
+     "e": [
+      [
+       "w",
+       "Various factions of conclavists among sedevacantists have proceeded to end the perceived vacancy in the Holy See by electing their own pope"
+      ],
+      [
+       "c",
+       "Many Sedevacantists are not Conclavists, however"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ئەو پاپایانەی دوای مردنی پیۆسی دوازدەیەم (١٩٥٨) هاتوون پاپای ڕاستەقینە نین، چونکە لایان وایە بیری لادەریان هەیە.",
+     "e": [
+      [
+       "w",
+       "since the 1958 death of Pius XII the occupiers of the Holy See"
+      ],
+      [
+       "w",
+       "are not valid popes due to their espousal of one or more heresies"
+      ]
+     ]
+    },
+    {
+     "t": "کۆڕی دووەمی ڤاتیکان بە کۆڕێکی ساختە دادەنێن و نوێژی نوێ بە پووچەڵ دەزانن.",
+     "e": [
+      [
+       "x",
+       "asserts that Vatican II was a \"false council,\" that recent popes are deposed"
+      ],
+      [
+       "x",
+       "and excommunicated, and that the Novus Ordo Mass is an intrinsically invalid rite"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکە لە دەستەواژەی لاتینی «سێدی ڤاکانتی» هاتووە، واتە کورسییەکە چۆڵە.",
+     "e": [
+      [
+       "w",
+       "which means \"the chair [of the Bishop of Rome] being vacant\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Sedevacantism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sedevacantism"
+    },
+    "c": {
+     "title": "Conclavism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Conclavism"
+    },
+    "z": {
+     "title": "CESNUR: The Current Status of Catholic Sedevacantism and Antipopes (PierLuigi Zoccatelli)",
+     "url": "https://cesnur.org/2009/plz_sedevacantism.htm"
+    },
+    "x": {
+     "title": "Catholic Traditionalism (Encyclopedia.com, New Catholic Encyclopedia)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/catholic-traditionalism"
+    }
+   }
+  },
+  {
+   "id": "sedeprivationists",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "sedevacantists",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "سێدێپریڤاسیۆنییەکان",
+    "en": "Sedeprivationism",
+    "aka": [
+     "تێزی کاسیسیاکۆم"
+    ]
+   },
+   "begin": {
+    "t": "ساڵی ١٩٧٩ یەکەم جار لە گۆڤاری «دەفتەرەکانی کاسیسیاکۆم»دا بڵاو کرایەوە.",
+    "e": [
+     [
+      "w",
+      "it was first published in the first issue of a now-defunct magazine called Cahiers de Cassiciacum (\"Notes from Cassiciacum\"), in 1979"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئایینناسی دۆمینیکیی فەرەنسی میشێل گێرار دی لۆریێ (١٨٩٨ تا ١٩٨٨).",
+    "e": [
+     [
+      "w",
+      "was invented by the French Dominican theologian Michel-Louis Guérard des Lauriers (1898–1988)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیتاڵیا و ئەمریکا.",
+    "e": [
+     [
+      "z",
+      "is currently promoted by the Italian-based Mater Boni Consilii Institute"
+     ],
+     [
+      "z",
+      "and by a number of U.S. groups"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "تەنیا چەند گرووپێکی زۆر کەمی نەریتخواز.",
+    "e": [
+     [
+      "w",
+      "is taught by a very small number of traditionalist Catholic groups"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناڕازین لەو گۆڕانکارییانەی کۆڕی دووەمی ڤاتیکان هێنای.",
+     "e": [
+      [
+       "w",
+       "unless he recants the changes brought by the Second Vatican Council"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان ناوی «سێدێپریڤاسیۆنی»یان پێ باشترە لە سێدێڤاکانتی. ناوەندێکی گرنگیان لە ئیتاڵیایە.",
+     "e": [
+      [
+       "z",
+       "prefer to be known as “Sedeprivationists”) is currently promoted by the Italian-based Mater Boni Consilii Institute"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن پاپاکانی دوای کۆڕی دووەمی ڤاتیکان بە دروستی هەڵبژێردراون، بەڵام دەسەڵاتی فێرکردن و بەڕێوەبردنیان نییە: بە زمانی لاتینی دەڵێن پاپاکە تەنیا «بە ماددە» پاپایە و «بە فۆرم» پاپا نییە.",
+     "e": [
+      [
+       "w",
+       "is a duly-elected pope, but lacks the authority and ability to teach or to govern"
+      ],
+      [
+       "w",
+       "\"materially but not formally\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Sedeprivationism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sedeprivationism"
+    },
+    "z": {
+     "title": "CESNUR: The Current Status of Catholic Sedevacantism and Antipopes (PierLuigi Zoccatelli)",
+     "url": "https://cesnur.org/2009/plz_sedevacantism.htm"
+    }
+   }
+  },
+  {
+   "id": "palmarian",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "traditionalist-catholics",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای پالماری",
+    "orig": "Iglesia Católica Palmariana",
+    "en": "Palmarian Catholic Church"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٦٨ەوە لە گوندی ئێل پالمار دی ترۆیای ئیسپانیا باسی دەرکەوتنی مەریەم کرا. ساڵی ١٩٧٨ کلێمێنتێ دۆمینگێز خۆی بە پاپا ڕاگەیاند.",
+    "e": [
+     [
+      "w",
+      "which took place in Andalusia, Spain, from 1968 onward"
+     ],
+     [
+      "w",
+      "After the death of Pope Paul VI in 1978, Clemente Domínguez claimed that"
+     ],
+     [
+      "w",
+      "he had been mystically crowned pope of the Catholic Church by Jesus Christ"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کلێمێنتێ دۆمینگێز (پاپا گرێگۆریی حەڤدەیەم) و مانوێل ئالۆنسۆ کۆراڵ.",
+    "e": [
+     [
+      "w",
+      "Two men became particularly associated with this movement as time went on, Clemente Domínguez y Gómez and Manuel Alonso Corral"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئێل پالمار دی ترۆیا لە ئەندەلوس، ئیسپانیا.",
+    "e": [
+     [
+      "w",
+      "with an episcopal see in El Palmar de Troya, Andalusia, Spain"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ٢٠١١ پاپای خۆیان گوتی کەمتر لە ٢ هەزار ئەندامیان ماوە. لە هەشتاکانی سەدەی بیستەمدا باسی تا ١٠ هەزاریان دەکرد.",
+    "e": [
+     [
+      "l",
+      "In 2011, Pope Gregory XVIII stated that there were less than 2,000 adherents left"
+     ],
+     [
+      "l",
+      "In the 1980s, the church reported a maximum of 10,000 members worldwide"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ٢٠١٦ەوە پاپایان پەترۆسی سێیەمە.",
+     "e": [
+      [
+       "w",
+       "Its current head since 2016 is Pope Peter III"
+      ]
+     ]
+    },
+    {
+     "t": "ئەندامەکان یاسای توندیان هەیە لەسەر جلوبەرگ، میدیا و تێکەڵی لەگەڵ خەڵکی تر. ئەوەی سەرپێچی بکات لەوانەیە دەر بکرێت.",
+     "e": [
+      [
+       "w",
+       "from strict modesty in dress, to restricted media consumption and limitations on social interaction with non-Palmarians"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن کڵێسای ڕۆما لە باوەڕ لای داوە و مەسیح خۆی ڕاستەوخۆ پاپای نوێی هەڵبژارد. کڵێساکەیان بە تاکە کڵێسای ڕاستەقینە دەزانن.",
+     "e": [
+      [
+       "o",
+       "was directly elected by Our Lord Jesus Christ on the same day of the death of Pope Saint Paul VI"
+      ],
+      [
+       "w",
+       "claims to be the exclusive One, Holy, Catholic and Apostolic Church founded by Jesus Christ"
+      ]
+     ]
+    },
+    {
+     "t": "مەریەم زۆر گەورە دەکەن. ئەوەی مەریەمی خۆش نەوێت و خزمەتی نەکات، نابێت بە ئەندام.",
+     "e": [
+      [
+       "h",
+       "Whoever does not want to love and serve the Mother of God will not be interested in being a member of the Palmarian Church"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە لە دوایین سەردەمدا دەژین و گەڕانەوەی مەسیح زۆر نزیکە.",
+     "e": [
+      [
+       "b",
+       "for the Second Coming of Christ, which is very close"
+      ],
+      [
+       "b",
+       "to see that we are in the Last Times"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "لە ساڵی ٢٠٠١ەوە کتێبی پیرۆزی تایبەتی خۆیان هەیە کە بەپێی بینینەکانی پاپاکەیان نووسراوەتەوە. داوا لە ئەندامان کرا کتێبی پیرۆزی کۆن بدەنەوە.",
+     "e": [
+      [
+       "l",
+       "In 2001, Pope Gregory promulgated a Palmarian Bible, banning the use of traditional Bibles"
+      ],
+      [
+       "w",
+       "elaborated by the visions of Pope Gregory XVII"
+      ],
+      [
+       "w",
+       "were asked to hand in their old Catholic bibles based on the Vulgate or the Septuagint to be destroyed"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Palmarian Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Palmarian_Catholic_Church"
+    },
+    "o": {
+     "title": "Palmarian Church (official site): Frequent Questions",
+     "url": "https://www.palmarianchurch.org/frequent-questions/"
+    },
+    "h": {
+     "title": "Palmarian Church (official site): Who are we?",
+     "url": "https://www.palmarianchurch.org/who-are-we/"
+    },
+    "b": {
+     "title": "Palmarian Church (official site): The Palmarian Holy Bible",
+     "url": "https://www.palmarianchurch.org/palmarian-holy-bible/"
+    },
+    "l": {
+     "title": "Magnus Lundberg (Uppsala University): A Pope of Their Own",
+     "url": "https://magnuslundberg.net/wp-content/uploads/2017/05/palmar-final3.pdf"
+    }
+   }
+  },
+  {
+   "id": "apostles-of-infinite-love",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "traditionalist-catholics",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "حەوارییەکانی خۆشەویستیی بێسنوور",
+    "orig": "Apôtres de l'amour infini",
+    "en": "Apostles of Infinite Love (Order of the Magnificat)"
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی بیستەمدا. قەشە میشێل کۆلان ساڵی ١٩٥٠ گوتی خوا کردوویەتی بە پاپا. ساڵی ١٩٦١ لەگەڵ کۆمەڵەکەی گاستۆن ترێمبلێی کەنەدی یەکی گرت.",
+    "e": [
+     [
+      "w",
+      "In 1950, he \"reported having had a grand vision that God the Father, who put a papal tiara on his head\""
+     ],
+     [
+      "w",
+      "In 1961, he met Michel Collin and the two decided to merge their communities into one called the Apostles of Infinite Love"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "میشێل کۆلان (پاپا کلێمێنتی پازدەیەم) و ژان گاستۆن ترێمبلێ، کە ساڵی ١٩٦٨ خۆی بە پاپا گرێگۆریی حەڤدەیەم ناساند.",
+    "e": [
+     [
+      "w",
+      "who proclaimed himself Pope Clement XV"
+     ],
+     [
+      "w",
+      "but in 1968, Tremblay claimed that he had mystically been made Pope under the name of Gregory XVII"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دێرێک لە نزیک مۆن ترێمبلان لە کیوبێکی کەنەدا.",
+    "e": [
+     [
+      "o",
+      "The Mother House and headquarters are situated at 290 7e Rang, Mont-Tremblant, Quebec"
+     ],
+     [
+      "w",
+      "with its headquarters being near Mont-Tremblant in Quebec"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەو کاسۆلیکە نەریتخوازانەی بۆ لای خۆی ڕاکێشا کە لە گۆڕانکارییەکانی کۆڕی دووەمی ڤاتیکان ناڕازی بوون.",
+     "e": [
+      [
+       "w",
+       "has attracted traditionalist Catholics unhappy with the modernizing changes made during the Second Vatican Council"
+      ]
+     ]
+    },
+    {
+     "t": "دوای مردنی کۆلان کڵێساکەی زۆر بچووک بووەوە. ترێمبلێ ساڵی ٢٠١١ مرد.",
+     "e": [
+      [
+       "z",
+       "After Collin’s death in 1974, his church nearly collapsed entirely"
+      ],
+      [
+       "z",
+       "Tremblay died on December 31, 2011"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن مەریەم لە لا سالێتی فەرەنسا (١٨٤٦) خۆی داوای دامەزراندنی ئەم کۆمەڵەیەی کردووە.",
+     "e": [
+      [
+       "o",
+       "requested by the Most Blessed Virgin Herself, at La Salette, France in 1846"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن بۆ پاراستنی باوەڕی کۆنی کاسۆلیک دامەزراون، چونکە زۆربەی ئەسقەف و قەشەکان لە باوەڕ لایان داوە.",
+     "e": [
+      [
+       "w",
+       "were founded to preserve the traditional Catholic faith, which they thought was seriously threatened by the modernist developments in the Roman Catholic Church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Apostles of Infinite Love — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apostles_of_Infinite_Love"
+    },
+    "o": {
+     "title": "The Order of the Magnificat of the Mother of God (official site)",
+     "url": "https://en.magnificat.ca/the-apostles-of-infinite-love"
+    },
+    "z": {
+     "title": "CESNUR: The Current Status of Catholic Sedevacantism and Antipopes (PierLuigi Zoccatelli)",
+     "url": "https://cesnur.org/2009/plz_sedevacantism.htm"
+    }
+   }
+  },
+  {
+   "id": "army-of-mary",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "سوپای مەریەم (کۆمەڵەی خانمی هەموو نەتەوەکان)",
+    "orig": "Armée de Marie",
+    "en": "Army of Mary (Community of the Lady of All Nations)"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٧١ وەک گرووپێکی نوێژ لە کیوبێک دامەزرا.",
+    "e": [
+     [
+      "w",
+      "Founded as a prayer group in 1971"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ماری پۆل ژیگێر (لەدایکبووی ١٩٢١)، بە پشتبەستن بە بینینەکانی خۆی.",
+    "e": [
+     [
+      "r",
+      "Marie-Paule Giguère founded the Army of Mary in 1971 based on her private, mystical revelations"
+     ],
+     [
+      "w",
+      "Quebec, Canada on 14 September 1921"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کیوبێکی کەنەدا، لەگەڵ لایەنگرێک لە چەند وڵاتێکی ئەوروپا.",
+    "e": [
+     [
+      "r",
+      "has adherents in English Canada and in several European countries"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "خۆیان ساڵی ٢٠٠٧ باسی ٢٥ هەزار ئەندامیان دەکرد.",
+    "e": [
+     [
+      "r",
+      "it claims to have 25,000 members worldwide"
+     ],
+     [
+      "r",
+      "By Deborah Gyapong, Canadian Catholic News September 21, 2007"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کڵێسا ساڵی ١٩٧٥ دانی پێدا نا و ساڵی ١٩٨٧ دانپێدانانەکەی کێشایەوە. ساڵی ٢٠٠٧ دوای دانانی شەش قەشەی بێ ڕێگەپێدان، ڤاتیکان گرووپەکەی بە لادەر ڕاگەیاند و ئەندامەکانی دەر کرد.",
+    "e": [
+     [
+      "w",
+      "it was recognized in 1975 by the Archbishop of Quebec as a pious association"
+     ],
+     [
+      "r",
+      "Subsequently, Cardinal Louis-Albert Vachon revoked that status in 1987"
+     ],
+     [
+      "r",
+      "When a Catholic priest in the movement ordained six new priests on June 3"
+     ],
+     [
+      "r",
+      "the Vatican has declared the group heretical and schismatic and warns that anyone associated with it has incurred excommunication"
+     ],
+     [
+      "r",
+      "By Deborah Gyapong, Canadian Catholic News September 21, 2007"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵەکە بڕیارەکەی ڤاتیکانی بە ئارامی وەرگرت و گوتی ژیگێر ژیانێکی ڕۆحیی ڕاستەقینەی هەیە.",
+     "e": [
+      [
+       "r",
+       "defending Giguère as someone with an authentic mystical life and numerous charisms"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "مەریەم زۆر گەورە دەکەن. ژیگێر لە کۆتاییی حەفتاکاندا خۆی بە بەرجەستەبوونی ڕۆحیی مەریەم ناساند.",
+     "e": [
+      [
+       "r",
+       "Giguère began referring to herself as a mystical incarnation of the Virgin Mary in the late 1970s"
+      ]
+     ]
+    },
+    {
+     "t": "بە گوتەی سەرە ئەسقەفی ئۆتاوا، لە جێی سێیەتی باوەڕیان بە «پێنجیەتی» هەیە و مەریەم و ژیگێریش دەخەنە پاڵ باوک، کوڕ و ڕۆحی پیرۆز. کۆمەڵەکە دەڵێت باوەڕی بە هەموو فێرکارییەکانی کڵێسا هەیە.",
+     "e": [
+      [
+       "r",
+       "Members believe in a “quinternity” instead of the Trinity, said Ottawa Archbishop Terrence Prendergast"
+      ],
+      [
+       "r",
+       "Prendergast said the group claims to believe everything the church teaches and some additional doctrines"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Community of the Lady of All Nations — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Army_of_Mary"
+    },
+    "r": {
+     "title": "The Catholic Register (2007)",
+     "url": "https://www.catholicregister.org/item/8367-army-of-mary-excommunicated"
+    }
+   }
+  },
+  {
+   "id": "opus-dei",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "ئۆپوس دێی (کاری خوا)",
+    "orig": "Opus Dei",
+    "en": "Opus Dei"
+   },
+   "begin": {
+    "t": "لە ٢ـی ١٠ـی ١٩٢٨ لە ئیسپانیا دامەزرا.",
+    "e": [
+     [
+      "w",
+      "founded in Spain on 2 October 1928 by Josemaría Escrivá"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشە خۆسێماریا ئێسکریڤا.",
+    "e": [
+     [
+      "e",
+      "escrivÁ founded Opus Dei on Oct. 2, 1928"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە زیاتر لە ٩٠ وڵاتدا.",
+    "e": [
+     [
+      "w",
+      "Opus Dei members are located in more than 90 countries"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرەتای سەدەی بیست و یەکەمدا نزیکەی ٩٠ هەزار ئەندامی ئاسایی و ١٬٧٠٠ قەشەی هەبوو.",
+    "e": [
+     [
+      "e",
+      "1,700 priests, and 90,000 laity"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جیابوونەوە نییە و بەشێکە لە کڵێسای کاسۆلیک. ساڵی ١٩٨٢ پاپا پلەی یاسایی تایبەتی پێ دا.",
+     "e": [
+      [
+       "e",
+       "culminating in its establishment as a personal prelature by Pope John Paul II on Nov. 28, 1982"
+      ]
+     ]
+    },
+    {
+     "t": "نزیکەی ٧٠٪ی ئەندامەکان لە ماڵی خۆیان دەژین و کاری ئاسایییان هەیە. ئەوانی تر هاوسەرگیری ناکەن.",
+     "e": [
+      [
+       "w",
+       "About 70% of members live in their own homes and maintain secular careers while taking part in prelature activities, while the remaining are celibate"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن هەموو کەسێک دەتوانێت لە کاری ڕۆژانەی خۆیدا پیرۆز بێت.",
+     "e": [
+      [
+       "w",
+       "helps lay and clerical members pursue holiness through everyday occupations and social responsibilities"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ڕێکخراوێکی پڕ مشتومڕە. ڕەخنەگران باس لەوە دەکەن چەند ئەندامێکی وەزیری فرانکۆی دیکتاتۆری ئیسپانیا بوون.",
+    "e": [
+     [
+      "w",
+      "While the organization remains controversial, Catholic Church leaders have voiced support"
+     ],
+     [
+      "w",
+      "were ministers under the dictator Francisco Franco in Spain"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Opus Dei — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Opus_Dei"
+    },
+    "e": {
+     "title": "Opus Dei — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/opus-dei"
+    }
+   }
+  },
+  {
+   "id": "catholic-charismatic-renewal",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "نوێبوونەوەی کاریزماتیکی کاسۆلیک",
+    "en": "Catholic Charismatic Renewal"
+   },
+   "begin": {
+    "t": "ساڵی ١٩٦٧ لە زانکۆی دوکێینی ئەمریکا دەستی پێ کرد، کاتێک کۆمەڵێک کاسۆلیک گوتیان «بە ڕۆحی پیرۆز تەعمید کراون».",
+    "e": [
+     [
+      "w",
+      "It began in 1967 when Catholics from Duquesne University attended a Protestant worship service and claimed to have been \"baptized in the Holy Spirit\""
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئەمریکاوە بڵاو بووەوە بۆ بەڕازیل، کۆلۆمبیا، فەرەنسا، ئیتاڵیا، هیندستان و وڵاتانی تر.",
+    "e": [
+     [
+      "e",
+      "it is still a growing movement in places such as Brazil, Colombia, France, Lithuania, Italy, and India"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کڵێسایەکی جیا نییە؛ ڕەوتێکە لەناو کڵێسای کاسۆلیکدا و ڕێکخراوی نێودەوڵەتیی خۆی بە ناوی خاریس هەیە.",
+     "e": [
+      [
+       "w",
+       "is a movement within the Catholic Church and part of the wider Charismatic movement"
+      ],
+      [
+       "o",
+       "CHARIS – Catholic Charismatic Renewal International Service"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ڕۆحی پیرۆز ئەمڕۆش بەخششی تایبەت دەدات، وەک چاککردنەوەی نەخۆش، پێشبینی و قسەکردن بە زمانی نەناسراو.",
+     "e": [
+      [
+       "w",
+       "hold prayer meetings outside of Mass that feature prophecies, faith healing, and glossolalia"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Catholic Charismatic Renewal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catholic_charismatic_renewal"
+    },
+    "e": {
+     "title": "Charismatic Renewal, Catholic — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/charismatic-renewal-catholic"
+    },
+    "o": {
+     "title": "CHARIS (Catholic Charismatic Renewal International Service)",
+     "url": "https://www.charis.international/en/"
+    }
+   }
+  },
+  {
+   "id": "neocatechumenal-way",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "latin-church",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ڕێگای نیۆکاتێکومێنال (فێربوونەوەی باوەڕ)",
+    "orig": "Camino Neocatecumenal",
+    "en": "Neocatechumenal Way"
+   },
+   "begin": {
+    "t": "لە شەستەکانی سەدەی بیستەمدا لە گەڕەکە هەژارەکانی مەدرید. سەرچاوەکان ڕێکەوتەکە بە ساڵی ١٩٦٢ یان ١٩٦٤ دادەنێن.",
+    "e": [
+     [
+      "e",
+      "founded in 1962 in the Palomeras slums of Madrid by Kiko Argüello"
+     ],
+     [
+      "w",
+      "The Neocatechumenate began in Madrid in 1964 by Kiko Argüello and Carmen Hernández"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کیکۆ ئارگوێیۆ و کارمن ئێرناندێز.",
+    "e": [
+     [
+      "w",
+      "by Kiko Argüello and Carmen Hernández"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ساڵی ٢٠٠٧ نزیکەی ٢٠ هەزار کۆمەڵە و ملیۆنێک کەس بوون.",
+    "e": [
+     [
+      "w",
+      "In 2007 there were around 20,000 such communities throughout the world, with an estimated one million Catholics following the itinerary"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆی بە «بزووتنەوە» نازانێت بەڵکوو بە ڕێگایەکی پەروەردەی ئایینی. ساڵی ١٩٩٠ پاپا یۆحەنا پۆڵسی دووەم دانی پێدا نا.",
+     "e": [
+      [
+       "e",
+       "Explicitly avoiding the appellations \"movement\" or \"association,\""
+      ],
+      [
+       "e",
+       "in 1990, Pope john paul ii officially recognized the Neocatechumenal Way"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە کۆمەڵەی بچووکی تا ٥٠ کەسیدا گەورە تەعمیددراوەکان هەنگاو بە هەنگاو فێری باوەڕ دەکەنەوە، وەک ئامادەکارییەکەی پێش تەعمید لە کڵێسای سەرەتادا.",
+     "e": [
+      [
+       "w",
+       "It is implemented in small, parish-based communities of up to 50 people"
+      ],
+      [
+       "w",
+       "It is inspired by the catechumenate of the early Catholic Church"
+      ],
+      [
+       "o",
+       "An itinerary of Christian initiation at the service of the Bishops and of the parishes"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Neocatechumenal Way — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Neocatechumenal_Way"
+    },
+    "e": {
+     "title": "Neocatechumenal Way — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/neocatechumenal-way"
+    },
+    "o": {
+     "title": "Neocatechumenal Way (official site)",
+     "url": "https://neocatechumenaleiter.org/en/"
+    }
+   }
+  },
+  {
+   "id": "czechoslovak-hussite",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "catholic-modernism",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای هوسیتی چیکۆسلۆڤاکیا",
+    "orig": "Církev československá husitská",
+    "en": "Czechoslovak Hussite Church"
+   },
+   "begin": {
+    "t": "لە ٨ـی ١ـی ١٩٢٠ لە کڵێسای کاسۆلیک جیا بووەوە.",
+    "e": [
+     [
+      "w",
+      "The CCH was established on January 8, 1920"
+     ],
+     [
+      "w",
+      "After a split from the Roman Catholic Church"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کارێل فارسکی، یەکەم پاتریارکی.",
+    "e": [
+     [
+      "w",
+      "Karel Farský, who became its first Patriarch and author of its liturgy"
+     ]
+    ]
+   },
+   "place": {
+    "t": "کۆماری چیک و سلۆڤاکیا.",
+    "e": [
+     [
+      "w",
+      "23,610 in the Czech Republic and 581 in Slovakia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کڵێساکە دەڵێت نزیکەی ٦٠ هەزار ئەندامی تۆمارکراوی هەیە (٢٠٢٠)، بەڵام لە سەرژمێریی ساڵی ٢٠٢١دا ٢٤٬١٩١ کەس خۆیان بە ئەندامی ناساند.",
+    "e": [
+     [
+      "w",
+      "In a 2020 interview, Patriarch Tomáš Butta said the church had around 60,000 registered members"
+     ],
+     [
+      "w",
+      "In 2021 censuses conducted in the Czech Republic and Slovakia 24,191 people self-identified as adherents of the church"
+     ]
+    ]
+   },
+   "split": {
+    "t": "قەشە چاکسازیخوازەکان لە ساڵی ١٨٩٠ەوە داوای نوێژ بە زمانی خەڵک و مافی هاوسەرگیریی قەشەیان دەکرد.",
+    "e": [
+     [
+      "w",
+      "which was founded in 1890 to promote modernist reforms in the Roman Catholic Church, such as use"
+     ],
+     [
+      "w",
+      "of the vernacular in the liturgy and the adoption of voluntary rather than compulsory clerical celibacy"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆی بە نەریتی هوسیتەکانی سەدەی پازدەیەمەوە دەبەستێتەوە. لە سەرژمێریی ساڵی ١٩٢١دا دووەم گەورەترین کڵێسای وڵاتەکە بوو.",
+     "e": [
+      [
+       "r",
+       "traces its tradition back to the 15th century Hussite reform movement"
+      ],
+      [
+       "r",
+       "It was the second largest faith group in the country, with over half a million declared members, in a census in 1921"
+      ]
+     ]
+    },
+    {
+     "t": "نزیکەی نیوەی قەشەکانی ژنن: ١٣٠ لە ٢٦٦.",
+     "e": [
+      [
+       "w",
+       "There are approximately 266 priests in active ministry, of whom 130 are women"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی بە حەوت نهێنییە پیرۆزەکە هەیە و لە هەمان کاتدا جەخت لەسەر ئازادیی ویژدانی هەر باوەڕدارێک دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "the Czechoslovak Hussite Church recognizes seven sacraments"
+      ],
+      [
+       "w",
+       "it emphasizes the freedom of conscience of individual believers, practices the ordination of women"
+      ]
+     ]
+    },
+    {
+     "t": "فێرکارییەکانی لە حەوت کۆڕی گشتیی یەکەم و لە بیری هوسیتەکانی سەدەی پازدەیەمەوە وەردەگرێت. جامی سوور هێمای سەرەکییەتی.",
+     "e": [
+      [
+       "w",
+       "with the first Seven Ecumenical Councils, the work of Saints Cyril and Methodius, and the Protestant Reformation tradition, especially Utraquist and Hussite thought"
+      ],
+      [
+       "w",
+       "usually depicted in red, as it was used in the 15th century as a battle standard on the flags of the Hussites"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Czechoslovak Hussite Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Czechoslovak_Hussite_Church"
+    },
+    "r": {
+     "title": "Radio Prague International",
+     "url": "https://english.radio.cz/node/8111220"
+    }
+   }
+  },
+  {
+   "id": "pidhirtsi-fathers",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "ukrainian-greek-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "باوکانی پیدهیرتسی (پاتریارکگەی کاسۆلیکی بیزەنتی)",
+    "orig": "Українська правовірна греко-католицька церква",
+    "en": "Ukrainian Orthodox Greek Catholic Church (Byzantine Catholic Patriarchate)"
+   },
+   "begin": {
+    "t": "لە ١١ـی ٨ـی ٢٠٠٩دا لە ئۆکرانیا ڕاگەیێنرا.",
+    "e": [
+     [
+      "w",
+      "On August 11, 2009, the bishops of the Pidhirtsi movement declared the founding of the Ukrainian Orthodox Greek Catholic Church"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئێلیاس ئەنتۆنین دۆهنال، ڕاهیبێکی چیک، لەگەڵ چەند ڕاهیبێکی باسیلی.",
+    "e": [
+     [
+      "u",
+      "priest Antonin Dohnal (monastic name Elias), a citizen of the Czech Republic"
+     ],
+     [
+      "w",
+      "On April 7, 2011, the UOGCC bishops declared the establishment of a Byzantine Catholic Patriarchate"
+     ],
+     [
+      "w",
+      "Archbishop Elias Dohnal was selected as the first Patriarch of the new body"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پیدهیرتسی، ڕۆژاوای ئۆکرانیا.",
+    "e": [
+     [
+      "w",
+      "declared the creation of the new church in 2009 based in Pidhirtsi, Ukraine"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دادگای کڵێسای کاسۆلیکی ئۆکرانی لە مانگی ٦ـی ٢٠٠٨دا دەری کردن. دەوڵەتیش تۆماری نەکردوون.",
+     "e": [
+      [
+       "u",
+       "In the first days of June 2008 the Collegial Tribunal of the Sokal'-Zhovkva Eparchy"
+      ],
+      [
+       "u",
+       "the noted priests must be punished with a great excommunication"
+      ],
+      [
+       "w",
+       "The movement is not officially recognized in Ukraine by the religious community or state authorities"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن کڵێسای کاسۆلیکی ئۆکرانی و ڤاتیکان لە باوەڕی دروست لایان داوە و خۆیان پارێزەری باوەڕە کۆنەکەن.",
+     "e": [
+      [
+       "w",
+       "in order to save the Ukrainian Greek Catholic Church (UGCC) from heresy and apostasy"
+      ],
+      [
+       "w",
+       "disassociated themselves from \"contemporary heresies"
+      ]
+     ]
+    },
+    {
+     "t": "ساڵی ٢٠١٩ سەرە ئەسقەف کارلۆ ماریا ڤیگانۆیان بە پاپا هەڵبژارد. هیچ بەڵگەیەک نییە ڤیگانۆ ئەمەی قبووڵ کردبێت.",
+     "e": [
+      [
+       "w",
+       "In 2019, the sect elected Archbishop Carlo Maria Viganò, former Apostolic Nuncio to the United States, as Pope"
+      ],
+      [
+       "w",
+       "There is no evidence that Viganò ever accepted the results of this election"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ukrainian Orthodox Greek Catholic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Greek_Catholic_Church"
+    },
+    "u": {
+     "title": "The «Pidhirtsi Fathers» are neither bishops nor monks",
+     "url": "https://archives.ugcc.ua/en/news/the_pidhirtsi_fathers_are_neither_bishops_nor_monks_56226.html"
+    }
+   }
+  },
+  {
+   "id": "imani-temple",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "independent-catholic",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "پەرستگای ئیمانی (کۆمەڵەی کاسۆلیکی ئەفریقی ئەمریکی)",
+    "en": "Imani Temple African-American Catholic Congregation"
+   },
+   "begin": {
+    "t": "لە مانگی ٧ـی ١٩٨٩دا لە واشنتن.",
+    "e": [
+     [
+      "w",
+      "founded the Imani Temple African-American Catholic Congregation as a single congregation in Washington, D.C., in July 1989"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆرج ستالینگز، قەشەی کاسۆلیکی پێشوو.",
+    "e": [
+     [
+      "w",
+      "It was founded by Archbishop George Augustus Stallings—an Afrocentrist and former Catholic priest"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا، ناوەندەکەی لە مێریلاند.",
+    "e": [
+     [
+      "w",
+      "their current headquarters are located in Hillcrest Heights, Maryland"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ساڵی ١٩٩٠ کڵێسای کاسۆلیک ستالینگزی دەرکرد.",
+     "e": [
+      [
+       "w",
+       "Stallings left the Catholic Church in 1989 and was officially excommunicated in 1990"
+      ]
+     ]
+    },
+    {
+     "t": "لە نوێژەکانیاندا ڕێوڕەسمی کاسۆلیک و شێوازی پرۆتستانتە ڕەشپێستەکان تێکەڵن.",
+     "e": [
+      [
+       "e",
+       "a blend of Catholic and traditional black Protestant worship styles"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێگە بە ژنهێنانی قەشە و بە قەشەبوونی ژن دەدەن، کە کڵێسای کاسۆلیک قەدەغەی کردوون.",
+     "e": [
+      [
+       "e",
+       "would permit abortion, birth control, divorce, homosexual activity, women in the priesthood, and marriage among priests"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن کڵێسای سپیپێستەکان مێژوو و کولتووری ڕەشپێستەکانی پشتگوێ خستووە. ناوی «ئیمانی» بە زمانی سواهیلی واتای «باوەڕ» دەدات.",
+     "e": [
+      [
+       "w",
+       "argued \"that the White church has stripped African Americans of their history, their heritage, and their self-esteem\""
+      ],
+      [
+       "w",
+       "He named it \"Imani\" for the Swahili word imani, meaning \"faith.\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "African-American Catholic Congregation — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Imani_Temple_African-American_Catholic_Congregation"
+    },
+    "e": {
+     "title": "Stallings, George A. Jr. 1948– — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/stallings-george-jr-1948"
+    }
+   }
+  },
+  {
+   "id": "rabelados",
+   "religion": "christianity",
+   "group": "christianity-catholic",
+   "parent": "traditionalist-catholics",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "ڕابێلادۆس (یاخیبووەکان)",
+    "orig": "Rabelados",
+    "en": "Rabelados"
+   },
+   "begin": {
+    "t": "لە چلەکانی سەدەی بیستەمدا لە دوورگەی سانتیاگۆی کەیپ ڤێرد.",
+    "e": [
+     [
+      "w",
+      "In the 1940s the Catholic Church sent various priests to Cape Verde to replace local priests"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گوندی ئێسپینیۆ برانکۆ و شاخەکانی دوورگەی سانتیاگۆ.",
+    "e": [
+     [
+      "w",
+      "The largest community of Rabelados currently live in Espinho Branco"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە کۆمەڵگە دابڕان و لە شاخەکاندا بە نهێنی ڕێوڕەسمە کۆنەکانی خۆیان پاراست. لەم ساڵانەی دواییدا کراوەتر بوون.",
+     "e": [
+      [
+       "w",
+       "the Rabelados community primarily took refuge in the interior of Santiago, in inaccessible mountainous areas"
+      ],
+      [
+       "w",
+       "The community has recently become more open to the outside world"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەردەمی داگیرکاریی پۆرتوگالدا چەوسێنرانەوە و زۆر لە سەرکردەکانیان زیندانی کران.",
+     "e": [
+      [
+       "b",
+       "these communities were persecuted by the Salazar dictatorship, when Cape Verde was a Portuguese colony, and many of their leaders ended up in prison"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "گۆڕانکارییەکانی کڵێسایان لە نوێژی کڵێسا و فێرکردنی ئایینیدا قبووڵ نەکرد.",
+     "e": [
+      [
+       "w",
+       "which revolted against the liturgical reforms of the Catholic Church introduced in the 1940s"
+      ]
+     ]
+    },
+    {
+     "t": "شەممە یان یەکشەممە کار ناکەن. بە پێ دەچنە شوێنی ڕێوڕەسم و تا دوای نیوەڕۆ بەڕۆژوو دەبن.",
+     "e": [
+      [
+       "w",
+       "On those days they do not work, but travel long distances on foot to ceremonial locations, and fast until mid-afternoon"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Rabelados — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rabelados"
+    },
+    "b": {
+     "title": "Barceló: The Rabelados",
+     "url": "https://www.barcelo.com/guia-turismo/en/cape-verde/praia-cabo-verde/things-to-do/rabelados/"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,6788 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "anabaptists",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئاناباپتیستەکان",
+    "orig": "Täufer / Wiedertäufer",
+    "en": "Anabaptists",
+    "aka": [
+     "دووبارە لەئاوهەڵکێشەران",
+     "چاکسازیی ڕادیکاڵ"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢١ـی ١ـی ١٥٢٥دا لە زیوریخ، کاتێک کۆنراد گرێبڵ، گیۆرگ بلاورۆکی لەئاو هەڵکێشا.",
+    "e": [
+     [
+      "ec",
+      "Jan. 21, 1525, Grebel baptized Blaurock, and \"believer's baptism\" became the outward mark of the movement"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کۆنراد گرێبڵ، فێلیکس مانتس، گیۆرگ بلاورۆک و پاشان بالتازار هوبمایەر. ئەوان پێشتر لە نزیکانی زوینگلی بوون.",
+    "e": [
+     [
+      "ec",
+      "The movement was led by men close to zwingli (Conrad grebel, Felix Manz, Georg Blaurock, and later Balthasar hubmaier)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە زوینگلی جیا بوونەوە، چونکە بە هێواش و دوودڵیان دەزانی لە چاکسازیی کڵێسا و پەیوەندی لەگەڵ دەسەڵاتی سیاسیدا.",
+    "e": [
+     [
+      "ec",
+      "impatient with Zwingli's hesitation and vacillation in his interpretation and administration of the sacraments"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «ئاناباپتیست» بە واتای «ئەوەی دووبارە لەئاو هەڵدەکێشێت» دێت. نەیارەکانیان لێیان نابوو و خۆیان قبووڵیان نەدەکرد، چونکە لەئاوهەڵکێشانی ساوایان هەر بە لەئاوهەڵکێشان نەدەزانی.",
+     "e": [
+      [
+       "w",
+       "The name Anabaptist originated as an exonym meaning \"one who baptizes again\""
+      ],
+      [
+       "w",
+       "The early members of this movement did not accept the name Anabaptist, claiming that infant baptism was not part of scripture"
+      ]
+     ]
+    },
+    {
+     "t": "هەم دەوڵەتە پرۆتستانتەکان و هەم کاسۆلیکەکان بەتوندی چەوساندیاننەوە.",
+     "e": [
+      [
+       "w",
+       "Anabaptists were heavily persecuted by state churches, both Magisterial Protestants and Roman Catholics"
+      ]
+     ]
+    },
+    {
+     "t": "ئامیش، هوتێری و مێنۆنایتەکان ڕاستەوخۆ لەوانەوە هاتوون. چەند گرووپێکی دواتریش، وەک برودەرهۆف، سەر بەم نەریتەن.",
+     "e": [
+      [
+       "w",
+       "The Amish, Hutterites and Mennonites are direct descendants of the early Anabaptist movement"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە لەئاوهەڵکێشان تەنیا کاتێک دروستە کە کەسەکە خۆی بە ئازادی باوەڕی هێنابێت و داوای بکات؛ بۆیە ساوا لەئاو هەڵناکێشن.",
+     "e": [
+      [
+       "w",
+       "baptism is valid only when candidates freely confess their faith in Christ and request to be baptized"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان وتاری سەر چیای مەسیح وشە بە وشە وەردەگرن: دژی کوشتن، توندوتیژی، سوێندخواردن و کاری سەربازین.",
+     "e": [
+      [
+       "w",
+       "which teaches against hate, killing, violence, taking oaths, participating in use of force or any military actions"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«باوەڕنامەی شلایتهایم»ی ساڵی ١٥٢٧ بنەماکانیان کورت دەکاتەوە. نووسەرەکەی میخایێل زاتلەر کەمێک دواتر گیرا و کوژرا.",
+     "e": [
+      [
+       "w",
+       "a confession of faith in 1527 called the Schleitheim Confession. Its author Michael Sattler was arrested and executed shortly afterward"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Anabaptism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Anabaptism"
+    },
+    "ec": {
+     "title": "Anabaptists — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/anabaptists"
+    }
+   }
+  },
+  {
+   "id": "swiss-brethren",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "anabaptists",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "برایانی سویسری",
+    "orig": "Schweizer Brüder",
+    "en": "Swiss Brethren"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٢٥ی زایینی لە زیوریخ وەک یەکەم لقی ئاناباپتیستەکان دەستیان پێ کرد.",
+    "e": [
+     [
+      "w",
+      "are a branch of Anabaptism that started in Zürich, spread to nearby cities and towns"
+     ],
+     [
+      "w",
+      "In 1525, Felix Manz, Conrad Grebel, George Blaurock and other radical evangelical reformers"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فێلیکس مانتس، کۆنراد گرێبڵ و گیۆرگ بلاورۆک.",
+    "e": [
+     [
+      "w",
+      "In 1525, Felix Manz, Conrad Grebel, George Blaurock and other radical evangelical reformers broke from Ulrich Zwingli"
+     ]
+    ]
+   },
+   "end": {
+    "t": "گرووپەکە بەو ناوە نەماوە؛ کۆنفرانسی مێنۆنایتەکانی سویسرای ئەمڕۆ لەوانەوە هاتووە.",
+    "e": [
+     [
+      "w",
+      "Today's Swiss Mennonite Conference can be traced to the Swiss Brethren"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە زوینگلی جیا بوونەوە، چونکە پێیان وابوو چاکسازییەکە بەپێی پێویست خێرا نییە.",
+    "e": [
+     [
+      "w",
+      "formed a new group because they felt reforms were not moving fast enough"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "فێلیکس مانتس لە ساڵی ١٥٢٧ لە زیوریخ کوژرا و بلاورۆکیش لێی درا و لە شارەکە دەر کرا.",
+     "e": [
+      [
+       "w",
+       "Blaurock worked closely with Felix Manz until Manz was martyred in Zürich in 1527"
+      ],
+      [
+       "w",
+       "Blaurock was severely beaten and permanently expelled from Zürich"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت چونکە کتێبی پیرۆز بەڕوونی باسی لەئاوهەڵکێشانی ساوایان ناکات، کڵێسا نابێت بیکات.",
+     "e": [
+      [
+       "w",
+       "since the Bible does not explicitly mention infant baptism, it should not be practiced"
+      ]
+     ]
+    },
+    {
+     "t": "لەئاوهەڵکێشانیان تەنیا بۆ ئەوانە بوو کە تۆبەیان کردووە و باوەڕیان هێناوە.",
+     "e": [
+      [
+       "ec",
+       "\"Baptism shall be given to all those who have learned repentance and amendment of life"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«باوەڕنامەی شلایتهایم» (١٥٢٧) یەکەم باوەڕنامەی ئاناباپتیستەکانە.",
+     "e": [
+      [
+       "w",
+       "In 1527 Michael Sattler authored the Schleitheim Articles, the first Anabaptist confession of faith"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Swiss Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Swiss_Brethren"
+    },
+    "ec": {
+     "title": "Anabaptists — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/anabaptists"
+    }
+   }
+  },
+  {
+   "id": "mennonites",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "anabaptists",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "مێنۆنایتەکان",
+    "orig": "Mennoniten",
+    "en": "Mennonites",
+    "aka": [
+     "مێنۆنییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شازدەیەمی زایینیدا لە ناوچە ئەڵمانی و هۆڵەندییەکانی ناوەڕاستی ئەوروپا لە ئاناباپتیستەکانەوە پێک هاتن.",
+    "e": [
+     [
+      "w",
+      "The early history of the Mennonites starts with the Anabaptists in the German and Dutch-speaking regions of central Europe"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەیان لە مێنۆ سیمۆنز (١٤٩٦ ـ ١٥٦١)ەوە هاتووە، قەشەیەکی فریزلەندی کە فێرکارییە ئاناباپتیستەکانی بە نووسین ڕێک خست.",
+    "e": [
+     [
+      "w",
+      "The name Mennonites is derived from the Frisian cleric Menno Simons (1496–1561)"
+     ],
+     [
+      "w",
+      "Simons articulated and formalized the teachings of earlier Swiss Anabaptist founders"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گەورەترین کۆمەڵەکانیان لە کەنەدا، کۆنگۆی دیموکراتی، ئیتیۆپیا، هیندستان و ویلایەتە یەکگرتووەکانن.",
+    "e": [
+     [
+      "w",
+      "The largest populations of Mennonites are found in Canada, the Democratic Republic of the Congo, Ethiopia, India, and the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٥دا کۆنفرانسی جیهانیی مێنۆنایت ١١١ کڵێسای لە ٦١ وڵات و نزیکەی ١٫٤٥ ملیۆن ئەندامی لەئاوهەڵکێشراوی هەبوو.",
+    "e": [
+     [
+      "w",
+      "In 2025, the organization had 111 member denominations in 61 countries, and 1,45 million baptized members in 10,180 churches"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان لەبری چەکهەڵگرتن هەڵهاتن بۆ ئەو وڵاتانەی کە ڕێگەیان بە باوەڕەکەیان دەدا.",
+     "e": [
+      [
+       "w",
+       "rather than armed resistance, survived by fleeing to neighboring states where ruling families were tolerant"
+      ]
+     ]
+    },
+    {
+     "t": "پاش ڕووداوە خوێناوییەکانی مونستەر، ئەو کۆمەڵانەی شمشێریان ڕەت دەکردەوە زیادیان کرد.",
+     "e": [
+      [
+       "eb",
+       "the reaction against the fatal errors of the Münster experiment increased also the adherents of communities which discarded the sword"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هیچ دەسەڵاتێکیان لە دەرەوەی کتێبی پیرۆز و ویژدانی ڕووناک قبووڵ نییە و تەنیا باوەڕداران لەئاو هەڵدەکێشن.",
+     "e": [
+      [
+       "eb",
+       "owns no authority outside the Bible and the enlightened conscience, limits baptism to the believer"
+      ]
+     ]
+    },
+    {
+     "t": "لە زۆر کڵێسای نەریتییاندا حەوت ڕێوڕەسم هەن، لەوانە شتنی پێی یەکتر، ماچی پیرۆز و سەرپۆشی نوێژ بۆ ژنان.",
+     "e": [
+      [
+       "w",
+       "\"baptism, communion, footwashing, marriage, anointing with oil, the holy kiss, and the prayer covering.\""
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«باوەڕنامەی دۆردرێخت» (١٦٣٢) باوەڕەکانیان ڕێک دەخات: سوێند نەخواردن، بەرگری نەکردن بە چەک و دوورکەوتنەوە لەو کەسەی کڵێسا دەری کردووە.",
+     "e": [
+      [
+       "w",
+       "Formal Mennonite beliefs were codified in the Dordrecht Confession of Faith (1632)"
+      ],
+      [
+       "w",
+       "the shunning of the excommunicated, the non-swearing of oaths, marriage within the same church"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Mennonites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mennonites"
+    },
+    "eb": {
+     "title": "Mennonites — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Mennonites"
+    }
+   }
+  },
+  {
+   "id": "old-order-mennonites",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "mennonites",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "مێنۆنایتە کۆنخوازەکان",
+    "orig": "Fuhremennischte",
+    "en": "Old Order Mennonites",
+    "aka": [
+     "مێنۆنایتی عەرەبانەسوار"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٧٢ی زایینی لە ئیندیانا لەژێر سەرکردایەتیی ئەسقەف یاکۆب ویسلەردا یەکەم جیابوونەوەیان ڕووی دا.",
+    "e": [
+     [
+      "w",
+      "From the first Old Order division in Indiana in 1872 under bishop Jacob"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکای باکوور، بەتایبەتی پێنسیلڤانیا و ئۆنتاریۆ، هەروەها بەلیز.",
+    "e": [
+     [
+      "w",
+      "North America (notably Pennsylvania, Ontario, New York, Kentucky, Wisconsin, Minnesota and Ohio)"
+     ],
+     [
+      "w",
+      "There are also Old Order Mennonites in Belize"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی هەموویان بە منداڵانەوە لە ساڵی ٢٠٢١ لەنێوان ٧٢ هەزار و ٨٤ هەزار دەخەمڵێندرا.",
+    "e": [
+     [
+      "w",
+      "can be estimated to be between 72,000 and 84,000 in 2021"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان هێشتا بە عەرەبانەی ئەسپ دەگەڕێن، بەڵام کەمینەیەکی گەورەیان ئۆتۆمبیل بەکار دەهێنن.",
+     "e": [
+      [
+       "w",
+       "A majority of Old Order Mennonite still drive a horse and buggy, whereas a large minority use cars"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ژیانێکی دوور لە هەندێک تەکنەلۆژیای نوێ هەڵدەبژێرن، وەک ڕادیۆ، تەلەڤیزیۆن و ئینتەرنێت.",
+     "e": [
+      [
+       "w",
+       "All Old Order Mennonites reject certain technologies (e.g., radio, television, Internet)"
+      ]
+     ]
+    },
+    {
+     "t": "جلی سادە دەپۆشن و شێوە کۆنەکانی پەرستن، لەئاوهەڵکێشان و شێوی خواوەند دەپارێزن.",
+     "e": [
+      [
+       "w",
+       "wear plain dress, and have retained the old forms of worship, baptism and communion"
+      ]
+     ]
+    },
+    {
+     "t": "کۆمەڵگەیەکی ڕێکوپێکیان لە باوەڕی تاکەکەسیی ئەندامەکان لا گرنگترە.",
+     "e": [
+      [
+       "w",
+       "generally place great emphasis on a disciplined community instead of the individual's personal faith beliefs"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Old Order Mennonites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Old_Order_Mennonites"
+    }
+   }
+  },
+  {
+   "id": "amish",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "mennonites",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "ئامیش",
+    "orig": "Amisch",
+    "en": "Amish"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٩٣ی زایینی لە سویسرا لەناو مێنۆنایتەکانی سویسرا و ئەلزاسدا جیا بوونەوە.",
+    "e": [
+     [
+      "w",
+      "The Amish church began with a schism in Switzerland within a group of Swiss and Alsatian Mennonite Anabaptists in 1693 led by Jakob Ammann"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یاکۆب ئامان؛ ناوەکەیان لەوەوە هاتووە.",
+    "e": [
+     [
+      "w",
+      "Those who followed Ammann became known as Amish"
+     ]
+    ]
+   },
+   "place": {
+    "t": "نزیکەی هەموویان لە ویلایەتە یەکگرتووەکانن، بەتایبەتی پێنسیلڤانیا، ئۆهایۆ و ئیندیانا.",
+    "e": [
+     [
+      "w",
+      "over 98% in the United States (large populations in Pennsylvania, Ohio and Indiana"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "زانکۆی ئیلیزابێستاون بۆ ساڵی ٢٠٢٥ ژمارەیانی بە گەورە و منداڵەوە لە ویلایەتە یەکگرتووەکان بە ٤٠٤٬٥٧٥ و لە کەنەدا بە ٦٬٣٨٠ کەس خەمڵاندووە.",
+    "e": [
+     [
+      "et",
+      "TOTAL 662 3,056 404,575"
+     ],
+     [
+      "et",
+      "Amish Population, 2025"
+     ],
+     [
+      "et",
+      "TOTAL 21 58 6,380"
+     ],
+     [
+      "et",
+      "Note: Population figures include both adults and children"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێ کۆمەڵەی سەرەکییان هەیە: کۆنخواز، نوێخواز و بیچی. زۆربەیان لە ماڵەوە بە ئەڵمانیی پێنسیلڤانیا قسە دەکەن.",
+     "e": [
+      [
+       "w",
+       "The Amish fall into three main subgroups—the Old Order Amish, the New Order Amish, and the Beachy Amish"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەو ژیانە سادەیەیان، جلی سادە و ئاشتیخوازییان ناسراون و لە وەرگرتنی تەکنەلۆژیای نوێدا هێواشن.",
+     "e": [
+      [
+       "w",
+       "The Amish are known for simple living, plain dress, Christian pacifism, and slowness to adopt many"
+      ]
+     ]
+    },
+    {
+     "t": "یاسای ژیانیان کە پێی دەڵێن «ئۆردنونگ» لە کڵێسایەکەوە بۆ یەکێکی تر دەگۆڕێت. بەکارهێنانی کارەبای گشتی، تەلەفۆن و ئۆتۆمبیل قەدەغە یان سنووردار دەکات.",
+     "e": [
+      [
+       "w",
+       "including prohibitions or limitations on the use of power-line electricity, telephones, and automobiles"
+      ]
+     ]
+    },
+    {
+     "t": "ناڵێن ڕزگاربوونیان مسۆگەرە؛ دەڵێن «هیوای ڕزگاربوون»یان هەیە و ژیان لەگەڵ کڵێسادا هێزیان دەداتێ.",
+     "e": [
+      [
+       "w",
+       "The Old Order Amish believe that they have a \"hope for salvation\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Amish — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Amish"
+    },
+    "et": {
+     "title": "Amish Population, 2025 — Young Center, Elizabethtown College",
+     "url": "https://groups.etown.edu/amishstudies/statistics/population-2025/"
+    }
+   }
+  },
+  {
+   "id": "hutterites",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "anabaptists",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "هوتێرییەکان",
+    "orig": "Hutterische Brüder",
+    "en": "Hutterites",
+    "aka": [
+     "برایانی هوتێری"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان ساڵانی ١٥٢٩ و ١٥٣٣ی زایینیدا لە مۆراڤیا (چیکی ئێستا) دامەزران.",
+    "e": [
+     [
+      "ec",
+      "The Hutterian Brethren were founded in Moravia (1529–33) by the Tyrolean Jakob hutter"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یاکۆب هوتەری تیرۆلی، کە لە ساڵی ١٥٣٦ لە ئینسبرووک سووتێندرا.",
+    "e": [
+     [
+      "ec",
+      "who was burned at the stake in Innsbruck in 1536"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆژاوای کەنەدا و دەشتە باکوورییەکانی ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "w",
+      "Today, almost all Hutterites live in Western Canada, the upper Great Plains of the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٥٠ هەزار کەسن. لە مانگی ٣ـی ٢٠١٨دا نزیکەی ٣٤ هەزاریان لە ٣٥٠ کۆڵۆنیی کەنەدا دەژیان.",
+    "e": [
+     [
+      "w",
+      "recovered from about 400 to around 50,000 at present"
+     ],
+     [
+      "w",
+      "As of March 2018, approximately 34,000 Hutterites were living in 350 colonies in Canada"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەهۆی چەوساندنەوەوە زیاتر لە ٢٠٠٠ کەسیان کوژرا. لە ساڵی ١٧٧٠ چوون بۆ ڕووسیا و سەد ساڵ دواتر بۆ ئەمریکای باکوور.",
+     "e": [
+      [
+       "ec",
+       "Despite the loss of more than 2,000 martyrs in successive waves of persecution"
+      ],
+      [
+       "w",
+       "they migrated to Russia in 1770 and about a hundred years later to North America"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "موڵکی تایبەتیان نییە: هەموو شتێکیان هاوبەشە و پێکەوە لە کۆڵۆنییەکاندا دەژین و کار دەکەن.",
+     "e": [
+      [
+       "ec",
+       "as complete renunciation of all private property, selfless service of a community of God's chosen people"
+      ]
+     ]
+    },
+    {
+     "t": "دژی جەنگ و توندوتیژین؛ بۆ خۆپاراستن لە سەربازی لە ساڵانی ١٨٧٤ ـ ١٨٧٧دا لە ڕووسیاوە چوونە ئەمریکا.",
+     "e": [
+      [
+       "ec",
+       "To avoid conscription (1874–77) the three colonies surviving in Russia migrated to the U.S."
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Hutterites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hutterites"
+    },
+    "ec": {
+     "title": "Hutterites — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hutterites"
+    }
+   }
+  },
+  {
+   "id": "bruderhof",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "hutterites",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "برودەرهۆف",
+    "orig": "Bruderhof",
+    "en": "Bruderhof Communities",
+    "aka": [
+     "کۆمەڵەی برایان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٢٠ی زایینی لە گوندی زانێرتس لە ئەڵمانیا.",
+    "e": [
+     [
+      "w",
+      "In 1920, the young family with five children rented a house in Sannerz, Hesse, and founded a Christian community"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئێبەرهارد ئارنۆڵد و هاوسەرەکەی ئێمی.",
+    "e": [
+     [
+      "w",
+      "founded in Germany in 1920 by Eberhard Arnold, a philosophy student and intellectual inspired by the German Youth Movement and his wife Emmy"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکا، بەریتانیا، ئەڵمانیا، نەمسا، ئوسترالیا، پاراگوای و کۆریای باشوور.",
+    "e": [
+     [
+      "w",
+      "The movement has communities in the United States, Austria, Paraguay, Australia, and South Korea"
+     ],
+     [
+      "w",
+      "three Bruderhof Communities in the United Kingdom, two in Germany and two in Austria"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٤ نزیکەی ٣٠٠٠ کەس بوون، لە ٢٤ کۆمەڵەدا.",
+    "e": [
+     [
+      "w",
+      "3,000 (2024)"
+     ],
+     [
+      "w",
+      "there are 24 Bruderhof communities"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٣٧ پۆلیسی نهێنیی نازی کۆمەڵەکەیانی داگیر کرد و چل و هەشت کاتژمێری پێ دان وڵات بەجێ بهێڵن.",
+     "e": [
+      [
+       "w",
+       "On 14 April 1937 secret police surrounded the Rhön Bruderhof"
+      ],
+      [
+       "w",
+       "gave the remaining community members forty-eight hours to flee the country"
+      ]
+     ]
+    },
+    {
+     "t": "پەیوەندییان لەگەڵ هوتێرییەکاندا هەبوو و ئارنۆڵد لە ساڵی ١٩٣٠ لای ئەوان بوو بە قەشە، بەڵام لە ساڵی ١٩٩٥ لێیان جیا بوونەوە.",
+     "e": [
+      [
+       "w",
+       "In 1930, he traveled to meet the Hutterites and was ordained as a Hutterian minister"
+      ],
+      [
+       "w",
+       "maintained connections with the traditional Hutterite Brethren, from which they broke in 1995"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پارە و کەلوپەلیان هاوبەشە و کەس موڵکی تایبەتی نییە. دەڵێن ئەمە لە کڵێسای سەرەتاییەوە فێر بوون.",
+     "e": [
+      [
+       "o",
+       "who, inspired by the early church, share all our money and possessions"
+      ],
+      [
+       "o",
+       "None of us owns anything personally and everything we need"
+      ]
+     ]
+    },
+    {
+     "t": "لەئاوهەڵکێشانی باوەڕداران، ناتوندوتیژی و پابەندبوونی هەمیشەیی بە هاوسەرگیری بنەماکانی تریانن.",
+     "e": [
+      [
+       "w",
+       "practises believer's baptism, non-violence and peacemaking, common ownership, the proclamation of the gospel, and lifelong faithfulness in marriage"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Bruderhof Communities — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bruderhof_Communities"
+    },
+    "o": {
+     "title": "Bruderhof Communities (official site)",
+     "url": "https://www.bruderhof.com/en/about-us"
+    }
+   }
+  },
+  {
+   "id": "schwenkfelders",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "شڤێنکفێڵدەرەکان",
+    "orig": "Schwenkfelder",
+    "en": "Schwenkfelder Church",
+    "aka": [
+     "دانپێدەرانی شکۆی مەسیح"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی شازدەیەمی زایینیدا لە سیلیزیا سەریان هەڵدا، بەڵام کڵێساکەیان بەفەرمی لە ساڵی ١٩٠٩ لە پێنسیلڤانیا دامەزرا.",
+    "e": [
+     [
+      "w",
+      "rooted in the 16th-century Protestant Reformation teachings of Caspar Schwenkfeld von Ossig (1489–1561). They originated in Silesia"
+     ],
+     [
+      "w",
+      "in 1909 the Schwenkfelder Church was incorporated"
+     ],
+     [
+      "w",
+      "Schwenkfelder Church was not formed until the 20th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کاسپار شڤێنکفێڵد (١٤٨٩ ـ ١٥٦١).",
+    "e": [
+     [
+      "l",
+      "followers of the 16th-century reformer Caspar Schwenkfeld"
+     ],
+     [
+      "w",
+      "teachings of Caspar Schwenkfeld von Ossig (1489–1561)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پێنسیلڤانیا لە ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "l",
+      "they built a community in the Perkiomen Valley"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠١٠دا ژمارەی ئەندامەکانیان ٢٦٩٥ کەس بوو.",
+    "e": [
+     [
+      "w",
+      "2,695 (2010)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەهۆی چەوساندنەوەوە سیلیزیایان بەجێ هێشت و گەورەترین گرووپیان لە ٢٢ـی ٩ـی ١٧٣٤دا گەیشتە ئەمریکا.",
+     "e": [
+      [
+       "w",
+       "The largest group arrived on September 22, 1734"
+      ],
+      [
+       "l",
+       "In 1734, a group of religious refugees fled persecution in Silesia and arrived in Pennsylvania"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ژیانی ناوەکیی ڕۆحیان لە شێوە دەرەکییەکانی کڵێسا لا گرنگتر بوو؛ بۆیە ماوەیەکی زۆر کڵێسایەکی ڕێکخراویان نەبوو.",
+     "e": [
+      [
+       "w",
+       "due in large part to Schwenkfeld's emphasis on inner spirituality over outward form"
+      ]
+     ]
+    },
+    {
+     "t": "لووتەرییەکان ڕەخنەیان لێ دەگرتن. یەکێک لەو باوەڕانەی دەیاندایە پاڵیان ئەوە بوو کە قەشەیەک خۆی لە ناخەوە نوێ نەبووبێتەوە، ناتوانێت بە سوود خەڵک فێر بکات.",
+     "e": [
+      [
+       "w",
+       "A minister of the Church who is not truly renewed, regenerate, righteous, and godly cannot helpfully teach other people"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Schwenkfelder Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Schwenkfelder_Church"
+    },
+    "l": {
+     "title": "Schwenkfelder Library & Heritage Center (official site)",
+     "url": "https://www.schwenkfelder.org/"
+    }
+   }
+  },
+  {
+   "id": "zwickau-prophets",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": null,
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "پێغەمبەرانی تسڤیکاو",
+    "orig": "Zwickauer Propheten",
+    "en": "Zwickau prophets",
+    "aka": [
+     "ئەبەسیدارییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٢١ی زایینی لە شاری تسڤیکاو لە زاکسن؛ لە ٢٧ی ١٢ی ئەو ساڵەدا گەیشتنە ڤیتنبێرگ.",
+    "e": [
+     [
+      "eb",
+      "On the 27th of December 1521 three “prophets” appeared in Wittenberg from Zwickau"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "نیکۆلاوس شتۆرخ، تۆماس درێشڵ و مارکوس شتوبنەر.",
+    "e": [
+     [
+      "w",
+      "The three men – Nikolaus Storch, Thomas Dreschel, and Markus Stübner – began their movement in Zwickau"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لووتەر لە مانگی ٣ـی ١٥٢٢دا گەڕایەوە، ڕەتی کردنەوە و لە شارەکە دەری کردن.",
+    "e": [
+     [
+      "eb",
+      "On the 6th of March Luther returned, interviewed the prophets, scorned their “spirits,” forbade them the city"
+     ],
+     [
+      "w",
+      "returned to his reforming activities in Wittenberg on March 6, 1522"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پەیوەندییان لەگەڵ ئاناباپتیستەکان جێی ناکۆکیی مێژوونووسانە: هەندێک بە پێشەنگی دەزانن و هەندێکیش بە جیا لێی.",
+     "e": [
+      [
+       "w",
+       "The relationship of the Zwickau Prophets to the Anabaptist movement has been variously interpreted"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو وەحیی ڕاستەوخۆی ڕۆحی پیرۆز دەسەڵاتی باوەڕە، نەک دەقی کتێبی پیرۆز.",
+     "e": [
+      [
+       "w",
+       "direct revelations from the Holy Spirit, not Scripture, were their authority in theological matters"
+      ]
+     ]
+    },
+    {
+     "t": "دژی لەئاوهەڵکێشانی ساوایان بوون، بەڵام دیار نییە خۆیان گەورەکانیان دووبارە لەئاو هەڵکێشابێت.",
+     "e": [
+      [
+       "w",
+       "their opposition to infant baptism, but the Zwickau Prophets do not seem to have departed from theory"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "سەرچاوەکان لەسەر ناوەکانیان یەک نین: بریتانیکای ١٩١١ لەبری درێشڵ، تۆماس مونتسەر دادەنێت، بەڵام توێژینەوەی نوێ دەڵێت مونتسەر ئەندامی گرووپەکە نەبووە.",
+    "e": [
+     [
+      "eb",
+      "1911 Encyclopædia Britannica/Anabaptists"
+     ],
+     [
+      "eb",
+      "Thomas Münzer, Nicolas Storch and Mark Thomas Stübner"
+     ],
+     [
+      "w",
+      "this is not the same as Müntzer being a part of their group"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Zwickau prophets — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zwickau_prophets"
+    },
+    "eb": {
+     "title": "Anabaptists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Anabaptists"
+    }
+   }
+  },
+  {
+   "id": "munster-anabaptists",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "anabaptists",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "ئاناباپتیستەکانی مونستەر",
+    "orig": "Täuferreich von Münster",
+    "en": "Münster Anabaptists"
+   },
+   "begin": {
+    "t": "لە مانگی ٢ـی ١٥٣٤دا دەسەڵاتی شاری مونستەریان لە ئەڵمانیا گرتە دەست.",
+    "e": [
+     [
+      "w",
+      "The city was under Anabaptist rule from February 1534, when the city hall was seized"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یان ماتیس، نانەوایەک لە هارلەم و یان ڤان لەیدن، بەرگدروویەک لە لەیدن. قەشەی لووتەری بێرنهارد ڕۆتمانیش پشتگیریی کردن.",
+    "e": [
+     [
+      "w",
+      "a baker from Haarlem, and John of Leiden (Jan van Bockelson or Beukelszoon), a tailor from Leiden"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە مانگی ٦ـی ١٥٣٥دا سوپای ئەسقەف شارەکەی گرتەوە و لە مانگی ١ـی ١٥٣٦دا یان ڤان لەیدن و دوو هاوڕێی لە سێدارە دران.",
+    "e": [
+     [
+      "w",
+      "until its fall in June 1535"
+     ],
+     [
+      "w",
+      "In January 1536, John of Leiden, Bernhard Knipperdolling and one more prominent follower, Bernhard Krechting, were tortured and executed"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ماتیس مونستەری بە «ئۆرشەلیمی نوێ» ناو برد و زیاتر لە هەزار کەسی گەورە لەئاو هەڵکێشران.",
+     "e": [
+      [
+       "w",
+       "Matthys identified Münster as the \"New Jerusalem\""
+      ],
+      [
+       "w",
+       "well over 1000 adults were soon baptised"
+      ]
+     ]
+    },
+    {
+     "t": "پاش ڕووداوەکە ناوی ئاناباپتیست لە ئەوروپا قەدەغە کرا.",
+     "e": [
+      [
+       "eb",
+       "after the Münster insurrection the very name Anabaptist was proscribed in Europe"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چاوەڕێی کۆتاییی جیهان بوون و دەیانویست حکوومەتێکی ئایینی دابمەزرێنن.",
+     "e": [
+      [
+       "eb",
+       "A second and more determined attempt to establish a theocracy was made at Münster"
+      ]
+     ]
+    },
+    {
+     "t": "موڵکیان کرد بە هاوبەش و فرەژنییان سەپاند.",
+     "e": [
+      [
+       "w",
+       "a proclamation was issued that all property was to be held in common"
+      ],
+      [
+       "w",
+       "so he made polygamy compulsory, and he himself took sixteen wives"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "M%C3%BCnster rebellion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/M%C3%BCnster_rebellion"
+    },
+    "eb": {
+     "title": "Anabaptists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Anabaptists"
+    }
+   }
+  },
+  {
+   "id": "batenburgers",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "munster-anabaptists",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "باتنبورگەرەکان",
+    "orig": "Batenburgers",
+    "en": "Batenburgers",
+    "aka": [
+     "شمشێربیران (zwaardgeesten)"
+    ]
+   },
+   "begin": {
+    "t": "لە سییەکانی سەدەی شازدەیەمی زایینیدا لە هۆڵەندا، پاش شکستی مونستەر.",
+    "e": [
+     [
+      "w",
+      "that flourished briefly in the 1530s in the Netherlands, in the aftermath of the Münster Rebellion"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یان ڤان باتنبورگ، سەرۆکی پێشووی شارێک لە ناوچەی ئۆڤەرئایسڵ.",
+    "e": [
+     [
+      "w",
+      "became mayor of a town in the Oversticht, present-day Dutch province of Overijssel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٥٣٥ لایەنگرانی لە گرۆنینگن داوایان لێ کرد خۆی بە «داوودی نوێ» ڕابگەیەنێت و گرووپێکی سەربەخۆی دامەزراند.",
+     "e": [
+      [
+       "w",
+       "between Easter and Pentecost 1535, the Batenburgers from Groningen urged him to declare himself as 'a new David'"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێگەیان بە فرەژنی و بەکارهێنانی چەک دژی ئەوانەی باوەڕیان پێیان نەبوو دەدا؛ بۆیە ئاناباپتیستە ئاشتیخوازەکان ناویان لێ نابوون «شمشێربیر» (ئەوانەی بیریان لای شمشێرە).",
+     "e": [
+      [
+       "m",
+       "They were polygamous and believed force was justified against anyone not in their sect"
+      ],
+      [
+       "w",
+       "They were called zwaardgeesten (sword-minded) by the nonviolent mainstream Anabaptists"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Batenburgers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Batenburgers"
+    },
+    "m": {
+     "title": "M%C3%BCnster rebellion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/M%C3%BCnster_rebellion"
+    }
+   }
+  },
+  {
+   "id": "socinians",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "reformed",
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "برا پۆڵەندییەکان (سۆسینییەکان)",
+    "orig": "Bracia Polscy",
+    "en": "Polish Brethren (Socinians)",
+    "aka": [
+     "ئاریۆسییە پۆڵەندییەکان",
+     "کڵێسای بچووکی ڕیفۆرمی"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢٢ـی ١ـی ١٥٥٦دا پیۆتری گۆنیۆنز لە سینۆدێکی (کۆبوونەوەیەکی کڵێسایی) کاڵڤینییەکانی پۆڵەندا دژی باوەڕی سێیەتی (سێ کەسی یەک خوا) قسەی کرد؛ لە ساڵی ١٥٦٥ بوون بە کڵێسایەکی جیا.",
+    "e": [
+     [
+      "w",
+      "was started on January 22, 1556, when Piotr of Goniądz (Peter Gonesius), a Polish student, spoke out against the doctrine of the Trinity"
+     ],
+     [
+      "w",
+      "broke all ties with the Calvinists and organised its own synod in the town of Brzeziny on June 10, 1565"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕێبازەکە ناوی لە دوو ئیتاڵی، لێلیۆ و فاوستۆ سۆتسینیی برازای وەرگرتووە؛ فاوستۆ لە ساڵی ١٥٧٩ گەیشتە پۆڵەندا.",
+    "e": [
+     [
+      "ec",
+      "that of two members of a Sienese family of juris-consults, Laelius and Faustus Socinus (Sozzini)"
+     ],
+     [
+      "w",
+      "In 1579, the Italian exile Fausto Sozzini arrived in Poland"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ٢٠ـی ٧ـی ١٦٥٨دا پەرلەمانی پۆڵەندا دەری کردن، چونکە بە هاوکاریکردنی سوید تاوانبار دەکران.",
+    "e": [
+     [
+      "w",
+      "The Minor Church in Poland was dissolved on July 20, 1658, when the Sejm expelled the Socinians from Poland"
+     ]
+    ]
+   },
+   "place": {
+    "t": "پۆڵەندا؛ ناوەندیان شاری ڕاکۆو بوو کە لەوێ ئەکادیمیایەک (١٦٠٢ ـ ١٦٣٨) و چاپخانەیان هەبوو.",
+    "e": [
+     [
+      "w",
+      "site of the main Arian printing press and the university Racovian Academy (Gymnasium Bonarum Artium) founded in 1602 and closed in 1638"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەڵکی دەرەوە ناوی «ئاریۆسی» یان «سۆسینی» یان لێ نابوون؛ خۆیان ناوی «برایان» یان «مەسیحی»یان پێ باشتر بوو.",
+     "e": [
+      [
+       "w",
+       "they were called \"Arians\" or \"Socinians\" (Polish: arianie, socynianie), but themselves preferred simply to be called \"Brethren\" or \"Christians\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان بە سێیەتی نەبوو. دەیانگوت مەسیح پێش لەدایکبوونی بوونی نەبووە و وەک مرۆڤ دەستی پێ کردووە.",
+     "e": [
+      [
+       "so",
+       "rejected the pre-existence of Christ and held that Jesus did not exist until he was conceived as a human being"
+      ]
+     ]
+    },
+    {
+     "t": "بەڵام دەیانگوت مەسیحی بەرزکراوە پلەیەکی خواییی پێ دراوە و دەکرێت لێی بپاڕێنەوە.",
+     "e": [
+      [
+       "ec",
+       "though not divine by nature, was divine by office and might therefore be properly addressed in prayer"
+      ]
+     ]
+    },
+    {
+     "t": "دژی سزای مردن و کاری سەربازی بوون؛ شمشێری دارینیان هەڵدەگرت لەبری شمشێری ڕاستەقینە.",
+     "e": [
+      [
+       "w",
+       "They were against capital punishment and did not believe in the traditional Christian doctrines of Hell or the Trinity"
+      ],
+      [
+       "w",
+       "their adherents refused military service (they were known for carrying wooden swords"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«کاتێکیزمی ڕاکۆو» (١٦٠٥) کتێبی بنەڕەتیی باوەڕیانە، کە ساڵێک پاش مردنی سۆتسینی بڵاو بووەوە.",
+     "e": [
+      [
+       "ec",
+       "published in Polish as the Racovian Catechism in 1605, a year after Socinus's death"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Polish Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Polish_Brethren"
+    },
+    "so": {
+     "title": "Socinianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Socinianism"
+    },
+    "ec": {
+     "title": "Socinianism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/socinianism"
+    }
+   }
+  },
+  {
+   "id": "unitarians",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "socinians",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "یەکتاپەرستە مەسیحییەکان (یونیتێری)",
+    "orig": "Unitarianism",
+    "en": "Unitarianism",
+    "aka": [
+     "یونیتێرییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی شازدەیەمی زایینیدا نزیک بە یەک کات لە پۆڵەندا و ترانسیلڤانیا سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "beginning almost simultaneously among the Protestant Polish Brethren in the Polish–Lithuanian Commonwealth and in the Principality of Transylvania in the mid-16th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لە بەریتانیا تیۆفیلوس لیندسی لە ساڵی ١٧٧٣ کڵێسای ئەنگلیکانی بەجێ هێشت. ساڵێک دواتر یەکەم کڵێسای یونیتێریی لە لەندەن کرایەوە.",
+    "e": [
+     [
+      "eb",
+      "The formation of a distinct Unitarian denomination dates from the secession (1773) of Theophilus Lindsey"
+     ],
+     [
+      "w",
+      "In England, the first Unitarian Church was established in 1774 on Essex Street, London"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە پۆڵەندا و بەریتانیا چەوسێنرانەوە. لە بەریتانیا یاساکانی دژی نکووڵیکەرانی سێیەتی لە ساڵی ١٨١٣ هەڵوەشێنرانەوە.",
+     "e": [
+      [
+       "w",
+       "significant repression in Poland led many Unitarians to flee or be killed for their faith"
+      ],
+      [
+       "eb",
+       "in 1813 the penal acts against deniers of the Trinity were repealed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوا یەکە و تاکە بەدیهێنەری گەردوونە، بۆیە باوەڕی سێیەتی ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "affirms the unitary nature of God as the singular and unique creator of the universe"
+      ],
+      [
+       "w",
+       "Unitarians view this understanding of God as a later theological corruption"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان باوەڕیان وایە خوا عیسای لە فێرکارییە ئاکارییەکانیدا ئیلهام داوە و ڕزگارکەری مرۆڤایەتییە، بەڵام یەکسانی خوا نییە.",
+     "e": [
+      [
+       "w",
+       "the savior of mankind, and the exalted Son of God, but he is not equal to God himself"
+      ]
+     ]
+    },
+    {
+     "t": "بڕیاری کۆڕە گشتییە کۆنەکان و باوەڕنامەکانیان ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "w",
+       "Unitarians reject the Ecumenical Councils and ecumenical creeds"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نابێت لەگەڵ هەموو گرووپە نکووڵیکەرەکانی سێیەتی تێکەڵ بکرێن: پەنتیکۆستییە «یەکێتی»یەکان عیسا بە خوا دەزانن، بەڵام یونیتێرییەکان نا.",
+    "e": [
+     [
+      "w",
+      "the Unitarian movement has never accepted the Godhood of Jesus"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Unitarianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Unitarianism"
+    },
+    "eb": {
+     "title": "Unitarianism — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Unitarianism"
+    }
+   }
+  },
+  {
+   "id": "transylvanian-unitarian",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "unitarians",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای یونیتێریی ترانسیلڤانیا",
+    "orig": "Erdélyi Unitárius Egyház",
+    "en": "Unitarian Church of Transylvania",
+    "aka": [
+     "کڵێسای یونیتێریی هەنگاری"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٦٨ی زایینی لە ترانسیلڤانیا (ڕۆمانیای ئێستا) دامەزرا؛ کۆنترین کڵێسای یونیتێرییە کە تا ئێستا ماوە.",
+    "e": [
+     [
+      "w",
+      "it is the oldest continuing Unitarian denomination in the world"
+     ],
+     [
+      "w",
+      "Founded in 1568 in the Eastern Hungarian Kingdom"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فێرێنتس داڤید (نزیکەی ١٥٢٠ ـ ١٥٧٩)، ئەسقەفی پێشووی کاڵڤینییەکان، کە لە ساڵی ١٥٦٦ دەستی بە بانگەوازی باوەڕە نوێیەکە کرد.",
+    "e": [
+     [
+      "w",
+      "was first led by Ferenc Dávid (a former Calvinist bishop, who had begun preaching the new doctrine in 1566)"
+     ],
+     [
+      "w",
+      "the Unitarian preacher and theologian Ferenc Dávid (c. 1520–1579)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ڕۆمانیا و هەنگاریا؛ زۆربەی ئەندامەکانی هەنگارین.",
+    "e": [
+     [
+      "w",
+      "It has a majority-Hungarian following"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٦٠ هەزار لە ڕۆمانیا و ٢٥ هەزار لە هەنگاریا.",
+    "e": [
+     [
+      "w",
+      "60,000 in Romania"
+     ],
+     [
+      "w",
+      "25,000 in Hungary"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٥٦٨ «فەرمانی تۆردا» لە سەردەمی میری یونیتێری یۆحەنا زیگیسموند دانی پێدا نا.",
+     "e": [
+      [
+       "w",
+       "first recognized by the Edict of Torda, issued by the Transylvanian Diet under its Unitarian Prince John II Sigismund Zápolya (January 1568)"
+      ]
+     ]
+    },
+    {
+     "t": "داڤید گیرا و لە ساڵی ١٥٧٩ لە زینداندا مرد؛ پاش ئەوە کڵێساکە لاواز بوو.",
+     "e": [
+      [
+       "w",
+       "After Dávid's imprisonment and 1579 death in custody, the institution entered a period of decline"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی بە یەکتایی خوا هەیە و سێیەتی ڕەت دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "is a Nontrinitarian Christian denomination of the Unitarian tradition"
+      ]
+     ]
+    },
+    {
+     "t": "بە پێچەوانەی یونیتێرییەکانی تر، ئەسقەفێک بەڕێوەی دەبات.",
+     "e": [
+      [
+       "w",
+       "The Unitarian Church of Transylvania is administered by a bishop and two Curators-General"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Unitarian Church of Transylvania — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Unitarian_Church_of_Transylvania"
+    }
+   }
+  },
+  {
+   "id": "universalists",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "یونیڤێرساڵیستەکان",
+    "orig": "Universalist Church of America",
+    "en": "Universalist Church of America",
+    "aka": [
+     "باوەڕدارانی ڕزگاربوونی گشتی"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٩٣ی زایینی لە نیو ئینگلاندی ئەمریکا بوون بە کڵێسایەکی ڕێکخراو.",
+    "e": [
+     [
+      "w",
+      "Established in New England in 1793, the denomination had no official name until 1866"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن مەری، کە لە ساڵی ١٧٧٤ یەکەم کڵێسای لە گلۆستەر دامەزراند و هۆسیا باڵۆ کە بە «باوکی یونیڤێرساڵیزمی ئەمریکی» ناسراوە.",
+    "e": [
+     [
+      "w",
+      "Hosea Ballou has been called the \"father of American Universalism,\" along with John Murray"
+     ],
+     [
+      "w",
+      "who founded the first Universalist church in America in Gloucester, Massachusetts, in 1774"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ساڵی ١٩٦١ لەگەڵ یەکێتیی یونیتێریی ئەمریکی یەکیان گرت و ناوی سەربەخۆیان نەما.",
+    "e": [
+     [
+      "w",
+      "In 1961, it consolidated with the American Unitarian Association to form the Unitarian Universalist Association"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەتا ساڵی ١٨٦٦ ناوی فەرمییان نەبوو. کڵێساکانیان بەزۆری لە ویلایەتە یەکگرتووەکان و کەنەدا بوون.",
+     "e": [
+      [
+       "w",
+       "the denomination had no official name until 1866"
+      ],
+      [
+       "eb",
+       "represented chiefly by parishes and churches in that country and in Canada"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو لە کۆتاییدا هەموو مرۆڤێک ڕزگار دەبێت، چونکە خوا، کە پڕە لە خۆشەویستی، کەس بۆ سزای هەتاهەتایی دروست ناکات.",
+     "e": [
+      [
+       "w",
+       "the God of love would not create a person knowing that person would be destined for eternal damnation"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان دەیانگوت پاش مردن ماوەیەک سزا هەیە و پاشان ڕزگاربوون؛ هەندێکیش، وەک باڵۆ، بوونی دۆزەخیان هەر ڕەت دەکردەوە.",
+     "e": [
+      [
+       "w",
+       "Other Universalists, notably Hosea Ballou, denied the existence of Hell entirely"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "بیرۆکەی ڕزگاربوونی گشتی لە مێژووی مەسیحییەتدا زۆر لەم کڵێسایە کۆنترە.",
+    "e": [
+     [
+      "eb",
+      "Universalism is found very early in the history of the Christian Church"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Universalist Church of America — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Universalist_Church_of_America"
+    },
+    "eb": {
+     "title": "Universalist Church — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Universalist_Church"
+    }
+   }
+  },
+  {
+   "id": "unitarian-universalist",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "unitarians",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "یونیتێری یونیڤێرساڵیست",
+    "orig": "Unitarian Universalism",
+    "en": "Unitarian Universalism",
+    "aka": [
+     "UUA"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٦١ی زایینی لە ویلایەتە یەکگرتووەکان لە یەکگرتنی یونیتێری و یونیڤێرساڵیستەکان دروست بوو.",
+    "e": [
+     [
+      "w",
+      "was formed in 1961 through the consolidation of the American Unitarian Association, established in 1825, and the Universalist Church of America, established in 1793"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٤ یەکێتییەکە ١٥٢٬٩٥٨ ئەندام و خوێندکاری ئایینیی هەبوو؛ نزیکەی ١٫٤ ملیۆن کەس لە ئەمریکا خۆیان بەوانەوە دەناسێنن.",
+    "e": [
+     [
+      "w",
+      "152,958 members and religious education enrollees (≈9% of American UUs) in the UUA (2024)"
+     ],
+     [
+      "w",
+      "1.4 million identify with Unitarian Universalism in the U.S.A."
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕەگی مەسیحی و پرۆتستانتییە، بەڵام ئەمڕۆ خۆی بە ئایینێکی کراوە دەناسێنێت: ئەندامی مەسیحی، بوودی، جوولەکە، مرۆڤگەرا و بێباوەڕیشی تێدایە.",
+     "e": [
+      [
+       "w",
+       "including agnosticism, atheism, Buddhism, Christianity, Hinduism, Islam, Judaism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هیچ باوەڕنامەیەکی سەپێنراویان نییە؛ بە پەیمان و بەها هاوبەشەکانەوە بەستراون.",
+     "e": [
+      [
+       "w",
+       "Unitarian Universalists do not adhere to a single creed or doctrine"
+      ]
+     ]
+    },
+    {
+     "t": "بەهاکانیان بریتین لە پێکەوەبەستراوی، فرەیی، دادپەروەری، گۆڕان، بەخشندەیی و یەکسانی، کە هەموویان لە دەوری خۆشەویستی کۆ دەبنەوە.",
+     "e": [
+      [
+       "uua",
+       "shared values of interdependence, pluralism, justice, transformation, generosity, and equity – all centered around love"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Unitarian Universalism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Unitarian_Universalism"
+    },
+    "uua": {
+     "title": "Beliefs & Shared Values — Unitarian Universalist Association",
+     "url": "https://www.uua.org/beliefs/what-we-believe"
+    }
+   }
+  },
+  {
+   "id": "familists",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": null,
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "خێزانی خۆشەویستی",
+    "orig": "Huis der Liefde / Familia Caritatis",
+    "en": "Familists (Family of Love)",
+    "aka": [
+     "فامیلیستەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٥٤٠ی زایینی لە ئێمدن لە باکووری ئەڵمانیا.",
+    "e": [
+     [
+      "eb",
+      "For twenty years (1540–1560) Emden was the headquarters at once of his merchandise and of his propaganda"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "هێنریک نیکلاس، بازرگانێک کە گوتی لە خەونێکی خواییدا فەرمانی پێ دراوە ببێت بە پێغەمبەر و گرووپێکی نوێ دابمەزرێنێت.",
+    "e": [
+     [
+      "w",
+      "he had received a divine vision where he was told to become a prophet and founder of a new sect"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ئینگلتەرا تا سەرەتای سەدەی هەژدەیەم مانەوە.",
+    "e": [
+     [
+      "eb",
+      "lingered into the early years of the 18th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "وێستفالیا، هۆڵەندا و ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "The group was based in Westphalia (Germany), the Netherlands and England"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەخشەکێشی ناودار ئابراهام ئۆرتێلیوس و چاپکار کریستۆفەر پلانتین لە ئەندامەکانیان بوون.",
+     "e": [
+      [
+       "w",
+       "Members of the Familists included the cartographer Abraham Ortelius and the publisher Christopher Plantin"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێبازێکی نهێنیگەرایانە بوو. پشتی بە «خزمەتی خۆشەویستی» دەبەست، واتە هاوسۆزی بۆ پەروەردەی ڕۆحیی ئەندامەکان.",
+     "e": [
+      [
+       "eb",
+       "the leading idea of its “service of love” was a reliance on sympathy and tenderness for the moral and spiritual edification of its members"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت نابێت کەس لەبەر بیروباوەڕی بکوژرێت؛ دژی چەکهەڵگرتن و سوێندخواردنیش بوون.",
+     "e": [
+      [
+       "w",
+       "They held that no person should be put to death for their opinions, and, like the later Quakers, they objected to carrying arms"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "تۆمەتیان درایە پاڵ کە خۆشەویستییان بە بێبەندوباری لێک داوەتەوە؛ بریتانیکای ١٩١١ دەڵێت بەڵگەیەک بۆ ئەمە لەسەر سەرکردەکانیان نییە.",
+    "e": [
+     [
+      "eb",
+      "1911 Encyclopædia Britannica/Familists"
+     ],
+     [
+      "eb",
+      "no such charge can be sustained against the morals of Niclaes and the other leaders of the sect"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Familia Caritatis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Familia_Caritatis"
+    },
+    "eb": {
+     "title": "Familists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Familists"
+    }
+   }
+  },
+  {
+   "id": "dunkers",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "pietism",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "برایانی شڤارتسناو (کڵێسای برایان)",
+    "orig": "Schwarzenauer Neutäufer",
+    "en": "Church of the Brethren (Dunkers)",
+    "aka": [
+     "دەنکەرەکان",
+     "باپتیستە ئەڵمانییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٠٨ی زایینی لە شڤارتسناو لە ئەڵمانیا، کاتێک هەشت کەس یەکتریان لەئاو هەڵکێشا.",
+    "e": [
+     [
+      "c",
+      "began in 1708 when a group of eight Christians organized themselves under the leadership of Alexander Mack"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەلێکساندەر ماک (١٦٧٩ ـ ١٧٣٥).",
+    "e": [
+     [
+      "w",
+      "first organized in 1708 under the leadership of Alexander Mack (1679–1735)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان و چەند وڵاتێکی تر، لەوانە نەیجیریا، بەڕازیل و هایتی.",
+    "e": [
+     [
+      "c",
+      "United States (headquarters), with groups in Brazil; the Dominican Republic; Haiti; Nigeria"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کڵێسا دەوڵەتییەکانیان بەجێ هێشت بۆ ئەوەی وەک باوەڕدارانی سەرەتای مەسیحییەت بژین.",
+    "e": [
+     [
+      "w",
+      "the founding Brethren abandoned State churches and officially formed a new church in 1708"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تێکەڵەیەکن لە دوو نەریت: ئاناباپتیست و پیەتیزمی ڕادیکاڵ.",
+     "e": [
+      [
+       "w",
+       "as a result of the Radical Pietist revival movement of the late 17th and early 18th centuries"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەڵێن هیچ باوەڕنامەیەکی فەرمییان نییە؛ تەنیا هەوڵ دەدەن ئەوە بکەن کە عیسا کردوویەتی.",
+     "e": [
+      [
+       "o",
+       "we subscribe to no formal “creed” or set of rules. We simply try to do what Jesus did"
+      ]
+     ]
+    },
+    {
+     "t": "گەورەکان سێ جار دەکرێنە ناو ئاو: بە ناوی باوک، کوڕ و ڕۆحی پیرۆز.",
+     "e": [
+      [
+       "w",
+       "immersed, face first, three times in the name of God the Father, the Son and the Holy Spirit"
+      ]
+     ]
+    },
+    {
+     "t": "«خوانی خۆشەویستی» دەگێڕن: شتنی پێی یەکتر، نانخواردنی هاوبەش و شێوی خواوەند.",
+     "e": [
+      [
+       "c",
+       "a threefold love feast consisting of feet washing, a fellowship meal, and communion"
+      ]
+     ]
+    },
+    {
+     "t": "یەکێکن لە سێ کڵێسا مێژووییەکەی ئاشتی، لەگەڵ مێنۆنایت و کوەیکەرەکان.",
+     "e": [
+      [
+       "c",
+       "it is one of the three historic peace churches, alongside the Mennonites and Quakers"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Schwarzenau Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Schwarzenau_Brethren"
+    },
+    "c": {
+     "title": "Church of the Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_the_Brethren"
+    },
+    "o": {
+     "title": "About us — Church of the Brethren (official site)",
+     "url": "https://www.brethren.org/about/"
+    }
+   }
+  },
+  {
+   "id": "river-brethren",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "mennonites",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "برایانی ڕووبار",
+    "orig": "River Brethren",
+    "en": "River Brethren (Brethren in Christ)",
+    "aka": [
+     "برایان لە مەسیحدا"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٧٧٠ی زایینی لەناو نیشتەجێبووە ئەڵمانییەکانی پێنسیلڤانیا.",
+    "e": [
+     [
+      "w",
+      "originating in 1770, during the Radical Pietist movement among German colonists in Pennsylvania"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یاکۆب و جۆن ئێنگڵ.",
+    "e": [
+     [
+      "w",
+      "Their religious guides, Jacob and John Engle, joined with the revival"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان و کەنەدا.",
+    "e": [
+     [
+      "w",
+      "There were about 11,000 members in the United States and Canada in 1992"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ١٩٩٢ نزیکەی ١١ هەزار ئەندامیان هەبوو. کڵێسای سەرەکییان لە ئەمریکا ئێستا نزیکەی ٢٥٠ کۆمەڵەی هەیە.",
+    "e": [
+     [
+      "w",
+      "There were about 11,000 members in the United States and Canada in 1992"
+     ],
+     [
+      "b",
+      "A family of nearly 250 congregations across the country"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لەوەوە هات کە لە نزیک ڕووباری سەسکوەهانا دەژیان. بەشە سەرەکییەکەیان دواتر ناوی «برایان لە مەسیحدا»ی هەڵبژارد.",
+     "e": [
+      [
+       "w",
+       "on the east side of the Susquehanna River came to be known as the River Brethren"
+      ],
+      [
+       "w",
+       "the main body took the name Brethren in Christ"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لەژێر کاریگەریی دەنکەرەکاندا سێ جار نوقمبوون لە ئاو، شتنی پێ و جلی سادەیان وەرگرت.",
+     "e": [
+      [
+       "w",
+       "the River Brethren developed a conviction that trine (triple, in allusion to the Trinity) immersion, foot washing, adherence to plain dress"
+      ]
+     ]
+    },
+    {
+     "t": "«کۆبوونەوەی ئەزموون» دەگێڕن، کە تێیدا ئەندامان باسی ئەوە دەکەن خوا چۆن ژیانیانی گۆڕیوە.",
+     "e": [
+      [
+       "w",
+       "the River Brethren hold experience meetings, in which \"members [are seen] testifying of God's work in their lives"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "River Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/River_Brethren"
+    },
+    "b": {
+     "title": "About BIC — Brethren in Christ U.S. (official site)",
+     "url": "https://bicus.org/about/"
+    }
+   }
+  },
+  {
+   "id": "apostolic-christian",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "anabaptists",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مەسیحیی ڕەسوولی",
+    "orig": "Evangelisch Taufgesinnte",
+    "en": "Apostolic Christian Church",
+    "aka": [
+     "ناسرییەکان",
+     "فرۆلیخییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٣٢ی زایینی لە سویسرا.",
+    "e": [
+     [
+      "w",
+      "Froehlich was baptized in 1832 and soon founded the Evangelical Baptist Church"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ساموێل هاینریخ فرۆلیخ (١٨٠٣ ـ ١٨٥٧).",
+    "e": [
+     [
+      "w",
+      "the conversion experience of Samuel Heinrich Froehlich (1803–57) of Switzerland"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٨٤٧ یەکەم کڵێسایان لە نیویۆرک کردەوە و زۆر ئامیش و مێنۆنایت چوونە ناویان.",
+     "e": [
+      [
+       "w",
+       "The first American church was formed in Lewis County, New York, in 1847 by Benedict Weyeneth"
+      ],
+      [
+       "w",
+       "many congregations gained membership from other Anabaptist denominations, chiefly local Amish and Mennonite churches"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ڕزگاربوون گەورەترین گەنجی مرۆڤە و تەنیا بە میهرەبانیی خوا، لە ڕێگەی باوەڕ بە مەسیح و تۆبەوە دەستی دەکەوێت.",
+     "e": [
+      [
+       "o",
+       "We believe that salvation is man's greatest treasure and is achieved by grace through faith in Jesus Christ"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا باوەڕداران لەئاو هەڵدەکێشن، بە «ماچی پیرۆز» سڵاو لە یەکتر دەکەن و ژنان لە پەرستندا سەرپۆش دەپۆشن.",
+     "e": [
+      [
+       "w",
+       "practices credobaptism, closed communion, greeting other believers with a holy kiss"
+      ],
+      [
+       "w",
+       "the headcovering of women during services"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Apostolic Christian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apostolic_Christian_Church"
+    },
+    "o": {
+     "title": "Apostolic Christian Church of America (official site)",
+     "url": "https://www.apostolicchristian.org/"
+    }
+   }
+  },
+  {
+   "id": "collegiants",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "remonstrants",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆلێگیانتەکان",
+    "orig": "Collegianten / Rijnsburgers",
+    "en": "Collegiants",
+    "aka": [
+     "ڕاینسبورگەرەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦١٩ی زایینی لە گوندی وارموند لە هۆڵەندا، کاتێک پاش سینۆدی دۆرت (کۆبوونەوەیەکی گەورەی کڵێسای هۆڵەندی) قەشەکەیان لێ دوور خرایەوە.",
+    "e": [
+     [
+      "w",
+      "were an association, founded in 1619 among the Arminians and Anabaptists in Holland"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سێ برای خێزانی ڤان دەر کۆدە.",
+    "e": [
+     [
+      "w",
+      "three brothers of Warmond by the name of van der Kodde (or Codde)—Gijsbert, Jan Jacobsz, and Adriaen"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوایین کۆبوونەوە گشتییەکانیان لەنێوان ساڵانی ١٧٨٧ و ١٧٩١دا بوو.",
+    "e": [
+     [
+      "w",
+      "in Rijnsburg om 27 May 1787, in Rotterdam on 9 September 1788, and in Amsterdam in 1791"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "فەیلەسووف باروخ سپینۆزا کاتێک لە نزیک لەیدن دەژیا (١٦٦٠ ـ ١٦٦٣) بەشداریی کۆڕەکانیانی دەکرد.",
+     "e": [
+      [
+       "w",
+       "Benedict Spinoza joined the study groups of the Collegiants while living near Leiden from 1660 to 1663"
+      ]
+     ]
+    },
+    {
+     "t": "بە «ڕاینسبورگەرەکان»ـیش ناسراون، چونکە ساڵی دوو جار لە گوندی ڕاینسبورگ لە نزیک لەیدن کۆ دەبوونەوە.",
+     "e": [
+      [
+       "m",
+       "They are sometimes called Rhinsbergers, because they met twice a year at Rhinsberg, a village near Leyden"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "قەشەیان نەبوو: لە کۆبوونەوەکانیاندا هەموو کەسێک مافی ڕوونکردنەوەی کتێبی پیرۆز و نوێژکردنی هەبوو.",
+     "e": [
+      [
+       "w",
+       "at which everyone had the same liberty of expounding the scripture and praying"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو باوەڕنامەیەک و هەموو جۆرە بەڕێوەبەرایەتییەکی کڵێساییان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "m",
+       "They rejected all creeds, all regular ministers, and all tests of communion and forms of ecclesiastical government"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Collegiants — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Collegiants"
+    },
+    "m": {
+     "title": "Collegiants — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/C/collegiants.html"
+    }
+   }
+  },
+  {
+   "id": "labadists",
+   "religion": "christianity",
+   "group": "christianity-radical",
+   "parent": "pietism",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "لابادیستەکان",
+    "orig": "Labadisten",
+    "en": "Labadists"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٦٩ی زایینی لە ئەمستردام.",
+    "e": [
+     [
+      "w",
+      "in 1669, at 59 years of age, Labadie broke away from all established denominations and began a Christian community at Amsterdam"
+     ],
+     [
+      "m",
+      "in 1669 went to Amsterdam, where his followers soon formed a distinct religious sect, known as LABADISTS"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ژان دی لابادی (١٦١٠ ـ ١٦٧٤)، کە یەسووعییەکی پێشوو بوو و پاشان بوو بە کاڵڤینی.",
+    "e": [
+     [
+      "w",
+      "In his early life he was a Roman Catholic and a Jesuit"
+     ],
+     [
+      "w",
+      "Jean de Labadie (1610–1674) came from an area near Bordeaux"
+     ],
+     [
+      "w",
+      "Labadie became a Calvinist at Montauban in 1650"
+     ],
+     [
+      "m",
+      "was born at Bourg, in Guienne, Feb. 13, 1610"
+     ],
+     [
+      "m",
+      "He died at Altona Feb. 13, 1674"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە مێریلاند پاش ساڵی ١٧٢٠ و لە فریزلەند تا ساڵی ١٧٣٠ نەمان.",
+    "e": [
+     [
+      "w",
+      "both in Maryland, which ceased to exist after 1720, and in Friesland they had died out by 1730"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هۆڵەندا، پاشان ئالتۆنا و فریزلەند؛ لقێکیشیان لە مێریلاند لە ئەمریکا هەبوو.",
+    "e": [
+     [
+      "w",
+      "until war forced them to move to Altona"
+     ],
+     [
+      "w",
+      "in Maryland, which ceased to exist after 1720, and in Friesland they had died out by 1730"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە لوتکەیدا نزیکەی ٦٠٠ کەس بوون.",
+    "e": [
+     [
+      "d",
+      "At its height the movement numbered around 600"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زانای ناوداری هۆڵەندی ئانا ماریا ڤان شورمان پەیوەندیی پێوە کردن.",
+     "e": [
+      [
+       "w",
+       "Anna van Schurman's, who wrote a justification of her renunciation of secular intellectual life to join the community"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو کڵێسای ڕاستەقینە تەنیا لەوانە پێک دێت کە جارێکی تر لەدایک بوونەتەوە. چوونە کڵێسا بە نەریت و بەبێ ناسینی خوا بێسوودە.",
+     "e": [
+      [
+       "w",
+       "The true Church of Jesus Christ is composed solely of those \"born again\" or \"elect\""
+      ]
+     ]
+    },
+    {
+     "t": "ژن و پیاویان بەتەواوی بە یەکسان دەزانی. ماوەیەکی زۆریش ماڵ و سامانیان هاوبەش بوو.",
+     "e": [
+      [
+       "w",
+       "Absolute equality between the sexes"
+      ],
+      [
+       "w",
+       "finally the practice of communal sharing was suspended"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Labadists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Labadists"
+    },
+    "d": {
+     "title": "Jean de Labadie — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jean_de_Labadie"
+    },
+    "m": {
+     "title": "Jean de Labadie — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/L/labadie-jean-de.html"
+    }
+   }
+  },
+  {
+   "id": "baptists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "brownists",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "باپتیستەکان",
+    "orig": "Baptists",
+    "en": "Baptists",
+    "aka": [
+     "لەئاوهەڵکێشەران"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٠٩ی زایینی لە هۆڵەندا، لەناو پەنابەرە جیاخوازە ئینگلیزەکاندا.",
+    "e": [
+     [
+      "w",
+      "In 1609, the year considered to be the foundation of the Baptist tradition, these exiled Dissenters baptized believers"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن سمایس. تۆماس هێڵویس لە ساڵی ١٦١٢ کۆمەڵەکەی گێڕایەوە ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "Baptist churches have their origins with John Smyth, Thomas Helwys, and John Murton"
+     ],
+     [
+      "w",
+      "leading the church back to England in 1612"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "یەکێتیی جیهانیی باپتیست دەڵێت ٥٣ ملیۆن باپتیست لە ١٣٨ وڵات و هەرێم لەخۆ دەگرێت.",
+    "e": [
+     [
+      "bwa",
+      "A global network of 53 million Baptists in 138 countries and territories"
+     ]
+    ]
+   },
+   "split": {
+    "t": "سمایس لە جیاخوازەکانی تر جیا بووەوە و خۆی و هاوڕێکانی لەئاو هەڵکێشا، چونکە لەئاوهەڵکێشانی ساوایانیان بە دروست نەدەزانی.",
+    "e": [
+     [
+      "eb",
+      "he separated from the Independents, baptized himself (hence he is called the “Se-baptist”), Helwys and others"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئینگلتەرا دوو لقی سەرەکییان لێ پەیدا بوو: «گشتی»یەکان دەیانگوت مەسیح بۆ هەموو مرۆڤێک مردووە و «تایبەت»یەکان دەیانگوت تەنیا بۆ هەڵبژێردراوەکان.",
+     "e": [
+      [
+       "w",
+       "General Baptists considered Christ's atonement to extend to all people, while the Particular Baptists believed that it extended only to the elect"
+      ]
+     ]
+    },
+    {
+     "t": "یەکێک بوون لە یەکەم ئەوانەی داوای ئازادیی ئایینییان کرد: نابێت دەوڵەت دەست بخاتە کاروباری ئایین و ویژدانەوە.",
+     "e": [
+      [
+       "eb",
+       "the magistrate is not to meddle with religion, or matters of conscience"
+      ],
+      [
+       "w",
+       "a distinctive philosophical request that the church and the state be kept separate in matters of law"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا ئەو کەسانە لەئاو هەڵدەکێشن کە خۆیان باوەڕیان هێناوە؛ ئەویش بە نوقمکردنی تەواو لە ئاودا.",
+     "e": [
+      [
+       "w",
+       "distinguished by baptizing only believers (believer's baptism) and doing so by total immersion"
+      ]
+     ]
+    },
+    {
+     "t": "هەر کڵێسایەک خۆی خۆی بەڕێوە دەبات.",
+     "e": [
+      [
+       "w",
+       "congregationalist ecclesiastical polity (each local congregation governs itself)"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە هەر مرۆڤێک ڕاستەوخۆ لەبەردەم خوا بەرپرسە، بێتاوانبوون تەنیا بە باوەڕە و کتێبی پیرۆز تاکە سەرچاوەی بێهەڵەیە.",
+     "e": [
+      [
+       "w",
+       "the doctrines of soul competency (the responsibility and accountability of every person before God), sola fide"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Baptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baptists"
+    },
+    "bwa": {
+     "title": "Baptist World Alliance (official site)",
+     "url": "https://baptistworld.org/"
+    },
+    "eb": {
+     "title": "Baptists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Baptists"
+    }
+   }
+  },
+  {
+   "id": "general-baptists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "baptists",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "باپتیستە گشتییەکان",
+    "orig": "General Baptists",
+    "en": "General Baptists",
+    "aka": [
+     "باپتیستە ئارمینییەکان (شوێنکەوتووانی ئارمینیوس، نەک ئەرمەنییەکان)"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦١٢ی زایینی کڵێساکەیان لە سپیتاڵفیڵدز لە لەندەن دامەزرا، پاش ماوەیەک لە هەندەران لە ئەمستردام.",
+    "e": [
+     [
+      "w",
+      "the church was reestablished at Spitalfields outside London in 1612, after a brief period of exile in Amsterdam"
+     ],
+     [
+      "eb",
+      "in 1612 Helwys returned to England with his church and formed the first Baptist church worshipping on English soil"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "تۆماس هێڵویس، هاوڕێی جۆن سمایس.",
+    "e": [
+     [
+      "w",
+      "Under Thomas Helwys' ministry"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لەگەڵ باپتیستە تایبەتەکاندا دوو لقە بنەڕەتییەکەی نەریتی باپتیست پێک دەهێنن.",
+     "e": [
+      [
+       "w",
+       "Together with the Particular Baptists, the second strand, they form the Baptist tradition"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە عیسای مەسیح بۆ هەموو مرۆڤایەتی مردووە، نەک تەنیا بۆ کۆمەڵێکی هەڵبژێردراو.",
+     "e": [
+      [
+       "w",
+       "hold to the doctrine of general atonement (belief that Jesus Christ died for all humanity)"
+      ],
+      [
+       "eb",
+       "Helwys and his followers were Arminians, repudiating with heat the Calvinistic doctrine of predestination"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "دوو باوەڕنامەیان هەیە: «باوەڕنامەی ستاندارد» (١٦٦٠) و «باوەڕنامەی ئۆرتۆدۆکس» (١٦٧٩).",
+     "e": [
+      [
+       "w",
+       "The Standard Confession of Faith (1660), and the Orthodox Creed (1679)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "General Baptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/General_Baptists"
+    },
+    "eb": {
+     "title": "Baptists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Baptists"
+    }
+   }
+  },
+  {
+   "id": "particular-baptists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "baptists",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "باپتیستە تایبەتەکان (باپتیستە ڕیفۆرمییەکان)",
+    "orig": "Particular Baptists",
+    "en": "Particular (Reformed) Baptists",
+    "aka": [
+     "باپتیستە کاڵڤینییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سییەکانی سەدەی حەڤدەیەمی زایینیدا لە ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "The first Calvinistic Baptist church was formed in the late 1630s"
+     ],
+     [
+      "eb",
+      "who, in 1633, became the first Particular Baptist Church"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە کڵێسای ئینگلتەرا جیا بوونەوە و لەئاوهەڵکێشانی باوەڕدارانیان وەرگرت.",
+    "e": [
+     [
+      "w",
+      "Particular Baptists are a group that dissented from the Church of England in the 17th century and adopted credobaptism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەنجامین کیچ، جۆن گیڵ و چارلز سپێرجن لە زانا ناودارەکانیان بوون.",
+     "e": [
+      [
+       "w",
+       "Benjamin Keach, John Gill and Charles Spurgeon were some of the most prominent theologians"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مەسیح تەنیا بۆ هەڵبژێردراوەکانی خوا مردووە؛ ناوی «تایبەت» لەوەوە هاتووە.",
+     "e": [
+      [
+       "w",
+       "Particular Baptists took their name from the doctrine of particular redemption"
+      ]
+     ]
+    },
+    {
+     "t": "لە پرسی ڕزگاربووندا کاڵڤینین، بەڵام بە پێچەوانەی کاڵڤینییەکانی تر ساوا لەئاو هەڵناکێشن.",
+     "e": [
+      [
+       "w",
+       "all Reformed Baptists reject the classical Reformed (Presbyterian, Congregational, etc.) teaching on infant baptism"
+      ],
+      [
+       "eb",
+       "The Particular Baptists were Calvinist, springing as they did from the Independents"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "باوەڕنامەی یەکەم (١٦٤٤) و دووەمی لەندەن (١٦٨٩).",
+     "e": [
+      [
+       "w",
+       "The First London Confession of Faith (1644) and the Second London Confession of Faith (1689)"
+      ],
+      [
+       "eb",
+       "in 1644 a Confession of Faith was published in the names of the Particular Baptist churches of London"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Reformed Baptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reformed_Baptists"
+    },
+    "eb": {
+     "title": "Baptists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Baptists"
+    }
+   }
+  },
+  {
+   "id": "southern-baptist",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "baptists",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کۆنڤێنشنی باپتیستەکانی باشوور",
+    "orig": "Southern Baptist Convention",
+    "en": "Southern Baptist Convention",
+    "aka": [
+     "SBC"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان ٨ و ١٢ـی ٥ـی ١٨٤٥دا لە ئۆگۆستا، لە ویلایەتی جۆرجیای ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "May 8–12, 1845"
+     ],
+     [
+      "w",
+      "its 1845 organization in Augusta, Georgia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ئامارەکەی خۆی: ١٢٬٣٣١٬٩٥٤ ئەندام و ٤٦٬٦٠٨ کڵێسا. گەورەترین ڕێکخراوی باپتیستە لە جیهاندا.",
+    "e": [
+     [
+      "sbc",
+      "Cooperating Churches 46,608 Total membership in the SBC network of churches 12,331,954"
+     ],
+     [
+      "w",
+      "It is the world's largest Baptist organization"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە باپتیستەکانی باکوور جیا بوونەوە بۆ پشتگیریکردن لە مانەوەی کۆیلایەتی.",
+    "e": [
+     [
+      "w",
+      "In 1845, the Southern Baptists separated from the Triennial Convention to uphold the institution of slavery"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٩٥ داوای لێبووردنی لە هەڵوێستە ڕەگەزپەرستانەکانی ڕابردووی کرد.",
+     "e": [
+      [
+       "w",
+       "In 1995, the denomination apologized for racial positions in its history"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئینجیلین و جەخت لەسەر ئەزموونی کەسیی گۆڕان بۆ باوەڕ دەکەن. لەئاوهەڵکێشانیش نیشانەی باوەڕە، نەک مەرجی ڕزگاربوون.",
+     "e": [
+      [
+       "w",
+       "emphasizing the significance of the individual conversion experience"
+      ],
+      [
+       "w",
+       "it is not a requirement for salvation"
+      ]
+     ]
+    },
+    {
+     "t": "ژنان نابن بە قەشە و دان بە هاوسەرگیریی هاوڕەگەزاندا نانێن.",
+     "e": [
+      [
+       "w",
+       "as the reason it does not ordain women"
+      ],
+      [
+       "w",
+       "All affiliated churches deny the legitimacy of same-sex marriage"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Southern Baptist Convention — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Southern_Baptist_Convention"
+    },
+    "sbc": {
+     "title": "Fast Facts — Southern Baptist Convention (official site)",
+     "url": "https://www.sbc.net/about/what-we-do/fast-facts/"
+    }
+   }
+  },
+  {
+   "id": "primitive-baptists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "particular-baptists",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "باپتیستە سەرەتاییەکان",
+    "orig": "Primitive Baptists",
+    "en": "Primitive Baptists",
+    "aka": [
+     "باپتیستی قوتابخانەی کۆن",
+     "باپتیستی پێشۆر"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی نۆزدەیەمی زایینیدا لە ویلایەتە یەکگرتووەکان؛ جیابوونەوەی فەرمی لە ٢٨ـی ٩ـی ١٨٣٢دا بوو.",
+    "e": [
+     [
+      "w",
+      "The official split between \"Old School\" and \"New School\" Baptists occurred during a meeting at the Black Rock Church on September 28, 1832"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەزۆری ویلایەتە باشوورییەکانی ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "United States, mainly in the southern states"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ١٨٨٩دا ١٨٠٠ کڵێسا و ٤٥٬٠٠٠ ئەندامیان هەبوو.",
+    "e": [
+     [
+      "m",
+      "In 1889 they had 155 associations, 1800 churches, 900 ordained ministers, and 45,000 members"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناکۆکییەکە لەسەر ئەوە بوو ئایا کڵێسا دەبێت ئەنجومەنی بانگخوازی و کۆمەڵەی چاپکردنی کتێبی هەبێت؛ ئەوان ڕەتیان کردەوە.",
+    "e": [
+     [
+      "w",
+      "we discard all Missionary Societies, Bible Societies and Theological Seminaries"
+     ],
+     [
+      "m",
+      "opposed the formation of missionary societies, Sunday-schools, and similar institutions"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەی «سەرەتایی» لە ناوەکەیاندا بە واتای «ڕەسەن» دێت.",
+     "e": [
+      [
+       "w",
+       "The adjective \"primitive\" in the name is used in the sense of \"original\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کاڵڤینین و بەگشتی لە پەرستندا ئامێری مۆسیقا بەکار ناهێنن.",
+     "e": [
+      [
+       "w",
+       "Primitive Baptists are a subset of the Calvinistic Baptist tradition"
+      ],
+      [
+       "w",
+       "Primitive Baptists generally do not play musical instruments as part of their worship services"
+      ]
+     ]
+    },
+    {
+     "t": "شتنی پێی یەکتر و پەرستنی هەموو خێزان بەیەکەوە لە نەریتەکانیانە.",
+     "e": [
+      [
+       "w",
+       "include a cappella singing, family integrated worship, and foot washing"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Primitive Baptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Primitive_Baptists"
+    },
+    "m": {
+     "title": "Old-school Baptists — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/B/baptists-old-school.html"
+    }
+   }
+  },
+  {
+   "id": "free-will-baptists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "general-baptists",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "باپتیستەکانی ویستی ئازاد",
+    "orig": "Free Will Baptists",
+    "en": "Free Will Baptists"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٢٧ی زایینی یەکەم کڵێسایان لە چۆوان، لە کارۆلاینای باکوور، دامەزرا.",
+    "e": [
+     [
+      "w",
+      "established the first \"Free Will\" Baptist church in Chowan, North Carolina in 1727"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پۆڵ پاڵمەر لە باشوور؛ دواتر بەنجامین ڕاندڵ لە نیو ئینگلاند.",
+    "e": [
+     [
+      "w",
+      "Benjamin Randall (1749–1808) was the founder of the (later) Northern Free Will Baptist movement"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە باپتیستە گشتییەکانی ئینگلتەراوە هاتوون.",
+     "e": [
+      [
+       "w",
+       "are a sub-group of General Baptists that emphasizes the teaching of free salvation and free will"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوا ڕزگاربوونی بۆ هەمووان دەوێت و عیسای بۆ هەمووان ناردووە؛ مرۆڤیش ئازادە هەڵیبژێرێت.",
+     "e": [
+      [
+       "n",
+       "Free Will Baptists believe God desires salvation for all and sent Jesus to die for everyone"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبی پیرۆز بنەمای باوەڕ و کرداریانە.",
+     "e": [
+      [
+       "n",
+       "adhere to the Bible as the foundation of faith and practice"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Free Will Baptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Free_Will_Baptists"
+    },
+    "n": {
+     "title": "About — National Association of Free Will Baptists (official site)",
+     "url": "https://nafwb.org/about/"
+    }
+   }
+  },
+  {
+   "id": "seventh-day-baptists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "baptists",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "باپتیستەکانی ڕۆژی حەوتەم",
+    "orig": "Seventh Day Baptists",
+    "en": "Seventh Day Baptists"
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی حەڤدەیەمی زایینیدا لە ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "William Saller, among others Origin 1650 England"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٤٥ هەزار ئەندام لە زیاتر لە ٥٢٠ کڵێسادا.",
+    "e": [
+     [
+      "w",
+      "with over 520 churches and at least 45,000 members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئینگلتەرا بەهۆی پیرۆزڕاگرتنی شەممەوە چەوسێنرانەوە؛ بۆ نموونە تیۆفیلوس بڕابۆرن هەژدە مانگ زیندانی کرا.",
+     "e": [
+      [
+       "w",
+       "Theophilus Brabourne was imprisoned for 18 months"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک باپتیستەکانی ترن، بەڵام ڕۆژی حەوتەم (شەممە) بە ڕۆژی پیرۆزی خوا دەزانن، نەک یەکشەممە.",
+     "e": [
+      [
+       "o",
+       "Seventh Day Baptists are Christ-centered, Bible-believing people who keep the seventh day Sabbath"
+      ],
+      [
+       "w",
+       "are Baptists who observe the Sabbath on the seventh day of the week, Saturday, as a holy day to God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Seventh Day Baptists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Seventh_Day_Baptists"
+    },
+    "o": {
+     "title": "Seventh Day Baptist General Conference, USA (official site)",
+     "url": "https://seventhdaybaptist.org/"
+    }
+   }
+  },
+  {
+   "id": "black-church",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ڕەشپێستەکانی ئەمریکا",
+    "orig": "Black church",
+    "en": "Black church (African American churches)"
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی هەژدەیەمەوە و بەتایبەتی لە سەدەی نۆزدەیەمدا لە ویلایەتە یەکگرتووەکان پێک هات.",
+    "e": [
+     [
+      "w",
+      "Black churches primarily arose in the 19th century, during a time when race-based slavery and racial segregation were both commonly practiced"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ناوەندی پیو لە ساڵی ٢٠٠٥ نزیکەی ٢٥ هەزار کڵێسای لەم جۆرەی لە ویلایەتە یەکگرتووەکان ژمارد.",
+    "e": [
+     [
+      "w",
+      "According to the Pew Research Center in 2005, there were approximately 25,000 Black churches across the country"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەشپێستەکان لە کڵێسای سپیپێستەکاندا بە کەم سەیر دەکران؛ دەیانویست بە سەربەخۆیی باوەڕیان دەرببڕن.",
+    "e": [
+     [
+      "w",
+      "escape from inferior treatment in white-dominated churches"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەردەمی کۆیلایەتیدا بەنهێنی لە شوێنی دوورەدەستدا کۆ دەبوونەوە.",
+     "e": [
+      [
+       "w",
+       "African American churches during slavery were held in secret locations called hush harbors"
+      ]
+     ]
+    },
+    {
+     "t": "گەورەترین کڵێسا باپتیستەکەیان «کۆنڤێنشنی نیشتمانیی باپتیست»ە، کە لە ٢٤ـی ٩ـی ١٨٩٥دا لە ئەتلانتا پێک هات و دەڵێت زیاتر لە هەشت ملیۆن ئەندامی هەیە (٢٠٢٣).",
+     "e": [
+      [
+       "n",
+       "On September 24, 1895 at the Friendship Baptist Church in Atlanta, these three conventions fused into the National Baptist Convention"
+      ],
+      [
+       "n",
+       "8,415,100 (Self-reported, including international members; 2023)"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەندی پیو لە ساڵی ٢٠٢١ بڵاوی کردەوە کە ٦٠٪ی ئەو ڕەشپێستە ئەمریکییانەی دەچنە پەرستن، دەچنە شوێنێک کە زۆربەی خەڵکەکەی و پێشەواکانی ڕەشپێستن.",
+     "e": [
+      [
+       "p",
+       "Fully 60% of Black adults who go to religious services – whether every week or just a few times a year"
+      ],
+      [
+       "p",
+       "say they attend religious services at places where most or all of the other attendees"
+      ],
+      [
+       "p",
+       "February 16, 2021"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەک باوەڕنامەیان نییە: کڵێسای باپتیست، مێسۆدیست و پەنتیکۆستی دەگرێتەوە. جەخت لەسەر کۆمەڵگە و ئەزموونی ڕۆحیی هاوبەش دەکەن.",
+     "e": [
+      [
+       "w",
+       "a deep cultural emphasis on community and shared spiritual experience"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Black church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_church"
+    },
+    "n": {
+     "title": "National Baptist Convention, USA — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/National_Baptist_Convention,_USA"
+    },
+    "p": {
+     "title": "Faith Among Black Americans — Pew Research Center (2021)",
+     "url": "https://www.pewresearch.org/religion/2021/02/16/faith-among-black-americans/"
+    }
+   }
+  },
+  {
+   "id": "quakers",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "کوەیکەرەکان (کۆمەڵەی هاوڕێیان)",
+    "orig": "Religious Society of Friends",
+    "en": "Quakers (Religious Society of Friends)",
+    "aka": [
+     "هاوڕێیان"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی حەڤدەیەمی زایینیدا لە ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "arose in mid-17th-century England from the Legatine-Arians and other dissenting Protestant groups"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆرج فۆکس.",
+    "e": [
+     [
+      "w",
+      "the founder of the movement, George Fox, told a judge to \"quake before the authority of God\""
+     ],
+     [
+      "eb",
+      "George Fox (1624–1691), the son of a weaver of Drayton-in-the-Clay"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠١٧دا ٣٧٧٬٥٥٧ کوەیکەری گەورە لە جیهاندا دەخەمڵێندرا؛ ٤٩٪یان لە ئەفریقا.",
+    "e": [
+     [
+      "w",
+      "In 2017, there were an estimated 377,557 adult Quakers, 49% of them in Africa followed by 22% in North America"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە یەکتر دەڵێن «هاوڕێ» بەپێی وتەیەکی عیسا لە ئینجیلی یۆحەنا. «کوەیکەر» (لەرزۆک) ناوێک بوو خەڵکی تر لێیان نا.",
+     "e": [
+      [
+       "w",
+       "Members refer to each other as Friends after John 15:14 in the Bible"
+      ]
+     ]
+    },
+    {
+     "t": "دژی کۆیلایەتی کاریان کرد و چەند بانک و کۆمپانیای ناودار، وەک بارکلیز و کادبەری، لەلایەن کوەیکەرەکانەوە دامەزران.",
+     "e": [
+      [
+       "w",
+       "philanthropic efforts, including abolition of slavery, prison reform, and social justice"
+      ],
+      [
+       "w",
+       "Some Quakers founded banks and financial institutions, including Barclays, Lloyds"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە لە ناخی هەموو مرۆڤێکدا «ڕووناکیی ناوەکی» هەیە کە دەتوانێت ڕێنمایی بکات.",
+     "e": [
+      [
+       "w",
+       "a belief in each human's ability to be guided by the inward light"
+      ]
+     ]
+    },
+    {
+     "t": "خۆیان لە باوەڕنامەی نووسراو و پلەی کڵێسایی دوور دەگرن؛ هەر باوەڕدارێک لای ئەوان وەک کاهینە، واتە پێویستی بە نێوەندگیر نییە.",
+     "e": [
+      [
+       "w",
+       "Quakers have traditionally professed a priesthood of all believers inspired by the First Epistle of Peter. To differing extents, the Friends avoid creeds"
+      ]
+     ]
+    },
+    {
+     "t": "نزیکەی ١١٪یان پەرستنی بێدەنگ دەکەن: پێکەوە دادەنیشن و هەر کەس ویستی، قسە دەکات. ئەوانی تر گۆرانی و دەقی ئامادەکراویان هەیە؛ لە لقە ئینجیلییەکەدا (نزیکەی ٤٠٪) قەشەش وتار دەدات.",
+     "e": [
+      [
+       "w",
+       "where the unplanned order of service is mainly silent and may include unprepared vocal ministry from those present"
+      ],
+      [
+       "w",
+       "Some 40% of Quakers worldwide belong to the evangelical branch, which holds services with singing and a prepared Bible message"
+      ],
+      [
+       "w",
+       "Some 11% of Quakers worldwide practice waiting worship"
+      ],
+      [
+       "w",
+       "some 49% of worldwide Friends hold programmed or semi-programmed worship"
+      ]
+     ]
+    },
+    {
+     "t": "سوێندیان نەدەخوارد و بەشدارییان لە جەنگدا نەدەکرد.",
+     "e": [
+      [
+       "w",
+       "They refused to swear oaths or to participate in war, and they opposed slavery"
+      ],
+      [
+       "eb",
+       "their refusal to take oaths, their testimony against war, their disuse of a professional ministry"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Quakers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quakers"
+    },
+    "eb": {
+     "title": "Friends, Society of — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Friends,_Society_of"
+    }
+   }
+  },
+  {
+   "id": "shakers",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "quakers",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "شەیکەرەکان",
+    "orig": "United Society of Believers in Christ's Second Appearing",
+    "en": "Shakers",
+    "aka": [
+     "کۆمەڵەی یەکگرتووی باوەڕداران بە دووبارە دەرکەوتنی مەسیح"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٧٤٧ی زایینی لە ئینگلتەرا؛ لە ساڵی ١٧٧٤ چوونە ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "founded c. 1747 in England and then organized in the United States in the 1780s"
+     ],
+     [
+      "w",
+      "with an initial settlement at Watervliet, New York (present-day Colonie) in 1774"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جەین و جەیمس واردلی دەستپێکەر بوون؛ ئان لی کە بە «دایە ئان» ناسرابوو بوو بە سەرکردەیان.",
+    "e": [
+     [
+      "ec",
+      "the conversion of Ann Lee at a Quaker revival under Jane and James Wardley in Manchester, England"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان؛ تاکە گوندی ماویان ساباسدەی لەیکە لە ویلایەتی مەین.",
+    "e": [
+     [
+      "w",
+      "there has only been one active Shaker village: Sabbathday Lake Shaker Village, in Maine"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ناوەڕاستی سەدەی نۆزدەیەمدا ٢٠٠٠ بۆ ٤٠٠٠ کەس بوون. لە ٣ـی ١١ـی ٢٠٢٦دا تەنیا دوو کەسیان مابوون.",
+    "e": [
+     [
+      "w",
+      "there were 2,000–4,000 Shaker believers"
+     ],
+     [
+      "w",
+      "there are two remaining members"
+     ],
+     [
+      "w",
+      "As of November 3, 2026"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لە «کوەیکەرە لەرزۆکەکان»ەوە هاتووە، چونکە لە کاتی پەرستندا بە گەرمی دەجووڵانەوە. بەو کەلوپەل و مۆبیلیاتە سادەیەیان ناودارن.",
+     "e": [
+      [
+       "w",
+       "They were initially known as \"Shaking Quakers\" because of their ecstatic behavior during worship services"
+      ],
+      [
+       "w",
+       "They are known for their simple living, architecture, technological innovation, music, and furniture"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هاوسەرگیرییان نەدەکرد و سامانیان هاوبەش بوو؛ ژن و پیاویش لە سەرکردایەتیدا یەکسان بوون.",
+     "e": [
+      [
+       "w",
+       "the Shakers practice a celibate and communal utopian lifestyle, pacifism"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وابوو خوا هەم باوکە و هەم دایک؛ ئان لیشیان بە هاوتای مێینەی عیسا دەزانی.",
+     "e": [
+      [
+       "ec",
+       "God must exist as the Father and Mother"
+      ],
+      [
+       "ec",
+       "as the female counterpart of Jesus"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Shakers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shakers"
+    },
+    "ec": {
+     "title": "Shakers — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shakers"
+    }
+   }
+  },
+  {
+   "id": "methodism",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "anglican",
+   "type": "خێزانی کڵێساکان",
+   "status": "living",
+   "names": {
+    "ku": "مێسۆدیست",
+    "orig": "Methodism",
+    "en": "Methodism",
+    "aka": [
+     "وێسلییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەژدەیەمی زایینیدا وەک بزووتنەوەیەکی بووژانەوە لەناو کڵێسای ئینگلتەرادا.",
+    "e": [
+     [
+      "w",
+      "Methodism originated as a revival movement within the Church of England in the 18th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن وێسلی (١٧٠٣ ـ ١٧٩١)، لەگەڵ چارلزی برای و جۆرج وایتفیڵد.",
+    "e": [
+     [
+      "w",
+      "including John Wesley (1703–1791) and his younger brother Charles Wesley (1707–1788)"
+     ],
+     [
+      "w",
+      "George Whitefield and John's brother Charles Wesley were also significant early leaders"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٥٠ ملیۆن کەس لە جیهاندا.",
+    "e": [
+     [
+      "w",
+      "today has about 50 million adherents worldwide"
+     ]
+    ]
+   },
+   "split": {
+    "t": "وێسلی نەیویست لە کڵێسای ئەنگلیکان جیا ببێتەوە؛ پاش مردنی، بزووتنەوەکە بوو بە کڵێسایەکی سەربەخۆ.",
+    "e": [
+     [
+      "w",
+      "Methodism diverged from Anglicanism and became a separate denomination after Wesley's death"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە سەرەتادا گاڵتەجاڕی بوو بەو خوێندکارانەی ئۆکسفۆرد کە بە ڕێکوپێکی بۆ نوێژ و خوێندنەوە کۆ دەبوونەوە.",
+     "e": [
+      [
+       "eb",
+       "The name “Methodist” was given in derision to those Oxford students who in company with the Wesleys used to meet together for spiritual fellowship"
+      ]
+     ]
+    },
+    {
+     "t": "وێسلی دەڵێت لە ٢٤ـی ٥ـی ١٧٣٨دا، لە کۆبوونەوەیەکی مۆراڤییەکاندا، هەستی کرد دڵی «بەشێوەیەکی سەیر گەرم بوو» و باوەڕێکی نوێی لا دروست بوو.",
+     "e": [
+      [
+       "w",
+       "At a Moravian service in Aldersgate on 24 May 1738"
+      ],
+      [
+       "w",
+       "his evangelical conversion, when he felt his \"heart strangely warmed\""
+      ]
+     ]
+    },
+    {
+     "t": "لە ئەمریکا زۆر کۆیلەی ڕەشپێست بوون بە مێسۆدیست و دواتر کڵێسای خۆیان دامەزراند.",
+     "e": [
+      [
+       "w",
+       "it became the religion of many slaves, who later formed black churches in the Methodist tradition"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مەسیح بۆ هەموو مرۆڤایەتی مردووە و ڕزگاربوون بۆ هەمووان دەست دەدات.",
+     "e": [
+      [
+       "w",
+       "Jesus Christ, the Son of God, died for all of humanity and that salvation is achievable for all"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە «پیرۆزبوونی تەواو» هەیە: باوەڕدار لەم ژیانەدا دەتوانێت لە گوناهی بەئەنقەست ڕزگاری ببێت و دڵی پڕ بێت لە خۆشەویستی.",
+     "e": [
+      [
+       "w",
+       "entire sanctification was \"the grand depositum\", or foundational doctrine, of the Methodist faith"
+      ],
+      [
+       "w",
+       "its definition of sin: a \"voluntary transgression of a known law of God.\""
+      ]
+     ]
+    },
+    {
+     "t": "کاری چاک و گۆرانیی ئایینی لای ئەوان گرنگن؛ چارلز وێسلی زۆربەی سروودەکانیانی نووسیوە.",
+     "e": [
+      [
+       "w",
+       "Charles Wesley was instrumental in writing much of the hymnody of Methodism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Methodism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Methodism"
+    },
+    "eb": {
+     "title": "Methodism — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Methodism"
+    }
+   }
+  },
+  {
+   "id": "holiness",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "methodism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "بزووتنەوەی پیرۆزی",
+    "orig": "Holiness movement",
+    "en": "Holiness movement"
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمی زایینیدا، بەزۆری لەناو مێسۆدیستەکاندا.",
+    "e": [
+     [
+      "w",
+      "emerged chiefly within 19th-century Methodism, and to a lesser extent influenced other traditions, such as Quakerism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کڵێسای ناسری و سوپای ڕزگاری لەم بزووتنەوەیەوە هاتوون. یەکەم کارەکانی لە گەڕەکە هەژارەکانی شارە نوێیەکانی ئەمریکا بوو.",
+     "e": [
+      [
+       "ec",
+       "Missions to the unchurched in the slums of newly urbanized America were one of the first fruits of the holiness movement"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە پاش باوەڕهێنان «کاری دووەمی میهرەبانی» هەیە: خوا لە یەک ساتدا دڵی باوەڕدار لە گوناهی ڕەسەن پاک دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "as an instantaneous, definite second work of grace, in which original sin is cleansed, the heart is made perfect in love"
+      ]
+     ]
+    },
+    {
+     "t": "فێر دەکەن کە ژیانی باوەڕداری لەدایکبووی نوێ دەبێت بێ گوناه بێت.",
+     "e": [
+      [
+       "w",
+       "the life of a born-again Christian should be free of sin"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Holiness movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Holiness_movement"
+    },
+    "ec": {
+     "title": "Church of the Nazarene — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/church-nazarene"
+    }
+   }
+  },
+  {
+   "id": "nazarene",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "holiness",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای ناسری",
+    "orig": "Church of the Nazarene",
+    "en": "Church of the Nazarene"
+   },
+   "begin": {
+    "t": "لە ١٣ـی ١٠ـی ١٩٠٨دا لە پایڵۆت پۆینت لە تەکساس، لە یەکگرتنی چەند گرووپێکی بزووتنەوەی پیرۆزی.",
+    "e": [
+     [
+      "w",
+      "took place in Pilot Point, Texas on Tuesday, October 13, 1908"
+     ],
+     [
+      "ec",
+      "formed (1908) as a separate church by the union of several small pentecostal groups"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "فینیاس بریزی، کە لە ساڵی ١٨٩٥ کڵێسایەکی بەو ناوە لە لۆس ئەنجلۆس کردەوە.",
+    "e": [
+     [
+      "w",
+      "In October 1895, Bresee and Widney founded a church in downtown Los Angeles"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کەمێک کەمتر لە ٣ ملیۆن ئەندام؛ گەورەترین کڵێسای بزووتنەوەی پیرۆزییە.",
+    "e": [
+     [
+      "w",
+      "It is the largest denomination in the world aligned with the Wesleyan-Holiness movement, with just under 3 million members worldwide"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بریزی دەیویست بگەڕێتەوە سەر ئامانجی وێسلی: گەیاندنی ئینجیل بە هەژاران.",
+     "e": [
+      [
+       "w",
+       "Phineas Bresee sought to return to John Wesley's original goals of preaching the good news of the gospel to the poor"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەخت لەسەر باوەڕی «پیرۆزبوون» دەکات. ئامانجی خۆی بە «دروستکردنی قوتابیی مەسیحئاسا لەناو نەتەوەکاندا» دەناسێنێت.",
+     "e": [
+      [
+       "w",
+       "known for its emphasis on the doctrine of sanctification"
+      ],
+      [
+       "w",
+       "\"To make Christlike disciples in the nations\" was adopted in 2006"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Church of the Nazarene — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_the_Nazarene"
+    },
+    "ec": {
+     "title": "Church of the Nazarene — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/church-nazarene"
+    }
+   }
+  },
+  {
+   "id": "salvation-army",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "methodism",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "سوپای ڕزگاری",
+    "orig": "The Salvation Army",
+    "en": "The Salvation Army"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٦٥ی زایینی لە ڕۆژهەڵاتی لەندەن بە ناوی «نێردەی مەسیحی» دامەزرا. لە ساڵی ١٨٧٨ ناوەکەی گۆڕدرا.",
+    "e": [
+     [
+      "ec",
+      "It was known as The Christian Mission until 1878, when the name was changed to Salvation Army"
+     ],
+     [
+      "w",
+      "was founded in London's East End in 1865"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشەی مێسۆدیست ویلیەم بووس و هاوسەرەکەی کاسرین.",
+    "e": [
+     [
+      "w",
+      "by Methodist preacher William Booth and his wife Catherine"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دەڵێت لە ١٣٤ وڵاتدا کار دەکات.",
+    "e": [
+     [
+      "o",
+      "Officially at work in 134 countries"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ئامارەکەی خۆی ١٬٢٥٠٬٤٥٩ «سەرباز» و ١٤٬٠٦٧ کۆمەڵەی پەرستنی هەیە.",
+    "e": [
+     [
+      "o",
+      "14,067 Worshipping communities 1,250,459 Salvation Army soldiers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕێکخستنەکەی لە سوپا دەچێت: ئەندامەکان «سەرباز»ن، قەشەکان «ئەفسەر» و سەرۆکەکەی «جەنەڕاڵ»ە. ئەمە نەریتە، نەک هێزێکی چەکدار.",
+     "e": [
+      [
+       "w",
+       "becoming its first \"general\" and introducing the pseudo-military structure, which it has retained as a matter of tradition"
+      ]
+     ]
+    },
+    {
+     "t": "کۆمەکی بێماڵان، هەژاران و لێقەوماوانی کارەسات دەکات.",
+     "e": [
+      [
+       "w",
+       "operating shelters for the homeless, and disaster relief and humanitarian aid to developing countries"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕەکەی لە مێسۆدیستەوە هاتووە، بەڵام لەئاوهەڵکێشان و شێوی خواوەند ئەنجام نادات.",
+     "e": [
+      [
+       "w",
+       "the Salvation Army does not observe sacraments"
+      ]
+     ]
+    },
+    {
+     "t": "دەیەوێت هەم پێداویستیی جەستەیی و هەم ڕۆحیی مرۆڤ دابین بکات. بووس بە «شۆربا، سابوون و ڕزگاربوون» کورتی دەکردەوە.",
+     "e": [
+      [
+       "w",
+       "first, soup; second, soap; and finally, salvation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "The Salvation Army — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Salvation_Army"
+    },
+    "o": {
+     "title": "Global presence — The Salvation Army (official site)",
+     "url": "https://www.salvationarmy.org/ihq/statistics"
+    },
+    "ec": {
+     "title": "Salvation Army — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/salvation-army"
+    }
+   }
+  },
+  {
+   "id": "plymouth-brethren",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "برایانی پلیمەس",
+    "orig": "Plymouth Brethren",
+    "en": "Plymouth Brethren",
+    "aka": [
+     "برایانی مەسیحی",
+     "داربییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی بیستەکانی سەدەی نۆزدەیەمی زایینیدا لە دبلن لە ئیرلەندا. یەکەم کۆبوونەوەیان لە ساڵی ١٨٢٥ بوو.",
+    "e": [
+     [
+      "w",
+      "The Plymouth Brethren movement began in Dublin, Ireland"
+     ],
+     [
+      "w",
+      "met informally to celebrate the Eucharist together, the first meeting being in 1825"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن نێلسن داربی، ئەنسۆنی نۆریس گرۆڤز، ئێدوارد کرۆنین و جۆن گیفۆرد بێلێت.",
+    "e": [
+     [
+      "w",
+      "The central figures were Anthony Norris Groves, a dentist studying theology at Trinity College; Edward Cronin"
+     ]
+    ]
+   },
+   "split": {
+    "t": "داربی قەشەی کڵێسای ئەنگلیکانی ئیرلەندا بوو؛ گرووپەکان لە دەرەوەی کڵێسا فەرمییەکاندا دەستیان بە کۆبوونەوە کرد.",
+    "e": [
+     [
+      "ec",
+      "began to meet apart from the established churches to study the Bible, pray, and hold weekly communion services"
+     ],
+     [
+      "ec",
+      "John darby (1800–82), a former Church of Ireland clergyman, led the movement for many years"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە کۆمەڵەکەی شاری پلیمەسەوە هات. خۆیان بەفەرمی قبووڵی ناکەن.",
+     "e": [
+      [
+       "ec",
+       "The latter name came from the largest and most influential of these groups at Plymouth, England, but has no official acceptance"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٤٨ بوون بە دوو لق کە بە «کراوە» و «داخراو» ناسراون.",
+     "e": [
+      [
+       "o",
+       "The division of the Plymouth Brethren into the Open Brethren and the Exclusive Brethren took place in 1848"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا کتێبی پیرۆز بە سەرچاوەی باوەڕ و کرداری کڵێسا دەزانن.",
+     "e": [
+      [
+       "w",
+       "the belief that the Bible is the only authority for church doctrine and practice"
+      ]
+     ]
+    },
+    {
+     "t": "قەشەی فەرمییان نییە؛ چەند برایەک سەرپەرشتی دەکەن. دەڵێن کۆبوونەوەکەیان لەژێر ڕێنماییی ڕاستەوخۆی ڕۆحی پیرۆزدایە.",
+     "e": [
+      [
+       "w",
+       "rejecting any formal clergy and instead having elders or leading brothers"
+      ],
+      [
+       "w",
+       "'gathered to Jesus by the Holy Ghost.'"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Plymouth Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Plymouth_Brethren"
+    },
+    "ec": {
+     "title": "Plymouth Brethren — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/plymouth-brethren"
+    },
+    "o": {
+     "title": "Open Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Open_Brethren"
+    }
+   }
+  },
+  {
+   "id": "open-brethren",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "plymouth-brethren",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "برایانی کراوە",
+    "orig": "Open Brethren",
+    "en": "Open Brethren"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٤٨ی زایینی، پاش جیابوونەوەی برایانی پلیمەس.",
+    "e": [
+     [
+      "w",
+      "The division of the Plymouth Brethren into the Open Brethren and the Exclusive Brethren took place in 1848"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆرج مولەر و هێنری کرەیک لە بریستۆڵ.",
+    "e": [
+     [
+      "w",
+      "then attacked George Müller and Henry Craik at Bethesda Chapel in Bristol"
+     ],
+     [
+      "eb",
+      "The Bethesda congregation at Bristol, where George Muller was the most influential member"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٦ هەزار کۆمەڵەیان لە جیهاندا دەخەمڵێنرێت.",
+    "e": [
+     [
+      "w",
+      "today they have an estimated 26,000 assemblies worldwide"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "داربی هێرشی کردە سەر مولەر و کرەیک، چونکە دوو کەسی کۆمەڵەیەکیان قبووڵ کردبوو کە ئەو بە هەڵەی دەزانی. لە ئەنجامدا زۆر کۆمەڵە سەربەخۆییی خۆیان هەڵبژارد.",
+     "e": [
+      [
+       "w",
+       "for accepting two others of that assembly, even though they were not implicated in any of Newton's errors"
+      ],
+      [
+       "w",
+       "This led to a separation of Bethesda from Darby and a clear adoption of an independent or congregational stance"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەر کۆمەڵەیەک سەربەخۆیە، بەڵام لەگەڵ ئەوانی تردا هاوکاری دەکات.",
+     "e": [
+      [
+       "w",
+       "Each assembly (or congregation) is independent of the others in doctrinal matters, yet there is a high degree of communication and cooperation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Open Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Open_Brethren"
+    },
+    "eb": {
+     "title": "Plymouth Brethren — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Plymouth_Brethren"
+    }
+   }
+  },
+  {
+   "id": "exclusive-brethren",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "plymouth-brethren",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "برایانی داخراو",
+    "orig": "Exclusive Brethren",
+    "en": "Exclusive Brethren",
+    "aka": [
+     "ڕێگەی داربی",
+     "کڵێسای مەسیحیی برایانی پلیمەس"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٤٨ی زایینی لە برایانی کراوە جیا بوونەوە.",
+    "e": [
+     [
+      "w",
+      "the Open Brethren, from whom they separated in 1848"
+     ],
+     [
+      "eb",
+      "Exclusive Brethren or Darbyites, who refused to hold communion with the followers of Newton or Müller"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن نێلسن داربی.",
+    "e": [
+     [
+      "w",
+      "For most of his life, Darby was able to hold the exclusives together"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەسەر چەند گرووپێکدا دابەش بوون. ناودارترینیان گرووپی ڕەیڤن ـ تەیلەر ـ هەیڵزە، کە خۆی بە «کڵێسای مەسیحیی برایانی پلیمەس» ناو دەبات.",
+     "e": [
+      [
+       "w",
+       "the Raven-Taylor-Hales group, known as the Plymouth Brethren Christian Church (PBCC), has a hierarchical structure"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جگە لە باوەڕە گشتییەکانی برایان، جەخت لەسەر «جیابوونەوە لە جیهان» و پاراستنی «یەکێتیی ڕۆح» دەکەن.",
+     "e": [
+      [
+       "w",
+       "hold to the doctrine of separation from the world and \"keeping the unity of the Spirit\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Exclusive Brethren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Exclusive_Brethren"
+    },
+    "eb": {
+     "title": "Plymouth Brethren — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Plymouth_Brethren"
+    }
+   }
+  },
+  {
+   "id": "ame",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "methodism",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مێسۆدیستیی ئیپیسکۆپاڵی ئەفریقی",
+    "orig": "African Methodist Episcopal Church",
+    "en": "African Methodist Episcopal Church",
+    "aka": [
+     "AME"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٨٧ی زایینی لە فیلادێلفیا دەستی پێ کرد و لە ساڵی ١٨١٦ بەفەرمی ڕێک خرا.",
+    "e": [
+     [
+      "w",
+      "established in Philadelphia in 1787"
+     ],
+     [
+      "w",
+      "ordained as its first bishop in 1816 by the first General Conference of the five churches"
+     ],
+     [
+      "o",
+      "Richard Allen, Absalom Jones, and others established in Philadelphia in 1787"
+     ],
+     [
+      "m",
+      "In 1816, a number of these Methodists"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕیچارد ئالن (١٧٦٠ ـ ١٨٣١).",
+    "e": [
+     [
+      "w",
+      "The AME Church was founded by Richard Allen (1760–1831) in 1787"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٫٥ ملیۆن ئەندام لە جیهاندا.",
+    "e": [
+     [
+      "w",
+      "The global membership of the AME is around 2.5 million members"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەشپێستەکان لە کڵێسای مێسۆدیستدا جیاکارییان بەرانبەر دەکرا، بۆیە کڵێسای خۆیان دامەزراند.",
+    "e": [
+     [
+      "w",
+      "with the hope of escaping the discrimination that was commonplace in society, including some churches"
+     ],
+     [
+      "o",
+      "When officials at St. George’s MEC pulled blacks off their knees while praying"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم کڵێسای پرۆتستانتیی سەربەخۆیە کە ڕەشپێستەکان دایانمەزراندووە.",
+     "e": [
+      [
+       "w",
+       "the first independent Protestant denomination to be founded by Black people"
+      ]
+     ]
+    },
+    {
+     "t": "لە نیویۆرکیش «کڵێسای ئەفریقیی زایۆن» لە ساڵی ١٨٢١ بە جیا دامەزرا. ئەم کڵێسایە لە بزووتنەوەی نەهێشتنی کۆیلایەتیدا بەشدار بوو و بە «کڵێسای ئازادی» ناسرا.",
+     "e": [
+      [
+       "z",
+       "It was officially formed in 1821 in New York City but operated for several years before then"
+      ],
+      [
+       "z",
+       "became known as the \"Freedom Church\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا لەسەر ڕێبازی وێسلی و یاکۆبوس ئارمینیوس (زانایەکی هۆڵەندی)یە.",
+     "e": [
+      [
+       "w",
+       "It adheres to Wesleyan–Arminian theology and has a connexional polity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "African Methodist Episcopal Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/African_Methodist_Episcopal_Church"
+    },
+    "z": {
+     "title": "African Methodist Episcopal Zion Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/African_Methodist_Episcopal_Zion_Church"
+    },
+    "o": {
+     "title": "Our History — African Methodist Episcopal Church (official site)",
+     "url": "https://www.ame-church.com/our-church/our-history/"
+    },
+    "m": {
+     "title": "African Methodist Episcopal Church — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/A/african-methodist-episcopal-church.html"
+    }
+   }
+  },
+  {
+   "id": "christian-missionary-alliance",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "holiness",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "یەکێتیی مەسیحی و بانگخوازی",
+    "orig": "Christian and Missionary Alliance",
+    "en": "Christian and Missionary Alliance",
+    "aka": [
+     "The Alliance"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٨٧ی زایینی لە ویلایەتی مەین لە ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "two organizations founded by Albert Benjamin Simpson in 1887 in Old Orchard Beach, Maine"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "قەشە ئەلبێرت بەنجامین سیمپسن، کە گرووپێکی بچووکی لە نیویۆرک بۆ یارمەتیی کرێکارە پەراوێزخراوەکانی بەندەر کۆ کردەوە.",
+    "e": [
+     [
+      "o",
+      "The Alliance was birthed in 1887 when Pastor A. B. Simpson organized a small group of believers"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "٦٫٧ ملیۆن ئەندام لە ٨٨ وڵاتدا.",
+    "e": [
+     [
+      "w",
+      "It includes 6.7 million members throughout 88 countries within 24,000 churches"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کاریگەرییەکی زۆری لەسەر پەنتیکۆستییەکان هەبوو، بەتایبەتی لەسەر کڵێسای «کۆمەڵەکانی خوا» لە ئەمریکا.",
+     "e": [
+      [
+       "w",
+       "Simpson and the Alliance had a great influence on Pentecostalism, in particular the Assemblies of God"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئینجیلیان بە چوار ڕوو کورت کردووەتەوە: عیسا ڕزگارکەر، پاککەرەوە، چاککەرەوەی نەخۆشی و پاشای داهاتووە.",
+     "e": [
+      [
+       "w",
+       "Jesus Christ Savior, Sanctifier, Healer and Soon Coming King"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Christian and Missionary Alliance — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christian_and_Missionary_Alliance"
+    },
+    "o": {
+     "title": "Who We Are — The Alliance (official site)",
+     "url": "https://cmalliance.org/who-we-are/"
+    }
+   }
+  },
+  {
+   "id": "evangelical-covenant",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "pietism",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای پەیمانی ئینجیلی",
+    "orig": "Evangelical Covenant Church",
+    "en": "Evangelical Covenant Church",
+    "aka": [
+     "ECC"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢٠ـی ٢ـی ١٨٨٥دا لە شیکاگۆ.",
+    "e": [
+     [
+      "w",
+      "(now ECC) on February 20, 1885, in Chicago, Illinois"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کۆچبەرانی سویدی کە بە «هاوڕێیانی بانگەواز» ناسرابوون.",
+    "e": [
+     [
+      "w",
+      "Swedish immigrants known as Mission Friends who had broken off from the Lutheran Church of Sweden"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "١٢٩٬٠١٥ ئەندام لە ٨٧٨ کۆمەڵەدا، لە ویلایەتە یەکگرتووەکان و کەنەدا.",
+    "e": [
+     [
+      "w",
+      "The denomination has 129,015 members in 878 congregations"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕەگی لە بووژانەوەی پیەتیزمی سویدیدایە. باوەڕداران لە ماڵاندا کۆ دەبوونەوە، چونکە پێیان وابوو کڵێسای دەوڵەت دەسەڵاتی زۆر بووە.",
+     "e": [
+      [
+       "w",
+       "some Swedes met in people's homes, as they felt the state church was becoming overly powerful"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کڵێسایەکی ئینجیلییە بە ڕەگی پیەتیستی.",
+     "e": [
+      [
+       "w",
+       "is an evangelical Christian denomination with Pietist roots"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Evangelical Covenant Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Evangelical_Covenant_Church"
+    }
+   }
+  },
+  {
+   "id": "evangelicals",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "protestantism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "ئینجیلییەکان",
+    "orig": "Evangelicalism",
+    "en": "Evangelicalism",
+    "aka": [
+     "مەسیحییە ئینجیلییەکان",
+     "لەدایکبووە نوێیەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە سییەکانی سەدەی هەژدەیەمی زایینیدا لە ئینگلتەرا و ئەمریکا، لە سەردەمی «بێدارییە گەورەکەی یەکەم»دا بەهێز بوو.",
+    "e": [
+     [
+      "w",
+      "Evangelicalism gained momentum during the First Great Awakening of the 1730s and 1740s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە؛ جۆن وێسلی، جۆرج وایتفیڵد، زینزێندۆرف و جۆناسان ئێدواردز لە سەرکردە دیارەکانین.",
+    "e": [
+     [
+      "w",
+      "Notable evangelical leaders have included Nicolaus Zinzendorf, George Fox, John Wesley, George Whitefield, Jonathan Edwards"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەکان زۆر جیاوازن، چونکە پێناسەکان جیاوازن: پیو لە ساڵی ٢٠١١ زیاتر لە ٢٨٥ ملیۆنی ژمارد، یەکێتیی جیهانیی ئینجیلی لە ساڵی ٢٠٢٥ دەڵێت ٦٠٠ ملیۆنن.",
+    "e": [
+     [
+      "pew",
+      "more than 285 million Christians are classified by the CSGC as evangelical"
+     ],
+     [
+      "pew",
+      "December 19, 2011"
+     ],
+     [
+      "w",
+      "The World Evangelical Alliance claims 600 million believers in 2025"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەک کڵێسا نییە؛ ڕەوتێکە لەناو زۆربەی کڵێسا پرۆتستانتەکاندا. ناوەکە لە وشەی یۆنانیی «ئیڤانگێلیۆن»ەوە هاتووە، واتە «مزگێنی».",
+     "e": [
+      [
+       "w",
+       "is a worldwide, interdenominational movement within Protestant Christianity that emphasizes evangelism"
+      ],
+      [
+       "w",
+       "derived from the Koine Greek word"
+      ]
+     ]
+    },
+    {
+     "t": "یەکێتیی جیهانیی ئینجیلی لە ساڵی ١٨٤٦ لە لەندەن دامەزرا.",
+     "e": [
+      [
+       "wea",
+       "In 1846, evangelical believers from many nations and many traditions gathered in London"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەخت لەسەر «لەدایکبوونەوە» دەکەن: گۆڕانێکی کەسیی مرۆڤ کە باوەڕ بە مەسیح دەهێنێت.",
+     "e": [
+      [
+       "w",
+       "a strong emphasis on personal conversion, often described as being \"born again\""
+      ]
+     ]
+    },
+    {
+     "t": "مێژوونووس دەیڤد بێبینگتن چوار تایبەتمەندییان بۆ دەژمێرێت: گۆڕان، کتێبی پیرۆز، خاچی مەسیح و چالاکی.",
+     "e": [
+      [
+       "w",
+       "Bebbington notes four distinctive aspects of evangelical faith: conversionism, biblicism, crucicentrism, and activism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Evangelicalism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Evangelicalism"
+    },
+    "pew": {
+     "title": "Christian Movements and Denominations — Pew Research Center (2011)",
+     "url": "https://www.pewresearch.org/religion/2011/12/19/global-christianity-movements-and-denominations/"
+    },
+    "wea": {
+     "title": "Who We Are — World Evangelical Alliance (official site)",
+     "url": "https://worldea.org/who-we-are/"
+    }
+   }
+  },
+  {
+   "id": "fundamentalists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "evangelicals",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "بنەڕەتخوازە مەسیحییەکان",
+    "orig": "Christian fundamentalism",
+    "en": "Christian fundamentalism",
+    "aka": [
+     "فەندەمێنتاڵیستەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی نۆزدەیەم و سەرەتای سەدەی بیستەمدا لەناو پرۆتستانتەکانی ئەمریکا و بەریتانیادا.",
+    "e": [
+     [
+      "w",
+      "it began in the late 19th and early 20th centuries among British and American Protestants"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کاردانەوەیەک بوو دژی لاهووتی لیبراڵ و مۆدێرنیزمی کولتووری.",
+    "e": [
+     [
+      "w",
+      "as a reaction to theological liberalism and cultural modernism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە زنجیرە کتێبی «بنەڕەتەکان»ەوە هاتووە، کە لەنێوان ١٩١٠ و ١٩١٥دا بڵاو بووەوە. خۆیان لەوکاتەدا ناوەکەیان بە شانازی دەزانی.",
+     "e": [
+      [
+       "ec",
+       "a series of 12 small volumes, titled The Fundamentals: A Testimony to the Truth, were published between 1910 and 1915"
+      ],
+      [
+       "ec",
+       "This title was accepted by the adherents as a badge of honor"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پێنج بنەڕەتیان هەیە: کتێبی پیرۆز بێهەڵەیە، مەسیح لە کچێکی پاکیزە لەدایک بووە و خواییە، مردنی قوربانییە، بەجەستە زیندوو بووەتەوە و دەگەڕێتەوە.",
+     "e": [
+      [
+       "ec",
+       "(1) the inspiration and inerrancy of the Bible; (2) the virgin birth and full deity of Christ"
+      ],
+      [
+       "ec",
+       "(4) Christ's bodily resurrection; and (5) Christ's return"
+      ]
+     ]
+    },
+    {
+     "t": "دەقی کتێبی پیرۆز بەزۆری وشە بە وشە وەردەگرن.",
+     "e": [
+      [
+       "w",
+       "is a religious movement emphasizing biblical literalism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Christian fundamentalism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christian_fundamentalism"
+    },
+    "ec": {
+     "title": "Fundamentalism — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/fundamentalism"
+    }
+   }
+  },
+  {
+   "id": "millerites",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "baptists",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "میلەرییەکان",
+    "orig": "Millerites",
+    "en": "Millerites"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٣١ی زایینی لە باکووری ڕۆژهەڵاتی نیویۆرک، کاتێک میلەر دەستی بە بڵاوکردنەوەی بیرۆکەکەی کرد.",
+    "e": [
+     [
+      "w",
+      "who in 1831 first shared publicly his belief that the Second Advent of Jesus Christ would occur in roughly between 1843 and 1844"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ویلیەم میلەر، جووتیار و بانگخوازێکی باپتیست.",
+    "e": [
+     [
+      "w",
+      "Miller was a prosperous farmer, a Baptist lay preacher, and student of the Bible living in northeastern New York"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کاتێک پێشبینییەکە لە ساڵی ١٨٤٤دا نەهاتە دی، ئەو ڕووداوە بە «بێهیوابوونە گەورەکە» ناسرا. زۆربەیان گەڕانەوە کڵێساکانی پێشوویان یان وازیان لە ئایین هێنا.",
+    "e": [
+     [
+      "w",
+      "the event known as the Great Disappointment when Miller's predictions failed to materialize as expected"
+     ],
+     [
+      "w",
+      "October 22, 1844, the day Jesus was expected to return, ended like any other day"
+     ],
+     [
+      "ec",
+      "most of his followers returned to their former churches or abandoned religion"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جۆشوا هایمز، قەشەیەکی بۆستن، بە ڕۆژنامە و بڵاوکراوە بزووتنەوەکەی کرد بە جووڵانەوەیەکی نیشتمانی.",
+     "e": [
+      [
+       "w",
+       "transformed from an \"obscure, regional movement into a national campaign.\""
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "میلەر لە کتێبی دانیال (٨:١٤)ەوە بەو ئەنجامە گەیشت کە مەسیح لە دەوروبەری ساڵی ١٨٤٣دا دەگەڕێتەوە.",
+     "e": [
+      [
+       "w",
+       "intensive study of symbolic meaning of the prophecies of Daniel, especially Daniel 8:14"
+      ],
+      [
+       "w",
+       "Simple calculation then indicated that this period would end about 1843"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "کڵێسا ئادڤێنتیستەکان لەم بزووتنەوەیەوە پەیدا بوون.",
+    "e": [
+     [
+      "w",
+      "the Christian denomination of Adventism developed from Millerism"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Millerism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Millerism"
+    },
+    "ec": {
+     "title": "Seventh-Day Adventists — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/seventh-day-adventists"
+    }
+   }
+  },
+  {
+   "id": "seventh-day-adventist",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "millerites",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "ئادڤێنتیستەکانی ڕۆژی حەوتەم",
+    "orig": "Seventh-day Adventist Church",
+    "en": "Seventh-day Adventist Church",
+    "aka": [
+     "SDA",
+     "ئادڤێنتیستەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢١ـی ٥ـی ١٨٦٣دا لە باتڵ کریک لە ویلایەتی میشیگان بەفەرمی دامەزرا.",
+    "e": [
+     [
+      "w",
+      "On May 21, 1863, the Seventh-day Adventist Church was officially founded in Battle Creek, Michigan"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئێلن وایت، هاوسەرەکەی جەیمس وایت و جۆزێف بەیتس.",
+    "e": [
+     [
+      "ec",
+      "This belief was accepted by Joseph Bates, Joshua Himes, Hiram Edson, and James and Ellen White"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "زیاتر لە ٢٤ ملیۆن ئەندامی لەئاوهەڵکێشراو؛ بەپێی ئاماری ساڵی ٢٠٢٥، ٢٤٬٠٥١٬٣٢٢ کەس.",
+    "e": [
+     [
+      "w",
+      "24,051,322 (2025)"
+     ],
+     [
+      "w",
+      "with a worldwide baptized membership of over 24 million people"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە میلەرییەکانەوە هاتووە. پاش ساڵی ١٨٤٤ گرووپێک لە نیو هامپشایەر لە باپتیستێکی ڕۆژی حەوتەمەوە فێر بوون کە شەممە پیرۆزە، نەک یەکشەممە.",
+    "e": [
+     [
+      "ec",
+      "Through the persuasion of a Seventh Day Baptist, a group of Adventists in Washington, N.H., became convinced that Saturday, not Sunday, was still the Sabbath"
+     ],
+     [
+      "m",
+      "October 22, 1844, the day Jesus was expected to return"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەندامەکان باوەڕیان وایە ئێلن وایت بەهرەی پێغەمبەرایەتیی هەبووە؛ نووسینەکانی تا ئێستاش پایەیەکی بەرزیان هەیە.",
+     "e": [
+      [
+       "w",
+       "convinced her fellow Adventists that she possessed the gift of prophecy"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەممە بە ڕۆژی پیرۆز دەزانن و چاوەڕێی گەڕانەوەی نزیکی مەسیح دەکەن.",
+     "e": [
+      [
+       "w",
+       "its observance of Saturday, the seventh day of the week in the Christian (Gregorian) and the Hebrew calendar, as the Sabbath"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە سێیەتی و بێهەڵەییی کتێبی پیرۆز هەیە، وەک زۆربەی پرۆتستانتەکان.",
+     "e": [
+      [
+       "w",
+       "corresponds to common evangelical Christian teachings, such as the Trinity and the infallibility of Scripture"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وایە مردووان لە خەوێکی بێئاگادان تا ڕۆژی زیندووبوونەوە. گوناهبارانیش بۆ هەتاهەتایی ئەشکەنجە نادرێن، بەڵکوو لەناو دەچن.",
+     "e": [
+      [
+       "w",
+       "They believe when humans die, that they remain asleep until they are brought back to life"
+      ],
+      [
+       "w",
+       "Distinctive eschatological teachings include soul sleep, the doctrine of an investigative judgment and annihilationism"
+      ]
+     ]
+    },
+    {
+     "t": "گۆشتی بەراز ناخۆن و هانی خواردنی ڕووەکی دەدەن.",
+     "e": [
+      [
+       "w",
+       "abstinence from pork, rabbit, shellfish"
+      ],
+      [
+       "w",
+       "it has advocated its members to eat a vegetarian diet"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Seventh-day Adventist Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_Church"
+    },
+    "m": {
+     "title": "Millerism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Millerism"
+    },
+    "ec": {
+     "title": "Seventh-Day Adventists — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/seventh-day-adventists"
+    }
+   }
+  },
+  {
+   "id": "advent-christian",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "millerites",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای مەسیحیی ئادڤێنت",
+    "orig": "Advent Christian Church",
+    "en": "Advent Christian Church"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٦٠ی زایینی لە پرۆڤیدێنس لە ویلایەتی ڕۆد ئایلاند.",
+    "e": [
+     [
+      "w",
+      "led to the formation of the \"Christian Association\" (later Advent Christian Association) in Providence, RI"
+     ],
+     [
+      "w",
+      "is a \"first-day\" body of Adventist Christians founded in 1860"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٥ نزیکەی ١٥٬٥٤٥ ئەندامی لە ٢٢٥ کڵێسای ئەمریکادا هەبوو.",
+    "e": [
+     [
+      "w",
+      "In 2025, the Advent Christian Church had about 15,545 members in 225 churches across the United States"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرووپێکی ئادڤێنتیستییە، بەڵام یەکشەممە بە ڕۆژی پەرستن دادەنێت، نەک شەممە.",
+     "e": [
+      [
+       "w",
+       "is a \"first-day\" body of Adventist Christians founded in 1860"
+      ]
+     ]
+    },
+    {
+     "t": "بەپێی ماڵپەڕی خۆیان، ٢٢٩ کڵێسایان لە ئەمریکای باکوور و ٥٦٣ کڵێسایان لە وڵاتانی تر هەیە.",
+     "e": [
+      [
+       "ab",
+       "229 North American Advent Christian Churches 563 International Advent Christian Churches"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مردن بێئاگایییە تا ڕۆژی زیندووبوونەوە. پاشان چاکان ژیانی هەتاهەتایی وەردەگرن و خراپان بەتەواوی لەناو دەچن.",
+     "e": [
+      [
+       "w",
+       "death is a condition of unconsciousness to all persons, righteous and wicked; a condition which will remain unchanged until the resurrection"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Advent Christian Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Advent_Christian_Church"
+    },
+    "ab": {
+     "title": "About — Advent Christian General Conference (official site)",
+     "url": "https://acgc.us/about/"
+    }
+   }
+  },
+  {
+   "id": "church-of-god-seventh-day",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "millerites",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای خوا (ڕۆژی حەوتەم)",
+    "orig": "Church of God (Seventh Day)",
+    "en": "Church of God (Seventh Day)",
+    "aka": [
+     "CoG7"
+    ]
+   },
+   "begin": {
+    "t": "لە شەستەکانی سەدەی نۆزدەیەمی زایینیدا لە میشیگان و ئایۆوا؛ کۆنفرانسی گشتییان لە ساڵی ١٨٨٤ دامەزرا.",
+    "e": [
+     [
+      "w",
+      "Another independent Sabbatarian Adventist body formed in Iowa in 1860, and joined with the Church of God (Seventh Day) in 1863"
+     ],
+     [
+      "w",
+      "in 1884 the General Conference of the Church of God was organized"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "گیلبێرت کرانمەر (١٨١٤ ـ ١٩٠٣).",
+    "e": [
+     [
+      "w",
+      "(1814–1903) of Michigan as being the founder of the church"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١٥٠ هەزار ئەندام لە جیهاندا.",
+    "e": [
+     [
+      "w",
+      "~150,000 (worldwide)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئەو ئادڤێنتیستانە بوون کە شەممەیان پیرۆز ڕادەگرت، بەڵام باوەڕیان بە خەونبینینەکانی ئێلن وایت نەبوو.",
+    "e": [
+     [
+      "w",
+      "Sabbatarian Adventists that rejected the visions and teachings of Ellen G. White"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەی «ڕۆژی حەوتەم» لە ساڵی ١٩٢٣ بۆ ناوەکەیان زیاد کرا.",
+     "e": [
+      [
+       "w",
+       "\"(Seventh Day)\" was added to the name in 1923"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەممە بە ڕۆژی پیرۆزی هەفتە دەزانن.",
+     "e": [
+      [
+       "w",
+       "observe the Sabbath on Saturday, the seventh day of the week"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Church of God (Seventh-Day) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Church_of_God_(Seventh-Day)"
+    }
+   }
+  },
+  {
+   "id": "irvingians",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "presbyterian",
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "کڵێسای کاسۆلیکیی ڕەسوولی (ئیرڤینگییەکان)",
+    "orig": "Catholic Apostolic Church",
+    "en": "Catholic Apostolic Church (Irvingites)",
+    "aka": [
+     "ئیرڤینگییەکان"
+    ]
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٨٣١ی زایینی لە لەندەن دەستی پێ کرد و لە ساڵی ١٨٣٥ ڕێکخستنەکەی تەواو بوو.",
+    "e": [
+     [
+      "w",
+      "It originated in London around 1831 and later spread to Germany and the United States"
+     ],
+     [
+      "ec",
+      "The organization of the new church was completed in 1835"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئێدوارد ئیرڤینگ (١٧٩٢ ـ ١٨٣٤)، قەشەیەکی پریسبیتێری، زۆرجار بە دامەزرێنەر دادەنرێت. ئەندامەکان خۆیان بە پێشەنگیان دەزانی، نەک دامەزرێنەر.",
+    "e": [
+     [
+      "ec",
+      "came under the influence of Edward irving (1792–1834), pastor of a Presbyterian church in London"
+     ],
+     [
+      "w",
+      "He was the forerunner and prophet of the coming dispensation, not the founder of a new sect"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوایین نێردراویان لە ساڵی ١٩٠١ مرد. لەوەوە قەشەی نوێ دانانرێت و کڵێساکە بەرەو نەمان چوو.",
+    "e": [
+     [
+      "w",
+      "following the death of the last of the apostles, Francis Valentine Woodhouse, in 1901"
+     ],
+     [
+      "w",
+      "no further ordinations are possible"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کڵێسای نوێی ڕەسوولی لەمەوە جیا بووەوە و ئێستا گەورەترین لقی ئەم نەریتەیە.",
+     "e": [
+      [
+       "w",
+       "the New Apostolic Church is the largest Irvingian Christian denomination today"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو پێش گەڕانەوەی مەسیح دەبێت دوازدە نێردراو جارێکی تر دابنرێنەوە.",
+     "e": [
+      [
+       "ec",
+       "would be preceded by a restoration of the original college of 12 Apostles"
+      ]
+     ]
+    },
+    {
+     "t": "پەرستنێکی پڕ ڕێوڕەسمیان هەبوو و سێ نهێنیی پیرۆزیان دەناسی: لەئاوهەڵکێشان، شێوی خواوەند و «مۆری پیرۆز» بە دەستی ڕەسوولەکان.",
+     "e": [
+      [
+       "w",
+       "Irvingism has elaborate liturgies and teaches three sacraments: Baptism, Holy Communion, and Holy Sealing"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Catholic Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Catholic_Apostolic_Church"
+    },
+    "ec": {
+     "title": "Catholic Apostolic Church — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/catholic-apostolic-church"
+    }
+   }
+  },
+  {
+   "id": "new-apostolic",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "irvingians",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای نوێی ڕەسوولی",
+    "orig": "Neuapostolische Kirche",
+    "en": "New Apostolic Church",
+    "aka": [
+     "NAC"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٦٣ی زایینی لە هامبۆرگ لە ئەڵمانیا.",
+    "e": [
+     [
+      "w",
+      "Its origins are in 1863, when some members of a newly formed group of apostles settled in Germany"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "کڵێساکە خۆی دەڵێت زیاتر لە نۆ ملیۆن ئەندامی لە نزیکەی ٢٠٠ وڵاتدا هەیە.",
+    "e": [
+     [
+      "o",
+      "the New Apostolic Church numbers over nine million members in some 200 countries around the world"
+     ]
+    ]
+   },
+   "split": {
+    "t": "نێردراوەکانی کڵێسای کاسۆلیکیی ڕەسوولی دەیانگوت پێویست بە دانانی نێردراوی نوێ ناکات، بەڵام پێغەمبەر هاینریخ گایەر لە ئەڵمانیا کەسانی نوێی بۆ ئەو پلەیە بانگ کرد.",
+    "e": [
+     [
+      "w",
+      "the apostolate declared that there was no reason to call new apostles"
+     ],
+     [
+      "w",
+      "the German Prophet Heinrich Geyer called two evangelists to be apostles"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەندی نێودەوڵەتیی لە زیوریخە.",
+     "e": [
+      [
+       "w",
+       "Int. headquarters: Zurich"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆی بە درێژەپێدەری کڵێسای سەرەتایی دەزانێت و سەرکردەکانی بە جێگرەوەی دوازدە نێردراوەکە.",
+     "e": [
+      [
+       "w",
+       "its leaders are the successors of the twelve apostles"
+      ]
+     ]
+    },
+    {
+     "t": "سێ نهێنیی پیرۆزی هەیە: لەئاوهەڵکێشان، شێوی خواوەند و مۆری پیرۆز، کە باوەڕیان وایە ڕۆحی پیرۆزی پێ دەبەخشرێت.",
+     "e": [
+      [
+       "w",
+       "The New Apostolic Church knows three sacraments"
+      ],
+      [
+       "w",
+       "Holy Sealing is the dispensing of Holy Spirit"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "New Apostolic Church — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Apostolic_Church"
+    },
+    "o": {
+     "title": "New Apostolic Church International (official site)",
+     "url": "https://www.nak.org/"
+    }
+   }
+  },
+  {
+   "id": "swedenborgian",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "کڵێسای نوێ (سویدنبۆرگییەکان)",
+    "orig": "Nova Hierosolyma",
+    "en": "The New Church (Swedenborgianism)",
+    "aka": [
+     "کڵێسای ئۆرشەلیمی نوێ"
+    ]
+   },
+   "begin": {
+    "t": "لە ٧ـی ٥ـی ١٧٨٧دا لە ئینگلتەرا، پازدە ساڵ پاش مردنی سویدنبۆرگ.",
+    "e": [
+     [
+      "w",
+      "On 7 May 1787 (15 years after Swedenborg's death), the New Church movement was formally founded in England"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیمانوێل سویدنبۆرگ (١٦٨٨ ـ ١٧٧٢)، زانایەکی سویدی. خۆی کڵێسای دانەمەزراند؛ خوێنەرانی کتێبەکانی دایانمەزراند.",
+    "e": [
+     [
+      "w",
+      "the Swedish polymath Emanuel Swedenborg (1688–1772)"
+     ],
+     [
+      "w",
+      "his writings promoted one universal church based on love and charity"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سویدنبۆرگ دەیگوت لە ساڵی ١٧٤٥ەوە ئاسمانی بۆ کراوەتەوە و ئەرکی ئەوەیە واتا ڕۆحییەکەی کتێبی پیرۆز ڕوون بکاتەوە.",
+     "e": [
+      [
+       "eb",
+       "from the year 1710 to 1745, when heaven was opened to him"
+      ],
+      [
+       "eb",
+       "I have chosen thee to unfold the spiritual sense of the Holy Scripture"
+      ]
+     ]
+    },
+    {
+     "t": "ژمارەی ئەندامانی هەمیشە کەم بووە، بەڵام زۆر خەریکی چاپکردنی کتێبەکان بوون.",
+     "e": [
+      [
+       "w",
+       "Membership in the New Church has always been small, and the organisations have been deeply involved in publishing"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوا یەک کەسە، نەک سێ. سێیەتی بە سێ لایەنی یەک خوا دەزانن: وەک ڕۆح، جەستە و کردار لە مرۆڤدا.",
+     "e": [
+      [
+       "w",
+       "the three essentials of one God, and they make one as soul, body, and operation make one in man"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێن دوایین دادگایی لە ساڵی ١٧٥٧دا لە جیهانی ڕۆحیدا ڕووی داوە و هاتنەوەی مەسیح بە کڵێسا نوێیەکەوە بەدی هاتووە.",
+     "e": [
+      [
+       "w",
+       "each ending with a spiritual Last Judgement; the last of these occurred in 1757"
+      ],
+      [
+       "w",
+       "is a renewal of Christianity based on Jesus' Second Coming"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕ بەبێ خۆشەویستی و چاکە بەس نییە بۆ پێکهێنانی کڵێسا.",
+     "e": [
+      [
+       "w",
+       "love to the Lord and charity toward the neighbor constitute the church, and not faith separate from love and charity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "The New Church (Swedenborgian) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_New_Church_(Swedenborgian)"
+    },
+    "eb": {
+     "title": "Swedenborg, Emanuel — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Swedenborg,_Emanuel"
+    }
+   }
+  },
+  {
+   "id": "seekers",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "puritans",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "سیکەرەکان (ڕاستیخوازان)",
+    "orig": "Seekers",
+    "en": "Seekers",
+    "aka": [
+     "لێگاتین ئاریۆسییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە دەوروبەری بیستەکانی سەدەی حەڤدەیەمی زایینیدا لە ئینگلتەرا.",
+    "e": [
+     [
+      "w",
+      "were an English dissenting group that emerged around the 1620s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "پێ دەچێت وتارەکانی سێ برا، واڵتەر، تۆماس و بارتۆلۆمیۆ لێگات، سەرچاوەیان بووبێت.",
+    "e": [
+     [
+      "w",
+      "probably inspired by the preaching of three brothers – Walter, Thomas, and Bartholomew Legate"
+     ]
+    ]
+   },
+   "end": {
+    "t": "زۆربەیان دواتر چوونە ناو کوەیکەرەکان.",
+    "e": [
+     [
+      "w",
+      "Many of them subsequently joined the Religious Society of Friends (Quakers)"
+     ],
+     [
+      "m",
+      "was afterwards merged in that of the Quakers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەر لە جەنگی ناوخۆی ئینگلتەرا، لەناو خەڵکی هەژاردا کولتوورێکی دژەقەشە هەبوو کە زۆر گرنگیی بە خوێندنەوەی کتێبی پیرۆز دەدا؛ سیکەرەکان لەو ژینگەیەوە هاتن.",
+     "e": [
+      [
+       "w",
+       "The cornerstones of this culture were anti-clericalism and a strong emphasis on Biblical study"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکەیان بە واتای «ئەوانەی بەدوای شتێکدا دەگەڕێن» دێت، چونکە دەیانگوت بەدوای کڵێسا و قەشایەتیی ڕاستەقینەدا دەگەڕێن کە ون بووە.",
+     "e": [
+      [
+       "m",
+       "that of seeking for the true Church, ministry, Scriptures, and ordinances, all of which, they alleged, had been lost"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانگوت هەموو کڵێسا ڕێکخراوەکانی سەردەمەکەیان گەندەڵن، بۆیە چاوەڕێی وەحیی خوا دەبن.",
+     "e": [
+      [
+       "w",
+       "Seekers considered all organised churches of their day corrupt and preferred to wait for God's revelation"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان وابوو تەنیا مەسیح خۆی دەتوانێت کڵێسای ڕاستەقینە دابمەزرێنێت.",
+     "e": [
+      [
+       "w",
+       "Only Christ himself could establish the \"true\" Church"
+      ]
+     ]
+    },
+    {
+     "t": "کۆبوونەوەکانیان بەبێ ڕێوڕەسمی کڵێسا و بە بێدەنگی بوو.",
+     "e": [
+      [
+       "w",
+       "the Seekers held meetings free of all Church ritual and in silence, mindful of direct inspiration and guidance"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Seekers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Seekers"
+    },
+    "m": {
+     "title": "Seekers — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/S/seekers.html"
+    }
+   }
+  },
+  {
+   "id": "ranters",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "seekers",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "ڕانتەرەکان",
+    "orig": "Ranters",
+    "en": "Ranters"
+   },
+   "begin": {
+    "t": "لە سەردەمی کۆماری ئینگلتەرادا (١٦٤٩ ـ ١٦٦٠) دەرکەوتن.",
+    "e": [
+     [
+      "w",
+      "emerged about the time of the Commonwealth of England (1649–1660)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سەرکردە و ڕێکخستنیان نەبوو. ناوی لۆرێنس کلارکسن، ئەبیزەر کۆپ و جۆزێف سالمۆن لەگەڵیاندا دێت.",
+    "e": [
+     [
+      "w",
+      "though they were not organised and had no leader"
+     ],
+     [
+      "w",
+      "Other less well known members of the Ranter cohort included Abiezer Coppe and Joseph Salmon"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان خەڵکی ئاسایی بوون. حکوومەت بە مەترسیی بۆ سەر ئاسایشی کۆمەڵگەی دەزانین.",
+     "e": [
+      [
+       "w",
+       "seem to have been regarded by the government as a threat to social order"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیرۆکەی ناوەندییان ئەوە بوو کە خوا بە جەوهەر لە هەموو بوونەوەرێکدایە، لەوانەش خۆیان.",
+     "e": [
+      [
+       "w",
+       "God is essentially in every creature, including themselves"
+      ]
+     ]
+    },
+    {
+     "t": "دەسەڵاتی کڵێسا، دەقی کتێبی پیرۆز و قەشەکانی سەردەمەکەیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "w",
+       "The Ranters denied the authority of churches, of Scripture, of the current ministry"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "زۆربەی ئەوەی لەبارەیانەوە دەزانین نەیارەکانیان نووسیویانە، بۆیە ناسینی باوەڕی ڕاستەقینەیان سەختە.",
+    "e": [
+     [
+      "w",
+      "most of the literary evidence we have was created by those opposed to Ranters in general, it is difficult to determine their exact creed"
+     ],
+     [
+      "eb",
+      "Richard Baxter’s rather hysterical attack"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ranters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ranters"
+    },
+    "eb": {
+     "title": "Ranters — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ranters"
+    }
+   }
+  },
+  {
+   "id": "muggletonians",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "ranters",
+   "type": "گرووپ",
+   "status": "extinct",
+   "names": {
+    "ku": "مەگڵتۆنییەکان",
+    "orig": "Muggletonians",
+    "en": "Muggletonians"
+   },
+   "begin": {
+    "t": "لە ٣ـی ٢ـی ١٦٥١دا لە لەندەن (بە ڕۆژژمێری کۆن).",
+    "e": [
+     [
+      "w",
+      "The movement was born on 3 February 1651 (old style)"
+     ],
+     [
+      "m",
+      "a sect that arose in England about the year 1651, and of which the founders were John Reeve and Ludovic Muggleton"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن ڕیڤ و ئامۆزاکەی لۆدۆویک مەگڵتن، دوو بەرگدرووی لەندەن. گوتیان دوو شایەتەکەی کتێبی «ئاشکراکردن»ن.",
+    "e": [
+     [
+      "w",
+      "Reeve believed that he and his cousin, Lodowicke Muggleton, were the two witnesses"
+     ],
+     [
+      "w",
+      "when two London tailors announced they were the last prophets foretold in the biblical Book of Revelation"
+     ],
+     [
+      "m",
+      "affirmed themselves to be the two witnesses of Revelation 11"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ئەرشیفەکەیان لە ساڵی ١٩٧٩ درا بە کتێبخانەی بەریتانی. فیلیپ نۆکس، پارێزەری ئەرشیفەکە، یەکێک بوو لە دوایین ئەندامەکان.",
+    "e": [
+     [
+      "w",
+      "in 1979 when Philip Noakes left the entire Muggletonian archive of correspondence, general papers and publications to the British Library"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نوێژ و وتاری بەکۆمەڵیان نەبوو. تەنیا بۆ گفتوگۆ و دانیشتن کۆ دەبوونەوە و هەوڵیان نەدەدا خەڵک بۆ باوەڕەکەیان بانگ بکەن.",
+     "e": [
+      [
+       "w",
+       "Muggletonians avoided all forms of worship or preaching, and met only for discussion and socializing"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو خوا ڕاستەوخۆ وەک عیسای مەسیح هاتە سەر زەوی و سێیەتی بوونی نییە.",
+     "e": [
+      [
+       "w",
+       "a belief that God appeared directly on Earth as Jesus Christ"
+      ],
+      [
+       "w",
+       "that Jesus is God (and not a member of a Trinity)"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت خوا تا کۆتاییی جیهان دەست ناخاتە ڕووداوەکانی ڕۆژانەوە.",
+     "e": [
+      [
+       "w",
+       "God takes no notice of everyday events on Earth and will not generally intervene"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Muggletonianism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muggletonianism"
+    },
+    "m": {
+     "title": "Muggletonians — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/M/muggletonians.html"
+    }
+   }
+  },
+  {
+   "id": "fifth-monarchists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "puritans",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "پیاوانی پاشایەتیی پێنجەم",
+    "orig": "Fifth Monarchy Men",
+    "en": "Fifth Monarchists"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٦٤٩ی زایینی لە ئینگلتەرا، پاش لەسێدارەدانی چارلزی یەکەم.",
+    "e": [
+     [
+      "w",
+      "active between 1649 and 1660 in the Commonwealth of England"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ٦ـی ١ـی ١٦٦١دا تۆماس ڤێنەر هەوڵی دا لەندەن بگرێت. خۆی و دە کەسی تر لە سێدارە دران و گرووپەکە هەڵوەشایەوە.",
+    "e": [
+     [
+      "eb",
+      "on the 6th of January 1661, a band of fifth monarchy men, headed by a cooper named Thomas Venner"
+     ],
+     [
+      "eb",
+      "on the 19th and 21st of January Venner and ten others were executed for high treason"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناودارترین ئەندامیان جەنەڕاڵ تۆماس هاریسن بوو، کە لە ساڵی ١٦٦٠ لە سێدارە درا.",
+     "e": [
+      [
+       "w",
+       "its best-known adherent was Major-General Thomas Harrison, who was executed in October 1660 as a regicide"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە کتێبی دانیالەوە باوەڕیان وابوو پاش چوار پاشایەتیی بابلی، فارسی، یۆنانی و ڕۆمانی، پاشایەتیی خوا لەسەر زەوی دادەمەزرێت.",
+     "e": [
+      [
+       "w",
+       "or Kingdom of God, would be preceded by the Babylonian, Persian, Greek and Roman kingdoms"
+      ]
+     ]
+    },
+    {
+     "t": "لەسەر بەکارهێنانی چەک یەک نەبوون: هەندێکیان ڕەتیان دەکردەوە و هەندێکیش پێیان ڕەوا بوو.",
+     "e": [
+      [
+       "w",
+       "the movement eventually split between those who opposed violence, the \"suffering Saints\", and the \"insurrectionist Saints\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Fifth Monarchists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fifth_Monarchists"
+    },
+    "eb": {
+     "title": "Fifth Monarchy Men — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Fifth_Monarchy_Men"
+    }
+   }
+  },
+  {
+   "id": "diggers",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "دیگەرەکان (زەویهەڵکەنەکان)",
+    "orig": "Diggers",
+    "en": "Diggers (True Levellers)",
+    "aka": [
+     "یەکسانیخوازە ڕاستەقینەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە مانگی ٤ـی ١٦٤٩دا لە گردی سەینت جۆرج لە سەری لە ئینگلتەرا، کاتێک چەند کەسێک دەستیان بە چاندنی زەویی گشتی کرد.",
+    "e": [
+     [
+      "w",
+      "The Council of State received a letter in April 1649"
+     ],
+     [
+      "w",
+      "several individuals had begun to plant vegetables in common land on St George's Hill"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جێرارد وینستانلی و ویلیەم ئێڤەرارد.",
+    "e": [
+     [
+      "w",
+      "Gerrard Winstanley and William Everard, amongst many others, were known as True Levellers in 1649"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دەسەڵاتداران لە هەر شوێنێک دەریان دەکردن. بزووتنەوەکە لە ساڵی ١٦٥١ نەما.",
+    "e": [
+     [
+      "w",
+      "the Diggers were driven from one county after another by the authorities"
+     ],
+     [
+      "w",
+      "Dissolved 1651"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان لەوەوە هات کە زەوییە گشتییەکانیان دەکێڵا. بزووتنەوەیەک بوو هەم ئایینی و هەم کۆمەڵایەتی.",
+     "e": [
+      [
+       "w",
+       "later became known as Diggers because of their attempts to farm on common land"
+      ],
+      [
+       "w",
+       "were a group of religious and political dissidents in England"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەکسانیی ئابوورییان لە کتێبی «کرداری نێردراوان» (٤:٣٢)ەوە وەرگرتبوو، کە باوەڕدارانی یەکەم هەموو شتێکیان هاوبەش بوو.",
+     "e": [
+      [
+       "w",
+       "Their belief in economic equality was drawn from Acts of the Apostles 4:32"
+      ]
+     ]
+    },
+    {
+     "t": "وینستانلی باوەڕی وابوو لە کۆتاییدا هەموو مرۆڤێک ڕزگار دەبێت.",
+     "e": [
+      [
+       "u",
+       "The first verifiable and undisputed believer in universal salvation is Gerrard Winstanley"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Diggers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Diggers"
+    },
+    "u": {
+     "title": "Universalist Church of America — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Universalist_Church_of_America"
+    }
+   }
+  },
+  {
+   "id": "philadelphians",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی فیلادێلفی",
+    "orig": "Philadelphian Society",
+    "en": "Philadelphian Society"
+   },
+   "begin": {
+    "t": "جۆن پۆردەیج لە ساڵی ١٦٥٢ چەند کەسێکی لە دەوری خۆی کۆ کردەوە؛ لە ساڵی ١٦٧٠ کۆمەڵەکە بەفەرمی ڕێک خرا.",
+    "e": [
+     [
+      "eb",
+      "In 1652 Dr John Pordage (1607–1681), rector of Bradfield, Berkshire, gathered together a few followers of Jakob Boehme"
+     ],
+     [
+      "eb",
+      "beginning in 1670, in which year the Philadelphian society was definitely organized"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن پۆردەیج و جەین لید (١٦٢٣ ـ ١٧٠٤).",
+    "e": [
+     [
+      "eb",
+      "the chief of whom was Jane Lead or Leade (née Ward; 1623–1704)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ساڵی ١٧٠٣ باوەڕنامەیەکیان نووسی، بەڵام زوو لاواز بوون.",
+    "e": [
+     [
+      "eb",
+      "In 1703 the Philadelphians drew up their confession, but they made no further progress and soon declined"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شوێنکەوتووی یاکۆب بۆمەی نهێنیگەرای ئەڵمانی بوون. خەونەکانی جەین لید ناوەندی کۆمەڵەکە بوو.",
+     "e": [
+      [
+       "w",
+       "Leade's visions were a central part of the group"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وابوو خوا لە هەموو شتێکدا ئامادەیە و ڕۆحی پیرۆز لە ڕۆحی هەموو مرۆڤێکدایە.",
+     "e": [
+      [
+       "w",
+       "the presence of the Holy Spirit exists in each and everyone's soul"
+      ]
+     ]
+    },
+    {
+     "t": "لید دەیگوت سزای پاش مردن بۆ پاککردنەوەیە، نەک تۆڵەکردنەوە.",
+     "e": [
+      [
+       "w",
+       "She believed that punishment after death was purgative, not punitive"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Philadelphian Society — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Philadelphian_Society"
+    },
+    "eb": {
+     "title": "Philadelphians — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Philadelphians"
+    }
+   }
+  },
+  {
+   "id": "camisards",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "huguenots",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "کامیزاردەکان",
+    "orig": "Camisards",
+    "en": "Camisards",
+    "aka": [
+     "پێغەمبەرە فەرەنسییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ٢٤ـی ٧ـی ١٧٠٢دا لە سێڤێن لە باشووری فەرەنسا بە کوشتنی کاهینی کاسۆلیک، شایلا، دەستیان بە شۆڕش کرد.",
+    "e": [
+     [
+      "w",
+      "Open hostilities began on 24 July 1702, with the assassination at le Pont-de-Montvert"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ژان کاڤالیێ و پیێر لاپۆرت سەرکردەی سەربازییان بوون.",
+    "e": [
+     [
+      "w",
+      "Led by the young Jean Cavalier and Pierre Laporte (Rolland)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "شەڕی سەختیان تا ساڵی ١٧٠٤ خایاند و لە ساڵی ١٧١٥ ئاشتیی تەواو هات.",
+    "e": [
+     [
+      "w",
+      "the worst of the fighting continuing until 1704, then skirmishes until 1710 and a final peace by 1715"
+     ]
+    ]
+   },
+   "split": {
+    "t": "پاش هەڵوەشاندنەوەی فەرمانی نانت (١٦٨٥) پەرستنی پرۆتستانتییان لێ قەدەغە کرا. ئەمە پاڵی پێوە نان ڕاپەڕن.",
+    "e": [
+     [
+      "ec",
+      "provoked to revolt by the brutal repression of all public practice of their faith following the revocation of the Edict of Nantes (1685)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک دەڵێن ناوەکەیان لە «کامیزا»وە هاتووە، کراسی سپیی جووتیاران.",
+     "e": [
+      [
+       "w",
+       "may derive from a type of linen smock or shirt known as a camisa (chemise)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لە باوەڕدا هوگنۆ بوون، بەڵام پێغەمبەری خۆیانیان هەبوو کە دەیانگوت ئیلهامی ڕاستەوخۆیان بۆ دێت و کۆتاییی جیهان نزیکە.",
+     "e": [
+      [
+       "ec",
+       "\"prophets\" convinced of their own direct inspiration and of the imminent end of the world"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Camisards — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Camisards"
+    },
+    "ec": {
+     "title": "Camisards — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/camisards"
+    }
+   }
+  },
+  {
+   "id": "glasites",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "presbyterian",
+   "type": "کڵێسا",
+   "status": "extinct",
+   "names": {
+    "ku": "گلاسییەکان (ساندیمانییەکان)",
+    "orig": "Glasites",
+    "en": "Glasites (Sandemanians)"
+   },
+   "begin": {
+    "t": "نزیکەی ساڵی ١٧٣٠ی زایینی لە سکۆتلاند.",
+    "e": [
+     [
+      "w",
+      "a small Christian church founded in about 1730 in Scotland by John Glas"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن گلاس؛ زاواکەی ڕۆبەرت ساندیمان باوەڕەکەی گەیاندە ئینگلتەرا و ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "was spread by his son-in-law Robert Sandeman into England and America"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوایین کڵێسایان لە ئەمریکا لە ساڵانی ١٨٩٠ و لە بەریتانیا لە ساڵی ١٩٨٤ داخرا.",
+    "e": [
+     [
+      "w",
+      "closed in the 1890s, while the last meeting house in the United Kingdom fully closed in 1984"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ناکۆکیی گلاس لەگەڵ کڵێسای سکۆتلاند لەسەر سروشتی ڕۆحیی کڵێسا و ڕۆڵی دەسەڵاتی دەوڵەت بوو.",
+    "e": [
+     [
+      "eb",
+      "only in his views as to the spiritual nature of the church and the functions of the civil magistrate"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «کڵێسای شۆربا» یان لێ نرابوو، چونکە هەموو یەکشەممەیەک پێکەوە نانیان دەخوارد.",
+     "e": [
+      [
+       "w",
+       "nickname of \"Kail Kirk\" for the Scotch broth that was served at this setting"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دژی کڵێسای دەوڵەت و کۆکردنەوەی سامان بوون.",
+     "e": [
+      [
+       "w",
+       "strictly opposed the existence of state churches"
+      ],
+      [
+       "w",
+       "practiced foot washing and opposed the accumulation of wealth"
+      ]
+     ]
+    },
+    {
+     "t": "ساندیمان دەیگوت مردنی مەسیح بە تەنیا بەسە بۆ ڕزگاربوونی گەورەترین گوناهبار، بەبێ هیچ کارێکی مرۆڤ.",
+     "e": [
+      [
+       "eb",
+       "the bare death of Jesus Christ without a thought or deed on the part of man, is sufficient"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Glasite — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Glasite"
+    },
+    "eb": {
+     "title": "Glasites — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Glasites"
+    }
+   }
+  },
+  {
+   "id": "southcottians",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "unknown",
+   "names": {
+    "ku": "ساوسکۆتییەکان",
+    "orig": "Southcottians",
+    "en": "Southcottians"
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی نۆزدەیەمی زایینیدا لە ئینگلتەرا.",
+    "e": [
+     [
+      "eb",
+      "Strange Effects of Faith (1801–1802)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆئانا ساوسکۆت (١٧٥٠ ـ ١٨١٤)، ژنێکی دێڤۆن کە دەیگوت پێغەمبەرە.",
+    "e": [
+     [
+      "w",
+      "Joanna Southcott (or Southcote; April 1750 – 26 December 1814) was a British self-described religious prophetess from Devon"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "شوێنکەوتووانی لەوکاتەدا بە ١٠٠ هەزار دەگوتران؛ خەمڵاندنێکی وریاتر دەڵێت ٢٠ بۆ ٣٠ هەزار بوون.",
+    "e": [
+     [
+      "w",
+      "Her followers reported at the time to number as many as 100,000"
+     ],
+     [
+      "w",
+      "between 20,000 and 30,000 adherents at its height"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٨١٤دا، لە تەمەنی ٦٤ ساڵیدا، گوتی لە ڕۆحی پیرۆزەوە دووگیانە بە مەسیحێکی نوێ کە ناوی «شایلۆ» دەبێت. لە ٢٦ی ١٢ی هەمان ساڵدا بە نەخۆشییەک مرد کە وای نیشان دەدا دووگیانە.",
+     "e": [
+      [
+       "w",
+       "In 1814, at the age of 64, Southcott claimed to have conceived through the Holy Spirit and to be carrying a messianic child"
+      ],
+      [
+       "w",
+       "but died of an illness which made her look pregnant"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چاوەڕێی گەڕانەوەی نزیکی مەسیح بوون.",
+     "e": [
+      [
+       "w",
+       "national distress and the approaching Second Coming of Christ"
+      ]
+     ]
+    },
+    {
+     "t": "سندووقێکی مۆرکراوی پێشبینییەکانی بەجێ هێشت، کە دەبوو لە کاتی قەیرانێکی نیشتمانیدا بکرێتەوە.",
+     "e": [
+      [
+       "w",
+       "She left a sealed box of prophecies to be opened in a time of national crisis"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Joanna Southcott — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Joanna_Southcott"
+    },
+    "eb": {
+     "title": "Southcott, Joanna — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Southcott,_Joanna"
+    }
+   }
+  },
+  {
+   "id": "harmony-society",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "pietism",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی هارمۆنی (ڕاپییەکان)",
+    "orig": "Harmony Society",
+    "en": "Harmony Society (Rappites)"
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٨٥ی زایینی لە ئیپتینگن لە ئەڵمانیا؛ لە ١٥ـی ٢ـی ١٨٠٥دا لە پێنسیلڤانیا بەفەرمی دامەزرا.",
+    "e": [
+     [
+      "w",
+      "founded in Iptingen, Germany, in 1785"
+     ],
+     [
+      "w",
+      "On February 15, 1805, the group of approximately 400 formally organized the Harmony Society"
+     ],
+     [
+      "r",
+      "1805: The Articles of Association of the Harmony Society were signed"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆهان گیۆرگ ڕاپ.",
+    "e": [
+     [
+      "w",
+      "Johann Georg Rapp, also known as George Rapp, was the founder of the religious sect"
+     ],
+     [
+      "r",
+      "1757: Johann Georg Rapp born in Iptigen, Germany"
+     ]
+    ]
+   },
+   "end": {
+    "t": "نزیکەی سەد ساڵ مایەوە، تا ساڵی ١٩٠٥.",
+    "e": [
+     [
+      "w",
+      "the Society existed for one hundred years, roughly from 1805 until 1905"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە کڵێسای لووتەری جیا بوونەوە و کۆبوونەوەیان لێ قەدەغە کرا.",
+    "e": [
+     [
+      "w",
+      "Rapp's group officially split with the Lutheran Church in 1785 and was banned from meeting"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێ شاریان لە ئەمریکا دروست کرد: هارمۆنی، نیو هارمۆنی و ئیکۆنۆمی. بەو سەرکەوتنە ئابوورییەیان ناودار بوون.",
+     "e": [
+      [
+       "w",
+       "The Society is best known for its worldly successes, most notably the establishment of three model communities"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سامانیان هاوبەش بوو و بەشی زۆریان هاوسەرگیرییان نەدەکرد.",
+     "e": [
+      [
+       "w",
+       "settling on the land and placing all their goods in common"
+      ],
+      [
+       "w",
+       "most, but not all, of the Harmonists adopted the practice of celibacy"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Harmony Society — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harmony_Society"
+    },
+    "r": {
+     "title": "Harmony Society — World Religions and Spirituality Project",
+     "url": "https://wrldrels.org/2024/12/31/23039/"
+    }
+   }
+  },
+  {
+   "id": "amana",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "pietism",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "کۆمەڵەی ئیلهامی ڕاستەقینە (ئەمانا)",
+    "orig": "Community of True Inspiration",
+    "en": "Community of True Inspiration (Amana)",
+    "aka": [
+     "ئیلهامییەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە پاییزی ١٧١٤دا لە ڤێتەراو لە ئەڵمانیا.",
+    "e": [
+     [
+      "w",
+      "emerged as a distinct group in the late autumn of 1714"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دەستپێکەکەی کاریگەریی سێ برای خێزانی پۆت بەسەرەوە بوو؛ لە سەدەی نۆزدەیەمدا کریستیان مێتس بردنییە ئەمریکا.",
+    "e": [
+     [
+      "w",
+      "Many were drawn to the Potts, and the group that gathered around them emerged as a distinct group"
+     ],
+     [
+      "eb",
+      "led by Christian Metz, the “divine instrument” of the Society, emigrated from Germany to the United States"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ساڵی ١٨٥٤ ـ ١٨٥٥ەوە لە ئایۆوا لە ئەمریکا، لە گوندەکانی ئەمانا.",
+    "e": [
+     [
+      "w",
+      "In 1854, many of the Inspirationists moved to the Iowa River Valley to found the Amana Colonies"
+     ],
+     [
+      "eb",
+      "in 1855 the colony began to remove to its present home"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مێتس لە ساڵی ١٨٦٤ مرد و باربارا لاندمان جێی گرتەوە. لە مردنی ئەوەوە (١٨٨٤) سەرکردەیەکی «ئیلهاملێکراو»یان نییە.",
+     "e": [
+      [
+       "eb",
+       "Metz died in 1864 and was succeeded by Barbara Landmann, since whose death in 1884 the community has lacked an inspired leader"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە ئیلهامی خوا تەنیا هی ڕابردوو نییە؛ ئێستاش بۆ کەسانی پارێزگار دێت.",
+     "e": [
+      [
+       "eb",
+       "its belief in the present inspiration of the truly godly and perfectly pious"
+      ]
+     ]
+    },
+    {
+     "t": "دژی جەنگ و سوێندخواردنن.",
+     "e": [
+      [
+       "eb",
+       "The Inspirationists are opposed to war and to taking of oaths"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Community of True Inspiration — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_of_True_Inspiration"
+    },
+    "eb": {
+     "title": "Amana — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Amana"
+    }
+   }
+  },
+  {
+   "id": "ephrata",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "dunkers",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی ئێفراتا",
+    "orig": "Ephrata Cloister",
+    "en": "Ephrata Cloister",
+    "aka": [
+     "دەنکەرەکانی ڕۆژی حەوتەم"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٣٢ی زایینی لە پێنسیلڤانیا.",
+    "e": [
+     [
+      "w",
+      "was a religious community, established in 1732 by Johann Conrad Beissel at Ephrata"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆهان کۆنراد بایسڵ.",
+    "e": [
+     [
+      "w",
+      "Beissel served as the community's composer as well as spiritual leader"
+     ]
+    ]
+   },
+   "end": {
+    "t": "دوایین ئەندامی هاوسەرگیرینەکردوو لە ساڵی ١٨١٣دا مرد و دوایین دانیشتووش، ماری کاچڵ بوخەر، لە ساڵی ٢٠٠٨دا لە تەمەنی ٩٨ ساڵیدا کۆچی دوایی کرد.",
+    "e": [
+     [
+      "w",
+      "with the last celibate member dying in 1813"
+     ],
+     [
+      "w",
+      "the last surviving resident of the Ephrata Cloister, died on July 27, 2008, at the age of 98"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ١٧٢٨ لە برایانی شڤارتسناو جیا بوونەوە، چونکە شەممەیان بە ڕۆژی پشووی ڕاستەقینە دەزانی.",
+    "e": [
+     [
+      "w",
+      "The first schism from the general body occurred in 1728—the Seventh Day Dunkers, whose distinctive principle was that the seventh day was the true Sabbath"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ژیانێکی نیمچە ڕەهبانییان هەبوو: برایان و خوشکان لە ماڵی جیادا دەژیان. بایسڵ شێوازێکی تایبەتی مۆسیقای بۆ سروودەکانیان داهێنا.",
+     "e": [
+      [
+       "w",
+       "devised his own system of composition"
+      ],
+      [
+       "w",
+       "Around this charismatic leader a semi-monastic community"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕۆژی شەممەیان پیرۆز ڕادەگرت و تەنیا لە کاتی شێوی خواوەنددا گۆشتیان دەخوارد.",
+     "e": [
+      [
+       "w",
+       "The only time the followers of Beissel were permitted to eat meat was during the celebration of communion"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ephrata Cloister — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ephrata_Cloister"
+    }
+   }
+  },
+  {
+   "id": "calvinistic-methodists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "methodism",
+   "type": "کڵێسا",
+   "status": "living",
+   "names": {
+    "ku": "مێسۆدیستە کاڵڤینییەکان",
+    "orig": "Calvinistic Methodists",
+    "en": "Calvinistic Methodists",
+    "aka": [
+     "Presbyterian Church of Wales"
+    ]
+   },
+   "begin": {
+    "t": "لە بووژانەوەی ئایینیی سەدەی هەژدەیەمدا لە وێڵز و ئینگلتەرا؛ هاوڵ هاریس لە ساڵی ١٧٣٥دا دەستی بە بانگەواز کرد.",
+    "e": [
+     [
+      "w",
+      "Calvinistic Methodism traces its origins to the Evangelical Revival work of George Whitefield"
+     ],
+     [
+      "eb",
+      "on the 30th of March 1735, was the means of awakening Howell Harris (1714–1773) of Trevecca"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆرج وایتفیڵد، هاوڵ هاریس (١٧١٤ ـ ١٧٧٣) و دانیێل ڕۆولاند (١٧١٣ ـ ١٧٩٠).",
+    "e": [
+     [
+      "w",
+      "George Whitefield, the father of Calvinistic Methodism"
+     ],
+     [
+      "eb",
+      "Howell Harris (1714–1773)"
+     ],
+     [
+      "eb",
+      "Daniel Rowland (1713–1790), curate of Llangeitho"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە وێڵز بوو بە کڵێسایەکی ڕێکخراو کە ئێستا «کڵێسای پریسبیتێریی وێڵز»ـی پێ دەگوترێت.",
+     "e": [
+      [
+       "w",
+       "Calvinistic Methodism was formalized in the Presbyterian Church of Wales"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شێوازیان مێسۆدیستە، بەڵام لە لاهووتدا شوێن کاڵڤین دەکەون نەک وێسلی.",
+     "e": [
+      [
+       "w",
+       "historically associated with Methodism and distinguished by its adherence to the Reformed theology of John Calvin"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "دانپێدانانی باوەڕەکەیان لە ساڵی ١٨٢٣ نووسراوە.",
+     "e": [
+      [
+       "w",
+       "the Confession of Faith of the Calvinistic Methodists of Wales (1823)"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Calvinistic Methodists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Calvinistic_Methodists"
+    },
+    "eb": {
+     "title": "Calvinistic Methodists — Encyclopædia Britannica 1911 (Wikisource)",
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Calvinistic_Methodists"
+    }
+   }
+  },
+  {
+   "id": "templers",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "pietism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "کۆمەڵەی پەرستگا (تێمپلەرەکان)",
+    "orig": "Tempelgesellschaft",
+    "en": "Temple Society (Templers)",
+    "aka": [
+     "German Templer Society"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی نۆزدەیەمدا لە ئەڵمانیا دەرکەوت.",
+    "e": [
+     [
+      "w",
+      "is a Radical Pietist group that emerged in Germany during the mid-nineteenth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کریستۆف هۆفمان (١٨١٥ ـ ١٨٨٥) و گیۆرگ دەیڤد هاردێگ.",
+    "e": [
+     [
+      "w",
+      "The movement was founded by Hoffmann (1815–1885)"
+     ],
+     [
+      "w",
+      "the two founders, Christoph Hoffmann and Georg David Hardegg"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٨٦٨ گەیشتنە حەیفا و چەند کۆڵۆنییەکی ئەڵمانییان لە فەلەستین دامەزراند.",
+     "e": [
+      [
+       "w",
+       "arriving in Haifa, Palestine, in October 1868"
+      ],
+      [
+       "w",
+       "to establish the German Templer colonies in Palestine"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لایان وابوو ڕزگاری لەوەدایە گەلی خوا لە کۆمەڵەیەکی مەسیحیدا کۆ ببێتەوە.",
+     "e": [
+      [
+       "w",
+       "who believed that humanity's salvation lay in the gathering of God's people in a Christian community"
+      ]
+     ]
+    },
+    {
+     "t": "چاوەڕوان بوون مەسیح بەم زووانە لە ئۆرشەلیم دەربکەوێتەوە.",
+     "e": [
+      [
+       "w",
+       "He also thought that the second coming of Jesus was imminent and that, according to biblical prophecy, it would take place in Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "نابێت لەگەڵ سوارچاکانی پەرستگای سەدەکانی ناوەڕاستدا تێکەڵ بکرێن.",
+    "e": [
+     [
+      "w",
+      "For the medieval chivalric order, see Knights Templar"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Templers (Radical Pietist sect) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Templers_(Radical_Pietist_sect)"
+    }
+   }
+  },
+  {
+   "id": "shtundists",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "شتوندییەکان",
+    "orig": "Штундисты",
+    "en": "Shtundists",
+    "aka": [
+     "Stundists"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی نۆزدەیەمدا لەناو جووتیارانی ئۆکرانیادا، کە ئەوسا بەشێک بوو لە ئیمپراتۆریەتی ڕووسیا.",
+    "e": [
+     [
+      "w",
+      "emerged among peasants in Ukraine when the country was part of the Russian Empire in the second half of the 19th century"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کاریگەریی باپتیست، پیەتیست و مێنۆنایتە ئەڵمانییەکانی باشووری ڕووسیایان لەسەر بوو.",
+    "e": [
+     [
+      "w",
+      "were heavily influenced by German Baptists, Pietists and Mennonites that settled in the southern parts of the Russian Empire"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە وشەی ئەڵمانیی «شتوندە»ەوە هاتووە، بە واتای «کاتژمێر»، چونکە ڕۆژی کاتژمێرێکیان بۆ خوێندنەوەی کتێبی پیرۆز دادەنا.",
+     "e": [
+      [
+       "w",
+       "is derived from the German word Stunde (\"hour\"), in reference to the practice of setting aside an hour for daily Bible study"
+      ]
+     ]
+    },
+    {
+     "t": "لە نەوەدەکانی سەدەی نۆزدەیەمدا بە فەرمانی دەسەڵات هەزارانیان بۆ سیبیریا و قەوقاز دوور خرانەوە.",
+     "e": [
+      [
+       "w",
+       "many were persecuted, arrested, beaten and thousands were exiled to Siberia and the Caucasus"
+      ],
+      [
+       "w",
+       "In the 1890s, Pobedonostzev"
+      ]
+     ]
+    },
+    {
+     "t": "پێشەنگی کڵێسا ئینجیلییەکانی ئێستای ئۆکرانیا و وڵاتانی دەوروبەرین.",
+     "e": [
+      [
+       "w",
+       "are the predecessors of several Evangelical Protestant groups in Ukraine and across the former Soviet Union"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا کتێبی پیرۆزیان بە بنەما دەزانی، بەشداریی شەڕیان نەدەکرد و سوودی پارەیان بە گوناه دادەنا.",
+     "e": [
+      [
+       "w",
+       "They acknowledge only the Bible"
+      ],
+      [
+       "w",
+       "They refuse to take part in war and regard usury as sin"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Shtundists — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shtundists"
+    }
+   }
+  },
+  {
+   "id": "universal-friends",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "quakers",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "کۆمەڵەی هاوڕێی گشتی",
+    "orig": "Society of Universal Friends",
+    "en": "Society of Universal Friends",
+    "aka": [
+     "Public Universal Friend"
+    ]
+   },
+   "begin": {
+    "t": "دوای نەخۆشییەکی سەختی جێمایما ویلکینسن لە ساڵی ١٧٧٦ لە ئەمریکا دەستی پێ کرد.",
+    "e": [
+     [
+      "w",
+      "After suffering a severe illness in 1776, the Friend claimed to have died and been reanimated as a genderless evangelist"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جێمایما ویلکینسن (١٧٥٢ ـ ١٨١٩)، لە خێزانێکی کوەیکەر بوو. دەیگوت مردووە و وەک «هاوڕێی گشتیی هەموو خەڵک» گەڕاوەتەوە.",
+    "e": [
+     [
+      "w",
+      "born Jemima Wilkinson; November 29, 1752 – July 1, 1819"
+     ],
+     [
+      "w",
+      "to Quaker parents"
+     ],
+     [
+      "m",
+      "professing to be followers of Jemima Wilkinson (q.v.), a Quakeress"
+     ]
+    ]
+   },
+   "end": {
+    "t": "تا شەستەکانی سەدەی نۆزدەیەم نەما.",
+    "e": [
+     [
+      "w",
+      "The Society of Universal Friends ceased to exist by the 1860s"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە نەوەدەکانی سەدەی هەژدەیەمدا شارۆچکەیەکیان بە ناوی «جێرووسالەم» (ئۆرشەلیم بە ئینگلیزی) لە ڕۆژاوای نیویۆرک دامەزراند.",
+     "e": [
+      [
+       "w",
+       "In the 1790s, members of the Society acquired land in Western New York where they formed the town of Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان زۆر لە کوەیکەرەکان نزیک بوو: ئازادیی ویست، دژایەتیی کۆیلایەتی و پشتگیریی خۆپاراستن لە پەیوەندیی سێکسی.",
+     "e": [
+      [
+       "w",
+       "The Friend's theology was broadly similar to that of most Quakers"
+      ],
+      [
+       "w",
+       "The Friend stressed free will, opposed slavery, and supported sexual abstinence"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Public Universal Friend — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Public_Universal_Friend"
+    },
+    "m": {
+     "title": "Universal Friends — McClintock and Strong Biblical Cyclopedia",
+     "url": "https://www.biblicalcyclopedia.com/U/universal-friends.html"
+    }
+   }
+  },
+  {
+   "id": "dispensationalism",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "plymouth-brethren",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "باوەڕ بە سەردەمە خواییەکان (دیسپێنسەیشنالیزم)",
+    "orig": "Dispensationalism",
+    "en": "Dispensationalism"
+   },
+   "begin": {
+    "t": "جۆن نێلسن داربی و برایانی پلیمەس لە ناوەڕاستی سەدەی نۆزدەیەمدا ڕێکیان خست.",
+    "e": [
+     [
+      "w",
+      "was primarily systematized and promoted by John Nelson Darby (1800–1882) and the Plymouth Brethren in the mid-19th century"
+     ],
+     [
+      "ec",
+      "dispensationalism as a system of theology has its origins in the nineteenth century with John Nelson"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "جۆن نێلسن داربی (١٨٠٠ ـ ١٨٨٢).",
+    "e": [
+     [
+      "w",
+      "John Nelson Darby (1800–1882)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕێگەیەکە بۆ لێکدانەوەی کتێبی پیرۆز، نەک کڵێسایەکی جیا؛ لەناو ئینجیلییەکانی ئەمریکادا باوە.",
+     "e": [
+      [
+       "w",
+       "is a Christian theological framework for interpreting the Christian Bible"
+      ],
+      [
+       "w",
+       "Dispensationalism has become popular within U.S. evangelicalism"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە مێژوو دابەش بووە بەسەر چەند سەردەمێکدا و خوا لە هەر یەکێکیاندا بە شێوەیەکی جیا مامەڵەی لەگەڵ گەلەکەی کردووە.",
+     "e": [
+      [
+       "w",
+       "history is divided into multiple ages called dispensations in which God interacts with his chosen people in different ways"
+      ],
+      [
+       "ec",
+       "history is divided into time frames or dispensations"
+      ]
+     ]
+    },
+    {
+     "t": "ئیسرائیل و کڵێسا بە دوو شتی جیا دەزانن.",
+     "e": [
+      [
+       "w",
+       "They believe that there is a distinction between Israel and the Church"
+      ],
+      [
+       "ec",
+       "dispensationalism draws a sharp distinction between Israel and the Church"
+      ]
+     ]
+    },
+    {
+     "t": "لایان وایە پێش هاتنەوەی مەسیح، باوەڕداران بەرز دەکرێنەوە بۆ ئاسمان.",
+     "e": [
+      [
+       "w",
+       "a rapture of Christians before the expected Second Coming of Jesus"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«کتێبی پیرۆزی سکۆفیڵد» لە سەرەتای سەدەی بیستەمدا ئەم بیرەی لە ئەمریکا چەسپاند.",
+     "e": [
+      [
+       "w",
+       "With the dawn of the 20th century, C. I. Scofield introduced the Scofield Reference Bible, which crystallized dispensationalism in the United States"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Dispensationalism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dispensationalism"
+    },
+    "ec": {
+     "title": "Dispensational Theology — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dispensational-theology"
+    }
+   }
+  },
+  {
+   "id": "christian-zionism",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": "evangelicals",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "زایۆنیزمی مەسیحی",
+    "orig": "Christian Zionism",
+    "en": "Christian Zionism",
+    "aka": [
+     "Christian restorationism"
+    ]
+   },
+   "begin": {
+    "t": "ڕەگی لەناو پیوریتانە ئینگلیزەکان و ڕیفۆرمییەکانی کۆتاییی سەدەی شازدەیەم و سەدەی حەڤدەیەمدایە.",
+    "e": [
+     [
+      "w",
+      "They appeared among English Puritans and other Reformed Christians from the late 16th and 17th centuries"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕەوتێکی ئایینی و سیاسییە، نەک کڵێسایەک. پشتگیریی گەڕانەوەی جوولەکە و لە شێوە نوێیەکەیدا پشتگیریی دەوڵەتی ئیسرائیل دەکات.",
+     "e": [
+      [
+       "w",
+       "is a religious and political movement that supports a Jewish return to, or continued national presence in, the Land of Israel"
+      ],
+      [
+       "w",
+       "in its modern forms, support for the State of Israel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆریان گەڕانەوەی جوولەکە و دامەزراندنی ئیسرائیل بە هاتنەدیی پێشبینییەکانی کتێبی پیرۆز دەزانن.",
+     "e": [
+      [
+       "w",
+       "understand the return of Jews to the land and the establishment of Israel as fulfilments of biblical prophecy"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Christian Zionism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Christian_Zionism"
+    }
+   }
+  },
+  {
+   "id": "british-israelism",
+   "religion": "christianity",
+   "group": "christianity-free",
+   "parent": null,
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "ئیسرائیلیزمی بەریتانی",
+    "orig": "British Israelism",
+    "en": "British Israelism",
+    "aka": [
+     "Anglo-Israelism"
+    ]
+   },
+   "begin": {
+    "t": "یەکەم نووسراو لەم بارەیەوە هی جۆن سادلەرە (١٦٤٩)؛ لە کۆتاییی سەدەی هەژدەیەمدا لەگەڵ ڕیچارد براذەرز بەهێز بوو.",
+    "e": [
+     [
+      "ec",
+      "John Sadler, author of Rights of the Kingdom (1649)"
+     ],
+     [
+      "ec",
+      "the movement began to gather force only at the end of the 18th century, when Richard *Brothers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبەکەی جۆن ویلسن لە ساڵی ١٨٤٠ بڵاوی کردەوە؛ لە حەفتاکانی سەدەی نۆزدەیەمەوە چەندین ڕێکخراوی بۆ دامەزرا.",
+     "e": [
+      [
+       "w",
+       "such as John Wilson's 1840 Our Israelitish Origin"
+      ],
+      [
+       "w",
+       "From the 1870s onward, numerous independent British Israelite organizations were set up"
+      ]
+     ]
+    },
+    {
+     "t": "سەرچاوە زانستییەکان ئەم باوەڕە بە زانستنما دادەنێن و دەڵێن توێژینەوەی شوێنەواری، بۆماوەیی و زمانەوانی ڕەتی دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "regarded as pseudoscientific and refutable by archaeological, ethnological, genetic, and linguistic research by mainstream sources"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە گەلی بەریتانیا نەوەی ڕاستەوخۆی دە هۆزە ونبووەکەی ئیسرائیلی کۆنن.",
+     "e": [
+      [
+       "w",
+       "of the Ten Lost Tribes of ancient Israel"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "British Israelism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/British_Israelism"
+    },
+    "ec": {
+     "title": "British Israelites — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/british-israelites"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,3047 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "sunni",
+   "religion": "islam",
+   "group": "islam-sunni",
+   "parent": null,
+   "type": "لقی سەرەکی",
+   "status": "living",
+   "names": {
+    "ku": "سوننە (ئەهلی سوننە و جەماعەت)",
+    "orig": "أهل السنة والجماعة",
+    "en": "Sunni Islam",
+    "aka": [
+     "ئەهلی سوننە",
+     "السنة",
+     "Ahl al-Sunna wa-l-Jama‘a"
+    ]
+   },
+   "begin": {
+    "t": "ناسنامەی سوننە و شیعە سەرەتا لەسەر کێشەی جێنشینی دروست بوو، کەمێک دوای کۆچی دوایی پێغەمبەر محەمەد ﷺ لە ساڵی ٦٣٢ی زایینی.",
+    "e": [
+     [
+      "p",
+      "Sunni and Shia identities first formed around a dispute over leadership succession"
+     ],
+     [
+      "p",
+      "soon after the death of the Prophet Muhammad in 632 A.D."
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆرترین موسڵمانانی جیهان سوننەن. پەیڕەوانی هەر چوار مەزهەبە فیقهییەکە لە ناوچەی جیاوازدا زۆرینەن: حەنەفی لە باشوور و ناوەڕاستی ئاسیا، مالیکی لە باکوور و ڕۆژاوای ئەفریقا، شافیعی لە ڕۆژهەڵاتی ئەفریقا و باشووری ڕۆژهەڵاتی ئاسیا، حەنبەلی لە باکوور و ناوەڕاستی عەرەبستان.",
+    "e": [
+     [
+      "p",
+      "An overwhelming majority of Muslims are Sunnis"
+     ],
+     [
+      "m",
+      "the Maliki school is predominant in North and West Africa; the Hanafi school in South and Central Asia"
+     ],
+     [
+      "m",
+      "the Shafi'i school in East Africa and Southeast Asia; and the Hanbali school in North and Central Arabia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بەپێی ناوەندی پیو (٢٠٠٩)، ٨٧٪ تا ٩٠٪ی موسڵمانان سوننەن و ١٠٪ تا ١٣٪یان شیعەن. هەمان ناوەند ژمارەی هەموو موسڵمانانی لە ساڵی ٢٠٢٠دا بە ٢ ملیار خەمڵاندووە.",
+    "e": [
+     [
+      "p",
+      "10-13% are Shia Muslims and 87-90% are Sunni Muslims"
+     ],
+     [
+      "p",
+      "23% of an estimated 2009 world population of 6.8 billion"
+     ],
+     [
+      "p25",
+      "between 2010 and 2020, from 1.7 billion to 2.0 billion"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لای سوننە پێغەمبەر ﷺ کەسی بۆ جێنشینی خۆی دیاری نەکردووە و ئەبو بەکر بە مافی خۆی بوو بە یەکەم خەلیفە. لای شیعە، پێغەمبەر ﷺ عەلی کوڕی ئەبو تالیبی دیاری کردبوو.",
+    "e": [
+     [
+      "w",
+      "It holds that Muhammad did not appoint any successor and that his closest companion Abu Bakr"
+     ],
+     [
+      "w",
+      "which holds that Muhammad appointed Ali ibn Abi Talib"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وشەی «سوننی» واتە کەسێک کە پابەندی سوننەتە؛ سوننەتیش ڕێباز و کردەوەکانی پێغەمبەر محەمەدە ﷺ.",
+     "e": [
+      [
+       "w",
+       "The term Sunni means those who observe the sunnah, the practices of Muhammad"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەرەتای ئیسلامدا ئەم ناوە زاراوەیەکی ناسراو نەبوو. وردە وردە پەیدا بوو، کاتێک کۆمەڵی جیاواز بە ناوی جیاوازەوە دەرکەوتن.",
+     "e": [
+      [
+       "a",
+       "وإنما بدأت التسمية تظهر تدريجيا بسبب ظهور الفرق المنشقة عن جماعة المسلمين"
+      ]
+     ]
+    },
+    {
+     "t": "یەکێک لە کۆنترین بەڵگەکانی ناوەکە قسەی ئیبن سیرینە (کۆچی دوایی ٧٢٨ی زایینی). دەڵێت دوای فیتنە (شەڕی ناوخۆی موسڵمانان)، ئەگەر گێڕەرەوەکان لە «ئەهلی سوننە» بوونایە، فەرموودەکەیان وەردەگیرا.",
+     "e": [
+      [
+       "w",
+       "One of the earliest supporting documents for ahl as-sunna derives from the Basric scholar Muhammad Ibn Siri (died 728)"
+      ],
+      [
+       "w",
+       "If they were Sunnah people, you accept their hadith"
+      ]
+     ]
+    },
+    {
+     "t": "پێ دەچێت حەنبەلییەکان یەکەم کەس بووبن کە دەستەواژەی «ئەهلی سوننە و جەماعەت»یان بۆ ناساندنی خۆیان بەکار هێنابێت.",
+     "e": [
+      [
+       "w",
+       "the Hanbalis were the first to use the phrase ahl as-sunna wa l-jamāʿah as a self-designation"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چوار خەلیفەکەی یەکەم (ئەبو بەکر، عومەر، عوسمان و عەلی) بە «خەلیفە ڕاشیدەکان» دادەنێن و ڕێزی هاوەڵانی پێغەمبەر ﷺ دەگرن.",
+     "e": [
+      [
+       "w",
+       "as rashidun (rightly-guided) and revere the sahaba"
+      ]
+     ]
+    },
+    {
+     "t": "بنەمای فیقهیان قورئان و فەرموودە و ئیجماعە، واتە یەکدەنگیی زانایان.",
+     "e": [
+      [
+       "w",
+       "The Quran, together with hadith (especially the Six Books) and ijma (scholarly consensus), form the basis of all traditional jurisprudence"
+      ]
+     ]
+    },
+    {
+     "t": "لە فیقهدا چوار مەزهەبی ناسراویان هەیە: حەنەفی، مالیکی، شافیعی و حەنبەلی. هەر چواریان دان بە یەکتردا دەنێن.",
+     "e": [
+      [
+       "m",
+       "The major Sunni madhhab are Hanafi, Maliki, Shafi'i, and Hanbali"
+      ],
+      [
+       "m",
+       "These four schools recognize each other's validity"
+      ]
+     ]
+    },
+    {
+     "t": "لە بیروباوەڕدا شەش پایەی ئیمان دەسەلمێنن و سێ قوتابخانەیان هەیە: ئەشعەری، ماتوریدی و ئەسەری.",
+     "e": [
+      [
+       "w",
+       "comprises the Ash'ari and Maturidi schools of kalam (theology) as well as the textualist Athari school"
+      ],
+      [
+       "w",
+       "the Sunni tradition upholds the six pillars of iman"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "p": {
+     "title": "Mapping the Global Muslim Population (2009) — Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population/"
+    },
+    "p25": {
+     "title": "Global Muslim population change, 2010–2020 (2025) — Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/"
+    },
+    "w": {
+     "title": "Sunni Islam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sunni_Islam"
+    },
+    "a": {
+     "title": "أهل السنة والجماعة — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أهل_السنة_والجماعة"
+    },
+    "m": {
+     "title": "Madhhab — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Madhhab"
+    }
+   }
+  },
+  {
+   "id": "ahl-al-ray",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "ڕەوتی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەهلی ڕەئی",
+    "orig": "أهل الرأي",
+    "en": "Ahl al-Ra’y",
+    "aka": [
+     "ئەسحابی ڕەئی",
+     "أصحاب الرأي",
+     "Rationalists"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمی کۆچیدا یەکێک بوون لە دوو کۆمەڵە سەرەکییەکە کە لەسەر سەرچاوەکانی ئایین گفتوگۆیان دەکرد؛ کۆمەڵەکەی تر ئەهلی حەدیس بوون.",
+    "e": [
+     [
+      "w",
+      "They were one of two main groups debating the source of Islamic creed in the second century of Islam"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دامەزرێنەرێکی تاکیان نەبوو. ئیبن خەلدوون ئەبو حەنیفە بە پێشەوایان دادەنێت کە قوتابخانەکە لە دەوری ئەو و شاگردەکانی کۆ بووەوە.",
+    "e": [
+     [
+      "i",
+      "Their chief, around whom and whose followers their school centered, was the imam Abu Hanifah"
+     ]
+    ]
+   },
+   "end": {
+    "t": "وەک ڕەوتێکی جیاواز نەمان، چونکە حەنەفییەکان وردە وردە پێشینەیی قورئان و فەرموودەیان قبووڵ کرد و ڕەئییان تەنیا بۆ تێگەیشتن لەو دەقانە هێشتەوە.",
+    "e": [
+     [
+      "w",
+      "Hanafi jurists gradually came to accept the primacy of the Quran and hadith advocated by the Ahl al-Hadith"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆرتر لە عێراق بوون. ئیبن خەلدوون دەڵێت فەرموودە لای عێراقییەکان کەم بوو، بۆیە زۆر پشتیان بە قیاس دەبەست.",
+    "e": [
+     [
+      "i",
+      "few traditions circulated among the 'Iraqis. Therefore, they made much use of analogy"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«ڕەئی» واتە بۆچوون. لای خۆیان مەبەست بیرکردنەوەی دروست و لێکۆڵراو بوو، وەک قیاس (بەراوردکردنی کێشەیەکی نوێ بە حوکمێکی ناسراو).",
+     "e": [
+      [
+       "w",
+       "used the term ra'y to refer to \"sound\" or \"considered\" reasoning, such as qiyas"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان سەر بە قوتابخانەی حەنەفی بوون. لە سەدەی هەشتەم و نۆیەمی زایینیدا ئەم مەزهەبە بە ئەهلی ڕەئییەوە پەیوەست بوو.",
+     "e": [
+      [
+       "h",
+       "In the eighth and ninth centuries, the law school (madhhab) was associated with the rationalists (ahl al-raʾy)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "هەموو فەرموودەکانیان ڕەت نەدەکردەوە، بەڵام گرنگیی زیاتریان دەدا بە ڕەئی.",
+     "e": [
+      [
+       "w",
+       "Ahl al-Ra'y did not necessarily reject all hadith"
+      ]
+     ]
+    },
+    {
+     "t": "لایان وابوو هەندێک جار دەبێت فەرموودە بخرێتە ژێر بنەما گشتییەکان، وەک کردەوەی بەردەوامی کۆمەڵگە و دادپەروەری.",
+     "e": [
+      [
+       "w",
+       "a hadith should \"sometimes be subject to other overriding principles\" such as the \"continuous practice\" of the community"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ahl al-Ra’y — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahl_al-Ra%27y"
+    },
+    "i": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §12 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_12.htm"
+    },
+    "h": {
+     "title": "Hanafi School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/hanafi-school-law"
+    }
+   }
+  },
+  {
+   "id": "ahl-al-hadith",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "ڕەوتی فیقهی و بیروباوەڕ",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەهلی حەدیس (ڕەوتە کۆنەکە)",
+    "orig": "أهل الحديث",
+    "en": "Ahl al-Hadith (early movement)",
+    "aka": [
+     "ئەسحابی فەرموودە",
+     "ئەهلی ئەسەر",
+     "أصحاب الحديث",
+     "Traditionalists"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی هەشتەمی زایینیدا لەناو زانایانی فەرموودەدا پەیدا بوو. لە سەرەتای سەدەی نۆیەمدا بوو بە بزووتنەوەیەکی جیاواز.",
+    "e": [
+     [
+      "w",
+      "The Ahl al-Hadith movement emerged toward the end of the 8th century CE among scholars of hadith"
+     ],
+     [
+      "w",
+      "by the early 9th century had coalesced into a separate movement under the leadership of Ahmad ibn Hanbal"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دیارترین پێشەوایان ئەحمەدی کوڕی حەنبەل بوو.",
+    "e": [
+     [
+      "w",
+      "The most prominent leader of the movement was ʼAḥmad Ibn Ḥanbal"
+     ]
+    ]
+   },
+   "end": {
+    "t": "مەزهەبێکی یەکگرتووی خۆیان دانەمەزراند. دواتر ناوەکە بۆ ئەو زانا حەنبەلی و زاهیرییانە بەکار هات کە عیلمی کەلامیان ڕەت دەکردەوە.",
+    "e": [
+     [
+      "w",
+      "The scholars of the Ahl al-Hadith did not standardise themselves into an official mad'hab"
+     ],
+     [
+      "w",
+      "the term ahl al-hadith came to refer to those scholars of the Hanbali and Zahiri schools"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیبن خەلدوون حیجاز بە مەڵبەندی ئەم ڕێگەیە دادەنێت و مالیکی کوڕی ئەنەس و دوای ئەویش شافیعی بە پێشەوایان ناو دەبات.",
+    "e": [
+     [
+      "i",
+      "The leader of the Hijazis was Malik b. Anas and, after him, ash-Shafi'i"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕەخنەیان لە ڕەئی و قیاسی فەقیهەکانی عێراق و لە پشتبەستنی مالیکییەکان بە کردەوەی خەڵکی مەدینە دەگرت.",
+    "e": [
+     [
+      "w",
+      "the use of personal scholarly opinion (ra'y) common among the Hanafi jurists of Iraq"
+     ],
+     [
+      "w",
+      "the reliance on living local traditions by Malikite jurists of Medina"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێش دامەزرانی مەزهەبەکان لە سەدەی چوارەمی کۆچیدا، بەهێزترین کۆمەڵی ناو سوننە بوون.",
+     "e": [
+      [
+       "w",
+       "the most authoritative and dominant bloc of Sunni orthodoxy prior to the emergence of mad'habs"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "قورئان و فەرموودەی سەحیحیان بە تاکە سەرچاوەی شەرع و بیروباوەڕ دادەنا.",
+     "e": [
+      [
+       "w",
+       "considered the Quran and authentic hadith to be the only authority in matters of law and creed"
+      ]
+     ]
+    },
+    {
+     "t": "دژی تەقلید بوون (شوێنکەوتنی ڕای زانا بەبێ داواکردنی بەڵگە).",
+     "e": [
+      [
+       "w",
+       "The traditionalists condemned the practice of taqlid"
+      ]
+     ]
+    },
+    {
+     "t": "لە بیروباوەڕدا دژی موعتەزیلە و شێوازە ئەقڵییەکەیان وەستان.",
+     "e": [
+      [
+       "w",
+       "In matters of faith, Ahl al-Hadith were pitted against the Mu'tazilites and other theological currents"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "جیاوازە لە بزووتنەوەی «ئەهلی حەدیس»ی هیندستان کە لە ناوەڕاستی سەدەی نۆزدەیەمدا پەیدا بوو و خۆی بە درێژەی ئەوان دەزانێت.",
+    "e": [
+     [
+      "i2",
+      "a movement which emerged in the Indian subcontinent in the mid-19th century"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Ahl al-Hadith — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahl_al-Hadith"
+    },
+    "i": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §12 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_12.htm"
+    },
+    "i2": {
+     "title": "Islamic schools and branches — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Islamic_schools_and_branches"
+    }
+   }
+  },
+  {
+   "id": "hanafi",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "حەنەفی",
+    "orig": "الحنفية",
+    "en": "Hanafi school",
+    "aka": [
+     "مەزهەبی حەنەفی",
+     "المذهب الحنفي",
+     "Hanafism"
+    ]
+   },
+   "begin": {
+    "t": "لە نەریتی فیقهیی شاری کووفە لە عێراق سەری هەڵدا. ئەبو حەنیفە لەوێ دەژیا و لە ساڵی ١٥٠ی کۆچی (٧٦٧ی زایینی) کۆچی دوایی کرد.",
+    "e": [
+     [
+      "w",
+      "The Hanafi school emerged from the legal tradition of Kufa in Iraq, in which its eponym Abu Hanifa (d. 150/767)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوی ئەبو حەنیفە نوعمانی کوڕی سابیتی لێ نراوە. بەڵام بنەما ڕێکخراوەکانی مەزهەبەکە دوو شاگردەکەی دایان نا: ئەبو یوسف (کۆچی دوایی ٧٩٨) و محەمەدی کوڕی حەسەنی شەیبانی (کۆچی دوایی ٨٠٥).",
+    "e": [
+     [
+      "e",
+      "Though it bears the name of Abu Hanifa al-Nuʿman ibn Thabit"
+     ],
+     [
+      "e",
+      "owes its doctrine to his two disciples Abu Yusuf (died 798) and Muhammad ibn al-Hasan al-Shaybani (died 805)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە تورکیا، بەڵکان، قەوقاز، ناوەڕاستی ئاسیا، شام و باشووری ئاسیا باوترین مەزهەبە.",
+    "e": [
+     [
+      "w",
+      "being predominant in the Balkans, Central Asia, the Caucasus, Turkey, the Levant, and South Asia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "گەورەترین مەزهەبی ئیسلامە. بەپێی ویکیپیدیا، پەیڕەوانی بە نزیکەی ٨٠٠ ملیۆن کەس دەخەمڵێنرێن، واتە نزیکەی ٤٥٪ی موسڵمانان.",
+    "e": [
+     [
+      "w",
+      "are estimated to number around 800 million worldwide. As such, it accounts for approximately 45% of all Muslims"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەیبانی نووسینە سەرەکییەکانی مەزهەبەکەی بەجێ هێشت. ئەبو حەنیفە خۆی هیچ کتێبێکی فیقهیی نووسراوی لێ نەزانراوە.",
+     "e": [
+      [
+       "w",
+       "There is no record of legal treatises authored by Abu Hanifa"
+      ],
+      [
+       "w",
+       "of whom the latter was most prolific"
+      ]
+     ]
+    },
+    {
+     "t": "عەبباسییەکان پێیان باش بوو دادوەری حەنەفی دابنێن. ئەمە یارمەتیی بڵاوبوونەوەی مەزهەبەکەی دا. هاروون ڕەشید ئەبو یوسفی کرد بە سەرۆکی دادوەران.",
+     "e": [
+      [
+       "w",
+       "The Abbasids' preference for appointing Hanafi judges assisted in spreading the school"
+      ],
+      [
+       "w",
+       "later appointed him as the chief judge"
+      ]
+     ]
+    },
+    {
+     "t": "دەوڵەتی عوسمانی کردی بە مەزهەبی فەرمیی دەوڵەت.",
+     "e": [
+      [
+       "e",
+       "the Ottoman Empire declared Hanafism the official doctrine of the state"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٧٦دا عوسمانییەکان یاسای گرێبەست و دادگاییان بەپێی فیقهی حەنەفی لە «مەجەللە»دا نووسییەوە.",
+     "e": [
+      [
+       "e",
+       "In 1876, the Hanafi law of contracts, obligations, and procedure was codified in the Ottoman law code of Mecelle"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "سەرچاوەکانی قورئان، سوننەت، ئیجماع و قیاسن. ئیستیحسان (وازهێنان لە قیاس بۆ چارەسەرێکی باشتر) و عورف (نەریتی خەڵک)یش بە هەند وەردەگرێت.",
+     "e": [
+      [
+       "w",
+       "the sayings and practices of Muhammad (sunna), scholarly consensus (ijmāʿ), and analogical reasoning (qiyās)"
+      ],
+      [
+       "w",
+       "but also considers juristic discretion (istiḥsān) and local customs (ʿurf)"
+      ]
+     ]
+    },
+    {
+     "t": "لە مەزهەبەکانی تر زیاتر قیاس بەکار دەهێنێت.",
+     "e": [
+      [
+       "w",
+       "It is distinctive in its greater usage of qiyās than other schools"
+      ]
+     ]
+    },
+    {
+     "t": "بایەخێکی تایبەتی بە لایەنی کردەیی یاسا دەدات، وەک نووسینی بەڵگەنامە و کاری دادوەری.",
+     "e": [
+      [
+       "e",
+       "it did maintain peculiar characteristics such as its emphasis on the practical aspects of the law"
+      ]
+     ]
+    },
+    {
+     "t": "قوتابخانەی کەلامیی ماتوریدی لەناو حەنەفییەکانی ئەودیوی ڕووباری جەیحوون سەری هەڵدا.",
+     "e": [
+      [
+       "w",
+       "which gave rise to the Maturidi school of theology"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "شەش کتێبەکەی شەیبانی، وەک «المبسوط» و «الجامع الكبير» و «الجامع الصغير» سەرچاوەی سەرەکین. پێیان دەگوترێت «ظاهر الرواية» و زانایانی دواتر پشتیان پێ بەستوون.",
+     "e": [
+      [
+       "e",
+       "known collectively as zahir al-riwaya, remained authoritative; they are al-Mabsut, al-Jami al-Kabir, al-Jami al-Saghir"
+      ]
+     ]
+    },
+    {
+     "t": "«الهداية»ی مەرغینانی (کۆچی دوایی ١١٩٧) بە جێی متمانەترین پوختەی قۆناغی کلاسیکی دادەنرێت.",
+     "e": [
+      [
+       "w",
+       "The Hidaya of Burhan al-Din al-Marghinani (d. 593/1197), which is considered the most authoritative representation of the early classical school"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Hanafi school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hanafi_school"
+    },
+    "e": {
+     "title": "Hanafi School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/hanafi-school-law"
+    }
+   }
+  },
+  {
+   "id": "maliki",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "مالیکی",
+    "orig": "المالكية",
+    "en": "Maliki school",
+    "aka": [
+     "مەزهەبی مالیکی",
+     "المذهب المالكي",
+     "Malikism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەشتەمی زایینیدا لە شاری مەدینە سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "It was founded by Malik ibn Anas (c. 711–795 CE) in the 8th century"
+     ],
+     [
+      "e",
+      "the traditionalist and lawyer Malik ibn Anas (died 795) of Medina"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەی لە مالیکی کوڕی ئەنەسەوە هاتووە (کۆچی دوایی ٧٩٥). ئەو خۆی سیستەمێکی تەواوی فیقهیی دانەنا؛ شوێنکەوتووەکانی لە سەدەی نۆیەم و دەیەمدا دایان ڕشت.",
+    "e": [
+     [
+      "e",
+      "It was left for his successors, chiefly in the ninth and tenth centuries, to articulate a legal system"
+     ],
+     [
+      "e",
+      "the traditionalist and lawyer Malik ibn Anas (died 795) of Medina"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە باکوور و ڕۆژاوای ئەفریقا و لە بەحرەین و کوێت و ئیمارات باوە.",
+    "e": [
+     [
+      "w",
+      "It is predominant in North Africa, West Africa and the Gulf states of Bahrain, Kuwait and United Arab Emirates"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "دووەم گەورەترین مەزهەبی سوننەیە. ویکیپیدیا ژمارەی پەیڕەوانی بە نزیکەی ٥٠٠ ملیۆن دادەنێت، واتە نزیکەی ٢٥٪ی موسڵمانان.",
+    "e": [
+     [
+      "w",
+      "The current Maliki population is said to be around 500 million, comprising about 25% of the total Muslim population"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ئەندەلووس (ئیسپانیای ئیسلامی) جێی مەزهەبی ئەوزاعیی گرتەوە. میر هیشام خەڵکی ناچار کرد پابەندی بن.",
+     "e": [
+      [
+       "t23",
+       "وأخذ الأمير هشام الناس به، فالتزموه وحُملوا عليه بالسيف"
+      ]
+     ]
+    },
+    {
+     "t": "ئەحمەد تەیموور (سەرەتای سەدەی بیستەم) دەنووسێت مەغریب و جەزائیر و تونس و تەرابلوس زۆربەیان مالیکین و لە میسریش لە سەعید (باشووری وڵات) باوە.",
+     "e": [
+      [
+       "t51",
+       "الغالب على المغرب الأقصى الآن المذهب المالكي، وهو الغالب أيضاً على الجزائر وتونس وطرابلس"
+      ],
+      [
+       "t51",
+       "الأوّل في الرّيف، والثاني في الصعيد والسودان"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تایبەتمەندیی سەرەکیی ئەوەیە کە کردەوەی خەڵکی مەدینە بە بەڵگەی شەرعی دادەنێت، چونکە بە نەوەکانی دوای یەکدا لە سەردەمی پێغەمبەرەوە ﷺ پێیان گەیشتووە.",
+     "e": [
+      [
+       "i",
+       "he added another source of law to those known to other scholars, namely, the practice of the Medinese"
+      ]
+     ]
+    },
+    {
+     "t": "دوای قورئان و سوننەت و کردەوەی مەدینە، ڕای هاوەڵان و قیاس و بەرژەوەندیی گشتی (ئیستیسلاح) و نەریتیش بەکار دەهێنێت.",
+     "e": [
+      [
+       "w",
+       "then individual opinion from the Sahabah, Qiyas (analogy), Istislah (benefit of Islam and Muslims), and finally Urf"
+      ]
+     ]
+    },
+    {
+     "t": "ئیمام مالیک لە بەڵگەهێنانەوەدا زۆرتر پشتی بە کردەوەی مەدینە دەبەست تا بە گێڕانەوەی فەرموودە.",
+     "e": [
+      [
+       "e",
+       "Malik made little reference to prophetic traditions and more often resorted to the amal (normative practice) of Medina"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«الموطأ»ی ئیمام مالیک کتێبی بنەڕەتییە. مالیک تێیدا فیقهی باوی مەدینەی تۆمار کردووە.",
+     "e": [
+      [
+       "e",
+       "As expressed in his Muwatta, in which he recorded the customary Medinese doctrine"
+      ]
+     ]
+    },
+    {
+     "t": "«المدونة الكبرى»ی سەحنوون (کۆچی دوایی ٨٥٤) و «المختصر»ی خەلیل (کۆچی دوایی ١٣٦٥) و «الموافقات»ی شاتیبی (کۆچی دوایی ١٣٨٨) لە کتێبە گرنگەکانین.",
+     "e": [
+      [
+       "e",
+       "al-Mudawwana al-Kubra by Sahnun (died 854)"
+      ],
+      [
+       "e",
+       "al-Mukhtasar by Sidi Khalil (died 1365)"
+      ],
+      [
+       "e",
+       "Abu Ishaq al-Shatibi (died 1388), who elaborated in his Muwafaqat"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Maliki school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maliki_school"
+    },
+    "e": {
+     "title": "Maliki School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/maliki-school-law"
+    },
+    "i": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §12 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_12.htm"
+    },
+    "t51": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 51",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/51"
+    },
+    "t23": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 23",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/23"
+    }
+   }
+  },
+  {
+   "id": "shafii",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "شافیعی",
+    "orig": "الشافعية",
+    "en": "Shafi‘i school",
+    "aka": [
+     "مەزهەبی شافیعی",
+     "المذهب الشافعي",
+     "Shafi‘ism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی نۆیەمی زایینیدا لە بەغدا و قاهیرە سەری هەڵدا. شاگردەکانی شافیعی بیرەکانیان لەو دوو شارەوە بڵاو کردەوە.",
+    "e": [
+     [
+      "w",
+      "the Muslim scholar, jurist, and traditionist al-Shafi'i (c. 767–820 CE) of the early 9th century"
+     ],
+     [
+      "w",
+      "The Shafiʽi thoughts were initially spread by Al-Shafiʽi students in Cairo and Baghdad"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی ئیدریسی شافیعی (کۆچی دوایی ٨٢٠) دایمەزراند. شاگردی مالیکی کوڕی ئەنەس و محەمەدی کوڕی حەسەنی شەیبانیی حەنەفی بوو.",
+    "e": [
+     [
+      "e",
+      "was founded by Muhammad ibn Idris al-Shafiʿi (died 820), a disciple of Malik ibn Anas"
+     ],
+     [
+      "e",
+      "(died 795) and Muhammad ibn Hasan al-Shaybani (died 805)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە شاخی ئەفریقا، باکووری قەوقاز، باشووری ڕۆژهەڵاتی ئاسیا (وەک ئیندۆنیسیا و مالیزیا)، خوارووی میسر و لای زۆربەی کوردە موسڵمانەکان باوە.",
+    "e": [
+     [
+      "w",
+      "is predominant in the Horn of Africa, North Caucasus, Southeast Asia, Lower Egypt, Qatar, Kerala"
+     ],
+     [
+      "w",
+      "among the majority of the Kurdish Muslim population throughout Iraq, Syria and Turkey"
+     ],
+     [
+      "w",
+      "in Indonesia, Malaysia and Singapore"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "سێیەم گەورەترین مەزهەبی سوننەیە. ویکیپیدیا ژمارەی پەیڕەوانی بە زیاتر لە ٣٥٠ ملیۆن دادەنێت، واتە نزیکەی ١٧ و نیو لە سەدی موسڵمانان.",
+    "e": [
+     [
+      "w",
+      "is followed by more than 350 million people, comprising around 17.5% of the Muslim population worldwide"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مەزهەبی باوی کوردستانە. ئەحمەد تەیموور لە سەرەتای سەدەی بیستەمدا دەنووسێت لە وڵاتی کورددا شافیعی باوە.",
+     "e": [
+      [
+       "t52",
+       "وعلى بلاد الأكراد الشافعي"
+      ],
+      [
+       "a",
+       "والعراق واليمن والأكراد وبلاد الشام"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن خەلدوون دەڵێت شافیعی ڕێگەی حیجازییەکان و ڕێگەی عێراقییەکانی پێکەوە بەست، ئینجا مەزهەبی خۆی دامەزراند.",
+     "e": [
+      [
+       "i",
+       "He combined the approach of the Hijazis with those of the 'Iraqis. He founded his own school"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەردەمی سەلاحەدینی ئەیووبیدا دیسان بوو بە مەزهەبی یەکەمی میسر و مەزهەبی فەرمیی دەوڵەتی ئەیووبی.",
+     "e": [
+      [
+       "w",
+       "Under Salah al-Din, the Shafiʽi school again became the paramount thought in Egypt"
+      ],
+      [
+       "w",
+       "It was the \"official school\" of the Ayyubid dynasty"
+      ]
+     ]
+    },
+    {
+     "t": "بازرگانان لە ڕێگەی ئۆقیانووسی هیندییەوە گەیاندیانە هیندستان و باشووری ڕۆژهەڵاتی ئاسیا.",
+     "e": [
+      [
+       "w",
+       "Traders and merchants helped to spread Shafiʽi Islam across the Indian Ocean, as far India and the Southeast Asia"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شافیعی فەرموودەی پێغەمبەری ﷺ کرد بە سەرچاوەیەکی یەکلاکەرەوەی یاسا، نەک نەریتی ناوچە جیاوازەکان.",
+     "e": [
+      [
+       "w",
+       "was the first jurist to insist that Ḥadīth were the decisive source of law"
+      ],
+      [
+       "w",
+       "The school rejected dependence on local community practice as the source of legal precedent"
+      ]
+     ]
+    },
+    {
+     "t": "کاتێک دەقی قورئان و فەرموودە ڕوون نەبێت، پەنا دەباتە بەر قیاس.",
+     "e": [
+      [
+       "w",
+       "the school seeks guidance of qiyas (analogical reasoning)"
+      ]
+     ]
+    },
+    {
+     "t": "ئیستیحسان (بەباشزانینی کەسیی فەقیه) ڕەت دەکاتەوە.",
+     "e": [
+      [
+       "w",
+       "The Shafiʽi school rebuffed the Ahl al-Ra'y (personal opinion) and the Istiḥsān (juristic discretion)"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«الرسالة»ی شافیعی یەکەم کتێبی بنەماکانی فیقهە (ئوسوولی فیقه). ئیبن خەلدوونیش بە یەکەم نووسەری ئەم بوارەی دادەنێت.",
+     "e": [
+      [
+       "i13",
+       "The first scholar to write on the subject was ash-Shafi'i. He dictated his famous Risalah on the subject"
+      ]
+     ]
+    },
+    {
+     "t": "«الأم» کۆمەڵێک نامەی فیقهیی شافیعی خۆیەتی.",
+     "e": [
+      [
+       "e",
+       "al-Umm, a collection of treatises mainly concerned with positive law"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبەکانی جووەینی، شیرازی، غەزالی، ڕافیعی و نەوەوی لە سەدەکانی دواتردا بوون بە سەرچاوەی ستاندارد.",
+     "e": [
+      [
+       "e",
+       "The positive law (furu) treatises of Juwayni, Shirazi, Ghazali, Rafiʿi, and Nawawi became standard for the later period"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Shafi‘i school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shafi%27i_school"
+    },
+    "e": {
+     "title": "Shafi‘i School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/shafii-school-law"
+    },
+    "i": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §12 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_12.htm"
+    },
+    "i13": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §13 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_13.htm"
+    },
+    "t52": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 52",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/52"
+    },
+    "a": {
+     "title": "مذهب (فقه) — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/مذهب_فقهي"
+    }
+   }
+  },
+  {
+   "id": "hanbali",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "حەنبەلی",
+    "orig": "الحنابلة",
+    "en": "Hanbali school",
+    "aka": [
+     "مەزهەبی حەنبەلی",
+     "المذهب الحنبلي",
+     "Hanbalism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا لە بەغدا سەری هەڵدا و دواتر بۆ شوێنی تر بڵاو بووەوە.",
+    "e": [
+     [
+      "t43",
+      "وكان منشأ هذا المذهب ببغداد، ثم شاع في غيرها"
+     ],
+     [
+      "e",
+      "Ahmad ibn Hanbal (died 854), a major theologian of the ninth century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ناوەکەی لە ئەحمەدی کوڕی حەنبەلەوە هاتووە. ساڵی ١٦٤ی کۆچی لە بەغدا لەدایک بووە و ساڵی ٢٤١ی کۆچی هەر لەوێ کۆچی دوایی کردووە.",
+    "e": [
+     [
+      "t43",
+      "المولود ببغداد سنة ١٦٤هـ، والمتوفى بها سنة ٢٤١هـ"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئێستا تەنیا لە عەرەبستانی سعوودی و قەتەر زۆرینەن.",
+    "e": [
+     [
+      "w",
+      "Hanbalis are the majority only in Saudi Arabia and Qatar"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بچووکترین مەزهەبە لە چوار مەزهەبەکە. ویکیپیدیا لە شوێنێکدا دەڵێت بە زەحمەت ١٪ی سوننەکانن و لە شوێنێکی تردا دەڵێت بە زەحمەت ٢٪ی هەموو موسڵمانانن.",
+    "e": [
+     [
+      "w",
+      "comprising barely 1% of the Sunni Muslim population worldwide"
+     ],
+     [
+      "w",
+      "Hanbalis form barely 2% of the global Muslim population"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیبن حەنبەل لە «میحنە»دا ناوی دەرکرد: خەلیفە مەئموون زانایانی ناچار دەکرد بڵێن قورئان دروستکراوە، بەڵام ئەو ملی نەدا.",
+     "e": [
+      [
+       "e",
+       "Ibn Hanbal emerged victorious in the mihna (inquisition), led by the Abbasid caliph al-Maʾmun"
+      ]
+     ]
+    },
+    {
+     "t": "سەرەتا وەک قوتابخانەیەکی بیروباوەڕ ناسرابوو، نەک مەزهەبێکی فیقهی. نزیکەی دوو سەدەی خایاند تا بوو بە مەزهەبێکی تەواو.",
+     "e": [
+      [
+       "e",
+       "the reputation of being a theological rather than a legal school (madhhab)"
+      ],
+      [
+       "e",
+       "it took the Hanbali school nearly two centuries after ibn Hanbal's demise to develop into a full-fledged school of law"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن خەلدوون لە سەدەی چواردەیەمدا دەڵێت پەیڕەوانی کەمن و زۆربەیان لە شام و بەغدان.",
+     "e": [
+      [
+       "i",
+       "The adherents of Ibn Hanbal are few in number"
+      ]
+     ]
+    },
+    {
+     "t": "بیری ئیبن تەیمییە (کۆچی دوایی ١٣٢٨) کاریگەرییەکی زۆری لەسەر محەمەدی کوڕی عەبدولوەهاب هەبوو.",
+     "e": [
+      [
+       "e",
+       "Ibn Taymiyya's thought exercised significant influence on Muhammad ibn Abd al-Wahhab"
+      ],
+      [
+       "e",
+       "the celebrated Hanbali jurist and theologian Taqi al-Din ibn Taymiyya (died 1328)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دوای قورئان و سوننەت، یەکدەنگیی هاوەڵان و ڕای هاوەڵان دێت، ئینجا فەرموودەی لاواز و لە حاڵەتی دەگمەندا قیاس.",
+     "e": [
+      [
+       "w",
+       "then individual opinion of Muhammad's companions, followed in order of preference by weaker hadiths, and in rare cases analogy (Qiyas)"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن حەنبەل خۆی قیاسی بە سەرچاوەی شەرع دانەدەنا، بەڵام زۆربەی حەنبەلییەکانی دواتر قبووڵیان کرد.",
+     "e": [
+      [
+       "w",
+       "Analogical reasoning (Qiyas), was likewise rejected as a valid source of law by Ibn Hanbal himself"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەیان لە بیروباوەڕدا سەر بە قوتابخانەی ئەسەرین.",
+     "e": [
+      [
+       "w",
+       "Most Hanbalis traditionally adhere to the Athari school of theology"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«المسند»ی ئیبن حەنبەل زیاتر لە ٣٠ هەزار گێڕانەوەی لە گوفتار و کرداری پێغەمبەر ﷺ تێدایە.",
+     "e": [
+      [
+       "w",
+       "himself compiled Al-Musnad, a text with over 30,000 sayings, actions and customs of Muhammad"
+      ]
+     ]
+    },
+    {
+     "t": "«المختصر»ی خیرەقی (کۆچی دوایی ٩٤٦) یەکەم کتێبی فیقهیی تەواوی مەزهەبەکەیە.",
+     "e": [
+      [
+       "e",
+       "the school's first complete work on positive law, alMukhtasar, appeared as late as the beginning of the tenth century"
+      ],
+      [
+       "e",
+       "at the hands of Abu Qasim al-Khiraqi (died 946)"
+      ]
+     ]
+    },
+    {
+     "t": "«المغني»ی ئیبن قودامە کتێبێکی گەورەی فیقهە و زانایانی هەموو مەزهەبەکان سوودی لێ وەردەگرن.",
+     "e": [
+      [
+       "w",
+       "the author of the profound and voluminous book on Law, al-Mughni, which became popular amongst researchers from all juristic backgrounds"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Hanbali school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hanbali_school"
+    },
+    "e": {
+     "title": "Hanbali School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/hanbali-school-law"
+    },
+    "i": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §12 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_12.htm"
+    },
+    "t43": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 43",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/43"
+    }
+   }
+  },
+  {
+   "id": "zahiri",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "ahl-al-hadith",
+   "type": "مەزهەبی فیقهی",
+   "status": "living",
+   "names": {
+    "ku": "زاهیری",
+    "orig": "الظاهرية",
+    "en": "Zahiri school",
+    "aka": [
+     "مەزهەبی زاهیری",
+     "داوودییە",
+     "الداودية",
+     "المذهب الظاهري"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی سێیەمی کۆچیدا (سەدەی نۆیەمی زایینی) لە بەغدا سەری هەڵدا.",
+    "e": [
+     [
+      "a",
+      "نشأ المذهب في بغداد في منتصف القرن الثالث الهجري"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "داوودی کوڕی عەلی (کۆچی دوایی ٢٧٠ی کۆچی) دایمەزراند، بۆیە سەرەتا بە «داوودییە» ناسرا. دواتر ئیبن حەزمی ئەندەلووسی بوو بە ناودارترین پێشەوای.",
+    "e": [
+     [
+      "s",
+      "ان داود بن على المتوفى سنة ٢٧٠ كثر أتباعه"
+     ],
+     [
+      "w",
+      "was initially called the Dāwūdi school after Dawud"
+     ],
+     [
+      "a",
+      "ثم تزعمهم وأظهر شأنهم وأمرهم الإمام علي بن حزم الأندلسي"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە بەغدا و وڵاتی فارس و ئەندەلووس و باکووری ئەفریقا پەیڕەوی هەبوو. ئێستا تەنیا کۆمەڵی بچووک لە مەغریب و پاکستان پەیڕەویی دەکەن.",
+    "e": [
+     [
+      "s",
+      "وانتشر مذهبه ببلاد بغداد وبلاد فارس وأخذ به قليلون من أهل إفريقية وأهل الأندلس"
+     ],
+     [
+      "w",
+      "Today it is followed by minority communities in Morocco and Pakistan"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەعقووبی کوڕی یوسف، خەلیفەی موەحیدییەکان لە مەغریب، پشتیوانیی لێ کرد. لەوێ پێیان دەگوترا «حەزمییە» بە ناوی ئیبن حەزمەوە.",
+     "e": [
+      [
+       "t27",
+       "وكان بالمغرب منهم خلقٌ كثيرٌ يقال لهم الحَزْمِيَّةُ نسبة لابن حَزْم رئيسهم"
+      ],
+      [
+       "t27",
+       "تظاهر بمذهب الظاهرية وأعرض عن مذهب مالك"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبن خەلدوون لە سەدەی چواردەیەمی زایینیدا نووسیویەتی کە مەزهەبەکە نەماوە و تەنیا لە کتێبدا ماوەتەوە.",
+     "e": [
+      [
+       "i",
+       "The Zahirite school has become extinct today as the result of the extinction of their religious leaders"
+      ],
+      [
+       "i",
+       "It has survived only in books"
+      ],
+      [
+       "w",
+       "in the 14th century Ibn Khaldun considered it to be extinct"
+      ]
+     ]
+    },
+    {
+     "t": "لە ناوەڕاستی سەدەی بیستەمدا هەوڵ درا زیندوو بکرێتەوە. پەیامی عەممان لە نێو هەشت مەزهەبە ناسراوەکەدا ناوی هێناوە.",
+     "e": [
+      [
+       "w",
+       "There have been attempts to revive the school in the mid-20th century"
+      ],
+      [
+       "am",
+       "the Ibadi school of Islamic jurisprudence and the Thahiri school of Islamic jurisprudence, is a Muslim"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پابەندی واتای ڕواڵەتیی دەقی قورئان و فەرموودەن. «ظاهر» بە عەرەبی واتە ڕواڵەت و ئاشکرا.",
+     "e": [
+      [
+       "w",
+       "meaning \"apparent\" or \"manifest\", reflecting its emphasis on the apparent meaning of the Qur'ān and Sunnah"
+      ]
+     ]
+    },
+    {
+     "t": "قیاس ڕەت دەکەنەوە و تەنیا دەقەکان و ئیجماع بە سەرچاوەی شەرع دادەنێن.",
+     "e": [
+      [
+       "i",
+       "a group of religious scholars disapproved of analogy and rejected its use. They were the Zahirites"
+      ],
+      [
+       "i",
+       "They restricted the sources of the law to the texts and the general consensus"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا یەکدەنگیی نەوەی یەکەمی موسڵمانان بە ئیجماعی ڕاست دادەنێن، واتە هاوەڵانی پێغەمبەر ﷺ.",
+     "e": [
+      [
+       "w",
+       "it restricts valid consensus in jurisprudence to the consensus of the first generation of Muslims"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "بەناوبانگترین کتێبی مەزهەبەکە «المحلى»ی ئیبن حەزمە. زۆربەی بابەتەکانی فیقهن.",
+     "e": [
+      [
+       "h",
+       "is now The Muhalla, or The Adorned Treatise"
+      ],
+      [
+       "h",
+       "Its essential focus is on matters of jurisprudence"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Zahiri school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zahiri_school"
+    },
+    "a": {
+     "title": "ظاهرية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/المذهب_الظاهري"
+    },
+    "i": {
+     "title": "Ibn Khaldūn, The Muqaddimah, ch. VI §12 (tr. Rosenthal)",
+     "url": "https://www.muslimphilosophy.com/ik/Muqaddimah/Chapter6/Ch_6_12.htm"
+    },
+    "s": {
+     "title": "موسوعة جمال عبد الناصر في الفقه الإسلامي، ص ٣٤ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/437/31"
+    },
+    "t27": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 27",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/27"
+    },
+    "am": {
+     "title": "The Three Points of the Amman Message — the official site",
+     "url": "https://ammanmessage.com/the-three-points-of-the-amman-message-v-1/"
+    },
+    "h": {
+     "title": "Ibn Hazm — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Hazm"
+    }
+   }
+  },
+  {
+   "id": "awzai",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "ئەوزاعی",
+    "orig": "الأوزاعية",
+    "en": "Awza‘i school",
+    "aka": [
+     "مەزهەبی ئەوزاعی",
+     "المذهب الأوزاعي"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی دووەمی کۆچیدا (سەدەی هەشتەمی زایینی) لە شام ناوی دەرکرد.",
+    "e": [
+     [
+      "a",
+      "وقد ذاع صيته في بلاد الشام في النصف الأول من القرن الثاني الهجري (القرن الثامن)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەبدولڕەحمانی کوڕی عەمری ئەوزاعی (کۆچی دوایی ١٥٧ی کۆچی، واتە ٧٧٤ی زایینی). لە نزیک بەیرووت نێژراوە و گۆڕەکەی تا ئێستا سەردانی دەکرێت.",
+    "e": [
+     [
+      "s",
+      "عبد الرحمن الأوزاعى المتوفى سنة ١٥٧"
+     ],
+     [
+      "p",
+      "He died in 774 and was buried near Beirut, Lebanon, where his tomb is still visited"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە شام لە سەدەی چوارەمی کۆچیدا نەما، دوای ئەوەی ئەبو زوڕعەی شافیعی بوو بە دادوەری دیمەشق و مەزهەبی شافیعیی بڵاو کردەوە. لە ئەندەلووس دوای ساڵی دووسەدی کۆچی مەزهەبی مالیکی جێی گرتەوە.",
+    "e": [
+     [
+      "s",
+      "انقرض أتباع الأوزاعى بالشام فى القرن الرابع"
+     ],
+     [
+      "s",
+      "ثم انقطع هناك بعد المائتين وتغلب مذهب مالك"
+     ],
+     [
+      "t35",
+      "أبو زَرْعَة محمد بن عثمان الدمشقي الشافعيّ، فأدخل إليها مذهب الشافعي"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە شام و مەغریب و ئەندەلووس باو بوو.",
+    "e": [
+     [
+      "p",
+      "school flourished in Syria, the Maghreb, and al-Andalus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خەڵکی شام نزیکەی دوو سەد ساڵ لەسەر ئەم مەزهەبە بوون و دادگاش پێی کاری دەکرد.",
+     "e": [
+      [
+       "a",
+       "وتفقه به الناس هناك مدة مئتي سنة"
+      ],
+      [
+       "a",
+       "وعمل به في القضاء وغيره"
+      ]
+     ]
+    },
+    {
+     "t": "دەگێڕنەوە کە هەر کەس کتێبی «مختصر المزني»ی شافیعیی لەبەر بکردایە، ئەبو زوڕعە سەد دیناری پێ دەدا.",
+     "e": [
+      [
+       "s",
+       "وكان يهب لمن يحفظ‍ مختصر المزنى مائة دينار"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئەوزاعی «سوننەتی زیندوو»ی بە بەڵگە دادەنا، واتە کردەوەی بەردەوامی موسڵمانان کە نەوە دوای نەوە گەیشتووە.",
+     "e": [
+      [
+       "p",
+       "in particular his reliance on the \"living tradition,\" or the uninterrupted practice of Muslims"
+      ]
+     ]
+    },
+    {
+     "t": "بۆ حوکم سەرەتا پشتی بە قورئان دەبەست، پاشان بە سوننەت. ئەگەر دەقێک هەبووایە، بۆچوونی کەسیی بەکار نەدەهێنا.",
+     "e": [
+      [
+       "a",
+       "اعتمد عبد الرحمن الأوزاعي في منهجه الفقهي على القرآن أولاً، ثم على السنة النبوية"
+      ],
+      [
+       "a",
+       "الذين عُرف عنهم ترك الرأي إذا وُجد النص"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "p": {
+     "title": "Abd al-Rahman al-Awza‘i — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Awza%27i"
+    },
+    "a": {
+     "title": "أوزاعية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أوزاعية"
+    },
+    "s": {
+     "title": "موسوعة جمال عبد الناصر في الفقه الإسلامي، ص ٣٤ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/437/31"
+    },
+    "t35": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 35",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/35"
+    }
+   }
+  },
+  {
+   "id": "thawri",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "سەوری",
+    "orig": "المذهب الثوري",
+    "en": "Thawri school",
+    "aka": [
+     "مەزهەبی سەوری",
+     "سوفیانییە",
+     "المذهب السفياني"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەشتەمی زایینیدا لە کووفە لە عێراق سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "the Muslim scholar, jurist, and hadith compiler Sufyan al-Thawri of the 8th century"
+     ],
+     [
+      "w",
+      "became the main scholar of jurisprudence of the city's school of hadith"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سوفیانی سەوری (٩٧ تا ١٦١ی کۆچی، واتە ٧١٦ تا ٧٧٨ی زایینی)، فەقیه و زانای فەرموودە بوو.",
+    "e": [
+     [
+      "p",
+      "716–778 CE / 97–161 AH"
+     ],
+     [
+      "p",
+      "eponymous founder of the Thawri school of Islamic jurisprudence"
+     ]
+    ]
+   },
+   "end": {
+    "t": "زوو نەما و کتێبەکانیشی ون بوون.",
+    "e": [
+     [
+      "s",
+      "وقد انقرض أهل هذا المذهب فى وقت قصير جدا ثم اختفت كتبهم"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هەندێک لە پەیڕەوانی لە یەمەن و هەندێکیان لە ئەسفەهان و مووسڵ بوون.",
+    "e": [
+     [
+      "s",
+      "وكان من الآخذين عنه أناس باليمن، وآخرون بأصفهان، وقوم بالموصل"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەیویست ببێت بە دادوەری کووفە و لەبەر ناکۆکی لەگەڵ خەلیفەی عەبباسی مەهدیدا ساڵی کۆتاییی ژیانی بە خۆشاردنەوە بەسەر برد.",
+     "e": [
+      [
+       "w",
+       "He spent the last year of his life hiding after a dispute between him and the Abbasid Caliph"
+      ],
+      [
+       "w",
+       "requesting him to accept the post of judge of Kufa"
+      ]
+     ]
+    },
+    {
+     "t": "ڕاسپارد کە نووسراوەکانی لەناو ببرێن و شاگردەکەی بە قسەی کرد. ئەمە یەکێکە لە هۆکارەکانی نەمانی مەزهەبەکەی.",
+     "e": [
+      [
+       "w",
+       "instructed his principal student, Ammar ibn Sayf, to destroy and burn all of his works. This was carried out"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بۆچوونەکانی لە ئەبو حەنیفەوە نزیک بوون، بەڵام دژی قیاس و ئیستیحسان بوو (قیاس: بەراوردکردنی کێشەی نوێ بە حوکمێکی ناسراو؛ ئیستیحسان: بەباشزانینی فەقیه).",
+     "e": [
+      [
+       "w",
+       "though he opposed Abu Hanifa's use of deductive analogy and juristic discretion"
+      ]
+     ]
+    },
+    {
+     "t": "لای وابوو ناکۆکی لە وردەکارییەکانی فیقهدا ڕەوایە و نابێت کەس لەسەری سەرزەنشت بکرێت.",
+     "e": [
+      [
+       "a",
+       "وكان يرى أن الاختلاف في الفروع الفقهية أمر مشروع"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Thawri school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Thawri_school"
+    },
+    "p": {
+     "title": "Sufyan al-Thawri — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sufyan_al-Thawri"
+    },
+    "a": {
+     "title": "المذهب الثوري — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/المذهب_الثوري"
+    },
+    "s": {
+     "title": "موسوعة جمال عبد الناصر في الفقه الإسلامي، ص ٣٤ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/437/31"
+    }
+   }
+  },
+  {
+   "id": "laythi",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "لەیسی",
+    "orig": "المذهب الليثي",
+    "en": "Laythi school",
+    "aka": [
+     "مەزهەبی لەیسی کوڕی سەعد"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەشتەمی زایینیدا لە میسر سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "was an 8th-century school of Islamic jurisprudence within Sunni Islam"
+     ],
+     [
+      "p",
+      "the leading representative of an early Egyptian legal tradition"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "لەیسی کوڕی سەعد (کۆچی دوایی ٧٩١)، گەورەترین زانای میسری سەردەمی خۆی بوو.",
+    "e": [
+     [
+      "w",
+      "Al-Layth became Egypt's major scholar"
+     ],
+     [
+      "w",
+      "Al-Layth's school disappeared shortly after his death in 791"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کەمێک دوای مردنی نەما. نووسینەوەی فەتواکانی بە شاگردەکانی نەسپاردبوو و دواتر مەزهەبی شافیعی لە میسر جێی گرتەوە.",
+    "e": [
+     [
+      "w",
+      "he neither compiled, dictated, nor instructed his followers to record his legal opinions"
+     ],
+     [
+      "w",
+      "the Shafi'i school quickly displaced the Laythi school"
+     ],
+     [
+      "f",
+      "مذهب او نیز به علت عدم تدوین و کمى طرفدارانش پایدار نماند"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە میسر.",
+    "e": [
+     [
+      "z",
+      "الإمام الليث بن سعد (مصر)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شافیعی گوتوویەتی: لەیس لە فیقهدا لە مالیک شارەزاتر بوو، بەڵام شاگردەکانی مەزهەبەکەیان نەپاراست.",
+     "e": [
+      [
+       "a",
+       "الليث أفقه من مالك، إلا أن أصحابه لم يقوموا به"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لەگەڵ ئیمام مالیک ناکۆک بوو: قبووڵی نەبوو نەریتی خەڵکی مەدینە سەرچاوەیەکی سەربەخۆی یاسا بێت.",
+     "e": [
+      [
+       "w",
+       "his rejection of Malik's inclusion of the customs of Medina as an independent source of law"
+      ]
+     ]
+    },
+    {
+     "t": "پشتی بە فەرموودەی سەحیح و یەکدەنگیی هاوەڵان دەبەست.",
+     "e": [
+      [
+       "a",
+       "على ما صحّ عنده من الأحاديث، وإجماع الصحابة"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Laythi school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Laythi_school"
+    },
+    "p": {
+     "title": "Al-Layth ibn Sa‘d — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Layth_ibn_Sa%27d"
+    },
+    "a": {
+     "title": "الليث بن سعد — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/الليث_بن_سعد"
+    },
+    "z": {
+     "title": "مذهب (فقه) — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/مذهب_فقهي"
+    },
+    "f": {
+     "title": "مذاهب منقرض شده فقه — ویکی فقه",
+     "url": "https://fa.wikifeqh.ir/مذاهب_منقرض_شده_فقه"
+    }
+   }
+  },
+  {
+   "id": "jariri",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "shafii",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "جەریری (مەزهەبی تەبەری)",
+    "orig": "الجريرية",
+    "en": "Jariri school",
+    "aka": [
+     "مەزهەبی تەبەری",
+     "المذهب الجريري"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی سێیەمی کۆچیدا (سەدەی نۆیەمی زایینی) لە بەغدا دامەزرا.",
+    "e": [
+     [
+      "a",
+      "من القرن الثالث الهجري (التاسع الميلادي) في بغداد"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی جەریری تەبەری (کۆچی دوایی ٣١٠ی کۆچی)، خاوەنی تەفسیر و مێژووە بەناوبانگەکە.",
+    "e": [
+     [
+      "s",
+      "أما الطبرى، أبو جعفر محمد بن جرير المتوفى سنة ٣١٠"
+     ],
+     [
+      "a",
+      "أسسها محمد بن جرير الطبري، الفقيه والمفسر والمؤرخ الشهير"
+     ]
+    ]
+   },
+   "end": {
+    "t": "نەما. ویکیپیدیا دەڵێت تا دوو سەدە دوای مردنی تەبەری پەیڕەوی هەبووە، بەڵام ئینسایکلۆپیدیای فیقهی میسری دەڵێت دوای سەدەی چوارەمی کۆچی هیچ پەیڕەوێکی نازانرێت.",
+    "e": [
+     [
+      "w",
+      "flourished among Sunni scholars for two centuries after his death"
+     ],
+     [
+      "s",
+      "ولم نقف حتى الآن على أنه كان له أتباع موجودون بعد القرن الرابع"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە بەغدا.",
+    "e": [
+     [
+      "w",
+      "derived from the work of al-Tabari, the 9th and 10th-century Muslim scholar in Baghdad"
+     ]
+    ]
+   },
+   "split": {
+    "t": "تەبەری نزیکەی دە ساڵ لەسەر مەزهەبی شافیعی بوو، ئینجا ڕێگەی سەربەخۆی خۆی گرتە بەر.",
+    "e": [
+     [
+      "p",
+      "al-Tabari followed the Shafi'i school for nearly a decade before developing an independent interpretation of Islamic law"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "موعافای نەهرەوانیی دادوەر ناودارترین پەیڕەوی بوو. کتێبە فیقهییەکانیان نەگەیشتوونەتە ئێمە.",
+     "e": [
+      [
+       "s",
+       "وكان له أتباع من أجلهم المعافى النهروانى القاضى"
+      ],
+      [
+       "s",
+       "وكانت له ولأتباعه مؤلفات فقهية لكنها لم تصل إلينا"
+      ]
+     ]
+    },
+    {
+     "t": "تەبەری ئەحمەدی کوڕی حەنبەلی بە زانای فەرموودە دادەنا نەک فەقیه. لەبەر ئەمە حەنبەلییەکان دژی وەستان.",
+     "e": [
+      [
+       "s",
+       "ولم ير أحمد فقيها وما رآه إلا محدثا"
+      ],
+      [
+       "p",
+       "The Hanbalites of Baghdad would often stone Tabari's house"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جەختی لە ئیجتیهاد دەکردەوە، واتە فەقیه بە بیری سەربەخۆی خۆی حوکم دەربهێنێت.",
+     "e": [
+      [
+       "w",
+       "his emphasis on ijtihād and independent exercise of judgement"
+      ]
+     ]
+    },
+    {
+     "t": "دژی ئیستیحسانی حەنەفییەکان بوو (بەباشزانینی کەسیی فەقیه).",
+     "e": [
+      [
+       "w",
+       "juristic preference, which the Jariri school censured severely"
+      ]
+     ]
+    },
+    {
+     "t": "لای تەبەری ئیجماع (یەکدەنگیی زانایان) دەبێت پشت بە دەقێک ببەستێت، نەک بە قیاس.",
+     "e": [
+      [
+       "w",
+       "he also held that consensus must be tied to a text and cannot be based on legal analogy"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Jariri school — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jariri_school"
+    },
+    "p": {
+     "title": "Al-Tabari — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al-Tabari"
+    },
+    "a": {
+     "title": "جريرية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/المذهب_الجريري"
+    },
+    "s": {
+     "title": "موسوعة جمال عبد الناصر في الفقه الإسلامي، ص ٣٤ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/437/31"
+    }
+   }
+  },
+  {
+   "id": "abu-thawr",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "shafii",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "مەزهەبی ئەبو سەور",
+    "orig": "مذهب أبي ثور",
+    "en": "Abu Thawr’s school"
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا لە بەغدا سەری هەڵدا، دوای ئەوەی ئەبو سەور لە مەزهەبی شافیعی جیا بووەوە.",
+    "e": [
+     [
+      "a",
+      "أحدث لنفسه مذهبًا اشتقه من مذهب الشافعي"
+     ],
+     [
+      "e",
+      "initially the disciples of Shafiʿi, became themselves the founders of independent law schools"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیبراهیمی کوڕی خالیدی کەلبی، ناسراو بە ئەبو سەور (٧٦٤ تا ٨٥٤ی زایینی). سەرەتا حەنەفی بوو، ئینجا بوو بە شاگردی شافیعی.",
+    "e": [
+     [
+      "w",
+      "Ibrahim ibn Khalid al-Kalbi al-Baghdadi (764–854) better known as Abu Thawr"
+     ],
+     [
+      "w",
+      "When Al-Shafi‘i arrived in Baghdad, he followed him"
+     ]
+    ]
+   },
+   "end": {
+    "t": "نەما. ویکیپیدیا دەڵێت لە سەدەی چوارەمی کۆچیدا کۆتایی هات.",
+    "e": [
+     [
+      "w",
+      "which disappeared by the 4th century Hijra"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەی خەڵکی ئازەربایجان و ئەرمینیا لەسەر ئەم مەزهەبە بوون. بەپێی ئیبن نەدیم، لە نیوەی دووەمی سەدەی چوارەمی کۆچیدا مەزهەبی باوی ئەو دوو ناوچەیە بوو.",
+    "e": [
+     [
+      "a",
+      "وكان أكثر أهل أذربيجان وأرمينية يتفقهون بمذهبه"
+     ],
+     [
+      "f",
+      "در نیمه دوم سده چهارم، مذهب ابوثور در آذربایجان و ارمنستان مذهب غالب بوده است"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەبو سەور زانستی شافیعیی لە بەغدا بڵاو کردەوە، بەڵام خۆی گەیشتە پلەی ئیجتیهادی سەربەخۆ.",
+     "e": [
+      [
+       "w",
+       "he reached the level of independent ijtihad, thus establishing his own jurisprudential school"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "مەزهەبەکەی لەنێوان مەزهەبی شافیعی و ڕێگەی ئەهلی حەدیسدا بوو.",
+     "e": [
+      [
+       "f1",
+       "به مذهب شافعی و از سوی دیگر به اصحاب حدیث نزدیک بود"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Abu Thawr — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abu_Thawr"
+    },
+    "a": {
+     "title": "أبو ثور البغدادي — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أبو_ثور_الكلبي"
+    },
+    "f": {
+     "title": "ابراهیم بن خالد کلبی (مقاله دوم) — ویکی‌فقه",
+     "url": "https://fa.wikifeqh.ir/ابراهیم_بن_خالد_کلبی_(مقاله‌دوم)"
+    },
+    "f1": {
+     "title": "ابوثور — ویکی‌فقه",
+     "url": "https://fa.wikifeqh.ir/ابوثور"
+    },
+    "e": {
+     "title": "Shafi‘i School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/shafii-school-law"
+    }
+   }
+  },
+  {
+   "id": "ishaqi",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "ahl-al-hadith",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "مەزهەبی ئیسحاقی کوڕی ڕاهەوەیه",
+    "orig": "مذهب إسحاق بن راهويه",
+    "en": "Ishaq ibn Rahwayh’s school",
+    "aka": [
+     "ئیسحاقییە"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆیەمی زایینیدا لە خوراسان لە فەتوا و وانەکانی ئیسحاقەوە پەیدا بوو.",
+    "e": [
+     [
+      "z",
+      "الإمام إسحاق بن راهويه (خراسان)"
+     ],
+     [
+      "w",
+      "His teachings developed into a Sunni legal school, which doesn't survive today"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسحاقی کوڕی ڕاهەوەیه (١٦١ تا ٢٣٨ی کۆچی، واتە ٧٧٨ تا ٨٥٣ی زایینی)، هاوڕێی ئەحمەدی کوڕی حەنبەل و مامۆستای بوخاری بوو.",
+    "e": [
+     [
+      "a",
+      "161 هـ- 238 هـ / 778 - 853 م"
+     ],
+     [
+      "w",
+      "A close friend of Ahmad ibn Hanbal, he accompanied him on his travels"
+     ],
+     [
+      "w",
+      "he was also a teacher of Bukhari"
+     ]
+    ]
+   },
+   "end": {
+    "t": "مەزهەبەکە نەماوە و لە ڕیزی مەزهەبە لەناوچووەکاندا دادەنرێت.",
+    "e": [
+     [
+      "a",
+      "وهو صاحب مذهب من المذاهب المندثرة"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە نەیساپوور لە خوراسان نیشتەجێ بوو و تا مردن لەوێ مایەوە.",
+    "e": [
+     [
+      "w",
+      "before settling permanently in Nishapur, where he spent the rest of his life"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە کتێبەکانی تەنیا «المسند» ماوەتەوە.",
+     "e": [
+      [
+       "w",
+       "Among his only surviving work is al-Musnad"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پابەندی فەرموودە بوو و دژی ئەهلی ڕەئی وەستا. دەیگوت ئەوان قورئان و سوننەتیان بەجێ هێشتووە و شوێن قیاس کەوتوون.",
+     "e": [
+      [
+       "w",
+       "Being a traditionalist, he was hostile to Ahl al-Ra'y"
+      ],
+      [
+       "w",
+       "\"abandoned the Quran and Prophetic Sunnah and adhered to qiyas (analogy),\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ishaq ibn Rahwayh — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ishaq_ibn_Rahwayh"
+    },
+    "a": {
+     "title": "إسحاق بن راهويه — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/إسحاق_بن_راهويه"
+    },
+    "z": {
+     "title": "مذهب (فقه) — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/مذهب_فقهي"
+    }
+   }
+  },
+  {
+   "id": "ibn-uyayna",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "ahl-al-hadith",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "مەزهەبی سوفیانی کوڕی عویەینە",
+    "orig": "مذهب سفيان بن عيينة",
+    "en": "Sufyan ibn ‘Uyayna’s school"
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمی کۆچیدا (سەدەی هەشتەمی زایینی) لە مەککە پەیدا بوو.",
+    "e": [
+     [
+      "w",
+      "a prominent eighth-century Islamic religious scholar from Mecca"
+     ],
+     [
+      "a",
+      "عاش في القرن الثاني الهجري، فلم يكُن يَتَّبع فقه أحد، بل كان صاحب مذهب مُستقلٍّ"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "سوفیانی کوڕی عویەینە (٧٢٥ تا ٨١٤ی زایینی)، زانای فەرموودە و تەفسیر و مامۆستای شافیعی بوو.",
+    "e": [
+     [
+      "w",
+      "He specialized in the field of hadith and Quran exegesis"
+     ],
+     [
+      "w",
+      "his student al-Shāfiʽī said he had not seen anyone more adept"
+     ],
+     [
+      "w",
+      "Meccan Islamic religious scholar (725–814) Sufyan ibn Uyaynah"
+     ]
+    ]
+   },
+   "end": {
+    "t": "ویکیپیدیای عەرەبی لە ڕیزی ئەو مەزهەبانەدا ناوی دەهێنێت کە نەماون.",
+    "e": [
+     [
+      "z",
+      "لكن هذه المذاهب انقرض ذكرها، واندرس أثرها، منها"
+     ],
+     [
+      "z",
+      "الإمام سفيان بن عيينة"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە مەککە دەژیا.",
+    "e": [
+     [
+      "w",
+      "He lived in Mecca and had nine brothers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شافیعی ئەو و مالیکی کوڕی ئەنەسی بە هاوتای یەک دادەنا لە زانینی فەرموودەدا.",
+     "e": [
+      [
+       "a",
+       "مالك وسفيان بن عيينة القرينان، يعني في الأثر"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شوێن فیقهی کەسی تر نەدەکەوت و ڕای سەربەخۆی خۆی هەبوو. بەڵام کەم فەتوای دەدا، چونکە لەبەر ترسی خوا خۆی لە فەتوادان دەپاراست.",
+     "e": [
+      [
+       "a",
+       "لكن فقهه كان قليلاً وذلك لتجنُّبه الفتوى ورعًا"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Sufyan ibn ‘Uyaynah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sufyan_ibn_%60Uyaynah"
+    },
+    "a": {
+     "title": "سفيان بن عيينة — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/سفيان_بن_عيينة"
+    },
+    "z": {
+     "title": "مذهب (فقه) — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/مذهب_فقهي"
+    }
+   }
+  },
+  {
+   "id": "ibn-abi-layla",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "ahl-al-ray",
+   "type": "مەزهەبی فیقهی",
+   "status": "extinct",
+   "names": {
+    "ku": "مەزهەبی ئیبن ئەبی لەیلا",
+    "orig": "مذهب ابن أبي ليلى",
+    "en": "Ibn Abi Layla’s doctrine"
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی هەشتەمی زایینیدا لە کووفە سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "who served as the qadi (judge) of Kufa from c. 733 until his death"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "محەمەدی کوڕی عەبدولڕەحمان، ناسراو بە ئیبن ئەبی لەیلا (٦٩٣ تا ٧٦٥ی زایینی)، دادوەری کووفە و هاوچەرخی ئەبو حەنیفە بوو.",
+    "e": [
+     [
+      "w",
+      "he was a contemporary of fellow Kufan jurist Abu Hanifa"
+     ],
+     [
+      "w",
+      "He died in 765 and was succeeded by his nephew"
+     ],
+     [
+      "w",
+      "Ibn Abi Layla was born in 693 to a scholarly family"
+     ]
+    ]
+   },
+   "end": {
+    "t": "تا سەردەمی شافیعی هێشتا پەیڕەوی مابوو.",
+    "e": [
+     [
+      "w",
+      "Adherents to his doctrine still existed as late as the time of al-Shafi'i"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە کووفە لە عێراق.",
+    "e": [
+     [
+      "w",
+      "an early Muslim jurist who served as the qadi (judge) of Kufa"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەبو یوسف سەرەتا شاگردی ئەو بوو، ئینجا چووە لای ئەبو حەنیفە.",
+     "e": [
+      [
+       "w",
+       "originally attended the study circles of Ibn Abi Layla before leaving to join those of Abu Hanifa"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبێک کە دەدرێتە پاڵ ئەبو یوسف، ٢٦٣ خاڵی جیاوازیی نێوان ئەبو حەنیفە و ئیبن ئەبی لەیلای تێدایە.",
+     "e": [
+      [
+       "w",
+       "details 263 points of law on which Abu Hanifa and Ibn Abi Layla disagreed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "کەم فەرموودەی دەکرد بە بەڵگە و زۆرتر پشتی بە ڕەئی (بۆچوونی خۆی) دەبەست.",
+     "e": [
+      [
+       "w",
+       "Ibn Abi Layla rarely adduces hadith or the opinions of Muhammad's companions to argue a case"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ibn Abi Layla — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Abi_Layla"
+    }
+   }
+  },
+  {
+   "id": "tabiin-schools",
+   "religion": "islam",
+   "group": "islam-sunni-fiqh",
+   "parent": "sunni",
+   "type": "مەزهەبە فیقهییە کۆنەکان",
+   "status": "extinct",
+   "names": {
+    "ku": "مەزهەبەکانی تابیعین (عەتا، موجاهید، شەعبی و حەسەنی بەسری)",
+    "orig": "مذاهب التابعين",
+    "en": "Schools of the Successors (‘Ata’, Mujahid, al-Sha‘bi, al-Hasan al-Basri)"
+   },
+   "begin": {
+    "t": "لە سەدەی دووەمی کۆچیدا هەر شارێک قوتابخانەی فیقهیی خۆی هەبوو: مەککە، کووفە، بەسرە و شام.",
+    "e": [
+     [
+      "m",
+      "In the second century of Islam, schools of fiqh were noted for the loyalty of their jurists"
+     ],
+     [
+      "m",
+      "whether Mecca, Kufa, Basra, Syria"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ویکیپیدیای عەرەبی چوار ناو دەهێنێت: عەتای کوڕی ئەبی ڕەباح و موجاهید لە مەککە، شەعبی لە کووفە و حەسەنی بەسری لە بەسرە.",
+    "e": [
+     [
+      "z",
+      "الإمام عطاء بن أبي رباح (مكة المكرمة)"
+     ],
+     [
+      "z",
+      "الإمام مجاهد بن جبر (مكة المكرمة)"
+     ],
+     [
+      "z",
+      "الإمام عامر بن شراحيل الشعبي (الكوفة)"
+     ],
+     [
+      "z",
+      "الإمام الحسن البصري (البصرة)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "وەک مەزهەبی جیاواز نەمان؛ لەناو مەزهەبەکانی دواتردا توانەوە.",
+    "e": [
+     [
+      "s",
+      "تكونت منها مذاهب فقهاء الأمصار واندمجت فيها اندماجا لم يميزها على حده"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تابیعین ئەو نەوەیەن کە دوای هاوەڵان هاتن. ڕاکانی هەردوو نەوەکە لە کتێبی «اختلاف الفقهاء» و تەفسیرە کۆنەکان و ڕاڤەکانی فەرموودەدا پارێزراون.",
+     "e": [
+      [
+       "s",
+       "بقيت متميزة محفوظة فى كتب الآثار، وفى كتب اختلاف الفقهاء، وفى كتب التفسير الأولى"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بنەمای ڕاستەقینەی ئەم قوتابخانە کۆنانە «نەریتی زیندوو»ی شارەکە بوو، واتە یەکدەنگیی زانایانی ئەوێ.",
+     "e": [
+      [
+       "m",
+       "was not a body of reports of Muhammad's sayings"
+      ],
+      [
+       "m",
+       "but the \"living tradition\" of the school as \"expressed in the consensus of the scholars\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "z": {
+     "title": "مذهب (فقه) — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/مذهب_فقهي"
+    },
+    "s": {
+     "title": "موسوعة جمال عبد الناصر في الفقه الإسلامي، ص ٣٣ — المكتبة الشاملة",
+     "url": "https://shamela.ws/book/437/30"
+    },
+    "m": {
+     "title": "Madhhab — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Madhhab"
+    }
+   }
+  },
+  {
+   "id": "kullabiyya",
+   "religion": "islam",
+   "group": "islam-sunni-creed",
+   "parent": "ahl-al-hadith",
+   "type": "قوتابخانەی کەلامی",
+   "status": "extinct",
+   "names": {
+    "ku": "کولابییە",
+    "orig": "الكلابية",
+    "en": "Kullabiyya"
+   },
+   "begin": {
+    "t": "لە نیوەی یەکەمی سەدەی نۆیەمی زایینیدا لە بەسرە و بەغدا، لە سەردەمی «میحنە»دا سەری هەڵدا.",
+    "e": [
+     [
+      "w",
+      "in Basra and Baghdad in the first half of the 9th century during the time of the Mihna"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "عەبدوڵڵای کوڕی سەعیدی کوڕی کولاب (کۆچی دوایی نزیکەی ٨٥٥ی زایینی). لەبارەی ژیانی خۆیەوە هیچ نازانرێت.",
+    "e": [
+     [
+      "a",
+      "نشأت الكلابية على يد عبد الله بن سعيد بن كلاب"
+     ],
+     [
+      "w",
+      "Nothing is known about his life"
+     ],
+     [
+      "w",
+      "d. ca. 241/855) was an early Sunni theologian"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لەگەڵ ئەشعەرییەدا تێکەڵ بوو و بوو بە بەشێک لێی.",
+    "e": [
+     [
+      "w",
+      "merged and developed into Ash'arism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە بەسرە و بەغدا لە عێراق.",
+    "e": [
+     [
+      "w",
+      "was an early Sunni theologian in Basra and Baghdad"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان شاگردی شافیعی یان شاگردی شاگردەکانی بوون. موحاسیبی و قەلانیسی لەوانەن.",
+     "e": [
+      [
+       "w",
+       "a group made up of mainly direct and second generation students of Al-Shafi'i"
+      ]
+     ]
+    },
+    {
+     "t": "شەهرستانی دەڵێت ئەمانە لە سەلەف بوون، بەڵام دەستیان دایە عیلمی کەلام و بیروباوەڕی سەلەفیان بە بەڵگەی ئەقڵی پشتیوانی کرد.",
+     "e": [
+      [
+       "a",
+       "وهؤلاء كانوا من جملة السلف، إلا أنهم باشروا علم الكلام"
+      ]
+     ]
+    },
+    {
+     "t": "زەهەبی، مێژوونووسی سوننە، دەڵێت تۆمەتەکانی دژی ئیبن کولاب بێبنەمان و ئەو لە هەموو زاناکانی کەلام لە سوننەتی پێغەمبەرەوە نزیکتر بووە.",
+     "e": [
+      [
+       "f",
+       "تهمت‌هایی که بر او زده‌اند باطل و بی‌اساس است"
+      ],
+      [
+       "f",
+       "بلکه او نزدیک‌ترینِ متکلمان به سنت پیغمبر"
+      ]
+     ]
+    },
+    {
+     "t": "ئەبولحەسەنی ئەشعەری لەسەر ڕێبازی ئەوان قوتابخانەکەی خۆی دامەزراند.",
+     "e": [
+      [
+       "x",
+       "based on the methodology taught to him by the Kullabi movement"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "لەگەڵ موعتەزیلەدا لەسەر قورئان ناکۆک بوون. جیاوازییان لەنێوان قسەی خوا و خوێندنەوەی ئەو قسەیەدا دەکرد.",
+     "e": [
+      [
+       "w",
+       "introducing a distinction between the words of God and its pronunciation"
+      ]
+     ]
+    },
+    {
+     "t": "لایان وابوو قسەی خوا واتایەکە لە زاتی خوادا؛ پیت و دەنگ تەنیا دەرێ دەبڕن.",
+     "e": [
+      [
+       "a",
+       "معتقدهم أن الكلام معنى قائم بنفس الرب ليس بحرف ولا صوت"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانگوت تەورات، ئینجیل، زەبوور و قورئان هەموویان یەک شتن، چونکە ئەوەی دەیبیستین گێڕانەوەی قسەی خوایە.",
+     "e": [
+      [
+       "f",
+       "تورات، انجیل، زبور و قرآن همه یک چیز بیشتر نیستند"
+      ]
+     ]
+    },
+    {
+     "t": "بەرگرییان لە بیروباوەڕی سوننە بە بەڵگەی ئەقڵی دەکرد و ڕەخنەیان لە جەهمییە، موعتەزیلە و ئەوانە دەگرت کە خوا بە مرۆڤ دەچوێنن.",
+     "e": [
+      [
+       "w",
+       "extreme criticism of Jahmites, Mu'tazilites, and anthropomorphists by using rationalistic methods"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبەکانی ئیبن کولاب نەماون. هەندێک لە قسەکانی لە «مقالات الإسلاميين»ی ئەشعەریدا ماونەتەوە.",
+     "e": [
+      [
+       "w",
+       "These books are lost, however remnants of them can be found in other works"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ibn Kullab — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ibn_Kullab"
+    },
+    "a": {
+     "title": "كلابية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/كلابية"
+    },
+    "x": {
+     "title": "Ash‘arism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ash%27arism"
+    },
+    "f": {
+     "title": "ابن کلاب — ویکی فقه",
+     "url": "https://fa.wikifeqh.ir/ابن_کلاب"
+    }
+   }
+  },
+  {
+   "id": "ashari",
+   "religion": "islam",
+   "group": "islam-sunni-creed",
+   "parent": "kullabiyya",
+   "type": "قوتابخانەی کەلامی",
+   "status": "living",
+   "names": {
+    "ku": "ئەشعەری",
+    "orig": "الأشعرية",
+    "en": "Ash‘arism",
+    "aka": [
+     "ئەشاعیرە",
+     "الأشاعرة",
+     "Ash‘arites"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی دەیەمی زایینیدا لە عێراق سەری هەڵدا، کاتێک ئەبولحەسەنی ئەشعەری موعتەزیلەی بەجێ هێشت.",
+    "e": [
+     [
+      "ei",
+      "had he not left the Mu'tazila for the party of the orthodox traditionists"
+     ],
+     [
+      "ei",
+      "theologian, and founder of the school of orthodox theology which bears his name"
+     ],
+     [
+      "w",
+      "who founded the Ash'arite school in the 10th century"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبولحەسەنی ئەشعەری لە بەسرە لەدایک بوو و لە بەغدا کۆچی دوایی کرد. نەوەی ئەبو مووسای ئەشعەریی هاوەڵ بوو.",
+    "e": [
+     [
+      "ei",
+      "was ninth in descent from the Companion Abu Musa al-Ash'ari"
+     ],
+     [
+      "ei",
+      "In later life he moved to Baghdad"
+     ],
+     [
+      "ei",
+      "873-4 at Basra, and was ninth in descent from the Companion"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەی زاناکانی شافیعی یان مالیکی بوون. وەزیری سەلجووقی نیزاموولمولک پشتیوانیی کرد و زاناکانی لە قوتابخانەکانیدا دامەزراند.",
+    "e": [
+     [
+      "e",
+      "most Ashʿarī theologians were Shāfiʿī"
+     ],
+     [
+      "e",
+      "but a large number of them were Mālikī"
+     ],
+     [
+      "e",
+      "The school received strong official support under the Seljuk vizier Niẓām al-Mulk"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ئەشعەری یەکێک لە باشترین شاگردەکانی جوببائی بوو کە سەرۆکی موعتەزیلەی بەسرە بوو. لێیان جیا بووەوە و گەڕایەوە بۆ بیروباوەڕی ئەهلی حەدیس، بەڵام بە شێوازی ئەقڵیی موعتەزیلە بەرگریی لێ کرد.",
+    "e": [
+     [
+      "ei",
+      "he defended his new beliefs by the type of rational argument which the Mu'tazila employed"
+     ],
+     [
+      "ei",
+      "He was one of the best pupils of al-Dhubba'i, head of the Mu'tazila in Basra"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە گرنگترین قوتابخانەی کەلامیی سوننە دادەنرێت. «کەلام» ئەو زانستەیە کە بە بەڵگەی ئەقڵی باس لە بیروباوەڕ دەکات.",
+     "e": [
+      [
+       "e",
+       "is commonly regarded as the most important single school of systematic theology in orthodox Islam"
+      ]
+     ]
+    },
+    {
+     "t": "لە ڕێبازەکەدا دوو قۆناغ هەیە. لە سەرەتای سەدەی دوازدەیەمەوە زمان و لۆژیکی فەلسەفەی تێکەڵ بوو.",
+     "e": [
+      [
+       "e",
+       "The history of the school can be divided into two clearly distinguishable periods"
+      ],
+      [
+       "e",
+       "the second is characterized by the language, concepts, and formal logic of philosophy"
+      ]
+     ]
+    },
+    {
+     "t": "پەیامی عەممان دەڵێت نابێت کەس ئەوانەی لەسەر بیروباوەڕی ئەشعەرین بە کافر دابنێت.",
+     "e": [
+      [
+       "am",
+       "it is neither possible nor permissible to declare whosoever subscribes to the Ash`ari creed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خوا سیفەتی ئەزەلیی هەیە، وەک زانین، بینین و قسەکردن. موعتەزیلە دەڵێن سیفەتی جیا لە زاتی خۆی نییە.",
+     "e": [
+      [
+       "ei",
+       "He held that God had eternal attributes such as knowledge, sight, speech"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان قسەی خوایە و دروستکراو نییە.",
+     "e": [
+      [
+       "ei",
+       "al-Ash'ari maintained that it was God's speech, an eternal attribute, and therefore uncreated"
+      ]
+     ]
+    },
+    {
+     "t": "ئەو وشانەی وەک «دەست» و «ڕوو»ی خوا کە لە قورئاندا هاتوون، سیفەتی ڕاستەقینەن، بەڵام چۆنییەتییان نازانرێت و هیچ شتێکی جەستەیی نین.",
+     "e": [
+      [
+       "ei",
+       "held that they were real attributes whose precise nature was unknown"
+      ]
+     ]
+    },
+    {
+     "t": "لە دواڕۆژدا خوا دەبینرێت، بەڵام تێناگەین چۆن.",
+     "e": [
+      [
+       "ei",
+       "held that the vision of God in the world to come is a reality"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو شتێک، چاک و خراپ، بە ویستی خوایە و ئەو کردەوەکانی مرۆڤ دروست دەکات.",
+     "e": [
+      [
+       "ei",
+       "everything, good and evil, is willed by God, and He creates the acts of men"
+      ]
+     ]
+    },
+    {
+     "t": "موسڵمانێک گوناهی گەورە بکات بە باوەڕدار دەمێنێتەوە، بەڵام شایانی سزایە.",
+     "e": [
+      [
+       "ei",
+       "al-Ash'ari insisted that he remained a believer, but was liable to punishment"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«اللمع» و «الإبانة» و «مقالات الإسلاميين»ی ئەشعەری کتێبە بنەڕەتییەکانن.",
+     "e": [
+      [
+       "ei",
+       "Al-Luma' and Risalat Istihsan al-khawd fi 'Ilm al-Kalam"
+      ],
+      [
+       "ei",
+       "The Theology of al-Ash'ari; al-Ibana, Hyderabad"
+      ],
+      [
+       "ei",
+       "his descriptive work, Maqalat al-Islamiyyin"
+      ]
+     ]
+    },
+    {
+     "t": "«الإرشاد»ی جووەینی (کۆچی دوایی ١٠٨٥) لە گرنگترین کتێبەکانی قۆناغی یەکەمە.",
+     "e": [
+      [
+       "e",
+       "A number of al-Juwaynī's dogmatic works have survived and are published; most important his Irshād"
+      ],
+      [
+       "e",
+       "His disciple Abū al-Maʿālī al-Juwaynī (d. 1085), known as Imām al-Ḥaramayn"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Ash‘arism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ash%27arism"
+    },
+    "e": {
+     "title": "Ash‘arīyah — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/ashariyah"
+    },
+    "ei": {
+     "title": "Abu ’l-Hasan al-Ash‘ari — Encyclopaedia of Islam (Watt)",
+     "url": "https://www.muslimphilosophy.com/ei2/ashari.htm"
+    },
+    "am": {
+     "title": "The Three Points of the Amman Message — the official site",
+     "url": "https://ammanmessage.com/the-three-points-of-the-amman-message-v-1/"
+    }
+   }
+  },
+  {
+   "id": "maturidi",
+   "religion": "islam",
+   "group": "islam-sunni-creed",
+   "parent": "hanafi",
+   "type": "قوتابخانەی کەلامی",
+   "status": "living",
+   "names": {
+    "ku": "ماتوریدی",
+    "orig": "الماتريدية",
+    "en": "Maturidism",
+    "aka": [
+     "Maturidites"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی دەیەمی زایینیدا لە سەمەرقەند سەری هەڵدا.",
+    "e": [
+     [
+      "e",
+      "Māturīd, near the Central Asian city of Samarkand"
+     ],
+     [
+      "e",
+      "He died in Samarkand"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەبو مەنسووری ماتوریدی (کۆچی دوایی ٩٤٤ی زایینی). لەسەر دەستی زانایانی حەنەفی پێ گەیشت.",
+    "e": [
+     [
+      "e",
+      "MĀTURĪDĪ, AL- (d. ah 333/944 ce)"
+     ],
+     [
+      "e",
+      "He was trained by scholars of the Ḥanafī school of Islamic law"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە سەردەمی دەوڵەتی عوسمانیدا پێگەیەکی بەرزی هەبوو. زۆربەی گەلانی تورک و موسڵمانانی ناوەڕاستی ئاسیا و باشووری ئاسیا لەسەر ئەم ڕێبازەن.",
+    "e": [
+     [
+      "w",
+      "It enjoyed a preeminent status in the Ottoman Empire"
+     ],
+     [
+      "w",
+      "most Turkic tribes, Hui people, Central Asian, and South Asian Muslims also follow the Maturidi theology"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە بیروباوەڕدا زۆربەی حەنەفییەکان لەسەر ئەم قوتابخانەیەن.",
+     "e": [
+      [
+       "t50",
+       "لأن الحنفية يتبعون في الأصول عقيدة الماتريدي"
+      ]
+     ]
+    },
+    {
+     "t": "ماتوریدی ئەو بیروباوەڕەی ڕێک خست کە پێشتر لەناو حەنەفییەکانی بەلخ و ئەودیوی جەیحووندا هەبوو.",
+     "e": [
+      [
+       "w",
+       "codified and systematized the theological Islamic beliefs already present among the Hanafi Muslim theologians of Balkh and Transoxiana"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی دەیەم و یازدەیەمدا زۆرتر بە هەوڵی تورکەکان بڵاو بووەوە، بە تایبەتی سەلجووقییەکان.",
+     "e": [
+      [
+       "e",
+       "mostly due to the earnest efforts of Turks, mainly the Saljūqids"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "مرۆڤ تەنانەت بەبێ پێغەمبەریش دەتوانێت بە ئەقڵ خوا بناسێت و ئەرکی سەرشانیەتی.",
+     "e": [
+      [
+       "e",
+       "obligation to know God and worship him through unaided reason even in the absence of a specific prophetic revelation"
+      ]
+     ]
+    },
+    {
+     "t": "هەر کردەوەیەکی مرۆڤ لە هەمان کاتدا بە توانای مرۆڤ و بە دروستکردنی خوایە.",
+     "e": [
+      [
+       "e",
+       "every act of humankind is at the same time the result of human capacity and a divine creation"
+      ]
+     ]
+    },
+    {
+     "t": "ئیمان نە زیاد دەکات نە کەم. ئیمان باوەڕی دڵ و دانپێدانانی زمانە و کردەوە بەشێک نییە لێی.",
+     "e": [
+      [
+       "e",
+       "is immutable, incapable of either decrease or increase"
+      ],
+      [
+       "e",
+       "\"consent by the heart\" (taṣdīq bi al-qalb) and \"confession by the tongue\""
+      ]
+     ]
+    },
+    {
+     "t": "ئەو ئایەتانەی باسی خوا بە شێوەی مرۆڤ دەکەن، بە واتای مەجازی لێک دەدرێنەوە نەک بە ڕواڵەت.",
+     "e": [
+      [
+       "e",
+       "the necessity of interpreting anthropomorphic expressions in the Qurʾān through metaphors and symbols"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«كتاب التوحيد»ی ماتوریدی کتێبی بنەڕەتییە. تەفسیرێکی قورئانیشی هەیە بە ناوی «تأويلات القرآن» و لە هەردووکیاندا بیری ڕوون کردووەتەوە.",
+     "e": [
+      [
+       "w",
+       "the summary of Al-Maturidi's Kitāb al-Tawḥīd"
+      ],
+      [
+       "e",
+       "a commentary on the Qurʾān entitled Kitāb taʾwilāt al-Qurʾān"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "هیچ سەرچاوەیەک پێش سەدەی چواردەیەم باسی قوتابخانەیەکی کەلامی بە ناوی ماتوریدییەوە ناکات.",
+    "e": [
+     [
+      "e",
+      "no source earlier than the fourteenth century mentions a school of theology carrying Māturīdī's name"
+     ]
+    ]
+   },
+   "sources": {
+    "w": {
+     "title": "Maturidism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maturidism"
+    },
+    "e": {
+     "title": "Māturīdī, al- — Encyclopedia of Religion",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/maturidi-al"
+    },
+    "t50": {
+     "title": "المذاهب الفقهية الأربعة وانتشارها، أحمد تيمور — ويكي مصدر، ص 50",
+     "url": "https://ar.wikisource.org/wiki/صفحة:المذاهب_الفقهية_الأربعة_وانتشارها_عند_جمهور_المسلمين.pdf/50"
+    }
+   }
+  },
+  {
+   "id": "athari",
+   "religion": "islam",
+   "group": "islam-sunni-creed",
+   "parent": "ahl-al-hadith",
+   "type": "قوتابخانەی کەلامی",
+   "status": "living",
+   "names": {
+    "ku": "ئەسەری",
+    "orig": "الأثرية",
+    "en": "Atharism",
+    "aka": [
+     "ئەهلی ئەسەر",
+     "بیروباوەڕی حەنبەلی",
+     "عقيدة الحنابلة",
+     "Traditionalist theology"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی هەشتەمی زایینیدا لەناو ئەهلی حەدیسدا سەری هەڵدا، وەک وەڵامێک بۆ عیلمی کەلام.",
+    "e": [
+     [
+      "w",
+      "it emerged as a school of theology in the late 8th century CE from the scholarly circles of Ahl al-Hadith"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "دیارترین پێشەوایان ئەحمەدی کوڕی حەنبەلە.",
+    "e": [
+     [
+      "w",
+      "under the leadership of Ahmad ibn Hanbal (780–855)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەی حەنبەلییەکان لەسەری بوون؛ سەلەفییەکانیش خۆیان بە سەر بەم ڕێبازە دەزانن.",
+    "e": [
+     [
+      "w",
+      "the overwhelming majority of Muslim scholars in the Hanbali school of jurisprudence has adhered to the Athari creed"
+     ],
+     [
+      "a",
+      "مذهب عقدي إسلامي من مذاهب أهل السنة والجماعة، يَنتسب إليه السلفيون"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە لە «أثر» هاتووە، واتە ئەوەی لە پێغەمبەر ﷺ و هاوەڵانەوە ماوەتەوە.",
+     "e": [
+      [
+       "a",
+       "سُمِّيَ الأثريون بهذا الاسم لاعتمادهم على المأثور عن الله، ورسوله، وأصحابه"
+      ]
+     ]
+    },
+    {
+     "t": "ئەسەری و حەنبەلی هەمان شت نین. هەندێک زانای حەنبەلی ڕەتیان کردووەتەوە و هەندێک زانای شافیعیش لەسەری بوون.",
+     "e": [
+      [
+       "w",
+       "it would be incorrect to consider Atharism and Hanbalism as synonymous"
+      ],
+      [
+       "w",
+       "some Shafiʽi scholars also belonged to this theological school"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەنیا قورئان و فەرموودە بە سەرچاوەی بیروباوەڕ دەزانن و گفتوگۆی ئەقڵی لەم بوارەدا قەدەغە دەکەن.",
+     "e": [
+      [
+       "w",
+       "the use of rational disputation is forbidden, even if in verifying the truth"
+      ]
+     ]
+    },
+    {
+     "t": "دەقی سیفەتەکانی خوا وەک خۆیان قبووڵ دەکەن، بەبێ پرسینی «چۆن» و بەبێ لێکدانەوەی مەجازی.",
+     "e": [
+      [
+       "w",
+       "must be accepted without a \"how\" (i.e. \"Bi-la kayfa\")"
+      ],
+      [
+       "w",
+       "Atharis oppose the use of metaphorical interpretation regarding the anthropomorphic descriptions and attributes of God"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان بە قسەی ئەزەلیی خوا دەزانن، نەک دروستکراو. ئیبن حەنبەل لەسەر ئەمە بەرانبەر خەلیفە وەستا.",
+     "e": [
+      [
+       "h",
+       "the Qurʾan is not the created but the eternal word of God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "w": {
+     "title": "Atharism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Atharism"
+    },
+    "a": {
+     "title": "أثرية — ويكيبيديا",
+     "url": "https://ar.wikipedia.org/wiki/أثرية"
+    },
+    "h": {
+     "title": "Hanbali School of Law — Encyclopedia of the Modern Middle East and North Africa",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/hanbali-school-law"
+    }
+   }
+  }
+ ]
+}

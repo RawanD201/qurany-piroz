@@ -1,0 +1,2690 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "hasidism",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "حەسیدییەت",
+    "orig": "חסידות",
+    "en": "Hasidic Judaism",
+    "aka": [
+     "حەسیدیم",
+     "Hasidism",
+     "Chassidism"
+    ]
+   },
+   "begin": {
+    "t": "لە نیوەی دووەمی سەدەی هەژدەیەمدا لە باشووری ڕۆژهەڵاتی پۆڵەندا-لیتوانیا، لە ڕۆژاوای ئۆکرانیای ئەمڕۆ، دەستی پێ کرد.",
+    "e": [
+     [
+      "ehh",
+      "emerged in Judaism and Jewry in the second half of the 18th century"
+     ],
+     [
+      "ehh",
+      "The movement began in the extreme southeast of *Poland-Lithuania"
+     ],
+     [
+      "whh",
+      "as a spiritual revival movement in contemporary Western Ukraine"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسرائیلی کوڕی ئیلعازار، ناسراو بە «بەعل شێم تۆڤ» یان بێشت. لە ساڵی ١٧٤٠ لە شارۆچکەی مێدزیبیژ نیشتەجێ بوو و لە ساڵی ١٧٦٠ مرد.",
+    "e": [
+     [
+      "whh",
+      "Israel Ben Eliezer, the \"Baal Shem Tov\", is regarded as its founding father"
+     ],
+     [
+      "vhm",
+      "In 1740, he moved to Meziboz"
+     ],
+     [
+      "vhm",
+      "He died in 1760, leaving behind Dov Baer of Mezrich as his successor"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان ئەمڕۆ لە ئیسرائیل و ویلایەتە یەکگرتووەکانی ئەمریکا دەژین.",
+    "e": [
+     [
+      "whh",
+      "reside in Israel and in the United States"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەکان زۆر جیاوازن. بە گوێرەی ویکیپیدیا لە ساڵی ٢٠١٥دا نزیکەی ٢٥٠ هەزار کەس بوون، بەڵام توێژینەوەیەکی مارتسین ڤۆجینسکی لە ساڵی ٢٠١٦دا ١٢٩ هەزار و ٢١١ خێزانی حەسیدی لە جیهاندا ژمارد.",
+    "e": [
+     [
+      "whh",
+      "there are roughly 250,000 followers of Hasidic Judaism worldwide"
+     ],
+     [
+      "whh",
+      "located 129,211 Hasidic households worldwide"
+     ]
+    ]
+   },
+   "split": {
+    "t": "نەیارەکانیان، میتناگدیم، لە ساڵی ١٧٧٢دا یەکەم «حێرێم» (بڕیاری دەرکردن لە کۆمەڵگای جوولەکە)یان لە دژی ڕاگەیاندن و کتێبەکانیان سووتاندن.",
+    "e": [
+     [
+      "ehh",
+      "In 1772 the first and second *?erem were proclaimed against the ?asidim"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "حەسیدەکان بەسەر چەندین «کۆشک» (بنەماڵەی ڕابی)دا دابەش بوون. هەر یەکەیان ڕێبەرێکی هەیە بە ناوی «ڕێبێ» کە پلەکەی بە میرات وەردەگرێت.",
+     "e": [
+      [
+       "whh",
+       "organized in independent sects known as \"courts\" or dynasties, each headed by its own hereditary male leader, a Rebbe"
+      ]
+     ]
+    },
+    {
+     "t": "پێش جەنگی جیهانیی دووەم جلوبەرگی تایبەتی ئەوان و زمانی یەدیش لەناو جوولەکەی ئەوروپای ڕۆژهەڵاتدا باو بوون. ئێستا زیاتر حەسیدەکانی پێ دەناسرێنەوە.",
+     "e": [
+      [
+       "whh",
+       "including various special styles of dress and the use of the Yiddish language"
+      ],
+      [
+       "whh",
+       "the prewar lifestyle of Eastern European Jews"
+      ]
+     ]
+    },
+    {
+     "t": "دوای نەوەیەک یان دوو ناکۆکییەکەیان لەگەڵ میتناگدیم هێور بووەوە.",
+     "e": [
+      [
+       "vhh",
+       "Within a generation or two, the rift was closed"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە خوا لە هەموو شتێکدا ئامادەیە. بێشت پشتی بەو ئایەتەی کتێبی ئیشایا دەبەست کە دەڵێت هەموو جیهان پڕە لە شکۆی خوا.",
+     "e": [
+      [
+       "whh",
+       "Teachings emphasize God's immanence in the universe"
+      ],
+      [
+       "vhm",
+       "The whole world is full of His glory"
+      ]
+     ]
+    },
+    {
+     "t": "مرۆڤ دەبێت لە هەموو کات و شوێنێکدا دڵی بە خواوە پەیوەست بێت (دێڤێکوت)، نەک تەنیا لە نوێژدا.",
+     "e": [
+      [
+       "whh",
+       "connection with him had to be pursued ceaselessly as well, in all times, places and occasions"
+      ]
+     ]
+    },
+    {
+     "t": "خواپەرستی دەبێت بە شادییەوە بێت. بێشت خەڵکی لە زوهدی توند و بەڕۆژووبوونی زۆر ئاگادار دەکردەوە.",
+     "e": [
+      [
+       "vhm",
+       "the Besht believed that a person always should be joyful"
+      ],
+      [
+       "vhm",
+       "warned people against such practices, fearing that they would lead to melancholy"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێبێ یان «تزەدیق» لای ئەوان پەیوەندییەکی نزیکتری بە خواوە هەیە و دەتوانێت دوعا و بەرەکەت بۆ شوێنکەوتووانی بهێنێت.",
+     "e": [
+      [
+       "vhm",
+       "taught that the ideal Tzaddik had a closer relationship to God than the average Jew"
+      ]
+     ]
+    },
+    {
+     "t": "بیریان زۆر پشت بە کابالا (عیرفانی جوولەکە)، بە شێوازی ئیسحاق لووریا، دەبەستێت و تا ڕادەیەک بۆ خەڵکی ئاسایی ڕوونی دەکاتەوە.",
+     "e": [
+      [
+       "whh",
+       "Hasidic thought draws heavily on Lurianic Kabbalah, and, to an extent, is a popularization of it"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "هەر لقێک کتێبی خۆی هەیە: «تانیا» لای خەبەد و کتێبەکانی نەحمان لای برێسلەڤ.",
+     "e": [
+      [
+       "whh",
+       "daily study the Tanya, the Torah Or/Likutei Torah"
+      ],
+      [
+       "whh",
+       "Breslovers study the teachings of Nachman of Breslov"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ehh": {
+     "title": "Hasidism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hasidism"
+    },
+    "whh": {
+     "title": "Hasidic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasidic_Judaism"
+    },
+    "vhm": {
+     "title": "Hasidim and Mitnagdim — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/hasidim-and-mitnagdim"
+    },
+    "vhh": {
+     "title": "Hasidism — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/hasidism"
+    }
+   }
+  },
+  {
+   "id": "chabad",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "خەبەد (لوباڤیتش)",
+    "orig": "חב\"ד",
+    "en": "Chabad-Lubavitch",
+    "aka": [
+     "لوباڤیتش",
+     "Lubavitch",
+     "Habad"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٧٧٥ لە لیۆزنۆ (بێلاڕووسی ئەمڕۆ) دامەزرا.",
+    "e": [
+     [
+      "wcb",
+      "Founded in 1775 by Rabbi Shneur Zalman of Liadi in Liozno"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شنیور زەلمانی لیادی (١٧٤٥ ـ ١٨١٢)، قوتابیی دۆڤ بێری مێزێریچ.",
+    "e": [
+     [
+      "wcb",
+      "Rabbi Shneur Zalman of Liadi (1745–1812), founded the Chabad movement in the town of Liozna"
+     ],
+     [
+      "ecb",
+      "a disciple of *Dov Baer the maggid of Mezhirich"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ساڵی ١٩٤٠ەوە ناوەندەکەیان لە گەڕەکی کراون هایتس لە برۆکلینە.",
+    "e": [
+     [
+      "wcb",
+      "Since 1940, the movement's center has been in the Crown Heights neighborhood of Brooklyn"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠١٨دا بە زیاتر لە ٩٠ هەزار کەس دادەنران، کە نزیکەی ١٣٪ی حەسیدەکانی جیهانە. ساڵانە تا ملیۆنێک جوولەکە لە چالاکییەکانیاندا بەشدار دەبن.",
+    "e": [
+     [
+      "wcb",
+      "estimated to be more than 90,000 as of 2018, accounting for 13% of the global Hasidic population"
+     ],
+     [
+      "wcb",
+      "as many as one million Jews participate in Chabad activities annually"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی مەناحێم مێندڵ شنیورسۆن لە ساڵی ١٩٩٤ کەسیان لە جێی دانەنا. هەندێک لە شوێنکەوتووانی باوەڕیان وایە ئەو مەسیحە، ئەمەش مشتومڕی لەناو جوولەکەدا دروست کردووە.",
+    "e": [
+     [
+      "wcb",
+      "Following Schneerson's death in 1994, no successor was appointed"
+     ],
+     [
+      "wcb",
+      "belief among some followers that he is the Messiah, a movement known as Chabad messianism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەی پیتی سەرەتای سێ وشەی عیبرییە: حۆخما (دانایی)، بینا (تێگەیشتن) و دەعات (زانین).",
+     "e": [
+      [
+       "wcb",
+       "Chokmah (Wisdom), Binah (Understanding), and Da'as (knowledge)"
+      ]
+     ]
+    },
+    {
+     "t": "ناوی لوباڤیتش لە شارۆچکەی لیوباڤیچی ڕووسیاوە هاتووە، کە لە ١٨١٣ تا ١٩١٥ ناوەندی بزووتنەوەکە بوو.",
+     "e": [
+      [
+       "wcb",
+       "where the movement's leadership was based from 1813 to 1915"
+      ]
+     ]
+    },
+    {
+     "t": "بە پێچەوانەی زۆربەی گرووپە حەریدییەکانی تر، لەگەڵ جوولەکەی بێپەیوەند بە ئاییندا کار دەکات و لە هەموو جیهاندا کەنیشت و قوتابخانەی هەیە.",
+     "e": [
+      [
+       "wcb",
+       "in contrast to the generally insular orientation of most Haredi groups"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئامادەییی خوا بنەمای هەموو بوونە و لە هەر شت، کار و بیرێکدا شتێکی خواوەندی هەیە.",
+     "e": [
+      [
+       "ecb",
+       "this divine presence is the foundation for all reality"
+      ],
+      [
+       "ecb",
+       "the divine element permeates every object, every act, and every thought"
+      ]
+     ]
+    },
+    {
+     "t": "مرۆڤ دەبێت بە بیرکردنەوە و تێگەیشتنی عەقڵی خوا بناسێت، نەک تەنیا بە هەست.",
+     "e": [
+      [
+       "ecb",
+       "Chabad stresses both intellectuality"
+      ],
+      [
+       "wcb",
+       "its emphasis on intellectual contemplation and kabbalistic theology"
+      ]
+     ]
+    },
+    {
+     "t": "جیهانی ماددی وەک بەرگ و دەفری ئامادەییی خوا دەبینن.",
+     "e": [
+      [
+       "ecb",
+       "physical reality is grasped as a garment or as a vessel for the divine presence"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«تانیا» (١٧٩٦) کتێبی سەرەکییانە و ڕۆژانە دەیخوێننەوە.",
+     "e": [
+      [
+       "ecb",
+       "also known as Tanya (Slavuta, 1796)"
+      ],
+      [
+       "wcb",
+       "The Tanya is the central book of Chabad thought and is studied daily"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wcb": {
+     "title": "Chabad — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chabad"
+    },
+    "ecb": {
+     "title": "Chabad — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/chabad"
+    }
+   }
+  },
+  {
+   "id": "satmar",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "ساتمار",
+    "orig": "סאטמאר",
+    "en": "Satmar",
+    "aka": [
+     "ساتمەر"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٠٥ لە شاری ساتمار (ساتوو مارێی ئەمڕۆی ڕۆمانیا) دامەزرا.",
+    "e": [
+     [
+      "wsa",
+      "founded in 1905 by Rabbi Joel Teitelbaum"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆئێل تایتلباوم. سەرچاوەکان لەسەر ساڵی لەدایکبوونی ڕێک نین (١٨٨٧ یان ١٨٨٨) و لە ساڵی ١٩٧٩ مرد.",
+    "e": [
+     [
+      "wsa",
+      "Rabbi Joel Teitelbaum (1887–1979)"
+     ],
+     [
+      "ete",
+      "of satmar (1888–1979)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گەورەترین کۆمەڵگاکانیان لە ویلیامسبێرگ لە برۆکلین و کیریاس جۆئێل لە نیویۆرکن.",
+    "e": [
+     [
+      "wsa",
+      "South Williamsburg, Brooklyn, and Kiryas Joel, New York"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "توێژینەوەی ڤۆجینسکی، دەوروبەری ٢٠١٦، ٢٦ هەزار و ٧٨ خێزانی ژمارد و وەک گەورەترین گرووپی حەسیدی دایناون.",
+    "e": [
+     [
+      "wsa",
+      "around 2016, the group consisted of 26,078 households"
+     ],
+     [
+      "wsa",
+      "being the largest Hasidic group in the world"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی مۆشە تایتلباوم لە ساڵی ٢٠٠٦دا بوون بە دوو بەش: یەکێکیان شوێن ئارۆنی کوڕی کەوت و ئەوی تریان شوێن زەلمان لەیبی کوڕی.",
+    "e": [
+     [
+      "wsa",
+      "Since Moshe's death in 2006, the dynasty has been divided between his two sons, Aaron and Zalman Leib"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لقێکی بنەماڵەی سیگێتە. دوای جەنگی جیهانیی دووەم لە نیویۆرک سەرلەنوێ دامەزرایەوە.",
+     "e": [
+      [
+       "wsa",
+       "It is a branch of the Siget Hasidic court. Following World War II, it was re-established in New York"
+      ]
+     ]
+    },
+    {
+     "t": "زمانی سەرەکییان یەدیشە و کولتووری نوێ ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "wsa",
+       "complete rejection of modern culture"
+      ],
+      [
+       "wsa",
+       "a distinct variety of Galician Yiddish, which is also the primary language used by its members"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دژی زایۆنیزم و دەوڵەتی ئیسرائیلن. لایان وایە جوولەکە دەبێت لە تاراوگەدا چاوەڕێی مەسیح بکات و دامەزراندنی دەوڵەت شکاندنی ئەو سێ سوێندەیە کە بە گوێرەی تەلموود گەلی ئیسرائیل خواردوویەتی.",
+     "e": [
+      [
+       "ete",
+       "the establishment of the State of Israel constitute a violation of the three oaths"
+      ],
+      [
+       "ete",
+       "a violation of the three oaths which the people of Israel were made to swear"
+      ]
+     ]
+    },
+    {
+     "t": "بەشداریی هەڵبژاردنەکانی ئیسرائیل قەدەغە دەکەن.",
+     "e": [
+      [
+       "wsa",
+       "a ban of voting or affiliating with the state's institutions"
+      ]
+     ]
+    },
+    {
+     "t": "تایتلباوم دژی بەکارهێنانی عیبری وەک زمانی قسەکردن بوو، چونکە لای ئەو زمانی پیرۆزی دنیایی دەکرد.",
+     "e": [
+      [
+       "ete",
+       "opposed the use of Hebrew as the spoken language, since this has secularized the holy tongue"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ڤایۆئێل مۆشە» (١٩٥٩) بنەمای ئایینیی دژایەتییەکەیان بۆ زایۆنیزم ڕوون دەکاتەوە.",
+     "e": [
+      [
+       "wsa",
+       "In 1959, he enunciated his theological response in the book Vayoel Moshe"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wsa": {
+     "title": "Satmar — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Satmar"
+    },
+    "ete": {
+     "title": "Teitelbaum — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/teitelbaum"
+    }
+   }
+  },
+  {
+   "id": "ger",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "گێر (گوور)",
+    "orig": "גער / גור",
+    "en": "Ger",
+    "aka": [
+     "گوور",
+     "Gur",
+     "Gerrer"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٥٩ لە گورا کالڤاریا لە نزیک وارشۆ دامەزرا.",
+    "e": [
+     [
+      "ege",
+      "existed in Poland from 1859 to 1939"
+     ],
+     [
+      "ege",
+      "S.E. of Warsaw, Poland"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسحاق مێئیر ئەلتەر، کە بە «خیدووشێی هاریم» ناسراوە و لە ١٨٦٦ مرد. لەسەر ساڵی لەدایکبوونی ڕێک نین: ئینسایکلۆپیدیای جودایکا ١٧٨٩ و ویکیپیدیا ١٧٩٨ دەنووسێت.",
+    "e": [
+     [
+      "ege",
+      "isaac meir rothenberg alter (1789–1866)"
+     ],
+     [
+      "wge",
+      "founded by Yitzchak Meir Alter (1798–1866)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دوای هۆلۆکۆست (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) ناوەندەکەیان چووە ئۆرشەلیم.",
+    "e": [
+     [
+      "ege",
+      "subsequently the center moved to Ere? Israel, under the Gur rabbi residing in Jerusalem"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "پێش هۆلۆکۆست زیاتر لە سەد هەزار کەس دادەنران. لە ساڵی ٢٠٢٤ نزیکەی ١٥ هەزار خێزان بوون.",
+    "e": [
+     [
+      "wge",
+      "estimated to number in excess of 100,000"
+     ],
+     [
+      "wge",
+      "As of 2024 the movement was based in Jerusalem and its membership is estimated at 15,000 families"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ساڵی ٢٠١٩ نزیکەی سێ سەد خێزان لەگەڵ شائوول ئەلتەر جیا بوونەوە.",
+    "e": [
+     [
+      "wge",
+      "In 2019, some 300 families of followers led by Shaul Alter, split off from the dynasty"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گەورەترین بنەماڵەی حەسیدیی ئیسرائیلە.",
+     "e": [
+      [
+       "wge",
+       "making Ger the largest Hasidic dynasty in Israel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێبازەکەی لە پشیسوخا و کۆتسکەوە هاتووە: گرنگی بە قووڵیی بیر، گەڕان بەدوای ڕاستیدا و خۆچاککردنی بەردەوام دەدات.",
+     "e": [
+      [
+       "ege",
+       "emphasizing profundity of thought in the search after truth and the inner promptings of the heart"
+      ]
+     ]
+    },
+    {
+     "t": "سیمخا بونیمی پشیسوخا، کە قوتابخانەی فیکریی ئەوانە، عەقڵانییەتی تەلموودی و ڕاستگۆییی کەسیی فێر دەکرد.",
+     "e": [
+      [
+       "wge",
+       "preached the ideals of Talmudic rationalism and the pursuit of personal authenticity"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "ege": {
+     "title": "Gora Kalwaria (Ger) — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/gora-kalwaria"
+    },
+    "wge": {
+     "title": "Ger (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ger_(Hasidic_dynasty)"
+    }
+   }
+  },
+  {
+   "id": "belz",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "بێلز",
+    "orig": "בעלזא",
+    "en": "Belz",
+    "aka": [
+     "Belzer"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی نۆزدەیەمدا لە شارۆچکەی بێلز لە ڕۆژاوای ئۆکرانیا دامەزرا.",
+    "e": [
+     [
+      "wbe",
+      "The group was founded in the early 19th century by Rabbi Shalom Rokeach"
+     ],
+     [
+      "wbe",
+      "founded in the town of Belz in Western Ukraine"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شالۆم ڕۆکێئاح (١٧٧٩ ـ ١٨٥٥).",
+    "e": [
+     [
+      "ebe",
+      "The founder of the dynasty, shalom roke'a? (1779–1855)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمڕۆ کۆمەڵگای گەورەیان لە ئیسرائیل، ئەوروپای ڕۆژاوا و وڵاتە ئینگلیزیزمانەکاندا هەیە.",
+    "e": [
+     [
+      "wbe",
+      "Belz has sizable communities in Israel, Western Europe, and the Anglosphere"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بوو بە ناوەندی حەسیدییەتی گالیسیا.",
+     "e": [
+      [
+       "ebe",
+       "Belz became the center of Galician ?asidism"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی حەسیدەکانی بێلز لە هۆلۆکۆستدا (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) کوژران. ئارۆن ڕۆکێئاح دەرباز بوو و لە ئیسرائیل کۆمەڵگاکەی دامەزراندەوە.",
+     "e": [
+      [
+       "wbe",
+       "most of the Belz Hasidim were murdered in the Holocaust. Aharon re-established the Hasidic community in Israel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شالۆم ڕۆکێئاح گرنگیی زۆری بە خوێندنی تەلموود دەدا و ئەو بنەمایەی لەناو حەسیدییەتدا بەهێز کرد.",
+     "e": [
+      [
+       "ebe",
+       "he stressed the importance of talmudic study and strengthened the principle of learning in ?asidism"
+      ]
+     ]
+    },
+    {
+     "t": "لە مێژوودا دژی ڕۆشنگەریی جوولەکە (هەسکالا) بوون و هەموو بیرێکی نوێی دەرەوەی ئۆرتۆدۆکسیان ڕەت دەکردەوە.",
+     "e": [
+      [
+       "ebe",
+       "adopted an extreme stand and resisted every new idea emanating from non-Orthodox circles"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wbe": {
+     "title": "Belz (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Belz_(Hasidic_dynasty)"
+    },
+    "ebe": {
+     "title": "Belz — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/belz"
+    }
+   }
+  },
+  {
+   "id": "vizhnitz",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "ڤیژنیتس",
+    "orig": "ויזשניץ",
+    "en": "Vizhnitz",
+    "aka": [
+     "Viznitz"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمدا لە ڤیژنیتسیا لە بوکۆڤینا (ئۆکرانیای ئەمڕۆ) دامەزرا.",
+    "e": [
+     [
+      "wvi",
+      "a town in present-day Ukraine (then, a village in Austrian Bukovina)"
+     ],
+     [
+      "evi",
+      "founded by menahem mendel ben ?ayyim hager (1830–1884)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مەناحێم مێندڵ هاگەر (١٨٣٠ ـ ١٨٨٤)، کە دوای مردنی باوکی لە ساڵی ١٨٥٤ سەرۆکایەتیی گرتە دەست.",
+    "e": [
+     [
+      "evi",
+      "founded by menahem mendel ben ?ayyim hager (1830–1884)"
+     ],
+     [
+      "evi",
+      "After the death of his father, the ?addik of Kosov (1854)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئیسرائیل ناوەندی سەرەکییان بنێی بەڕاکە.",
+    "e": [
+     [
+      "evi",
+      "The successors of the Vizhnitz dynasty in Bene-Berak, Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باڕوخ هاگەر، کوڕە گەورەکەی مەناحێم مێندڵ، نۆ کوڕی هەبوو. حەوتیان بوون بە ڕابیی حەسیدی و ئەمە بووە هۆی دابەشبوون و ناکۆکی.",
+     "e": [
+      [
+       "evi",
+       "a fact which contributed to divisions among the ?asidim and gave rise to controversy"
+      ],
+      [
+       "evi",
+       "Seven of his nine sons"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئیسرائیل قوتابخانەی ئایینی و خانووبەرەیان بۆ حەسیدەکانیان دامەزراند.",
+     "e": [
+      [
+       "evi",
+       "in Israel they established yeshivot and housing for their ?asidim"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێبازەکەیان گرنگی بە خۆشەویستیی خەڵک بۆ ڕێبێ و نوێژی پڕجۆش دەدات.",
+     "e": [
+      [
+       "whh",
+       "espouse a charismatic-populist line centered on the admiration of the masses for the tzaddik"
+      ]
+     ]
+    },
+    {
+     "t": "مەناحێم مێندڵ بە کرداری چاکە، دڵسۆزی لە نوێژدا و خۆشەویستیی خاکی ئیسرائیل ناسرابوو.",
+     "e": [
+      [
+       "wvi",
+       "for his charitable acts, sincerity in prayer, and love for Eretz Yisrael"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«تسەماح تسەدیق» (١٨٨٥)ی مەناحێم مێندڵ لە گیانی کابالای حەسیدیدا نووسراوە.",
+     "e": [
+      [
+       "evi",
+       "?addik (1885) was written in the spirit of ?asidic Kabbalah"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wvi": {
+     "title": "Vizhnitz (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Vizhnitz_(Hasidic_dynasty)"
+    },
+    "evi": {
+     "title": "Vizhnitz — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/vizhnitz"
+    },
+    "whh": {
+     "title": "Hasidic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasidic_Judaism"
+    }
+   }
+  },
+  {
+   "id": "breslov",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "برێسلەڤ",
+    "orig": "ברסלב",
+    "en": "Breslov",
+    "aka": [
+     "براتسلاڤ",
+     "Bratslav",
+     "Breslev"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی نۆزدەیەمدا لە شارۆچکەی براتسلاڤی ئۆکرانیا شێوەی گرت.",
+    "e": [
+     [
+      "vbr",
+      "where Nachman spent most of the last eight years of his life"
+     ],
+     [
+      "wbr",
+      "founded by Nachman of Breslov (1772–1810)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی نەحمانی برێسلەڤ (١٧٧٢ ـ ١٨١٠)، لە نەوەی بەعل شێم تۆڤ.",
+    "e": [
+     [
+      "wbr",
+      "founded by Nachman of Breslov (1772–1810), a great-grandson of the Baal Shem Tov"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئیسرائیل، ئەمریکا و بەریتانیا بڵاون. زۆر جوولەکەی یەمەنی و میزراحیش چوونەتە ڕیزیان.",
+    "e": [
+     [
+      "wbr",
+      "The movement was regenerated in the United Kingdom, the United States, and Israel"
+     ],
+     [
+      "wbr",
+      "with large numbers of Yemenite Jews and other Mizrahi Jews joining the sect"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەی تەواویان نازانرێت، چونکە لیستی ئەندامیان نییە. لە جەژنی سەری ساڵدا زیاتر لە ٧٠ هەزار پیاو و کوڕ دەچنە سەر گۆڕی نەحمان لە ئومان.",
+    "e": [
+     [
+      "vbr",
+      "no membership list is kept"
+     ],
+     [
+      "wbr",
+      "with upwards of 70,000 men and boys arriving each Rosh Hashana"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "نەحمان جێنشینی دیاری نەکرد، بۆیە ڕێبەری زیندوویان نییە و هەندێک بە «حەسیدە مردووەکان» ناویان دەبەن.",
+     "e": [
+      [
+       "wbr",
+       "Nachman did not designate a successor"
+      ],
+      [
+       "wbr",
+       "sometimes referred to as the \"dead Hasidim\""
+      ]
+     ]
+    },
+    {
+     "t": "لقێکیان بە ناوی «نا ناخ» شوێن ڕابی ئیسرائیل بێر ئۆدێسەر کەوتوون. ناوەکەیان لە وتەیەکەوە هاتووە کە لە ناوی نەحمان دروست کراوە.",
+     "e": [
+      [
+       "wnn",
+       "The subgroup was founded by Rabbi Yisroel Ber Odesser"
+      ],
+      [
+       "wnn",
+       "a subgroup of Breslover Hasidim that follows the teachings of Rabbi Nachman"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خواپەرستی بە شادی. نەحمان گوتوویەتی دڵخۆشبوونی هەمیشەیی فەرمانێکی گەورەی خوایە.",
+     "e": [
+      [
+       "vbr",
+       "It's a great mitzvah always to be happy"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژانە کاتێک بەتەنیا لەگەڵ خوادا بە زمانی خۆیان قسە دەکەن (هیتبۆدێدوت).",
+     "e": [
+      [
+       "vbr",
+       "try to spend an hour alone with G­d each day"
+      ]
+     ]
+    },
+    {
+     "t": "هەموو کەسێک دەتوانێت بە هەڵبژاردنی ئازادی خۆی بگاتە بەرزترین پلە.",
+     "e": [
+      [
+       "vbr",
+       "Everyone can attain the highest level"
+      ]
+     ]
+    },
+    {
+     "t": "نەحمان لای ئەوان «تزەدیقی ڕاستەقینە»یە.",
+     "e": [
+      [
+       "wbr",
+       "In Breslov thought, the \"true tzadik\" is Nachman himself"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی سەرەکییان «لیکووتێی مۆهاران»ە لەگەڵ چیرۆکەکانی نەحمان.",
+     "e": [
+      [
+       "ebr",
+       "His book Likkutei Moharan (1808) contains theoretical homilies"
+      ],
+      [
+       "whh",
+       "additional to his \"tales\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "vbr": {
+     "title": "Breslov Hasidism — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/breslov-hasidism"
+    },
+    "wbr": {
+     "title": "Breslov — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Breslov"
+    },
+    "wnn": {
+     "title": "Na Nach — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Na_Nach"
+    },
+    "ebr": {
+     "title": "Nahman of Bratslav — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nahman-bratslav"
+    },
+    "whh": {
+     "title": "Hasidic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasidic_Judaism"
+    }
+   }
+  },
+  {
+   "id": "sanz",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "سانز",
+    "orig": "צאנז",
+    "en": "Sanz",
+    "aka": [
+     "Tsanz",
+     "Sandz"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی نۆزدەیەمدا لە شاری نۆڤی سۆنچ لە گالیسیا دامەزرا.",
+    "e": [
+     [
+      "eha2",
+      "originating in western Galicia in the mid-19th century"
+     ],
+     [
+      "wsz",
+      "originating in the city of Sanz (Nowy Sącz) in Galicia"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خاییم هالبێرشتام (١٧٩٣ ـ ١٨٧٦)، کە کتێبی «دیڤرێی خاییم»ی نووسیوە.",
+    "e": [
+     [
+      "wsz",
+      "founded by the rebbe Rabbi Chaim Halberstam (1793–1876)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دوای مردنی کوڕ و زاواکانی لە شارەکانی خۆیان چەندین کۆشکی جیایان دامەزراند. بۆبۆڤ و کلاوسنبێرگ لەمانەوە هاتوون.",
+     "e": [
+      [
+       "wsz",
+       "his six sons and his seven sons-in-law built courtyards with new names"
+      ],
+      [
+       "wsz",
+       "father of Rabbi Shlomo Halberstam, the first Bobover Rebbe"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئەم ماڵە بەوە ناسراوە کە لە جێبەجێکردنی شەریعەتدا زۆر ورد و توندن.",
+     "e": [
+      [
+       "whh",
+       "are among the most meticulous in the Orthodox world in practice"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eha2": {
+     "title": "Halberstam — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/halberstam"
+    },
+    "wsz": {
+     "title": "Sanz (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sanz_(Hasidic_dynasty)"
+    },
+    "whh": {
+     "title": "Hasidic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasidic_Judaism"
+    }
+   }
+  },
+  {
+   "id": "bobov",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "sanz",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "بۆبۆڤ",
+    "orig": "באבוב",
+    "en": "Bobov",
+    "aka": [
+     "Bobover"
+    ]
+   },
+   "begin": {
+    "t": "لە شارۆچکەی بۆبۆڤا لە گالیسیا لە باشووری پۆڵەندا دەستی پێ کرد.",
+    "e": [
+     [
+      "wbb",
+      "originated in Bobowa, Galicia, in southern Poland"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شلۆمۆ هالبێرشتام (١٨٤٧ ـ ١٩٠٥)، نەوەی خاییمی سانز.",
+    "e": [
+     [
+      "ebb",
+      "that began with Solomon *Halberstam (1847–1905)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندیان لە گەڕەکی بۆرۆ پارک لە برۆکلینە.",
+    "e": [
+     [
+      "wbb",
+      "now headquartered in the neighborhood of Borough Park, in Brooklyn"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "دوای جەنگی جیهانیی دووەم تەنیا سێ سەد کەسیان مابوون. دواتر گەیشتنە زیاتر لە بیست هەزار و هەندێک تا سەد هەزاریش دەڵێن.",
+    "e": [
+     [
+      "ebb",
+      "At the end of World War ii, only 300 Bobover ?asidim remained"
+     ],
+     [
+      "ebb",
+      "to well over 20,000 ?asidim around the world. Some estimate that there were as many as 100,000"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی نەفتالی هالبێرشتام (٢٠٠٥) بوون بە دوو بەش: بۆبۆڤ و لقێکی جیاوە بە ناوی «بۆبۆڤ-٤٥»ەوە.",
+    "e": [
+     [
+      "ebb",
+      "his son Naftali (1931–2005)"
+     ],
+     [
+      "wbb",
+      "as leader of Bobov-45, a breakaway faction"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم قوتابخانەی ئایینی (یەشیڤا)ی پۆڵەندا لەلایەن دامەزرێنەری ئەم بنەماڵەیەوە لە ساڵی ١٨٨١ کرایەوە.",
+     "e": [
+      [
+       "wbb",
+       "was established by the first Bobover Rebbe in 1881"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێبەری دووەمیان لەگەڵ دوو کوڕ و چەند کەسێکی خێزانەکەی لە هۆلۆکۆستدا (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) کوژران. شلۆمۆی کوڕی لە ئەمریکا کۆمەڵگاکەی دامەزراندەوە.",
+     "e": [
+      [
+       "ebb",
+       "perished at the hands of the Nazis in the Holocaust"
+      ],
+      [
+       "ebb",
+       "His son Solomon (1908–2000) managed to escape the Nazis"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان لە ناکۆکیی نێوان گرووپە حەسیدییەکان دوور دەگرن.",
+     "e": [
+      [
+       "ebb",
+       "steered clear of the disputes that have marred the relationships between other ?asidic groups"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئیسرائیل زایۆنی نین، بەڵام ڕووبەڕووی دەوڵەتیش نابنەوە.",
+     "e": [
+      [
+       "ebb",
+       "a non-confrontational but non-Zionist stance"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wbb": {
+     "title": "Bobov (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bobov_(Hasidic_dynasty)"
+    },
+    "ebb": {
+     "title": "Bobov — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bobov"
+    }
+   }
+  },
+  {
+   "id": "sanz-klausenburg",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "sanz",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "سانز-کلاوسنبێرگ",
+    "orig": "צאנז-קלויזנבורג",
+    "en": "Sanz-Klausenburg",
+    "aka": [
+     "Klausenburg"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٢٧ لە کلوژ (کلاوسنبێرگ) لە ترانسیلڤانیا دامەزرا.",
+    "e": [
+     [
+      "wkl",
+      "founded by Rabbi Yekusiel Yehudah Halberstam in 1927"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یێکوتیئێل یەهوودا هالبێرشتام. ویکیپیدیا ساڵی ١٩٠٥ و ئینسایکلۆپیدیای جودایکا ١٩٠٤ بۆ لەدایکبوونی دەنووسن؛ لە ساڵی ١٩٩٤ مرد.",
+    "e": [
+     [
+      "eha2",
+      "jekuthiel judah (1904–1994)"
+     ],
+     [
+      "wyh",
+      "January 10, 1905 – June 18, 1994"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی بوون بە دوو بەش: یەکێک لە نیویۆرک و یەکێک لە کیریات سانز لە نەتانیا.",
+    "e": [
+     [
+      "wkl",
+      "the movement was split into two separate movements after his death, headed by his two sons"
+     ],
+     [
+      "wkl",
+      "based in Kiryat Sanz, Netanya, Israel"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ژنەکەی و یازدە منداڵی ڕابی هالبێرشتام لە هۆلۆکۆستدا (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) کوژران.",
+     "e": [
+      [
+       "eha2",
+       "his wife and 11 children perished in the Holocaust"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٥٦ شارۆچکەی کیریات سانزی لە نزیک نەتانیا دامەزراند.",
+     "e": [
+      [
+       "eha2",
+       "In 1956 he founded Kiryat Zanz near *Netanyah in Israel"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک هەموو لقەکانی ماڵی سانز، وردی و توندیی زۆر لە جێبەجێکردنی شەریعەتدا دەنوێنن.",
+     "e": [
+      [
+       "whh",
+       "Prominent examples are the House of Sanz and its scions"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wkl": {
+     "title": "Klausenburg (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Klausenburg_(Hasidic_dynasty)"
+    },
+    "eha2": {
+     "title": "Halberstam — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/halberstam"
+    },
+    "wyh": {
+     "title": "Yekusiel Yehudah Halberstam — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yekusiel_Yehudah_Halberstam"
+    },
+    "whh": {
+     "title": "Hasidic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasidic_Judaism"
+    }
+   }
+  },
+  {
+   "id": "karlin-stolin",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "کارلین-ستۆلین",
+    "orig": "קרלין-סטולין",
+    "en": "Karlin-Stolin",
+    "aka": [
+     "Karliner",
+     "Stoliner"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای ساڵانی ١٧٦٠دا لە کارلین (بێلاڕووسی ئەمڕۆ) یەکەم کۆبوونەوەی نوێژی حەسیدییان دامەزرا.",
+    "e": [
+     [
+      "eks",
+      "in the early 1760s, he founded the first ?asidic *minyan in Karlin"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئارۆنی کارلین (١٧٣٦ ـ ١٧٧٢)، پێشەنگی حەسیدییەت لە لیتوانیا.",
+    "e": [
+     [
+      "eks",
+      "Aaron the Great\" (1736–1772), the pioneer of ?asidism in Lithuania"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان ئەمڕۆ لە ئۆرشەلیم و دەوروبەری دەژین.",
+    "e": [
+     [
+      "wks",
+      "most of the Karlin-Stolin Hasidim reside in or around Jerusalem"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە لیتوانیا ناوی «کارلینەر» بوو بە هاوواتای حەسید.",
+     "e": [
+      [
+       "eks",
+       "became a synonym for \"?asid\" in Lithuania"
+      ]
+     ]
+    },
+    {
+     "t": "زۆریان لە هۆلۆکۆستدا (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) کوژران، بەڵام بنەماڵەکە مایەوە.",
+     "e": [
+      [
+       "wks",
+       "After the murder of many of its followers by Nazi Germany in the Holocaust, the dynasty continued to exist"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئارۆن خەمۆکیی بە «نزمترین چاڵ» دەزانی و دەیگوت شادی لە پیرۆزییەوە دێت.",
+     "e": [
+      [
+       "eks",
+       "He regarded melancholy as \"the lowest abyss,\" while joy stems from sanctity"
+      ]
+     ]
+    },
+    {
+     "t": "داوای لە قوتابییەکانی دەکرد هەموو ڕۆژێک میشنا بخوێنن و هەفتەی ڕۆژێک بۆ تەوبە و خوێندن گۆشەگیر بن.",
+     "e": [
+      [
+       "eks",
+       "He instructed his ?asidim to study the Mishnah daily"
+      ],
+      [
+       "eks",
+       "seclusion, one day every week in a special room"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eks": {
+     "title": "Karlin — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/karlin"
+    },
+    "wks": {
+     "title": "Karlin-Stolin — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Karlin-Stolin"
+    }
+   }
+  },
+  {
+   "id": "chernobyl",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "چێرنۆبڵ",
+    "orig": "טשערנאביל",
+    "en": "Chernobyl",
+    "aka": [
+     "بنەماڵەی توێرسکی",
+     "Twersky"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەژدەیەمدا لە شاری چێرنۆبڵی ئۆکرانیا دامەزرا.",
+    "e": [
+     [
+      "etw",
+      "menahem nahum ben ?evi of Chernobyl (1730–1787)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "مەناحێم ناحوم توێرسکی (١٧٣٠ ـ ١٧٨٧)، قوتابیی بەعل شێم تۆڤ و نووسەری کتێبی «مێئۆر عێناییم»ە.",
+    "e": [
+     [
+      "etw",
+      "menahem nahum ben ?evi of Chernobyl (1730–1787)"
+     ],
+     [
+      "wcr",
+      "was a disciple of the Baal Shem Tov"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەدەی نۆزدەیەمدا کۆشکەکانی ئەم خێزانە لەناو جوولەکەی ئۆکرانیادا زۆر بەهێز بوون.",
+     "e": [
+      [
+       "etw",
+       "dominated Ukrainian-Russian Jewry throughout the 19th century"
+      ]
+     ]
+    },
+    {
+     "t": "سکڤێر، تریسک، ڕاخماستریڤکا و هۆرنۆستایپڵ لقەکانین. کۆشکی ناوەندی ئەمڕۆ لە بنێی بەڕاکە.",
+     "e": [
+      [
+       "wcr",
+       "the dynasties of Chernobyl, Skver, Trisk, Rachmastrivka, Hornosteipel"
+      ],
+      [
+       "wcr",
+       "The central court is in Bnei Brak"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "وەک هەموو حەسیدەکان شوێن ڕێبێیەک (ڕێبەری حەسیدی) دەکەون و باوەڕیان وایە نزیکبوونەوە لە خوا لە ڕێگەی ئەوەوە ئاسانتر دەبێت.",
+     "e": [
+      [
+       "whh",
+       "a spiritual authority with whom the follower must bond to gain closeness to God"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "etw": {
+     "title": "Twersky — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/twersky"
+    },
+    "wcr": {
+     "title": "Chernobyl (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chernobyl_(Hasidic_dynasty)"
+    },
+    "whh": {
+     "title": "Hasidic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hasidic_Judaism"
+    }
+   }
+  },
+  {
+   "id": "skver",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "chernobyl",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "سکڤێر",
+    "orig": "סקווירא",
+    "en": "Skver",
+    "aka": [
+     "Skverer",
+     "Square"
+    ]
+   },
+   "begin": {
+    "t": "لە ناوەڕاستی سەدەی نۆزدەیەمدا لە شاری سکڤیرای ئۆکرانیا دامەزرا.",
+    "e": [
+     [
+      "wsk",
+      "in present-day Ukraine during the mid-19th century"
+     ],
+     [
+      "esk",
+      "During the 1840s the ?addik R. Isaac Twersky (of the Chernobyl dynasty) settled in Skvira"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسحاق توێرسکی، یەکێک لە هەشت کوڕەکەی موردخایی چێرنۆبڵ.",
+    "e": [
+     [
+      "wsk",
+      "was one of the eight sons of Rabbi Mordechai, the Maggid of Chernobyl"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندی گەورەترین لقیان شارۆچکەی نیو سکوێری نیویۆرکە.",
+    "e": [
+     [
+      "wsk",
+      "headquartered in New Square, New York"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "داڤید توێرسکی ڕێبەری گەورەترین لقیانە و لقێکی تریش لە بۆرۆ پارک هەیە.",
+     "e": [
+      [
+       "wsk",
+       "David Twersky, who leads the largest and most prominent branch"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێنمایییەکانی ئیسحاق بە زارەکی ماونەتەوە و لە کتێبێکی ساڵانی دواییدا کۆ کراونەتەوە.",
+     "e": [
+      [
+       "wsk",
+       "a collection of oral teachings called \"Yalkut Meorei Or\""
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wsk": {
+     "title": "Skver (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Skver_(Hasidic_dynasty)"
+    },
+    "esk": {
+     "title": "Skvira — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/skvira"
+    }
+   }
+  },
+  {
+   "id": "ruzhin",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "ڕوژین (بۆیان و سادیگورا)",
+    "orig": "רוזשין",
+    "en": "Ruzhin (Boyan, Sadigura)",
+    "aka": [
+     "Rizhin",
+     "Boyan",
+     "Sadigura"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمدا لە شارۆچکەی ڕوژینی ئۆکرانیا دامەزرا.",
+    "e": [
+     [
+      "wru",
+      "founded by Rabbi Yisroel Friedman (1796–1850) in the town of Ruzhyn, Ukraine"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسرائیل فریدمان. ساڵی لەدایکبوونی ١٧٩٦ یان ١٧٩٧ نووسراوە و لە ١٨٥٠ مرد. لە نەوەی دۆڤ بێری مێزێریچ بوو.",
+    "e": [
+     [
+      "wru",
+      "founded by Rabbi Yisroel Friedman (1796–1850)"
+     ],
+     [
+      "eru",
+      "(Friedmann ; 1797–1850), ?asidic leader. Israel was a great-grandson of Dov Baer"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کوڕ و نەوەکانی چەند بنەماڵەیەکیان دامەزراند: بۆیان، سادیگورا، چۆرتکۆڤ، حوسیاتین، بوهوش و شتیفانێشت.",
+     "e": [
+      [
+       "wru",
+       "are Bohush, Boyan, Chortkov, Husiatyn, Sadigura, and Shtefanesht"
+      ]
+     ]
+    },
+    {
+     "t": "بۆیان ناوەندی لە ئۆرشەلیمە.",
+     "e": [
+      [
+       "wbo",
+       "The Hasidut is headquartered in Jerusalem"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئیسرائیل فریدمان وەک پاشا بە شکۆ دەژیا و هۆکارێکی ئایینیی بۆ ئەو شێوازە دەهێنایەوە.",
+     "e": [
+      [
+       "eru",
+       "lived in great luxury and unusual splendor"
+      ],
+      [
+       "eru",
+       "The ideological explanation given by Israel himself for his mode of behavior"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wru": {
+     "title": "Ruzhin (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ruzhin_(Hasidic_dynasty)"
+    },
+    "eru": {
+     "title": "Ruzhin, Israel — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ruzhin-israel"
+    },
+    "wbo": {
+     "title": "Boyan (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Boyan_(Hasidic_dynasty)"
+    }
+   }
+  },
+  {
+   "id": "munkacs",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "مونکاچ",
+    "orig": "מונקאטש",
+    "en": "Munkacs",
+    "aka": [
+     "Munkatch"
+    ]
+   },
+   "begin": {
+    "t": "لە شاری مونکاچ (موکاچێڤۆی ئەمڕۆی ئۆکرانیا) لە سەدەی نۆزدەیەمدا دامەزرا.",
+    "e": [
+     [
+      "wmu",
+      "the rabbi of the town of Strzyżów (1858–1882) and Munkács (1882–1893)"
+     ],
+     [
+      "wmu",
+      "Munkács, Hungary (now Mukachevo, Ukraine)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شلۆمۆ سپیرا، نەوەی تسڤی ئەلیمێلێخی دینۆڤ.",
+    "e": [
+     [
+      "wmu",
+      "It was founded by Polish-born Grand Rebbe Shlomo Spira"
+     ],
+     [
+      "wmu",
+      "The dynasty traces its roots to Grand Rebbe Zvi Elimelech Spira (1783–1841)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "گەورەترین کۆمەڵگاکانیان لە نیویۆرکن: بۆرۆ پارک، ویلیامسبێرگ و مۆنسی.",
+    "e": [
+     [
+      "wmu",
+      "The largest communities of Munkacs are in New York"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەیان حەسیدیی هەنگارین.",
+     "e": [
+      [
+       "wmu",
+       "comprising mostly Hungarian Hasidic Jews"
+      ]
+     ]
+    },
+    {
+     "t": "ڕابیی مونکاچ لە ساڵانی دوای ١٩١٨ مشتومڕێکی توندی لەگەڵ ڕێبەری بێلزدا هەبوو.",
+     "e": [
+      [
+       "ebe",
+       "In 1918 he moved to Munkács"
+      ],
+      [
+       "ebe",
+       "became embroiled in a bitter quarrel with the ?addik of Munkács"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕێبازەکەیان لە حەسیدییەتی پۆڵەنداوە هاتووە. تسڤی ئەلیمێلێخ سپیرا، باپیری دامەزرێنەرەکەیان، شوێنکەوتووی ڕابی یەعقووب ئیسحاقی لوبلین بوو و ڕۆڵێکی گرنگی لە گەیاندنی حەسیدییەت بە هەنگاریادا هەبوو.",
+     "e": [
+      [
+       "wmu",
+       "Spira was an adherent of the Polish Hasidic leader"
+      ],
+      [
+       "wmu",
+       "Spira was instrumental in bringing Hasidic Judaism to Hungary"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmu": {
+     "title": "Munkacs (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Munkacs_(Hasidic_dynasty)"
+    },
+    "ebe": {
+     "title": "Belz — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/belz"
+    }
+   }
+  },
+  {
+   "id": "toldot-aharon",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "hasidism",
+   "type": "بنەماڵەی حەسیدی",
+   "status": "living",
+   "names": {
+    "ku": "تۆلدۆت ئاهارۆن و شۆمرێی ئێموونیم",
+    "orig": "תולדות אהרן",
+    "en": "Toldot Aharon and Shomrei Emunim",
+    "aka": [
+     "Toldos Aharon",
+     "Shomer Emunim"
+    ]
+   },
+   "begin": {
+    "t": "ئاهارۆن ڕۆت لە ساڵی ١٩٢١ لە ساتمار گرووپێکی دامەزراند و لە ساڵی ١٩٢٨ چووە ئۆرشەلیم. لە ساڵی ١٩٣٣ ناوی گرووپەکەی کرد بە «شۆمەر ئێموونیم» کە واتای پاسەوانی باوەڕدارانە.",
+    "e": [
+     [
+      "wta",
+      "who established a group in Satmar in the year 1921"
+     ],
+     [
+      "wta",
+      "In 1928, Rabbi Roth immigrated to the Land of Israel"
+     ],
+     [
+      "wse",
+      "meaning \"Guardians of the Faithful\""
+     ],
+     [
+      "wta",
+      "Roth changed the group's name in 1933 to \"Shomer Emunim"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئاهارۆن ڕۆت، ناسراو بە ڕێب ئارێلێ (١٨٩٤ ـ ١٩٤٦).",
+    "e": [
+     [
+      "wta",
+      "Aharon \"Reb Areleh\" Roth (1894–1946)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناوەندیان گەڕەکی مێئا شەعاریمە لە ئۆرشەلیم.",
+    "e": [
+     [
+      "wta",
+      "Headquartered in Jerusalem's Mea Shearim neighborhood"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "تۆلدۆت ئاهارۆن نزیکەی ١٨٠٠ خێزانە.",
+    "e": [
+     [
+      "wta",
+      "The sect has about 1,800 households"
+     ]
+    ]
+   },
+   "split": {
+    "t": "دوای مردنی ڕۆت دابەش بوون: زۆربەی قوتابییەکان لەگەڵ زاواکەی و کەمێکیان لەگەڵ کوڕەکەی مانەوە.",
+    "e": [
+     [
+      "wta",
+      "Most of the students chose Aharon's son-in-law, Avrohom Yitzchok Kohn"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پیاوە هاوسەردارەکانیان لە ڕۆژانی هەفتەدا کەوای خەتخەت و لە شەممەدا کەوای زێڕین لەبەر دەکەن.",
+     "e": [
+      [
+       "wta",
+       "married men wear white and grey \"zebra\" coats during the week and golden bekishes"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "نوێژیان ئارام و پڕجۆشە.",
+     "e": [
+      [
+       "wta",
+       "an emphasis on prayer at a moderate pace and with enthusiasm"
+      ]
+     ]
+    },
+    {
+     "t": "زۆر دژی زایۆنیزمن.",
+     "e": [
+      [
+       "wta",
+       "fervently anti-Zionist ultra orthodox Hasidic dynasty"
+      ],
+      [
+       "jta1",
+       "despite their staunch opposition to Zionism"
+      ]
+     ]
+    },
+    {
+     "t": "هەر پیاوێک گرێبەستێک واژۆ دەکات کە خۆی و خێزانەکەی پابەندی ڕێساکانی گرووپەکە بن.",
+     "e": [
+      [
+       "jta1",
+       "every male member of the sect signs a contract obligating him and his family to abide by the strict dictates of Toldot Aharon"
+      ]
+     ]
+    },
+    {
+     "t": "لە شۆمرێی ئێموونیم ژیانی ئەندامان بەو ڕێسایانە (تەقانۆت) ڕێک دەخرێت کە ڕێبێ، واتە ڕێبەرەکەیان، دایناون.",
+     "e": [
+      [
+       "wse",
+       "a rigid lifestyle controlled largely by \"takanos\", decrees written by the Rebbe"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wta": {
+     "title": "Toldos Aharon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Toldos_Aharon"
+    },
+    "wse": {
+     "title": "Shomrei Emunim (Hasidic dynasty) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shomer_Emunim_(Hasidic_dynasty)"
+    },
+    "jta1": {
+     "title": "What is Toldot Aharon — The Jerusalem Post",
+     "url": "https://www.jpost.com/israel-news/what-is-toldot-aharon-hassidic-sect-whose-members-were-killed-at-meron-666808"
+    }
+   }
+  },
+  {
+   "id": "misnagdim",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": null,
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "میتناگدیم (نەیاران)",
+    "orig": "מתנגדים",
+    "en": "Misnagdim",
+    "aka": [
+     "Mitnagdim",
+     "نەیارەکانی حەسیدییەت"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی هەژدەیەمدا دژی بڵاوبوونەوەی حەسیدییەت دروست بوون، بەتایبەتی لە لیتوانیا.",
+    "e": [
+     [
+      "wmi",
+      "resisted the rise of Hasidism in the 18th and 19th centuries"
+     ],
+     [
+      "wmi",
+      "particularly concentrated in Lithuania"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیلیاسی گائۆنی ڤیلنا (١٧٢٠ ـ ١٧٩٧) هێزی گەورەی پێ دان.",
+    "e": [
+     [
+      "emt",
+      "Elijah b. Solomon Zalman the Gaon of Vilna (1720–1797) which gave the powerful impetus"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە نیوەی دووەمی سەدەی نۆزدەیەمەوە دوژمنایەتییەکە هێور بووەوە، چونکە هەردوولا بەرەیەکی هاوبەشیان دژی هەسکالا پێک هێنا. جێنشینەکانیان ئەمڕۆ «لیتڤیش»ن.",
+    "e": [
+     [
+      "emt",
+      "by the second half of the 19th century the hostility began to subside"
+     ],
+     [
+      "emt",
+      "the common front which both formed against the Haskalah"
+     ],
+     [
+      "wmi",
+      "the heirs of Misnagdim adopted the epithet Litvishe or Litvaks"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان واتای «نەیاران» دەدات. سەرەتا تەنیا ناوی دژایەتی بوو، دواتر بوو بە ناوی شێوازی ژیانێک.",
+     "e": [
+      [
+       "emt",
+       "became a positive description, representative of a way of life"
+      ]
+     ]
+    },
+    {
+     "t": "گەورەترین بەرهەمیان یەشیڤای (قوتابخانەی ئایینیی) سەربەخۆی نوێ و بزووتنەوەی موسار بوو. خاییمی ڤۆلۆژین پێشەنگی ئەم هەوڵانە بوو و قوتابییەکانی درێژەیان پێ دا.",
+     "e": [
+      [
+       "wmi",
+       "the modern, independent yeshiva and the Musar movement"
+      ],
+      [
+       "wmi",
+       "pioneered by Chaim of Volozhin and continued by his disciples"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "گەورەیی لە تەوراتدا بە هەوڵی مرۆڤ و خوێندن دێت، نەک بە موعجیزە.",
+     "e": [
+      [
+       "wmi",
+       "must come through natural human efforts at Torah study"
+      ]
+     ]
+    },
+    {
+     "t": "کابالایان ڕەت نەدەکردەوە، بەڵام نەیاندەویست بخرێتە ژیانی گشتیی خەڵکەوە.",
+     "e": [
+      [
+       "wmi",
+       "it by no means rejected mysticism"
+      ],
+      [
+       "wmi",
+       "their opposition to involving mystical teachings and considerations in the public life"
+      ]
+     ]
+    },
+    {
+     "t": "گومانیان لە موعجیزە و دەسەڵاتی ڕێبێکان هەبوو.",
+     "e": [
+      [
+       "emt",
+       "a pronounced skepticism and a severe criticism of credulity and authoritarianism"
+      ]
+     ]
+    },
+    {
+     "t": "جیاوازیی نوێژیان: حەسیدەکان نوێژنامەی لووریایان وەرگرت و ئەوان نەریتی ئەشکەنازیی پۆڵەندییان پاراست.",
+     "e": [
+      [
+       "emt",
+       "the Mitnaggedim retained the Polish form of the Ashkenazi minhag"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmi": {
+     "title": "Misnagdim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Misnagdim"
+    },
+    "emt": {
+     "title": "Mitnaggedim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mitnaggedim"
+    }
+   }
+  },
+  {
+   "id": "lithuanian-yeshivish",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "misnagdim",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "لیتڤیش (یەشیڤیش)",
+    "orig": "ליטאים",
+    "en": "Lithuanian (Litvish / Yeshivish)",
+    "aka": [
+     "لیتاییم",
+     "Yeshivish",
+     "Litvaks"
+    ]
+   },
+   "begin": {
+    "t": "جێنشینی میتناگدیمن و لە کۆتاییی سەدەی نۆزدەیەمەوە ناوی «لیتڤیش» بەکار دەهێنن.",
+    "e": [
+     [
+      "wmi",
+      "Since the late 19th century, tensions with the Hasidim largely subsided, and the heirs of Misnagdim adopted the epithet"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ناویان لە لیتوانیای مێژوویییەوە هاتووە. لە ئەمریکا گەورەترین یەشیڤای ناحەسیدیی لیتوانییان لە شاری لەیکوودە.",
+    "e": [
+     [
+      "wli",
+      "in the territory of the former Grand Duchy of Lithuania"
+     ],
+     [
+      "whr",
+      "Lakewood, home to the largest non-Hasidic Lithuanian yeshiva in America, Beth Medrash Govoha"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەندێک جار ناوەکە بۆ هەموو حەریدییە ئەشکەنازییە ناحەسیدەکان بەکار دێت، با ڕەچەڵەکیشیان لیتوانی نەبێت.",
+     "e": [
+      [
+       "wli",
+       "The term is sometimes used to cover all Haredi Jews who follow an Ashkenazi, non-Hasidic style of life and learning"
+      ]
+     ]
+    },
+    {
+     "t": "یەشیڤای ڤۆلۆژین لە ساڵی ١٨٠٣ دامەزرا و لە سەدەی نۆزدەیەمدا گرنگییەکی گەورەی لە ژیانی جوولەکەی لیتوانیا و ڕووسیادا هەبوو.",
+     "e": [
+      [
+       "evo",
+       "it was established in 1803, several years after he died"
+      ],
+      [
+       "evo",
+       "acquired importance in Jewish life in Lithuania and Russia in the 19th century from its yeshivah"
+      ]
+     ]
+    },
+    {
+     "t": "زیاتر لە ٩٠٪ی جوولەکەکانی ئەو ناوچەیە لە هۆلۆکۆستدا (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان) کوژران.",
+     "e": [
+      [
+       "wli",
+       "Over 90% of the population was killed during the Holocaust"
+      ]
+     ]
+    },
+    {
+     "t": "لە بری ڕێبێ، شوێن سەرۆکی یەشیڤاکان دەکەون.",
+     "e": [
+      [
+       "whr",
+       "dominated by the Hasidic rebbes and Lithuanian rabbis and roshei yeshiva"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خوێندنی قووڵی تەلموود لای ئەوان بەرزترین پەرستنە.",
+     "e": [
+      [
+       "wmi",
+       "was marked by a concentration on highly intellectual Talmud study"
+      ]
+     ]
+    },
+    {
+     "t": "بەشێکن لە حەریدییەکان و شەریعەت بە نەگۆڕ دەزانن.",
+     "e": [
+      [
+       "wys",
+       "may also refer to non-Hasidic Haredi Jews"
+      ],
+      [
+       "whr",
+       "in their opinion, is binding and unchangeable"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmi": {
+     "title": "Misnagdim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Misnagdim"
+    },
+    "wli": {
+     "title": "Litvaks — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lithuanian_Jews"
+    },
+    "whr": {
+     "title": "Haredi Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Haredi_Judaism"
+    },
+    "evo": {
+     "title": "Volozhin — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/volozhin"
+    },
+    "wys": {
+     "title": "Yeshivish — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yeshivish"
+    }
+   }
+  },
+  {
+   "id": "musar",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "misnagdim",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "بزووتنەوەی موسار (ڕەوشت)",
+    "orig": "תנועת המוסר",
+    "en": "Musar movement",
+    "aka": [
+     "Mussar",
+     "بزووتنەوەی ڕەوشت"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمدا لە لیتوانیا دامەزرا. لە ناوەڕاستی ساڵانی ١٨٤٠دا لە ڤیلنا یەکەم هەوڵی گشتی بۆ دامەزراندنی درا.",
+    "e": [
+     [
+      "wmv",
+      "developed in 19th-century Lithuania"
+     ],
+     [
+      "emv",
+      "In Vilna in the mid-1840s, Salanter made his first efforts to establish a mass Musar movement"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسرائیل سالانتەر (١٨١٠ ـ ١٨٨٣).",
+    "e": [
+     [
+      "emv",
+      "after its founding by Yisraʾel Salanter (1810–1883)"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هەندێک لە ئۆرتۆدۆکسەکان دژی سیستەمی نوێی خوێندنی سالانتەر بوون. هەندێکی تریش دەترسان لادان لە ڕێگا کۆنەکە جوولەکە بەرەو توانەوە ببات.",
+    "e": [
+     [
+      "wmv",
+      "opposition to the Musar movement developed in some segments of the Orthodox community"
+     ],
+     [
+      "wmv",
+      "Many opposed the new educational system that Yisrael Salanter set up"
+     ],
+     [
+      "wmv",
+      "deviations from traditional methods would lead to assimilation"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وەک وەڵامێک بۆ ئەو گۆڕانکارییە کۆمەڵایەتییانە دروست بوو کە ڕۆشنگەری و هەسکالا (ڕۆشنگەریی جوولەکە) هێنایان. «موسار» وشەیەکی عیبرییە بە واتای ڕەوشت و پەروەردە.",
+     "e": [
+      [
+       "wmv",
+       "as a response to the social changes brought about by the Enlightenment and the corresponding Haskalah movement"
+      ],
+      [
+       "wmv",
+       "uses the term to describe moral behavior, instruction, and discipline"
+      ]
+     ]
+    },
+    {
+     "t": "لە سەدەی بیست و یەکەمدا لەناو هەموو ڕەوتەکانی جوولەکەدا، بەتایبەتی لە ئەمریکا و کەنەدا، سەرلەنوێ زیندوو بووەوە.",
+     "e": [
+      [
+       "wmv",
+       "The movement was revived in the 21st century among Jews of all denominations"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زانینی حوکمەکان بەس نییە: مرۆڤ دەبێت ڕۆژانە خۆی بپشکنێت و کتێبی ڕەوشت بخوێنێتەوە.",
+     "e": [
+      [
+       "emv",
+       "special actions were necessary beyond a theoretical knowledge of one's legal obligations"
+      ],
+      [
+       "emv",
+       "a system of regular self-analysis and study of ethical texts"
+      ]
+     ]
+    },
+    {
+     "t": "دوو قوتابخانەی گەورەیان جیاواز بوون. سلۆبۆدکا فێری دەکرد: «مرۆڤ هێندە گەورەیە، چۆن گوناه دەکات؟» نۆڤاردۆکیش: «مرۆڤ هێندە بچووکە، چۆن دەوێرێت گوناه بکات؟»",
+     "e": [
+      [
+       "wmv",
+       "man is so great, how can he sin"
+      ],
+      [
+       "wmv",
+       "man is so small, how dare he sin"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "سالانتەر سێ کتێبی ڕەوشتیی چاپ کردەوە، لەوانە «مێسیلات یەشاریم»ی مۆشە خاییم لوتساتۆ.",
+     "e": [
+      [
+       "wmv",
+       "Salanter had three works of Musar literature republished in Vilna: Mesillat Yesharim by Moshe Chaim Luzzatto"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmv": {
+     "title": "Musar movement — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Musar_movement"
+    },
+    "emv": {
+     "title": "Musar Movement — Encyclopedia of Religion (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/musar-movement"
+    }
+   }
+  },
+  {
+   "id": "neturei-karta",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "haredi-judaism",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "نەتوورێی کارتا",
+    "orig": "נטורי קרתא",
+    "en": "Neturei Karta",
+    "aka": [
+     "پاسەوانانی شار",
+     "Guardians of the City"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٣٥ لە ڕێکخراوی ئاگودات ئیسرائیل جیا بوونەوە و ناوی «نەتوورێی کارتا» لە ساڵی ١٩٣٨ەوە بەکار هات.",
+    "e": [
+     [
+      "enk",
+      "Neturei Karta broke away from *Agudat Israel in 1935"
+     ],
+     [
+      "enk",
+      "The name Neturei Karta was first used in 1938"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئەمرام بلاو و ئاهارۆن کاتزنێلبۆگن.",
+    "e": [
+     [
+      "wnk",
+      "The founders of Neturei Karta, Amram Blau and Aharon Katzenelbogen"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆربەیان لە ئۆرشەلیمن. لە لەندەن و نیویۆرکیش هەن.",
+    "e": [
+     [
+      "vnk",
+      "can be found in Israel, London, New York City, and upstate New York state"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "بە گوێرەی ماڵپەڕی «کتێبخانەی مەجازیی جوولەکە» نزیکەی ٥ هەزار کەسن.",
+    "e": [
+     [
+      "vnk",
+      "They number some 5,000 and are concentrated in Jerusalem"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە ئاگودا جیا بوونەوە، چونکە لایان وابوو لەگەڵ زایۆنییەکاندا زۆر نەرمە.",
+    "e": [
+     [
+      "wnk",
+      "disagreed with the Aguda's accommodationist stance and broke off from the movement"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەیان ئارامییە و واتای «پاسەوانانی شار»ە. لە چیرۆکێکی تەلموودی ئۆرشەلیمەوە هاتووە کە زاناکانی ئایین پاسەوانی شارن.",
+     "e": [
+      [
+       "enk",
+       "Their name, which is Aramaic for \"guardians of the City,\" derives from a passage in the Jerusalem Talmud"
+      ]
+     ]
+    },
+    {
+     "t": "تەنانەت لەناو حەریدییەکانیشدا بە دەنگێکی پەراوێز دادەنرێن. چەند گرووپێکی ئۆرتۆدۆکسیی دژە-زایۆنیش ڕەخنەیان لێ گرتن، بەتایبەتی دوای بەشداربوونیان لە کۆنفرانسی تاران (٢٠٠٦) لەسەر هۆلۆکۆست (کۆمەڵکوژیی جوولەکە لەسەر دەستی نازییەکان).",
+     "e": [
+      [
+       "wnk",
+       "are considered fringe, even within Haredi Jewish circles"
+      ],
+      [
+       "wnk",
+       "attended the 2006 International Conference to Review the Global Vision of the Holocaust"
+      ],
+      [
+       "wnk",
+       "a number of anti-Zionist Orthodox Jewish movements have denounced Neturei Karta"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە تاراوگەی جوولەکە دەبێت تا هاتنی مەسیح بمێنێتەوە، بۆیە دەوڵەتی ئیسرائیل ناناسن.",
+     "e": [
+      [
+       "wnk",
+       "the Jewish exile is to be maintained until the coming of the Messiah"
+      ],
+      [
+       "enk",
+       "therefore do not recognize the State of Israel"
+      ]
+     ]
+    },
+    {
+     "t": "پشتگیریی ئەوە دەکەن کە فەلەستینییەکان دەسەڵاتی هەموو خاکەکە بگرنە دەست.",
+     "e": [
+      [
+       "wnk",
+       "Neturei Karta endorses a form of the one-state solution"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "enk": {
+     "title": "Neturei Karta — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/neturei-karta"
+    },
+    "wnk": {
+     "title": "Neturei Karta — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Neturei_Karta"
+    },
+    "vnk": {
+     "title": "Zionism: Neturei Karta — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/neturei-karta"
+    }
+   }
+  },
+  {
+   "id": "edah-haredit",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "haredi-judaism",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "عێدا حەریدیت",
+    "orig": "העדה החרדית",
+    "en": "Edah HaChareidis",
+    "aka": [
+     "کۆمەڵگای حەریدیی ئۆرشەلیم"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩١٨ لە ئۆرشەلیم دامەزرا.",
+    "e": [
+     [
+      "wed",
+      "The Community was founded in 1918 by devout Ashkenazi residents of Jerusalem"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یۆسێف خاییم سۆنێنفێڵد و ئیسحاق یێروخام دیسکین.",
+    "e": [
+     [
+      "wed",
+      "was originally founded by Rabbi Yosef Chaim Sonnenfeld and Rabbi Yitzchok Yerucham Diskin"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئەندامانی گرووپەکانی نزیکەی ١٥ هەزار خێزان دادەنرێن.",
+    "e": [
+     [
+      "wed",
+      "estimated at approximately fifteen thousand households"
+     ]
+    ]
+   },
+   "split": {
+    "t": "بۆ ئەوە دامەزرا کە لە دامەزراوە نوێیە زایۆنییەکان جیا بێت.",
+    "e": [
+     [
+      "wed",
+      "refused to be affiliated in any way with the new Zionist institutions"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دادگای ئایینیی خۆی هەیە و چاودێریی خواردنی حەڵاڵی جوولەکە (کاشروت) و کاروباری تر دەکات.",
+     "e": [
+      [
+       "wed",
+       "provides facilities such as Kashrut supervision"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٤٥دا نەتوورێی کارتا و لایەنگرانی هەڵبژاردنەکانی کۆمیتەکەیان بردەوە و کۆنترۆڵیان کرد.",
+     "e": [
+      [
+       "enk",
+       "In 1945, at the elections to the Orthodox Community Committee"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بەشداری لە هەڵبژاردنەکانی ئیسرائیل و وەرگرتنی پارەی دەوڵەت قەدەغە دەکات.",
+     "e": [
+      [
+       "wed",
+       "the community forbids voting in the elections for the Knesset, and forbids accepting any funding from the Israeli government"
+      ]
+     ]
+    },
+    {
+     "t": "هەڵوێستی لەسەر دەوڵەت لە کتێبی «ڤایۆئێل مۆشە»ی یۆئێل تایتلباوم (ڕێبەری ساتمار)ەوە وەرگرتووە.",
+     "e": [
+      [
+       "wed",
+       "in the book Vayoel Moshe, written by its former President and Chief Rabbi, Joel Teitelbaum"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wed": {
+     "title": "Edah HaChareidis — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Edah_HaChareidis"
+    },
+    "enk": {
+     "title": "Neturei Karta — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/neturei-karta"
+    }
+   }
+  },
+  {
+   "id": "na-nach",
+   "religion": "judaism",
+   "group": "judaism-hasidic",
+   "parent": "breslov",
+   "type": "لق",
+   "status": "living",
+   "names": {
+    "ku": "نا ناخ",
+    "orig": "נ נח",
+    "en": "Na Nach",
+    "aka": [
+     "Na Nachs",
+     "نا ناخەکان"
+    ]
+   },
+   "begin": {
+    "t": "لقێکی برێسلەڤە کە لە دەوروبەری ساڵانی ١٩٨٠دا دەستی بە بڵاوبوونەوە کرد.",
+    "e": [
+     [
+      "npr",
+      "as a countercultural offshoot of the Breslovers"
+     ],
+     [
+      "prx",
+      "by the 1980s, he began picking up followers"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی ئیسرائیل بێر ئۆدێسەر (مردووی ١٩٩٤)، کە شوێنکەوتووانی پێی دەڵێن «سابا» واتە باپیرە.",
+    "e": [
+     [
+      "wnn",
+      "The subgroup was founded by Rabbi Yisroel Ber Odesser, called the Saba, which means grandfather"
+     ],
+     [
+      "prx",
+      "Odesser died in 1994"
+     ]
+    ]
+   },
+   "place": {
+    "t": "شارەکانی ئیسرائیل، وەک تەلئەبیب، ئۆرشەلیم، سەفەد و تەبەرییە.",
+    "e": [
+     [
+      "wnn",
+      "in the streets of Tel Aviv, Jerusalem, Safed, Tiberias, and other Israeli cities"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ژمارەیان نازانرێت، چونکە ڕێکخستنێکی فەرمییان نییە.",
+    "e": [
+     [
+      "prx",
+      "their lack of hierarchy and structure mean that it’s difficult to obtain solid “membership” numbers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە ڤانی ڕەنگاوڕەنگ دەگەڕێن، بە مۆسیقا لە شەقامەکان سەما دەکەن و کتێبەکانی ڕابی نەحمان دەفرۆشن.",
+     "e": [
+      [
+       "prx",
+       "traveling around Israel in the iconic vans, dancing and selling Nachman books"
+      ]
+     ]
+    },
+    {
+     "t": "کڵاوی سپیی گەورە لەسەر دەکەن کە ڕستەی «نا ناخ ناخما نەحمان مێئومان» (نەحمان لە شاری ئومانەوە)ی لەسەر نووسراوە. ناوی گرووپەکەش لەم ڕستەیەوە هاتووە.",
+     "e": [
+      [
+       "wnn",
+       "They are identifiable by their large, white, crocheted yarmulkes"
+      ],
+      [
+       "wnn",
+       "bearing the name and song from the petek"
+      ],
+      [
+       "wnn",
+       "Nachman from the Ukrainian town of Uman"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕی سەرەکییان ئەوەیە کە دڵخۆشی کلیلی پەیوەندییە لەگەڵ خوادا و ئەرکیانە بەناو خەڵکیدا بڵاوی بکەنەوە.",
+     "e": [
+      [
+       "npr",
+       "Their central belief is that happiness is key to a rich relationship with God"
+      ],
+      [
+       "npr",
+       "to spread that happiness to others"
+      ]
+     ]
+    },
+    {
+     "t": "ئۆدێسەر باوەڕی وابوو کە لە ساڵانی ١٩٢٠دا نامەیەکی ڕابی نەحمانی لە ئاسمانەوە پێ گەیشتووە.",
+     "e": [
+      [
+       "prx",
+       "who believed that Nachman sent him a note from heaven in the 1920s"
+      ]
+     ]
+    },
+    {
+     "t": "هیتبۆدێدوت دەکەن، واتە بە تەنیا و بە زمانی خۆیان لەگەڵ خوادا دەدوێن.",
+     "e": [
+      [
+       "prx",
+       "praying to God intimately, as if conversing with a friend"
+      ]
+     ]
+    },
+    {
+     "t": "لە خواردن و جلوبەرگدا پابەندی ڕێسا توندەکانی ئایینن.",
+     "e": [
+      [
+       "npr",
+       "They keep strict religious rules about diet and modesty"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "npr": {
+     "title": "Israel's Orthodox Ravers Are On A Holy Mission To Dance — NPR",
+     "url": "https://www.npr.org/2014/03/14/290106644/israels-orthodox-ravers-are-on-a-holy-mission-to-dance"
+    },
+    "prx": {
+     "title": "Dancing in the streets of Tel Aviv — The World",
+     "url": "https://theworld.org/stories/2011-07-17/dancing-streets-tel-aviv"
+    },
+    "wnn": {
+     "title": "Na Nach — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Na_Nach"
+    }
+   }
+  }
+ ]
+}

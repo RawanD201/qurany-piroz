@@ -1,0 +1,3148 @@
+{
+ "kind": "sects",
+ "entries": [
+  {
+   "id": "orthodox-judaism",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "rabbinic-judaism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی ئۆرتۆدۆکس",
+    "orig": "יהדות אורתודוקסית",
+    "en": "Orthodox Judaism",
+    "aka": [
+     "ئۆرتۆدۆکس",
+     "جوولەکەی پابەند بە تەورات"
+    ]
+   },
+   "begin": {
+    "t": "وەک ڕەوتێکی ناسراو لە نیوەی یەکەمی سەدەی نۆزدەیەمدا، لە وەڵامی گۆڕانکارییەکانی کۆمەڵگای جوولەکەی ئەوروپادا، شێوەی گرت. ناوی «ئۆرتۆدۆکس» بۆ یەکەم جار لە ساڵی ١٧٩٥دا بۆ جوولەکە بەکار هات.",
+    "e": [
+     [
+      "eor",
+      "which occurred in Jewish society in Western and Central Europe in the first half of the 19th century"
+     ],
+     [
+      "eor",
+      "first appeared in respect to Judaism in 1795"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ویکیپیدیا ژمارەیان بە پتر لە ٢ ملیۆن کەسی پابەند دادەنێت، لەگەڵ لانی کەم هێندەی ئەوانیش کە تەنیا بە ناو ئۆرتۆدۆکسن. لە ویلایەتە یەکگرتووەکان ڕاپرسیی ناوەندی پیو (٢٠٢٠) ڕێژەکەیانی بە ٩٪ی جوولەکە دانا.",
+    "e": [
+     [
+      "wor",
+      "estimated to have over 2 million practicing adherents, and at least an equal number of nominal members"
+     ],
+     [
+      "waj",
+      "Pew's 2020 poll found that 37% affiliated with Reform Judaism, 17% with Conservative Judaism, and 9% with Orthodox Judaism"
+     ]
+    ]
+   },
+   "split": {
+    "t": "خۆیان بە جیابوونەوە نازانن: لایان وایە درێژەپێدەری ڕاستەوخۆی نەریتی کۆنن و ڕەوتە چاکسازەکان لێی لایان داوە.",
+    "e": [
+     [
+      "eor",
+      "Orthodox Judaism considers itself the authentic bearer of the religious Jewish tradition"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوێکی گشتییە بۆ هەموو لقە نەریتپارێزەکانی یەهوودییەتی ئەمڕۆ، لە حەریدییەوە تا ئۆرتۆدۆکسی مۆدێرن.",
+     "e": [
+      [
+       "wor",
+       "Orthodox Judaism is a collective term for the traditionalist branches of contemporary Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "دامەزراوەیەکی ناوەندیی یەکگرتووی نییە. گرووپەکانی لە هەڵوێست بەرانبەر زانستی نوێ و کۆمەڵگا و دەوڵەتی ئیسرائیل جیاوازن.",
+     "e": [
+      [
+       "wor",
+       "Orthodox Judaism is not a centralized denomination"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان ناوەکەیان بە دڵ نییە: «ئۆرتۆدۆکس» واتای «باوەڕی ڕاست»ە، کەچی لای ئەوان کردەوە و پابەندی بە شەریعەت پێوەرە.",
+     "e": [
+      [
+       "eor",
+       "The term Orthodoxy is actually a misnomer"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئیسرائیل، لە ڕاپرسییەکی ناوەندی پیودا (٢٠١٦)، ٢٢٪ی جوولەکە خۆیان بە ئۆرتۆدۆکسی پابەند دانا: ٩٪ حەریدی و ١٣٪ «داتی» (ئایینی).",
+     "e": [
+      [
+       "wor",
+       "22% of all Jewish respondents to a 2016 Pew survey declared themselves as observant Orthodox (9% Haredim, 13% Datiim"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "باوەڕیان وایە تەورات، نووسراو و زارەکی، پەیامی خوایە کە لە کێوی سینا بۆ مووسا هاتووە و بە دروستی لە نەوەیەکەوە بۆ نەوەیەکی تر گەیەنراوە.",
+     "e": [
+      [
+       "wor",
+       "literally revealed by God on Mount Sinai and faithfully transmitted ever since"
+      ]
+     ]
+    },
+    {
+     "t": "شەریعەتی جوولەکە (هەلاخا) پێویستە بە وردی پەیڕەو بکرێت.",
+     "e": [
+      [
+       "wor",
+       "advocates a strict observance of Jewish law, or halakha"
+      ]
+     ]
+    },
+    {
+     "t": "ڕۆژی سێ جار نوێژ دەکەن، لە شەممەدا لە زۆر کاری ڕۆژانە دوور دەکەونەوە و تەنیا خواردنی کۆشەر (حەڵاڵی جوولەکە) دەخۆن.",
+     "e": [
+      [
+       "wor",
+       "praying thrice a day"
+      ],
+      [
+       "wor",
+       "refraining from doing numerous routine actions on the Sabbath and holidays, consuming only kosher food"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە زیندووبوونەوەی جەستەیی مردووان و پاداشت و سزای خواییش هەیە.",
+     "e": [
+      [
+       "wor",
+       "belief in a future bodily resurrection of the dead, divine reward and punishment"
+      ]
+     ]
+    },
+    {
+     "t": "لای ئەوان هەوڵدان بۆ گونجاندنی ئایین لەگەڵ «ڕۆحی سەردەم» دژی ڕاستیی یەهوودییەتە.",
+     "e": [
+      [
+       "eor",
+       "as utterly incompatible"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "تەورات، تەلموود (تەوراتی زارەکی) و کتێبی یاسای «شولحان عاروخ».",
+     "e": [
+      [
+       "eor",
+       "as it is recorded in the Written and Oral Laws and codified in the Shul?an Arukh and its commentaries until recent times"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eor": {
+     "title": "Orthodoxy — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/orthodoxy"
+    },
+    "wor": {
+     "title": "Orthodox Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Orthodox_Judaism"
+    },
+    "waj": {
+     "title": "American Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/American_Jews"
+    }
+   }
+  },
+  {
+   "id": "haredi-judaism",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "orthodox-judaism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی حەریدی",
+    "orig": "יהדות חרדית",
+    "en": "Haredi Judaism",
+    "aka": [
+     "حەریدیم",
+     "Ultra-Orthodox",
+     "Haredim"
+    ]
+   },
+   "begin": {
+    "t": "مێژوونووسان سەرەتای شێوەی ئەمڕۆی دەگەڕێننەوە بۆ سەرەتای سەدەی بیستەم. لە ساڵی ١٩١٢دا ڕێکخراوی جیهانیی «ئاگودات ئیسرائیل» دامەزرا.",
+    "e": [
+     [
+      "whr",
+      "In 1912, the World Agudath Israel was founded"
+     ],
+     [
+      "whr",
+      "most historians of Orthodoxy consider Haredi Judaism, in its most modern incarnation, to date back to the beginning of the 20th century"
+     ]
+    ]
+   },
+   "place": {
+    "t": "لە ئیسرائیل و ئەمریکای باکوور و ئەوروپا دەژین.",
+    "e": [
+     [
+      "whr",
+      "In North America and Europe, the majority of Haredi males are active in the workforce"
+     ],
+     [
+      "whr",
+      "in Israel, a majority (56%) of their male members do not work"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٢٠دا نزیکەی ٢ ملیۆن و ١٠٠ هەزار کەس بوون، واتە ١٤٪ی جوولەکەی جیهان.",
+    "e": [
+     [
+      "whr",
+      "As of 2020, there were about 2.1 million Haredim globally, representing 14% of the world's Jewish population"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«حەریدی» واتای «ئەوەی لە وشەی خوا دەلەرزێت»ە. بەشێکیان ناوی «ئولترا-ئۆرتۆدۆکس» بە سووکایەتی دەزانن.",
+     "e": [
+      [
+       "whr",
+       "at the word of God"
+      ],
+      [
+       "whr",
+       "a term considered pejorative by some of its adherents"
+      ]
+     ]
+    },
+    {
+     "t": "سێ کۆمەڵەی گەورەن: حەسیدییەکان، لیتڤیش-یەشیڤیش و حەریدیی سەفاردی.",
+     "e": [
+      [
+       "whr",
+       "generally divided into a broad range of Hasidic courts and Litvishe-Yeshivish streams from Eastern Europe, and Oriental Sephardic Haredi Jews"
+      ]
+     ]
+    },
+    {
+     "t": "پیاوانیان زۆرجار ڕیش و پرچی لاجانگ (پێیۆت) و پاڵتۆ و شەپقەی ڕەشیان هەیە.",
+     "e": [
+      [
+       "ehr",
+       "wearing a beard and long earlocks as well as black caftans and black hats"
+      ]
+     ]
+    },
+    {
+     "t": "خێزانەکانیان گەورەن: بە تێکڕا حەوت منداڵ.",
+     "e": [
+      [
+       "whr",
+       "with an average of seven children per family"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خۆیان بە ڕاستترین پارێزەری شەریعەت و نەریتی جوولەکە دەزانن.",
+     "e": [
+      [
+       "whr",
+       "regard themselves as the most authentic custodians of Jewish religious law and tradition"
+      ]
+     ]
+    },
+    {
+     "t": "شەریعەت و نەریت بە وردی پەیڕەو دەکەن و دەڵێن نابێت سازش لەگەڵ کولتووری عەلمانیی ئەمڕۆدا بکرێت.",
+     "e": [
+      [
+       "ehr",
+       "claim to have made no compromises with contemporary secular culture"
+      ],
+      [
+       "whr",
+       "partly characterized by its strict interpretation of religious sources"
+      ]
+     ]
+    },
+    {
+     "t": "بە گشتی دژی تەلەڤیزیۆن و فیلمن، چونکە لە کولتووری دەرەوە خۆیان دەپارێزن.",
+     "e": [
+      [
+       "whr",
+       "Haredi Jews are typically opposed to the viewing of television and films"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "whr": {
+     "title": "Haredi Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Haredi_Judaism"
+    },
+    "ehr": {
+     "title": "Haredim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/haredim"
+    }
+   }
+  },
+  {
+   "id": "modern-orthodox",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "orthodox-judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئۆرتۆدۆکسی مۆدێرن",
+    "orig": "אורתודוקסיה מודרנית",
+    "en": "Modern Orthodox Judaism",
+    "aka": [
+     "Centrist Orthodoxy",
+     "تۆرا ئوماداع"
+    ]
+   },
+   "begin": {
+    "t": "ڕیشەکەی دەگەڕێتەوە بۆ بەرهەمەکانی ڕابی عەزریێل هیلدێسهایمەر (١٨٢٠ ـ ١٨٩٩) و سامسۆن ڕەفائیل هیرش (١٨٠٨ ـ ١٨٨٨) لە ئەڵمانیا.",
+    "e": [
+     [
+      "wmo",
+      "traces its roots to the works of Rabbis Azriel Hildesheimer (1820–1899) and Samson Raphael Hirsch (1808–1888)"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. لە ئەمریکا بیرکردنەوەی ڕابی یۆسێف دۆڤ سۆلۆڤەیچیک زۆرترین کاریگەریی هەبوو.",
+    "e": [
+     [
+      "wmo",
+      "influenced by the philosophy of Rabbi Joseph B. Soloveitchik"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بە زۆری لە ویلایەتە یەکگرتووەکان. لە ئیسرائیل زیاتر لە شێوەی زایۆنیزمی ئایینیدایە.",
+    "e": [
+     [
+      "ehr",
+      "Numbering about 500,000 in the United States"
+     ],
+     [
+      "wmo",
+      "In Israel, Modern Orthodoxy is dominated by Religious Zionism"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "ئینسایکلۆپیدیای جودایکا نزیکەی ٥٠٠ هەزار کەس لە ویلایەتە یەکگرتووەکان بۆ ئەم ڕەوتە دادەنێت.",
+    "e": [
+     [
+      "ehr",
+      "Numbering about 500,000 in the United States"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەوڵ دەدات بەها و شەریعەتی جوولەکە لەگەڵ جیهانی نوێدا کۆ بکاتەوە.",
+     "e": [
+      [
+       "wmo",
+       "synthesizes Jewish values and the observance of Jewish law with the modern world"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێگایەکی ناوەندیی نێوان توانەوە لە کۆمەڵگا و دابڕانی تەواوە.",
+     "e": [
+      [
+       "ehr",
+       "Jews who choose a middle-way between whole-hearted acculturation to America and strict insulation from it"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەریعەتی جوولەکە پابەندکەرە، بەڵام تێکەڵبوون لەگەڵ جیهانی ئەمڕۆش بەهای خۆی هەیە.",
+     "e": [
+      [
+       "wmo",
+       "Jewish law is normative and binding, while simultaneously attaching a positive value to interaction with the modern world"
+      ]
+     ]
+    },
+    {
+     "t": "دروشمی «تۆرا ئوماداع» (تەورات و زانست): خوێندنی گشتی لەگەڵ خوێندنی ئایینیدا دەڕوات.",
+     "e": [
+      [
+       "wmo",
+       "Torah Umadda (\"Torah and secular knowledge\")"
+      ],
+      [
+       "ehr",
+       "value and receive a general education in addition to their intensive Jewish one"
+      ]
+     ]
+    },
+    {
+     "t": "بیری زایۆنیزمی نوێ پەسەند دەکەن.",
+     "e": [
+      [
+       "ehr",
+       "accept the idea of modern Zionism"
+      ]
+     ]
+    },
+    {
+     "t": "لە زۆر شوێندا پابەندن بە یەکسانیی خوێندنی کوڕ و کچ.",
+     "e": [
+      [
+       "wmo",
+       "a commitment to equality of education for both men and women"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wmo": {
+     "title": "Modern Orthodox Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Modern_Orthodox_Judaism"
+    },
+    "ehr": {
+     "title": "Haredim — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/haredim"
+    }
+   }
+  },
+  {
+   "id": "religious-zionism",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "orthodox-judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "زایۆنیزمی ئایینی",
+    "orig": "ציונות דתית",
+    "en": "Religious Zionism",
+    "aka": [
+     "داتی لیئومی",
+     "میزراحی (ڕێکخراو)",
+     "کڵاوچنراوەکان"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٦٢دا ڕابی تزڤی هیرش کالیشەر کتێبی «دەریشات تسییۆن»ی بڵاو کردەوە. ڕێکخراوی میزراحی لە ٤ و ٥ـی مانگی ٣ـی ١٩٠٢دا لە ڤیلنا دامەزرا.",
+    "e": [
+     [
+      "wrz",
+      "In 1862, German Orthodox Rabbi Zvi Hirsch Kalischer published his tractate Derishat Zion"
+     ],
+     [
+      "emz",
+      "founding convention in Vilna on March 4–5, 1902"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسحاق یەعقووب ڕەینێس و زەئێڤ یاڤێتس میزراحییان دامەزراند. ئیبراهیم ئیسحاق کووک بیرمەندی سەرەکیی بوو.",
+    "e": [
+     [
+      "vrz",
+      "Rabbis Reines and Ze'ev Yavetz established the Mizrachi organization"
+     ],
+     [
+      "wrz",
+      "The main ideologue of modern Religious Zionism was Rabbi Abraham Isaac Kook"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیسرائیل.",
+    "e": [
+     [
+      "wmo",
+      "In Israel, Modern Orthodoxy is dominated by Religious Zionism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زایۆنیزم بە بەشێکی بنەڕەتیی یەهوودییەتی ئۆرتۆدۆکس دەزانێت.",
+     "e": [
+      [
+       "wrz",
+       "views Zionism as a fundamental component of Orthodox Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئیسرائیل بە «کڵاوی چنراو» (کیپا سرووگا) دەناسرێنەوە.",
+     "e": [
+      [
+       "wrz",
+       "Knitted-Kippah"
+      ]
+     ]
+    },
+    {
+     "t": "کووک لە ساڵی ١٩٢٤دا سەرۆکڕابیی ئەشکەنازی بوو.",
+     "e": [
+      [
+       "wrz",
+       "In 1924, when Kook became the Ashkenazi Chief Rabbi"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "بیرکردنەوەیان لەسەر سێ پایەیە: خاکی ئیسرائیل، گەلی ئیسرائیل و تەوراتی ئیسرائیل.",
+     "e": [
+      [
+       "wrz",
+       "Religious Zionism revolves around three pillars: the Land of Israel, the People of Israel, and the Torah of Israel"
+      ]
+     ]
+    },
+    {
+     "t": "کووک زایۆنیزمی بە بەشێک لە نەخشەیەکی خوایی بۆ گەڕانەوەی جوولەکە دەزانی.",
+     "e": [
+      [
+       "wrz",
+       "Kook saw Zionism as a part of a divine scheme"
+      ]
+     ]
+    },
+    {
+     "t": "ئایین و نەتەوە لای ئەوان لێک جیا ناکرێنەوە.",
+     "e": [
+      [
+       "vrz",
+       "Based on a fusion of Jewish religion and nationhood"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "حەریدییەکانی وەک نەتوورێی کارتا دژی ئەم بیرەن، چونکە لایان وایە تاراوگەی جوولەکە دەبێت تا هاتنی مەسیح بمێنێتەوە.",
+    "e": [
+     [
+      "wnk2",
+      "the Jewish exile is to be maintained until the coming of the Messiah"
+     ]
+    ]
+   },
+   "sources": {
+    "wrz": {
+     "title": "Religious Zionism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Religious_Zionism"
+    },
+    "emz": {
+     "title": "Mizrachi — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mizrachi"
+    },
+    "vrz": {
+     "title": "Religious Zionism — Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/religious-zionism"
+    },
+    "wmo": {
+     "title": "Modern Orthodox Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Modern_Orthodox_Judaism"
+    },
+    "wnk2": {
+     "title": "Neturei Karta — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Neturei_Karta"
+    }
+   }
+  },
+  {
+   "id": "hardal",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "religious-zionism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "حەردەل",
+    "orig": "חרד״ל",
+    "en": "Hardal",
+    "aka": [
+     "حەریدیی نەتەوەیی",
+     "Haredi Leumi",
+     "تۆرانی"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی ساڵانی ١٩٧٠دا لەناو دەرچووانی یەشیڤای مەرکاز هاڕاڤدا سەری هەڵدا.",
+    "e": [
+     [
+      "whl",
+      "In the late 1970s, graduates of Mercaz HaRav yeshiva"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیسرائیل. بە زۆری لە دەوری یەشیڤاکانی وەک هار هامۆر و مەرکاز هاڕاڤ کۆ بوونەتەوە.",
+    "e": [
+     [
+      "whl",
+      "the portion of the Religious Zionist Jewish community in Israel"
+     ],
+     [
+      "f40",
+      "communities rooted in yeshivas like Har Hamor, Mercaz Harav, Ateret Cohanim, and Mitzpeh Yericho"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە کورتکراوەی «حەریدیی نەتەوەیی»یە. ئەو بەشەی زایۆنیزمی ئایینییە کە زۆر بەلای بیری حەریدیدا دەچێت.",
+     "e": [
+      [
+       "whl",
+       "inclines significantly toward Haredi ideology"
+      ],
+      [
+       "f40",
+       "Hardal is an acronym for Haredi and Dati Leumi"
+      ]
+     ]
+    },
+    {
+     "t": "نووسەرێکی ئەم کۆمەڵگایە دەڵێت هەرگیز نەیبیستووە کەسێکیان خۆی بە «حەردەل» بناسێنێت، ڕەنگە لەبەر ئەوەی وشەکە لە عیبریدا واتای خەرتەلیشە. ئەو خۆی ناوی «داتی لیئومی» (ئایینیی نەتەوەیی) بەکار دەهێنێت.",
+     "e": [
+      [
+       "f40",
+       "never heard anyone from my community self-identify as Hardal"
+      ],
+      [
+       "f40",
+       "perhaps because the term translates to"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەوڵەتی ئیسرائیل بە سەرەتای ڕزگاری (ئاتحالتا دیگئولا) دەزانن.",
+     "e": [
+      [
+       "whl",
+       "they believe that Israel is Atchalta De'Geulah (the beginning of the redemption)"
+      ]
+     ]
+    },
+    {
+     "t": "پابەندییەکی توندی وەک حەریدی لەگەڵ زایۆنیزمێکی ئایینی کۆ دەکەنەوە.",
+     "e": [
+      [
+       "f40",
+       "blending the intensity of religious life of the former with the religiously motivated zionism of the latter"
+      ]
+     ]
+    },
+    {
+     "t": "زیاتر پەیڕەوی بیری تزڤی یەهوودا کووکن.",
+     "e": [
+      [
+       "whl",
+       "more ideologically driven by the thought of Zvi Yehuda Kook"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "whl": {
+     "title": "Hardal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hardal"
+    },
+    "f40": {
+     "title": "The Hardal Community Explained — 18Forty",
+     "url": "https://18forty.org/articles/the-hardal-community-explained-torah-am-yisrael-and-redemption/"
+    }
+   }
+  },
+  {
+   "id": "torah-im-derech-eretz",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "orthodox-judaism",
+   "type": "قوتابخانەی فیکری",
+   "status": "unknown",
+   "names": {
+    "ku": "نیۆ-ئۆرتۆدۆکس (تۆرا عیم دەرەخ ئێرێتس)",
+    "orig": "תורה עם דרך ארץ",
+    "en": "Torah im Derech Eretz (Neo-Orthodoxy)",
+    "aka": [
+     "Neo-Orthodoxy",
+     "ئۆرتۆدۆکسی ئەڵمانی"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمدا لە ئەڵمانیا دروست بوو.",
+    "e": [
+     [
+      "eno",
+      "name of the modernistic faction of German *Orthodoxy"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی سامسۆن ڕەفائیل هیرش (١٨٠٨ ـ ١٨٨٨).",
+    "e": [
+     [
+      "wtd",
+      "a philosophy of Orthodox Judaism articulated by Rabbi Samson Raphael Hirsch (1808–1888)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەڵمانیا، بەتایبەتی فرانکفۆرت.",
+    "e": [
+     [
+      "eno",
+      "In 1851 he became rabbi of the Orthodox separatist community of Frankfurt"
+     ]
+    ]
+   },
+   "split": {
+    "t": "هیرش لە ساڵی ١٨٥١دا بوو بە ڕابیی کۆمەڵگایەکی ئۆرتۆدۆکس لە فرانکفۆرت، کە لە کۆمەڵگا گشتییەکەی جوولەکە جیا بووبووەوە.",
+    "e": [
+     [
+      "eno",
+      "In 1851 he became rabbi of the Orthodox separatist community of Frankfurt"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی «نیۆ-ئۆرتۆدۆکس» سەرەتا نەیارەکانی بە گاڵتەوە بەکاریان دەهێنا.",
+     "e": [
+      [
+       "eno",
+       "first employed in a derogatory sense by its adversaries"
+      ]
+     ]
+    },
+    {
+     "t": "ڕستەی «تۆرا عیم دەرەخ ئێرێتس» لە میشنا (ئاڤۆت ٢:٢)ەوە هاتووە و واتای «تەورات لەگەڵ ڕێگای جیهان»ە.",
+     "e": [
+      [
+       "wtd",
+       "is first found in the Mishna in Tractate Avoth (2:2)"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "جوولەکە دەتوانێت کولتووری ڕۆژاوا وەربگرێت و لە هەمان کاتدا بە تەواوی پابەندی شەریعەت بێت.",
+     "e": [
+      [
+       "wtd",
+       "embrace Western culture while maintaining strict adherence to Jewish law"
+      ]
+     ]
+    },
+    {
+     "t": "لای هیرش تەورات بنەڕەتە و زانستی دنیایی لاوەکی و تەواوکەرە.",
+     "e": [
+      [
+       "wtd",
+       "the essential, while secular knowledge is"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«نۆزدە نامەی بێن عوزیێل». هیرش بەرنامەی «تەورات لەگەڵ ژیانی دنیایی» لەم کتێبەدا ڕوون دەکاتەوە.",
+     "e": [
+      [
+       "wtd",
+       "The Nineteen Letters of Ben Uziel, where Hirsch lays out his program of Torah im Derech Eretz"
+      ]
+     ]
+    }
+   ],
+   "note": {
+    "t": "ئەمڕۆ ڕێکخراوێکی سەربەخۆ نییە، بەڵام یەکێکە لە ڕیشەکانی ئۆرتۆدۆکسی مۆدێرن.",
+    "e": [
+     [
+      "wmo",
+      "traces its roots to the works of Rabbis Azriel Hildesheimer (1820–1899) and Samson Raphael Hirsch (1808–1888)"
+     ]
+    ]
+   },
+   "sources": {
+    "eno": {
+     "title": "Neo-Orthodoxy — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/neo-orthodoxy"
+    },
+    "wtd": {
+     "title": "Torah im Derech Eretz — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Torah_im_Derech_Eretz"
+    },
+    "wmo": {
+     "title": "Modern Orthodox Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Modern_Orthodox_Judaism"
+    }
+   }
+  },
+  {
+   "id": "open-orthodoxy",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "modern-orthodox",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "ئۆرتۆدۆکسی کراوە",
+    "orig": "אורתודוקסיה פתוחה",
+    "en": "Open Orthodoxy",
+    "aka": [
+     "Yeshivat Chovevei Torah"
+    ]
+   },
+   "begin": {
+    "t": "ڕابی ئاڤی وایس لە ساڵی ١٩٩٧ ناوەکەی داهێنا. لە ساڵی ١٩٩٩دا یەشیڤای «خۆڤێڤێی تۆرا»ی کردەوە، بەڵام سەرچاوەیەکی تر ساڵی ٢٠٠٠ دەنووسێت.",
+    "e": [
+     [
+      "woo",
+      "The term was coined in 1997 by Rabbi Avi Weiss"
+     ],
+     [
+      "woo",
+      "opened Yeshivat Chovevei Torah (YCT), a men's rabbinical school, in 1999"
+     ],
+     [
+      "ewa",
+      "In 2000 Weiss founded Yeshivat Chovevei Torah"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی ئاڤی وایس لە نیویۆرک.",
+    "e": [
+     [
+      "jjw",
+      "the man who coined the phrase"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "ewa",
+      "at the Hebrew Institute of Riverdale"
+     ]
+    ]
+   },
+   "split": {
+    "t": "وایس لە ساڵی ٢٠١٥دا لە ئەنجومەنی ڕابییەکانی ئەمریکا (RCA) کشایەوە. دانانی ژن وەک ڕابی سەرچاوەی ناکۆکییە لەناو ئۆرتۆدۆکسدا.",
+    "e": [
+     [
+      "woo",
+      "resigned from the Rabbinical Council of America (RCA)"
+     ],
+     [
+      "woo",
+      "in 2015, he and Rabbi Asher Lopatin"
+     ],
+     [
+      "woo",
+      "The movement's ordination of women is a source of friction within Orthodox Judaism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە مانگی ٦ـی ٢٠٠٩دا وایس پلەی ئایینیی دایە ژنێک بە ناوی سارا هوروێتس.",
+     "e": [
+      [
+       "woo",
+       "In June 2009 Weiss ordained Sara Hurwitz"
+      ]
+     ]
+    },
+    {
+     "t": "ئاگودات ئیسرائیل بە «لادانێکی توند و مەترسیدار لە نەریتی جوولەکە»ی ناو برد. وایس خۆی دەڵێت پابەندییە ئۆرتۆدۆکسییەکەی بێ سازشە.",
+     "e": [
+      [
+       "woo",
+       "a radical and dangerous departure from Jewish tradition"
+      ],
+      [
+       "jjw",
+       "is uncompromising in its Orthodox commitment"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "پابەندی بە شەریعەت لەگەڵ کراوەیی و فرەبیری لەناو جوولەکەدا.",
+     "e": [
+      [
+       "jjw",
+       "on the one hand is Orthodox, but [also] open and nonjudgmental and pluralistic"
+      ]
+     ]
+    },
+    {
+     "t": "دەبێت ڕۆڵی ژنان لە ژیانی ئایینیدا فراوانتر بێت.",
+     "e": [
+      [
+       "woo",
+       "expanding the role of women in Jewish life"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "woo": {
+     "title": "Open Orthodoxy — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Open_Orthodoxy"
+    },
+    "ewa": {
+     "title": "Weiss, Avi — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/weiss-avi"
+    },
+    "jjw": {
+     "title": "Avi Weiss on living the “dream of seeing an Orthodoxy that’s open” — Jewish Journal",
+     "url": "https://jewishjournal.com/judaism/177416/"
+    }
+   }
+  },
+  {
+   "id": "sephardi-haredi",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "haredi-judaism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "حەریدیی سەفاردی",
+    "orig": "חרדים ספרדים",
+    "en": "Sephardic Haredim",
+    "aka": [
+     "شاس (پارتی سیاسییان)",
+     "Shas"
+    ]
+   },
+   "begin": {
+    "t": "ڕووی سیاسییان، پارتی شاس، لە ساڵی ١٩٨٤دا وەک ناڕەزایی دژی کەمیی نوێنەری سەفاردییەکان دامەزرا.",
+    "e": [
+     [
+      "esh",
+      "Shas was established in 1984 before the elections to the Eleventh Knesset, in protest over the small representation of Sephardim"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕێبەری ڕۆحییان لە سەرەتاوە عۆڤادیا یۆسێف بوو، کە پێشتر سەرۆکڕابیی سەفاردی بوو.",
+    "e": [
+     [
+      "esh",
+      "spiritual leader from the very start was former Chief Sephardi Rabbi Ovadiah *Yosef"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئیسرائیل.",
+    "e": [
+     [
+      "wsh",
+      "some 20% of Israel's Haredi population are Sephardic Haredim"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٠٪ی حەریدییەکانی ئیسرائیلن. پارتی شاس ئەم ژمارەیە ڕەت دەکاتەوە.",
+    "e": [
+     [
+      "wsh",
+      "some 20% of Israel's Haredi population are Sephardic Haredim"
+     ],
+     [
+      "wsh",
+      "This figure is disputed by Shas"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "جوولەکەی سەفاردی و میزراحین کە پەیڕەوی ڕێگای حەریدین.",
+     "e": [
+      [
+       "wsh",
+       "Jews of Sephardi and Mizrahi descent who are adherents of Haredi Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "تۆڕێکی قوتابخانەی سەربەخۆیان بە ناوی «ئەل هامەعیان» هەیە.",
+     "e": [
+      [
+       "esh",
+       "established an independent education system called El ha-Ma'ayan"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شوێن حوکم و نەریتی ڕابییە سەفاردییەکانی خۆیان دەکەون.",
+     "e": [
+      [
+       "wsh",
+       "follow the rulings and customs of their rabbis"
+      ]
+     ]
+    },
+    {
+     "t": "عۆڤادیا یۆسێف دەیویست شکۆی کۆنی نەریتی سەفاردی بگەڕێنێتەوە.",
+     "e": [
+      [
+       "esh",
+       "restoring the pristine splendor"
+      ]
+     ]
+    },
+    {
+     "t": "لە حەریدییە ئەشکەنازییەکان زیاتر بەلای زایۆنیزمدا نەرمن.",
+     "e": [
+      [
+       "wsh",
+       "moderately supportive of Zionism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "esh": {
+     "title": "Shas — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/shas"
+    },
+    "wsh": {
+     "title": "Sephardic Haredim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sephardic_Haredim"
+    }
+   }
+  },
+  {
+   "id": "dor-daim",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "yemenite-jews",
+   "type": "بزووتنەوە",
+   "status": "unknown",
+   "names": {
+    "ku": "دۆر دەعیم",
+    "orig": "דרדעים",
+    "en": "Dor Daim",
+    "aka": [
+     "دۆر دێعا",
+     "Dor Deah",
+     "Darda'im"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی سەدەی نۆزدەیەمدا لە سەنعای یەمەن دەستی پێ کرد. لە ساڵی ١٩١٢دا بە فەرمی ڕێکخرا.",
+    "e": [
+     [
+      "edd",
+      "in the late nineteenth century"
+     ],
+     [
+      "wdd",
+      "formally formed in Yemen by Yiḥyah Qafiḥ in 1912 and had its own network of synagogues and schools"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خاییم حەبشووش (مردووی ١٨٩٩) و ڕابی یەحیا قافیح (١٨٥٠ ـ ١٩٣٢).",
+    "e": [
+     [
+      "edd",
+      "founded by Hayyim Habshush (?–1899) and Rabbi Yihye ben Solomon Qafih (1850–1932)"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە سەدەی بیست و یەکەمدا بزووتنەوەیەکی فەرمیی نییە، بەڵام ناوەکە بۆ هەندێک کەس و کەنیشت بەکار دێت.",
+    "e": [
+     [
+      "wdd",
+      "In the 21st century, there is no official Dor Dai movement"
+     ]
+    ]
+   },
+   "place": {
+    "t": "سەنعا لە یەمەن. دوای کۆچکردنی جوولەکەی یەمەن لە ئیسرائیلیش.",
+    "e": [
+     [
+      "edd",
+      "until their mass emigration to Israel"
+     ]
+    ]
+   },
+   "split": {
+    "t": "جوولەکەی سەنعا بوون بە دوو کۆمەڵ. ڕابی ئیسحاق یەحیا ڕێبەری نەیارەکان بوو، کە دۆر دەعیم بە گاڵتەوە «عیققشیم» (لار و خوار)یان پێ دەگوتن.",
+    "e": [
+     [
+      "edd",
+      "The community remained split into opposing factions"
+     ],
+     [
+      "edd",
+      "led by Rabbi Isaac Yiyha"
+     ],
+     [
+      "edd",
+      "(the crooked ones)"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکە واتای «نەوەی زانین»ە.",
+     "e": [
+      [
+       "edd",
+       "(Hebrew; Generation of Knowledge)"
+      ]
+     ]
+    },
+    {
+     "t": "قافیح لە ١٩١٠ تا ١٩١٥ قوتابخانەیەکی نوێی بەڕێوە دەبرد. تورکی و عیبری و عەرەبی تێدا دەخوێندرا.",
+     "e": [
+      [
+       "edd",
+       "From 1910 to 1915, Rabbi Qafih operated a modern school that included the Turkish language as well as Hebrew and Arabic"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زۆهار (کتێبی سەرەکیی کابالا) و کابالای نوێیان ڕەت دەکردەوە و دەیانویست خوێندنی ئایینی لێیان پاک بکەنەوە.",
+     "e": [
+      [
+       "edd",
+       "purging it of Cabalistic elements"
+      ],
+      [
+       "wdd",
+       "To combat the influence of the Zohar and subsequent developments in modern Kabbalah"
+      ]
+     ]
+    },
+    {
+     "t": "دەیانویست بۆ یەهوودییەتێکی عەقڵانی بگەڕێنەوە کە پشت بە تەلموود، سەعدیا گائۆن و بەتایبەتی مووسای کوڕی مەیموون ببەستێت.",
+     "e": [
+      [
+       "wdd",
+       "rooted in authentic textual sources, including the Talmud, Saadia Gaon, and especially Maimonides"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "edd": {
+     "title": "Dor Deʿa — Encyclopedia of the Modern Middle East and North Africa (Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/dor-dea"
+    },
+    "wdd": {
+     "title": "Dor Daim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dor_Daim"
+    }
+   }
+  },
+  {
+   "id": "haskalah",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "rabbinic-judaism",
+   "type": "بزووتنەوە",
+   "status": "extinct",
+   "names": {
+    "ku": "هەسکالا",
+    "orig": "השכלה",
+    "en": "Haskalah",
+    "aka": [
+     "ڕۆشنگەریی جوولەکە",
+     "Jewish Enlightenment",
+     "ماسکیلیم"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٧٧٠دا لەناو کۆمەڵگای جوولەکەی ئەوروپادا دەستی پێ کرد.",
+    "e": [
+     [
+      "eha",
+      "which began within Jewish society in the 1770s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زۆرجار مۆزێس مێندلسۆن بە باوکی هەسکالا دادەنرێت. ئینسایکلۆپیدیای جودایکا دەڵێت ئەم بۆچوونە پێویستی بە ڕاستکردنەوەیە، چونکە داوای خوێندنی گشتی پێش ئەویش هەبوو.",
+    "e": [
+     [
+      "eha",
+      "is generally considered to be the originator of the Haskalah movement"
+     ],
+     [
+      "eha",
+      "However, this opinion has to be corrected"
+     ]
+    ]
+   },
+   "end": {
+    "t": "کاریگەرییەکەی تا سەرەتای ساڵانی ١٨٨٠ بەردەوام بوو. پۆگرۆمەکانی ساڵی ١٨٨١ی ڕووسیا (هێرشی بەکۆمەڵ بۆ سەر جوولەکە) زۆر لایەنگری بەرەو بزووتنەوەکانی سەرەتای زایۆنیزم برد.",
+    "e": [
+     [
+      "eha",
+      "with fluctuations, until the early 1880s"
+     ],
+     [
+      "wha",
+      "the 1881 pogroms in Imperial Russia"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەوروپای ناوەڕاست و ڕۆژهەڵات: بەرلین، گالیسیا و ڕووسیا.",
+    "e": [
+     [
+      "wha",
+      "an intellectual movement among the Jews of Central and Eastern Europe"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«هەسکالا» واتای ژیری و خوێندەواریە. بە شوێنکەوتووەکەی دەگوترێت «ماسکیل» و بە کۆ «ماسکیلیم».",
+     "e": [
+      [
+       "wha",
+       "literally, \"wisdom\", \"erudition\" or \"education\""
+      ],
+      [
+       "eha",
+       "An adherent of Haskalah became known as a maskil"
+      ]
+     ]
+    },
+    {
+     "t": "یەکەم قۆناغی ئەدەبی عیبریی نوێی دروست کرد.",
+     "e": [
+      [
+       "wha",
+       "forming the first phase of modern Hebrew literature"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێگای بۆ ڕەوتە چاکسازەکان و لە هەمان کاتدا بۆ توانەوە لە کۆمەڵگا خۆش کرد.",
+     "e": [
+      [
+       "eha",
+       "contributed toward *assimilation in language, dress, and manners"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "زانستە گشتییەکان دەبێت بەشێک بن لە خوێندنی جوولەکە.",
+     "e": [
+      [
+       "eha",
+       "secular studies should be recognized as a legitimate part of the curriculum in the education of a Jew"
+      ]
+     ]
+    },
+    {
+     "t": "مێندلسۆن دەیگوت هیچ شتێک لە ئایینی جوولەکەدا دژی عەقڵ نییە. لە سینا یاسا بۆ گەلێک هات، نەک باوەڕ.",
+     "e": [
+      [
+       "eha",
+       "held that there was nothing in the Jewish faith opposed to reason"
+      ],
+      [
+       "eha",
+       "did not take place to impart faith but to give laws to a nation"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eha": {
+     "title": "Haskalah — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/haskalah"
+    },
+    "wha": {
+     "title": "Haskalah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Haskalah"
+    }
+   }
+  },
+  {
+   "id": "reform-judaism",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "rabbinic-judaism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی ڕیفۆرم",
+    "orig": "יהדות רפורמית",
+    "en": "Reform Judaism",
+    "aka": [
+     "یەهوودییەتی پێشکەوتووخواز",
+     "Progressive Judaism",
+     "Liberal Judaism"
+    ]
+   },
+   "begin": {
+    "t": "لە سەدەی نۆزدەیەمدا لە ئەڵمانیا دروست بوو. یەکەم نوێژی ڕیفۆرم لە ١٧ـی ٧ـی ١٨١٠دا لە زیزن کرا و لە ساڵی ١٨١٨دا پەرستگای هامبورگ دامەزرا.",
+    "e": [
+     [
+      "wre",
+      "On 17 July 1810, he held what is considered the first Reform Jewish service in a school chapel in Seesen"
+     ],
+     [
+      "wre",
+      "founded the Hamburg Temple"
+     ],
+     [
+      "wre",
+      "In 1818, Jacobson's acquaintance Edward Kley"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ئیسرائیل یاکۆبسۆن پێشەنگی بوو. ئەبراهام گایگەر بنەما فیکرییەکانی داڕشت.",
+    "e": [
+     [
+      "wre",
+      "Rabbi Abraham Geiger and his associates formulated its basic principles"
+     ],
+     [
+      "ere",
+      "the most distinguished intellectual defender of Reform Judaism in 19th-century Europe"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بە زۆری ویلایەتە یەکگرتووەکان. لە ئەوروپا، ئیسرائیل و ئەمریکای لاتینیش هەیە.",
+    "e": [
+     [
+      "wre",
+      "in Israel, and the UJR-AmLat in Latin America"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "یەکێتیی جیهانیی پێشکەوتووخواز (WUPJ) دەڵێت لانی کەم نوێنەری ١ ملیۆن و ٨٠٠ هەزار کەسە لە ٥٠ وڵاتدا. لە ئەمریکا ڕاپرسیی ناوەندی پیو (٢٠٢٠) ڕێژەکەیانی بە ٣٧٪ی جوولەکە دانا.",
+    "e": [
+     [
+      "wre",
+      "estimates it represents at least 1.8 million people in 50 countries"
+     ],
+     [
+      "waj",
+      "Pew's 2020 poll found that 37% affiliated with Reform Judaism"
+     ],
+     [
+      "pew20",
+      "37% identify as Reform and 17% as Conservative"
+     ]
+    ]
+   },
+   "split": {
+    "t": "ڕابییە ئۆرتۆدۆکسەکانی ئەوروپا یەکیان گرت و پەرستگای هامبورگیان قەدەغە کرد.",
+    "e": [
+     [
+      "wre",
+      "dozens of rabbis throughout Europe united to ban the Hamburg Temple"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەمین ڕەوتی نوێی یەهوودییەتە کە لە ئەنجامی ئازادبوونی جوولەکە لە ئەوروپا سەری هەڵدا.",
+     "e": [
+      [
+       "ere",
+       "first of the modern interpretations of Judaism to emerge in response to the changed political and cultural conditions"
+      ]
+     ]
+    },
+    {
+     "t": "لە ئەمریکا لە مانگی ٧ـی ١٨٧٣دا نوێنەری ٣٤ کۆمەڵ یەکێتییەکیان دامەزراند.",
+     "e": [
+      [
+       "ere",
+       "In July 1873, representatives from 34 congregations"
+      ]
+     ]
+    },
+    {
+     "t": "بڕیارنامەی پیتسبورگ (١٨٨٥) یاسای ئەخلاقی لە یاسای ڕێوڕەسم جیا کردەوە و زۆربەی یاسا کۆنەکانی لابرد.",
+     "e": [
+      [
+       "ere",
+       "The 1885 Pittsburgh Platform, which differentiated moral and ritual laws"
+      ],
+      [
+       "ere",
+       "stressed that most of the ancient laws were not to be observed"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٧٢دا یەکەم ڕابیی ژن، سالی پریساند، لە قوتابخانەکەیان پلەی وەرگرت.",
+     "e": [
+      [
+       "wre",
+       "In 1972, the first Reform female rabbi, Sally Priesand, was ordained at HUC"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەهوودییەت بەردەوام دەگۆڕێت و پەیامی خوایی تەنیا لە سینادا کۆتایی نەهاتووە.",
+     "e": [
+      [
+       "wre",
+       "emphasizes the evolving nature of Judaism"
+      ],
+      [
+       "wre",
+       "belief in a continuous revelation that is closely intertwined with human reason and not limited to the theophany at Mount Sinai"
+      ]
+     ]
+    },
+    {
+     "t": "شەریعەت پابەندکەر نییە و هەر جوولەکەیەک خۆی بڕیار دەدات.",
+     "e": [
+      [
+       "wre",
+       "regarding Jewish law as non-binding and the individual Jew as autonomous"
+      ]
+     ]
+    },
+    {
+     "t": "ئەخلاق لە ڕێوڕەسم گرنگترە. «چاککردنی جیهان» (تیکون عۆلام) دروشمی سەرەکییانە.",
+     "e": [
+      [
+       "wre",
+       "the superiority of its ethical aspects to its ceremonial ones"
+      ],
+      [
+       "wre",
+       "Tikkun olam is a central motto of Reform Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "لە بری مەسیحێکی کەسی، باوەڕیان بە سەردەمێکی ئاشتی و تەواوی هەیە.",
+     "e": [
+      [
+       "wre",
+       "replaced by the concept of a Messianic Age of universal harmony and perfection"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٨٣ەوە لە ئەمریکای باکوور منداڵی باوکی جوولەکەش بە جوولەکە دادەنێن، ئەگەر وەک جوولەکە پەروەردە بکرێت.",
+     "e": [
+      [
+       "wre",
+       "The North American Union for Reform Judaism (URJ) accepted it in 1983"
+      ],
+      [
+       "ere",
+       "if one's father was Jewish and one's mother was not, one would still be regarded as Jewish, provided that one was raised as a Jew"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«بڕیارنامەی پیتسبورگ»ی ساڵی ١٨٨٥، کە پوختەی باوەڕی ڕیفۆرمی کلاسیکییە.",
+     "e": [
+      [
+       "ere",
+       "the 1885 Declaration of Principles, known as the 1885 *Pittsburgh Platform"
+      ]
+     ]
+    },
+    {
+     "t": "«بڕیارنامەی پیتسبورگ»ی ساڵی ١٩٩٩، کە دەڵێت گەلی جوولەکە بە پەیمانێکی هەمیشەیی بە خواوە بەستراوە.",
+     "e": [
+      [
+       "wre",
+       "The 1999 Pittsburgh Platform and other official statements affirmed that the \"Jewish people is bound to God by an eternal"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wre": {
+     "title": "Reform Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reform_Judaism"
+    },
+    "ere": {
+     "title": "Reform Judaism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/reform-judaism"
+    },
+    "waj": {
+     "title": "American Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/American_Jews"
+    },
+    "pew20": {
+     "title": "Jewish Americans in 2020 — Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2021/05/11/jewish-americans-in-2020/"
+    }
+   }
+  },
+  {
+   "id": "positive-historical",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "rabbinic-judaism",
+   "type": "قوتابخانەی فیکری",
+   "status": "extinct",
+   "names": {
+    "ku": "قوتابخانەی پۆزەتیڤ-مێژوویی",
+    "orig": "היהדות הפוזיטיבית-היסטורית",
+    "en": "Positive-Historical Judaism",
+    "aka": [
+     "Historical School",
+     "قوتابخانەی برێسلاو"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵانی ١٨٤٠دا داڕێژرا. لە ساڵی ١٨٥٤ەوە سیمیناری برێسلاو بوو بە ناوەندی.",
+    "e": [
+     [
+      "efz",
+      "program of \"positive, historical Judaism\" in the 1840s"
+     ],
+     [
+      "efz",
+      "until 1854, when he was called to become the first director of the new rabbinical and teachers' seminary in Breslau"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زەکەریاس فرانکڵ (١٨٠١ ـ ١٨٧٥).",
+    "e": [
+     [
+      "efz",
+      "FRANKEL, ZACHARIAS (1801–1875), was the founder, in Germany, of Historical Judaism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەڵمانیا: برێسلاو (ئەمڕۆ ڤرۆتسواڤ لە پۆڵەندا).",
+    "e": [
+     [
+      "wfz",
+      "Breslau (now Wrocław, Poland) seminary"
+     ]
+    ]
+   },
+   "split": {
+    "t": "فرانکڵ لە ساڵی ١٨٤٥دا لە کۆنفرانسی ڕابییە چاکسازەکان لە فرانکفۆرت چووە دەرەوە، چونکە بڕیاریان دا عیبری لە زۆربەی نوێژەکان لابەرن.",
+    "e": [
+     [
+      "ere",
+      "A debate over the use of Hebrew in the services led Zacharias *Frankel to walk out of the 1845 conference"
+     ],
+     [
+      "eco",
+      "to dispense with the Hebrew language in all but a handful of prayers"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ناوەکەیدا «پۆزەتیڤ» واتە کردارە دیاریکراوەکانی شەریعەت و «مێژوویی» واتە ئەو لایەنانەی تر کە بە درێژاییی کات پیرۆز بوون. کۆنسێرڤاتیڤی ئەمریکا و نیۆلۆگی هەنگاریا لەم قوتابخانەیەوە هاتوون.",
+     "e": [
+      [
+       "wfz",
+       "the intellectual progenitor of Conservative Judaism and Neolog Judaism"
+      ],
+      [
+       "efz",
+       "The term positive pointed to prescribed ritual behavior"
+      ]
+     ]
+    },
+    {
+     "t": "سیمینارەکەی خوێندنی زانستی نوێ و دینداریی نەریتیی کۆ دەکردەوە.",
+     "e": [
+      [
+       "efz",
+       "integrating modern scholarship with traditional piety"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "چاکسازی دەبێت لەسەر بنەمای لێکۆڵینەوەی زانستی بێت، نەک تەنیا ئارەزووی خەڵک.",
+     "e": [
+      [
+       "wfz",
+       "must be the justification for any reforms within Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "یەهوودییەت لە مێژوودا گۆڕاوە، بەڵام یاسا و نەریتەکەی کە بە زەمەن پیرۆز بوون دەسەڵاتیان ماوە.",
+     "e": [
+      [
+       "efz",
+       "Frankel defended Judaism's legal character, the sanctity of historical experience, and the authority of current practice"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "efz": {
+     "title": "Frankel, Zacharias — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/frankel-zacharias"
+    },
+    "wfz": {
+     "title": "Zecharias Frankel — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zecharias_Frankel"
+    },
+    "ere": {
+     "title": "Reform Judaism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/reform-judaism"
+    },
+    "eco": {
+     "title": "Conservative Judaism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/conservative-judaism"
+    }
+   }
+  },
+  {
+   "id": "conservative-judaism",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "positive-historical",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی کۆنسێرڤاتیڤ (ماسۆرتی)",
+    "orig": "יהדות מסורתית",
+    "en": "Conservative (Masorti) Judaism",
+    "aka": [
+     "ماسۆرتی",
+     "Masorti Judaism"
+    ]
+   },
+   "begin": {
+    "t": "سیمیناری تیۆلۆژیی جوولەکە لە نیویۆرک لە ساڵی ١٨٨٦ دامەزرا و لە ساڵی ١٩٠٢ سەرلەنوێ ڕێکخرایەوە.",
+    "e": [
+     [
+      "eco",
+      "When, in 1886, the Jewish Theological Seminary of America was established in New York City"
+     ],
+     [
+      "eco",
+      "between its founding in 1886 and its reorganization in 1902"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "خۆیان زەکەریاس فرانکڵ بە دامەزرێنەری فیکری دەزانن. سۆلۆمۆن شێختەر لە ئەمریکا ڕۆڵی گەورەی هەبوو.",
+    "e": [
+     [
+      "eco",
+      "considers European rabbi and scholar Zacharias Frankel (1801–1875) to be its ideological founder"
+     ],
+     [
+      "wco",
+      "Solomon Schechter espoused a similar position"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بە زۆری لە ئەمریکای باکوور. لە دەرەوەی ئەوێ بە «ماسۆرتی» دەناسرێت.",
+    "e": [
+     [
+      "wco",
+      "Its largest center is in North America"
+     ],
+     [
+      "wco",
+      "united within the umbrella organization Masorti Olami"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ١ ملیۆن و ١٠٠ هەزار کەس لە جیهاندا، کە پتر لە ٦٠٠ هەزاریان ئەندامی تۆمارکراون. لە ئەمریکا ڕاپرسیی ناوەندی پیو (٢٠٢٠) ڕێژەکەیانی بە ١٧٪ی جوولەکە دانا.",
+    "e": [
+     [
+      "wco",
+      "estimated to represent close to 1.1 million people, including over 600,000 registered adult congregants"
+     ],
+     [
+      "waj",
+      "Pew's 2020 poll found that 37% affiliated with Reform Judaism, 17% with Conservative Judaism"
+     ],
+     [
+      "pew20",
+      "37% identify as Reform and 17% as Conservative"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە دژی چاکسازیی توندی بڕیارنامەی پیتسبورگ (١٨٨٥) سەری هەڵدا. دواتر خۆیشی دوو لقی لێ جیا بووەوە: ڕیکۆنستراکشنیست و یەکێتیی یەهوودییەتی نەریتی.",
+    "e": [
+     [
+      "eco",
+      "after Reform rabbis had rejected Jewish law and tradition in the Pittsburgh Platform of 1885"
+     ],
+     [
+      "wco",
+      "the Union for Traditional Judaism which seceded in protest of the 1983 resolution"
+     ],
+     [
+      "wrc",
+      "originated as a semi-organized stream within Conservative Judaism"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێیەم گەورەترین ڕەوتی ئایینیی جوولەکەیە لە جیهاندا.",
+     "e": [
+      [
+       "wco",
+       "the third-largest Jewish religious movement worldwide"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٩٨٣دا ڕێگای دا ژنان ببن بە ڕابی.",
+     "e": [
+      [
+       "wco",
+       "1983 resolution to ordain women rabbis"
+      ]
+     ]
+    },
+    {
+     "t": "لە فەتوایەکی ساڵی ١٩٥٠دا ڕێگای دا شەممان بە ئوتومبێل بچن بۆ کەنیشت.",
+     "e": [
+      [
+       "wco",
+       "1950 responsum that allowed driving to the synagogue on the Sabbath"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەریعەت پابەندکەرە، بەڵام لە مێژوودا گۆڕاوە و دەتوانێت بگۆڕێت.",
+     "e": [
+      [
+       "wco",
+       "as both binding and subject to historical development"
+      ]
+     ]
+    },
+    {
+     "t": "دەسەڵاتی شەریعەت و نەریت بە پلەی یەکەم لە پەسەندکردنی گەلەوە دێت، بە درێژاییی نەوەکان.",
+     "e": [
+      [
+       "wco",
+       "emanating primarily from the assent of the people through the generations, more than from divine revelation"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە خوایەک هەیە کە جیهانی دروست کردووە و بەڕێوەی دەبات.",
+     "e": [
+      [
+       "wco",
+       "We affirm our faith in God as the Creator and Governor of the universe"
+      ]
+     ]
+    },
+    {
+     "t": "لە زۆر بابەتی باوەڕدا بڕیارێکی یەکگرتوویان نییە و فرەبۆچوونی پەسەند دەکەن.",
+     "e": [
+      [
+       "wco",
+       "lacking a consensus in matters of faith and allowing great pluralism"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«ئێمێت ڤە-ئێموونا» (ڕاستی و باوەڕ)، ڕاگەیاندنی بنەماکانی بزووتنەوەکەیە کە لە ساڵی ١٩٨٨ بڵاو کرایەوە.",
+     "e": [
+      [
+       "eco",
+       "In 1988 the movement published Emet Ve-Emunah: Statement of Principles of Conservative Judaism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "eco": {
+     "title": "Conservative Judaism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/conservative-judaism"
+    },
+    "wco": {
+     "title": "Conservative Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Conservative_Judaism"
+    },
+    "waj": {
+     "title": "American Jews — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/American_Jews"
+    },
+    "pew20": {
+     "title": "Jewish Americans in 2020 — Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2021/05/11/jewish-americans-in-2020/"
+    },
+    "wrc": {
+     "title": "Reconstructionist Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reconstructionist_Judaism"
+    }
+   }
+  },
+  {
+   "id": "reconstructionist-judaism",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "conservative-judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی بنیاتنانەوە (ڕیکۆنستراکشنیست)",
+    "orig": "יהדות מתחדשת",
+    "en": "Reconstructionist Judaism",
+    "aka": [
+     "ڕیکۆنستراکشنیست",
+     "Reconstructing Judaism"
+    ]
+   },
+   "begin": {
+    "t": "لەنێوان کۆتاییی ساڵانی ١٩٢٠ و ساڵانی ١٩٤٠دا لەناو کۆنسێرڤاتیڤدا گەشەی کرد و لە ساڵی ١٩٥٥ لێی جیا بووەوە.",
+    "e": [
+     [
+      "wrc",
+      "developed between the late 1920s and the 1940s before seceding in 1955"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی مۆردێخای کاپلان (١٨٨١ ـ ١٩٨٣).",
+    "e": [
+     [
+      "erc",
+      "owe their inspiration to Mordecai Menahem *Kaplan (1881–1983)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان. قوتابخانەی ڕابییەکانیان لە فیلادێلفیایە.",
+    "e": [
+     [
+      "erc",
+      "ideology and movement in U.S. religious life"
+     ],
+     [
+      "wrc",
+      "Reconstructionist Rabbinical College was opened in Philadelphia"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ٢٠٠٥دا ١٠٥ کۆمەڵ ئەندامی فیدراسیۆنەکەیان بوون، کە لە ساڵی ١٩٦٨دا تەنیا دە بوون.",
+    "e": [
+     [
+      "erc",
+      "From ten affiliates in 1968, the movement counted 105 members of the Jewish Reconstructionist Federation (jrf) in 2005"
+     ]
+    ]
+   },
+   "split": {
+    "t": "کاپلان خۆی نەیدەویست جوولەکە زیاتر دابەش بن. تەنیا دوای کردنەوەی کۆلێژی ڕابییەکان لە ١٩٦٨دا بوو بە ڕەوتێکی سەربەخۆ.",
+    "e": [
+     [
+      "erc",
+      "resistant to further dividing the Jewish community"
+     ],
+     [
+      "erc",
+      "Only with the establishment in 1968 of the Reconstructionist Rabbinical College"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕێکخراوی ناوەندییان ئێستا ناوی «بنیاتنانەوەی یەهوودییەت» (Reconstructing Judaism)ە.",
+     "e": [
+      [
+       "src",
+       "the central organization of the groundbreaking, always-evolving Reconstructionist movement"
+      ]
+     ]
+    },
+    {
+     "t": "ڕابییەکان خۆیان بڕیار لەسەر مارەکردنی جوولەکە لەگەڵ ناجوولەکە دەدەن.",
+     "e": [
+      [
+       "wrc",
+       "allows its rabbis to determine their own policy regarding officiating at interfaith marriages"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەهوودییەت شارستانییەتێکە کە بەردەوام گەشە دەکات، نەک تەنیا ئایینێک.",
+     "e": [
+      [
+       "wrc",
+       "that Judaism is a progressively evolving civilization rather than just a religion"
+      ]
+     ]
+    },
+    {
+     "t": "لای کاپلان خوا کەسێک نییە کە قسە لەگەڵ مرۆڤ بکات، بەڵکوو کۆی ئەو پرۆسە سروشتییانەیە کە یارمەتیی مرۆڤ دەدەن خۆی پێ بگەیەنێت.",
+     "e": [
+      [
+       "wrc",
+       "God is neither a personal god nor a conscious one"
+      ],
+      [
+       "wrc",
+       "sum of all natural processes that allow people to become self-fulfilled"
+      ]
+     ]
+    },
+    {
+     "t": "بیرۆکەی «گەلی هەڵبژێردراو» ڕەت دەکەنەوە.",
+     "e": [
+      [
+       "wrc",
+       "The idea that God chose the Jewish people for any purpose, in any way"
+      ]
+     ]
+    },
+    {
+     "t": "حوکمەکان وەک «نەریتی گەل» دەبینن و کۆمەڵ بە دیموکراسی بڕیاریان لەسەر دەدات.",
+     "e": [
+      [
+       "wrc",
+       "the commandments have been replaced with \"folkways\""
+      ],
+      [
+       "wrc",
+       "democratically accepted or rejected by the congregations"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "«یەهوودییەت وەک شارستانییەت»ی کاپلان. خۆی دەڵێت بزووتنەوەکە لەم کتێبەوە دەستی پێ کرد.",
+     "e": [
+      [
+       "erc",
+       "Several months after the publication of Kaplan's Judaism as a Civilization"
+      ],
+      [
+       "wrc",
+       "It was this book that Kaplan claimed was the beginning of the Reconstructionist movement"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wrc": {
+     "title": "Reconstructionist Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reconstructionist_Judaism"
+    },
+    "erc": {
+     "title": "Reconstructionism — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/reconstructionism"
+    },
+    "src": {
+     "title": "Reconstructing Judaism (ماڵپەڕی فەرمی)",
+     "url": "https://www.reconstructingjudaism.org/"
+    }
+   }
+  },
+  {
+   "id": "jewish-renewal",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "نوێبوونەوەی جوولەکە",
+    "orig": "התחדשות יהודית",
+    "en": "Jewish Renewal",
+    "aka": [
+     "Aleph",
+     "نیۆ-حەسیدیزم"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆتاییی ساڵانی ١٩٦٠ و سەرەتای ساڵانی ١٩٧٠دا لەناو گەنجانی جوولەکەی ئەمریکای باکووردا سەری هەڵدا.",
+    "e": [
+     [
+      "wjr",
+      "has its origins in the North American Jewish countercultural trends of the late 1960s and early 1970s"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "زالمان شاختەر-شالۆمی، کە پێشتر لەناو خەبەددا پەروەردە کرابوو. لە ساڵی ١٩٦٩دا «بنێی ئۆر»ی دامەزراند.",
+    "e": [
+     [
+      "ezs",
+      "in 1969, he founded B'nei Or (later the alliance for Jewish Renewal)"
+     ],
+     [
+      "ezs",
+      "Beginning as a Chabad emissary"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ئەمریکای باکوور، ئێستا لە چەند وڵاتێکی تریش.",
+    "e": [
+     [
+      "sal",
+      "the umbrella organization for Jewish Renewal worldwide"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆیان بە بزووتنەوەیەکی جیهانی و سەرووی ڕەوتەکان دەناسێنن. ڕێکخراوی «ئالێف» چەتری هەموویانە.",
+     "e": [
+      [
+       "wjr",
+       "a worldwide, transdenominational movement grounded in Judaism's prophetic and mystical traditions"
+      ],
+      [
+       "sal",
+       "the umbrella organization for Jewish Renewal worldwide"
+      ]
+     ]
+    },
+    {
+     "t": "ناوی «نیۆ-حەسیدیزم»یشی بۆ بەکار دێت، چونکە کابالا و حەسیدییەت بە شێوەیەکی نائۆرتۆدۆکسی بەکار دەهێنێت.",
+     "e": [
+      [
+       "wjr",
+       "brings kabbalistic and Hasidic theory and practice into a non-Orthodox, egalitarian framework"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەهوودییەت نابێت تەنیا بە میرات وەربگیرێت، بەڵکوو دەبێت هەر کەسە بە داهێنان و لە دڵەوە پێی بژی.",
+     "e": [
+      [
+       "sal",
+       "Judaism is not meant to be inherited passively but lived fully, creatively, and soulfully"
+      ]
+     ]
+    },
+    {
+     "t": "مۆسیقا، تێڕامان، سروود و یۆگا دەکەنە بەشێک لە نوێژ.",
+     "e": [
+      [
+       "wjr",
+       "joyfully embrace music, meditation, chant, yoga, and storytelling in the practice of Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "یەکسانیی ژن و پیاو، پاراستنی ژینگە و ئاشتیخوازی بەشێکن لە بیریان.",
+     "e": [
+      [
+       "wjr",
+       "social views such as egalitarianism, environmentalism and pacifism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wjr": {
+     "title": "Jewish Renewal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_Renewal"
+    },
+    "ezs": {
+     "title": "Schachter-Shalomi, Zalman — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/schachter-shalomi-zalman"
+    },
+    "sal": {
+     "title": "Aleph: The Jewish Renewal Movement (ماڵپەڕی فەرمی)",
+     "url": "https://aleph.org/"
+    }
+   }
+  },
+  {
+   "id": "humanistic-judaism",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "reform-judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی مرۆڤخواز",
+    "orig": "יהדות הומניסטית",
+    "en": "Humanistic Judaism",
+    "aka": [
+     "Secular Humanistic Judaism"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٦٣دا لە نزیک دیترۆیتی ئەمریکا دامەزرا.",
+    "e": [
+     [
+      "esw",
+      "In 1963, he founded the Birmingham Temple in suburban Detroit, the first Humanistic congregation"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی شێروین واین.",
+    "e": [
+     [
+      "whu",
+      "founded in 1963 by American Rabbi Sherwin Wine"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان و کەنەدا.",
+    "e": [
+     [
+      "whu",
+      "across 30 congregations in the United States and Canada in 1994"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە ساڵی ١٩٩٤دا ١٠ هەزار ئەندام لە ٣٠ کۆمەڵدا بوون.",
+    "e": [
+     [
+      "whu",
+      "The SHJ had 10,000 members across 30 congregations in the United States and Canada in 1994"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە ساڵی ١٩٦٩دا سێ کۆمەڵ یەکیان گرت و «کۆمەڵەی یەهوودییەتی مرۆڤخواز»یان دامەزراند.",
+     "e": [
+      [
+       "whu",
+       "In 1969, all three congregations were organizationally united"
+      ]
+     ]
+    },
+    {
+     "t": "بۆنە و جەژنەکان بەبێ ناوهێنانی خوا دەگێڕن. تەورات لە کتێبخانەکەیاندا وەک یەکێک لە «کتێبە باشەکان» دانراوە.",
+     "e": [
+      [
+       "whu",
+       "excluding all prayers and references to a god of any kind"
+      ],
+      [
+       "esw",
+       "a Torah stands on a pedestal, one of the \"good books\" offered there"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "یەهوودییەت لای ئەوان کولتوور و مێژووی گەلێکە، نەک ئایین.",
+     "e": [
+      [
+       "whu",
+       "as the cultural and historical experience of the Jewish people rather than a religion"
+      ]
+     ]
+    },
+    {
+     "t": "مرۆڤ دەبێت پشت بە خۆی ببەستێت.",
+     "e": [
+      [
+       "esw",
+       "Humanism focuses on Judaism as a culture and humans as self-reliant"
+      ]
+     ]
+    },
+    {
+     "t": "تەنیا ئەو وشانە بەکار دەهێنن کە لەگەڵ باوەڕیاندا بگونجێت.",
+     "e": [
+      [
+       "shj",
+       "Using only the words that match our beliefs"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "esw": {
+     "title": "Wine, Sherwin — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/wine-sherwin"
+    },
+    "whu": {
+     "title": "Humanistic Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Humanistic_Judaism"
+    },
+    "shj": {
+     "title": "Society for Humanistic Judaism (ماڵپەڕی فەرمی)",
+     "url": "https://shj.org/"
+    }
+   }
+  },
+  {
+   "id": "liberal-judaism-uk",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "reform-judaism",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "یەهوودییەتی لیبراڵی بەریتانیا",
+    "orig": "יהדות ליברלית",
+    "en": "Liberal Judaism (United Kingdom)",
+    "aka": [
+     "Jewish Religious Union",
+     "Union of Liberal and Progressive Synagogues"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٨٩٩ەوە شێوەی گرت و لە ساڵی ١٩٠٢دا یەکەم نوێژی گشتیی خۆی لە لەندەن کرد. کەنیشتەکەی لە ساڵی ١٩١١دا دامەزرا.",
+    "e": [
+     [
+      "wlu",
+      "Liberal Judaism began to form in 1899"
+     ],
+     [
+      "wlu",
+      "Central Hotel in 1902, with The Liberal Jewish Synagogue founded in 1911"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "کلۆد مۆنتیفیۆری، لیلی مۆنتاگیو و ڕابی ئیسرائیل ماتوک.",
+    "e": [
+     [
+      "wlu",
+      "Claude Montefiore, Lily Montagu and Rabbi Dr Israel Mattuck"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ١٨ـی ٥ـی ٢٠٢٥دا بڕیار درا لەگەڵ ڕیفۆرمی بەریتانیا یەک بگرێت و ناوی «یەهوودییەتی پێشکەوتووخواز» بۆ هەردووکیان بەکار بێت.",
+    "e": [
+     [
+      "wlu",
+      "On 18 May 2025, a vote confirmed that Liberal Judaism would unite with the Movement for Reform Judaism"
+     ],
+     [
+      "wlu",
+      "into one Progressive Judaism for the UK and Ireland"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەریتانیا.",
+    "e": [
+     [
+      "ecm",
+      "founder in England of a radical Reform movement (Jewish Religious Union, 1902)"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "پێش یەکگرتن چوارەم گەورەترین کۆمەڵی ئایینیی جوولەکەی بەریتانیا بوو.",
+    "e": [
+     [
+      "wlu",
+      "Liberal Judaism was the fourth largest Jewish religious group in Britain"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە سەرەتادا لە ڕیفۆرمی بەریتانیا بچووکتر بوو و لە چاکسازیدا لەو بوێرتر دادەنرا. لە سەدەی بیست و یەکەمدا جیاوازییەکان نەمان.",
+     "e": [
+      [
+       "wlu",
+       "considered to be more radical in comparison with the Movement for Reform Judaism"
+      ]
+     ]
+    },
+    {
+     "t": "لیلی مۆنتاگیو لە ساڵی ١٩١٨دا یەکەم ژن بوو کە لە کەنیشتێکدا وتاری دا.",
+     "e": [
+      [
+       "wre",
+       "was the first woman in recorded history to deliver a sermon at a synagogue in 1918"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "شەریعەتی جوولەکە پابەندکەر نییە و پەیامی خوا بەردەوامە.",
+     "e": [
+      [
+       "wlu",
+       "regarded the mechanisms of Jewish law as basically non-binding"
+      ],
+      [
+       "wlu",
+       "an ongoing (or \"progressive\") revelation"
+      ]
+     ]
+    },
+    {
+     "t": "باوەڕیان بە خوایەکی کەسی هەیە.",
+     "e": [
+      [
+       "wlu",
+       "Rayner affirmed a personal God"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵانی ١٩٥٠دا یەکەم ڕەوتی پێشکەوتووخواز بوو کە منداڵی باوکێکی جوولەکەی بە جوولەکە دانا، بە مەرجێک باوکەکە وەک جوولەکە پەروەردە کرابێت.",
+     "e": [
+      [
+       "wlu",
+       "Already in the 1950s, Liberal Judaism was the first in the WUPJ to accept patrilineal descent"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wlu": {
+     "title": "Liberal Judaism (United Kingdom) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Liberal_Judaism_(United_Kingdom)"
+    },
+    "ecm": {
+     "title": "Montefiore, Claude Joseph Goldsmid — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/montefiore-claude-joseph-goldsmid"
+    },
+    "wre": {
+     "title": "Reform Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Reform_Judaism"
+    }
+   }
+  },
+  {
+   "id": "neolog-judaism",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "positive-historical",
+   "type": "ڕەوت",
+   "status": "living",
+   "names": {
+    "ku": "نیۆلۆگ (هەنگاریا)",
+    "orig": "ניאולוגים",
+    "en": "Neolog Judaism",
+    "aka": [
+     "نیۆلۆگ",
+     "Congress Jews"
+    ]
+   },
+   "begin": {
+    "t": "لە کۆنگرەی گشتیی جوولەکەی هەنگاریا (١٨٦٨ ـ ١٨٦٩)دا لە ئۆرتۆدۆکسەکان جیا بوونەوە و بوون بە ڕێکخراوێکی سەربەخۆ.",
+    "e": [
+     [
+      "wne",
+      "institutionalized following the 1868–1869 Hungarian Jewish Congress, and they became a separate communal organization"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. ڕابی ئاهارۆن خۆرین لە ئاراد یەکێک بوو لە یەکەمین لایەنگرانی چاکسازی.",
+    "e": [
+     [
+      "wne",
+      "Rabbi Aaron Chorin of Arad was an early proponent of religious modification"
+     ]
+    ]
+   },
+   "place": {
+    "t": "هەنگاریا و ئەو ناوچانەی پێشتر بەشێک بوون لێی، وەک ترانسیلڤانیا.",
+    "e": [
+     [
+      "wne",
+      "remained organizationally independent in those territories ceded under the terms of the 1920 Treaty of Trianon"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرژمێریی ١٩٣٠دا زیاتر لە ٢٩٢ هەزار کەس بوون. ئێستاش گەورەترین کۆمەڵی جوولەکەی هەنگاریان.",
+    "e": [
+     [
+      "esq",
+      "According to the census of 1930"
+     ],
+     [
+      "esq",
+      "compared with 292,159 for the Neologists"
+     ],
+     [
+      "wne",
+      "are still the largest group among Hungary's Jews"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە کۆنگرەکەدا ١٢٦ نوێنەری نیۆلۆگ و ٩٤ی ئۆرتۆدۆکس هەبوون. بەشێک لە ئۆرتۆدۆکسەکان کۆنگرەیان جێ هێشت، چونکە زۆرینە شولحان عاروخی بە بنەمای ڕێکخستنەکە قبووڵ نەکرد.",
+    "e": [
+     [
+      "ehu",
+      "(126 Neologists, and 94 Orthodox)"
+     ],
+     [
+      "ehu",
+      "A section of the Orthodox opposition left the Congress"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ڕەوتێکی لیبراڵ و نوێخوازە. بە زۆری جوولەکەی شارنشینی چینی ناوەڕاست و سەرەوە بوون کە لە کۆمەڵگای هەنگاریدا تێکەڵ بووبوون.",
+     "e": [
+      [
+       "wne",
+       "urban, assimilated middle- and upper-class Jews"
+      ],
+      [
+       "wne",
+       "the liberal and modernist Neologs"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٧٧دا زانکۆی جوولەکەی بوداپێست لەسەر شێوەی سیمیناری برێسلاو دامەزرا.",
+     "e": [
+      [
+       "wne",
+       "In 1877, the Budapest University of Jewish Studies was founded along the lines of its Breslau archetype"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ڕابییەکانیان زیاتر شوێن قوتابخانەی پۆزەتیڤ-مێژوویی فرانکڵ کەوتن.",
+     "e": [
+      [
+       "wne",
+       "influenced primarily by Zecharias Frankel's Positive-Historical School"
+      ]
+     ]
+    },
+    {
+     "t": "چاکسازییەکانیان زیاتر لە شێوەی نوێژ و کەنیشتدا بوو. دەقی نوێژەکان وەک هی ئۆرتۆدۆکس مانەوە.",
+     "e": [
+      [
+       "wne",
+       "they are the same as the Orthodox have"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wne": {
+     "title": "Neolog Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Neolog_Judaism"
+    },
+    "esq": {
+     "title": "Status Quo Ante — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/status-quo-ante"
+    },
+    "ehu": {
+     "title": "Hungary — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hungary"
+    }
+   }
+  },
+  {
+   "id": "status-quo-ante",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "rabbinic-judaism",
+   "type": "کۆمەڵە",
+   "status": "extinct",
+   "names": {
+    "ku": "ستاتوس کوۆ ئانتێ (دۆخی پێشوو، هەنگاریا)",
+    "orig": "סטטוס קוו אנטה",
+    "en": "Status Quo Ante",
+    "aka": [
+     "Status Quo"
+    ]
+   },
+   "begin": {
+    "t": "دوای کۆنگرەی ١٨٦٨ ـ ١٨٦٩ی هەنگاریا ئەو کۆمەڵگایانە بوون کە نە لەگەڵ نیۆلۆگ بوون و نە لەگەڵ ئۆرتۆدۆکس.",
+    "e": [
+     [
+      "esq",
+      "after the schism that occurred at the Hungarian General Jewish Congress of 1868–69"
+     ],
+     [
+      "esq",
+      "did not join the *Neologist organization or the Orthodox"
+     ]
+    ]
+   },
+   "end": {
+    "t": "لە ساڵی ١٩٥٠دا بە فەرمانی حکوومەت هەموو کۆمەڵگاکان یەک خران و ڕێکخراوەکەیان داخرا.",
+    "e": [
+     [
+      "esq",
+      "united by a governmental order of 1950, the status quo ante organization was also closed down"
+     ]
+    ]
+   },
+   "place": {
+    "t": "دێبرێتسین، ئێگێر، نییرێگیهازا و دەرەوەی هەنگاریا.",
+    "e": [
+     [
+      "esq",
+      "The most important status quo ante communities were those of *Debrecen, *Eger"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە سەرژمێریی ١٩٣٠دا ١٧ هەزار و ٤٤٠ کەس بوون.",
+    "e": [
+     [
+      "esq",
+      "According to the census of 1930"
+     ],
+     [
+      "esq",
+      "the membership of the status quo ante communities was 17,440"
+     ]
+    ]
+   },
+   "split": {
+    "t": "نەیاندەویست کۆمەڵگاکەیان بەسەر دوو لادا دابەش ببێت.",
+    "e": [
+     [
+      "wsc",
+      "refusing to join either and remaining fully autonomous"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تا ساڵی ١٩٢٧ ڕێکخراوێکی نیشتمانییان نەبوو. حکوومەت لە ساڵی ١٩٢٨دا دانی پێدا نان.",
+     "e": [
+      [
+       "esq",
+       "It was only in 1927 that they organized themselves into a national organization"
+      ],
+      [
+       "esq",
+       "recognized by the government in 1928"
+      ]
+     ]
+    },
+    {
+     "t": "ئۆرتۆدۆکسەکان خۆیان لەوان، لە ڕابییەکانیان و لە قەسابە ئایینییەکانیان دوور دەگرت.",
+     "e": [
+      [
+       "esq",
+       "were ostracized by the Orthodox, with their rabbis and"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەیانویست وەک پێش کۆنگرەکە بمێننەوە: یەک کۆمەڵگا بۆ هەموو جوولەکەی شارێک.",
+     "e": [
+      [
+       "ehu",
+       "There were also communities which did not join any side and retained their pre-Congress status"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "esq": {
+     "title": "Status Quo Ante — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/status-quo-ante"
+    },
+    "wsc": {
+     "title": "Schism in Hungarian Jewry — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Schism_in_Hungarian_Jewry"
+    },
+    "ehu": {
+     "title": "Hungary — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hungary"
+    }
+   }
+  },
+  {
+   "id": "jewish-science",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "reform-judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "زانستی جوولەکە (چاکبوونەوەی ڕۆحی)",
+    "orig": "מדע יהודי",
+    "en": "Jewish Science",
+    "aka": [
+     "Society of Jewish Science"
+    ]
+   },
+   "begin": {
+    "t": "لە سەرەتای سەدەی بیستەمدا دروست بوو و لە ساڵی ١٩٢٢دا بوو بە کۆمەڵەیەکی فەرمی.",
+    "e": [
+     [
+      "wjs",
+      "in the early 1900s in response to the growing influence of Christian Science"
+     ],
+     [
+      "etl",
+      "The Society of Jewish Science, founded by Morris Lichtenstein in 1922"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "ڕابی ئەلفرێد گایگەر مۆزێس بیرۆکەکەی داڕشت. مۆریس لیختنشتاین کۆمەڵەکەی دامەزراند.",
+    "e": [
+     [
+      "wjs",
+      "originally conceived by Rabbi Alfred Geiger Moses"
+     ],
+     [
+      "etl",
+      "founded by Morris Lichtenstein in 1922"
+     ]
+    ]
+   },
+   "place": {
+    "t": "نیویۆرک.",
+    "e": [
+     [
+      "etl",
+      "spiritual leader of the Society of Jewish Science in New York City from 1938 to 1973"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "لە کۆتاییی ساڵانی ١٩٥٠دا گۆڤارەکەیان نزیکەی ٢ هەزار بەشداری هەبوو.",
+    "e": [
+     [
+      "etl",
+      "By the late 1950s"
+     ],
+     [
+      "etl",
+      "subscribers to the Jewish Science Interpreter totaled close to 2,000"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بۆ ئەوە دامەزرا کە ڕێگا لە چوونی جوولەکەی ئەمریکا بۆ ناو «کریستیان ساینس» بگرێت، کە بزووتنەوەیەکی مەسیحییە و بڕوای بە چاکبوونەوە بە نوێژ هەیە.",
+     "e": [
+      [
+       "etl",
+       "combating the attraction of thousands of American Jews to Christian Science"
+      ]
+     ]
+    },
+    {
+     "t": "تێهیلا لیختنشتاین لە ساڵی ١٩٣٨ەوە تا ١٩٧٣ ڕێبەری بوو. یەکەم ژن بوو کە ڕێبەرایەتیی ئایینیی کۆمەڵێکی جوولەکەی ئەمریکای کرد.",
+     "e": [
+      [
+       "etl",
+       "spiritual leader of the Society of Jewish Science in New York City from 1938 to 1973"
+      ],
+      [
+       "etl",
+       "the first woman to serve as religious leader of an ongoing U.S. Jewish congregation"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "خوا وەک وزەیەک دەبینن کە لە هەموو جیهاندا هەیە، نەک کەسێکی جیا لە جیهان.",
+     "e": [
+      [
+       "wjs",
+       "views God as an energy or force penetrating the reality of the universe"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژی «دڵنیاکەرەوە» ڕێگایەکە بۆ گەیشتن بە هێزێکی ناوەکی کە خوایییە، بەڵام لە سەرووی سروشتەوە نییە.",
+     "e": [
+      [
+       "wjs",
+       "a method to access inner power that could be considered divine, but not supernatural"
+      ]
+     ]
+    }
+   ],
+   "books": [
+    {
+     "t": "کتێبی «زانستی جوولەکە: چاکبوونەوەی خوایی لە یەهوودییەتدا» (١٩١٦).",
+     "e": [
+      [
+       "wjs",
+       "His fundamental teachings are found in his 1916 book Jewish Science: Divine Healing in Judaism"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wjs": {
+     "title": "Jewish Science — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jewish_Science"
+    },
+    "etl": {
+     "title": "Lichtenstein, Tehilla — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/lichtenstein-tehilla"
+    }
+   }
+  },
+  {
+   "id": "union-traditional-judaism",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "conservative-judaism",
+   "type": "کۆمەڵە",
+   "status": "living",
+   "names": {
+    "ku": "یەکێتیی یەهوودییەتی نەریتی (کۆنسێرڤادۆکس)",
+    "orig": "האיחוד ליהדות מסורתית",
+    "en": "Union for Traditional Judaism (Conservadox)",
+    "aka": [
+     "UTJ",
+     "Conservadox"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٨٤دا دامەزرا. لە ساڵی ١٩٨٨دا وشەی «کۆنسێرڤاتیڤ»ی لە ناوەکەی لابرد.",
+    "e": [
+     [
+      "wut",
+      "founded in 1984, is a traditional, halakhic Jewish outreach and communal service organization"
+     ],
+     [
+      "wut",
+      "In 1988, after attempting to effect change within Conservative Judaism"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "داڤید وایس هالیڤنی یەکێک بوو لە دامەزرێنەرانی.",
+    "e": [
+     [
+      "edh",
+      "participated in the founding of the *Union for Traditional Judaism"
+     ]
+    ]
+   },
+   "place": {
+    "t": "ویلایەتە یەکگرتووەکان.",
+    "e": [
+     [
+      "wcx",
+      "somewhere between the Conservative and Modern Orthodox wings of American Jewry"
+     ]
+    ]
+   },
+   "split": {
+    "t": "لە دژی بڕیاری ساڵی ١٩٨٣ی ڕێگادان بە ڕابیی ژن لە کۆنسێرڤاتیڤ جیا بووەوە.",
+    "e": [
+     [
+      "wco",
+      "the Union for Traditional Judaism which seceded in protest of the 1983 resolution to ordain women rabbis"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "«کۆنسێرڤادۆکس» ناوێکە بۆ ئەو کەس و کۆمەڵانەی لەنێوان کۆنسێرڤاتیڤ و ئۆرتۆدۆکسی مۆدێرندان.",
+     "e": [
+      [
+       "wcx",
+       "located on the religious continuum somewhere between the Conservative and Modern Orthodox wings of American Jewry"
+      ]
+     ]
+    },
+    {
+     "t": "ڕێکخراوەکە خۆی ناوی ڕەوتەکان بەکار ناهێنێت.",
+     "e": [
+      [
+       "sut",
+       "eschewing denominational labels"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "تەورات لە خواوەیە و هەلاخا چوارچێوەیەکی پیرۆزە.",
+     "e": [
+      [
+       "sut",
+       "faith in the God-given Torah and intellectual integrity"
+      ],
+      [
+       "sut",
+       "the sacred framework of Halakhah as our unifying guide"
+      ]
+     ]
+    },
+    {
+     "t": "خوێندنی تەورات دەبێت بیرکراوە بێت و سوود لە زانستی نوێش وەربگرێت.",
+     "e": [
+      [
+       "sut",
+       "rooted in classical religious sources and informed by modern scholarship"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wut": {
+     "title": "Union for Traditional Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Union_for_Traditional_Judaism"
+    },
+    "edh": {
+     "title": "Halivni, David Weiss — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/halivni-david-weiss"
+    },
+    "wcx": {
+     "title": "Conservadox — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Conservadox"
+    },
+    "wco": {
+     "title": "Conservative Judaism — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Conservative_Judaism"
+    },
+    "sut": {
+     "title": "Union for Traditional Judaism (ماڵپەڕی فەرمی)",
+     "url": "https://utj.org/about/"
+    }
+   }
+  },
+  {
+   "id": "lev-tahor",
+   "religion": "judaism",
+   "group": "judaism-orthodox",
+   "parent": "haredi-judaism",
+   "type": "گرووپ",
+   "status": "living",
+   "names": {
+    "ku": "لێڤ تاهۆر (دڵی پاک)",
+    "orig": "לב טהור",
+    "en": "Lev Tahor",
+    "aka": [
+     "دڵی پاک",
+     "Pure Heart"
+    ]
+   },
+   "begin": {
+    "t": "لە ساڵی ١٩٨٨ لە ئیسرائیل دامەزرا.",
+    "e": [
+     [
+      "wlt",
+      "founded in Israel by Shlomo Helbrans in 1988"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "شلۆمۆ هێلبرانسی ئیسرائیلی.",
+    "e": [
+     [
+      "jlt",
+      "It was founded by an Israeli, Shlomo Helbrans, in the 1980s"
+     ]
+    ]
+   },
+   "place": {
+    "t": "زۆر جار شوێنی گۆڕیوە: ئیسرائیل، ئەمریکا، کەنەدا، گواتیمالا، مەکسیک و چەند وڵاتێکی باڵکان.",
+    "e": [
+     [
+      "wlt",
+      "the United States from 1990 to 2000, Israel again from 2000 to 2003, Canada from 2003 to 2013, Guatemala in 2013"
+     ],
+     [
+      "wlt",
+      "Mexico since around 2017"
+     ],
+     [
+      "wlt",
+      "they moved between several Eastern European and Balkan countries"
+     ]
+    ]
+   },
+   "numbers": {
+    "t": "نزیکەی ٢٠٠ بۆ ٣٠٠ ئەندام.",
+    "e": [
+     [
+      "wlt",
+      "It consists of about 200–300 members"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە مانگی ١٢ـی ٢٠٢٤دا دەسەڵاتدارانی گواتیمالا بە هێرشێکی پۆلیس ١٦٠ منداڵیان لە کۆمەڵگاکەیان بردە دەرەوە و گرووپەکەیان بە دەستدرێژیی سێکسی بۆ سەر منداڵان تۆمەتبار کرد. پێشتریش دادگایەکی ئەمریکی لەسەر ڕفاندن و بەکارهێنانی سێکسیی منداڵ دوو سەرکردەی گرووپەکەی بە ١٢ ساڵ زیندانی سزا دابوو.",
+     "e": [
+      [
+       "wlt",
+       "In December 2024, Guatemalan authorities conducted a raid on one of their facilities, removing 160 minors"
+      ],
+      [
+       "alt",
+       "160 minors who had been taken from the sect’s compound on Friday in a police raid. Authorities accuse the sect of child sexual abuse"
+      ],
+      [
+       "wlt",
+       "were sentenced to 12 years in prison for child sexual exploitation and kidnapping"
+      ]
+     ]
+    },
+    {
+     "t": "گرووپەکە تۆمەتەکان ڕەت دەکاتەوە: لە کەنەدا گوتی قوربانیی ناوزڕاندنێکی ئایینییە و لە گواتیمالایش دەسەڵاتدارانی بە چەوساندنەوەی ئایینی تۆمەتبار کرد.",
+     "e": [
+      [
+       "jlt",
+       "vigorously denied all the allegations by the Canadian authorities and said it is a victim of a religious smear"
+      ],
+      [
+       "alt",
+       "Lev Tahor has also accused local authorities of religious persecution"
+      ]
+     ]
+    },
+    {
+     "t": "زۆر گرووپی ئۆرتۆدۆکس ئیدانەیان کردووە.",
+     "e": [
+      [
+       "wlt",
+       "is condemned by many Orthodox Jewish groups"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "دەوڵەتی ئیسرائیل ڕەت دەکەنەوە و دەڵێن تەنیا خوا دەتوانێت خاکی بەڵێنپێدراو دابمەزرێنێت، نەک مرۆڤ.",
+     "e": [
+      [
+       "jlt",
+       "saying the Jewish Promised Land can only be established by God, not men"
+      ]
+     ]
+    },
+    {
+     "t": "نوێژی زۆر درێژ دەکەن.",
+     "e": [
+      [
+       "wlt",
+       "such practices as lengthy prayer sessions"
+      ]
+     ]
+    },
+    {
+     "t": "ژنان و کچان لە تەمەنی سێ ساڵییەوە لە سەرەوە تا پێ جلی ڕەش لەبەر دەکەن.",
+     "e": [
+      [
+       "wlt",
+       "head-to-toe black coverings for girls and women beginning at the age of three"
+      ],
+      [
+       "jlt",
+       "its female members wear black robes from head to toe"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "wlt": {
+     "title": "Lev Tahor — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lev_Tahor"
+    },
+    "jlt": {
+     "title": "Fringe Jewish sect relocates within Guatemala — JTA",
+     "url": "https://www.jta.org/2016/09/26/global/fringe-jewish-sect-relocates-within-guatemala-in-aftermath-of-police-raid"
+    },
+    "alt": {
+     "title": "Guatemala finds children taken by Jewish sect — Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2024/12/23/guatemala-finds-children-taken-by-jewish-sect-after-abuse-investigation"
+    }
+   }
+  },
+  {
+   "id": "havurah",
+   "religion": "judaism",
+   "group": "judaism-liberal",
+   "parent": "judaism",
+   "type": "بزووتنەوە",
+   "status": "living",
+   "names": {
+    "ku": "بزووتنەوەی حاڤورا (هاوەڵێتی)",
+    "orig": "חבורה",
+    "en": "Havurah movement",
+    "aka": [
+     "حاڤوروت",
+     "Chavurah",
+     "Havurot"
+    ]
+   },
+   "begin": {
+    "t": "یەکەم حاڤورای ئەمریکا لە ساڵی ١٩٦٠ لە کالیفۆڕنیا دروست بوو. لە کۆتاییی ساڵانی ١٩٦٠دا بزووتنەوەکە بەناو خوێندکاراندا بڵاو بووەوە.",
+    "e": [
+     [
+      "whv",
+      "The first chavurah in the United States was formed in September 1960 in Whittier, California"
+     ],
+     [
+      "ehv",
+      "In the late 1960s, inspired by the counterculture of that period, many havurot were created predominantly by Jewish students"
+     ]
+    ]
+   },
+   "founder": {
+    "t": "یەک دامەزرێنەری نییە. لە گرووپە ناودارەکانی «حاڤورات شالۆم»ە لە ماساچوستس (١٩٦٨).",
+    "e": [
+     [
+      "ehv",
+      "Notable among these havurot were Chavurat Shalom in Somerville, Massachusetts (1968)"
+     ]
+    ]
+   },
+   "place": {
+    "t": "بەتایبەتی ئەمریکای باکوور.",
+    "e": [
+     [
+      "ehv",
+      "an attempt to restore a sense of Jewish community to North American Jewish life"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرووپی بچووکی جوولەکەن کە پێکەوە نوێژی شەممە و جەژنەکان دەکەن و دەخوێنن، لە جێی پشتبەستن بە ڕابی و کەنیشتەی گەورە.",
+     "e": [
+      [
+       "whv",
+       "a small group of like-minded Jews who assemble to facilitate Shabbat and holiday prayer services"
+      ],
+      [
+       "ehv",
+       "rather than delegating them to the rabbi or other institutional officials"
+      ]
+     ]
+    },
+    {
+     "t": "سەر بە هیچ ڕەوتێکی دیاریکراو نین و سنووری نێوان ڕەوتەکان لای ئەوان کاڵ بووەوە.",
+     "e": [
+      [
+       "whv",
+       "Denominational lines were often blurred"
+      ]
+     ]
+    },
+    {
+     "t": "ناوەکەیان لە کۆمەڵە بچووکەکانی فەریسییەکانی کۆنەوە هاتووە.",
+     "e": [
+      [
+       "ehv",
+       "has its origins in the small communities of Pharasaic Jews"
+      ]
+     ]
+    }
+   ],
+   "beliefs": [
+    {
+     "t": "ئەندامان خۆیان بەرپرسی کاروباری ئایینیی خۆیانن.",
+     "e": [
+      [
+       "ehv",
+       "the personal responsibility assumed by members for their religious and social activities"
+      ]
+     ]
+    },
+    {
+     "t": "ئێستا زۆربەیان ژن و پیاو بە یەکسانی بەشداری پێ دەکەن.",
+     "e": [
+      [
+       "whv",
+       "Most Havurah communities today are egalitarian"
+      ]
+     ]
+    }
+   ],
+   "sources": {
+    "whv": {
+     "title": "Chavurah — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chavurah"
+    },
+    "ehv": {
+     "title": "Havurah — Encyclopaedia Judaica (Encyclopedia.com)",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/havurah"
+    }
+   }
+  }
+ ]
+}

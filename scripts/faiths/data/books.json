@@ -1,0 +1,4603 @@
+{
+ "kind": "books",
+ "entries": [
+  {
+   "id": "quran",
+   "names": {
+    "ku": "قورئان",
+    "orig": "القرآن الكريم",
+    "en": "Qur'an"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "بەپێی باوەڕی موسڵمانان لە ماوەی نزیکەی بیست و سێ ساڵدا بۆ محەمەد ﷺ دابەزیوە و لە ساڵی ٦٣٢ی زایینیدا، کە ساڵی کۆچی دواییەتی، تەواو بووە.",
+    "e": [
+     [
+      "s1",
+      "incrementally over a period of some 23 years"
+     ],
+     [
+      "s1",
+      "concluding in 11 AH/632 CE, the year of his death"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبییە. قورئان خۆی دەفەرموێت: «قورئانێکی عەرەبی».",
+    "e": [
+     [
+      "s2",
+      "إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبی پیرۆزی موسڵمانانە و بە باوەڕی ئەوان وشەی خوایە کە فریشتە جوبرەئیل هێناویەتییە خوارەوە.",
+     "e": [
+      [
+       "s1",
+       "orally revealed by God to the final Islamic prophet Muhammad through the angel Gabriel"
+      ]
+     ]
+    },
+    {
+     "t": "خۆی دەفەرموێت پشتڕاستکەرەوەی کتێبەکانی پێش خۆیەتی و باسی تەورات و ئینجیل دەکات.",
+     "e": [
+      [
+       "s3",
+       "مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ وَأَنْزَلَ التَّوْرَاةَ وَالْإِنْجِيلَ"
+      ]
+     ]
+    },
+    {
+     "t": "پێستەکەی دەستنووسی بێرمینگەم، کە یەکێکە لە کۆنترین پارچەکانی قورئان، بە تاقیکردنەوەی کاربۆن بۆ نێوان ساڵانی ٥٦٨ و ٦٤٥ی زایینی دەگەڕێتەوە.",
+     "e": [
+      [
+       "s1",
+       "pointing to a timeframe between 568 and 645 CE"
+      ],
+      [
+       "s1",
+       "consists of two parchment leaves"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "القرآن الكريم — quran.com",
+    "url": "https://quran.com/1/1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Quran - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quran"
+    },
+    "s2": {
+     "title": "Qur'an 12:2 — quran.com",
+     "url": "https://quran.com/12/2"
+    },
+    "s3": {
+     "title": "Qur'an 3:3 — quran.com",
+     "url": "https://quran.com/3/3"
+    }
+   }
+  },
+  {
+   "id": "sahih-al-bukhari",
+   "names": {
+    "ku": "سەحیحی بوخاری",
+    "orig": "صحيح البخاري",
+    "en": "Sahih al-Bukhari"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "ئیمام بوخاری نزیکەی ساڵی ٨٤٦ی زایینی (٢٣٢ی کۆچی) لە بوخارا نووسینەکەی تەواو کرد.",
+    "e": [
+     [
+      "s1",
+      "completed writing the book in Bukhara around 846 CE (232 AH"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "commonly known as Sahih al-Bukhari (Arabic: صحيح البخاري"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم کتێبە لە شەش کتێبە فەرموودەکەی ئەهلی سوننە.",
+     "e": [
+      [
+       "s1",
+       "is the first hadith collection of the Six Books of Sunni Islam"
+      ]
+     ]
+    },
+    {
+     "t": "نووسەرەکەی لە ساڵی ١٩٤ی کۆچیدا لە بوخارا لەدایک بووە و لە ساڵی ٢٥٦ی کۆچیدا کۆچی دوایی کردووە.",
+     "e": [
+      [
+       "s2",
+       "was born in Bukhaara in 194 AH"
+      ],
+      [
+       "s2",
+       "he settled there until he died in 256 AH"
+      ]
+     ]
+    },
+    {
+     "t": "بە دووبارەکانیشەوە ٧٥٦٣ فەرموودەی تێدایە و بەبێ ئەوان نزیکەی ٢٦٠٠.",
+     "e": [
+      [
+       "s3",
+       "7,563 ahadith (including repetitions, around 2,600 without repetitions"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Sahih al-Bukhari 1 — sunnah.com",
+    "url": "https://sunnah.com/bukhari:1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Sahih al-Bukhari - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sahih_al-Bukhari"
+    },
+    "s2": {
+     "title": "The authors of the Six Books - Islam Question & Answer",
+     "url": "https://islamqa.info/en/answers/21523"
+    },
+    "s3": {
+     "title": "Kutub al-Sittah - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kutub_al-Sittah"
+    }
+   }
+  },
+  {
+   "id": "sahih-muslim",
+   "names": {
+    "ku": "سەحیحی موسلیم",
+    "orig": "صحيح مسلم",
+    "en": "Sahih Muslim"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "لە سەدەی سێیەمی کۆچی (سەدەی نۆیەمی زایینی) کۆ کراوەتەوە. نووسەرەکەی لە ساڵی ٨٧٥ی زایینیدا کۆچی دوایی کردووە.",
+    "e": [
+     [
+      "s1",
+      "Compiled by Islamic scholar Muslim ibn al-Ḥajjāj (d. 875"
+     ],
+     [
+      "s2",
+      "were all compiled around the mid-ninth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Sahih Muslim (Arabic: صحيح مسلم"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "دووەم کتێبە لە شەش کتێبەکە و لەگەڵ سەحیحی بوخاریدا لای ئەهلی سوننە دوای قورئان گرنگترین سەرچاوەیە.",
+     "e": [
+      [
+       "s1",
+       "as the most important source for Islamic religion after the"
+      ]
+     ]
+    },
+    {
+     "t": "موسلیم لە نیشاپوور لەدایک بووە و لە ساڵی ٢٦١ی کۆچیدا کۆچی دوایی کردووە.",
+     "e": [
+      [
+       "s3",
+       "He was born in Nisapoor on the day that"
+      ],
+      [
+       "s3",
+       "near Nisapoor, in 261 AH, at the age of 57"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Sahih Muslim 8a — sunnah.com",
+    "url": "https://sunnah.com/muslim:8a"
+   },
+   "sources": {
+    "s1": {
+     "title": "Sahih Muslim - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sahih_Muslim"
+    },
+    "s2": {
+     "title": "?ad?th | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/hadith"
+    },
+    "s3": {
+     "title": "The authors of the Six Books - Islam Question & Answer",
+     "url": "https://islamqa.info/en/answers/21523"
+    }
+   }
+  },
+  {
+   "id": "sunan-abi-dawud",
+   "names": {
+    "ku": "سونەنی ئەبو داوود",
+    "orig": "سنن أبي داود",
+    "en": "Sunan Abi Dawud"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "لە سەدەی نۆیەمی زایینیدا کۆ کراوەتەوە. ئەبو داوود لە ساڵی ٨٨٩ی زایینیدا کۆچی دوایی کردووە.",
+    "e": [
+     [
+      "s1",
+      "compiled by scholar Abu Dawud al-Sijistani (d. 889"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Sunan Abi Dawud (Arabic: سنن أبي داود"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "سێیەم کتێبە لە شەش کتێبە فەرموودەکە.",
+     "e": [
+      [
+       "s1",
+       "is the third hadith collection of the Six Books of Sunni Islam"
+      ]
+     ]
+    },
+    {
+     "t": "نووسەرەکەی لە بەسرە ژیا، تا لە ساڵی ٢٧٥ی کۆچیدا کۆچی دوایی کرد.",
+     "e": [
+      [
+       "s2",
+       "He remained in Basrah until he died in 275 AH"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Sunan Abi Dawud 1 — sunnah.com",
+    "url": "https://sunnah.com/abudawud:1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Sunan Abi Dawud - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sunan_Abi_Dawud"
+    },
+    "s2": {
+     "title": "The authors of the Six Books - Islam Question & Answer",
+     "url": "https://islamqa.info/en/answers/21523"
+    }
+   }
+  },
+  {
+   "id": "sunan-at-tirmidhi",
+   "names": {
+    "ku": "سونەنی تیرمیزی",
+    "orig": "سنن الترمذي",
+    "en": "Jami' at-Tirmidhi"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "لەنێوان ساڵانی ٨٦٤ و ٨٨٤ی زایینیدا (٢٥٠ بۆ ٢٧٠ی کۆچی) کۆ کراوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "compiled by Islamic scholar al-Tirmidhi in c. 864–884 CE (250–270 AH"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Sunan al-Tirmidhi (Arabic: سنن الترمذي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چوارەم کتێبە لە شەش کتێبەکە.",
+     "e": [
+      [
+       "s1",
+       "is the fourth hadith collection of the Six Books of Sunni Islam"
+      ]
+     ]
+    },
+    {
+     "t": "تیرمیزی قوتابیی بوخاری بوو.",
+     "e": [
+      [
+       "s2",
+       "He was born in 209 AH and studied under al-Bukhaari"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Jami' at-Tirmidhi 1 — sunnah.com",
+    "url": "https://sunnah.com/tirmidhi:1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Sunan al-Tirmidhi - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jami%27_at-Tirmidhi"
+    },
+    "s2": {
+     "title": "The authors of the Six Books - Islam Question & Answer",
+     "url": "https://islamqa.info/en/answers/21523"
+    }
+   }
+  },
+  {
+   "id": "sunan-an-nasai",
+   "names": {
+    "ku": "سونەنی نەسائی",
+    "orig": "سنن النسائي",
+    "en": "Sunan an-Nasa'i"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "نەسائی لەنێوان ساڵانی ٨٢٩ و ٩١٥ی زایینیدا ژیاوە و کتێبەکە بەرهەمی ئەو ماوەیەیە.",
+    "e": [
+     [
+      "s1",
+      "was collected by al-Nasa'i (214 – 303 AH; c. 829 – 915 CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "also known as Sunan al-Nasa'i (Arabic: سنن النسائي"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێکە لە شەش کتێبە فەرموودەکەی ئەهلی سوننە.",
+     "e": [
+      [
+       "s1",
+       "is one of the Kutub al-Sittah (six major hadith collections"
+      ]
+     ]
+    },
+    {
+     "t": "نەسائی لە ساڵی ٢١٤ یان ٢١٥ی کۆچیدا لەدایک بووە و یەکێک بووە لە زانا گەورەکانی فەرموودە.",
+     "e": [
+      [
+       "s2",
+       "He was born in 215 AH, and he was one of the leading scholars"
+      ],
+      [
+       "s1",
+       "was collected by al-Nasa'i (214 – 303 AH; c. 829 – 915 CE"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Sunan an-Nasa'i 1 — sunnah.com",
+    "url": "https://sunnah.com/nasai:1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Al-Sunan al-Sughra - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sunan_an-Nasa%27i"
+    },
+    "s2": {
+     "title": "The authors of the Six Books - Islam Question & Answer",
+     "url": "https://islamqa.info/en/answers/21523"
+    }
+   }
+  },
+  {
+   "id": "sunan-ibn-majah",
+   "names": {
+    "ku": "سونەنی ئیبن ماجە",
+    "orig": "سنن ابن ماجه",
+    "en": "Sunan Ibn Majah"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "لە سەدەی نۆیەمی زایینیدا کۆ کراوەتەوە. ئیبن ماجە لە ساڵی ٨٢٤ی زایینیدا لەدایک بووە و لە ساڵی ٨٨٧ی زایینیدا کۆچی دوایی کردووە.",
+    "e": [
+     [
+      "s1",
+      "authored by Ibn Mājah (born 824 CE, died 887CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Sunan Ibn Mājah (Arabic: سُنَن ٱبْن مَاجَه"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "شەشەم و دوایین کتێبە لە شەش کتێبەکە.",
+     "e": [
+      [
+       "s1",
+       "It is the sixth and last of the six canonical works of hadith"
+      ]
+     ]
+    },
+    {
+     "t": "فەرموودەی ڕاست (سەحیح)، باش (حەسەن) و لاوازی تێدایە. تا سەرەتای سەدەی دوازدەیەمی زایینی نەخرابووە ڕیزی شەش کتێبەکەوە.",
+     "e": [
+      [
+       "s2",
+       "contains ḥadīths in all three categories of Sound, Fair, and Weak"
+      ],
+      [
+       "s2",
+       "not included among the six standard collections until the early twelfth century"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Sunan Ibn Majah 1 — sunnah.com",
+    "url": "https://sunnah.com/ibnmajah:1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Sunan ibn Majah - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sunan_ibn_Majah"
+    },
+    "s2": {
+     "title": "?ad?th | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/hadith"
+    }
+   }
+  },
+  {
+   "id": "muwatta-malik",
+   "names": {
+    "ku": "موەتتەئی مالیک",
+    "orig": "موطأ الإمام مالك",
+    "en": "Muwatta' Malik"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "لە سەدەی دووەمی کۆچی (سەدەی هەشتەمی زایینی) نووسراوە. ئیمام مالیک لەنێوان ساڵانی ٧١١ و ٧٩٥ی زایینیدا ژیاوە.",
+    "e": [
+     [
+      "s1",
+      "of Imam Malik (711–795), written in the 8th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Muwatta Imam Malik (Arabic: موطأ الإمام مالك"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێکە لە کۆنترین کۆکراوەکانی فەرموودە و یەکەم کتێبە کە فەرموودە و فیقهی پێکەوە کۆ کردووەتەوە.",
+     "e": [
+      [
+       "s1",
+       "is one of the earliest collections of hadith texts"
+      ],
+      [
+       "s1",
+       "was the first legal work to incorporate and combine hadith and fiqh"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێک لە زانایان ئەمیان لە جیاتی سونەنی ئیبن ماجە بە کتێبی شەشەم داناوە.",
+     "e": [
+      [
+       "s2",
+       "instead list the Muwatta of Malik ibn Anas"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Muwatta' Malik 1 — sunnah.com",
+    "url": "https://sunnah.com/malik:1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Al-Muwatta - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Muwatta_Imam_Malik"
+    },
+    "s2": {
+     "title": "Kutub al-Sittah - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kutub_al-Sittah"
+    }
+   }
+  },
+  {
+   "id": "tafsir-ibn-kathir",
+   "names": {
+    "ku": "تەفسیری ئیبن کەسیر",
+    "orig": "تفسير القرآن العظيم",
+    "en": "Tafsir Ibn Kathir"
+   },
+   "faith": "islam",
+   "date": {
+    "t": "لە سەدەی چواردەیەمی زایینیدا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is a 14th Century Qur'anic exegesis (tafsir) by Ibn Kathir"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عەرەبی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Tafsir al-Qur'an al-Azim (Arabic: تفسير القرءان العظيم"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێکە لە ناودارترین کتێبەکانی لێکدانەوەی قورئان. پڕە لە فەرموودە و گێڕانەوە لەگەڵ زنجیرەکانیان.",
+     "e": [
+      [
+       "s1",
+       "It is one of the most famous Islamic books concerned with the science"
+      ],
+      [
+       "s1",
+       "It is loaded with hadiths and narrations with the chains of transmission"
+      ]
+     ]
+    },
+    {
+     "t": "لەم بەشەدا بەکار هاتووە کاتێک چیرۆکێک نە لە قورئاندایە و نە لە فەرموودەی ڕاستدا، بەڵکوو لە گێڕانەوەی هاوەڵان و تابیعیندایە. بۆ نموونە ڕای حوزەیفە لەبارەی خەڵکی ئەعراف لێرەوە وەرگیراوە.",
+     "e": [
+      [
+       "s2",
+       "نَصَّ عَلَيْهِ حُذَيْفَةُ، وَابْنُ عَبَّاسٍ، وَابْنُ مَسْعُودٍ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "تفسير ابن كثير — tafsir.app",
+    "url": "https://tafsir.app/ibn-katheer/7/46"
+   },
+   "sources": {
+    "s1": {
+     "title": "Tafsir Ibn Kathir - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tafsir_Ibn_Kathir"
+    },
+    "s2": {
+     "title": "Tafsir Ibn Kathir on 7:46 — tafsir.app",
+     "url": "https://tafsir.app/ibn-katheer/7/46"
+    }
+   }
+  },
+  {
+   "id": "torah",
+   "names": {
+    "ku": "تەورات (پێنج کتێبەکەی مووسا)",
+    "orig": "תורה",
+    "en": "Torah (Pentateuch)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "بەپێی نەریتی جوولەکە خوا تەوراتی لە ڕێگای مووساوە داوە و مووسا نووسیویەتییەوە. زۆربەی لێکۆڵەرانی نوێ شێوەی کۆتایی دەگەڕێننەوە بۆ سەردەمی هەخامەنشی (فارسی)، لەنێوان ٥٣٩ و ٣٣٢ی پێش زاییندا.",
+    "e": [
+     [
+      "s1",
+      "Traditionally ascribed to Moses himself, modern scholarship sees the book as initially a product of the Babylonian exile"
+     ],
+     [
+      "s1",
+      "widely seen as a product of the Persian period (539–332 BCE, probably 450–350 BCE"
+     ],
+     [
+      "s1",
+      "were given by God through the prophet Moses"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s2",
+      "The original Pentateuch is written in Hebrew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێنج کتێبە: پەیدابوون، دەرچوون، لێڤییەکان، ژمارەکان و دواوتار. لە دروستکردنی جیهانەوە دەست پێ دەکات و بە مردنی مووسا کۆتایی دێت.",
+     "e": [
+      [
+       "s2",
+       "The first five books of the Hebrew Bible are known as the Torah"
+      ],
+      [
+       "s2",
+       "begins with a description of the creation of the universe and ends with the death of Moses"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان دەفەرموێت خوا تەوراتی دابەزاندووە و ڕێنمایی و ڕووناکیی تێدایە.",
+     "e": [
+      [
+       "s3",
+       "إِنَّا أَنْزَلْنَا التَّوْرَاةَ فِيهَا هُدًى وَنُورٌ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Torah — Sefaria",
+    "url": "https://www.sefaria.org/texts/Tanakh"
+   },
+   "sources": {
+    "s1": {
+     "title": "Torah - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Torah"
+    },
+    "s2": {
+     "title": "Pentateuch | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/pentateuch"
+    },
+    "s3": {
+     "title": "Qur'an 5:44 — quran.com",
+     "url": "https://quran.com/5/44"
+    }
+   }
+  },
+  {
+   "id": "prophets",
+   "names": {
+    "ku": "پێغەمبەران (نەڤیئیم)",
+    "orig": "נביאים",
+    "en": "Nevi'im (Prophets)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "کتێبەکانی پێغەمبەران تا سەدەی دووەمی پێش زایین وەک کتێبی پیرۆز چەسپابوون.",
+    "e": [
+     [
+      "s1",
+      "the Former and Latter Prophets were canonized by the 2nd century BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە. تەنیا یەک ئایەتی یەرمیا بە ئارامییە.",
+    "e": [
+     [
+      "s2",
+      "mostly in Biblical Hebrew, with a few passages in Biblical Aramaic"
+     ],
+     [
+      "s2",
+      "in the books of Daniel and Ezra, and the verse Jeremiah 10:11"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەشی دووەمی کتێبی پیرۆزی جوولەکەیە و بەپێی ژماردنی ئەوان هەشت کتێبی تێدایە.",
+     "e": [
+      [
+       "s3",
+       "counts eight books in Nevi'im out of twenty-four books in the Hebrew Bible"
+      ],
+      [
+       "s3",
+       "is the second major division of the Tanakh"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبەکانی ساموێل و پاشایان لەم بەشەدان و هەر یەکەیان بە یەک کتێب دەژمێردرێت.",
+     "e": [
+      [
+       "s3",
+       "the collected Books of Samuel and Books of Kings are each counted as one book"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Tanakh — Sefaria",
+    "url": "https://www.sefaria.org/texts/Tanakh"
+   },
+   "sources": {
+    "s1": {
+     "title": "Ketuvim - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ketuvim"
+    },
+    "s2": {
+     "title": "Hebrew Bible - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hebrew_Bible"
+    },
+    "s3": {
+     "title": "Nevi'im - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nevi%27im"
+    }
+   }
+  },
+  {
+   "id": "psalms",
+   "names": {
+    "ku": "زەبوور",
+    "orig": "תהילים",
+    "en": "Psalms"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "نووسینی زەبوورەکان لانی کەم پێنج سەدەی خایاندووە: زەبووری ٢٩ هی سەدەی دەیەمی پێش زایینە و هەندێکی تریان لە سەدەی پێنجەمی پێش زایین کۆنتر نین.",
+    "e": [
+     [
+      "s1",
+      "spans at least five centuries, from Psalm 29's composition in the 10th century BCE"
+     ],
+     [
+      "s1",
+      "not earlier than the 5th century BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s2",
+      "The psalms were written in ancient Hebrew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵێک پاڕانەوە و ستایشە. ناوی عیبرییەکەی «تێهیلیم»ە، واتە ستایشەکان.",
+     "e": [
+      [
+       "s2",
+       "It is a collection of prayers"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان دەفەرموێت خوا زەبووری بە داوود داوە و ڕستەیەکیشی لێ دەهێنێتەوە: «زەوی بەندە چاکەکانم میراتی دەگرن».",
+     "e": [
+      [
+       "s3",
+       "وَلَقَدْ فَضَّلْنَا بَعْضَ النَّبِيِّينَ عَلَىٰ بَعْضٍ ۖ وَآتَيْنَا دَاوُودَ زَبُورًا"
+      ],
+      [
+       "s4",
+       "وَلَقَدْ كَتَبْنَا فِي الزَّبُورِ مِنْ بَعْدِ الذِّكْرِ أَنَّ الْأَرْضَ يَرِثُهَا عِبَادِيَ الصَّالِحُونَ"
+      ],
+      [
+       "s5",
+       "צַדִּיקִ֥ים יִֽירְשׁוּ־אָ֑רֶץ וְיִשְׁכְּנ֖וּ לָעַ֣ד"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Psalms 1 — Sefaria",
+    "url": "https://www.sefaria.org/Psalms.1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Psalms - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Psalms"
+    },
+    "s2": {
+     "title": "Psalms, Book of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/psalms-book"
+    },
+    "s3": {
+     "title": "Qur'an 17:55 — quran.com",
+     "url": "https://quran.com/17/55"
+    },
+    "s4": {
+     "title": "Qur'an 21:105 — quran.com",
+     "url": "https://quran.com/21/105"
+    },
+    "s5": {
+     "title": "Psalms 37:29 — Sefaria",
+     "url": "https://www.sefaria.org/Psalms.37.29"
+    }
+   }
+  },
+  {
+   "id": "writings",
+   "names": {
+    "ku": "نووسراوەکان (کێتوڤیم)",
+    "orig": "כתובים",
+    "en": "Ketuvim (Writings)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "کاتی چەسپانی ئەم بەشە جێی مشتومڕە: هەندێک لێکۆڵەر دەیگەڕێننەوە بۆ سەردەمی حەشمۆنییەکان و هەندێکیش دەڵێن تا سەدەی دووەمی زایینی یان دواتریش بە تەواوی نەچەسپابوو.",
+    "e": [
+     [
+      "s1",
+      "the Ketuvim was not a fixed canon until the 2nd century CE"
+     ],
+     [
+      "s1",
+      "some scholars argue that it was fixed by the Hasmonean dynasty, while others argue it was not fixed until the second century CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زۆربەی بە عیبرییە و هەندێک بەشی دانیال و عەزرا بە ئارامین.",
+    "e": [
+     [
+      "s1",
+      "besides Daniel and Ezra (which contain large portions in Aramaic anyway"
+     ],
+     [
+      "s2",
+      "mostly in Biblical Hebrew, with a few passages in Biblical Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بەشی سێیەم و کۆتاییی کتێبی پیرۆزی جوولەکەیە. زەبوور، پەندەکان و ئەیووب لەم بەشەدان.",
+     "e": [
+      [
+       "s1",
+       "is the third and final section of the Hebrew Bible"
+      ],
+      [
+       "s1",
+       "Psalms, the Book of Proverbs and the Book of Job are presented in a special"
+      ]
+     ]
+    },
+    {
+     "t": "قورئانیش باسی ئەیووب و ئامۆژگارییەکانی لوقمان بۆ کوڕەکەی دەکات، کە لەگەڵ ئەم کتێبانەدا بەراورد دەکرێن.",
+     "e": [
+      [
+       "s3",
+       "وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ يَا بُنَيَّ"
+      ],
+      [
+       "s4",
+       "وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُ أَنِّي مَسَّنِيَ الضُّرُّ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Tanakh — Sefaria",
+    "url": "https://www.sefaria.org/texts/Tanakh"
+   },
+   "sources": {
+    "s1": {
+     "title": "Ketuvim - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ketuvim"
+    },
+    "s2": {
+     "title": "Hebrew Bible - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hebrew_Bible"
+    },
+    "s3": {
+     "title": "Qur'an 31:13 — quran.com",
+     "url": "https://quran.com/31/13"
+    },
+    "s4": {
+     "title": "Qur'an 21:83 — quran.com",
+     "url": "https://quran.com/21/83"
+    }
+   }
+  },
+  {
+   "id": "new-testament",
+   "names": {
+    "ku": "پەیمانی نوێ",
+    "orig": "Ἡ Καινὴ Διαθήκη",
+    "en": "New Testament"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "زۆر لە دەقەکانی لە ناوەڕاست تا کۆتاییی سەدەی یەکەمی زایینیدا نووسراون.",
+    "e": [
+     [
+      "s1",
+      "many of its texts were written in the mid-to-late first century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانیی کۆینێ نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Koine Greek: Ἡ Καινὴ Διαθήκη"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بیست و حەوت کتێبە: چوار ئینجیل، کارەکانی نێردراوان، نامەکان و ئاشکراکردن. لیستەکە تا کۆتاییی سەدەی چوارەم چەسپا.",
+     "e": [
+      [
+       "s1",
+       "culminating in the formalization of the 27-book canon by the late fourth century"
+      ]
+     ]
+    },
+    {
+     "t": "ئینسایکلۆپیدیای کاسۆلیکی دەڵێت لە سەدەی سێیەمەوە هەموو کتێبەکانی ناسراو بوون، بەڵام هەموویان بە یەکسانی پەسەند نەکرابوون.",
+     "e": [
+      [
+       "s2",
+       "from the third century, or perhaps earlier, the existence of all the books that today form our New Testament was everywhere known"
+      ],
+      [
+       "s2",
+       "although they were not all universally admitted, at least as certainly canonical"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "New Testament (World English Bible) — ebible.org",
+    "url": "https://ebible.org/eng-web/MAT01.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "New Testament - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Testament"
+    },
+    "s2": {
+     "title": "CATHOLIC ENCYCLOPEDIA: New Testament",
+     "url": "https://www.newadvent.org/cathen/14530a.htm"
+    }
+   }
+  },
+  {
+   "id": "mishnah",
+   "names": {
+    "ku": "میشنا",
+    "orig": "משנה",
+    "en": "Mishnah"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "ڕابی یەهوودا هەناسی نزیکەی ساڵی ٢٠٠ی زایینی کۆی کردووەتەوە.",
+    "e": [
+     [
+      "s1",
+      "First major work of rabbinic literature, compiled around 200 CE"
+     ],
+     [
+      "s2",
+      "compiled by Rabbi judah ha-nasi in the beginning of the 3d Christian century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبریی میشنایی نووسراوە و هەندێک بەشی بە ئارامییە.",
+    "e": [
+     [
+      "s3",
+      "It was mainly written in Mishnaic Hebrew, but some parts are also in Jewish Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکەم کۆکراوەی نووسراوی یاسا زارەکییەکانی جوولەکەیە و شەش بەش و شەست و سێ کتێبی تێدایە.",
+     "e": [
+      [
+       "s3",
+       "is the first written collection of the Jewish oral traditions"
+      ],
+      [
+       "s2",
+       "divided into six \"orders\" (se dārîm ) embracing 63 tractates"
+      ]
+     ]
+    },
+    {
+     "t": "میشنای سەنهێدرین دەڵێت هەر کەسێک یەک گیان لە ئیسرائیل ڕزگار بکات، وەک ئەوە وایە جیهانێکی تەواوی ڕزگار کردبێت. لە قورئانیشدا وتەیەکی هاوشێوە لەبارەی هەموو خەڵکەوە هەیە.",
+     "e": [
+      [
+       "s4",
+       "וְכָל הַמְקַיֵּם נֶפֶשׁ אַחַת מִיִּשְׂרָאֵל, מַעֲלֶה עָלָיו הַכָּתוּב, כְּאִלּוּ קִיֵּם עוֹלָם מָלֵא"
+      ],
+      [
+       "s5",
+       "وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Mishnah — Sefaria",
+    "url": "https://www.sefaria.org/texts/Mishnah"
+   },
+   "sources": {
+    "s1": {
+     "title": "Sefaria: a Living Library of Jewish Texts Online",
+     "url": "https://www.sefaria.org/texts/Second%20Temple/Pseudepigrapha"
+    },
+    "s2": {
+     "title": "Mishnah | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mishnah"
+    },
+    "s3": {
+     "title": "Mishnah - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mishnah"
+    },
+    "s4": {
+     "title": "Mishnah Sanhedrin 4:5 — Sefaria",
+     "url": "https://www.sefaria.org/Mishnah_Sanhedrin.4.5"
+    },
+    "s5": {
+     "title": "Qur'an 5:32 — quran.com",
+     "url": "https://quran.com/5/32"
+    }
+   }
+  },
+  {
+   "id": "tosefta",
+   "names": {
+    "ku": "تۆسێفتا",
+    "orig": "תוספתא",
+    "en": "Tosefta"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "تۆسێفتا کۆکراوەیەکی یاسای زارەکیی جوولەکەیە لە کۆتاییی سەدەی دووەمی زایینییەوە، بەڵام هەندێک لێکۆڵەر ڕێکخستنەکەی بۆ کۆتاییی سەدەی چوارەم دەگەڕێننەوە.",
+    "e": [
+     [
+      "s1",
+      "is a compilation of Jewish Oral Law from the late second century CE"
+     ],
+     [
+      "s2",
+      "the redaction of our Tosefta to the end of the fourth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زیاتر بە عیبریی میشناییە و هەندێک ئارامیی تێدایە.",
+    "e": [
+     [
+      "s3",
+      "mainly written in Mishnaic Hebrew, with some Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوەکەی واتای «پاشکۆ» یان «زیادکراو» دەدات و وەک تەواوکەری میشنا دانراوە.",
+     "e": [
+      [
+       "s3",
+       "romanized: tosep̄tā \"supplement, addition"
+      ]
+     ]
+    },
+    {
+     "t": "زاناکانی ناوی، هەمان زاناکانی میشنان.",
+     "e": [
+      [
+       "s4",
+       "The tannaim mentioned in the Tosefta are the same as those mentioned in the Mishnah"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Tosefta — Sefaria",
+    "url": "https://www.sefaria.org/texts/Tosefta"
+   },
+   "sources": {
+    "s1": {
+     "title": "Tosefta — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tosefta"
+    },
+    "s2": {
+     "title": "Tosefta (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/tosefta"
+    },
+    "s3": {
+     "title": "Tosefta - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tosefta"
+    },
+    "s4": {
+     "title": "Tosefta | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/tosefta"
+    }
+   }
+  },
+  {
+   "id": "jerusalem-talmud",
+   "names": {
+    "ku": "تەلموودی ئۆرشەلیم",
+    "orig": "תלמוד ירושלמי",
+    "en": "Jerusalem Talmud"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "لەنێوان کۆتاییی سەدەی چوارەم و نیوەی یەکەمی سەدەی پێنجەمی زایینیدا کۆ کراوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "compiled between the late fourth century to the first half of the fifth century"
+     ],
+     [
+      "s2",
+      "or about the year 400 c.e"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زیاتر بە ئارامیی جوولەکەکانی فەلەستینە.",
+    "e": [
+     [
+      "s3",
+      "It is written largely in Jewish Palestinian Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لێکدانەوەی زانایانی فەلەستینە بۆ میشنا و نزیکەی سەدەیەک لە تەلموودی بابل کۆنترە.",
+     "e": [
+      [
+       "s1",
+       "predates its counterpart, the Babylonian Talmud (known in Hebrew as the Talmud Bavli), by about a century"
+      ],
+      [
+       "s1",
+       "is a collection of rabbinic commentary on the Mishnah"
+      ]
+     ]
+    },
+    {
+     "t": "لە جەلیل کۆ کراوەتەوە، نەک لە ئۆرشەلیم.",
+     "e": [
+      [
+       "s3",
+       "The earlier of the two compilations took place in Galilee"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Talmud — Sefaria",
+    "url": "https://www.sefaria.org/texts/Talmud"
+   },
+   "sources": {
+    "s1": {
+     "title": "Jerusalem Talmud - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jerusalem_Talmud"
+    },
+    "s2": {
+     "title": "Talmud, Jerusalem (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/talmud-jerusalem"
+    },
+    "s3": {
+     "title": "Talmud - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Talmud"
+    }
+   }
+  },
+  {
+   "id": "babylonian-talmud",
+   "names": {
+    "ku": "تەلموودی بابل",
+    "orig": "תלמוד בבלי",
+    "en": "Babylonian Talmud"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "بەپێی نەریتی کۆن، تەلموودی بابل نزیکەی ساڵی ٥٠٠ی زایینی تەواو بووە، بەڵام ڕێکەوتێکی درەنگتر، واتە ناوەڕاستی سەدەی شەشەم، ئێستا بە ڕاستتر دادەنرێت.",
+    "e": [
+     [
+      "s1",
+      "around 500 CE, although it is more likely that this happened in the middle of the sixth century"
+     ],
+     [
+      "s2",
+      "whose death in 499 marks, according to an ancient tradition, the end of the amoraic period"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئارامیی جوولەکەکانی بابل نووسراوە، کە لە ئارامیی جوولەکەکانی فەلەستین جیاوازە.",
+    "e": [
+     [
+      "s3",
+      "a Western Aramaic language that differs from Jewish Babylonian Aramaic, its Babylonian counterpart"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەلموود دەقێکی ناوەندیی یەهوودییەتی ڕەببانی و سەرچاوەیەکی سەرەکیی یاسای جوولەکەیە. دەقی بابلی پێش فتووحاتی ئیسلام کۆ کراوەتەوە.",
+     "e": [
+      [
+       "s3",
+       "is a central text of Rabbinic Judaism, and a primary source of Jewish law"
+      ],
+      [
+       "s4",
+       "prior to the onset of the Arab conquests"
+      ]
+     ]
+    },
+    {
+     "t": "بەرزکردنەوەی چیاکە بەسەر نەوەی ئیسرائیلدا یەکێکە لەو چیرۆکانەی کە لەم کتێبەدا و لە قورئانیشدا هەن.",
+     "e": [
+      [
+       "s5",
+       "שֶׁכָּפָה הַקָּדוֹשׁ בָּרוּךְ הוּא עֲלֵיהֶם אֶת הָהָר כְּגִיגִית"
+      ],
+      [
+       "s6",
+       "وَإِذْ أَخَذْنَا مِيثَاقَكُمْ وَرَفَعْنَا فَوْقَكُمُ الطُّورَ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Talmud — Sefaria",
+    "url": "https://www.sefaria.org/texts/Talmud"
+   },
+   "sources": {
+    "s1": {
+     "title": "Talmud — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Talmud"
+    },
+    "s2": {
+     "title": "Talmud — Jewish Encyclopedia (1906)",
+     "url": "https://www.jewishencyclopedia.com/articles/14213-talmud"
+    },
+    "s3": {
+     "title": "Talmud - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Talmud"
+    },
+    "s4": {
+     "title": "Jerusalem Talmud - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jerusalem_Talmud"
+    },
+    "s5": {
+     "title": "Shabbat 88a — Sefaria",
+     "url": "https://www.sefaria.org/Shabbat.88a"
+    },
+    "s6": {
+     "title": "Qur'an 2:63 — quran.com",
+     "url": "https://quran.com/2/63"
+    }
+   }
+  },
+  {
+   "id": "mekhilta",
+   "names": {
+    "ku": "مێخیلتا",
+    "orig": "מכילתא דרבי ישמעאל",
+    "en": "Mekhilta of Rabbi Ishmael"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "ڕای باوی ئەمڕۆ ئەوەیە کە مێخیلتا لە سەدەی سێیەمی زایینیدا کۆ کراوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "dating the final compilation to the third century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبرییە و ناوەکەی وشەیەکی ئارامییە.",
+    "e": [
+     [
+      "s2",
+      "The Aramaic title Mekhilta corresponds to the Mishnaic Hebrew term"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "میدراشێکی یاساییە لەبارەی کتێبی دەرچوونەوە. بۆ نموونە ڕابی نەحێمیا تێیدا دەڵێت سوپاکەی فیرعەون هەمووی نوقم بوو، جگە لە فیرعەون خۆی.",
+     "e": [
+      [
+       "s2",
+       "is midrash halakha to the Book of Exodus"
+      ],
+      [
+       "s3",
+       "רַבִּי נְחֶמְיָה אוֹמֵר: חוּץ מִפַּרְעֹה"
+      ]
+     ]
+    },
+    {
+     "t": "سێفاریا بە یەکێک لە کۆنترین میدراشەکانی خاکی ئیسرائیل دایدەنێت.",
+     "e": [
+      [
+       "s4",
+       "An early third-century midrashic collection from the land of Israel"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Mekhilta DeRabbi Yishmael, Beshallach 1 — Sefaria",
+    "url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Vayehi_Beshalach.1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Mekhilta of Rabbi Ishmael — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mekhilta_of_Rabbi_Ishmael"
+    },
+    "s2": {
+     "title": "Mekhilta of Rabbi Ishmael - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mekhilta_of_Rabbi_Ishmael"
+    },
+    "s3": {
+     "title": "Mekhilta DeRabbi Yishmael, Tractate Vayehi Beshalach 7 — Sefaria",
+     "url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Vayehi_Beshalach.7"
+    },
+    "s4": {
+     "title": "Midrash | Sefaria Library",
+     "url": "https://www.sefaria.org/texts/Midrash"
+    }
+   }
+  },
+  {
+   "id": "sifrei",
+   "names": {
+    "ku": "سیفرێ",
+    "orig": "ספרי",
+    "en": "Sifrei"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "سیفرێ یەکێکە لە میدراشە کۆنەکانی سەردەمی زانایانی میشنا. سێفاریا دەڵێت کۆنترین کۆکراوەکانی ڕابییەکان هی سەدەی سێیەمن.",
+    "e": [
+     [
+      "s1",
+      "the earliest rabbinic collections are from the third century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s2",
+      "Sifre (Hebrew: סִפְרֵי; siphrēy, Sifre"
+     ],
+     [
+      "s3",
+      "אֵלֶּה הַדְּבָרִים אֲשֶׁר דִּבֶּר מֹשֶׁה – וְכִי לֹא נִתְנַבֵּא מֹשֶׁה אֶלָּא אֵלּוּ בִּלְבַד"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ناوی دوو میدراشی یاساییە لەبارەی کتێبی ژمارەکان و دواوتارەوە.",
+     "e": [
+      [
+       "s2",
+       "based on the biblical books of Numbers and Deuteronomy"
+      ]
+     ]
+    },
+    {
+     "t": "بەشی دواوتاری زیاتر لە قوتابخانەی ڕابی عەقیڤاوە هاتووە.",
+     "e": [
+      [
+       "s4",
+       "primarily a midrash halakhah of the school of R. Akiva"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Sifrei Devarim 1 — Sefaria",
+    "url": "https://www.sefaria.org/Sifrei_Devarim.1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Midrash | Sefaria Library",
+     "url": "https://www.sefaria.org/texts/Midrash"
+    },
+    "s2": {
+     "title": "Sifre - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sifre"
+    },
+    "s3": {
+     "title": "Sifrei Devarim 1 — Sefaria",
+     "url": "https://www.sefaria.org/Sifrei_Devarim.1"
+    },
+    "s4": {
+     "title": "Sifrei | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/sifrei"
+    }
+   }
+  },
+  {
+   "id": "genesis-rabbah",
+   "names": {
+    "ku": "بێرێشیت ڕەبا",
+    "orig": "בראשית רבה",
+    "en": "Genesis Rabbah (Bereshit Rabbah)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "بە گشتی دەیگەڕێننەوە بۆ سەدەی پێنجەمی زایینی، واتە پێش قورئان.",
+    "e": [
+     [
+      "s1",
+      "The Genesis Rabbah is generally dated to the 5th century"
+     ],
+     [
+      "s2",
+      "probably in the beginning of the fifth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زیاتر بە عیبریی میشناییە و هەندێک ئارامیی جەلیلیی تێدایە، وەک زمانی تەلموودی ئۆرشەلیم.",
+    "e": [
+     [
+      "s1",
+      "is very similar to the language of the Jerusalem Talmud"
+     ],
+     [
+      "s1",
+      "It is largely Mishnaic Hebrew with the occasional appearance of Galilean Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆکراوەیەکی لێکدانەوە و چیرۆکە لەبارەی کتێبی پەیدابوونەوە.",
+     "e": [
+      [
+       "s1",
+       "comprising a collection of ancient rabbinical homiletical interpretations of the Book of Genesis"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکی ئیبراهیم و شکاندنی بتەکان و فڕێدانی بۆ ناو ئاگر لێرەدا بە درێژی هاتووە.",
+     "e": [
+      [
+       "s3",
+       "נְסֵיב בּוּקְלָסָא בִּידֵיהּ, וְתַבְרִינוּן לְכָלְהוֹן פְּסִילַיָא"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Bereshit Rabbah 38:13 — Sefaria",
+    "url": "https://www.sefaria.org/Bereishit_Rabbah.38.13"
+   },
+   "sources": {
+    "s1": {
+     "title": "Genesis Rabbah - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Genesis_Rabbah"
+    },
+    "s2": {
+     "title": "Genesis Rabbah (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/genesis-rabbah"
+    },
+    "s3": {
+     "title": "Bereshit Rabbah 38:13 — Sefaria",
+     "url": "https://www.sefaria.org/Bereishit_Rabbah.38.13"
+    }
+   }
+  },
+  {
+   "id": "midrash-rabbah-other",
+   "names": {
+    "ku": "میدراش ڕەبا (شێمۆت، ڤایکرا، بەمیدبار، دێڤاریم، کۆهێلێت، شیر هەشیریم و ئێخا)",
+    "orig": "מדרש רבה",
+    "en": "Midrash Rabbah (Exodus to Lamentations)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "ئەم کۆکراوانە لە ماوەی هەشت سەدەدا کۆ کراونەتەوە. ڤایکرا ڕەبا هی سەدەی پێنجەمە و کۆهێلێت ڕەبا هی نزیکەی سەدەی هەشتەم، بۆیە هەر یەکەیان مێژووی خۆی هەیە.",
+    "e": [
+     [
+      "s1",
+      "compiled over eight centuries"
+     ],
+     [
+      "s2",
+      "probably composed in the fifth century in Palestine"
+     ],
+     [
+      "s3",
+      "redacted apparently not earlier than the eighth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری و ئارامین. بۆ نموونە کۆهێلێت ڕەبا زۆربەی بە عیبریی میشناییە، لەگەڵ ئارامیی جەلیلی و زۆر وشەی یۆنانی.",
+    "e": [
+     [
+      "s3",
+      "is written for the most part in mishnaic Hebrew. Galilean Aramaic is also used"
+     ],
+     [
+      "s3",
+      "and there are numerous Greek words"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "میدراشن لەبارەی پێنج کتێبەکەی تەورات و پێنج تۆمارە بچووکەکە (مێگیلۆت)، وەک گۆرانیی گۆرانییەکان و کۆهێلێت.",
+     "e": [
+      [
+       "s1",
+       "Collections of midrash on the five books of the Torah and the five megillot"
+      ]
+     ]
+    },
+    {
+     "t": "هەندێکیان دوای ئیسلام کۆ کراونەتەوە. بۆ نموونە بەشی یەکەمی شێمۆت ڕەبا پێش سەدەی دەیەم کۆ نەکراوەتەوە.",
+     "e": [
+      [
+       "s4",
+       "not earlier than the tenth century c.e"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Midrash Rabbah — Sefaria",
+    "url": "https://www.sefaria.org/texts/Midrash/Aggadah/Midrash%20Rabbah"
+   },
+   "sources": {
+    "s1": {
+     "title": "Midrash | Sefaria Library",
+     "url": "https://www.sefaria.org/texts/Midrash"
+    },
+    "s2": {
+     "title": "Leviticus Rabbah (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/leviticus-rabbah"
+    },
+    "s3": {
+     "title": "Ecclesiastes Rabbah (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ecclesiastes-rabbah"
+    },
+    "s4": {
+     "title": "Exodus Rabbah (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/exodus-rabbah"
+    }
+   }
+  },
+  {
+   "id": "tanhuma",
+   "names": {
+    "ku": "میدراش تانحوما",
+    "orig": "מדרש תנחומא",
+    "en": "Midrash Tanhuma"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "مێژووی میدراشی تانحوما جێی مشتومڕە. ئەم جۆرە میدراشە لە کۆتاییی سەردەمی بیزەنتیدا لە فەلەستین دەستی بە شێوەگرتن کردووە، بەڵام لە سەدەکانی ناوەڕاستیشدا هێشتا گۆڕانی تێدا کراوە و کۆنترین دەستنووسی بۆ کۆتاییی سەدەی هەشتەم یان نۆیەم دەگەڕێتەوە. بۆیە ناتوانرێت بە دڵنیاییەوە بگوترێت کامیان پێش کامیان بووە.",
+    "e": [
+     [
+      "s1",
+      "began to crystallize toward the end of the Byzantine period in Palestine"
+     ],
+     [
+      "s1",
+      "continued to evolve and spread throughout the Diaspora well into the middle ages"
+     ],
+     [
+      "s2",
+      "The earliest manuscript may be from the late 8th or 9th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبریی ڕەببانیی قۆناغی کۆتایی نووسراوە، ئارامیی کەمە و زۆر وشەی یۆنانی و لاتینیی تێدایە.",
+    "e": [
+     [
+      "s1",
+      "being written in late Rabbinic Hebrew though still employing many Greek and Latin loan-words"
+     ],
+     [
+      "s1",
+      "has relatively little Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وتارە لەبارەی هەموو تەوراتەوە و بە چەند دەقی جیاواز ماوەتەوە.",
+     "e": [
+      [
+       "s3",
+       "a homiletic midrash on the entire Torah"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکی ژنانی میسر کە لە جوانیی یوسفدا دەستی خۆیان بڕی، لێرەدا هەیە.",
+     "e": [
+      [
+       "s4",
+       "הָיוּ חוֹתְכוֹת אֶת יְדֵיהֶן. אָמְרָה לָהֶן"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Midrash Tanchuma, Vayeshev 5 — Sefaria",
+    "url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev.5"
+   },
+   "sources": {
+    "s1": {
+     "title": "Tanhuma Yelammedenu (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/tanhuma-yelammedenu"
+    },
+    "s2": {
+     "title": "Midrash Tanhuma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Midrash_Tanhuma"
+    },
+    "s3": {
+     "title": "Midrash Tanhuma - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Midrash_Tanhuma"
+    },
+    "s4": {
+     "title": "Midrash Tanchuma, Vayeshev 5 — Sefaria",
+     "url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev.5"
+    }
+   }
+  },
+  {
+   "id": "pirkei-de-rabbi-eliezer",
+   "names": {
+    "ku": "پیرقێی ڕابی ئەلیعەزەر",
+    "orig": "פרקי דרבי אליעזר",
+    "en": "Pirkei de-Rabbi Eliezer"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "پیرقێی ڕابی ئەلیعەزەر لە سەدەی هەشتەمی زایینیدا نووسراوە، واتە دوای قورئان. دەکرێت هەندێک شتی لە ئیسلامەوە وەرگرتبێت، بۆیە لێکچوونەکانی نابنە بەڵگەی ئەوەی چیرۆکەکە پێش قورئان هەبووە.",
+    "e": [
+     [
+      "s1",
+      "during the first half of the eighth century"
+     ],
+     [
+      "s2",
+      "has a clear Islamic background"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s3",
+      "בָּא עוֹרֵב אֶחָד שֶׁמֵּת לוֹ אֶחָד מֵחֲבֵרָיו, לָקַח אוֹתוֹ וְחָפַר בָּאָרֶץ"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکەکانی تەورات لە دروستکردنی جیهانەوە سەرلەنوێ دەگێڕێتەوە. دراوەتە پاڵ ڕابی ئەلیعەزەر، بەڵام لێکۆڵینەوەی نوێ دەڵێت ئەو نووسەری نییە.",
+     "e": [
+      [
+       "s4",
+       "work of Torah exegesis and retellings of biblical stories"
+      ],
+      [
+       "s4",
+       "Modern research suggests that the text is pseudepigraphic"
+      ]
+     ]
+    },
+    {
+     "t": "بە ئەگەری زۆر لە شامی ژێر دەسەڵاتی موسڵماناندا نووسراوە.",
+     "e": [
+      [
+       "s4",
+       "most likely composed in the Muslim-ruled Bilad al-Sham"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Pirkei DeRabbi Eliezer 21 — Sefaria",
+    "url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer.21"
+   },
+   "sources": {
+    "s1": {
+     "title": "Pirkei de-Rabbi Eliezer (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/pirkei-de-rabbi-eliezer"
+    },
+    "s2": {
+     "title": "Pirkei De-Rabbi Eliezer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pirkei_de-Rabbi_Eliezer"
+    },
+    "s3": {
+     "title": "Pirkei DeRabbi Eliezer 21 — Sefaria",
+     "url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer.21"
+    },
+    "s4": {
+     "title": "Pirkei De-Rabbi Eliezer - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pirkei_De-Rabbi_Eliezer"
+    }
+   }
+  },
+  {
+   "id": "avot-de-rabbi-natan",
+   "names": {
+    "ku": "ئاڤۆت دێ ڕابی ناتان",
+    "orig": "אבות דרבי נתן",
+    "en": "Avot de-Rabbi Natan"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "کۆنترین شێوەی ئاڤۆت دێ ڕابی ناتان بۆ سەدەی سێیەم دەگەڕێتەوە، بەڵام داڕشتنە کۆتاییەکەی لەوانەیە تا سەدەی هەشتەمی زایینی دوا کەوتبێت.",
+    "e": [
+     [
+      "s1",
+      "not much later than the first half of the 3rd century c.e"
+     ],
+     [
+      "s1",
+      "terminus ante quem is probably sometime in the 8th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s2",
+      "משה נתקדש בענן וקבל תורה מסיני"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لێکدانەوەیە بۆ دەقێکی کۆنی کتێبی ئاڤۆت لە میشنادا.",
+     "e": [
+      [
+       "s3",
+       "It is a commentary on an early version of the Mishnah"
+      ]
+     ]
+    },
+    {
+     "t": "بە دوو نوسخە ماوەتەوە و نوسخەی دووەم چل و هەشت بەشە.",
+     "e": [
+      [
+       "s3",
+       "a second edition with 48 chapters published by Solomon Schechter"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Avot DeRabbi Natan 1 — Sefaria",
+    "url": "https://www.sefaria.org/Avot_DeRabbi_Natan.1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Avot de-Rabbi Nathan (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/avot-de-rabbi-nathan"
+    },
+    "s2": {
+     "title": "Avot DeRabbi Natan 1 — Sefaria",
+     "url": "https://www.sefaria.org/Avot_DeRabbi_Natan.1"
+    },
+    "s3": {
+     "title": "Avot de-Rabbi Natan - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Avot_of_Rabbi_Natan"
+    }
+   }
+  },
+  {
+   "id": "yalkut-shimoni",
+   "names": {
+    "ku": "یالقوت شیمعۆنی",
+    "orig": "ילקוט שמעוני",
+    "en": "Yalkut Shimoni"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "یالقوت شیمعۆنی کۆکراوەیەکی سەدەی سێزدەیەمی زایینییە.",
+    "e": [
+     [
+      "s1",
+      "Zunz dated the Midrash to the 13th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s2",
+      "The Yalkut Shimoni (Hebrew: ילקוט שמעוני"
+     ],
+     [
+      "s3",
+      "מִיָּד עָמְדוּ שְׁנֵי מַלְאָכִים שַׁמְחֲזַאי וַעֲזָאֵל"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆکراوەیەکی میدراشە کۆنەکانە بە ڕیزی کتێبەکانی تەورات، پێغەمبەران و نووسراوەکان.",
+     "e": [
+      [
+       "s2",
+       "It is a compilation of older interpretations and explanations of Biblical passages"
+      ],
+      [
+       "s2",
+       "The second part contains 1,085 sections, covering the Prophets and the Writings"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکی دوو فریشتە بە ناوی شەمحەزای و عەزائێل لەوێدا نووسراوە، کە لە چیرۆکی هاروت و ماروت دەچێت.",
+     "e": [
+      [
+       "s3",
+       "מִיָּד עָמְדוּ שְׁנֵי מַלְאָכִים שַׁמְחֲזַאי וַעֲזָאֵל"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Yalkut Shimoni on Torah 44 — Sefaria",
+    "url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah.44"
+   },
+   "sources": {
+    "s1": {
+     "title": "Yalkut Shimoni (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/yalkut-shimoni"
+    },
+    "s2": {
+     "title": "Yalkut Shimoni - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yalkut_Shimoni"
+    },
+    "s3": {
+     "title": "Yalkut Shimoni on Torah 44 — Sefaria",
+     "url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah.44"
+    }
+   }
+  },
+  {
+   "id": "midrash-ha-gadol",
+   "names": {
+    "ku": "میدراش هەگادۆل",
+    "orig": "מדרש הגדול",
+    "en": "Midrash ha-Gadol"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "لە سەدەی سێزدەیەم یان چواردەیەمی زایینیدا لە یەمەن نووسراوە، واتە زۆر دوای ئیسلام.",
+    "e": [
+     [
+      "s1",
+      "a 13th-century rabbinic work on the Pentateuch, emanating from Yemen"
+     ],
+     [
+      "s2",
+      "written by David ben Amram Adani of Yemen (14th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبرییەکی ڕوون و سادە نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Adani writes in clear, limpid Hebrew prose"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "داوود کوڕی عەمرامی عەدەنی لە یەمەن لە تەلموود و میدراشە کۆنەکانەوە کۆی کردووەتەوە.",
+     "e": [
+      [
+       "s2",
+       "written by David ben Amram Adani of Yemen (14th century"
+      ],
+      [
+       "s2",
+       "Its contents were compiled from the Jerusalem and Babylonian Talmud and earlier midrashic literature"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبێکی یەمەنییە و دوای ئیسلام نووسراوە. بۆیە چیرۆکێک کە تەنیا لێرەدا هەبێت، بە تەنیا نابێتە بەڵگەی ئەوەی پێش ئیسلام هەبووە.",
+     "e": [
+      [
+       "s1",
+       "a 13th-century rabbinic work on the Pentateuch, emanating from Yemen"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Midrash Ha-Gadol — Encyclopedia.com (about the book)",
+    "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/midrash-ha-gadol"
+   },
+   "sources": {
+    "s1": {
+     "title": "Midrash Ha-Gadol (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/midrash-ha-gadol"
+    },
+    "s2": {
+     "title": "Midrash HaGadol - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Midrash_HaGadol"
+    }
+   }
+  },
+  {
+   "id": "targums",
+   "names": {
+    "ku": "تەرگومەکان (ئۆنکێلۆس، یۆناتان، نیۆفیتی)",
+    "orig": "תרגומים",
+    "en": "Targums of the Torah"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "سەرەتا بە زارەکی گوتراونەتەوە و لەنێوان سەدەی یەکەم و هەشتەمی زایینیدا نووسراونەتەوە.",
+    "e": [
+     [
+      "s1",
+      "mostly committed to writing between the first and eighth centuries CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئارامین.",
+    "e": [
+     [
+      "s1",
+      "Translations of Tanakh into Aramaic, originally transmitted orally"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وەرگێڕانی ئارامیی تەوراتن. تەرگومی یۆناتان چیرۆکی زۆریشی خستووەتە سەر.",
+     "e": [
+      [
+       "s2",
+       "is not just a translation but incorporates aggadic material"
+      ]
+     ]
+    },
+    {
+     "t": "تەرگومی ئۆنکێلۆس تەرگومی سەرەکیی تەوراتە.",
+     "e": [
+      [
+       "s3",
+       "is the primary Jewish Aramaic targum (\"translation\") of the Torah"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی لێکۆڵەران نووسینی تەرگومی یۆناتان دەخەنە دوای فتووحاتی ئیسلام، بەڵام هەندێکیان هێشتا بە کۆنتری دەزانن.",
+     "e": [
+      [
+       "s4",
+       "most date it to after the Islamic conquests"
+      ],
+      [
+       "s4",
+       "have continued to date the TPsJ prior to the early Muslim conquests"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Targum — Sefaria",
+    "url": "https://www.sefaria.org/texts/Tanakh/Targum"
+   },
+   "sources": {
+    "s1": {
+     "title": "Tanakh | Sefaria Library",
+     "url": "https://www.sefaria.org/texts/Tanakh"
+    },
+    "s2": {
+     "title": "Targum Pseudo-Jonathan - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Targum_Pseudo-Jonathan"
+    },
+    "s3": {
+     "title": "Targum Onkelos - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Targum_Onkelos"
+    },
+    "s4": {
+     "title": "Targum Pseudo-Jonathan — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Targum_Pseudo-Jonathan"
+    }
+   }
+  },
+  {
+   "id": "targum-sheni",
+   "names": {
+    "ku": "تەرگوم شێنی (لەسەر ئەستێر)",
+    "orig": "תרגום שני",
+    "en": "Targum Sheni on Esther"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "مێژووی تەرگوم شێنی یەکلایی نەبووەتەوە. ئینسایکلۆپیدیای جودایکا کۆتاییی سەدەی حەوتەم یان سەرەتای سەدەی هەشتەم بە پەسەندتر دەزانێت، واتە دوای قورئان، بەڵام هەندێک لێکۆڵەر بۆ سەدەی شەشەم دەیگەڕێننەوە.",
+    "e": [
+     [
+      "s1",
+      "places its composition at the end of the seventh or the beginning of the eighth century"
+     ],
+     [
+      "s1",
+      "dates it in the sixth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئارامیی جەلیلییە.",
+    "e": [
+     [
+      "s2",
+      "linguistic features of the (Galilean) Aramaic text"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وەرگێڕان و درێژکردنەوەی کتێبی ئەستێرە.",
+     "e": [
+      [
+       "s2",
+       "is an Aramaic translation (targum) and elaboration of the Book of Esther"
+      ]
+     ]
+    },
+    {
+     "t": "چیرۆکی سلێمان، باڵندەیەکی نێردراو، شاژنی سەبەئ و ژووری شووشەی تێدایە، کە زۆر لە سوورەتی «النمل» دەچێت.",
+     "e": [
+      [
+       "s2",
+       "Solomon sends for the Queen, and houses her in a room made of glass"
+      ],
+      [
+       "s3",
+       "قَالَ إِنَّهُ صَرْحٌ مُمَرَّدٌ مِنْ قَوَارِيرَ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Targum Sheni on Esther 1 — Sefaria",
+    "url": "https://www.sefaria.org/Targum_Sheni_on_Esther.1"
+   },
+   "sources": {
+    "s1": {
+     "title": "Targum Sheni (Encyclopaedia Judaica) — Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/targum-sheni"
+    },
+    "s2": {
+     "title": "Targum Sheni - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Targum_Sheni"
+    },
+    "s3": {
+     "title": "Qur'an 27:44 — quran.com",
+     "url": "https://quran.com/27/44"
+    }
+   }
+  },
+  {
+   "id": "zohar",
+   "names": {
+    "ku": "زۆهار",
+    "orig": "זוהר",
+    "en": "Zohar"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "لە سەدەی سێزدەیەمی زایینیدا لە ئیسپانیا دەرکەوتووە.",
+    "e": [
+     [
+      "s1",
+      "Canonical text of Kabbalah that emerged in 13th-century Spain"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زمانی بەشە سەرەکییەکەی ئارامییە.",
+    "e": [
+     [
+      "s2",
+      "The language is Aramaic, as it is for most of the other sections of the work"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبی سەرەکیی کابالایە، واتە عیرفانی جوولەکە. نەریت دەیداتە پاڵ ڕابی شیمعۆن بار یۆحای.",
+     "e": [
+      [
+       "s2",
+       "the central work in the literature of the"
+      ],
+      [
+       "s1",
+       "traditionally attributed to Rabbi Shimon bar Yochai"
+      ]
+     ]
+    },
+    {
+     "t": "ئینسایکلۆپیدیای جودایکا دەڵێت باسی کۆمەڵایەتیی بەشێکی لەگەڵ بارودۆخی ئیسپانیای سەدەی سێزدەیەمدا دەگونجێت، واتە زۆر دوای قورئانە.",
+     "e": [
+      [
+       "s2",
+       "what we know of the conditions in Spain in the 13th century"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Zohar — Sefaria",
+    "url": "https://www.sefaria.org/texts/Kabbalah/Zohar"
+   },
+   "sources": {
+    "s1": {
+     "title": "Kabbalah | Sefaria Library",
+     "url": "https://www.sefaria.org/texts/Kabbalah"
+    },
+    "s2": {
+     "title": "Zohar | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/zohar"
+    }
+   }
+  },
+  {
+   "id": "book-of-enoch",
+   "names": {
+    "ku": "کتێبی ئەنۆخ (ئەنۆخی یەکەم)",
+    "orig": "መጽሐፈ ሄኖክ",
+    "en": "1 Enoch"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "بەشە کۆنەکانی نزیکەی ساڵانی ٣٠٠ بۆ ٢٠٠ی پێش زایین نووسراون و دوایین بەشی، کتێبی نموونەکان، بە ئەگەری زۆر نزیکەی ساڵی ١٠٠ی پێش زایین.",
+    "e": [
+     [
+      "s1",
+      "300–200 BC, and the latest part (Book of Parables) is probably from c. 100 BC"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئارامی یان عیبری نووسراوە. دەقی تەواوی تەنیا بە گەعز (زمانی کۆنی ئیتیۆپیا) ماوەتەوە و پارچەکانی قومران بە ئارامین.",
+    "e": [
+     [
+      "s1",
+      "was originally written in either Aramaic or Hebrew"
+     ],
+     [
+      "s2",
+      "the fragments of the book found in Qumran are all in Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی کەوتنی فریشتەکان، بینینەکانی ئەنۆخ و گەشتەکانی بۆ ئاسمان دەگێڕێتەوە.",
+     "e": [
+      [
+       "s1",
+       "describes the fall of the Watchers"
+      ],
+      [
+       "s1",
+       "revelations and his visits to heaven in the form of travels, visions, and dreams"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی جوولەکە و کڵێساکان بە کتێبی پیرۆزی دانانێن. جوولەکەکانی ئیتیۆپیا و کڵێسای ئۆرتۆدۆکسی ئیتیۆپیا و ئێریتریا بە کتێبی پیرۆزی دەزانن.",
+     "e": [
+      [
+       "s1",
+       "1 Enoch is not considered to be canonical scripture by most movements of Judaism or branches of Christianity"
+      ],
+      [
+       "s1",
+       "it is part of the biblical canon used by the Ethiopian Jewish community Beta Israel, as well as the Ethiopian Orthodox Tewahedo Church"
+      ]
+     ]
+    },
+    {
+     "t": "زۆربەی موسڵمانان ئەنۆخ بە ئیدریسی پێغەمبەر دادەنێن. قورئان دەفەرموێت خوا ئیدریسی بۆ شوێنێکی بڵند بەرز کردەوە.",
+     "e": [
+      [
+       "s3",
+       "Most Muslims identify Enoch as the Qur'anic prophet Idris"
+      ],
+      [
+       "s4",
+       "إِنَّهُ كَانَ صِدِّيقًا نَبِيًّا وَرَفَعْنَاهُ مَكَانًا عَلِيًّا"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Book of Enoch — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/pseudepigrapha/enoch.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Book of Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+    },
+    "s2": {
+     "title": "Enoch, Ethiopic Book of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/enoch-ethiopic-book"
+    },
+    "s3": {
+     "title": "Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Enoch"
+    },
+    "s4": {
+     "title": "Qur'an 19:56-57 — quran.com",
+     "url": "https://quran.com/19/56-57"
+    }
+   }
+  },
+  {
+   "id": "second-enoch",
+   "names": {
+    "ku": "ئەنۆخی دووەم (نهێنییەکانی ئەنۆخ)",
+    "orig": "Книга Еноха",
+    "en": "2 Enoch (Slavonic Enoch)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "مێژووی نووسینی جێی مشتومڕە: لە سەدەی یەکەمی پێش زایینەوە تا سەدەی دەیەمی زایینی پێشنیار کراوە، بەڵام زۆر جار کۆتاییی سەدەی یەکەمی زایینی بە پەسەندتر دادەنرێت.",
+    "e": [
+     [
+      "s1",
+      "with the late 1st century CE often preferred"
+     ]
+    ]
+   },
+   "language": {
+    "t": "دەقی تەواوی تەنیا بە سلاڤی ماوەتەوە و لە یۆنانییەوە وەرگێڕدراوە. هەندێک پارچەی قیبتییشی دۆزراوەتەوە.",
+    "e": [
+     [
+      "s2",
+      "translated in the tenth or 11th century from Greek into Slavonic"
+     ],
+     [
+      "s1",
+      "The full text is extant only in Church Slavonic, but Coptic fragments have been known since 2009"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گەشتی ئەنۆخە بە ئاسمانەکاندا لەسەر باڵی فریشتەکان. دەقە درێژەکە دەڵێت دە ئاسمانن و ئینسایکلۆپیدیای جودایکا باسی حەوت ئاسمان دەکات.",
+     "e": [
+      [
+       "s2",
+       "journey on the wings of angels through the seven heavens"
+      ],
+      [
+       "s1",
+       "through ten heavens of an Earth-centered cosmos"
+      ]
+     ]
+    },
+    {
+     "t": "دەستنووسە سلاڤییەکانی هی سەدەی چواردەیەم تا هەژدەیەمن.",
+     "e": [
+      [
+       "s1",
+       "dated from the 14th to 18th centuries AD"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "2 Enoch — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/pseudepigrapha/enochs2.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "2 Enoch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Enoch"
+    },
+    "s2": {
+     "title": "Enoch, Slavonic Book of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/enoch-slavonic-book"
+    }
+   }
+  },
+  {
+   "id": "jubilees",
+   "names": {
+    "ku": "کتێبی یۆبیلەکان",
+    "orig": "ספר היובלים",
+    "en": "Book of Jubilees"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "نزیکەی ساڵانی ١٦٠ بۆ ١٥٠ی پێش زایین نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "conclude the work can be dated to 160–150 BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە و دەقی تەواوی بە گەعز ماوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "Ethiopic-speaking Christians translated Jubilees into Geʽez before the 6th century"
+     ],
+     [
+      "s2",
+      "including fragments of Jubilees and the Wisdom of Sirach written in Hebrew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "خۆی وەک سروشێکی نهێنی پیشان دەدات، کە فریشتەیەک لە چیای سینا بە مووسای داوە.",
+     "e": [
+      [
+       "s3",
+       "the secret revelation of the angel of the \"Divine Presence\" to Moses"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبراهیمی گەنج تێیدا لە باوکی دەپرسێت: ئەم بتانە چ سوودێکیان هەیە؟",
+     "e": [
+      [
+       "s4",
+       "What help and profit have we from those idols"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Book of Jubilees — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/jubilees/12.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Book of Jubilees - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    },
+    "s2": {
+     "title": "Dead Sea Scrolls - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls"
+    },
+    "s3": {
+     "title": "Jubilees, Book of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/jubilees-book"
+    },
+    "s4": {
+     "title": "Book of Jubilees 12 (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/jubilees/12.htm"
+    }
+   }
+  },
+  {
+   "id": "life-of-adam-and-eve",
+   "names": {
+    "ku": "ژیانی ئادەم و حەوا",
+    "orig": "Vita Adae et Evae",
+    "en": "Life of Adam and Eve"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "دەقە ماوەکانی لەنێوان سەرەتای سەدەی سێیەم و سەدەی پێنجەمی زایینیدا نووسراون، بەڵام بەشەکانی بە کۆنتر دادەنرێن.",
+    "e": [
+     [
+      "s1",
+      "While the surviving versions were composed from the early 3rd to the 5th century AD"
+     ],
+     [
+      "s2",
+      "composition in Palestine between 100 b.c.e. and 200 c.e"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی، لاتینی، سلاڤی، ئەرمەنی و گورجی ماوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "the Greek Apocalypse of Moses, the Latin Life of Adam and Eve, the Slavonic Life of Adam and Eve, the Armenian Penitence"
+     ],
+     [
+      "s1",
+      "the Georgian Book of Adam"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ژیانی ئادەم و حەوا لە دوای دەرکردنیان لە بەهەشتەوە تا مردنیان دەگێڕێتەوە.",
+     "e": [
+      [
+       "s1",
+       "from after their expulsion from the Garden of Eden to their deaths"
+      ]
+     ]
+    },
+    {
+     "t": "شەیتان تێیدا دەڵێت بۆچی کڕنووشی بۆ ئادەم نەبردووە. ئیبلیسیش لە قورئاندا هەمان بیانوو دەهێنێتەوە: «من لەو باشترم.»",
+     "e": [
+      [
+       "s3",
+       "I will not worship an inferior and younger being"
+      ],
+      [
+       "s4",
+       "قَالَ أَنَا خَيْرٌ مِنْهُ خَلَقْتَنِي مِنْ نَارٍ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Life of Adam and Eve — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/pseudepigrapha/adamnev.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Life of Adam and Eve - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Life_of_Adam_and_Eve"
+    },
+    "s2": {
+     "title": "Adam and Eve, Book of the Life of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/adam-and-eve-book-life"
+    },
+    "s3": {
+     "title": "The Books of Adam and Eve",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/adamnev.htm"
+    },
+    "s4": {
+     "title": "Qur'an 7:11-13 — quran.com",
+     "url": "https://quran.com/7/11-13"
+    }
+   }
+  },
+  {
+   "id": "apocalypse-of-abraham",
+   "names": {
+    "ku": "ئاپۆکالیپسی ئیبراهیم",
+    "orig": "Откровение Авраама",
+    "en": "Apocalypse of Abraham"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "نزیکەی نێوان ساڵانی ٧٠ و ١٥٠ی زایینی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "probably composed in the first or second century, between 70–150 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "تەنیا بە سلاڤیی کۆن ماوەتەوە و نزیکەی بە دڵنیایی لە بنەڕەتدا بە عیبری بووە.",
+    "e": [
+     [
+      "s1",
+      "It has survived only in Old Slavonic recensions"
+     ],
+     [
+      "s1",
+      "The original language of this text was almost certainly Hebrew"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئیبراهیم یارمەتیدەری باوکێتی، کە بت دروست دەکات و دەیفرۆشێت. لە کۆتاییدا بە بیرکردنەوە دروستکەری جیهان دەناسێت.",
+     "e": [
+      [
+       "s2",
+       "culminates in his realization and recognition of the Creator"
+      ],
+      [
+       "s2",
+       "as an assistant in his father's business of making and selling idols"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Apocalypse of Abraham — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/pseudepigrapha/Apocalypse_of_Abraham.html"
+   },
+   "sources": {
+    "s1": {
+     "title": "Apocalypse of Abraham - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apocalypse_of_Abraham"
+    },
+    "s2": {
+     "title": "Abraham, Apocalypse of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/abraham-apocalypse"
+    }
+   }
+  },
+  {
+   "id": "testament-of-abraham",
+   "names": {
+    "ku": "وەسیەتنامەی ئیبراهیم",
+    "orig": "Διαθήκη Ἀβραάμ",
+    "en": "Testament of Abraham"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "بە ئەگەری زۆر لە سەدەی یەکەم یان دووەمی زایینیدا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "probably composed in the 1st or 2nd century AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانیی کۆینێ لە میسر نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "written originally in Koine Greek, by someone living in Roman Egypt"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی مردنی ئیبراهیمە. پێش مردنی دەبرێتە ئاسمان و دەبینێت ڕۆحەکان بە تەرازوو دەکێشرێن.",
+     "e": [
+      [
+       "s2",
+       "apocryphal story of the death of Abraham"
+      ],
+      [
+       "s3",
+       "who held the balance, weighed the souls"
+      ]
+     ]
+    },
+    {
+     "t": "بە دوو دەق ماوەتەوە، یەکێکیان درێژتر.",
+     "e": [
+      [
+       "s2",
+       "It is preserved in two Greek versions, the longer one being the more original"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Testament of Abraham — New Advent",
+    "url": "https://www.newadvent.org/fathers/1007.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Testament of Abraham - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Testament_of_Abraham"
+    },
+    "s2": {
+     "title": "Abraham, Testament of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/abraham-testament"
+    },
+    "s3": {
+     "title": "Testament of Abraham (tr. W. A. Craigie) — New Advent",
+     "url": "https://www.newadvent.org/fathers/1007.htm"
+    }
+   }
+  },
+  {
+   "id": "testament-of-job",
+   "names": {
+    "ku": "وەسیەتنامەی ئەیووب",
+    "orig": "Διαθήκη Ἰώβ",
+    "en": "Testament of Job"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "لە سەدەی یەکەمی پێش زایین یان سەدەی یەکەمی زایینیدا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is a book written in the 1st century BC or the 1st century AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بەپێی ڕای زۆربەی لێکۆڵەرانی نوێ بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "the original language of composition of the Testament of Job was Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەموو کەسەکانی کتێبی ئەیووبی تێدان، بەڵام ژنەکەی ڕۆڵێکی گەورەتری هەیە.",
+     "e": [
+      [
+       "s1",
+       "contains all the characters familiar in the Book of Job, with a more prominent role for"
+      ]
+     ]
+    },
+    {
+     "t": "ئەیووب تێیدا دەڵێت هەر کرمێک لە لەشی بکەوتایە، دەیخستەوە شوێنی خۆی. چیرۆکی کرمەکان لە تەفسیری قورتوبیشدا هەیە، بەڵام ئیبن عەرەبی لەوێدا بە زۆر دوور لە ڕاستی دایدەنێت.",
+     "e": [
+      [
+       "s2",
+       "And when a single worm crept off my body, I put it back"
+      ],
+      [
+       "s3",
+       "السَّابِعُ- أَنَّ دُودَةً سَقَطَتْ"
+      ],
+      [
+       "s3",
+       "وهذا بعيد جدا مع أنه يفتقر إلى نقل صحيح"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Testament of Job (English translation) — Wesley Center Online",
+    "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-pseudepigrapha/testament-of-job/"
+   },
+   "sources": {
+    "s1": {
+     "title": "Testament of Job - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Testament_of_Job"
+    },
+    "s2": {
+     "title": "Testament of Job (English translation) — Wesley Center Online",
+     "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-pseudepigrapha/testament-of-job/"
+    },
+    "s3": {
+     "title": "Tafsir al-Qurtubi on 21:83 — tafsir.app",
+     "url": "https://tafsir.app/qurtubi/21/83"
+    }
+   }
+  },
+  {
+   "id": "fourth-ezra",
+   "names": {
+    "ku": "چوارەمی عەزرا",
+    "orig": "Liber Ezrae quartus",
+    "en": "4 Ezra (2 Esdras 3–14)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "بە ئەگەری زۆر لە کۆتاییی سەدەی یەکەمی زایینیدا، دوای ڕووخانی پەرستگای دووەم نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "written in the late first century CE following the destruction of the Second Temple"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ڕای زۆربەی لێکۆڵەران بە عیبری نووسراوە و پاشان کراوەتە یۆنانی و لاتینی. دەقە عیبری و یۆنانییەکە ون بوون.",
+    "e": [
+     [
+      "s1",
+      "Most scholars agree that 4 Ezra was composed in Hebrew"
+     ],
+     [
+      "s1",
+      "the Hebrew and Greek editions have been lost"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "عەزرا لە خوا دەپرسێت: ئەگەر خوا دادپەروەرە، بۆچی نەوەی ئیسرائیل لە تەنگانەدان؟ فریشتەی ئوریێل وەڵامی دەداتەوە و باسی چارەنووسی چاکەکاران و خراپەکاران دەکات.",
+     "e": [
+      [
+       "s1",
+       "He asks God how Israel can be kept in misery if God is just"
+      ],
+      [
+       "s1",
+       "Here follows a description of the fate of evil-doers and the righteous"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان ناوی عوزەیر دەهێنێت، کە زۆر جار بە عەزرا دادەنرێت.",
+     "e": [
+      [
+       "s2",
+       "وَقَالَتِ الْيَهُودُ عُزَيْرٌ ابْنُ اللَّهِ"
+      ],
+      [
+       "s3",
+       "Uzair is most often identified with the biblical Ezra"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "2 Esdras 7 (World English Bible) — eBible.org",
+    "url": "https://ebible.org/eng-web/2ES07.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "2 Esdras - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Esdras"
+    },
+    "s2": {
+     "title": "Qur'an 9:30 — quran.com",
+     "url": "https://quran.com/9/30"
+    },
+    "s3": {
+     "title": "Uzair - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Uzair"
+    }
+   }
+  },
+  {
+   "id": "pseudo-philo",
+   "names": {
+    "ku": "مێژووی کۆنی جوولەکە (فیلۆی ساختە)",
+    "orig": "Liber Antiquitatum Biblicarum",
+    "en": "Pseudo-Philo, Biblical Antiquities"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران دەڵێن لەنێوان ناوەڕاستی سەدەی یەکەم و ناوەڕاستی سەدەی دووەمی زایینیدا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "written sometime between the mid-first century CE and the mid-second century CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە، پاشان کراوەتە یۆنانی و لاتینی. ئەمڕۆ تەنیا لاتینییەکەی ماوە.",
+    "e": [
+     [
+      "s1",
+      "composed in Hebrew and translated into Greek before being translated into"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "لە دروستکردنی جیهانەوە دەست پێ دەکات و بە مردنی شاوولی پاشا کۆتایی دێت و زۆر چیرۆکی زیادکراوی تێدایە.",
+     "e": [
+      [
+       "s1",
+       "opens with the creation of the world (LAB 1) and concludes with the death of King Saul"
+      ],
+      [
+       "s1",
+       "many quite novel additions"
+      ]
+     ]
+    },
+    {
+     "t": "ئیبراهیم لەم کتێبەدا لەگەڵ خشتەکانی بورجی بابلدا دەخرێتە تەنووری ئاگرەوە و ڕزگاری دەبێت.",
+     "e": [
+      [
+       "s2",
+       "took Abram and put him with the bricks into the furnace of fire"
+      ],
+      [
+       "s2",
+       "and Abram was saved"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Biblical Antiquities of Philo (tr. M. R. James) — Internet Archive",
+    "url": "https://archive.org/stream/cu31924063410827/cu31924063410827_djvu.txt"
+   },
+   "sources": {
+    "s1": {
+     "title": "Pseudo-Philo - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pseudo-Philo"
+    },
+    "s2": {
+     "title": "M. R. James, The Biblical Antiquities of Philo (1917) — Internet Archive",
+     "url": "https://archive.org/stream/cu31924063410827/cu31924063410827_djvu.txt"
+    }
+   }
+  },
+  {
+   "id": "deuterocanonical-books",
+   "names": {
+    "ku": "کتێبە دووەمکانۆنییەکان (سیراخ، داناییی سلێمان، تۆبیت، مەکابییەکان)",
+    "orig": "Δευτεροκανονικά",
+    "en": "Deuterocanonical books"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "لەنێوان ساڵی ٣٠٠ی پێش زایین و ١٠٠ی زایینیدا نووسراون.",
+    "e": [
+     [
+      "s1",
+      "They date from 300 BC to 100 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "هەندێکیان بە عیبری یان ئارامی و هەندێکیان بە یۆنانی نووسراون: سیراخ بە عیبری و داناییی سلێمان بە یۆنانی.",
+    "e": [
+     [
+      "s2",
+      "is a Jewish literary work originally written in Biblical Hebrew"
+     ],
+     [
+      "s3",
+      "It was composed in Greek by an Alexandrian Jewish author"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبی جوولەکەن کە کاسۆلیک و ئۆرتۆدۆکس بە بەشێک لە کتێبی پیرۆزی دادەنێن، بەڵام لە لیستی فەرمیی کتێبی پیرۆزی عیبریدا نین و پرۆتستانت بە کتێبی پیرۆزیان دانانێن.",
+     "e": [
+      [
+       "s1",
+       "which are considered non-canonical by Protestant denominations"
+      ],
+      [
+       "s1",
+       "but which were not in the Hebrew canon"
+      ]
+     ]
+    },
+    {
+     "t": "دووەمی مەکابییەکان لەنێوان ساڵانی ١٥٠ و ١٠٠ی پێش زاییندا نووسراوە.",
+     "e": [
+      [
+       "s4",
+       "written some time between 150 and 100 BC"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Second Temple: Apocrypha — Sefaria",
+    "url": "https://www.sefaria.org/texts/Second%20Temple/Apocrypha"
+   },
+   "sources": {
+    "s1": {
+     "title": "Deuterocanonical books - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Deuterocanonical_books"
+    },
+    "s2": {
+     "title": "Book of Sirach - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sirach"
+    },
+    "s3": {
+     "title": "Book of Wisdom - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Wisdom_of_Solomon"
+    },
+    "s4": {
+     "title": "2 Maccabees - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/2_Maccabees"
+    }
+   }
+  },
+  {
+   "id": "dead-sea-scrolls",
+   "names": {
+    "ku": "دەستنووسەکانی دەریای مردوو (قومران)",
+    "orig": "מגילות ים המלח",
+    "en": "Dead Sea Scrolls"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "لەنێوان سەدەی سێیەمی پێش زایین و سەدەی یەکەمی زایینیدا نووسراون و لەنێوان ساڵانی ١٩٤٧ و ١٩٥٦دا دۆزراونەتەوە.",
+    "e": [
+     [
+      "s1",
+      "Dating from the 3rd century BCE to the 1st century CE"
+     ],
+     [
+      "s2",
+      "discovered between 1947 and 1956 in caves and sites of the Judean Desert"
+     ]
+    ]
+   },
+   "language": {
+    "t": "زۆربەیان بە عیبرین، هەندێکیان بە ئارامی و کەمێکیان بە یۆنانی.",
+    "e": [
+     [
+      "s1",
+      "Most of the manuscripts are written in Hebrew, with some written in Aramaic"
+     ],
+     [
+      "s1",
+      "in different regional dialects, including Nabataean) and a few in Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرنگترین کۆمەڵەیان لە یازدە ئەشکەوتی نزیک قومران دۆزراوەتەوە.",
+     "e": [
+      [
+       "s2",
+       "The most important group of these documents was found in eleven caves near the Wadi Qumran"
+      ]
+     ]
+    },
+    {
+     "t": "کۆنترین دەستنووسی زۆر لە کتێبەکانی کتێبی پیرۆزیان تێدایە، لەگەڵ پارچەی کتێبی تر وەک یۆبیلەکان و سیراخ.",
+     "e": [
+      [
+       "s1",
+       "include the oldest surviving manuscripts of entire books later included"
+      ],
+      [
+       "s1",
+       "including fragments of Jubilees and the Wisdom of Sirach"
+      ]
+     ]
+    },
+    {
+     "t": "دەستووری کۆمەڵ نزیکەی ساڵی ١٠٠ی پێش زایین نووسراوە و یەکێکە لە کۆنترین نووسینەکانی کۆمەڵەکە خۆی.",
+     "e": [
+      [
+       "s3",
+       "with a hypothesized composition date of around 100 BC"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Community Rule 1QS (tr. G. Vermes) — University of Pennsylvania",
+    "url": "https://ccat.sas.upenn.edu/gopher/other/courses/rels/225/Texts/1QS"
+   },
+   "sources": {
+    "s1": {
+     "title": "Dead Sea Scrolls - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls"
+    },
+    "s2": {
+     "title": "Dead Sea Scrolls | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dead-sea-scrolls"
+    },
+    "s3": {
+     "title": "Community Rule - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Community_Rule"
+    }
+   }
+  },
+  {
+   "id": "damascus-document",
+   "names": {
+    "ku": "بەڵگەنامەی دیمەشق",
+    "orig": "ברית דמשק",
+    "en": "Damascus Document (CD)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "کۆپییەکانی قاهیرە هی سەدەی دەیەم و یازدەیەم یان دوازدەیەمی زایینین، بەڵام پارچەی هەمان دەق لەناو دەستنووسەکانی دەریای مردوودا دۆزراوەتەوە. واتە دەقەکە زۆر لەو کۆپییانە کۆنترە.",
+    "e": [
+     [
+      "s1",
+      "Schechter dated CDa to the 10th century"
+     ],
+     [
+      "s1",
+      "known from both the Cairo Geniza and the Dead Sea Scrolls"
+     ],
+     [
+      "s1",
+      "historians date the Teacher to circa 170-150 BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is an ancient Hebrew text known from both the Cairo Geniza"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "بە یەکێک لە دەقە بنەڕەتییەکانی کۆمەڵەی جوولەکەی قومران دادەنرێت.",
+     "e": [
+      [
+       "s1",
+       "one of the foundational documents of the ancient Jewish community of Qumran"
+      ]
+     ]
+    },
+    {
+     "t": "هاوسەرگیری لەگەڵ کچی برا و کچی خوشک قەدەغە دەکات، وەک قورئان.",
+     "e": [
+      [
+       "s2",
+       "and let not the daughter of the brother uncover the nakedness of the brother of her father"
+      ],
+      [
+       "s3",
+       "وَبَنَاتُ الْأَخِ وَبَنَاتُ الْأُخْتِ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Fragments of a Zadokite Work (tr. R. H. Charles) — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/pseudepigrapha/zadokite.html"
+   },
+   "sources": {
+    "s1": {
+     "title": "Damascus Document - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Damascus_Document"
+    },
+    "s2": {
+     "title": "Fragments of a Zadokite Work, the Damascus Document (tr. R. H. Charles) — pseudepigrapha.com",
+     "url": "https://www.pseudepigrapha.com/pseudepigrapha/zadokite.html"
+    },
+    "s3": {
+     "title": "Qur'an 4:23 — quran.com",
+     "url": "https://quran.com/4/23"
+    }
+   }
+  },
+  {
+   "id": "genesis-apocryphon",
+   "names": {
+    "ku": "ئاپۆکریفۆنی پەیدابوون (قومران)",
+    "orig": "1QapGen",
+    "en": "Genesis Apocryphon (1Q20)"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "دەستنووسەکە لەنێوان ساڵی ٢٥ی پێش زایین و ٥٠ی زایینیدا نووسراوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "The scroll is dated palaeographical to 25 BC through 50 AD"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئارامی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Composed in Aramaic, it consists of four sheets of leather"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گفتوگۆی لامەک و نووحی کوڕی و گێڕانەوەیەکی تێدایە لەبارەی ئیبراهیمەوە. یەکێکە لە حەوت دەستنووسە یەکەمەکەی دەریای مردوو.",
+     "e": [
+      [
+       "s1",
+       "is one of the original seven Dead Sea Scrolls discovered in 1946"
+      ],
+      [
+       "s1",
+       "as well as first and third person narratives associated with Abraham"
+      ]
+     ]
+    },
+    {
+     "t": "فیرعەون تێیدا سارا دەبات بۆ ئەوەی ببێتە ژنی. لە فەرموودەی بوخاریشدا پاشایەکی ستەمکار سارا دەبات و پاڕانەوەکەی دەیپارێزێت.",
+     "e": [
+      [
+       "s1",
+       "the Pharaoh abducts Sarai to be his wife"
+      ],
+      [
+       "s2",
+       "فَلاَ تُسَلِّطْ عَلَىَّ الْكَافِرَ‏.‏ فَغُطَّ حَتَّى رَكَضَ بِرِجْلِهِ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Genesis Apocryphon — Wikipedia (about the text)",
+    "url": "https://en.wikipedia.org/wiki/Genesis_Apocryphon"
+   },
+   "sources": {
+    "s1": {
+     "title": "Genesis Apocryphon - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Genesis_Apocryphon"
+    },
+    "s2": {
+     "title": "Sahih al-Bukhari 2217 — sunnah.com",
+     "url": "https://sunnah.com/bukhari:2217"
+    }
+   }
+  },
+  {
+   "id": "septuagint",
+   "names": {
+    "ku": "وەرگێڕانی حەفتایی (کتێبی پیرۆزی یۆنانی)",
+    "orig": "Ἡ τῶν Ἑβδομήκοντα",
+    "en": "Septuagint"
+   },
+   "faith": "judaism",
+   "date": {
+    "t": "پێنج کتێبەکەی تەورات لە ناوەڕاست یان کۆتاییی سەدەی سێیەمی پێش زاییندا وەرگێڕدراون و کتێبەکانی تر دواتر.",
+    "e": [
+     [
+      "s1",
+      "can be dated with confidence to the mid- or late 3rd century BCE"
+     ],
+     [
+      "s1",
+      "The remaining books were presumably translated in the 2nd century BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "وەرگێڕانی یۆنانیی کۆینێیە لە عیبرییەوە.",
+    "e": [
+     [
+      "s1",
+      "translated from Biblical Hebrew into Koine Greek by Jews living in the Ptolemaic Kingdom"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆنترین وەرگێڕانی کتێبی پیرۆزی جوولەکەیە. ناوەکەی بەهۆی گێڕانەوەیەکەوەیە کە دەڵێت حەفتا (یان حەفتا و دوو) وەرگێڕ کردوویانە.",
+     "e": [
+      [
+       "s2",
+       "is the most ancient translation of the Old Testament"
+      ],
+      [
+       "s3",
+       "was the work of 70 (or rather, 72) translators"
+      ]
+     ]
+    },
+    {
+     "t": "وەرگێڕانەکە پێش سەردەمی مەسیحییەت کراوە.",
+     "e": [
+      [
+       "s2",
+       "The first translation of the Hebrew Old Testament, made into popular Greek before the Christian era"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Genesis 1 (Greek, English) — New Advent",
+    "url": "https://www.newadvent.org/bible/gen001.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Septuagint - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Septuagint"
+    },
+    "s2": {
+     "title": "CATHOLIC ENCYCLOPEDIA: Septuagint Version",
+     "url": "https://www.newadvent.org/cathen/13722a.htm"
+    },
+    "s3": {
+     "title": "Septuagint | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/septuagint"
+    }
+   }
+  },
+  {
+   "id": "samaritan-pentateuch",
+   "names": {
+    "ku": "تەوراتی سامیری",
+    "orig": "ࠕࠦࠅࠓࠡࠄ",
+    "en": "Samaritan Pentateuch"
+   },
+   "faith": "samaritan",
+   "date": {
+    "t": "شێوەی تایبەتی ئەم دەقە نزیکەی ساڵی ١٢٢ی پێش زایین چەسپاوە، بەڵام بنەمایەکی کۆنتری هەیە.",
+    "e": [
+     [
+      "s1",
+      "all suggest a date about 122 BCE"
+     ],
+     [
+      "s1",
+      "it dates back to one of the ancient versions of the Torah that existed during the Second Temple period"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە عیبری و بە پیتی سامیری نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Written in the Samaritan script"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "تەنیا کتێبی پیرۆزی سامیرییەکانە و هەر پێنج کتێبەکەی مووسایە.",
+     "e": [
+      [
+       "s1",
+       "It constitutes the entire biblical canon in Samaritanism"
+      ]
+     ]
+    },
+    {
+     "t": "یەکێک لە جیاوازییەکانی لەگەڵ دەقی یەهوودیدا فەرمانی دروستکردنی قوربانگەیە لەسەر چیای گەریزیم.",
+     "e": [
+      [
+       "s1",
+       "uniquely Samaritan commandment to construct an altar on Mount Gerizim"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Samaritans (J. A. Montgomery, 1907) — Internet Archive",
+    "url": "https://archive.org/stream/cu31924028585929/cu31924028585929_djvu.txt"
+   },
+   "sources": {
+    "s1": {
+     "title": "Samaritan Pentateuch - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Samaritan_Pentateuch"
+    }
+   }
+  },
+  {
+   "id": "peshitta",
+   "names": {
+    "ku": "پەشیتا (کتێبی پیرۆزی سریانی)",
+    "orig": "ܦܫܝܛܬܐ",
+    "en": "Peshitta"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "پەیمانی نوێی پەشیتا لە سەرەتای سەدەی پێنجەمی زایینیدا چەسپابوو. پەیمانی کۆنی کۆنترە: تا سەدەی دووەمی زایینی یان پێش ئەوە وەرگێڕدراوە.",
+    "e": [
+     [
+      "s1",
+      "had become standard by the early 5th century"
+     ],
+     [
+      "s1",
+      "conversant with Jewish exegetical traditions, by or before the 2nd century CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە سریانیی کلاسیکییە، کە زارێکی ئارامییە.",
+    "e": [
+     [
+      "s1",
+      "written in the Classical Syriac dialect of the Aramaic language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "هەموو کڵێسا سریانییەکان پەسەندیان کردووە.",
+     "e": [
+      [
+       "s1",
+       "was accepted and honored by the whole diversity of sects of Syriac Christianity"
+      ]
+     ]
+    },
+    {
+     "t": "پەیمانی کۆنی لە عیبرییەوە وەرگێڕدراوە.",
+     "e": [
+      [
+       "s1",
+       "the Old Testament was translated into Syriac, largely from Hebrew"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Peshitta New Testament (Syriac) — dukhrana.com",
+    "url": "https://www.dukhrana.com/peshitta/"
+   },
+   "sources": {
+    "s1": {
+     "title": "Peshitta - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Peshitta"
+    }
+   }
+  },
+  {
+   "id": "didache",
+   "names": {
+    "ku": "دیداکێ (فێرکردنی دوازدە نێردراوەکە)",
+    "orig": "Διδαχή",
+    "en": "Didache"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "زۆربەی لێکۆڵەران دەیگەڕێننەوە بۆ سەدەی یەکەمی زایینی. هەندێک سەرەتای سەدەی دووەم بە پەسەندتر دەزانن.",
+    "e": [
+     [
+      "s1",
+      "most scholars now assign the Didache to the first century"
+     ],
+     [
+      "s1",
+      "once dated the text to the early second century, a view still held by some today"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Ancient Greek: Διδαχή, romanized: Didachē"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆنترین کتێبی فێرکاریی مەسیحییە کە مابێتەوە. باسی ڕێگای ژیان و ڕێگای مردن، سرووتەکان و ڕێکخستنی کڵێسا دەکات.",
+     "e": [
+      [
+       "s1",
+       "the oldest extant written catechism"
+      ],
+      [
+       "s1",
+       "has three main sections dealing with Christian ethics, rituals such as baptism and Eucharist"
+      ],
+      [
+       "s1",
+       "describe the virtuous Way of Life and the wicked Way of Death"
+      ]
+     ]
+    },
+    {
+     "t": "لە ساڵی ١٨٧٣دا برێنیۆس دۆزییەوە.",
+     "e": [
+      [
+       "s2",
+       "It was rediscovered in 1873 by Bryennios"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Didache — New Advent",
+    "url": "https://www.newadvent.org/fathers/0714.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Didache - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Didache"
+    },
+    "s2": {
+     "title": "CATHOLIC ENCYCLOPEDIA: The Didache",
+     "url": "https://www.newadvent.org/cathen/04779a.htm"
+    }
+   }
+  },
+  {
+   "id": "didascalia",
+   "names": {
+    "ku": "دیداسکالیا (فێرکردنی نێردراوان)",
+    "orig": "Διδασκαλία τῶν ἀποστόλων",
+    "en": "Didascalia Apostolorum"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "لە سەدەی سێیەمی زایینیدا، بە ئەگەری زۆر لە سووریا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "The Didascalia was probably composed in the 3rd century in Syria"
+     ],
+     [
+      "s2",
+      "is really a composition of the third century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە و دەقی تەواوی بە سریانی ماوەتەوە.",
+    "e": [
+     [
+      "s2",
+      "The original was in Greek"
+     ],
+     [
+      "s2",
+      "It was first published in 1854, in Syriac"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کتێبی یاسا و ڕێنماییی کڵێسایە لەبارەی ژیانی مەسیحی، نوێژ، هەتیو، ئەسقەفەکان و ڕۆژووەوە.",
+     "e": [
+      [
+       "s1",
+       "Admonitions about Christian life, prayer, orphans, martyrdom"
+      ],
+      [
+       "s1",
+       "Liturgical rules about the proper place in the church-building and about fasting"
+      ]
+     ]
+    },
+    {
+     "t": "بەشەکانی ٢٤ تا ٢٦ی سەرزەنشتی ئەو مەسیحییانە دەکەن کە بە ڕەچەڵەک جوولەکە بوون و هێشتا سرووتەکانی یەهوودییەتیان بەجێ دەهێنا.",
+     "e": [
+      [
+       "s1",
+       "Jewish ritual practices directed toward Jewish Christians (chapter 24–26"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Didascalia Apostolorum — Catholic Encyclopedia, New Advent",
+    "url": "https://www.newadvent.org/cathen/04781b.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Didascalia Apostolorum - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Didascalia_Apostolorum"
+    },
+    "s2": {
+     "title": "CATHOLIC ENCYCLOPEDIA: Didascalia Apostolorum",
+     "url": "https://www.newadvent.org/cathen/04781b.htm"
+    }
+   }
+  },
+  {
+   "id": "cave-of-treasures",
+   "names": {
+    "ku": "ئەشکەوتی گەنجینەکان",
+    "orig": "ܡܥܪܬ ܓܙܐ",
+    "en": "Cave of Treasures"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "پێش ساڵی ٦٣٠ی زایینی نووسراوە، چونکە هیچ باسێکی فتووحاتی ئیسلامی تێدا نییە. ناوی خەسرەوی دووەمی ساسانیش (٥٩٠ ـ ٦٢٨) دەهێنێت، واتە نزیکەی هاوسەردەمی قورئانە.",
+    "e": [
+     [
+      "s1",
+      "it must have been composed before 630 AD"
+     ],
+     [
+      "s1",
+      "It even mentions the late Sassanian king Khosrow II (r. 590–628)"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە سریانی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Originally composed in Syriac"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "مێژووی جیهان لە دروستبوونی ئادەمەوە تا هاتنی عیسا دەگێڕێتەوە.",
+     "e": [
+      [
+       "s1",
+       "from the creation of Adam to the coming of Christ"
+      ]
+     ]
+    },
+    {
+     "t": "کتێبەکە لە شێوەگرتنی ناسنامەی مەسیحییە سریانییەکاندا گرنگ بووە.",
+     "e": [
+      [
+       "s1",
+       "was an important part of shaping the Syriac Christian identity"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Book of the Cave of Treasures (tr. E. A. W. Budge, 1927) — Internet Archive",
+    "url": "https://archive.org/details/budge-1927-cave-of-treasures"
+   },
+   "sources": {
+    "s1": {
+     "title": "Cave of Treasures - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cave_of_Treasures"
+    }
+   }
+  },
+  {
+   "id": "shepherd-of-hermas",
+   "names": {
+    "ku": "شوانی هێرماس",
+    "orig": "Ποιμὴν τοῦ Ἑρμᾶ",
+    "en": "The Shepherd of Hermas"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "لە سەدەی دووەمی زایینیدا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Christian literary work of the late first half of the second century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی لە ڕۆما نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "The book was originally written in Rome in Koine Greek"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پێنج بینین، دوازدە فەرمان و دە نموونەیە.",
+     "e": [
+      [
+       "s1",
+       "The book consists of five visions granted to Hermas, a former slave"
+      ],
+      [
+       "s1",
+       "This is followed by twelve mandates or commandments, and ten similitudes"
+      ]
+     ]
+    },
+    {
+     "t": "زۆر مەسیحی بە کتێبێکی بەنرخیان دادەنا، بەڵام باوکانی سەرەتای کڵێسا بە کتێبی پیرۆزیان نەدەزانی.",
+     "e": [
+      [
+       "s1",
+       "considered a valuable book by many Christians"
+      ],
+      [
+       "s1",
+       "but not considered canonical scripture by the early Church Fathers"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Shepherd of Hermas — New Advent",
+    "url": "https://www.newadvent.org/fathers/0201.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "The Shepherd of Hermas - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Shepherd_of_Hermas"
+    }
+   }
+  },
+  {
+   "id": "apocalypse-of-paul",
+   "names": {
+    "ku": "ئاپۆکالیپسی پۆڵس",
+    "orig": "Visio Pauli",
+    "en": "Apocalypse of Paul"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "لە سەدەی چوارەمی زایینیدا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is a fourth-century non-canonical apocalypse"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراوە، بەڵام دەقە تەواوە یۆنانییەکە ون بووە.",
+    "e": [
+     [
+      "s1",
+      "The full original Greek version of the Apocalypse of Paul is lost"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "باسی بینینێکی بەهەشت و دۆزەخ دەکات، کە دراوەتە پاڵ پۆڵسی نێردراو.",
+     "e": [
+      [
+       "s1",
+       "a detailed account of a vision of Heaven and Hell experienced by Paul the Apostle"
+      ]
+     ]
+    },
+    {
+     "t": "کۆنترین دەستنووسی ماوەی سریانییە و هی ئێرانی سەدەی حەوتەمە.",
+     "e": [
+      [
+       "s1",
+       "The earliest surviving manuscript is a seventh-century Iranian Syriac codex"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Apocalypse of Paul — New Advent",
+    "url": "https://www.newadvent.org/fathers/1008.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Apocalypse of Paul - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Apocalypse_of_Paul"
+    }
+   }
+  },
+  {
+   "id": "ephrem-hymns",
+   "names": {
+    "ku": "سروودەکانی ئەفرامی سریانی",
+    "orig": "ܐܦܪܝܡ ܣܘܪܝܝܐ",
+    "en": "Hymns of Ephrem the Syrian"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "ئەفرام لە سەرەتای سەدەی چوارەمی زایینیدا لە نەسیبین لەدایک بووە و لە ساڵی ٣٧٣ی زایینیدا کۆچی دوایی کردووە.",
+    "e": [
+     [
+      "s1",
+      "Born at Nisibis, then under Roman rule, early in the fourth century; died June, 373"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە زاری ئارامیی ئۆدێسا نووسراون، کە بە سریانیی کلاسیکی ناسراوە.",
+    "e": [
+     [
+      "s2",
+      "Ephrem wrote exclusively in his native Aramaic language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "زۆربەی وتارەکانی بە هۆنراوەن و لە کڵێسا سریانییەکانی ڕۆژهەڵاتدا دەخوێنرانەوە.",
+     "e": [
+      [
+       "s1",
+       "Most of Ephraem's sermons and exhortations are in verse"
+      ],
+      [
+       "s1",
+       "the Lessons for the ecclesiastical services"
+      ]
+     ]
+    },
+    {
+     "t": "ئینسایکلۆپیدیای کاسۆلیکی بە پێشەنگی شیعری سریانیی دادەنێت.",
+     "e": [
+      [
+       "s1",
+       "In Syriac poetry St. Ephraem is a pioneer of genius"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "St. Ephraem — Catholic Encyclopedia, New Advent",
+    "url": "https://www.newadvent.org/cathen/05498a.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "CATHOLIC ENCYCLOPEDIA: St. Ephraem",
+     "url": "https://www.newadvent.org/cathen/05498a.htm"
+    },
+    "s2": {
+     "title": "Ephrem the Syrian - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ephrem_the_Syrian"
+    }
+   }
+  },
+  {
+   "id": "alexander-legend",
+   "names": {
+    "ku": "ئەفسانەی سریانیی ئەسکەندەر",
+    "orig": "ܢܨܚܢܐ ܕܐܠܟܣܢܕܪܘܣ",
+    "en": "Syriac Alexander Legend"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "لە سەدەی شەشەم یان حەوتەمی زایینیدا نووسراوە. ڕای کۆن دەیگەڕێنێتەوە بۆ نزیکەی ساڵانی ٦٢٩ بۆ ٦٣٠ی زایینی، بەڵام لێکۆڵەرانی نوێ بە مێژووەکەیدا دەچنەوە.",
+    "e": [
+     [
+      "s1",
+      "is a 6th or 7th century work of Christian Syriac literature"
+     ],
+     [
+      "s1",
+      "in north Mesopotamia in around 629–630 CE"
+     ],
+     [
+      "s1",
+      "In recent years, many historians have conducted a reappraisal of the date of the text"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە سریانی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "work of Christian Syriac literature concerning the legends of Alexander the Great"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "ئەسکەندەر لەو شوێنەی خۆر لێی ئاوا دەبێت بۆ ئەو شوێنەی لێی هەڵدێت دەچێت و لەنێوان دوو چیادا دیوارێکی ئاسن و بڕۆنز لە دژی گەلی یەئجووج و مەئجووج دروست دەکات.",
+     "e": [
+      [
+       "s1",
+       "from the place where the sun sets to where it rises"
+      ],
+      [
+       "s1",
+       "Gog and Magog are listed as two of the kings"
+      ],
+      [
+       "s1",
+       "to construct a wall between two mountains made of iron and bronze"
+      ]
+     ]
+    },
+    {
+     "t": "نۆلدەکە لە سەدەی نۆزدەیەمدا پێشنیاری کرد کە گێڕانەوەکانی ئەم ئەفسانەیە ڕۆڵیان لە چیرۆکی زولقەرنەیندا هەبووبێت. ئەمە ڕایەکە و مێژووی دەقەکە خۆی یەکلایی نەبووەتەوە.",
+     "e": [
+      [
+       "s1",
+       "In the late 19th century, Theodor Noldeke proposed that traditions of the Syriac Alexander Legend played a role"
+      ],
+      [
+       "s2",
+       "وَيَسْأَلُونَكَ عَنْ ذِي الْقَرْنَيْنِ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The History of Alexander the Great (tr. E. A. W. Budge, 1889) — Internet Archive",
+    "url": "https://archive.org/details/BudgeSyriacAlexander"
+   },
+   "sources": {
+    "s1": {
+     "title": "Syriac Alexander Legend - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syriac_Alexander_Legend"
+    },
+    "s2": {
+     "title": "Qur'an 18:83 — quran.com",
+     "url": "https://quran.com/18/83"
+    }
+   }
+  },
+  {
+   "id": "clementine-literature",
+   "names": {
+    "ku": "نووسراوەکانی کلێمێنت",
+    "orig": "Κλημέντια",
+    "en": "Pseudo-Clementine Homilies and Recognitions"
+   },
+   "faith": "christianity",
+   "date": {
+    "t": "بنەماکەی لەنێوان ساڵانی ٢٢٠ و ٢٦٠ی زایینیدا نووسراوە و دوو دەقەکەی ئەمڕۆ هی سەدەی چوارەمن.",
+    "e": [
+     [
+      "s1",
+      "emerged between 220 and 260 AD"
+     ],
+     [
+      "s1",
+      "appear in the first half of the fourth century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە یۆنانی نووسراون. وەرگێڕانی لاتینییان هەیە و وەرگێڕانە سریانییەکە پێش ساڵی ٤١١ی زایینی کراوە.",
+    "e": [
+     [
+      "s2",
+      "The Greek form is preserved only in two Manuscripts"
+     ],
+     [
+      "s2",
+      "The Syriac translation was made before 411"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی کلێمێنتی ڕۆماییە لەگەڵ پەترۆسدا و وتاری پەترۆسی تێدایە.",
+     "e": [
+      [
+       "s1",
+       "his subsequent life and travels with the apostle Peter"
+      ]
+     ]
+    },
+    {
+     "t": "دەڵێت جوولەکە دەبێت شەریعەتی مووسا بپارێزن و گەلانی تریش فێرکردنەکانی عیسا. هەمیشە بە عیسا دەڵێت «پێغەمبەری ڕاستەقینە».",
+     "e": [
+      [
+       "s1",
+       "Jews need to follow all of the Law of Moses"
+      ],
+      [
+       "s2",
+       "Christ is always spoken of as \"the true Prophet"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Clementine Homilies — New Advent",
+    "url": "https://www.newadvent.org/fathers/0808.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Clementine literature - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Clementine_literature"
+    },
+    "s2": {
+     "title": "CATHOLIC ENCYCLOPEDIA: Clementines",
+     "url": "https://www.newadvent.org/cathen/04039b.htm"
+    }
+   }
+  },
+  {
+   "id": "ginza-rabba",
+   "names": {
+    "ku": "گینزا ڕەبا (گەنجی گەورە)",
+    "orig": "ࡂࡉࡍࡆࡀ ࡓࡁࡀ",
+    "en": "Ginza Rabba"
+   },
+   "faith": "other",
+   "date": {
+    "t": "گینزا، کتێبی پیرۆزی مەندائییەکان، شێوەی ئێستای لە سەردەمی ئیسلامدا وەرگرتووە، چونکە باسی عەرەب و فتووحاتی ئیسلامی دەکات. لەبارەی کۆنیی کەرەستەکەیەوە ڕای جیاواز هەیە: هەندێک لێکۆڵەر بۆ سەدەی سێیەمی زایینی دەیگەڕێننەوە.",
+    "e": [
+     [
+      "s1",
+      "must come from Islamic times as it contains numerous references to the Arabs and the Islamic conquest"
+     ],
+     [
+      "s1",
+      "Macúch argued for a third-century date"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە مەندائی نووسراوە، کە زارێکی ئارامیی ڕۆژهەڵاتییە.",
+    "e": [
+     [
+      "s1",
+      "The language used is Classical Mandaic, a variant of Eastern Aramaic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گرنگترین کتێبی پیرۆزی مەندائییەکانە و دوو بەشی هەیە: ڕاست و چەپ.",
+     "e": [
+      [
+       "s1",
+       "the longest and the most important holy scripture of"
+      ],
+      [
+       "s1",
+       "is composed of two parts: the Right Ginza (GR) and the Left Ginza (GL"
+      ]
+     ]
+    },
+    {
+     "t": "بەشی چەپ باسی چارەنووسی ڕۆح دوای مردن دەکات.",
+     "e": [
+      [
+       "s1",
+       "their focus on the fate of the soul after death"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Ginza, der Schatz (M. Lidzbarski, 1925) — Internet Archive",
+    "url": "https://archive.org/download/ginza-der-schatz/Ginza%20der%20Schatz_djvu.txt"
+   },
+   "sources": {
+    "s1": {
+     "title": "Ginza Rabba - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ginza_Rabba"
+    }
+   }
+  },
+  {
+   "id": "avesta",
+   "names": {
+    "ku": "ئەڤێستا",
+    "orig": "𐬀𐬎𐬎𐬀𐬯𐬙𐬁",
+    "en": "Avesta"
+   },
+   "faith": "other",
+   "date": {
+    "t": "زۆر لێکۆڵەر بەشە کۆنەکانی، گاتاکان، بۆ نزیکەی ساڵی ١٠٠٠ی پێش زایین دەگەڕێننەوە. نووسینەوەی لە سەردەمی ساسانیدا (٢٢٤ ـ ٦٥١ی زایینی) دەستی پێ کردووە و کۆنترین دەستنووسی ماوەی هی ساڵی ١٣٢٣ی زایینییە.",
+    "e": [
+     [
+      "s1",
+      "with a date close to 1000 BCE being considered likely by many"
+     ],
+     [
+      "s1",
+      "Their written transmission began much later during the Sasanian era (224 to 651 CE"
+     ],
+     [
+      "s1",
+      "The oldest surviving manuscript witness dates to 1323 CE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە زمانی ئەڤێستایی نووسراوە، کە زمانێکی کۆنی ئێرانییە.",
+    "e": [
+     [
+      "s1",
+      "All its texts are composed in the Avestan language"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆی کتێبە پیرۆزەکانی زەردەشتییەکانە.",
+     "e": [
+      [
+       "s1",
+       "The Avesta is the corpus of sacred texts of Zoroastrianism"
+      ]
+     ]
+    },
+    {
+     "t": "بەشی یەکەمی یەسنایە. ڤەندیدادیش بەشێکیەتی و باسی پردی چینوات دەکات.",
+     "e": [
+      [
+       "s2",
+       "The first part of the Avesta is the Yasna"
+      ],
+      [
+       "s3",
+       "At the head of the Chinwad bridge"
+      ]
+     ]
+    },
+    {
+     "t": "قورئان لە ئایەتێکدا ناوی مەجووس، واتە زەردەشتییەکان، لەگەڵ ئایینەکانی تردا دەهێنێت.",
+     "e": [
+      [
+       "s4",
+       "وَالصَّابِئِينَ وَالنَّصَارَىٰ وَالْمَجُوسَ وَالَّذِينَ أَشْرَكُوا"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Avesta — avesta.org",
+    "url": "https://avesta.org/ka/gahs.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Avesta - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Avesta"
+    },
+    "s2": {
+     "title": "Avesta | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/avesta"
+    },
+    "s3": {
+     "title": "Vendidad, Fargard 19 (tr. J. Darmesteter) — avesta.org",
+     "url": "https://avesta.org/vendidad/vd19sbe.htm"
+    },
+    "s4": {
+     "title": "Qur'an 22:17 — quran.com",
+     "url": "https://quran.com/22/17"
+    }
+   }
+  },
+  {
+   "id": "bundahishn",
+   "names": {
+    "ku": "بوندەهیشن",
+    "orig": "بندهش",
+    "en": "Bundahishn"
+   },
+   "faith": "other",
+   "date": {
+    "t": "بوندەهیشن بە پەهلەوی نووسراوە و زۆربەی بەشەکانی هی سەدەی هەشتەم و نۆیەمی زایینین، واتە دوای ئیسلام. بەڵام باوەڕی زۆر کۆنتری زەردەشتیشی تێدا ماوەتەوە.",
+    "e": [
+     [
+      "s1",
+      "Most of the chapters of the compendium date to the 8th and 9th centuries CE"
+     ],
+     [
+      "s1",
+      "reflects both ancient Zoroastrian and pre-Zoroastrian beliefs"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە فارسیی ناوەڕاست (پەهلەوی) نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "written in the Book Pahlavi script"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆکراوەی باوەڕی زەردەشتییەکانە لەبارەی دروستبوونی گەردوونەوە.",
+     "e": [
+      [
+       "s1",
+       "is an encyclopedic collection of beliefs about Zoroastrian cosmology"
+      ]
+     ]
+    },
+    {
+     "t": "خۆی بە کتێبی پیرۆز دانانرێت، بەڵام پشت بە ئەڤێستا دەبەستێت.",
+     "e": [
+      [
+       "s1",
+       "Although the Bundahishn draws on the Avesta and develops ideas alluded to in those texts, it is not itself scripture"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Bundahishn (tr. E. W. West) — avesta.org",
+    "url": "https://avesta.org/mp/bundahis.html"
+   },
+   "sources": {
+    "s1": {
+     "title": "Bundahishn - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bundahishn"
+    }
+   }
+  },
+  {
+   "id": "arda-viraf",
+   "names": {
+    "ku": "ئەردا ڤیراف نامە",
+    "orig": "ارداویراف‌نامه",
+    "en": "Book of Arda Viraf"
+   },
+   "faith": "other",
+   "date": {
+    "t": "ئەردا ڤیراف شێوەی کۆتاییی لە سەدەی یازدەیەم و دوازدەیەمدا وەرگرتووە و چیرۆکەکە بە ئەگەری زۆر هی سەدەی نۆیەم یان دەیەمە، واتە دوای ئیسلام. بۆیە ئەم کتێبە بە تەنیا نابێتە بەڵگەی ئەوەی ئیسلام لێی وەرگرتبێت.",
+    "e": [
+     [
+      "s1",
+      "assumed its definitive form in the 11th–12th centuries after a series of redactions"
+     ],
+     [
+      "s1",
+      "the story was an original product of 9th–10th century Pars"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە فارسیی ناوەڕاست نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is a Zoroastrian text written in Middle Persian"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "گەشتی خەونی پیاوێکی زەردەشتیی دیندارە: لە بەهەشتدا ڕۆحی چاکەکاران دەبینێت، پاشان دەچێتە دۆزەخ و ئازاری خراپەکاران دەبینێت.",
+     "e": [
+      [
+       "s1",
+       "describes the dream-journey of a devout Zoroastrian"
+      ],
+      [
+       "s1",
+       "he then descends into hell to be shown the sufferings of the wicked"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Book of Arda Viraf — avesta.org",
+    "url": "https://avesta.org/mp/viraf.html"
+   },
+   "sources": {
+    "s1": {
+     "title": "Book of Arda Viraf - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Arda_Viraf"
+    }
+   }
+  },
+  {
+   "id": "menog-i-khrad",
+   "names": {
+    "ku": "مینۆگی خرەد",
+    "orig": "مینوی خرد",
+    "en": "Menog-i Khrad"
+   },
+   "faith": "other",
+   "date": {
+    "t": "مینۆگی خرەد نزیکەی سەدەی هەشتەمی زایینی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "Zoroastrian Middle Persian book circa 8th century"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە فارسیی ناوەڕاست نووسراوە و بە پازەندیش هەیە.",
+    "e": [
+     [
+      "s1",
+      "secondary texts in Zoroastrianism written in Middle Persian"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "پرسیار و وەڵامە لەنێوان دانایەک و ڕۆحی داناییدا: شەست و دوو پرسیار.",
+     "e": [
+      [
+       "s1",
+       "a preamble and sixty-two questions and answers"
+      ]
+     ]
+    },
+    {
+     "t": "باسی تەرازوو، پردی چینوات و کردەوەی چاک دەکات، کە وەک کچێکی جوان دێتە پێشوازیی مردوو.",
+     "e": [
+      [
+       "s2",
+       "lofty Chinwad bridge, to which every one, righteous and wicked, is coming"
+      ],
+      [
+       "s2",
+       "come to meet him in the form of a maiden"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "Menog-i Khrad (tr. E. W. West) — avesta.org",
+    "url": "https://avesta.org/mp/mx.html"
+   },
+   "sources": {
+    "s1": {
+     "title": "Menog-i Khrad - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Menog-i_Khrad"
+    },
+    "s2": {
+     "title": "Menog-i Khrad (tr. E. W. West) — avesta.org",
+     "url": "https://avesta.org/mp/mx.html"
+    }
+   }
+  },
+  {
+   "id": "gilgamesh",
+   "names": {
+    "ku": "داستانی گلگامێش",
+    "orig": "𒀭𒄑𒂆𒈦",
+    "en": "Epic of Gilgamesh"
+   },
+   "faith": "other",
+   "date": {
+    "t": "داستانی گلگامێش لەنێوان نزیکەی ساڵانی ٢١٠٠ و ١٢٠٠ی پێش زاییندا نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "c. 2100 – c. 1200 BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "سەرەتا بە سۆمەری و پاشان بە ئەکەدی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "begins with five Sumerian poems about Gilgamesh, king of Uruk"
+     ],
+     [
+      "s1",
+      "source material for a combined epic in Akkadian"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی گلگامێشی پاشای ئوروکە کە بەدوای نهێنیی ژیانی هەمیشەییدا دەگەڕێت. لەوحی یازدەیەم چیرۆکی لافاوەکەیە.",
+     "e": [
+      [
+       "s1",
+       "to undertake a long and perilous journey to discover the secret of eternal life"
+      ],
+      [
+       "s2",
+       "Flood myth in the Epic of Gilgamesh Gilgamesh tablet XI"
+      ]
+     ]
+    },
+    {
+     "t": "جۆرج سمیس لە ساڵی ١٨٧٢دا بۆ یەکەم جار لەوحی لافاوەکەی وەرگێڕا.",
+     "e": [
+      [
+       "s2",
+       "In 1872, George Smith, an assistant at the British Museum, translated the tablet"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Chaldean Account of the Deluge (G. Smith) — Wikisource",
+    "url": "https://en.wikisource.org/wiki/The_Chaldean_Account_of_the_Deluge"
+   },
+   "sources": {
+    "s1": {
+     "title": "Epic of Gilgamesh - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+    },
+    "s2": {
+     "title": "Gilgamesh flood myth - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gilgamesh_flood_myth"
+    }
+   }
+  },
+  {
+   "id": "enuma-elish",
+   "names": {
+    "ku": "ئینووما ئێلیش",
+    "orig": "𒂊𒉡𒈠𒂊𒇺",
+    "en": "Enuma Elish"
+   },
+   "faith": "other",
+   "date": {
+    "t": "لە کۆتاییی هەزارەی دووەمی پێش زاییندا دانراوە و کۆنترین لەوحی هی سەدەی نۆیەمی پێش زایینە.",
+    "e": [
+     [
+      "s1",
+      "is a Babylonian creation myth (named after its opening words) from the late 2nd millennium BCE"
+     ],
+     [
+      "s1",
+      "was excavated from Assur and dated to the 9th century BCE"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە ئەکەدی لەسەر حەوت لەوح نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is recorded in Akkadian on seven clay tablets"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "چیرۆکی بابلییە لەبارەی دروستکردنی جیهان و مرۆڤ و شەڕی نێوان خواوەندەکانەوە.",
+     "e": [
+      [
+       "s1",
+       "it describes the creation of the world, a battle between gods focused on the offering to Marduk, the creation of man"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Babylonian Legends of the Creation (Budge) — Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/9914/pg9914-images.html"
+   },
+   "sources": {
+    "s1": {
+     "title": "Enūma Eliš - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
+    }
+   }
+  },
+  {
+   "id": "code-of-hammurabi",
+   "names": {
+    "ku": "یاساکانی حەمووڕابی",
+    "orig": "𒄩𒄠𒈬𒊏𒁉",
+    "en": "Code of Hammurabi"
+   },
+   "faith": "other",
+   "date": {
+    "t": "نزیکەی ساڵی ١٧٥٣ی پێش زایین دانراوە.",
+    "e": [
+     [
+      "s1",
+      "is a Babylonian legal text composed c. 1753 BC"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە زاری بابلیی کۆنی ئەکەدی نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "written in the Old Babylonian dialect of Akkadian"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "یەکێکە لە ناودارترین یاسا کۆنەکان. لەسەر بەردێکی بازەڵت هەڵکۆڵراوە و ئێستا لە مۆزەخانەی لۆڤرە.",
+     "e": [
+      [
+       "s1",
+       "one of the most recognizable legal texts from the ancient Near East"
+      ],
+      [
+       "s1",
+       "The primary copy of the text is inscribed on a basalt stele"
+      ],
+      [
+       "s1",
+       "The stele now resides in the Louvre Museum"
+      ]
+     ]
+    },
+    {
+     "t": "چاو بە چاو و سوێندی ژنی تۆمەتبار لەو یاسایانەن کە لە قورئانیشدا هاوشێوەیان هەیە.",
+     "e": [
+      [
+       "s2",
+       "his eye shall be put out"
+      ],
+      [
+       "s2",
+       "she must take an oath and then may return to her house"
+      ],
+      [
+       "s3",
+       "أَنَّ النَّفْسَ بِالنَّفْسِ وَالْعَيْنَ بِالْعَيْنِ"
+      ],
+      [
+       "s4",
+       "وَيَدْرَأُ عَنْهَا الْعَذَابَ أَنْ تَشْهَدَ أَرْبَعَ شَهَادَاتٍ بِاللَّهِ"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Code of Hammurabi (tr. L. W. King) — Avalon Project, Yale",
+    "url": "https://avalon.law.yale.edu/ancient/hamcode.asp"
+   },
+   "sources": {
+    "s1": {
+     "title": "Code of Hammurabi - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+    },
+    "s2": {
+     "title": "The Code of Hammurabi (tr. L. W. King) — The Avalon Project, Yale",
+     "url": "https://avalon.law.yale.edu/ancient/hamcode.asp"
+    },
+    "s3": {
+     "title": "Qur'an 5:45 — quran.com",
+     "url": "https://quran.com/5/45"
+    },
+    "s4": {
+     "title": "Qur'an 24:8 — quran.com",
+     "url": "https://quran.com/24/8"
+    }
+   }
+  },
+  {
+   "id": "ahiqar",
+   "names": {
+    "ku": "چیرۆکی ئەحیقار",
+    "orig": "ܐܚܝܩܪ",
+    "en": "Story of Ahiqar"
+   },
+   "faith": "other",
+   "date": {
+    "t": "یەکەم جار لە پاپیرۆسەکانی ئێلێفانتینی میسردا، لە سەدەی پێنجەمی پێش زاییندا، دەردەکەوێت.",
+    "e": [
+     [
+      "s1",
+      "first attested to in Imperial Aramaic from the fifth century BCE on papyri from Elephantine"
+     ]
+    ]
+   },
+   "language": {
+    "t": "کۆنترین دەقی بە ئارامییە. دواتر کراوەتە ئەرمەنی و عەرەبی.",
+    "e": [
+     [
+      "s1",
+      "first attested to in Imperial Aramaic from the fifth century BCE"
+     ],
+     [
+      "s1",
+      "The latter was translated into Armenian and Arabic"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "وەزیرێکی پاشاکانی ئاشوور خوشکەزاکەی وەک کوڕی خۆی گەورە دەکات و ئامۆژگاریی دەکات، بەڵام خوشکەزاکەی لای پاشا بوختانی بۆ دەکات.",
+     "e": [
+      [
+       "s1",
+       "Ahikar is chancellor to the Assyrian kings Sennacherib and Esarhaddon"
+      ],
+      [
+       "s2",
+       "son Nadan and groomed him for a high office at court"
+      ],
+      [
+       "s2",
+       "Nadan thereupon slandered Ahikar before the king"
+      ]
+     ]
+    },
+    {
+     "t": "لە دەقە عەرەبییەکاندا هەندێک لە وتەکانی دراونەتە پاڵ لوقمان.",
+     "e": [
+      [
+       "s1",
+       "Some Ahiqar elements were transferred to Luqman"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Story of Ahikar — pseudepigrapha.com",
+    "url": "https://www.pseudepigrapha.com/pseudepigrapha/ahikar.htm"
+   },
+   "sources": {
+    "s1": {
+     "title": "Story of Ahikar - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Story_of_Ahikar"
+    },
+    "s2": {
+     "title": "Ahikar, Book of | Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ahikar-book"
+    }
+   }
+  },
+  {
+   "id": "book-of-the-dead",
+   "names": {
+    "ku": "کتێبی مردووان (میسری کۆن)",
+    "orig": "rw nw prt m hrw",
+    "en": "Book of the Dead"
+   },
+   "faith": "other",
+   "date": {
+    "t": "لە نزیکەی ساڵی ١٥٥٠ی پێش زایینەوە تا نزیکەی ساڵی ٥٠ی پێش زایین بەکار هاتووە.",
+    "e": [
+     [
+      "s1",
+      "from the beginning of the New Kingdom (around 1550 BC) to around 50 BC"
+     ]
+    ]
+   },
+   "language": {
+    "t": "بە میسریی کۆن، زۆر جار لەسەر پاپیرۆس نووسراوە.",
+    "e": [
+     [
+      "s1",
+      "is the name given to an ancient Egyptian funerary text generally written on papyrus"
+     ]
+    ]
+   },
+   "about": [
+    {
+     "t": "کۆمەڵێک نووشتەیە بۆ یارمەتیدانی مردوو لە گەشتەکەیدا بۆ دواڕۆژ. وێنەی کێشانی دڵ لەگەڵ پەڕێکدا لێرەدایە.",
+     "e": [
+      [
+       "s1",
+       "consisting of a number of magic spells intended to assist a dead person"
+      ],
+      [
+       "s1",
+       "heart being weighed on the scale of Maat against the feather of truth"
+      ]
+     ]
+    }
+   ],
+   "read": {
+    "title": "The Book of the Dead (E. A. W. Budge) — Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/7145"
+   },
+   "sources": {
+    "s1": {
+     "title": "Book of the Dead - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Book_of_the_Dead"
+    }
+   }
+  }
+ ]
+}

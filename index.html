@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261227b"></script>
+    <script src="/i18n.js?v=20261228a"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -210,11 +210,15 @@
         line-height: 1.4;
       }
 
+      /* Ten buttons: four to a row on phones, the last two in the middle of their row, and two rows of
+         five from 720px up. The eight thin columns are what lets the last two stand in the middle. */
       .site-parts__grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px 4px;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 14px 2px;
       }
+      .site-tile { grid-column: span 2; }
+      .site-tile:nth-child(9) { grid-column: 3 / span 2; }
 
       .site-tile {
         position: relative;
@@ -259,9 +263,9 @@
 
       .site-tile__tip { display: none; }
 
-      /* The tooltip opens away from the other buttons: over the first row, under the second (and
-         under the only row, on wide pages). At the ends of a row it lines up with its button
-         rather than standing over its middle, so that it stays within the panel. */
+      /* The tooltip opens away from the other buttons: over the first row, under the others. At the ends of
+         a row it lines up with its button rather than standing over its middle, so that it stays within
+         the panel. */
       @media (hover: hover) and (pointer: fine) {
         .site-tile {
           --away: 6px;
@@ -310,15 +314,6 @@
         .site-tile__tip { transform: translate(var(--middle), var(--away)); }
         .site-tile::after { transform: translateY(var(--away)) rotate(var(--turn, 45deg)); }
 
-        .site-tile:nth-child(n + 5) { --away: -6px; --turn: 225deg; }
-        .site-tile:nth-child(n + 5) .site-tile__tip { top: calc(100% + 12px); bottom: auto; }
-        .site-tile:nth-child(n + 5)::after { top: calc(100% + 7px); bottom: auto; }
-
-        .site-tile:nth-child(4n + 1),
-        .site-tile:nth-child(4n) { --middle: 0; }
-        .site-tile:nth-child(4n + 1) .site-tile__tip { left: auto; inset-inline-start: -4px; }
-        .site-tile:nth-child(4n) .site-tile__tip { left: auto; inset-inline-end: -4px; }
-
         .site-tile__title { font-size: 15px; font-weight: 700; line-height: 1.5; }
         .site-tile__note { color: var(--muted); font-size: 13px; line-height: 1.6; }
 
@@ -343,12 +338,22 @@
         }
       }
 
-      @media (hover: hover) and (pointer: fine) and (min-width: 720px) and (max-width: 1079px) {
-        .site-tile { --away: -6px; --turn: 225deg; }
-        .site-tile .site-tile__tip { top: calc(100% + 12px); bottom: auto; }
-        .site-tile::after { top: calc(100% + 7px); bottom: auto; }
-        .site-tile:is(:nth-child(4), :nth-child(5)) { --middle: -50%; }
-        .site-tile:is(:nth-child(4), :nth-child(5)) .site-tile__tip { left: 50%; right: auto; }
+      /* Which rows and ends those are: four buttons to a row, or five. */
+      @media (hover: hover) and (pointer: fine) and (max-width: 719.98px) {
+        .site-tile:nth-child(n + 5) { --away: -6px; --turn: 225deg; }
+        .site-tile:nth-child(n + 5) .site-tile__tip { top: calc(100% + 12px); bottom: auto; }
+        .site-tile:nth-child(n + 5)::after { top: calc(100% + 7px); bottom: auto; }
+        .site-tile:is(:nth-child(4n + 1), :nth-child(4n)):nth-child(-n + 8) { --middle: 0; }
+        .site-tile:nth-child(4n + 1):nth-child(-n + 8) .site-tile__tip { left: auto; inset-inline-start: -4px; }
+        .site-tile:nth-child(4n):nth-child(-n + 8) .site-tile__tip { left: auto; inset-inline-end: -4px; }
+      }
+      @media (hover: hover) and (pointer: fine) and (min-width: 720px) {
+        .site-tile:nth-child(n + 6) { --away: -6px; --turn: 225deg; }
+        .site-tile:nth-child(n + 6) .site-tile__tip { top: calc(100% + 12px); bottom: auto; }
+        .site-tile:nth-child(n + 6)::after { top: calc(100% + 7px); bottom: auto; }
+        .site-tile:is(:nth-child(5n + 1), :nth-child(5n)) { --middle: 0; }
+        .site-tile:nth-child(5n + 1) .site-tile__tip { left: auto; inset-inline-start: -4px; }
+        .site-tile:nth-child(5n) .site-tile__tip { left: auto; inset-inline-end: -4px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -713,7 +718,8 @@
           border-radius: 26px;
         }
         .site-parts__title { font-size: 18px; margin-bottom: 18px; }
-        .site-parts__grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px 4px; }
+        .site-parts__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 4px; }
+        .site-tile, .site-tile:nth-child(9) { grid-column: auto; }
         .site-tile__icon { width: 64px; height: 64px; border-radius: 17px; }
         .site-tile__label { font-size: 13px; }
         .donations-link { align-self: center; margin-top: 18px; }
@@ -757,7 +763,8 @@
         .note { max-width: 520px; margin-inline: 0; }
 
         .explore { gap: 16px; margin-top: 0; }
-        .site-parts__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .site-parts { padding-inline: 16px; }
+        .site-parts__title { margin-inline: 8px; }
         .donations-link { align-self: center; margin-top: 8px; }
       }
     </style>
@@ -857,6 +864,61 @@
               <span class="site-tile__tip" role="tooltip">
                 <span class="site-tile__title" id="disputes-name" data-i18n="index.disputes">پرسیارە باوەکان لەبارەی ئایەتەکانەوە</span>
                 <span class="site-tile__note" id="disputes-note" data-i18n="index.disputesNote">پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک</span>
+              </span>
+            </a>
+
+            <!-- «مەزهەب و فیرقەکان» (/sects/, see FAITHS.md): the schools, sects and churches of Islam, Judaism
+                 and Christianity, with the source of every sentence. In Central Kurdish only. -->
+            <a class="site-tile" id="sects-link" href="/sects/" aria-labelledby="sects-name" aria-describedby="sects-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sects-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#sects-tile)"/>
+                <!-- One root that parts into three trees of branches: a crescent, a star of six and a cross over them. -->
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 37v-6.5M22 30.5c0-4-12-2.5-12-8.5M22 30.5c0-4 12-2.5 12-8.5M22 30.5V22" stroke="#14161E" stroke-width="2.4"/>
+                </g>
+                <circle cx="22" cy="36.4" r="2.6" fill="#232838"/>
+                <circle cx="10" cy="15.5" r="6" fill="#14161E"/>
+                <circle cx="22" cy="15.5" r="6" fill="#232838"/>
+                <circle cx="34" cy="15.5" r="6" fill="#14161E"/>
+                <path d="M11.8 12.3a3.8 3.8 0 1 0 0 6.4 3.2 3.2 0 1 1 0-6.4z" fill="#F6E7A8"/>
+                <path d="M22 11.7l3.3 5.7h-6.6zM22 19.3l-3.3-5.7h6.6z" fill="none" stroke="#F6E7A8" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M34 11.6v7.8M31.6 14.2h4.8" stroke="#F6E7A8" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="site-tile__label" data-i18n="index.sectsShort">مەزهەبەکان</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="sects-name" data-i18n="index.sects">مەزهەب و فیرقەکان</span>
+                <span class="site-tile__note" id="sects-note" data-i18n="index.sectsNote">مەزهەب و فیرقە و کڵێساکانی ئیسلام، یەهوودییەت و مەسیحییەت: مێژوو و باوەڕیان، لەگەڵ سەرچاوەی هەر ڕستەیەک</span>
+              </span>
+            </a>
+
+            <!-- «خاڵە هاوبەشەکانی کتێبەکان» (/common/, see FAITHS.md): the Qur'an beside the Torah, all the
+                 gospels, the Mishnah, the Talmud and other old books. In Central Kurdish only. -->
+            <a class="site-tile" id="common-link" href="/common/" aria-labelledby="common-name" aria-describedby="common-note">
+              <svg class="site-tile__icon" viewBox="0 0 44 44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="common-tile" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E9C95A"/>
+                    <stop offset="1" stop-color="#B8891F"/>
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="12" fill="url(#common-tile)"/>
+                <!-- Two open books that share one bright field. -->
+                <circle cx="16.5" cy="22" r="10.5" fill="#14161E"/>
+                <circle cx="27.5" cy="22" r="10.5" fill="#3A4052"/>
+                <path d="M22 13.05a10.5 10.5 0 0 1 0 17.9 10.5 10.5 0 0 1 0-17.9z" fill="#F6E7A8"/>
+                <path d="M9.5 18.5h5M9.5 22h4.2M9.5 25.5h5M29.5 18.5h5M30.3 22h4.2M29.5 25.5h5" stroke="#E9CF6E" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M22 18.2v7.6" stroke="#B8891F" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span class="site-tile__label" data-i18n="index.commonShort">هاوبەشەکان</span>
+              <span class="site-tile__tip" role="tooltip">
+                <span class="site-tile__title" id="common-name" data-i18n="index.common">خاڵە هاوبەشەکانی کتێبەکان</span>
+                <span class="site-tile__note" id="common-note" data-i18n="index.commonNote">قورئان و فەرموودە لە تەنیشت تەورات، هەموو ئینجیلەکان، میشنا، تەلموود و کتێبە کۆنەکانی تر، لەگەڵ دەق و سەرچاوەی هەر خاڵێک</span>
               </span>
             </a>
 
