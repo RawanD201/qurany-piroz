@@ -19,8 +19,18 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   );
 
+  // A car's own screen is an Android tablet to a browser: a BYD's says «Android 10» and nothing of
+  // the car, so this is as near as a page can come to «opened in a car». Android browsers write
+  // "Mobile" on a phone and leave it out on a tablet; one that writes it everywhere is caught by
+  // the size at which Android itself starts to call a screen a tablet's.
+  var isAndroidTablet = isAndroid && (
+    !/mobile/i.test(navigator.userAgent) ||
+    Math.min(screen.width, screen.height) >= 600
+  );
+
   window.QPPlatform = {
     isAndroid: isAndroid,
+    isAndroidTablet: isAndroidTablet,
     isIOS: isIOS,
 
     /// True on the two platforms the app actually ships for. Anything else — a desktop, a
@@ -41,6 +51,7 @@
 
       show(ids.iosButtonId, isIOS);
       show(ids.androidButtonId, isAndroid);
+      show(ids.carButtonId, isAndroidTablet);
       show(ids.unsupportedNoteId, !isAndroid && !isIOS);
     }
   };

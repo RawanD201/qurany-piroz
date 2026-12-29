@@ -14,6 +14,8 @@ QPI18n.register('ms', {
   "index.ogDescription": "Aplikasi mudah alih untuk satu perjalanan memahami ayat-ayat al-Quran dalam bahasa Kurdi",
   "index.description": "Aplikasi mudah alih “Qurany Piroz — Kitab Allah” ialah aplikasi Kurdi dalam enam belas bahasa dunia, dengan 47 tafsir dari seluruh dunia, untuk satu perjalanan yang penuh kefahaman menelusuri ayat-ayat al-Quran — dengan berpuluh-puluh ciri penting dan unik.",
   "index.donations": "🤍 Beri sumbangan",
+  "index.dengejin": "Dengejin",
+  "index.dengejinNote": "Bacaan al-Quran untuk skrin kereta",
   "index.haram": "Terokai Haram",
   "index.haramNote": "Masjidil Haram dalam 3D, terus dalam pelayar web anda",
   "index.makkah": "Makkah (abad ke-6)",

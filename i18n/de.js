@@ -14,6 +14,8 @@ QPI18n.register('de', {
   "index.ogDescription": "Eine mobile App für eine Reise des Verstehens durch die Verse des Korans auf Kurdisch",
   "index.description": "Die mobile App „Qurany Piroz — Das Buch Gottes“ ist eine kurdische App in sechzehn Sprachen der Welt, mit 47 Tafsiren aus aller Welt – für eine Reise voller Verständnis durch die Verse des Korans, mit Dutzenden notwendiger und einzigartiger Funktionen.",
   "index.donations": "🤍 Spenden",
+  "index.dengejin": "Dengejin",
+  "index.dengejinNote": "Koranrezitation für den Bildschirm im Auto",
   "index.haram": "Den Haram erkunden",
   "index.haramNote": "Masdschid al-Haram in 3D, direkt im Webbrowser",
   "index.makkah": "Mekka (6. Jahrhundert)",

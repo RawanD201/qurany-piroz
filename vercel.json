@@ -2,6 +2,11 @@
   "framework": null,
   "cleanUrls": true,
   "redirects": [
+    {
+      "source": "/dengejin.apk",
+      "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-v1.0.1/dengejin.apk",
+      "permanent": false
+    },
     { "source": "/haram-src", "destination": "/haram", "permanent": false },
     { "source": "/haram-src/:path*", "destination": "/haram", "permanent": false },
     { "source": "/3d-src", "destination": "/", "permanent": false },

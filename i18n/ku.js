@@ -14,6 +14,8 @@ QPI18n.register('ku', {
   "index.ogDescription": "Sepaneke mobîl ji bo rêwîtiyeke têgihiştinê di nav ayetên Quranê de bi kurdî",
   "index.description": "Sepana mobîl a «Quranê Pîroz — Pirtûka Xwedê» sepaneke kurdî ye bi şazdeh zimanên cîhanê û bi 47 tefsîrên cîhanî, ji bo rêwîtiyeke tijî têgihiştin di nav ayetên Quranê de, bi dehan taybetmendiyên pêwîst û bêhempa.",
   "index.donations": "🤍 Bexşîn",
+  "index.dengejin": "Dengejîn",
+  "index.dengejinNote": "Xwendina Quranê ji bo ekrana erebeyê",
   "index.haram": "Li Heremê bigere",
   "index.haramNote": "Mizgefta Heram bi 3D, di geroka xwe ya webê de",
   "index.makkah": "Mekke (sedsala 6an)",

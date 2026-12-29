@@ -14,6 +14,8 @@ QPI18n.register('ja', {
   "index.ogDescription": "クルド語でクルアーンの節を理解する旅のためのモバイルアプリ",
   "index.description": "モバイルアプリ「Qurany Piroz — アッラーの書」は、世界16言語に対応し、世界各地の47のタフスィールを収録したクルドのアプリです。数十もの必要かつ唯一無二の機能とともに、クルアーンの節を深く理解する旅へとあなたを導きます。",
   "index.donations": "🤍 寄付する",
+  "index.dengejin": "Dengejin",
+  "index.dengejinNote": "車の画面で聴くクルアーンの朗誦",
   "index.haram": "ハラームを探索",
   "index.haramNote": "マスジド・ハラームを3Dで、Webブラウザから",
   "index.makkah": "マッカ（6世紀）",

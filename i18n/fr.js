@@ -14,6 +14,8 @@ QPI18n.register('fr', {
   "index.ogDescription": "Une application mobile pour un voyage de compréhension à travers les versets du Coran en kurde",
   "index.description": "L'application mobile « Qurany Piroz — Le Livre de Dieu » est une application kurde en seize langues du monde, avec 47 tafsirs du monde entier, pour un voyage riche en compréhension à travers les versets du Coran — avec des dizaines de fonctionnalités essentielles et uniques.",
   "index.donations": "🤍 Faire un don",
+  "index.dengejin": "Dengejin",
+  "index.dengejinNote": "La récitation du Coran sur l’écran de la voiture",
   "index.haram": "Explorer le Haram",
   "index.haramNote": "Masjid al-Haram en 3D, dans votre navigateur",
   "index.makkah": "La Mecque (VIe siècle)",

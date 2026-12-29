@@ -14,6 +14,8 @@ QPI18n.register('sv', {
   "index.ogDescription": "En mobilapp för en resa mot förståelse genom Koranens verser på kurdiska",
   "index.description": "Mobilappen ”Qurany Piroz — Guds bok” är en kurdisk app på sexton av världens språk, med 47 tafsirer från hela världen, för en resa full av förståelse genom Koranens verser — med dussintals nödvändiga och unika funktioner.",
   "index.donations": "🤍 Donera",
+  "index.dengejin": "Dengejin",
+  "index.dengejinNote": "Koranrecitation för skärmen i bilen",
   "index.haram": "Utforska Haram",
   "index.haramNote": "Masjid al-Haram i 3D, i din webbläsare",
   "index.makkah": "Mecka (500-talet)",

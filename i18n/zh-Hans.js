@@ -14,6 +14,8 @@ QPI18n.register('zh-Hans', {
   "index.ogDescription": "一款以库尔德语理解古兰经经文的手机应用",
   "index.description": "“Qurany Piroz — 真主的经典”手机应用是一款库尔德应用，支持全球十六种语言，收录来自世界各地的47部经注，带您踏上充满领悟的古兰经经文之旅，并具备数十项必要而独特的功能。",
   "index.donations": "🤍 捐助",
+  "index.dengejin": "Dengejin",
+  "index.dengejinNote": "适用于车载屏幕的《古兰经》诵读",
   "index.haram": "探索禁寺",
   "index.haramNote": "在网页浏览器中以 3D 游览禁寺",
   "index.makkah": "麦加（6世纪）",

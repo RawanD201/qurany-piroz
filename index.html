@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261228a"></script>
+    <script src="/i18n.js?v=20261229a"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -170,6 +170,38 @@
       .play-badge-link:hover { transform: translateY(-2px); }
 
       .play-badge { height: 72px; width: auto; margin: -11px; }
+
+      /* «دەنگەژین», under the Play badge. Everything in it is large: it is read, and touched, from
+         a car's seat. */
+      .car-app {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 480px;
+        margin: 22px auto 0;
+        padding: 14px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-align: start;
+        text-decoration: none;
+      }
+
+      .car-app__icon { width: 64px; height: 64px; flex: none; border-radius: 15px; }
+      .car-app__text { flex: 1; min-width: 0; line-height: 1.5; }
+      .car-app__name { display: block; font-size: 19px; }
+      .car-app__note { color: var(--muted); font-size: 14px; }
+
+      .car-app__get {
+        flex: none;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-size: 14px;
+        font-weight: 600;
+      }
 
       .btn:hover { transform: translateY(-2px); }
       .btn:active { transform: translateY(0); }
@@ -760,6 +792,7 @@
         .description { max-width: 620px; font-size: 18px; margin-inline: 0; }
         .downloads { max-width: 320px; margin: 0; }
         .play-badge-link { margin-inline: 0; }
+        .car-app { margin-inline: 0; }
         .note { max-width: 520px; margin-inline: 0; }
 
         .explore { gap: 16px; margin-top: 0; }
@@ -796,6 +829,18 @@
             <img class="play-badge" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
           </a>
         </div>
+
+        <!-- «دەنگەژین», the recitation app for a car's screen: only on an Android tablet, which is
+             what a car's screen is to a browser (see platform.js). /dengejin.apk is sent on to the
+             file itself by vercel.json. -->
+        <a id="dengejin-btn" class="car-app" hidden href="/dengejin.apk">
+          <img class="car-app__icon" src="/dengejin-icon.png" alt="" width="64" height="64">
+          <span class="car-app__text">
+            <strong class="car-app__name" data-i18n="index.dengejin">دەنگەژین</strong>
+            <span class="car-app__note" data-i18n="index.dengejinNote">خوێندنەوەی قورئان بۆ شاشەی ناو سەیارە</span>
+          </span>
+          <span class="car-app__get" data-i18n="common.download">دابارکردن (Download)</span>
+        </a>
 
         <p class="note" id="unsupported-note" data-i18n="common.unsupported" hidden>
           ئەم بەرنامەیە تەنیا بۆ ئەندرۆید و ئایئۆئێس بەردەستە.
@@ -1144,7 +1189,8 @@
     <script src="/surats.js"></script>
     <!-- ?v= is bumped whenever simulations.js changes, as for i18n.js. -->
     <script src="/simulations.js?v=20261227e"></script>
-    <script src="/platform.js"></script>
+    <!-- ?v= is bumped whenever platform.js changes, as for i18n.js. -->
+    <script src="/platform.js?v=20261229"></script>
     <script src="/play-badge.js"></script>
     <script>
       // Only the store this reader can actually install from — a Play Store link on an iPhone
@@ -1152,6 +1198,7 @@
       QPPlatform.applyDownloadVisibility({
         iosButtonId: 'ios-btn',
         androidButtonId: 'android-btn',
+        carButtonId: 'dengejin-btn',
         unsupportedNoteId: 'unsupported-note'
       });
 
