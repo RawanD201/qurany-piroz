@@ -1,5 +1,5 @@
 /* The behaviour of «مەزهەب و فیرقەکان» (/sects/) and «خاڵە هاوبەشەکان» (/common/); see FAITHS.md.
-   - the tabs of the three religions, the search field, the living/extinct filter and the filter by book;
+   - the tabs of the three religions, the search field, the filter by what still exists and the filter by book;
    - a click on a name opens its card over the list. The card is not in the list's page: it is read from the
      static page the link points at, so without JavaScript the same link simply opens that page.
    - a click on a dotted word opens a small window beside it, read from /sects/words/ or, for the name of
@@ -41,7 +41,7 @@
     root.classList.toggle('finding', !!q);
     rows.forEach(function (li) {
       var ok = !q || li._t.indexOf(q) >= 0;
-      if (ok && status !== 'all') ok = (li.getAttribute('data-st') === 'living') === (status === 'living');
+      if (ok && status !== 'all') ok = li.getAttribute('data-st') === status;
       if (ok && books.length) {
         var has = ' ' + li.getAttribute('data-bk') + ' ';
         ok = books.every(function (b) { return has.indexOf(' ' + b + ' ') >= 0; });
@@ -235,6 +235,8 @@
   function open() {
     var id = decodeURIComponent(location.hash.slice(1));
     if (!id) return false;
+    // «#judaism» and «#christianity» name a tab as well as a card: from a link they mean the tab.
+    if (panes.some(function (p) { return p.id === id; }) && !(history.state && history.state.card)) { pick(id); return false; }
     var link = $('a[data-e]').filter(function (a) { return new URL(a.href).hash === '#' + id; })[0];
     if (!link || !sheet || !sheet.showModal) return false;
     var pane = link.closest('.pane');

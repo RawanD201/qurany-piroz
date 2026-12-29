@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'scripts', 'faiths', 'data')
 if '--data' in sys.argv:
     DATA = sys.argv[sys.argv.index('--data') + 1]
-V = '20261228d'                       # bump when faiths.css or faiths.js changes
+V = '20261229a'                       # bump when faiths.css or faiths.js changes
 MARK = 'scripts/build-faiths.py'
 SITE = 'https://qurany-piroz.com'
 E = lambda s: html.escape(s or '', quote=True)
@@ -266,9 +266,10 @@ def sects(entries):
                 f'<li class="d{min(d, 3)}" data-st="{e["status"]}" data-s="{key_text(e["names"]["ku"], e["names"].get("orig"), e["names"]["en"], " ".join(e["names"].get("aka") or []))}">'
                 f'<a href="{link(e["id"])}" data-e><i class="dot {e["status"]}"></i>{E(e["names"]["ku"])}</a></li>' for e, d in tree)
             blocks.append(f'<section class="grp"><h3><a href="/sects/{g}/">{E(title)}</a><span class="cnt">{num(len(tree))}</span></h3><p>{E(intro)}</p><ul class="names">{lis}</ul></section>')
-        alive = sum(e['status'] == 'living' for e in es)
-        tabs.append(f'<a class="tab {r["id"]}" href="#{r["id"]}" data-tab="{r["id"]}"><b>{r["name"]}</b><span>{ENTRIES(len(es))}</span></a>')
-        panes.append(f'<section class="pane {r["id"]}" id="{r["id"]}"><h2>{r["name"]}</h2><p class="pane__n">{ALIVE(alive, len(es) - alive)}</p><div class="grps">{"".join(blocks)}</div></section>')
+        fate = Counter(e['status'] for e in es)
+        tally = ''.join(f'<span class="tab__st"><i class="dot {k}"></i>{t(fate[k])}</span>' for k, t in TALLY if fate[k])
+        tabs.append(f'<a class="tab {r["id"]}" href="#{r["id"]}" data-tab="{r["id"]}"><b>{r["name"]}</b><span>{ENTRIES(len(es))}</span>{tally}</a>')
+        panes.append(f'<section class="pane {r["id"]}" id="{r["id"]}"><h2>{r["name"]}</h2><p class="pane__n">{ALIVE(*(fate[k] for k, _ in TALLY))}</p><div class="grps">{"".join(blocks)}</div></section>')
     legend = ''.join(f'<button type="button" class="chip" data-st="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in FILTERS)
     body = f'''      <nav class="tabs" aria-label="{E(RELS)}">{"".join(tabs)}</nav>
       <div class="tools">{search(FIND_SECT)}<div class="chips" role="group" aria-label="{E(SHOW)}">{legend}</div></div>

@@ -127,6 +127,9 @@
 }
 .tab b { font-size: calc(17px * var(--fs)); line-height: 1.7; }
 .tab span { font-size: calc(13px * var(--fs)); line-height: 1.6; color: var(--muted); }
+/* how many of its groups still exist, how many do not, and how many nobody can tell */
+.tab .tab__st { display: flex; align-items: center; gap: 6px; color: var(--text); }
+.tab > span:not(.tab__st) { margin-bottom: 4px; }
 .tab:hover { border-color: var(--r); }
 .tab:focus-visible { outline: 2px solid var(--r); outline-offset: 2px; }
 .tab[aria-selected="true"] { background: color-mix(in srgb, var(--r) 14%, var(--surface)); border-color: var(--r); }
@@ -177,6 +180,7 @@
 .names .d2 a::before, .names .d3 a::before { content: "↳↳"; margin-inline-end: -3px; color: var(--muted); letter-spacing: -3px; transform: scaleX(-1); }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--r); }
 .dot.extinct, .dot.unknown { background: none; border: 1.5px solid var(--muted); }
+.dot.unknown { border-color: var(--maybe); }
 
 /* the shared points, as rows with the books they are in */
 .pts { margin: 0; padding: 0; list-style: none; }
