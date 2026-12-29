@@ -11,7 +11,8 @@ day and by night. Built with Three.js; runs in any browser with WebGL 2.
 - **The land around it** has its real heights (SRTM, NASA, through opentopodata.org), with
   Jabal al-Nur (Hira) and Jabal Thawr in their true directions.
 - **The sky is the real one.** Sun, moon (with its phase) and stars are computed for the
-  Kaaba's position and Makkah's time. "Now" follows the present moment; "Day" and "Night"
+  Kaaba's position and Makkah's time. The stars are a catalogue's, down to those the eye can
+  just see, and the Milky Way is its light as Gaia measured it (`scripts/stars/`). "Now" follows the present moment; "Day" and "Night"
   set an hour of the same date; the slider goes through the 24 hours and the play button
   lets the day pass.
 - **What it is not:** nobody knows exactly what the houses looked like. Their shapes are an

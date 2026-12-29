@@ -187,7 +187,7 @@ export const ui = {
     landTitle: 'Land',
     land: 'The mountains around the map follow real heights (SRTM, NASA, read through opentopodata.org). Jabal al-Nur with the cave of Hira and Jabal Thawr stand in their true directions.',
     skyTitle: 'Sky',
-    sky: 'Sun, moon and stars are calculated for Makkah from the present time, with the formulas in “Astronomical Algorithms” by Jean Meeus. The light, the shadows and the colours of the sky follow from where the sun and the moon stand.',
+    sky: 'Sun, moon and stars are calculated for Makkah from the present time, with the formulas in “Astronomical Algorithms” by Jean Meeus. Every star the eye can see is there, in its true place and as bright beside the others as it really is (Yale Bright Star Catalogue). The colours of the brighter ones come from SIMBAD (CDS, Strasbourg), and the faintest stars from Gaia DR3. The Milky Way is drawn from its light as the Gaia space telescope measured it (ESA/Gaia/DPAC; maps by CDS, ODbL). The light, the shadows and the colours of the sky follow from where the sun and the moon stand.',
     kaabaTitle: 'The Kaaba',
     kaaba: 'The door above the ground, al-Hijr and the well of Zamzam follow the early histories of Makkah, as they were after Quraysh rebuilt the Kaaba about 605 CE. The covering was of undyed cloth. The inside follows al-Azraqi (Akhbar Makkah): eighteen cubits high, walls of stone and wood by turns, six pillars in two rows, wooden stairs to the roof, a pit for the gifts, and painted walls, ceiling and pillars. How the paintings, lamps and hanging gifts looked is a guess. The pictures of prophets and angels that he mentions, and every idol inside and around the Kaaba, are deliberately left out. The mosque of today did not exist.',
     peopleTitle: 'People',
@@ -195,7 +195,7 @@ export const ui = {
     textsTitle: 'Notes on the places',
     texts: 'The short notes come from the early biographies and histories. Quran verses and hadiths are named with their numbers and told by their meaning.',
     assetsTitle: 'Made with',
-    assets: 'Every mountain, house, person, animal and sound is made by code. No outside models, pictures or recordings are used. The typeface is Vazirmatn (SIL Open Font License 1.1). No data is collected, and your settings stay in this browser.',
+    assets: 'Every mountain, house, person, animal and sound is made by code. No outside models or recordings are used, and the only outside picture is the light of the Milky Way. The typeface is Vazirmatn (SIL Open Font License 1.1). No data is collected, and your settings stay in this browser.',
   },
 
   places: {

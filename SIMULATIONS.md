@@ -69,6 +69,13 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   outline runs from the outer foot, over the rim and down inside. The other way round, the near wall is
   invisible and the far one shows through, which is how the well of Zamzam once looked broken. The ground
   is kept out of the shaft by a lid that is only seen by the depth buffer.
+- **Makkah's stars are real:** 22,104 catalogue stars drawn as points, with the Milky Way from Gaia's
+  measurements. `scripts/stars/build.mjs` in the project packs both from the data of the author's star app
+  (zriwe). Brightness follows the magnitudes, so do not make faint stars larger: a sky of dots of one size
+  is what looked false before. Moses, Lot, the crossing, Abraham and the night journey still use the older
+  random pattern (in their `src/gfx/glsl.ts`).
+- **`fwidth` before any early `return`:** in `moonDisc` it stood after one, and a ring of white pixels
+  appeared around the moon. Fixed in Makkah; the five projects just named have the same code.
 - **The iPhone simulator is darker than an iPhone:** its graphics layer does not compare shadow depths, so
   everything in reach of the shadow map looks shaded. Judge shadows in a desktop browser or on a real phone.
 - **Headers:** `vercel.json` gives `/3d/` the same security headers as the rest of the site, and

@@ -13,14 +13,17 @@ import {
   FogExp2,
   Group,
   HemisphereLight,
+  LinearFilter,
   Matrix3,
   Matrix4,
   Mesh,
   Object3D,
   Points,
+  RepeatWrapping,
   type Scene,
   ShaderMaterial,
   SphereGeometry,
+  TextureLoader,
   Vector3,
 } from 'three';
 import type { FrameContext, QualityProfile, SceneModule } from '../core/types';
@@ -29,7 +32,8 @@ import { DEG, clamp, clamp01, damp, lerp, smoothstep } from '../core/math';
 import { fitShadowOffset } from '../gfx/shadowOffset';
 import { SkyLight } from '../sky/SkyLight';
 import { PLACE } from '../sky/astronomy';
-import { BRIGHT_STARS, celestialDir, starTint } from '../sky/stars';
+import milkyWay from '../sky/milky-way.jpg';
+import { celestialDir, readStars, starTint } from '../sky/stars';
 import { insideKaaba } from '../world/layout';
 import { baseLevel, terrainHeight } from '../world/terrainHeight';
 import { SKY_FRAG, SKY_VERT, STAR_FRAG, STAR_VERT } from './skyShader';
@@ -67,6 +71,7 @@ export class Atmosphere implements SceneModule {
   private readonly celestial = new Group();
   private readonly starMat: ShaderMaterial;
   private readonly starGeo: BufferGeometry;
+  private readonly milky = new TextureLoader().load(milkyWay);
   private readonly tmp = new Vector3();
   private readonly ahead = new Vector3();
   private readonly bx = new Vector3();
@@ -95,6 +100,11 @@ export class Atmosphere implements SceneModule {
     this.scene.fog = this.fog;
     this.scene.background = new Color(0x02030a);
 
+    // Read as it is: the shader turns its numbers into light. No smaller copies, so no seam where the circle closes.
+    this.milky.generateMipmaps = false;
+    this.milky.minFilter = LinearFilter;
+    this.milky.wrapS = RepeatWrapping;
+
     this.skyGeo = new SphereGeometry(1, 48, 24);
     this.skyMat = new ShaderMaterial({
       vertexShader: SKY_VERT,
@@ -112,8 +122,8 @@ export class Atmosphere implements SceneModule {
         uCloudLight: { value: this.light.clouds },
         uMoonUp: { value: 1 },
         uMoonBright: { value: 1 },
-        uStars: { value: 1 },
-        uMilky: { value: 1 },
+        uMilkyTex: { value: this.milky },
+        uMilky: { value: 0 },
         uLit: { value: 0.5 },
         uPole: { value: bodyDir(Math.PI / 2, 0, new Vector3()) },
         uGalPole: { value: celestialDir(192.86 / 15, 27.13, new Vector3()) },
@@ -131,14 +141,15 @@ export class Atmosphere implements SceneModule {
     this.sky.renderOrder = 4;
     this.object.add(this.sky);
 
-    const n = BRIGHT_STARS.length;
+    const list = readStars();
+    const n = list.length;
     const pos = new Float32Array(n * 3);
     const mag = new Float32Array(n);
     const col = new Float32Array(n * 3);
-    BRIGHT_STARS.forEach(([ra, dec, m, bv], i) => {
-      celestialDir(ra, dec, this.tmp).multiplyScalar(this.radius * 0.96).toArray(pos, i * 3);
-      mag[i] = m;
-      col.set(starTint(bv), i * 3);
+    list.forEach((star, i) => {
+      celestialDir(star.ra, star.dec, this.tmp).multiplyScalar(this.radius * 0.96).toArray(pos, i * 3);
+      mag[i] = star.mag;
+      col.set(starTint(star.bv, star.mag), i * 3);
     });
     this.starGeo = new BufferGeometry();
     this.starGeo.setAttribute('position', new BufferAttribute(pos, 3));
@@ -147,7 +158,15 @@ export class Atmosphere implements SceneModule {
     this.starMat = new ShaderMaterial({
       vertexShader: STAR_VERT,
       fragmentShader: STAR_FRAG,
-      uniforms: { uPixel: { value: 1 }, uVisibility: { value: 1 }, uTime: this.U.uTime },
+      uniforms: {
+        uNoiseTex: this.U.uNoiseTex,
+        uMoonDir: this.U.uMoonDir,
+        uPixel: { value: 1 },
+        uLimit: { value: 0 },
+        uMoonlight: { value: 0 },
+        uTwinkle: { value: 1 },
+        uTime: this.U.uTime,
+      },
       transparent: true,
       depthWrite: false,
       blending: AdditiveBlending,
@@ -156,6 +175,10 @@ export class Atmosphere implements SceneModule {
     const stars = new Points(this.starGeo, this.starMat);
     stars.frustumCulled = false;
     stars.renderOrder = 4;
+    stars.onBeforeRender = (renderer) => {
+      this.starMat.uniforms.uPixel.value = renderer.getPixelRatio();
+      this.starMat.uniformsNeedUpdate = true;
+    };
     this.celestial.matrixAutoUpdate = false;
     this.celestial.add(stars);
     this.object.add(this.celestial);
@@ -216,16 +239,17 @@ export class Atmosphere implements SceneModule {
 
     const S = this.skyMat.uniforms;
     const bright = Math.min(1, moon);
-    (S.uZenith.value as Color).setRGB(0.0022, 0.0042, 0.0125).lerp(this.tint(0.0042, 0.0095, 0.031), bright).multiplyScalar(0.25 + 0.75 * night);
-    const horizon = (S.uHorizon.value as Color).setRGB(0.0095, 0.0155, 0.032).lerp(this.tint(0.024, 0.044, 0.098), bright).multiplyScalar(0.25 + 0.75 * night);
+    (S.uZenith.value as Color).setRGB(0.0027, 0.0043, 0.0094).lerp(this.tint(0.0042, 0.0095, 0.031), bright).multiplyScalar(0.25 + 0.75 * night);
+    const horizon = (S.uHorizon.value as Color).setRGB(0.0095, 0.0142, 0.0245).lerp(this.tint(0.024, 0.044, 0.098), bright).multiplyScalar(0.25 + 0.75 * night);
     (S.uSunDisc.value as Color).copy(L.sun).multiplyScalar(alt > -1 ? 1.6 : 0);
     (S.uMoonColor.value as Color).setRGB(MOONLIGHT.r * (1 + 0.55 * warm), MOONLIGHT.g, MOONLIGHT.b * (1 - 0.28 * warm));
     S.uLit.value = sky.lit;
     S.uMoonUp.value = moon;
     // White against the blue of day, brilliant at night.
     S.uMoonBright.value = 0.42 + 2.9 * night;
-    S.uStars.value = 1.5 * (1 - 0.5 * bright);
-    S.uMilky.value = 1.45 * (1 - 0.72 * bright);
+    // The faintest star that shows: dusk takes them one after another, moonlight all but the brighter.
+    const lost = 9 * clamp01((alt + 18) / 18) ** 2 + 2.9 * bright;
+    S.uMilky.value = 0.062 * Math.pow(10, -0.4 * lost);
 
     // The celestial sphere turns with the hours: its axes as directions in the world.
     const { lst } = sky;
@@ -236,10 +260,12 @@ export class Atmosphere implements SceneModule {
     (S.uCelestial.value as Matrix3).set(this.bx.x, this.bx.y, this.bx.z, this.by.x, this.by.y, this.by.z, this.bz.x, this.bz.y, this.bz.z);
     this.celestial.matrix.makeBasis(this.bx, this.by, this.bz).setPosition(camera.position);
     this.celestial.matrixWorldNeedsUpdate = true;
-    this.celestial.visible = alt < -3;
+    this.celestial.visible = alt < -2;
     this.sky.position.copy(camera.position);
-    this.starMat.uniforms.uVisibility.value = 1.25 * (1 - 0.3 * bright) * Math.pow(1 - smoothstep(-13, -3, alt), 1.6);
-    this.starMat.uniforms.uPixel.value = Math.min(2, window.devicePixelRatio || 1);
+    const stars = this.starMat.uniforms;
+    stars.uLimit.value = 7.9 - lost;
+    stars.uMoonlight.value = bright;
+    stars.uTwinkle.value = ctx.reducedMotion ? 0 : 1;
 
     const groundY = terrainHeight(camera.position.x, camera.position.z);
     this.aimShadow(camera.getWorldDirection(this.ahead), camera.position, groundY, dir);
@@ -312,6 +338,7 @@ export class Atmosphere implements SceneModule {
     this.skyMat.dispose();
     this.starGeo.dispose();
     this.starMat.dispose();
+    this.milky.dispose();
     this.keyLight.dispose();
     this.hemi.dispose();
     this.object.clear();

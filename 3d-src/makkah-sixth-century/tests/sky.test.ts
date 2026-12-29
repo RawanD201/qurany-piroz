@@ -1,8 +1,10 @@
+import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { DEG } from '../src/core/math';
 import { Clock, dayHour, nightHour } from '../src/sky/Clock';
 import { SkyLight } from '../src/sky/SkyLight';
 import { createSkyState, skyAt } from '../src/sky/SkyState';
+import { celestialDir, readStars, starTint } from '../src/sky/stars';
 import { atHour, daysOf, heavensAt, hourOf, moonAt, starTime, sunAt, sunTimes } from '../src/sky/astronomy';
 
 const utc = (y: number, m: number, d: number, h = 0, min = 0): number => Date.UTC(y, m - 1, d, h, min);
@@ -94,5 +96,53 @@ describe('the light of the sky', () => {
     expect(l.clouds.r).toBeGreaterThan(l.clouds.b);
     l.update(-20 * DEG);
     expect(l.sky.r + l.sky.g + l.sky.b).toBe(0);
+  });
+});
+
+describe('the stars', () => {
+  const stars = readStars();
+  /** Degrees between a star and a place in the sky: right ascension in degrees, declination. */
+  const from = (s: { ra: number; dec: number }, ra: number, dec: number): number =>
+    celestialDir(s.ra, s.dec, new Vector3()).angleTo(celestialDir(ra / 15, dec, new Vector3())) / DEG;
+
+  it('has as many as a clear, dark sky, brightest first', () => {
+    const upTo = (m: number): number => stars.filter((s) => s.mag <= m).length;
+    expect(upTo(1.5)).toBeGreaterThan(18);
+    expect(upTo(1.5)).toBeLessThan(26);
+    expect(upTo(3)).toBeGreaterThan(155);
+    expect(upTo(3)).toBeLessThan(190);
+    // Each step of one magnitude brings about three times as many.
+    for (const m of [3, 4, 5]) expect(upTo(m + 1) / upTo(m)).toBeGreaterThan(2.6);
+    expect(stars.every((s, i) => i === 0 || s.mag >= stars[i - 1].mag)).toBe(true);
+  });
+
+  it('puts well-known stars in their places', () => {
+    const known: ReadonlyArray<readonly [string, number, number, number]> = [
+      ['Sirius', 101.287, -16.716, -1.46], ['Canopus', 95.988, -52.696, -0.72], ['Vega', 279.235, 38.784, 0.03],
+      ['Betelgeuse', 88.793, 7.407, 0.5], ['Antares', 247.352, -26.432, 0.96], ['Polaris', 37.955, 89.264, 2.02],
+      ['Alcyone in the Pleiades', 56.871, 24.105, 2.87], ['Alnilam in the belt of Orion', 84.053, -1.202, 1.7],
+    ];
+    for (const [name, ra, dec, mag] of known) {
+      const near = stars.filter((s) => from(s, ra, dec) < 0.05);
+      expect(near.length, name).toBeGreaterThan(0);
+      expect(Math.abs(near[0].mag - mag), name).toBeLessThan(0.15);
+    }
+    // The Pleiades are a cluster, not one star.
+    expect(stars.filter((s) => s.mag < 5.8 && from(s, 56.75, 24.12) < 0.9).length).toBeGreaterThanOrEqual(7);
+  });
+
+  it('draws no star twice', () => {
+    const bright = stars.filter((s) => s.mag < 4);
+    const twins = bright.filter((s, i) => bright.some((o, k) => k > i && from(o, s.ra * 15, s.dec) < 0.02));
+    expect(twins).toEqual([]);
+  });
+
+  it('gives only the bright ones a colour the eye can see', () => {
+    const betelgeuse = starTint(1.85, 0.5);
+    expect(betelgeuse[0]).toBeGreaterThan(betelgeuse[2] * 1.5);
+    const rigel = starTint(-0.03, 0.12);
+    expect(rigel[2]).toBeGreaterThan(rigel[0]);
+    const faint = starTint(1.85, 6);
+    expect(faint[2]).toBeGreaterThan(0.85);
   });
 });

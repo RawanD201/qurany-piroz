@@ -14,52 +14,20 @@ vec3 bumped(vec3 N, vec3 P, float h) {
 }
 `;
 
-/**
- * The night sky: `vec3 starField(dir, time)` and `vec4 moonDisc(...)`. Needs `uNoiseTex`.
- */
-export const NIGHT_SKY_GLSL = /* glsl */ `
-float nsHash(vec3 p) {
-  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
-  p += dot(p, p.yxz + 33.33);
-  return fract((p.x + p.y) * p.z);
-}
-// One layer of stars: at most one in each small cell of direction.
-vec3 starLayer(vec3 d, float cells, float density, float size, float time) {
-  vec3 p = d * cells;
-  vec3 i = floor(p);
-  float r = nsHash(i);
-  if (r > density) return vec3(0.0);
-  float k = r / density;
-  vec3 at = i + 0.25 + 0.5 * vec3(nsHash(i + 7.1), nsHash(i + 13.7), nsHash(i + 29.3));
-  // Distance on the sky, not through the shell of cells.
-  float off = length(cross(normalize(at), d)) * cells;
-  float mag = pow(1.0 - k, 3.0);
-  float s = size * (0.55 + 0.75 * mag);
-  // Never thinner than a pixel; what is lost in size is lost in brightness instead.
-  float px = max(fwidth(p.x) + fwidth(p.y) + fwidth(p.z), 1e-4) * 0.45;
-  float w = max(s, px);
-  float core = exp(-off * off / (w * w)) * (s * s) / (w * w);
-  float twinkle = 0.82 + 0.18 * sin(time * (1.4 + k * 3.7) + k * 91.0);
-  vec3 tint = mix(vec3(1.0, 0.82, 0.62), vec3(0.72, 0.84, 1.0), smoothstep(0.15, 0.85, nsHash(i + 3.3)));
-  return tint * core * twinkle * (0.25 + 2.4 * mag);
-}
-vec3 starField(vec3 d, float time) {
-  vec3 s = starLayer(d, 46.0, 0.05, 0.05, time) * 1.5;
-  s += starLayer(d.zxy, 95.0, 0.075, 0.085, time);
-  s += starLayer(d.yzx, 190.0, 0.12, 0.13, time) * 0.55;
-  return s;
-}
+/** The moon: `vec4 moonDisc(...)`. Needs `uNoiseTex`. */
+export const MOON_GLSL = /* glsl */ `
 /**
  * The moon's face as the sun lights it: toSun is where the sun stands in the sky, lit the
  * share of the face it reaches, north the pole of the sky. rgb light, a: 1 on the disc.
  */
 vec4 moonDisc(vec3 d, vec3 m, float radius, float lit, vec3 toSun, vec3 north) {
+  // Measured before anything is skipped: next to skipped pixels the graphics chip would get it wrong.
+  float aa = max(length(fwidth(d)) / radius, 1e-4);
   if (dot(d, m) < 0.99) return vec4(0.0);
   vec3 up = normalize(north - m * dot(north, m));
   vec3 right = cross(m, up);
   vec2 q = vec2(dot(d, right), dot(d, up)) / radius;
   float r = length(q);
-  float aa = max(fwidth(r), 1e-4);
   float cover = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, r);
   if (cover <= 0.0) return vec4(0.0);
   float z = sqrt(max(1.0 - r * r, 0.0));
