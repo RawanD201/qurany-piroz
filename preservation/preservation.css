@@ -1,0 +1,154 @@
+/* «پاراستنی قورئان» (/preservation/): what /fiqh/pages.css does not have, which is the pictures, the maps
+   and the diagrams. The same rules hold: the accent only on what can be pressed, no shadows, no decoration.
+   The diagrams are drawn in the colour of the text; the maps' words are HTML, so they keep their size on a
+   small screen. Written by hand. */
+
+:root {
+  --ink-2: #5B6272;                          /* lines and bars of the diagrams */
+  --land: #E6E6EC;
+  --sea: #F7F7FA;
+  --band-q: rgba(29, 34, 49, 0.10);          /* 610-632 */
+  --band-u: rgba(29, 34, 49, 0.22);          /* 644-656 */
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink-2: #A9AEBD; --land: #262B3A; --sea: #12141C; --band-q: rgba(241, 241, 243, 0.10); --band-u: rgba(241, 241, 243, 0.24); }
+}
+
+.tldr strong { display: block; }
+.tldr li + li { margin-top: 20px; }
+sup { line-height: 0; font-size: .72em; unicode-bidi: isolate; }   /* or the note after «٦٥٠.» is read as a part of the number */
+.nb { white-space: nowrap; }
+.fnref { padding: 0 2px; text-decoration: none; }
+.fnref:hover { text-decoration: underline; }
+
+/* ---------- figures ---------- */
+.fig { margin: 32px 0; }
+.fig__t { margin: 0 0 12px; font-weight: 700; line-height: 1.7; }
+.body .fig__n, .fig__n { margin: 10px 0 0; font-size: var(--t-small); line-height: 1.9; color: var(--muted); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 10px 0 0 !important; font-size: var(--t-small); line-height: 1.8; }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+
+.pic { margin: 24px 0; }
+.pic a { display: block; cursor: zoom-in; }
+.pic img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--land); }
+.pic figcaption { margin-top: 8px; font-size: var(--t-small); line-height: 1.9; color: var(--muted); }
+.pair { display: grid; gap: 0 20px; }
+.pair .pic img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+@media (min-width: 520px) { .pair { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .pic--wide { margin-inline: -90px; } }
+
+.zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0C0E14; overflow: auto; }
+.zoom img { display: block; width: min(100%, 1500px); height: auto; min-height: 100dvh; margin: auto; object-fit: contain; cursor: zoom-out; }
+.zoom button { position: fixed; top: 12px; inset-inline-start: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #F1F1F3; color: #1D2231; font-size: 15px; font-weight: 700; }
+
+/* ---------- the two ways ---------- */
+.ways { font-size: var(--t-small); table-layout: fixed; }
+.ways th:first-child { width: 24%; }
+.ways thead th { color: var(--muted); font-weight: 400; border-bottom: 0; padding-bottom: 4px; }
+.ways tbody th { white-space: nowrap; }
+.ways th, .ways td { padding: 10px 0; border-bottom: 0; line-height: 1.75; }
+.ways td { position: relative; padding-inline: 22px 10px; min-width: 0 !important; }
+.ways thead th + th { padding-inline-start: 22px; }
+.ways td::before { content: ""; position: absolute; inset-inline-start: 5px; top: 0; bottom: 0; width: 2px; background: var(--ink-2); }
+.ways td::after { content: ""; position: absolute; inset-inline-start: 0; top: 17px; width: 12px; height: 12px; border: 2px solid var(--bg); border-radius: 50%; background: var(--text); }
+.ways tbody tr:first-child td::before { top: 20px; }
+/* with large text on a narrow screen, the year stands over its two columns */
+.fig--ways { container-type: inline-size; font-size: var(--t-small); }
+.fig--ways .fig__t { font-size: var(--t-body); }
+@container (max-width: 19em) {
+  .ways tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .ways thead th:first-child { display: none; }
+  .ways tbody th { grid-column: 1 / -1; width: auto !important; padding-bottom: 0; }
+  .ways td { overflow-wrap: anywhere; }
+}
+
+/* ---------- one line of the Qur'an, written three ways ---------- */
+.body .layers { list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--line); }
+.body .layers li { margin: 0; padding: 12px 0; }
+.body .layers li + li { border-top: 1px solid var(--line); }
+.layers p { margin: 0 !important; font-size: var(--t-small); line-height: 1.8; }
+.layers p span { color: var(--muted); }
+.layers .writ { font-family: "Amiri Quran", Amiri, serif; font-size: calc(30px * var(--fs)); line-height: 2; padding-bottom: 10px; text-align: center; }
+
+/* ---------- maps ---------- */
+.map { position: relative; direction: ltr; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--sea); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.land { fill: var(--land); }
+.way { fill: none; stroke: var(--text); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.way--maybe { stroke: var(--ink-2); stroke-dasharray: 3 5; }
+.dot, .num, .lab, .sea { position: absolute; font-style: normal; }
+.dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--land); border-radius: 50%; background: var(--text); }
+.dot--home { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.dot--maybe { background: var(--land); border-color: var(--ink-2); }
+.lab, .sea { font-size: 14px; line-height: 1.5; white-space: nowrap; direction: rtl; }
+.lab { padding: 0 4px; }
+.lab--w { transform: translate(calc(-100% - 9px), -50%); }
+.lab--e { transform: translate(9px, -50%); }
+.lab--n { transform: translate(-50%, calc(-100% - 7px)); }
+.sea { font-size: 12px; color: var(--muted); transform: translate(-50%, -50%); }
+.num { display: grid; place-items: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 13px; line-height: 1; }
+.ln { width: 26px; border-top: 2px solid var(--text); }
+.ln--maybe { border-top: 2px dashed var(--ink-2); }
+.body .towns { margin: 12px 0 0; font-size: var(--t-small); line-height: 1.9; }
+.towns span { color: var(--muted); }
+@media (min-width: 620px) { .body .towns { columns: 2; column-gap: 28px; } .towns li { break-inside: avoid; } }
+
+/* ---------- a manuscript ---------- */
+.ms { padding: 24px 0; border-top: 1px solid var(--line); }
+.ms .pic { margin: 0 0 14px; }
+.ms .pic img { max-height: 340px; object-fit: cover; object-position: top; }
+.ms h3 { margin: 0 !important; }
+.body .where { margin: 0 0 6px; font-size: var(--t-small); color: var(--muted); }
+@media (min-width: 620px) {
+  .ms:not(.ms--text) { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: start; }
+  .ms .pic { margin: 0; }
+}
+
+/* ---------- the radiocarbon dates ---------- */
+.body .c14 { list-style: none; margin: 14px 0 0; padding: 0; font-size: var(--t-small); }
+.body .c14 li { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; margin: 0; line-height: 1.7; }
+.c14 b { font-weight: 400; }
+.c14 .track { grid-column: 1 / -1; grid-row: 2; position: relative; display: block; height: 26px; border-inline-start: 1px solid var(--line); }
+.c14 .band { position: absolute; top: 0; bottom: 0; }
+.band--q, .sw--q { background: var(--band-q); }
+.band--u, .sw--u { background: var(--band-u); }
+.bar14 { position: absolute; top: 9px; height: 8px; border-radius: 4px; background: var(--ink-2); }
+.body .c14__axis .track { height: 26px; border: 0; border-top: 1px solid var(--line); }
+.c14__axis .track i { position: absolute; top: 2px; transform: translateX(50%); font-style: normal; font-size: 13px; color: var(--muted); }
+.sw { width: 14px; height: 14px; border-radius: 3px; }
+@media (min-width: 620px) {
+  .body .c14 li { grid-template-columns: 7.4em 1fr 6.6em; align-items: center; }
+  .c14 .track { grid-column: 2; grid-row: 1; height: 38px; }
+  .bar14 { top: 15px; }
+}
+
+/* ---------- one copy, four cities ---------- */
+.tree { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: var(--t-small); line-height: 1.6; }
+.tree__root { grid-column: 1 / -1; justify-self: center; padding: 6px 18px; border: 2px solid var(--text); border-radius: 10px; }
+.tree__stem { grid-column: 1 / -1; justify-self: center; height: 16px; border-inline-start: 2px solid var(--ink-2); }
+.tree__c { position: relative; padding: 18px 2px 8px; }
+.tree__c::before { content: ""; position: absolute; top: 0; inset-inline: 0; border-top: 2px solid var(--ink-2); }
+.tree__c:nth-of-type(1)::before { inset-inline-start: 50%; }
+.tree__c:nth-of-type(4)::before { inset-inline-end: 50%; }
+.tree__c::after { content: ""; position: absolute; top: 0; left: 50%; height: 16px; border-left: 2px solid var(--ink-2); }
+.tree__g { grid-column: span 2; margin: 0 10px; padding: 8px 4px 0; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* ---------- how sure each answer is ---------- */
+.body .levels { list-style: none; margin: 8px 0 0; padding: 0; }
+.body .levels li { margin: 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.levels h3 { margin: 0 !important; }
+.body .lvl { display: flex; align-items: center; gap: 12px; margin: 4px 0 6px; font-size: var(--t-small); }
+.meter { display: inline-flex; gap: 3px; }
+.meter i { width: 26px; height: 8px; border: 1px solid var(--ink-2); border-radius: 2px; }
+.meter i.on { background: var(--ink-2); }
+.body .verdict { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 700; }
+
+/* ---------- the sources ---------- */
+.sources .refs { margin: 12px 0; padding-inline-start: 34px; list-style-type: arabic-indic; }
+.sources .refs > li { margin: 12px 0; }
+.sources .refs b { font-weight: 400; }
+.sources .refs ul { list-style: none; margin: 0; padding: 0; }
+.sources .refs ul li { margin: 0; }
+.sources .refs ul a { color: var(--muted); text-decoration: none; }
+.sources .refs ul a:hover { color: var(--brand); text-decoration: underline; }
+.sources :target { outline: 2px solid var(--brand); outline-offset: 6px; border-radius: 4px; }

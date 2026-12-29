@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261229a';
+  var VERSION = '20261229b';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -364,6 +364,9 @@
     'index.common': 'خاڵە هاوبەشەکانی کتێبەکان',
     'index.commonNote': 'قورئان و فەرموودە لە تەنیشت تەورات، هەموو ئینجیلەکان، میشنا، تەلموود و کتێبە کۆنەکانی تر، لەگەڵ دەق و سەرچاوەی هەر خاڵێک',
     'index.commonShort': 'هاوبەشەکان',
+    'index.preservation': 'پاراستنی قورئان',
+    'index.preservationNote': 'پاراستن واتە چی، قورئان چۆن پارێزراوە و دەستنووسە کۆنەکان چی دەڵێن؟ بە وێنە، نەخشە و سەرچاوەوە',
+    'index.preservationShort': 'پاراستن',
     'index.sections': 'بەشەکانی ماڵپەڕەکە',
     'sims.title': 'سێ-ڕەهەندییەکان',
     'sims.accounts': 'گێڕانەوەکانی قورئان',
@@ -488,6 +491,9 @@
     'index.common': 'What the Scriptures Share',
     'index.commonNote': 'The Qur’an and hadiths beside the Torah, all the gospels, the Mishnah, the Talmud and other old books, in Kurdish, with the text and source of every point',
     'index.commonShort': 'Shared',
+    'index.preservation': 'How the Qur’an Was Preserved',
+    'index.preservationNote': 'What preservation means, how memory and writing kept the text, and what the oldest manuscripts show, in Kurdish, with pictures, maps and sources',
+    'index.preservationShort': 'Preservation',
     'index.sections': 'On this website',
     'sims.title': 'In 3D',
     'sims.accounts': 'Accounts from the Quran',
@@ -613,6 +619,9 @@
     'index.common': 'کتابوں کے مشترک نکات',
     'index.commonNote': 'قرآن و حدیث کے ساتھ تورات، تمام اناجیل، مشنا، تلمود اور دوسری قدیم کتابیں، کردی زبان میں، ہر نکتے کے متن اور ماخذ کے ساتھ',
     'index.commonShort': 'مشترکات',
+    'index.preservation': 'قرآن کی حفاظت',
+    'index.preservationNote': 'حفاظت کا مطلب، حفظ اور کتابت سے متن کیسے محفوظ رہا اور قدیم ترین مخطوطات کیا بتاتے ہیں، کردی زبان میں، تصاویر، نقشوں اور ماخذ کے ساتھ',
+    'index.preservationShort': 'حفاظت',
     'index.sections': 'اس ویب سائٹ پر',
     'sims.title': '3D',
     'sims.accounts': 'قرآن کے واقعات',
@@ -737,6 +746,9 @@
     'index.common': 'النقاط المشتركة بين الكتب',
     'index.commonNote': 'القرآن والحديث إلى جانب التوراة وجميع الأناجيل والمشنا والتلمود وكتب قديمة أخرى، بالكردية، مع نص كل نقطة ومصدرها',
     'index.commonShort': 'المشتركات',
+    'index.preservation': 'كيف حُفظ القرآن',
+    'index.preservationNote': 'معنى الحفظ، وكيف حُفظ النص في الصدور وفي السطور، وما تقوله أقدم المخطوطات، بالكردية، مع صور وخرائط ومصادر',
+    'index.preservationShort': 'حفظ القرآن',
     'index.sections': 'في هذا الموقع',
     'sims.title': 'ثلاثي الأبعاد',
     'sims.accounts': 'قصص من القرآن',
@@ -861,6 +873,9 @@
     'index.common': 'اشتراکات کتاب‌ها',
     'index.commonNote': 'قرآن و حدیث در کنار تورات، همهٔ انجیل‌ها، میشنا، تلمود و کتاب‌های کهن دیگر، به زبان کردی، با متن و منبع هر نکته',
     'index.commonShort': 'اشتراکات',
+    'index.preservation': 'قرآن چگونه محفوظ ماند',
+    'index.preservationNote': 'معنای محفوظ ماندن، نقش حافظه و نوشتار در نگهداری متن و آنچه کهن‌ترین دست‌نویس‌ها نشان می‌دهند، به زبان کردی، با تصویر، نقشه و منبع',
+    'index.preservationShort': 'صیانت قرآن',
     'index.sections': 'در این وب‌سایت',
     'sims.title': 'سه‌بعدی',
     'sims.accounts': 'داستان‌های قرآن',
@@ -985,6 +1000,9 @@
     'index.common': 'Kitapların Ortak Noktaları',
     'index.commonNote': 'Kur’an ve hadislerin yanında Tevrat, bütün İnciller, Mişna, Talmud ve diğer eski kitaplar, Kürtçe, her noktanın metni ve kaynağıyla',
     'index.commonShort': 'Ortak noktalar',
+    'index.preservation': 'Kur’an Nasıl Korundu',
+    'index.preservationNote': 'Korunmanın anlamı, ezberin ve yazının metni nasıl koruduğu ve en eski el yazmalarının gösterdikleri, Kürtçe, resim, harita ve kaynaklarla',
+    'index.preservationShort': 'Korunması',
     'index.sections': 'Bu sitede',
     'sims.title': '3D',
     'sims.accounts': 'Kur’an’dan kıssalar',

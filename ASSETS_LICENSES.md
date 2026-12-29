@@ -48,6 +48,23 @@ page (and to the licence for the CC BY-SA image). Keep these credits if the file
 A fifth image, "Door of the Kaaba, Makkah" (CC BY-SA 3.0), was downloaded for evaluation but
 **not used**: the CC0 photograph shows the whole curtain and made it unnecessary.
 
+## The preservation of the Qur'an (`/preservation`)
+
+All pictures are from Wikimedia Commons; the page credits each one under «سەرچاوەکان».
+
+| File | Source | Creator or holder | Licence | Changes made | Where used |
+| --- | --- | --- | --- | --- | --- |
+| `preservation/img/birmingham-today.webp` | [مقارنة مخطوط برمنغهام بالقرآن الكريم.jpg](https://commons.wikimedia.org/wiki/File:%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9_%D9%85%D8%AE%D8%B7%D9%88%D8%B7_%D8%A8%D8%B1%D9%85%D9%86%D8%BA%D9%87%D8%A7%D9%85_%D8%A8%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85.jpg) | Muhammad ibn Shams al-Din (user on Wikimedia Commons) | CC0 1.0 | resized, WebP | `/preservation/` |
+| `preservation/img/sanaa.webp` | [Sana'a1 Stanford '07 recto.jpg](https://commons.wikimedia.org/wiki/File:Sana%27a1_Stanford_%2707_recto.jpg) | unknown scribe; published by Sadeghi's team | public domain | resized, WebP | `/preservation/` |
+| `preservation/img/parisino.webp` | [Codex Parisino-petropolitanus, first leaf recto.jpg](https://commons.wikimedia.org/wiki/File:Codex_Parisino-petropolitanus%2C_first_leaf_recto.jpg) | Bibliothèque nationale de France, Gallica | public domain | resized, WebP | `/preservation/` |
+| `preservation/img/mail.webp` | [Page from the Ma’il Qur’an (BL Or 2165, f.76v).jpg](https://commons.wikimedia.org/wiki/File:Page_from_the_Ma%E2%80%99il_Qur%E2%80%99an_%28BL_Or_2165%2C_f.76v%29.jpg) | British Library, Or. 2165 | public domain | resized, WebP | `/preservation/` |
+| `preservation/img/topkapi.webp` | [Topkapi 92.8-93.6.png](https://commons.wikimedia.org/wiki/File:Topkapi_92.8-93.6.png) | Topkapı Palace Museum | public domain | resized, WebP | `/preservation/` |
+| `preservation/img/samarkand.webp` | [Khalili Collection Islamic Art kfq 0096.jpg](https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_kfq_0096.jpg) | Khalili Collections, KFQ 96 | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/): the collection is named and the licence linked under the page's sources; the changed picture keeps the licence | resized, WebP | `/preservation/` |
+| `preservation/img/red-dots.webp` | [Folio from a Koran (8th-9th century).jpg](https://commons.wikimedia.org/wiki/File:Folio_from_a_Koran_%288th-9th_century%29.jpg) | Freer Gallery of Art, F1930.62 | public domain | resized, WebP | `/preservation/` |
+| `preservation/img/amiri.webp` | [Amiri moshaf 1.jpg](https://commons.wikimedia.org/wiki/File:Amiri_moshaf_1.jpg) | Bulaq Press, Cairo | public domain | resized, WebP | `/preservation/` |
+| `preservation/img/reading.webp` | [Men reading the Koran in Umayyad Mosque, Damascus, Syria.jpg](https://commons.wikimedia.org/wiki/File:Men_reading_the_Koran_in_Umayyad_Mosque%2C_Damascus%2C_Syria.jpg) | Erik Albers | CC0 1.0 | cropped to the reader seen from behind and the shelves, resized, WebP | `/preservation/` |
+| `scripts/preservation/land.json`, drawn into `preservation/index.html` | [Natural Earth 1:50m land](https://www.naturalearthdata.com/) | Natural Earth | public domain | cut to two maps and simplified by `scripts/preservation/make-land.py` | the two maps |
+
 ## Map data
 
 | File in the explorer | Source | Licence | Attribution / conditions | Changes made | Where used |
