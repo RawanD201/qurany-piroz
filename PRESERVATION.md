@@ -27,7 +27,8 @@ every phrase on its source's page; a phrase is 25 words at most, and shorter fro
 |------|------------|
 | `scripts/preservation/content.py` | all the text, the sources, the chart's numbers and the places on the maps |
 | `scripts/build-preservation.py` | makes `preservation/index.html`; `--check` checks the evidence |
-| `scripts/preservation/make-land.py`, `land.json` | the coastlines of the two maps, from Natural Earth |
+| `scripts/sourced_page.py` | what it shares with `/scriptures/`: notes, sources, pictures, maps, the frame, the check |
+| `scripts/preservation/make-land.py`, `land.json` | the coastlines of the maps of both pages, from Natural Earth |
 | `preservation/preservation.css`, `.js` | the diagrams, the maps, and the picture that opens over the page |
 | `preservation/img/` | the pictures; licences in `ASSETS_LICENSES.md` |
 

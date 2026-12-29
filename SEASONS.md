@@ -26,6 +26,6 @@ site, with a cursor to match. Everything is drawn in code, so there are no pictu
   starts off for a reader whose device asks for reduced motion or saves data.
 - **Not on:** the 3D pages (`/haram/`, `/3d/`, `/mosques/`). They are full-screen scenes with their own
   cursor, taps and weather, and their files are replaced by the sync scripts. Nor on any page whose `<html>`
-  has `data-effects="off"`: `/divorce/`, `/inheritance/`, `/sects/`, `/common/` and `/preservation/`, where nothing should move or cover the text.
+  has `data-effects="off"`: `/divorce/`, `/inheritance/`, `/sects/`, `/common/`, `/preservation/` and `/scriptures/`, where nothing should move or cover the text.
 - **Tests:** `node scripts/test-seasons.js` checks the calendar against the days the Flutter app
   expects (`test/app_icon_service_test.dart` there). Change both together.

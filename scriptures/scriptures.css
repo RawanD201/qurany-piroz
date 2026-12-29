@@ -1,0 +1,70 @@
+/* «تەورات و ئینجیل چەندە گۆڕاون؟» (/scriptures/): only what /fiqh/pages.css and /preservation/preservation.css
+   do not have. The same rules hold: the accent only on what can be pressed, no shadows, no decoration, and the
+   diagrams in the colour of the text, told apart by shape and not by hue. Written by hand. */
+
+:root { --bar-hi: rgba(91, 98, 114, 0.38); }
+@media (prefers-color-scheme: dark) { :root { --bar-hi: rgba(169, 174, 189, 0.38); } }
+
+.body h4 { margin: 14px 0 0; font-size: inherit; line-height: 1.8; font-weight: 700; }
+.kinds a { white-space: nowrap; }
+
+/* ---------- bars from 0: solid up to the low figure, lighter up to the high one ---------- */
+.body .bars { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--t-small); }
+.body .bars li { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; margin: 0; padding: 7px 0; line-height: 1.7; }
+.bars b { font-weight: 400; }
+.bars__t { grid-column: 1 / -1; display: flex; gap: 2px; height: 10px; margin-top: 2px; }
+.bars__t i { display: block; height: 100%; background: var(--ink-2); }
+.bars__t i:last-child { border-start-end-radius: 4px; border-end-end-radius: 4px; }
+.bars__t .bars__hi, .sw--hi { background: var(--bar-hi); }
+.sw--lo { background: var(--ink-2); }
+
+/* ---------- how far each book can be trusted ---------- */
+.books { margin-top: 12px; border-top: 1px solid var(--line); }
+.body .book { margin: 0; }
+.book__h { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.2em, 1fr)); gap: 4px 14px; padding: 12px 0; }
+.book__h > b { grid-column: 1 / -1; }
+.rate { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; font-size: var(--t-small); font-weight: 400; line-height: 1.6; }
+.rate small { grid-column: 1 / -1; font-size: inherit; color: var(--muted); }
+.rate b { font-weight: 400; }
+.rate .meter i { width: 16px; }
+.proof__body h4:first-child { margin-top: 0; }
+@media (min-width: 620px) {
+  .book__h { grid-template-columns: 1fr 10.5em 10.5em; align-items: center; }
+  .book__h > b { grid-column: auto; }
+}
+.canon th { width: 40%; text-align: start; font-weight: 400; }
+.canon th, .canon td { padding: 8px 0; }
+
+/* ---------- what became what ---------- */
+.body .exs { margin-top: 40px; font-size: var(--t-head); }
+.chg { padding: 20px 0 8px; border-top: 1px solid var(--line); }
+.exs + .chg { margin-top: 8px; }
+.body .chg h4 { margin: 0; font-size: var(--t-body); }
+.ba { display: grid; gap: 14px 24px; margin: 10px 0 0; }
+.ba small { display: block; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+.ba p { margin: 0 !important; line-height: 1.8; }
+.ba div { padding-inline-start: 14px; border-inline-start: 2px solid var(--ink-2); }
+.chg .pic { margin: 16px 0 0; }
+.chg .proof { border-bottom: 0; margin: 6px 0 0; }
+@media (min-width: 520px) { .ba { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- from the writing to the oldest manuscript ---------- */
+.body .gap { list-style: none; margin: 14px 0 0; padding: 0; font-size: var(--t-small); }
+.body .gap li { margin: 0; padding: 6px 0; line-height: 1.7; }
+.gap b { font-weight: 700; }
+.gap__t { position: relative; display: block; height: 28px; }
+.gap__n { display: block; color: var(--muted); }
+.gap__q { position: absolute; top: -4px; bottom: -4px; border-inline-start: 1px dashed var(--ink-2); }
+.g-line { position: absolute; top: 13px; height: 2px; background: var(--bar-hi); }
+.g { position: absolute; top: 50%; transform: translate(50%, -50%); box-sizing: border-box; }
+.g--w, .k--w { height: 10px; border-radius: 2px; background: var(--text); }
+.g--p, .k--p { height: 18px; border: 2px solid var(--ink-2); border-radius: 9px; background: var(--bg); }
+.g--c, .k--c { height: 12px; border-radius: 6px; background: var(--ink-2); }
+.g--c { min-width: 12px; }
+.gap__axis .gap__t { height: 24px; border-top: 1px solid var(--line); }
+.gap__axis i { position: absolute; top: 2px; transform: translateX(50%); font-style: normal; font-size: 13px; white-space: nowrap; color: var(--muted); }
+.k { flex: none; box-sizing: border-box; }
+.k--w { width: 10px; }
+.k--p { width: 24px; height: 16px; }
+.k--c { width: 12px; }
+.k--q { height: 18px; border-inline-start: 1px dashed var(--ink-2); }

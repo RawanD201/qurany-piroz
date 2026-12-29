@@ -65,6 +65,22 @@ All pictures are from Wikimedia Commons; the page credits each one under «سە�
 | `preservation/img/reading.webp` | [Men reading the Koran in Umayyad Mosque, Damascus, Syria.jpg](https://commons.wikimedia.org/wiki/File:Men_reading_the_Koran_in_Umayyad_Mosque%2C_Damascus%2C_Syria.jpg) | Erik Albers | CC0 1.0 | cropped to the reader seen from behind and the shelves, resized, WebP | `/preservation/` |
 | `scripts/preservation/land.json`, drawn into `preservation/index.html` | [Natural Earth 1:50m land](https://www.naturalearthdata.com/) | Natural Earth | public domain | cut to two maps and simplified by `scripts/preservation/make-land.py` | the two maps |
 
+## How much the Torah and the Gospels have changed (`/scriptures`)
+
+All from Wikimedia Commons, except the coastlines. The page names each under its sources.
+
+| File | Source | Author | Licence | Changes | Used on |
+|---|---|---|---|---|---|
+| `scriptures/img/qumran.webp` | [Qumran.jpeg](https://commons.wikimedia.org/wiki/File:Qumran.jpeg) | Effi Schweizer | public domain | resized, WebP | `/scriptures/` |
+| `scriptures/img/gap.webp` | [Codex Sangallensis 48 348.jpg](https://commons.wikimedia.org/wiki/File:Codex_Sangallensis_48_348.jpg) | Abbey Library of Saint Gall, Cod. Sang. 48 | public domain | resized, WebP | `/scriptures/` |
+| `scriptures/img/comma.webp` | [Cod. Sangallensis 63 (277).jpg](https://commons.wikimedia.org/wiki/File:Cod._Sangallensis_63_%28277%29.jpg) | Abbey Library of Saint Gall, Cod. Sang. 63 | public domain | cropped to the foot of the page, resized, WebP | `/scriptures/` |
+| `scriptures/img/timothy.webp` | [Cod. Sinaiticus 1 Tim 3,16.jpg](https://commons.wikimedia.org/wiki/File:Cod._Sinaiticus_1_Tim_3%2C16.jpg) | Codex Sinaiticus | public domain | converted, WebP | `/scriptures/` |
+| `scriptures/img/samaritan.webp` | [Samaritan High Priest and Old Pentateuch, 1905.png](https://commons.wikimedia.org/wiki/File:Samaritan_High_Priest_and_Old_Pentateuch%2C_1905.png) | Keystone View Company | public domain | resized, WebP | `/scriptures/` |
+| `scriptures/img/isaiah-fix.webp` | [1 QIsa example of cancellation marks.jpg](https://commons.wikimedia.org/wiki/File:1_QIsa_example_of_cancellation_marks.jpg) | Jb344tul (user on Wikimedia Commons) | CC0 1.0 | cropped to the lines, resized, WebP | `/scriptures/` |
+| `scriptures/img/aleppo.webp` | [Aleppo Codex (Deut).jpg](https://commons.wikimedia.org/wiki/File:Aleppo_Codex_%28Deut%29.jpg) | Aleppo Codex | public domain | resized, WebP | `/scriptures/` |
+| `scriptures/img/p52.webp` | [JRL19071950.jpg](https://commons.wikimedia.org/wiki/File:JRL19071950.jpg) | The John Rylands Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): the library is named and the licence linked under the page's sources; the changed picture keeps the licence | cropped to the papyrus, resized, WebP | `/scriptures/` |
+| `scripts/scriptures/land.json` | [Natural Earth, 1:50m land](https://www.naturalearthdata.com/) | Natural Earth | public domain | cut and simplified | the two maps |
+
 ## Map data
 
 | File in the explorer | Source | Licence | Attribution / conditions | Changes made | Where used |

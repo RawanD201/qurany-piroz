@@ -5,93 +5,19 @@
     python3 -B scripts/build-preservation.py --check    looks for every quoted phrase on its source's page
                                                         (pages are kept in .cache/faiths, so a second run is quick)
 """
-import html, json, math, os, re, struct, sys, unicodedata, urllib.parse
+from sourced_page import Page, ar_num, esc
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, 'preservation')
-sys.path.insert(0, os.path.join(HERE, 'preservation'))
-import content as c
+p = Page('preservation')
+c, t, ps, picture, place, land = p.c, p.t, p.ps, p.picture, p.place, p.land
 
 V = '20261229a'          # of preservation.css and preservation.js: change it when they change
-SITE = 'https://qurany-piroz.com/preservation/'
 TITLE = 'پاراستنی قورئان'
 LEDE = 'پاراستن واتە چی، قورئان چۆن پارێزراوە و ئایا بەڕاستی پارێزراوە؟ بە وێنەی دەستنووسەکان، نەخشە و بەڵگەوە.'
 DESC = 'پاراستنی قورئان واتە چی، چۆن بە لەبەرکردن و نووسین پارێزراوە و دەستنووسە کۆنەکان چی دەڵێن؟ بە وێنە، دایەگرام، نەخشە و سەرچاوەوە.'
 
-esc = lambda s: html.escape(s, quote=True)
-ar_num = lambda s: str(s).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
-EVID = re.compile(r'\[\[(\w+)\|(.*?)\]\]', re.S)
-
-# ---------------------------------------------------------------- evidence
-order, quoted = [], {}      # the sources in the order they are met, and the words taken from each
-
-
-def fragment(url, phrase):
-    """The address of the source, pointing at the very words (a text fragment), as in build-faiths.py."""
-    host = urllib.parse.urlsplit(url).netloc
-    if '#' in url or url.lower().endswith('.pdf') or host.endswith(('quran.com', 'sunnah.com')): return url
-    words = re.sub(r'\s+', ' ', phrase).strip().split(' ')
-    enc = lambda w: urllib.parse.quote(' '.join(w), safe='').replace('-', '%2D')
-    return url + '#:~:text=' + (enc(words) if len(words) < 9 else enc(words[:4]) + ',' + enc(words[-4:]))
-
-
-def note(m):
-    key, phrase = m[1], m[2].strip()
-    if key not in c.SOURCES: raise SystemExit(f'no such source: {key}')
-    if key not in quoted: order.append(key); quoted[key] = []
-    if phrase not in quoted[key]: quoted[key].append(phrase)
-    n = order.index(key) + 1
-    return f'<sup><a class="fnref" href="#src-{key}" title="{esc(c.SOURCES[key][0])}">{ar_num(n)}</a></sup>'
-
-
-def t(s):
-    """A text with its evidence, its Arabic ⟦…⟧ and its links {/path|words} made into HTML."""
-    parts, at = [], 0
-    for m in EVID.finditer(s):
-        parts += [plain(s[at:m.start()]), note(m)]; at = m.end()
-    return ''.join(parts + [plain(s[at:])]).replace('</sup><sup>', '،</sup><sup>')
-
-
-def plain(s):
-    s = esc(s)
-    s = re.sub('[٠-٩]+–[٠-٩]+', r'<span class="nb">\g<0></span>', s)
-    s = re.sub(r'⟦(.*?)⟧', r'<span class="ar-inline" lang="ar">\1</span>', s)
-    return re.sub(r'\{(/[^|}]*)\|([^}]*)\}', r'<a href="\1">\2</a>', s)
-
-
-ps = lambda xs: ''.join(f'<p>{t(x)}</p>' for x in xs)
-
-
-# ---------------------------------------------------------------- pictures
-def size(name):
-    b = open(os.path.join(OUT, 'img', name + '.webp'), 'rb').read(30)
-    if b[12:16] != b'VP8 ': raise SystemExit(f'{name}.webp: only simple lossy WebP is read here')
-    w, h = struct.unpack('<HH', b[26:30]); return w & 0x3fff, h & 0x3fff
-
-
-def picture(name, alt, cap='', cls=''):
-    w, h = size(name); src = f'/preservation/img/{name}.webp'
-    fc = f'<figcaption>{t(cap)}</figcaption>' if cap else ''
-    return (f'<figure class="pic {cls}"><a href="{src}" aria-label="گەورەکردنی وێنەکە: {esc(alt)}">'
-            f'<img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>{fc}</figure>')
-
 
 # ---------------------------------------------------------------- the maps
-LAND = json.load(open(os.path.join(HERE, 'preservation', 'land.json')))
-merc = lambda lat: math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
-
-
-def place(m, lon, lat):
-    w, s, e, n = m['box']; k = m['width'] / (e - w)
-    return (lon - w) * k, (merc(n) - merc(lat)) * k
-
-
-def land(m, inner, over, label):
-    pct = lambda x, y: f'left:{x / m["width"] * 100:.2f}%;top:{y / m["height"] * 100:.2f}%'
-    marks = ''.join(f'<{tag} class="{cls}" style="{pct(x, y)}">{txt}</{tag}>' for tag, cls, x, y, txt in over)
-    return (f'<div class="map" role="img" aria-label="{esc(label)}" style="aspect-ratio:{m["width"]}/{m["height"]}">'
-            f'<svg viewBox="0 0 {m["width"]} {m["height"]}" aria-hidden="true"><path class="land" d="{m["path"]}"/>{inner}</svg>{marks}</div>')
+LAND = p.lands()
 
 
 def map_copies():
@@ -214,103 +140,8 @@ SECTIONS = [('meaning', 'پاراستن واتە چی؟', meaning, 1), ('how', '
 
 
 def sources():
-    out = ''
-    for k in order:
-        title, url = c.SOURCES[k]
-        quotes = ''.join(f'<li dir="auto"><a href="{esc(fragment(url, q))}">{esc(q)}</a></li>' for q in quoted[k])
-        out += f'<li id="src-{k}"><b><a href="{esc(url)}">{esc(title)}</a></b><ul>{quotes}</ul></li>'
-    pics = ''
-    for f, what, who, lic, lic_url, page in c.PICTURES:
-        lic = f'<a href="{lic_url}">{esc(lic)}</a>' if lic_url else esc(lic)
-        pics += f'<li><a href="https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(page.replace(" ", "_"))}">{esc(what)}</a>: {esc(who)}، {lic}</li>'
-    return (f'<p>لەژێر هەر سەرچاوەیەکدا ئەو وشانە نووسراون کە قسەکەیان لەسەر بنیات نراوە. دەستیان لێ بدە تا لە پەڕەی سەرچاوەکەدا بیانبینیت.</p><ol class="refs">{out}</ol>'
-            f'<h3>وێنە و نەخشەکان</h3><ul>{pics}<li>کەناراوەکانی نەخشەکان: <a href="https://www.naturalearthdata.com/">Natural Earth</a>، موڵکی گشتی</li></ul>'
-            '<p>وێنەکان لە Wikimedia Commonsـەوە وەرگیراون، بچووک کراونەتەوە و وێنەی مزگەوتەکە بڕدراوە.</p>')
-
-
-def page():
-    short = ''.join(f'<li><strong>{esc(q)}</strong> {t(a)}</li>' for q, a in c.SHORT)
-    body = ''.join(f'\n        <h2 id="{i}"{" data-open" if op else ""}>{esc(h)}</h2>\n        {f()}' for i, h, f, op in SECTIONS)
-    more = ''.join(f'<li><a href="{u}"><b>{esc(a)}</b><span>{esc(b)}</span></a></li>' for u, a, b in c.MORE)
-    src = sources()
-    return f'''<!DOCTYPE html>
-<!-- Made by scripts/build-preservation.py. Change scripts/preservation/content.py instead. -->
-<html lang="ckb" dir="rtl" data-effects="off">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{TITLE} — قورئانی پیرۆز</title>
-    <meta name="description" content="{DESC}">
-    <link rel="canonical" href="{SITE}">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{TITLE}">
-    <meta property="og:description" content="{DESC}">
-    <meta property="og:url" content="{SITE}">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script src="/app-icon.js?v=20261228a"></script>
-    <script src="/fiqh/font-size.js?v=20261209a"></script>
-    <link rel="stylesheet" href="/fiqh/pages.css?v=20261228a">
-    <link rel="stylesheet" href="/preservation/preservation.css?v={V}">
-  </head>
-  <body>
-    <header class="bar">
-      <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="28" height="28"><span>قورئانی پیرۆز</span></a>
-      <div class="fs" role="group" aria-label="قەبارەی نووسین" hidden>
-        <button type="button" data-step="-1" aria-label="نووسینی بچووکتر" title="نووسینی بچووکتر"><span class="fs__a fs__a--s" aria-hidden="true">ئا</span><span aria-hidden="true">−</span></button>
-        <button type="button" class="fs__val" data-step="0" aria-label="قەبارەی بنەڕەتیی نووسین" title="گەڕانەوە بۆ قەبارەی بنەڕەتی">١٠٠٪</button>
-        <button type="button" data-step="1" aria-label="نووسینی گەورەتر" title="نووسینی گەورەتر"><span class="fs__a fs__a--l" aria-hidden="true">ئا</span><span aria-hidden="true">+</span></button>
-      </div>
-    </header>
-    <main>
-      <header>
-        <h1>{TITLE}</h1>
-        <p class="lede">{LEDE}</p>
-      </header>
-      <section class="tldr" aria-label="وەڵامی کورت"><ul>{short}</ul></section>
-      <article class="body">{body}
-      </article>
-      <section class="sources"><h2>سەرچاوەکان</h2>{src}</section>
-      <p class="caveat"><b>ئاگاداری:</b> {esc(c.CAVEAT)}</p>
-      <h2 class="group">زیاتر بخوێنەرەوە</h2>
-      <ol class="list">{more}</ol>
-    </main>
-    <footer>© قورئانی پیرۆز — پەڕتووکی خوا</footer>
-    <script src="/fiqh/fold.js?v=20261228a"></script>
-    <script src="/preservation/preservation.js?v={V}" defer></script>
-  </body>
-</html>
-'''
-
-
-# ---------------------------------------------------------------- --check
-def norm(x):
-    """Letters only, as scripts/faiths/verify.py compares them: no vowel signs, one shape for each letter."""
-    x = ''.join(ch for ch in unicodedata.normalize('NFKD', x) if not unicodedata.combining(ch))
-    x = re.sub('[\u200b-\u200f\u202a-\u202e\u2060\ufeff\u0640\u06d6-\u06ed]', '', x)
-    for a, b in ('ٱا', 'أا', 'إا', 'آا', 'ىي', 'یي', 'کك', 'ةه'): x = x.replace(a, b)
-    return re.sub(r'[^\w]+', ' ', x.lower()).strip()
-
-
-def check():
-    from concurrent.futures import ThreadPoolExecutor
-    sys.path.insert(0, os.path.join(HERE, 'faiths'))
-    import fetch
-    def read(k):
-        st, path, _ = fetch.get(c.SOURCES[k][1]); return k, st, norm(open(path, encoding='utf8', errors='replace').read())
-    bad = [f'never used: {k}' for k in c.SOURCES if k not in quoted]
-    with ThreadPoolExecutor(6) as ex:
-        for k, st, text in ex.map(read, order):
-            if st != 200: bad.append(f'{k}: the page answered {st}')
-            for q in quoted[k]:
-                if len(norm(q)) < 8 or len(q.split()) > 25: bad.append(f'{k}: too short or too long: {q}')
-                elif norm(q) not in text: bad.append(f'{k}: NOT ON THE PAGE: {q}')
-    print(f'{len(order)} sources, {sum(map(len, quoted.values()))} phrases, {len(bad)} problems'); print('\n'.join(bad)); return 1 if bad else 0
+    return p.sources('کەناراوەکانی نەخشەکان', 'وێنەکان لە Wikimedia Commonsـەوە وەرگیراون، بچووک کراونەتەوە و وێنەی مزگەوتەکە بڕدراوە.')
 
 
 if __name__ == '__main__':
-    doc = page()
-    if '--check' in sys.argv: sys.exit(check())
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(doc)
-    print(f'preservation/index.html  {len(doc.encode()) // 1024} KB, {len(order)} sources, {sum(map(len, quoted.values()))} phrases')
+    p.run(p.html(TITLE, LEDE, DESC, [f'/preservation/preservation.css?v={V}'], V, SECTIONS, sources))

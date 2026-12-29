@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261229b';
+  var VERSION = '20261229c';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -367,6 +367,9 @@
     'index.preservation': 'پاراستنی قورئان',
     'index.preservationNote': 'پاراستن واتە چی، قورئان چۆن پارێزراوە و دەستنووسە کۆنەکان چی دەڵێن؟ بە وێنە، نەخشە و سەرچاوەوە',
     'index.preservationShort': 'پاراستن',
+    'index.scriptures': 'تەورات و ئینجیل چەندە گۆڕاون؟',
+    'index.scripturesNote': 'کتێبەکانی جوولەکە و مەسیحییەکان چەند گۆڕاون و تا چەند جێی متمانەن؟ بە دەستنووس، نموونە، نەخشە و سەرچاوەوە',
+    'index.scripturesShort': 'تەورات و ئینجیل',
     'index.sections': 'بەشەکانی ماڵپەڕەکە',
     'sims.title': 'سێ-ڕەهەندییەکان',
     'sims.accounts': 'گێڕانەوەکانی قورئان',
@@ -494,6 +497,9 @@
     'index.preservation': 'How the Qur’an Was Preserved',
     'index.preservationNote': 'What preservation means, how memory and writing kept the text, and what the oldest manuscripts show, in Kurdish, with pictures, maps and sources',
     'index.preservationShort': 'Preservation',
+    'index.scriptures': 'How Much Have the Torah and the Gospels Changed?',
+    'index.scripturesNote': 'How far the Jewish and Christian scriptures changed and how far they can be trusted, in Kurdish, with manuscripts, examples, maps and sources',
+    'index.scripturesShort': 'Scriptures',
     'index.sections': 'On this website',
     'sims.title': 'In 3D',
     'sims.accounts': 'Accounts from the Quran',
@@ -622,6 +628,9 @@
     'index.preservation': 'قرآن کی حفاظت',
     'index.preservationNote': 'حفاظت کا مطلب، حفظ اور کتابت سے متن کیسے محفوظ رہا اور قدیم ترین مخطوطات کیا بتاتے ہیں، کردی زبان میں، تصاویر، نقشوں اور ماخذ کے ساتھ',
     'index.preservationShort': 'حفاظت',
+    'index.scriptures': 'تورات و انجیل میں کتنی تبدیلی ہوئی؟',
+    'index.scripturesNote': 'یہودی اور مسیحی کتابیں کتنی بدلیں اور کس حد تک قابلِ اعتماد ہیں، کردی زبان میں، مخطوطات، مثالوں، نقشوں اور حوالوں کے ساتھ',
+    'index.scripturesShort': 'تورات و انجیل',
     'index.sections': 'اس ویب سائٹ پر',
     'sims.title': '3D',
     'sims.accounts': 'قرآن کے واقعات',
@@ -749,6 +758,9 @@
     'index.preservation': 'كيف حُفظ القرآن',
     'index.preservationNote': 'معنى الحفظ، وكيف حُفظ النص في الصدور وفي السطور، وما تقوله أقدم المخطوطات، بالكردية، مع صور وخرائط ومصادر',
     'index.preservationShort': 'حفظ القرآن',
+    'index.scriptures': 'كم تغيّرت التوراة والإنجيل؟',
+    'index.scripturesNote': 'كم تغيّرت كتب اليهود والمسيحيين وإلى أي حد يوثق بها، بالكردية، مع مخطوطات وأمثلة وخرائط ومصادر',
+    'index.scripturesShort': 'التوراة والإنجيل',
     'index.sections': 'في هذا الموقع',
     'sims.title': 'ثلاثي الأبعاد',
     'sims.accounts': 'قصص من القرآن',
@@ -876,6 +888,9 @@
     'index.preservation': 'قرآن چگونه محفوظ ماند',
     'index.preservationNote': 'معنای محفوظ ماندن، نقش حافظه و نوشتار در نگهداری متن و آنچه کهن‌ترین دست‌نویس‌ها نشان می‌دهند، به زبان کردی، با تصویر، نقشه و منبع',
     'index.preservationShort': 'صیانت قرآن',
+    'index.scriptures': 'تورات و انجیل چقدر تغییر کرده‌اند؟',
+    'index.scripturesNote': 'کتاب‌های یهودیان و مسیحیان چقدر تغییر کرده‌اند و تا چه اندازه قابل اعتمادند، به زبان کردی، با دست‌نویس‌ها، نمونه‌ها، نقشه‌ها و منابع',
+    'index.scripturesShort': 'تورات و انجیل',
     'index.sections': 'در این وب‌سایت',
     'sims.title': 'سه‌بعدی',
     'sims.accounts': 'داستان‌های قرآن',
@@ -999,10 +1014,13 @@
     'index.sectsShort': 'Mezhepler',
     'index.common': 'Kitapların Ortak Noktaları',
     'index.commonNote': 'Kur’an ve hadislerin yanında Tevrat, bütün İnciller, Mişna, Talmud ve diğer eski kitaplar, Kürtçe, her noktanın metni ve kaynağıyla',
-    'index.commonShort': 'Ortak noktalar',
+    'index.commonShort': 'Ortak yönler',
     'index.preservation': 'Kur’an Nasıl Korundu',
     'index.preservationNote': 'Korunmanın anlamı, ezberin ve yazının metni nasıl koruduğu ve en eski el yazmalarının gösterdikleri, Kürtçe, resim, harita ve kaynaklarla',
     'index.preservationShort': 'Korunması',
+    'index.scriptures': 'Tevrat ve İncil Ne Kadar Değişti?',
+    'index.scripturesNote': 'Yahudi ve Hristiyan kitaplarının ne kadar değiştiği ve ne ölçüde güvenilir olduğu, Kürtçe, el yazmaları, örnekler, haritalar ve kaynaklarla',
+    'index.scripturesShort': 'Tevrat, İncil',
     'index.sections': 'Bu sitede',
     'sims.title': '3D',
     'sims.accounts': 'Kur’an’dan kıssalar',
