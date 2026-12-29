@@ -130,7 +130,7 @@ export class CourtStage extends BaseStage {
     this.object.add(this.motes.points);
 
     // Palms outside the doors.
-    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm' });
+    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm', doubleSide: true });
     const palm = buildPalm(51, 8);
     this.owned.push(palmMat, palm);
     const rand = mulberry32(3);

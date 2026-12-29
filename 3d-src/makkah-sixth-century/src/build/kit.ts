@@ -9,6 +9,7 @@ import {
   Float32BufferAttribute,
   LatheGeometry,
   SphereGeometry,
+  SplineCurve,
   Vector2,
   type Color,
   type Matrix4,
@@ -250,8 +251,10 @@ export const JARS: Profile[] = [
 
 export function jar(kind: number, x: number, y: number, z: number, size: number, turn: number, color: Color, sides = 16): BufferGeometry {
   const profile = JARS[kind % JARS.length];
-  const g = new LatheGeometry(profile.map(([r, h]) => new Vector2(r, h)), sides);
-  const parts: BufferGeometry[] = [paint(g, color)];
+  const points = profile.map(([r, h]) => new Vector2(r, h));
+  // Seen from near, its outline is a curve.
+  const outline = sides >= 24 ? new SplineCurve(points).getPoints(points.length * 3).map((p) => p.setX(Math.max(0.001, p.x))) : points;
+  const parts: BufferGeometry[] = [paint(new LatheGeometry(outline, sides), color)];
   if (kind === 1) {
     // Two handles from the neck to the shoulder.
     for (const s of [-1, 1]) {

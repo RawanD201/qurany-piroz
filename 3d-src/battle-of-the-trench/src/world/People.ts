@@ -167,7 +167,7 @@ float btD = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 4375
 if (btD > vFade) discard;`,
         );
     };
-    this.mat = new MeshStandardMaterial({ roughness: 0.92, metalness: 0 });
+    this.mat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
     this.mat.customProgramCacheKey = () => 'bt-person';
     this.mat.onBeforeCompile = dither;
     this.plainMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 });
@@ -179,8 +179,8 @@ if (btD > vFade) discard;`,
       this.geometries.push(g);
       return g;
     };
-    this.stand = new Pool(geo(buildPerson(0)), this.mat, 420, sh);
-    this.bent = new Pool(geo(buildPerson(0.75)), this.mat, 200, sh);
+    this.stand = new Pool(geo(buildPerson(0, q.level === 'low')), this.mat, 420, sh);
+    this.bent = new Pool(geo(buildPerson(0.75, q.level === 'low')), this.mat, 200, sh);
     this.baskets = new Pool(geo(buildBasket()), this.plainMat, 200, false);
     this.tools = new Pool(geo(buildTool()), this.plainMat, 200, false);
     // Animals and riders are built in white/grey and tinted per instance.

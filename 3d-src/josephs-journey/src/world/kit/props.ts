@@ -5,21 +5,22 @@
  * measures and sheaves, bread and grapes. All are artistic reconstructions.
  * Builders place the object standing on y (ground height) at (x, z), rotated by yaw.
  */
-import { BufferAttribute, BufferGeometry, IcosahedronGeometry, LatheGeometry, TorusGeometry, Vector2, type Color } from 'three';
+import { BufferAttribute, BufferGeometry, IcosahedronGeometry, TorusGeometry, type Color } from 'three';
+import { turned } from './turned';
 import type { GeoBuilder} from './geo';
 import { tint } from './geo';
 import { mulberry32 } from '../../core/math';
 
-const lathePts = (pts: ReadonlyArray<readonly [number, number]>) => pts.map(([r, h]) => new Vector2(r, h));
+const lathePts = (pts: ReadonlyArray<readonly [number, number]>) => pts;
 
 /** A clay jar (storage or water). */
 export function jar(b: GeoBuilder, x: number, y: number, z: number, s = 1, color = 0xa8653f): void {
-  b.lathe(x, y, z, [[0.001, 0], [0.12 * s, 0.0], [0.2 * s, 0.18 * s], [0.18 * s, 0.42 * s], [0.09 * s, 0.52 * s], [0.1 * s, 0.58 * s], [0.07 * s, 0.6 * s]], 10, color);
+  b.lathe(x, y, z, [[0.001, 0], [0.12 * s, 0.0], [0.2 * s, 0.18 * s], [0.18 * s, 0.42 * s], [0.09 * s, 0.52 * s], [0.1 * s, 0.58 * s], [0.085 * s, 0.6 * s], [0.07 * s, 0.57 * s], [0.06 * s, 0.5 * s], [0.001, 0.46 * s]], 16, color);
 }
 
 /** A low wide bowl. */
 export function bowl(b: GeoBuilder, x: number, y: number, z: number, r = 0.18, color = 0x9a6a44): void {
-  b.lathe(x, y, z, [[0.001, 0], [r * 0.5, 0], [r, r * 0.45], [r * 1.02, r * 0.5]], 12, color);
+  b.lathe(x, y, z, [[0.001, 0], [r * 0.5, 0], [r, r * 0.45], [r * 1.02, r * 0.5], [r * 0.95, r * 0.5], [r * 0.46, r * 0.09], [0.001, r * 0.07]], 18, color);
 }
 
 /** A grain sack. */
@@ -37,7 +38,7 @@ export function sack(b: GeoBuilder, x: number, y: number, z: number, yaw: number
 
 /** A woven basket (optionally heaped with bread or grain). */
 export function basket(b: GeoBuilder, x: number, y: number, z: number, r = 0.28, fill?: number): void {
-  b.lathe(x, y, z, [[0.001, 0], [r * 0.75, 0], [r, r * 0.55], [r * 1.05, r * 0.62]], 12, 0x9a7a4a);
+  b.lathe(x, y, z, [[0.001, 0], [r * 0.75, 0], [r, r * 0.55], [r * 1.05, r * 0.62], [r * 0.98, r * 0.62], [r * 0.7, r * 0.1], [0.001, r * 0.08]], 18, 0x9a7a4a);
   if (fill !== undefined) {
     const g = new IcosahedronGeometry(r * 0.95, 1);
     g.scale(1, 0.35, 1);
@@ -200,7 +201,7 @@ export function coins(b: GeoBuilder, x: number, y: number, z: number): void {
 
 /** The king's drinking cup (12:70, 12:72): an artistic shape — a footed goblet. */
 export function cupGeometry(): BufferGeometry {
-  const g = new LatheGeometry(lathePts([[0.001, 0], [0.05, 0], [0.04, 0.012], [0.012, 0.03], [0.012, 0.08], [0.045, 0.1], [0.06, 0.15], [0.058, 0.155]]), 18);
+  const g = turned(lathePts([[0.001, 0], [0.05, 0], [0.04, 0.012], [0.012, 0.03], [0.012, 0.08], [0.045, 0.1], [0.06, 0.15], [0.058, 0.155]]), 18);
   g.computeVertexNormals();
   return g;
 }

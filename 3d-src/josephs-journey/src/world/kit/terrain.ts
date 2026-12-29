@@ -8,6 +8,7 @@ import type { QualityProfile } from '../../core/types';
 import type { SharedUniforms } from '../../core/uniforms';
 import { worldNoise } from '../../core/noise';
 import { createSurfaceMaterial } from './surface';
+import { addRelief } from '../../gfx/relief';
 
 export type ColorFn = (x: number, z: number, h: number, slope: number, out: Color) => Color;
 
@@ -101,6 +102,7 @@ export function buildTerrain(o: TerrainOptions): Mesh {
   g.computeVertexNormals();
   g.computeBoundingSphere();
   const mat = createSurfaceMaterial({ uniforms: o.uniforms, kind: 'ground', octaves: o.quality.level === 'low' ? 2 : 3, roughness: 0.97 });
+  addRelief(mat, { kind: 'ground', level: o.quality.level, strength: 0.85 });
   const mesh = new Mesh(g, mat);
   mesh.name = 'terrain';
   mesh.receiveShadow = !!o.receiveShadow && o.quality.shadows;

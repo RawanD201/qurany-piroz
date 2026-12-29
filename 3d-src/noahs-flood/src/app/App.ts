@@ -16,7 +16,7 @@ import {
 } from 'three';
 import type { EnvState, FrameContext, NarrationCue, ObjectId, QualityProfile, ViewerState, WalkWorld } from '../core/types';
 import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
-import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice } from '../core/quality';
+import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, qualityProfile } from '../core/quality';
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
 import { ListenerBag } from '../core/events';
 import { damp, lerp } from '../core/math';
@@ -219,7 +219,7 @@ export class App {
 
     const level = this.settings.quality === 'auto' ? detectAutoQuality(probeGl) : this.settings.quality;
     releaseProbe(probeGl);
-    this.quality = QUALITY_PRESETS[level];
+    this.quality = qualityProfile(level);
     this.ctx.quality = this.quality;
 
     // With the HDR pipeline the scene is antialiased in its own render target.
@@ -433,7 +433,7 @@ export class App {
     // Eye adaptation between the storm outside and the lamplight in the ark.
     this.interiorDim = damp(this.interiorDim, this.viewer.inHold ? 1 : 0, 2.5, dt);
     const exposure = lerp(m.atmosphere.exposure, 1.05, this.interiorDim);
-    if (this.post) {
+    if (this.post && !this.dynRes?.exhausted) {
       this.postFrame.exposure = exposure;
       this.postFrame.storm = env.storm;
       this.postFrame.interior = this.interiorDim;
@@ -809,7 +809,7 @@ export class App {
     }
     if (changed.includes('quality')) {
       const level = this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality;
-      this.applyQuality(QUALITY_PRESETS[level]);
+      this.applyQuality(qualityProfile(level));
     }
   }
 

@@ -4,7 +4,7 @@
  * water skin's trough. ARTISTIC RECONSTRUCTION. The idols that Islamic sources
  * say stood here until 630 CE are left out.
  */
-import { BufferGeometry, Color, Float32BufferAttribute, Group, LatheGeometry, Mesh, TorusGeometry, Vector2, type Material } from 'three';
+import { BufferGeometry, CircleGeometry, Color, Float32BufferAttribute, Group, LatheGeometry, Mesh, MeshBasicMaterial, TorusGeometry, Vector2, type Material } from 'three';
 import { jar, mud, paint, pole } from '../build/kit';
 import type { SurfaceKind } from '../build/surfaces';
 import type { QualityProfile } from '../core/types';
@@ -19,6 +19,8 @@ import { PieceCollector } from './town/pieces';
 const uneven = new SimplexNoise2D(63);
 /** Blocks here are smaller than those of large walls. */
 const STONES = 1.75;
+/** The height of one course of stones in the masonry pattern (m). */
+const COURSE = 0.52 / STONES;
 const hex = (h: number): Color => new Color().setHex(h);
 
 /** The curved wall, with a rounded top and closed ends. */
@@ -69,6 +71,52 @@ function hijrWall(steps: number): BufferGeometry {
   return paint(g, hex(0xa89c86), true);
 }
 
+/** How deep the shaft of the well goes (m). */
+const SHAFT = 9;
+
+/** A ring of stones around the mouth of the well, from its outer foot over the top and down inside. */
+function curb(x: number, y: number, z: number, r: number, sides: number): BufferGeometry {
+  // A lathe faces outward where its outline goes up, so the outside comes first.
+  const section: Array<[number, number]> = [[r + 0.07, -0.3], [r + 0.05, 0.1], [r + 0.02, 0.5], [r, 0.7], [r - 0.04, 0.78], [r - 0.1, 0.82], [r - 0.26, 0.82], [r - 0.32, 0.785], [r - 0.36, 0.7], [r - 0.36, 0.3], [r - 0.36, -0.5]];
+  const g = new LatheGeometry(section.map(([a, b]) => new Vector2(a, b)), sides);
+  const p = g.getAttribute('position');
+  const uv = g.getAttribute('uv');
+  // Lathe surfaces need their own metres along and up. The rim is one course of coping stones, with a joint
+  // under it on either side: a joint in the bend itself would be drawn torn, as stones lie larger on a top.
+  let along = 0;
+  const way = section.map(([a, b], i) => (along += i ? Math.hypot(a - section[i - 1][0], b - section[i - 1][1]) : 0));
+  const [FROM, TO] = [3, 8];
+  const climb = way.map((m) => (m <= way[FROM] ? m - way[FROM] : m >= way[TO] ? COURSE + m - way[TO] : (COURSE * (m - way[FROM])) / (way[TO] - way[FROM])));
+  for (let i = 0; i < p.count; i++) {
+    const [px, py, pz] = [p.getX(i), p.getY(i), p.getZ(i)];
+    const a = Math.atan2(pz, px);
+    uv.setXY(i, uv.getX(i) * Math.PI * 2 * r * STONES, climb[i % section.length] * STONES);
+    // Laid by hand: the stones do not lie quite even, and hands and ropes have worn the rim.
+    const out = 1 + 0.013 * uneven.noise(Math.cos(a) * 3, Math.sin(a) * 3 + py * 2.4);
+    const worn = py > 0.6 ? 0.022 * uneven.noise(Math.cos(a) * 2.6 + 9, Math.sin(a) * 2.6) : 0;
+    p.setXYZ(i, px * out, py + worn, pz * out);
+  }
+  g.translate(x, y, z);
+  return paint(g, hex(0xa99d87), true);
+}
+
+/** The lined shaft below, darker the deeper it goes. */
+function shaft(x: number, y: number, z: number, r: number, sides: number): BufferGeometry {
+  const rings = 14;
+  const g = new LatheGeometry(Array.from({ length: rings + 1 }, (_, i) => new Vector2(r, -0.4 - ((SHAFT - 0.4) * i) / rings)), sides);
+  const p = g.getAttribute('position');
+  const uv = g.getAttribute('uv');
+  for (let i = 0; i < p.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * 2 * r * STONES, p.getY(i) * STONES);
+  paint(g, hex(0xa09480), true);
+  const c = g.getAttribute('color');
+  for (let i = 0; i < p.count; i++) {
+    const light = 0.05 + 0.6 * Math.exp((p.getY(i) + 0.4) * 0.62);
+    c.setXYZ(i, c.getX(i) * light, c.getY(i) * light, c.getZ(i) * light);
+  }
+  g.translate(x, y, z);
+  return g;
+}
+
 export class Sanctuary {
   readonly object = new Group();
   private readonly materials: Material[] = [];
@@ -88,16 +136,25 @@ export class Sanctuary {
     const { x, z, radius: r } = ZAMZAM;
     const y = terrainHeight(x, z);
     out.at(x, z, y);
-    const curb = new LatheGeometry([[r - 0.36, -1.6], [r - 0.36, 0.72], [r - 0.3, 0.8], [r - 0.08, 0.82], [r, 0.74], [r + 0.05, -0.3]].map(([a, b]) => new Vector2(a, b)), low ? 16 : 36);
-    curb.translate(x, y, z);
-    // Lathe surfaces need their own metres along and up.
-    const p = curb.getAttribute('position');
-    const uv = curb.getAttribute('uv');
-    for (let i = 0; i < p.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * 2 * r * STONES, p.getY(i) * STONES);
-    out.add('masonry', paint(curb, hex(0xa99d87), true));
-    const dark = new LatheGeometry([new Vector2(0.001, 0), new Vector2(r - 0.34, 0)], 20);
-    dark.translate(x, y - 0.9, z);
-    out.add('dark', paint(dark, hex(0x05070a)));
+    const sides = low ? 40 : 72;
+    out.add('masonry', curb(x, y, z, r, sides));
+    // The shaft goes down out of the light, to water far below. Its base is put deep, so no earth splashes on its stones.
+    out.at(x, z, y - 40);
+    out.add('masonry', shaft(x, y, z, r - 0.36, sides));
+    const water = new CircleGeometry(r - 0.34, sides);
+    water.rotateX(-Math.PI / 2);
+    water.translate(x, y - SHAFT + 0.4, z);
+    out.add('dark', paint(water, hex(0x1f4650)));
+    out.at(x, z, y);
+    // The ground runs on under the curb. This lid is seen by the depth buffer alone and keeps it out of the shaft.
+    const lid = new CircleGeometry(r - 0.37, sides);
+    lid.rotateX(-Math.PI / 2);
+    lid.translate(x, y + 0.12, z);
+    const mask = new Mesh(lid, new MeshBasicMaterial({ colorWrite: false }));
+    mask.name = 'well-mouth';
+    mask.renderOrder = 1;
+    this.materials.push(mask.material);
+    this.object.add(mask);
     const wood = hex(0x59452f);
     const lean = 0.1;
     for (const s of [-1, 1]) {
@@ -127,7 +184,7 @@ export class Sanctuary {
       }
       const clay = [0x9c7350, 0x8a6446, 0xab8160].map(hex);
       const jars: Array<[number, number, number, number]> = [[1.1, 2.15, 0, 0.72], [1.7, 1.95, 1, 0.8], [2.1, 1.35, 0, 0.6], [-1.9, -1.7, 1, 0.74]];
-      jars.forEach(([dx, dz, kind, size], i) => out.add('clay', jar(kind, x + dx, terrainHeight(x + dx, z + dz) - 0.03, z + dz, size, rng() * 6, clay[i % 3], 14), 'fine'));
+      jars.forEach(([dx, dz, kind, size], i) => out.add('clay', jar(kind, x + dx, terrainHeight(x + dx, z + dz) - 0.03, z + dz, size, rng() * 6, clay[i % 3], 30), 'fine'));
       // A stone trough.
       out.add('stone', mud({ w: 1.7, d: 0.72, radius: 0.12, wobble: 0.03, step: 0.6, rings: [[0, 0], [0.02, 0.4], [0.05, 0.44], [0.12, 0.44], [0.16, 0.3]] }, x - 0.4, y - 0.06, z - r - 1.15, 0.2, hex(0x9a8f7c)));
       // Stones to sit on, near the open side.

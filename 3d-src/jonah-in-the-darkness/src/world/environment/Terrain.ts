@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { HARBOR_Z, REST, SHORE_Z, coastX, inland, terrainHeight } from '../layout';
+import { addRelief } from '../../gfx/relief';
 
 /**
  * Coordinates along one axis: fine spacing inside `dense` ranges, growing
@@ -143,6 +144,7 @@ export class Terrain implements WorldSystem {
           }`,
         );
     };
+    addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geo, mat);
     this.mesh.name = 'TerrainMesh';
     this.mesh.frustumCulled = false;

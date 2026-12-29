@@ -6,7 +6,7 @@
 import { ACESFilmicToneMapping, Mesh, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, Scene, Vector3, WebGLRenderer, type Material } from 'three';
 import type { FrameContext, QualityProfile, WalkWorld } from '../core/types';
 import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
-import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice } from '../core/quality';
+import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, qualityProfile } from '../core/quality';
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
 import { ListenerBag } from '../core/events';
 import { clamp } from '../core/math';
@@ -177,7 +177,7 @@ export class App {
     };
     const level = this.settings.quality === 'auto' ? detectAutoQuality(probeGl) : this.settings.quality;
     releaseProbe(probeGl);
-    const q = (this.quality = this.ctx.quality = QUALITY_PRESETS[level]);
+    const q = (this.quality = this.ctx.quality = qualityProfile(level));
 
     const renderer = new WebGLRenderer({ antialias: q.antialias, powerPreference: 'high-performance', alpha: false, stencil: false });
     this.renderer = renderer;
@@ -323,7 +323,7 @@ export class App {
     const U = this.uniforms;
     const { exposure } = m.atmosphere;
     renderer.toneMappingExposure = exposure;
-    if (this.post) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: U.uNight.value, sunDir: U.uKeyDir.value, sunColor: U.uKeyColor.value });
+    if (this.post && !this.dynRes?.exhausted) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: U.uNight.value, sunDir: U.uKeyDir.value, sunColor: U.uKeyColor.value });
     else renderer.render(this.scene, this.camera);
     this.dynRes?.update(frameMs);
   }
@@ -621,7 +621,7 @@ export class App {
     }
     if (changed.includes('reducedMotion')) this.reducedMotion = resolveReducedMotion(this.settings);
     if (changed.includes('people') && this.m) this.m.folk.object.visible = this.settings.people;
-    if (changed.includes('quality')) this.applyQuality(QUALITY_PRESETS[this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality]);
+    if (changed.includes('quality')) this.applyQuality(qualityProfile(this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality));
   }
 
   private applyQuality(q: QualityProfile): void {

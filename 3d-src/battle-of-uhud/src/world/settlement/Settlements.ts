@@ -6,6 +6,7 @@ import { CAMEL_COATS, CAMEL_HIP, HORSE_COATS, HORSE_HIP, animalGeometry, animalM
 import { colorize, merge, place } from '../geo';
 import { type Placement, campAnimals, campFires, campTents, medinaHouses, memorialStones } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { perPoint } from '../../gfx/whole';
 
 /** A low, black goat-hair tent (reconstruction): a sagging ridge on poles, open at the front. */
 function tentGeometry(): THREE.BufferGeometry {
@@ -50,11 +51,12 @@ function tentGeometry(): THREE.BufferGeometry {
 
 /** A grave marker: a low, rough upright stone (reconstruction). */
 function stoneGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(0.5, 0);
+  const g = new THREE.DodecahedronGeometry(0.5, 1);
   const p = g.attributes.position;
   const rng = createRng(5);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.85 + rng() * 0.25;
+    const k = 0.85 + rough(i) * 0.25;
     p.setXYZ(i, p.getX(i) * k * 0.55, Math.max(0, p.getY(i) * k + 0.25) * 0.9, p.getZ(i) * k * 0.3);
   }
   g.computeVertexNormals();

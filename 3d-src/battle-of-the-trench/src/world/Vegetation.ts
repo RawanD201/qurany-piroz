@@ -40,6 +40,7 @@ import { harraMask, salRadius, terrainHeight, trenchDistance } from './terrainHe
 import { groveMask } from './Terrain';
 import { GeoBuilder, tint } from './geo';
 import { BASALT_GLSL, patchSurface } from './shaders';
+import { perPoint, smoothNormals } from '../gfx/whole';
 
 export interface VegetationOptions {
   quality: QualityProfile;
@@ -174,11 +175,12 @@ function buildAcacia(seed: number): BufferGeometry {
     const r = Math.sqrt(rand()) * 1.8;
     const g = new IcosahedronGeometry(1, 1);
     const p = g.getAttribute('position');
+    const rough = perPoint(g, rand);
     for (let k = 0; k < p.count; k++) {
-      const j = 0.8 + rand() * 0.4;
+      const j = 0.8 + rough(k) * 0.4;
       p.setXYZ(k, p.getX(k) * j, p.getY(k) * j, p.getZ(k) * j);
     }
-    g.computeVertexNormals();
+    smoothNormals(g);
     g.scale(1.0 + rand() * 0.6, 0.36 + rand() * 0.2, 0.9 + rand() * 0.6);
     g.translate(Math.cos(a) * r, 2.75 + rand() * 0.5 - r * 0.08, Math.sin(a) * r);
     b.add(g, tint([0x5f6836, 0x69713c, 0x565f30][i % 3], 0.85 + rand() * 0.3));
@@ -190,13 +192,14 @@ function buildShrub(seed: number): BufferGeometry {
   const rand = mulberry32(seed);
   const b = new GeoBuilder();
   for (let i = 0; i < 6; i++) {
-    const g = new IcosahedronGeometry(0.22 + rand() * 0.16, 0);
+    const g = new IcosahedronGeometry(0.22 + rand() * 0.16, 1);
     const p = g.getAttribute('position');
+    const rough = perPoint(g, rand);
     for (let k = 0; k < p.count; k++) {
-      const j = 0.75 + rand() * 0.5;
+      const j = 0.75 + rough(k) * 0.5;
       p.setXYZ(k, p.getX(k) * j, p.getY(k) * j * 0.7, p.getZ(k) * j);
     }
-    g.computeVertexNormals();
+    smoothNormals(g);
     const a = (i / 6) * Math.PI * 2 + rand();
     const r = 0.15 + rand() * 0.35;
     g.translate(Math.cos(a) * r, 0.18 + rand() * 0.28, Math.sin(a) * r);
@@ -223,7 +226,7 @@ function buildBoulder(seed: number, detail = 1): BufferGeometry {
     const n = 0.78 + 0.38 * worldNoise.noise(p.getX(i) * 1.6 + seed, p.getZ(i) * 1.6 + p.getY(i) * 1.2);
     p.setXYZ(i, p.getX(i) * n, p.getY(i) * n * 0.62, p.getZ(i) * n);
   }
-  g.computeVertexNormals();
+  smoothNormals(g);
   g.setAttribute('color', new BufferAttribute(new Float32Array(p.count * 3).fill(0.95), 3));
   return g;
 }

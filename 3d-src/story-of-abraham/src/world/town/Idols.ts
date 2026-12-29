@@ -131,7 +131,7 @@ function block(c: Cut, h: number, seed: number, fine: number, outer: Color, inne
         const lo = edge(c.y0, p[0], p[2]) - c.y0 * h;
         const hi = edge(c.y1, p[0], p[2]) - c.y1 * h;
         return [p[0], p[1] + lo * (1 - v) + hi * v, p[2]];
-      }, inner, first);
+      }, inner, !first);
     }
   }
   const g = new BufferGeometry();

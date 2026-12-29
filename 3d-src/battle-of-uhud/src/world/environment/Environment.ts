@@ -6,6 +6,7 @@ import { Sky } from './Sky';
 import { Terrain } from './Terrain';
 import { TimeOfDay } from './TimeOfDay';
 import { Vegetation } from './Vegetation';
+import { fitShadowOffset } from '../../gfx/shadowOffset';
 
 export interface EnvironmentOptions {
   shared: SharedUniforms;
@@ -43,8 +44,6 @@ export class Environment {
     const key = this.timeOfDay.keyLight;
     key.castShadow = opts.quality.shadows;
     key.shadow.mapSize.set(opts.quality.shadowMapSize, opts.quality.shadowMapSize);
-    key.shadow.bias = -0.0004;
-    key.shadow.normalBias = 0.6;
     key.shadow.camera.near = 10;
     key.shadow.camera.far = 2600;
     this.object.add(this.sky.mesh, this.terrain.mesh, this.vegetation.object, key, key.target, this.timeOfDay.hemi);
@@ -96,6 +95,7 @@ export class Environment {
       cam.bottom = -r;
       cam.updateProjectionMatrix();
     }
+    fitShadowOffset(key.shadow);
   }
 
   dispose(): void {

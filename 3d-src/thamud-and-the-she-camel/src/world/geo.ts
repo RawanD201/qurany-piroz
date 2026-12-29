@@ -8,15 +8,14 @@ import {
   Color,
   CylinderGeometry,
   Euler,
-  LatheGeometry,
   Matrix4,
   PlaneGeometry,
   Quaternion,
-  Vector2,
   Vector3,
   type BufferGeometry,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { turned } from './turned';
 
 const tmpM = new Matrix4();
 const tmpQ = new Quaternion();
@@ -46,7 +45,7 @@ export class GeoBuilder {
 
   /** Lathe around +Y from (radius, height) profile points, placed at (x, y, z). */
   lathe(x: number, y: number, z: number, profile: ReadonlyArray<readonly [number, number]>, segments: number, color: Color | number): this {
-    const g = new LatheGeometry(profile.map(([r, h]) => new Vector2(r, h)), segments);
+    const g = turned(profile, segments);
     this.place(g, x, y, z, 0, 0, 0, color);
     return this;
   }

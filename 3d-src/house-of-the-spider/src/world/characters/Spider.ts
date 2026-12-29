@@ -131,22 +131,52 @@ function abdomenTexture(male: boolean): THREE.CanvasTexture {
   return tex;
 }
 
-/** A unit leg segment along +y (0..1), tapering, with light and dark bands. */
-function legSegmentGeometry(): THREE.BufferGeometry {
-  const g = new THREE.CylinderGeometry(0.62, 1, 1, 7, 6, false);
-  g.translate(0, 0.5, 0);
-  const pos = g.getAttribute('position') as THREE.BufferAttribute;
-  const colors = new Float32Array(pos.count * 3);
+/** Thickness along a leg: [place 0..1, radius]. The thigh swells; the shin narrows joint by joint to a fine foot. */
+const THIGH: ReadonlyArray<readonly [number, number]> = [[0, 0.72], [0.06, 0.95], [0.25, 1.12], [0.55, 1.04], [0.85, 0.84], [0.95, 0.9], [1, 0.8]];
+const SHIN: ReadonlyArray<readonly [number, number]> = [[0, 0.95], [0.06, 1.08], [0.25, 0.98], [0.44, 0.76], [0.47, 0.64], [0.5, 0.7], [0.68, 0.52], [0.84, 0.42], [0.86, 0.35], [0.95, 0.28], [0.99, 0.18], [1, 0.02]];
+
+/** A unit leg segment along +y (0..1) with light and dark bands and fine spines. */
+function legSegmentGeometry(profile: ReadonlyArray<readonly [number, number]>, seed: number): THREE.BufferGeometry {
+  const radius = (y: number): number => {
+    const k = Math.max(1, profile.findIndex((e) => e[0] >= y));
+    const [a, b] = [profile[k - 1], profile[k]];
+    return a[1] + ((b[1] - a[1]) * (y - a[0])) / (b[0] - a[0]);
+  };
+  const outline: THREE.Vector2[] = [];
+  for (let k = 0; k <= 40; k++) outline.push(new THREE.Vector2(radius(k / 40), k / 40));
+  const tube = new THREE.LatheGeometry(outline, 14).toNonIndexed();
+  tube.deleteAttribute('uv');
+  const pos = Array.from(tube.getAttribute('position').array);
+  const nrm = Array.from(tube.getAttribute('normal').array);
+  tube.dispose();
+  const skin = pos.length / 3;
+  const rng = createRng(seed);
+  for (let k = 0; k < 26; k++) {
+    const y = 0.08 + rng() * 0.84;
+    const a = rng() * Math.PI * 2;
+    const r = radius(y);
+    const long = 0.7 + rng() * 0.9;
+    const at = (turn: number, up: number, out: number): number[] => [Math.cos(a + turn) * out, up, Math.sin(a + turn) * out];
+    const tip = at(0, Math.min(1, y + 0.05 + rng() * 0.02), r + long);
+    const foot = [at(-0.12, y, r * 0.95), at(0.12, y, r * 0.95), at(0, y + 0.012, r * 0.95)];
+    for (let e = 0; e < 3; e++) {
+      pos.push(...foot[e], ...tip, ...foot[(e + 1) % 3]);
+      for (let v = 0; v < 3; v++) nrm.push(Math.cos(a), 0, Math.sin(a));
+    }
+  }
   const light = new THREE.Color(0xb48a5a);
   const dark = new THREE.Color(0x3a2414);
   const c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    const band = smooth01((Math.sin(y * Math.PI * 2 * 1.5 + 0.6) + 0.2) * 2);
+  const colors: number[] = [];
+  for (let i = 0; i < pos.length / 3; i++) {
+    const band = i < skin ? smooth01((Math.sin(pos[i * 3 + 1] * Math.PI * 2 * 1.5 + 0.6) + 0.2) * 2) : 0.1;
     c.copy(dark).lerp(light, band * 0.85);
-    colors.set([c.r, c.g, c.b], i * 3);
+    colors.push(c.r, c.g, c.b);
   }
-  g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   return g;
 }
 
@@ -166,7 +196,9 @@ export class Spider implements WorldSystem {
   readonly male: boolean;
   private readonly p: Proportions;
   private readonly legs: Leg[] = [];
+  /** Thighs, and below the knee the shins. */
   private readonly legMesh: THREE.InstancedMesh;
+  private readonly shinMesh: THREE.InstancedMesh;
   private readonly kneeMesh: THREE.InstancedMesh;
   private readonly materials: Array<THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial> = [];
   private readonly baseColors: THREE.Color[] = [];
@@ -224,8 +256,8 @@ export class Spider implements WorldSystem {
     const eyeMat = mat({ color: 0x050403, roughness: 0.12, metalness: 0.4 }, false);
     const fangMat = mat({ color: 0x2a1a10, roughness: 0.35 });
 
-    const sphere = new THREE.SphereGeometry(1, 28, 20);
-    const small = new THREE.SphereGeometry(1, 10, 8);
+    const sphere = new THREE.SphereGeometry(1, 48, 32);
+    const small = new THREE.SphereGeometry(1, 16, 12);
     this.geometries.push(sphere, small);
 
     this.abdomen = new THREE.Mesh(sphere, bodyMat);
@@ -295,11 +327,14 @@ export class Spider implements WorldSystem {
     this.root.add(spin);
 
     // Legs.
-    const segGeo = legSegmentGeometry();
-    this.geometries.push(segGeo);
-    this.legMesh = new THREE.InstancedMesh(segGeo, legMat, 16);
+    const thigh = legSegmentGeometry(THIGH, 71);
+    const shin = legSegmentGeometry(SHIN, 72);
+    this.geometries.push(thigh, shin);
+    this.legMesh = new THREE.InstancedMesh(thigh, legMat, 8);
+    this.shinMesh = new THREE.InstancedMesh(shin, legMat, 8);
     this.kneeMesh = new THREE.InstancedMesh(small, legMat, 8);
     this.legMesh.frustumCulled = false;
+    this.shinMesh.frustumCulled = false;
     this.kneeMesh.frustumCulled = false;
     for (let i = 0; i < 4; i++) {
       for (const side of [-1, 1] as const) {
@@ -326,9 +361,9 @@ export class Spider implements WorldSystem {
         });
       }
     }
-    this.root.add(this.legMesh, this.kneeMesh);
+    this.root.add(this.legMesh, this.shinMesh, this.kneeMesh);
     this.object.add(this.root);
-    for (const o of [this.abdomen, ceph, this.legMesh]) {
+    for (const o of [this.abdomen, ceph, this.legMesh, this.shinMesh]) {
       o.userData.hotspot = opts.hotspot;
       this.pickables.push(o);
     }
@@ -556,6 +591,7 @@ export class Spider implements WorldSystem {
       i++;
     }
     this.legMesh.instanceMatrix.needsUpdate = true;
+    this.shinMesh.instanceMatrix.needsUpdate = true;
     this.kneeMesh.instanceMatrix.needsUpdate = true;
   }
 
@@ -586,23 +622,23 @@ export class Spider implements WorldSystem {
     const knee = this.kneeV.copy(H).addScaledVector(d, leg.a * cosA).addScaledVector(up, leg.a * sinA);
     const footEnd = this.tmp.copy(H).addScaledVector(d, dist);
     const r = this.p.legRadius * (leg.index === 2 ? 0.85 : 1);
-    this.setSegment(i * 2, H, knee, r);
-    this.setSegment(i * 2 + 1, knee, footEnd, r * 0.72);
+    this.setSegment(this.legMesh, i, H, knee, r);
+    this.setSegment(this.shinMesh, i, knee, footEnd, r * 0.8);
     this.q.identity();
-    this.sc.setScalar(r * 1.05);
+    this.sc.setScalar(r * 0.92);
     this.m4.compose(knee, this.q, this.sc);
     this.kneeMesh.setMatrixAt(i, this.m4);
   }
 
   private readonly segDir = new THREE.Vector3();
 
-  private setSegment(idx: number, a: THREE.Vector3, b: THREE.Vector3, r: number): void {
+  private setSegment(mesh: THREE.InstancedMesh, idx: number, a: THREE.Vector3, b: THREE.Vector3, r: number): void {
     const dir = this.segDir.copy(b).sub(a);
     const len = dir.length();
     if (len > 1e-6) this.q.setFromUnitVectors(Y, dir.multiplyScalar(1 / len));
     this.sc.set(r, len, r);
     this.m4.compose(a, this.q, this.sc);
-    this.legMesh.setMatrixAt(idx, this.m4);
+    mesh.setMatrixAt(idx, this.m4);
   }
 
   dispose(): void {
@@ -610,6 +646,7 @@ export class Spider implements WorldSystem {
     for (const m of this.materials) m.dispose();
     this.texture.dispose();
     this.legMesh.dispose();
+    this.shinMesh.dispose();
     this.kneeMesh.dispose();
     this.object.removeFromParent();
   }

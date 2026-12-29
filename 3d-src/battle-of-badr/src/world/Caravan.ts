@@ -84,7 +84,7 @@ if (fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) 
         .replace('#include <begin_vertex>', `#include <begin_vertex>\nvFade = aFade;\n${GAIT_VERTEX}`);
       dither(shader);
     };
-    const personMat = new MeshStandardMaterial({ roughness: 0.93 });
+    const personMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.93 });
     personMat.customProgramCacheKey = () => 'bd-caravan-person';
     personMat.onBeforeCompile = (shader) => {
       shader.vertexShader = shader.vertexShader
@@ -106,7 +106,7 @@ if (fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) 
     const c = new Color();
     for (let i = 0; i < this.n; i++) this.camels.setColorAt(i, c.setHex([0xc9a77f, 0xb8946b, 0xd6bc94, 0xa98460][Math.floor(rand() * 4)]));
 
-    const personGeo = buildPerson();
+    const personGeo = buildPerson(q.level === 'low');
     this.peopleFade = new InstancedBufferAttribute(new Float32Array(this.nPeople), 1);
     this.peopleFade.setUsage(DynamicDrawUsage);
     personGeo.setAttribute('aFade', this.peopleFade);

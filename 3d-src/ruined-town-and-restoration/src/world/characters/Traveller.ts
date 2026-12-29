@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { clamp01, damp, lerp, smooth01 } from '../../core/math';
 import type { FrameContext, TravellerState, WorldSystem } from '../../core/types';
 import { LOCATIONS, ROAD_SW, closestOnPolyline, pointOnPolyline } from '../layout';
+import { turned } from '../turned';
 
 /**
  * The man who passed by the town (2:259). The Quran does not name him or
@@ -102,6 +103,8 @@ export class Traveller implements WorldSystem {
     };
     const robe = mat(ROBE);
     const cloth = mat(CLOTH);
+    // The head cloth hangs open: it is also seen from inside.
+    cloth.side = THREE.DoubleSide;
     const sash = mat(SASH);
     const skin = mat(SKIN, 0.85);
     const sandal = mat(SANDAL);
@@ -125,7 +128,7 @@ export class Traveller implements WorldSystem {
     this.body.add(this.hips);
     this.hips.add(this.torso);
     // Torso: a robe over the chest, tapering to the shoulders.
-    const torsoGeo = new THREE.LatheGeometry(
+    const torsoGeo = turned(
       [
         [0.0, 0.0],
         [0.17, 0.0],
@@ -135,7 +138,7 @@ export class Traveller implements WorldSystem {
         [0.16, 0.54],
         [0.07, 0.6],
         [0.0, 0.6],
-      ].map(([r, y]) => new THREE.Vector2(r, y)),
+      ],
       12,
     );
     torsoGeo.scale(1.1, 1, 0.78);
@@ -188,7 +191,7 @@ export class Traveller implements WorldSystem {
       this.legs.push({ hip, knee });
     }
     // The skirt of the robe, from the waist to the ankles.
-    const skirtGeo = new THREE.LatheGeometry(
+    const skirtGeo = turned(
       [
         [0.0, 0.02],
         [0.2, 0.02],
@@ -196,7 +199,7 @@ export class Traveller implements WorldSystem {
         [0.25, -0.55],
         [0.29, -0.86],
         [0.0, -0.86],
-      ].map(([r, y]) => new THREE.Vector2(r, y)),
+      ],
       12,
     );
     skirtGeo.scale(1.08, 1, 0.86);

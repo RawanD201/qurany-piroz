@@ -116,6 +116,9 @@ export class SolomonLight implements WorldSystem {
           vec3 col = core * (0.72 + 0.9 * rim) * drift;
           float a = (0.62 + 0.38 * rim) * uOpacity;
           gl_FragColor = vec4(col, a);
+          // These are screen colours: made linear, so that both ways of drawing show them alike.
+          gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+          #include <colorspace_fragment>
         }
       `,
       transparent: true,

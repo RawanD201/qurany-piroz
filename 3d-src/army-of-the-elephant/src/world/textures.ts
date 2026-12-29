@@ -99,10 +99,10 @@ export function createWallTextures(size = 512): { map: THREE.CanvasTexture; norm
       const joint = (1 - clamp01(edge * 7)) * 0.75;
       const tone = hash2(stoneId, row, 41);
       // Stone: grey-brown granite and darker basalt-like pieces.
-      const dark = tone < 0.3 ? 0.72 : 1;
-      const sr = (122 + (tone - 0.5) * 46 + (fine - 0.5) * 30) * dark;
-      const sg = (114 + (tone - 0.5) * 40 + (fine - 0.5) * 26) * dark;
-      const sb = (106 + (tone - 0.5) * 36 + (fine - 0.5) * 22) * dark;
+      const dark = tone < 0.3 ? 0.88 : 1;
+      const sr = (150 + (tone - 0.5) * 46 + (fine - 0.5) * 30) * dark;
+      const sg = (138 + (tone - 0.5) * 40 + (fine - 0.5) * 26) * dark;
+      const sb = (122 + (tone - 0.5) * 36 + (fine - 0.5) * 22) * dark;
       // Clay (joints and render): pale, dusty ochre.
       const cr = 184 + (blot - 0.5) * 24 + (fine - 0.5) * 14;
       const cg = 164 + (blot - 0.5) * 20 + (fine - 0.5) * 12;
@@ -120,7 +120,7 @@ export function createWallTextures(size = 512): { map: THREE.CanvasTexture; norm
   const { canvas, ctx } = makeCanvas(size, size);
   ctx.putImageData(new ImageData(color, size, size), 0, 0);
   const n = makeCanvas(size, size);
-  n.ctx.putImageData(new ImageData(normalsFromHeight(height, size, 3.6), size, size), 0, 0);
+  n.ctx.putImageData(new ImageData(normalsFromHeight(height, size, 2), size, size), 0, 0);
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   const normalMap = new THREE.CanvasTexture(n.canvas);

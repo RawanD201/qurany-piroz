@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createRng } from '../../core/noise';
+import { perPoint, smoothNormals } from '../../gfx/whole';
 
 /**
  * An umbrella acacia (original low-poly model), the common tree of the Hijaz
@@ -22,7 +23,7 @@ export function acaciaGeometry(seed: number, opts: { height?: number; spread?: n
     const ng = g.index ? g.toNonIndexed() : g;
     if (ng !== g) g.dispose();
     if (ng.attributes.uv) ng.deleteAttribute('uv');
-    ng.computeVertexNormals();
+    smoothNormals(ng);
     const n = ng.attributes.position.count;
     const col = new Float32Array(n * 3);
     const sw = new Float32Array(n);
@@ -77,9 +78,10 @@ export function acaciaGeometry(seed: number, opts: { height?: number; spread?: n
     for (let i = 0; i < n; i++) {
       const g = new THREE.IcosahedronGeometry(1, 1);
       const pos = g.attributes.position;
+      const rough = perPoint(g, rng);
       for (let v = 0; v < pos.count; v++) {
-        const k = 0.75 + rng() * 0.5;
-        pos.setXYZ(v, pos.getX(v) * k, pos.getY(v) * (0.7 + rng() * 0.6), pos.getZ(v) * k);
+        const k = 0.75 + rough(v) * 0.5;
+        pos.setXYZ(v, pos.getX(v) * k, pos.getY(v) * (0.7 + rough(v) * 0.6), pos.getZ(v) * k);
       }
       const rx = spread * (0.38 + rng() * 0.2);
       const rz = spread * (0.38 + rng() * 0.2);

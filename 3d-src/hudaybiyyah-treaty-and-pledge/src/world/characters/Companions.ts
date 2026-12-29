@@ -6,7 +6,8 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { LOCATIONS, type Slot, campSlots, hadyGatherSlots, meetingSeats, meetingWatchSlots, pledgeSlots } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { type Column, type ColumnKind, type ColumnPose } from './column';
-import { IHRAM_COLORS, figureMaterial, ihramGeometry, seatedGeometry } from './figures';
+import { IHRAM_COLORS, figureMaterial } from './figures';
+import { pilgrimGeometry, seatedGeometry } from './pilgrim';
 
 type Mode = 'hidden' | 'column' | 'walk' | 'slot';
 
@@ -100,8 +101,9 @@ export class Companions {
       }
       return { mesh, attr };
     };
-    const st = make(ihramGeometry(), 'Companions');
-    const se = make(seatedGeometry(false), 'CompanionsSeated');
+    const lite = opts.quality.level !== 'high';
+    const st = make(pilgrimGeometry(lite), 'Companions');
+    const se = make(seatedGeometry(lite), 'CompanionsSeated');
     this.standing = st.mesh;
     this.walkStand = st.attr;
     this.seated = se.mesh;

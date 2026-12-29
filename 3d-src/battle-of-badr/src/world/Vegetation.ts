@@ -29,6 +29,7 @@ import { CAIRNS } from './Camps';
 import { GeoBuilder, tint } from './geo';
 import { ROCK_GLSL, patchSurface } from './shaders';
 import type { PathXZ } from './path';
+import { perPoint, smoothNormals } from '../gfx/whole';
 
 export interface VegetationOptions {
   quality: QualityProfile;
@@ -130,11 +131,12 @@ function buildAcacia(seed: number): BufferGeometry {
     const r = Math.sqrt(rand()) * 2.0;
     const g = new IcosahedronGeometry(1, 1);
     const p = g.getAttribute('position');
+    const rough = perPoint(g, rand);
     for (let k = 0; k < p.count; k++) {
-      const j = 0.8 + rand() * 0.4;
+      const j = 0.8 + rough(k) * 0.4;
       p.setXYZ(k, p.getX(k) * j, p.getY(k) * j, p.getZ(k) * j);
     }
-    g.computeVertexNormals();
+    smoothNormals(g);
     g.scale(1.0 + rand() * 0.6, 0.38 + rand() * 0.2, 0.9 + rand() * 0.6);
     g.translate(Math.cos(a) * r, 2.85 + rand() * 0.55 - r * 0.08, Math.sin(a) * r);
     b.add(g, tint([0x5c6834, 0x67733b, 0x535f2e][i % 3], 0.85 + rand() * 0.3));
@@ -148,13 +150,14 @@ function buildShrub(seed: number): BufferGeometry {
   // A low, open desert shrub: several irregular clumps and a few bare twigs.
   const n = 7;
   for (let i = 0; i < n; i++) {
-    const g = new IcosahedronGeometry(0.22 + rand() * 0.16, 0);
+    const g = new IcosahedronGeometry(0.22 + rand() * 0.16, 1);
     const p = g.getAttribute('position');
+    const rough = perPoint(g, rand);
     for (let k = 0; k < p.count; k++) {
-      const j = 0.75 + rand() * 0.5;
+      const j = 0.75 + rough(k) * 0.5;
       p.setXYZ(k, p.getX(k) * j, p.getY(k) * j * 0.7, p.getZ(k) * j);
     }
-    g.computeVertexNormals();
+    smoothNormals(g);
     const a = (i / n) * Math.PI * 2 + rand();
     const r = 0.15 + rand() * 0.35;
     g.translate(Math.cos(a) * r, 0.18 + rand() * 0.28, Math.sin(a) * r);
@@ -324,7 +327,7 @@ export class Vegetation implements SceneModule {
         const n = 0.8 + 0.35 * worldNoise.noise(p.getX(i) * 1.7 + 3, p.getZ(i) * 1.7 + p.getY(i));
         p.setXYZ(i, p.getX(i) * n, p.getY(i) * n * 0.7, p.getZ(i) * n);
       }
-      stoneGeo.computeVertexNormals();
+      smoothNormals(stoneGeo);
       stoneGeo.setAttribute('color', new BufferAttribute(new Float32Array(p.count * 3).fill(0.93), 3));
     }
     this.geometries.push(stoneGeo);

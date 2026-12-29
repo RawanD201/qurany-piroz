@@ -2,14 +2,15 @@
  * Graphics quality presets, automatic selection and dynamic resolution.
  */
 import type { WebGLRenderer } from 'three';
+import { AdaptiveResolution, chooseLevel, fitToScreen, readMachine } from './device';
 import type { QualityLevel, QualityProfile } from './types';
 
 export const QUALITY_PRESETS: Readonly<Record<QualityLevel, QualityProfile>> = {
   low: {
     level: 'low',
     minPixelRatio: 0.6,
-    maxPixelRatio: 1,
-    antialias: false,
+    maxPixelRatio: 1.25,
+    antialias: true,
     shadows: false,
     shadowMapSize: 512,
     patchCell: 6.5,
@@ -54,74 +55,43 @@ export function isTouchDevice(): boolean {
   }
 }
 
-/**
- * Heuristic quality selection. Errs toward lower settings on phones and tablets;
- * dynamic resolution then refines the pixel ratio at run time.
- */
+/** The level that suits this device (see device.ts). */
 export function detectAutoQuality(gl?: WebGL2RenderingContext | null): QualityLevel {
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  const cores = nav.hardwareConcurrency || 4;
-  const memory = nav.deviceMemory ?? 4;
-  const touch = isTouchDevice();
-  const smallScreen = Math.min(window.screen.width, window.screen.height) < 600;
-
-  let renderer = '';
-  try {
-    if (gl) {
-      const ext = gl.getExtension('WEBGL_debug_renderer_info');
-      renderer = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '').toLowerCase();
-    }
-  } catch {
-    renderer = '';
-  }
-  const weakGpu = /(swiftshader|llvmpipe|software|mali-4|mali-t|adreno \(tm\) [3-5]\d\d|powervr|intel\(r\) hd graphics [2-5]\d{2,3})/.test(renderer);
-
-  if (weakGpu || memory <= 2 || cores <= 2) return 'low';
-  if (touch && smallScreen) return 'low';
-  if (touch) return 'medium';
-  if (cores >= 8 && memory >= 8) return 'high';
-  return 'medium';
+  return chooseLevel(readMachine(gl));
 }
 
-/**
- * Adjusts the renderer pixel ratio between the profile's bounds based on a
- * rolling average of frame times. Changes are gradual to avoid oscillation.
- */
-export class DynamicResolution {
-  private avg = 16.7;
-  private timer = 0;
-  private current: number;
+/** A level's settings, fitted to the screen. */
+export function qualityProfile(level: QualityLevel): QualityProfile {
+  return fitToScreen(QUALITY_PRESETS[level]);
+}
 
-  constructor(private readonly renderer: WebGLRenderer, private profile: QualityProfile) {
-    this.current = Math.min(window.devicePixelRatio || 1, profile.maxPixelRatio);
-    this.renderer.setPixelRatio(this.current);
+/** Keeps the renderer's pixel ratio between the profile's bounds, as high as the frames allow. */
+export class DynamicResolution {
+  private readonly adaptive = new AdaptiveResolution();
+  private top = 1;
+
+  constructor(private readonly renderer: WebGLRenderer, profile: QualityProfile) {
+    this.setProfile(profile);
   }
 
   get pixelRatio(): number {
-    return this.current;
+    return this.top * this.adaptive.scale;
+  }
+
+  /** Not even the fewest pixels run smoothly here. */
+  get exhausted(): boolean {
+    return this.adaptive.exhausted;
   }
 
   setProfile(profile: QualityProfile): void {
-    this.profile = profile;
-    this.current = Math.min(window.devicePixelRatio || 1, profile.maxPixelRatio);
-    this.renderer.setPixelRatio(this.current);
-    this.timer = 0;
+    this.top = Math.min(window.devicePixelRatio || 1, profile.maxPixelRatio);
+    this.adaptive.reset();
+    this.adaptive.setMin(profile.minPixelRatio / this.top);
+    this.renderer.setPixelRatio(this.pixelRatio);
   }
 
   /** Call once per rendered frame with the real elapsed time in milliseconds. */
   update(frameMs: number): void {
-    if (frameMs <= 0 || frameMs > 250) return; // ignore stalls (tab switches, GC)
-    this.avg += (frameMs - this.avg) * 0.05;
-    this.timer += frameMs;
-    if (this.timer < 1500) return;
-    this.timer = 0;
-    const deviceMax = Math.min(window.devicePixelRatio || 1, this.profile.maxPixelRatio);
-    let next = this.current;
-    if (this.avg > 24) next = Math.max(this.profile.minPixelRatio, this.current - 0.1);
-    else if (this.avg < 14 && this.current < deviceMax) next = Math.min(deviceMax, this.current + 0.05);
-    if (Math.abs(next - this.current) > 0.001) {
-      this.current = next;
-      this.renderer.setPixelRatio(next);
-    }
+    if (this.adaptive.update(frameMs / 1000)) this.renderer.setPixelRatio(this.pixelRatio);
   }
 }

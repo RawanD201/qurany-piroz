@@ -19,16 +19,17 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  type Color,
   type Material,
 } from 'three';
 import type { FrameContext, Interactable, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32, smoothstep } from '../core/math';
 import { GeoBuilder, tint } from './geo';
+import { basin } from './basin';
 import { BASIN, DUNE, FAR_CAMP, FIELD, FIRES, NEAR_CAMP, SHELTER, TENTS, WELLS, type TentDef } from './layout';
 import { terrainHeight } from './terrainHeight';
 import { BUILD_GLSL, patchSurface } from './shaders';
+import { wellShaft } from './wellShaft';
 
 export interface CampsOptions {
   quality: QualityProfile;
@@ -58,46 +59,71 @@ function tentGeometry(t: TentDef): BufferGeometry {
   const D = t.halfZ;
   const H = t.height;
   const eave = H * 0.42;
-  const cloth = tint(t.color);
-  const inner = tint(t.color, 0.55);
   const pos: number[] = [];
   const col: number[] = [];
-  const tri = (a: number[], b: number[], d: number[], cc: Color) => {
-    pos.push(...a, ...b, ...d);
-    for (let i = 0; i < 3; i++) col.push(cc.r, cc.g, cc.b);
+  const index: number[] = [];
+  // One skin of woven strips, hanging a little between its poles; its inside is darkened in the shader.
+  const strip = [1, 0.86, 1.06, 0.8, 0.96, 1.1, 0.84, 1.02];
+  const sheet = (nu: number, nv: number, at: (u: number, v: number) => [number, number, number], shade: (v: number) => number, turn = true): void => {
+    const first = pos.length / 3;
+    for (let b = 0; b <= nv; b++) {
+      for (let a = 0; a <= nu; a++) {
+        pos.push(...P(...at(a / nu, b / nv)));
+        const k = tint(t.color, shade(b / nv));
+        col.push(k.r, k.g, k.b);
+      }
+    }
+    for (let b = 0; b < nv; b++) {
+      for (let a = 0; a < nu; a++) {
+        const k = first + b * (nu + 1) + a;
+        const [p, q] = turn ? [k + 1, k + nu + 1] : [k + nu + 1, k + 1];
+        index.push(k, p, q, q, p, k + nu + 2);
+      }
+    }
   };
-  const quad = (a: number[], b: number[], d: number[], e: number[], cc: Color) => {
-    tri(a, b, d, cc);
-    tri(a, d, e, cc);
-  };
-  // Roof: ridge along x at the centre, sloping to eaves front and back (both faces).
-  const rl = P(-W, H, 0);
-  const rr = P(W, H, 0);
-  const fl = P(-W * 1.05, eave, D);
-  const fr = P(W * 1.05, eave, D);
-  const bl = P(-W * 1.05, eave * 0.55, -D);
-  const br = P(W * 1.05, eave * 0.55, -D);
-  quad(rl, rr, fr, fl, cloth);
-  quad(rl, fl, fr, rr, inner);
-  quad(rr, rl, bl, br, cloth);
-  quad(rr, br, bl, rl, inner);
-  // Back wall down to the ground.
-  const gbl = P(-W * 1.05, 0, -D * 1.02);
-  const gbr = P(W * 1.05, 0, -D * 1.02);
-  quad(bl, br, gbr, gbl, cloth);
-  quad(bl, gbl, gbr, br, inner);
-  // Side flaps (triangles from ridge to ground).
+  const nu = 12;
+  /** The cloth's height over (u across the width, z in depth) before it sags. */
+  const roofY = (z: number): number => (z >= 0 ? H + (eave - H) * (z / D) : H + (eave * 0.55 - H) * (-z / D));
+  const sag = (u: number): number => (0.5 - 0.5 * Math.cos(u * Math.PI * 4)) * H * 0.075;
+  const widen = (z: number): number => W * (1 + 0.05 * Math.min(1, Math.abs(z) / D));
+  // Roof: from the front eave up over the ridge and down to the back eave.
+  sheet(
+    nu,
+    16,
+    (u, v) => {
+      const z = D - v * D * 2;
+      const k = Math.abs(z) / D;
+      return [(u * 2 - 1) * widen(z), roofY(z) - sag(u) * (0.45 + 0.55 * k) - Math.sin(k * Math.PI) * H * 0.06, z];
+    },
+    (v) => strip[Math.floor(v * 7.99)],
+  );
+  // Back wall down to the ground, in shallow folds.
+  sheet(
+    nu,
+    3,
+    (u, v) => [(u * 2 - 1) * W * 1.05, (eave * 0.55 - sag(u)) * (1 - v), -D * (1 + 0.02 * v) - Math.sin(u * 37) * 0.05 * v],
+    (v) => 0.86 - v * 0.12,
+  );
+  // Side flaps from the edge of the roof to the ground, drawn back at the front.
   for (const sx of [-1, 1]) {
-    const top = P(sx * W, H, 0);
-    const front = P(sx * W * 1.05, 0, D * 0.85);
-    const back = P(sx * W * 1.05, 0, -D * 1.02);
-    tri(top, front, back, cloth);
-    tri(top, back, front, inner);
+    sheet(
+      8,
+      4,
+      (u, v) => {
+        const z = D * 0.72 - u * D * 1.72;
+        return [sx * (widen(z) + Math.sin(u * 23) * 0.05 * v), roofY(z) * (1 - v), z];
+      },
+      (v) => 0.92 - v * 0.14,
+      sx < 0,
+    );
   }
-  const roof = new BufferGeometry();
-  roof.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
-  roof.setAttribute('color', new BufferAttribute(new Float32Array(col), 3));
-  roof.computeVertexNormals();
+  const skin = new BufferGeometry();
+  skin.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
+  skin.setAttribute('color', new BufferAttribute(new Float32Array(col), 3));
+  skin.setIndex(index);
+  skin.computeVertexNormals();
+  const roof = skin.toNonIndexed();
+  skin.dispose();
   g.addColored(roof);
   // Poles and guy ropes' pegs.
   const wood = tint(0x5d4632);
@@ -133,6 +159,7 @@ export class Camps implements SceneModule {
 
   private readonly geometries: BufferGeometry[] = [];
   private readonly materials: Material[] = [];
+  private readonly shafts: Array<ReturnType<typeof wellShaft>> = [];
   private readonly nearTentMat: MeshStandardMaterial;
   private readonly farTentMat: MeshStandardMaterial;
   private readonly pitchNear = { value: 0 };
@@ -154,10 +181,10 @@ export class Camps implements SceneModule {
         shader.uniforms.uWet = opts.uniforms.uWet;
         shader.vertexShader = shader.vertexShader
           .replace('#include <common>', '#include <common>\nattribute float aBase;\nuniform float uPitch;')
-          .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y = aBase + (transformed.y - aBase) * max(uPitch, 0.001);');
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y = aBase - 0.6 * (1.0 - smoothstep(0.0, 0.15, uPitch)) + (transformed.y - aBase) * max(uPitch, 0.001);');
         shader.fragmentShader = shader.fragmentShader
           .replace('#include <common>', '#include <common>\nuniform float uWet;')
-          .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= 1.0 - uWet * 0.25;');
+          .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= (1.0 - uWet * 0.25) * (gl_FrontFacing ? 1.0 : 0.55);');
       };
       this.materials.push(m);
       return m;
@@ -178,14 +205,15 @@ export class Camps implements SceneModule {
     // ---- Stone: wells, basin, fire pits, cairns ----------------------------------
     const stone = new GeoBuilder();
     const wood = new GeoBuilder();
-    const water = new GeoBuilder();
     for (const w of WELLS) {
       const y = terrainHeight(w.x, w.z);
       const r = w.main ? 1.25 : 1.0;
       // Ring wall of rough stones.
       const ring: Array<readonly [number, number]> = [[r - 0.32, 0], [r, 0], [r + 0.05, 0.35], [r - 0.02, 0.72], [r - 0.3, 0.75], [r - 0.32, 0.4], [r - 0.34, -0.6]];
-      stone.lathe(w.x, y - 0.05, w.z, ring, 14, tint(0x9a8a74, 0.95 + rand() * 0.1));
-      water.cylinder(w.x, y - 0.45, w.z, r - 0.33, r - 0.33, 0.02, 12, tint(0x3c4a4a));
+      stone.lathe(w.x, y - 0.05, w.z, ring, 28, tint(0x9a8a74, 0.95 + rand() * 0.1));
+      const shaft = wellShaft({ x: w.x, y, z: w.z }, r - 0.34, 5, tint(0x9a8a74), 0.1);
+      this.shafts.push(shaft);
+      this.object.add(shaft.object);
       this.obstacles.push({ kind: 'circle', x: w.x, z: w.z, r: r + 0.1 });
       if (w.main) {
         // Timber frame with a pulley and a leather bucket.
@@ -198,25 +226,11 @@ export class Camps implements SceneModule {
         wood.cylinder(w.x + 0.15, y + 0.25, w.z, 0.16, 0.12, 0.28, 8, tint(0x4a3324));
       }
     }
-    // The basin beside the main well: a low wall of stones and packed earth holding water.
-    {
-      const [bx, bz] = BASIN.center;
-      const y = terrainHeight(bx, bz);
-      const c = Math.cos(BASIN.yaw);
-      const s = Math.sin(BASIN.yaw);
-      const wall = tint(0x9b8b72);
-      const W = BASIN.halfX;
-      const D = BASIN.halfZ;
-      const walls: Array<[number, number, number, number]> = [
-        [0, D, W * 2 + 0.5, 0.5],
-        [0, -D, W * 2 + 0.5, 0.5],
-        [W, 0, 0.5, D * 2],
-        [-W, 0, 0.5, D * 2],
-      ];
-      for (const [lx, lz, sx, sz] of walls) stone.box(bx + lx * c + lz * s, y + 0.25, bz - lx * s + lz * c, sx, 0.55, sz, BASIN.yaw, wall);
-      water.box(bx, y + 0.3, bz, W * 2 - 0.4, 0.04, D * 2 - 0.4, BASIN.yaw, tint(0x7a9294));
-      this.obstacles.push({ kind: 'box', x: bx, z: bz, halfX: W + 0.3, halfZ: D + 0.3, yaw: BASIN.yaw });
-    }
+    // The basin beside the main well.
+    const hawd = basin({ x: BASIN.center[0], z: BASIN.center[1], halfX: BASIN.halfX, halfZ: BASIN.halfZ, yaw: BASIN.yaw }, terrainHeight, q.shadows);
+    this.shafts.push(hawd);
+    this.object.add(hawd.object);
+    this.obstacles.push({ kind: 'box', x: BASIN.center[0], z: BASIN.center[1], halfX: BASIN.halfX + 0.4, halfZ: BASIN.halfZ + 0.4, yaw: BASIN.yaw });
     for (const f of FIRES) {
       const y = terrainHeight(f.x, f.z);
       for (let i = 0; i < 9; i++) {
@@ -250,14 +264,13 @@ export class Camps implements SceneModule {
       wetAmount: 0.35,
     });
     const woodMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
-    const waterMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.12, metalness: 0 });
-    this.materials.push(stoneMat, woodMat, waterMat);
-    for (const [b, m] of [[stone, stoneMat], [wood, woodMat], [water, waterMat]] as const) {
+    this.materials.push(stoneMat, woodMat);
+    for (const [b, m] of [[stone, stoneMat], [wood, woodMat]] as const) {
       const g = b.build();
       if (!g) continue;
       this.geometries.push(g);
       const mesh = new Mesh(g, m);
-      mesh.castShadow = q.shadows && m !== waterMat;
+      mesh.castShadow = q.shadows;
       mesh.receiveShadow = q.shadows;
       this.object.add(mesh);
     }
@@ -430,6 +443,7 @@ export class Camps implements SceneModule {
   dispose(): void {
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials) m.dispose();
+    for (const s of this.shafts) s.dispose();
     this.object.clear();
   }
 }

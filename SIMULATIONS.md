@@ -48,6 +48,29 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   of the sea are a rebuilt "Crossing of the Sea", so the older one has no card any more. Its page
   `/3d/crossing-of-the-sea/` stays (`QPUnlisted` in `simulations.js`), because articles in
   `/disputes/` link to it.
+- **Picture quality:** every project chooses its level in `device.ts` (in `src/core/` or `src/app/`; one
+  file, the same in all 23, so change them together). A phone gets "medium", not "low", and draws up to two
+  pixels for each point of its screen; the resolution then goes down only if the frames are too slow. "Low"
+  is for chips known to be weak, and for a phone whose browser closed the page while it was drawing.
+- **Shared drawing code:** seven simulations (Makkah, Moses, Noah, Lot, the crossing, Abraham, the night
+  journey) have light effects of their own. The other 16 use `src/gfx/PostFX.ts`. Where they are used,
+  these files are the same in every project, too:
+  - `src/gfx/relief.ts`: grain, stones and bark on ground, walls and plants, without picture files. Call
+    `addRelief` after the material's own `onBeforeCompile` is set.
+  - `src/gfx/robed.ts`: people in undyed clothes, without faces.
+  - `src/gfx/whole.ts`: `perPoint` moves the points of a round solid without tearing it. Solids such as
+    `IcosahedronGeometry` have separate corners for every face, so moving each corner at random leaves
+    loose triangles.
+  - `src/gfx/shadowOffset.ts` (all but Jonah, which has no shadows): `fitShadowOffset` ties the shadow's
+    offset to the size of its pixels, so shadows touch the feet that cast them. `fitCasters` makes shadows
+    follow what a material does to its points (walking legs, swaying trees, tents being pitched). Call it
+    once the whole scene is built, just before `renderer.compile`.
+- **Wells and other round walls:** `LatheGeometry` faces outward only where its outline goes up, so the
+  outline runs from the outer foot, over the rim and down inside. The other way round, the near wall is
+  invisible and the far one shows through, which is how the well of Zamzam once looked broken. The ground
+  is kept out of the shaft by a lid that is only seen by the depth buffer.
+- **The iPhone simulator is darker than an iPhone:** its graphics layer does not compare shadow depths, so
+  everything in reach of the shadow map looks shaded. Judge shadows in a desktop browser or on a real phone.
 - **Headers:** `vercel.json` gives `/3d/` the same security headers as the rest of the site, and
   long-term caching for each simulation's hashed `assets/`.
 

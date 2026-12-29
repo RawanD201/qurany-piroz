@@ -28,6 +28,7 @@ import {
 import type { FrameContext, QualityProfile, StageLighting } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { DEG, clamp01, damp, lerp, smoothstep } from '../core/math';
+import { fitShadowOffset } from '../gfx/shadowOffset';
 
 export interface AtmosphereOptions {
   scene: Scene;
@@ -165,8 +166,6 @@ export class Atmosphere {
       s.mapSize.set(opts.quality.shadowMapSize, opts.quality.shadowMapSize);
       s.camera.near = 5;
       s.camera.far = 900;
-      s.bias = -0.0004;
-      s.normalBias = 0.04;
     }
     this.object.add(this.sun, this.sun.target, this.hemi, this.ambient);
     this.skyMat = new ShaderMaterial({
@@ -276,6 +275,7 @@ export class Atmosphere {
     this.sun.target.position.set(tx, ty, tz);
     this.sun.position.set(tx, ty, tz).addScaledVector(this.lightDir, 400);
     this.sun.target.updateMatrixWorld();
+    fitShadowOffset(this.sun.shadow);
 
     const fogCol = this.fogCol.copy(hor).multiplyScalar(0.85 + 0.15 * day);
     U.uFogColor.value.copy(fogCol);

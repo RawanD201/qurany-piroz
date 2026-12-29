@@ -5,6 +5,7 @@ import { createRng, fbm2 } from '../../core/noise';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { HOME, groundHeight } from '../layout';
 import { createGroundTexture, createPlasterTexture, createTileTexture } from '../textures';
+import { perPoint, smoothNormals } from '../../gfx/whole';
 
 /**
  * Everything beyond the corner of the garden: the ground, the family home
@@ -137,7 +138,11 @@ export class Backdrop implements WorldSystem {
     trunk.translate(0, 190, 0);
     treeParts.push(trunk);
     for (let i = 0; i < 5; i++) {
-      const blob = new THREE.IcosahedronGeometry(170 + rng() * 80, 1);
+      const blob = new THREE.IcosahedronGeometry(170 + rng() * 80, 3);
+      // Tufts of leaves: every point pushed in or out, the faces kept together.
+      const rough = perPoint(blob, rng);
+      const bp = blob.getAttribute('position');
+      for (let k = 0; k < bp.count; k++) bp.setXYZ(k, bp.getX(k) * (0.84 + rough(k) * 0.26), bp.getY(k) * (0.78 + rough(k) * 0.26), bp.getZ(k) * (0.84 + rough(k) * 0.26));
       blob.translate((rng() - 0.5) * 220, 420 + rng() * 260, (rng() - 0.5) * 220);
       treeParts.push(blob);
     }
@@ -148,9 +153,20 @@ export class Backdrop implements WorldSystem {
       return n;
     });
     const treeGeo = mergeGeometries(nonIndexed, false) as THREE.BufferGeometry;
+    const trunkPoints = nonIndexed[0].getAttribute('position').count;
     for (const g of nonIndexed) g.dispose();
-    treeGeo.computeVertexNormals();
-    const treeMat = new THREE.MeshStandardMaterial({ color: 0x3f5a30, roughness: 0.95, flatShading: true });
+    smoothNormals(treeGeo);
+    // Bark below, leaves above: darker inside the crown and paler toward its top.
+    const tp = treeGeo.getAttribute('position');
+    const tc = new Float32Array(tp.count * 3);
+    const shade = new THREE.Color();
+    for (let k = 0; k < tp.count; k++) {
+      if (k < trunkPoints) shade.setHex(0x54432f);
+      else shade.setHex(0x47632f).multiplyScalar(0.55 + 0.6 * THREE.MathUtils.clamp((tp.getY(k) - 260) / 560, 0, 1));
+      shade.toArray(tc, k * 3);
+    }
+    treeGeo.setAttribute('color', new THREE.BufferAttribute(tc, 3));
+    const treeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
     this.disposables.push(treeGeo, treeMat);
     const nTrees = 38;
     const trees = new THREE.InstancedMesh(treeGeo, treeMat, nTrees);

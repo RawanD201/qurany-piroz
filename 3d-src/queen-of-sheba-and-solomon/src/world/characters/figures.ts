@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SharedUniforms } from '../sharedUniforms';
+import { robedFigure } from '../../gfx/robed';
 
 function prepare(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const ready = parts.map((g) => {
     const ng = g.index ? g.toNonIndexed() : g;
     if (ng !== g) g.dispose();
     if (ng.attributes.uv) ng.deleteAttribute('uv');
-    ng.computeVertexNormals();
+    if (!ng.attributes.normal) ng.computeVertexNormals();
     return ng;
   });
   const geo = mergeGeometries(ready, false) as THREE.BufferGeometry;
@@ -39,26 +40,7 @@ function finishFigure(geo: THREE.BufferGeometry, height: number, headY: number):
  * only ever shown like this: no faces and no individual features.
  */
 export function standingGeometry(): THREE.BufferGeometry {
-  const prof: Array<[number, number]> = [
-    [0.0, 0.0],
-    [0.32, 0.0],
-    [0.29, 0.3],
-    [0.24, 0.75],
-    [0.21, 1.0],
-    [0.23, 1.25],
-    [0.23, 1.38],
-    [0.15, 1.47],
-    [0.07, 1.5],
-    [0.0, 1.5],
-  ];
-  const body = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 10);
-  body.scale(1.15, 1, 0.85);
-  const head = new THREE.SphereGeometry(0.13, 10, 8);
-  head.scale(1, 1.12, 1.05);
-  head.translate(0, 1.62, 0.01);
-  const drape = new THREE.ConeGeometry(0.2, 0.42, 10, 1, true);
-  drape.translate(0, 1.47, 0.03);
-  return finishFigure(prepare([body, head, drape]), 1.76, 1.44);
+  return robedFigure();
 }
 
 /** A seated silhouette (sitting on a bench about 0.5 m high, facing +z). */
@@ -88,12 +70,40 @@ export function seatedGeometry(): THREE.BufferGeometry {
   return finishFigure(prepare([torso, lap, shins, head, drape]), 1.43, 1.12);
 }
 
-/** A carried chest (gifts) — box with a lid band. */
+/** A wooden chest with a rounded lid, bound with straps; it is centred on its box, which is 0.28 m high. */
 export function chestGeometry(): THREE.BufferGeometry {
-  const box = new THREE.BoxGeometry(0.7, 0.36, 0.42);
-  const lid = new THREE.BoxGeometry(0.74, 0.08, 0.46);
-  lid.translate(0, 0.2, 0);
-  return prepare([box, lid]);
+  const wood = new THREE.Color(0x8a6238);
+  const strap = new THREE.Color(0x4c3826);
+  const parts: THREE.BufferGeometry[] = [];
+  const add = (g: THREE.BufferGeometry, color: THREE.Color, shade: (y: number) => number = () => 1): void => {
+    const p = g.getAttribute('position');
+    const c = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) color.clone().multiplyScalar(shade(p.getY(i))).toArray(c, i * 3);
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    parts.push(g);
+  };
+  /** Half a barrel of boards lying across the box, `r` thick. */
+  const lid = (width: number, r: number, x: number): THREE.BufferGeometry => {
+    const g = new THREE.CylinderGeometry(r, r, width, 12, 1, false, 0, Math.PI);
+    g.rotateZ(Math.PI / 2);
+    g.scale(1, 0.62, 1);
+    g.translate(x, 0.14, 0);
+    return g;
+  };
+  add(new THREE.BoxGeometry(0.56, 0.28, 0.34), wood, (y) => 0.85 + y * 0.8);
+  add(lid(0.58, 0.18, 0), wood);
+  for (const x of [-0.19, 0.19]) {
+    const band = new THREE.BoxGeometry(0.045, 0.285, 0.356);
+    band.translate(x, 0, 0);
+    add(band, strap);
+    add(lid(0.045, 0.188, x), strap);
+  }
+  // The ring of cloth it rests on.
+  const ring = new THREE.TorusGeometry(0.1, 0.028, 6, 14);
+  ring.rotateX(Math.PI / 2);
+  ring.translate(0, -0.15, 0);
+  add(ring, new THREE.Color(0xa99a80));
+  return prepare(parts);
 }
 
 /** A staff or spear shaft held upright. */

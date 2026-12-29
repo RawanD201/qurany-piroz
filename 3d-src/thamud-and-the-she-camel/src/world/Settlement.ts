@@ -38,6 +38,7 @@ import { terrainHeight } from './terrainHeight';
 import { BUILD_GLSL, ROCK_GLSL, patchSurface } from './shaders';
 import { GeoBuilder, tint } from './geo';
 import { createWaterMaterial } from './waterMaterial';
+import { wellShaft } from './wellShaft';
 
 export interface SettlementOptions {
   quality: QualityProfile;
@@ -79,6 +80,7 @@ export class Settlement implements SceneModule {
   private readonly glowMat = new MeshBasicMaterial({ color: 0x050302 });
   private readonly proxyMat = new MeshBasicMaterial({ visible: false });
   private readonly geometries: BufferGeometry[] = [];
+  private shaft: ReturnType<typeof wellShaft> | null = null;
   private readonly intact = new Group();
   private readonly ruined = new Group();
   private readonly fold: InstancedMesh;
@@ -177,10 +179,8 @@ export class Settlement implements SceneModule {
         g.translate(t.x, y, t.z);
         tw.add(g, 0xffffff);
       }
-      const well = new CircleGeometry(WELL.radius - 0.4, 24);
-      well.rotateX(-Math.PI / 2);
-      well.translate(WELL.center[0], terrainHeight(WELL.center[0], WELL.center[1]) - 1.4, WELL.center[1]);
-      tw.add(well, 0xffffff);
+      this.shaft = wellShaft({ x: WELL.center[0], y: terrainHeight(WELL.center[0], WELL.center[1]), z: WELL.center[1] }, WELL.radius - 0.39, 7, tint(COL.stone), 0.2);
+      this.object.add(this.shaft.object);
       const pool = new CircleGeometry(SPRING.radius + 0.5, 40);
       pool.rotateX(-Math.PI / 2);
       pool.translate(SPRING.center[0], terrainHeight(SPRING.center[0] + SPRING.radius, SPRING.center[1]) - 0.32, SPRING.center[1]);
@@ -471,7 +471,7 @@ export class Settlement implements SceneModule {
     const [wx, wz] = WELL.center;
     const g = terrainHeight(wx, wz);
     const R = WELL.radius;
-    // Parapet: outer wall, rounded top, inner wall down into the shaft.
+    // Parapet: outer wall, rounded top, inner wall down into the shaft (see wellShaft.ts).
     geo.lathe(wx, g - 0.3, wz, [
       [R - 0.38, -1.6],
       [R - 0.38, WELL.height + 0.25],
@@ -620,6 +620,7 @@ export class Settlement implements SceneModule {
     this.waterMat.dispose();
     this.glowMat.dispose();
     this.proxyMat.dispose();
+    this.shaft?.dispose();
     this.fold.dispose();
     this.object.clear();
   }

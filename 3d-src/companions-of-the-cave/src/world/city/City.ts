@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { FrameContext, WorldSystem } from '../../core/types';
+import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Building, cityBuildings, wallSegments } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { addRelief } from '../../gfx/relief';
 
 /**
  * The city in the valley (artistic: the Quran says only "the city", 18:19).
@@ -38,7 +39,8 @@ function gable(w: number, d: number, rise: number, y: number): THREE.BufferGeome
   const S = (along ? d : w) / 2 + 0.35;
   const v: number[] = [];
   const P = (a: number, s: number, h: number) => (along ? [a, h, s] : [s, h, a]);
-  const tri = (p: number[], q: number[], r: number[]) => v.push(...p, ...q, ...r);
+  // Turned the other way, the points are mirrored: the faces must follow.
+  const tri = (p: number[], q: number[], r: number[]) => (along ? v.push(...p, ...q, ...r) : v.push(...p, ...r, ...q));
   const a0 = P(-L, -S, y);
   const a1 = P(L, -S, y);
   const b0 = P(-L, S, y);
@@ -112,7 +114,7 @@ export class City implements WorldSystem {
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshStandardMaterial;
 
-  constructor(opts: { shared: SharedUniforms; grid: HeightGrid }) {
+  constructor(opts: { shared: SharedUniforms; grid: HeightGrid; quality: QualityProfile }) {
     this.object.name = 'City';
     const all = [...cityBuildings(), ...wallSegments()];
     const parts: THREE.BufferGeometry[] = [];
@@ -168,7 +170,7 @@ export class City implements WorldSystem {
           transformed.y = rise < 0.002 ? base - 3.0 : base + (transformed.y - base) * rise;`,
         );
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'wall', level: opts.quality.level });
     const mesh = new THREE.Mesh(this.geometry, mat);
     mesh.name = 'CityBuildings';
     mesh.receiveShadow = true;

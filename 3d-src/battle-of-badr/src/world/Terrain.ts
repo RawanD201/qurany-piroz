@@ -16,6 +16,8 @@ import { COAST, FAR_CAMP, MECCA_ROAD, MEDINA_ROAD, NEAR_CAMP, WELLS, WORLD } fro
 import { duneMask, hillFactor, terrainHeight, washDistance } from './terrainHeight';
 import { ROCK_GLSL, SAND_GLSL, patchSurface } from './shaders';
 import type { PathXZ } from './path';
+import { GROUND_ORDER } from './wellShaft';
+import { addRelief } from '../gfx/relief';
 
 export interface TerrainOptions {
   quality: QualityProfile;
@@ -130,6 +132,7 @@ export class Terrain implements SceneModule {
       dustAmount: 0.2,
       wetAmount: 0.32,
     });
+    addRelief(this.material, { kind: 'ground', level: q.level, strength: 0.85 });
 
     const disc = this.buildDisc(q.terrainSegments);
     const mid = this.buildRing(WORLD.terrainRadius - 25, WORLD.midRadius, q.level === 'low' ? 240 : q.level === 'medium' ? 360 : 480, q.level === 'low' ? 48 : q.level === 'medium' ? 70 : 90, 0.6);
@@ -138,6 +141,7 @@ export class Terrain implements SceneModule {
       this.geometries.push(g);
       const m = new Mesh(g, this.material);
       m.receiveShadow = q.shadows && g === disc;
+      m.renderOrder = GROUND_ORDER;
       this.object.add(m);
     }
 

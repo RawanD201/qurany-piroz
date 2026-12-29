@@ -395,6 +395,8 @@ export class HouseBuilder {
   /** Timber posts, a beam and two plank leaves standing open against the inside of the wall. */
   private gateway(f: Face, along: number, w: number, wallH: number, t: number, base: number): void {
     const h = Math.min(2.3, wallH - 0.05);
+    // Where the hillside stands as high as the wall there is nothing to walk through.
+    if (Math.max(...[-1, 0, 1].map((k) => this.ground(...this.at(f, along + k * (w / 2), -t / 2)))) > base + h - 1.1) return;
     for (const s of [-1, 1]) {
       const [x, z] = this.at(f, along + s * (w / 2 - 0.02), -t / 2);
       this.add('wood', box(0.17, base + h - this.ground(x, z) + 0.2, t + 0.1, x, this.ground(x, z) - 0.2, z, f.yaw, WOOD));

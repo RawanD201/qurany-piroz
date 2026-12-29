@@ -6,6 +6,7 @@ import { type GridSpec, type HeightGrid, buildHeightGrid } from '../heightGrid';
 import { GROUND_MAP, ROADS, WADI, WALL_RADIUS, closestOnPolyline, duneMask, hillMask, oasisMask } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { GLSL_DRIFT, GLSL_WIND } from '../storm';
+import { addRelief } from '../../gfx/relief';
 
 export function gridSpecFor(q: QualityProfile): GridSpec {
   switch (q.level) {
@@ -172,7 +173,7 @@ export class Terrain {
           }`,
         );
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.name = 'Terrain';
     this.mesh.receiveShadow = true;

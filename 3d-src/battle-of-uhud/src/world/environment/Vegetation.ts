@@ -6,6 +6,7 @@ import { colorize, merge, place, strut } from '../geo';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Placement, acaciaPlacements, boulderPlacements, palmPlacements, shrubPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { addRelief } from '../../gfx/relief';
 
 /** An umbrella-thorn acacia (original low-poly model): forked trunk and flat, layered crown. */
 function acaciaGeometry(): THREE.BufferGeometry {
@@ -164,6 +165,7 @@ export class Vegetation {
     const ground = (x: number, z: number) => sampleGrid(opts.grid, x, z);
     const build = (name: string, geo: THREE.BufferGeometry, mat: THREE.Material, list: Placement[], tint: (p: Placement) => THREE.Color | null, opt: { yScale?: number; sink?: number; shadows: boolean }) => {
       if (!list.length) return;
+      addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: opts.quality.level });
       const im = new THREE.InstancedMesh(geo, mat, list.length);
       im.name = name;
       const m = new THREE.Matrix4();

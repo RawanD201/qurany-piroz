@@ -6,6 +6,8 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { CITY_RADIUS, WIND_DIR, type Placement, palmPlacements, rockPlacements, shrubPlacements, tuftPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { GLSL_WIND, timeAtFront } from '../storm';
+import { perPoint, smoothNormals } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 /** Height of the palm model's crown (local units). */
 const PALM_H = 10;
@@ -91,20 +93,22 @@ function shrubGeometry(): THREE.BufferGeometry {
   const g = new THREE.IcosahedronGeometry(0.8, 1);
   const p = g.attributes.position;
   const rng = createRng(77);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.75 + rng() * 0.45;
+    const k = 0.75 + rough(i) * 0.45;
     p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.15, p.getY(i) * k * 0.65) + 0.35, p.getZ(i) * k * 1.2);
   }
-  g.computeVertexNormals();
+  smoothNormals(g);
   return colored(g, new THREE.Color(0xffffff), (y) => y * 0.3);
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.7 + rng() * 0.5;
+    const k = 0.7 + rough(i) * 0.5;
     p.setXYZ(i, p.getX(i) * k * 1.3, p.getY(i) * k * 0.75, p.getZ(i) * k);
   }
   g.computeVertexNormals();
@@ -236,7 +240,7 @@ export class Vegetation {
         .replace('#include <begin_vertex>', 'vec3 transformed = palmTransform(position);');
     };
     this.materials.push(palmMat, palmDepth);
-    const palmMesh = this.instanced('Palms', palmGeo, palmMat, palms, null, ground, { sink: 0.2, shadows: true });
+    const palmMesh = this.instanced('Palms', palmGeo, palmMat, palms, null, ground, { sink: 0.2, shadows: true, level: q.level });
     palmMesh.customDepthMaterial = palmDepth;
     palmGeo.setAttribute('aPalm', new THREE.InstancedBufferAttribute(palmAttr, 4));
     palmMesh.frustumCulled = false;
@@ -270,10 +274,10 @@ export class Vegetation {
     };
     const shrubGeo = shrubGeometry();
     const shrubColors = [0x7a7a4c, 0x6a6a44, 0x8a8058, 0x5e6440, 0x8c8a6c].map((c) => new THREE.Color(c));
-    this.instanced('Shrubs', shrubGeo, swayMat('Shrub', 0.95, 0.5, false), shrubPlacements(q.vegetationScale), shrubColors, ground, { sink: 0.1, shadows: false });
+    this.instanced('Shrubs', shrubGeo, swayMat('Shrub', 0.95, 0.5, false), shrubPlacements(q.vegetationScale), shrubColors, ground, { sink: 0.1, shadows: false, level: q.level });
     const tuftGeo = tuftGeometry();
     const tuftColors = [0x4e6a26, 0x5a7a2c, 0x6a7e30, 0x8a8a3a, 0x7a6e30].map((c) => new THREE.Color(c));
-    this.instanced('Crops', tuftGeo, swayMat('Crop', 0.9, 0.9, true), tuftPlacements(q.tuftCount), tuftColors, ground, { sink: 0.02, shadows: false });
+    this.instanced('Crops', tuftGeo, swayMat('Crop', 0.9, 0.9, true), tuftPlacements(q.tuftCount), tuftColors, ground, { sink: 0.02, shadows: false, level: q.level });
 
     // ------------------------------------------------------------ rocks
     const rockGeo = rockGeometry();
@@ -281,7 +285,7 @@ export class Vegetation {
     rockMat.name = 'Rock';
     this.materials.push(rockMat);
     const rockColors = [0x9a8672, 0x8a7a68, 0x7c6c5c, 0xa8927a].map((c) => new THREE.Color(c));
-    this.instanced('Rocks', rockGeo, rockMat, rockPlacements(q.vegetationScale), rockColors, ground, { sink: 0.35, shadows: q.level === 'high' });
+    this.instanced('Rocks', rockGeo, rockMat, rockPlacements(q.vegetationScale), rockColors, ground, { sink: 0.35, shadows: q.level === 'high', level: q.level });
     this.geometries.push(palmGeo, shrubGeo, tuftGeo, rockGeo);
   }
 
@@ -292,9 +296,10 @@ export class Vegetation {
     list: Placement[],
     tint: THREE.Color[] | null,
     ground: (x: number, z: number) => number,
-    opt: { sink: number; shadows: boolean },
+    opt: { sink: number; shadows: boolean; level: QualityProfile['level'] },
   ): THREE.InstancedMesh {
     const rng = createRng(name.length * 977);
+    addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: opt.level });
     const im = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length));
     im.name = name;
     const m = new THREE.Matrix4();

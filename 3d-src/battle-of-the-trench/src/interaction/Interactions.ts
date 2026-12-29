@@ -76,6 +76,9 @@ void main() {
   float alpha = max(a, outline * 0.45) * vAlpha;
   if (alpha < 0.01) discard;
   gl_FragColor = vec4(col, alpha);
+  // These are screen colours: made linear, so that both ways of drawing show them alike.
+  gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  #include <colorspace_fragment>
 }
 `;
 

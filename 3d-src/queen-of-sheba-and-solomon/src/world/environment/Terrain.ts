@@ -4,6 +4,7 @@ import { fbm2 } from '../../core/noise';
 import type { LocationId, QualityProfile } from '../../core/types';
 import { type GridSpec, type HeightGrid, buildHeightGrid } from '../heightGrid';
 import { COURT, SHEBA, courtTerrain, originX, shebaTerrain } from '../layout';
+import { addRelief } from '../../gfx/relief';
 
 export function gridSpecFor(q: QualityProfile): GridSpec {
   return { spacing: q.terrainStep, coreHalf: 450, growth: q.level === 'low' ? 1.09 : q.level === 'medium' ? 1.07 : 1.055, extent: 4200 };
@@ -101,7 +102,7 @@ export class Terrain {
           }`,
         );
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.name = `Terrain:${opts.location}`;
     this.mesh.position.x = ox;

@@ -7,7 +7,9 @@
 import { ACESFilmicToneMapping, Mesh, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, Scene, Vector3, WebGLRenderer, type Material } from 'three';
 import type { DreamSymbolId, EnvState, FigureState, FrameContext, NarrationCue, ObjectId, QualityProfile, ShotDef, StageId } from '../core/types';
 import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
-import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice } from '../core/quality';
+import { Picture } from '../gfx/PostFX';
+import { fitCasters } from '../gfx/shadowOffset';
+import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, qualityProfile } from '../core/quality';
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
 import { ListenerBag } from '../core/events';
 import { copyEnv, createEnv } from '../core/env';
@@ -62,6 +64,7 @@ export class App {
   private readonly uniforms: SharedUniforms = createSharedUniforms();
   private quality: QualityProfile = QUALITY_PRESETS.medium;
   private dynRes: DynamicResolution | null = null;
+  private picture: Picture | null = null;
   private stages: StageManager | null = null;
   private atmosphere: Atmosphere | null = null;
   private readonly timeline = new Timeline(CHAPTERS);
@@ -166,10 +169,10 @@ export class App {
     };
     const level = this.settings.quality === 'auto' ? detectAutoQuality(probeGl) : this.settings.quality;
     releaseProbe(probeGl);
-    this.quality = QUALITY_PRESETS[level];
+    this.quality = qualityProfile(level);
     this.ctx.quality = this.quality;
 
-    const renderer = new WebGLRenderer({ antialias: this.quality.antialias, powerPreference: 'high-performance', alpha: false, stencil: false });
+    const renderer = new WebGLRenderer({ antialias: this.quality.level === 'low', powerPreference: 'high-performance', alpha: false, stencil: false });
     this.renderer = renderer;
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.toneMapping = ACESFilmicToneMapping;
@@ -180,6 +183,7 @@ export class App {
     renderer.domElement.setAttribute('aria-label', strings().ui.app.title);
     this.canvasHost.appendChild(renderer.domElement);
     this.dynRes = new DynamicResolution(renderer, this.quality);
+    this.picture = new Picture(renderer);
     this.camera.far = this.quality.drawDistance;
     this.resize();
 
@@ -219,7 +223,11 @@ export class App {
         this.timeline.goTo(ci, this.timeline.shotStart(si) + 0.01);
         this.syncFrame(0);
         try {
-          await renderer.compileAsync(this.scene, this.camera);
+          this.picture.ready(this.quality.level);
+          fitCasters(this.scene);
+          const compiled = renderer.compileAsync(this.scene, this.camera);
+          renderer.setRenderTarget(null);
+          await compiled;
         } catch {
           // compileAsync is an optimisation only.
         }
@@ -333,7 +341,7 @@ export class App {
     this.fadeEl.style.opacity = fade > 0.001 ? fade.toFixed(3) : '0';
 
     renderer.toneMappingExposure = atmo.exposure;
-    renderer.render(this.scene, this.camera);
+    this.picture?.render(this.scene, this.camera, this.dynRes?.exhausted ? 'low' : this.quality.level);
     this.dynRes?.update(frameMs);
   }
 
@@ -678,7 +686,7 @@ export class App {
     if (changed.includes('reducedMotion')) this.reducedMotion = resolveReducedMotion(this.settings);
     if (changed.includes('quality')) {
       const level = this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality;
-      this.applyQuality(QUALITY_PRESETS[level]);
+      this.applyQuality(qualityProfile(level));
     }
   }
 
@@ -854,6 +862,7 @@ export class App {
     this.stages?.dispose();
     this.atmosphere?.dispose();
     this.scene.clear();
+    this.picture?.dispose();
     this.renderer?.dispose();
     this.renderer?.domElement.remove();
     this.renderer = null;
@@ -871,6 +880,9 @@ export class App {
       env: this.env,
       get renderer() {
         return app.renderer;
+      },
+      get picture() {
+        return app.picture;
       },
       get stages() {
         return app.stages;

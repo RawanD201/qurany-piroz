@@ -19,6 +19,7 @@ import { worldNoise } from '../core/noise';
 import { BELIEVERS_CAMP, GHATAFAN_CAMP, GROVES, PATHS, QURAYSH_CAMP, SETTLEMENT, STRONGHOLDS, TRENCH, UHUD, WADI, WORLD } from './layout';
 import { baseHeight, harraMask, rampWeight, salRadius, trenchDistance } from './terrainHeight';
 import { BASALT_GLSL, GROUND_GLSL, patchSurface } from './shaders';
+import { addRelief } from '../gfx/relief';
 
 export interface TerrainOptions {
   quality: QualityProfile;
@@ -159,6 +160,7 @@ export class Terrain implements SceneModule {
       vertexBody: 'vRock = aRock;',
       dustAmount: 0.3,
     });
+    addRelief(this.material, { kind: 'ground', level: q.level, strength: 0.85 });
 
     const disc = this.buildDisc(q.terrainSegments);
     const ring = this.buildRing(q.level === 'low' ? 200 : q.level === 'medium' ? 320 : 420, q.level === 'low' ? 34 : q.level === 'medium' ? 52 : 64);

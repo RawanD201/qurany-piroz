@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { colorize, merge, place, strut } from '../geo';
 import type { SharedUniforms } from '../sharedUniforms';
+import { robedFigure } from '../../gfx/robed';
 
 /**
  * Original low-poly models for the silhouettes. People are only ever shown as
@@ -13,44 +14,7 @@ import type { SharedUniforms } from '../sharedUniforms';
 
 /** A faceless, robed and head-wrapped figure. aPart: 0 at the hem .. 1 at the head. */
 export function figureGeometry(detail: 'low' | 'high' = 'high'): THREE.BufferGeometry {
-  const seg = detail === 'low' ? 7 : 10;
-  const prof: Array<[number, number]> = [
-    [0.0, 0.0],
-    [0.31, 0.0],
-    [0.29, 0.3],
-    [0.24, 0.75],
-    [0.21, 1.0],
-    [0.235, 1.25],
-    [0.22, 1.38],
-    [0.14, 1.47],
-    [0.07, 1.5],
-    [0.0, 1.5],
-  ];
-  const body = new THREE.LatheGeometry(
-    prof.map(([r, y]) => new THREE.Vector2(r, y)),
-    seg,
-  );
-  body.scale(1.15, 1, 0.85);
-  const head = new THREE.SphereGeometry(0.135, seg, Math.max(5, seg - 2));
-  head.scale(1, 1.12, 1.05);
-  head.translate(0, 1.63, 0.01);
-  const drape = new THREE.ConeGeometry(0.2, 0.42, seg, 1, true);
-  drape.translate(0, 1.47, 0.03);
-  const parts = [body, head, drape].map((g) => colorize(g, 0xffffff));
-  const geo = merge(parts);
-  const pos = geo.attributes.position;
-  const part = new Float32Array(pos.count);
-  const shade = geo.attributes.color as THREE.BufferAttribute;
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    part[i] = Math.min(1, y / 1.75);
-    // Head-cloth slightly lighter than the robe; hem slightly darker.
-    const k = y > 1.44 ? 1.22 : 0.82 + 0.18 * Math.min(1, y / 1.2);
-    shade.setXYZ(i, k, k, k);
-  }
-  geo.setAttribute('aPart', new THREE.BufferAttribute(part, 1));
-  geo.computeBoundingSphere();
-  return geo;
+  return robedFigure(detail === 'low');
 }
 
 /** An upright spear held at the figure's right side (never pointed at anyone). */

@@ -6,6 +6,7 @@ import { CRACK_REACH, GLSL_RUIN, HOLLOW_GROW } from '../destruction';
 import { type GridSpec, type HeightGrid, buildHeightGrid } from '../heightGrid';
 import { ESTATE, GROUND_MAP, PLAN, WALL_RADIUS, closestOnPolyline, WEST_ROAD } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { addRelief } from '../../gfx/relief';
 
 export function gridSpecFor(q: QualityProfile): GridSpec {
   switch (q.level) {
@@ -225,7 +226,7 @@ export class Terrain {
           }`,
         );
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.name = 'Terrain';
     this.mesh.receiveShadow = true;

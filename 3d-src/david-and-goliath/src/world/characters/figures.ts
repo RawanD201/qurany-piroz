@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SharedUniforms } from '../sharedUniforms';
+import { robedFigure } from '../../gfx/robed';
 
 /** Height of the hip pivot used by the posing shader (local metres). */
 export const HIP = 0.86;
@@ -13,55 +14,7 @@ export const HIP = 0.86;
  * `lite` halves the triangle count for large crowds.
  */
 export function figureGeometry(lite = false): THREE.BufferGeometry {
-  const prof: Array<[number, number]> = [
-    [0.0, 0.0],
-    [0.33, 0.0],
-    [0.3, 0.3],
-    [0.25, 0.75],
-    [0.22, 1.0],
-    [0.24, 1.25],
-    [0.23, 1.38],
-    [0.15, 1.47],
-    [0.07, 1.5],
-    [0.0, 1.5],
-  ];
-  const seg = lite ? 6 : 10;
-  const body = new THREE.LatheGeometry(
-    prof.map(([r, y]) => new THREE.Vector2(r, y)),
-    seg,
-  );
-  body.scale(1.15, 1, 0.85);
-  // Head with a wrapped head-cloth draping to the shoulders (no face).
-  const head = new THREE.SphereGeometry(0.135, lite ? 6 : 10, lite ? 5 : 8);
-  head.scale(1, 1.12, 1.05);
-  head.translate(0, 1.63, 0.01);
-  const drape = new THREE.ConeGeometry(0.2, 0.42, seg, 1, true);
-  drape.translate(0, 1.47, 0.03);
-  const parts = [body, head, drape].map((g) => {
-    const ng = g.index ? g.toNonIndexed() : g;
-    if (ng !== g) g.dispose();
-    if (ng.attributes.uv) ng.deleteAttribute('uv');
-    ng.computeVertexNormals();
-    return ng;
-  });
-  const geo = mergeGeometries(parts, false) as THREE.BufferGeometry;
-  for (const p of parts) p.dispose();
-  const pos = geo.attributes.position;
-  const part = new Float32Array(pos.count);
-  const shade = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    part[i] = Math.min(1, y / 1.75);
-    // Head-cloth slightly lighter than the robe; hem slightly darker.
-    const k = y > 1.44 ? 1.25 : 0.82 + 0.18 * Math.min(1, y / 1.2);
-    shade[i * 3] = k;
-    shade[i * 3 + 1] = k;
-    shade[i * 3 + 2] = k;
-  }
-  geo.setAttribute('aPart', new THREE.BufferAttribute(part, 1));
-  geo.setAttribute('color', new THREE.BufferAttribute(shade, 3));
-  geo.computeBoundingSphere();
-  return geo;
+  return robedFigure(lite);
 }
 
 const H = HIP.toFixed(3);

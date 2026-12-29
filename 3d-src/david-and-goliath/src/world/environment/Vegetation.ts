@@ -13,6 +13,8 @@ import {
   treePlacements,
 } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { perPoint, smoothNormals } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 /** Adds vertex colours and a sway weight to a geometry (non-indexed, no uvs). */
 function colored(geo: THREE.BufferGeometry, color: THREE.Color | ((y: number, i: number) => THREE.Color), sway: (y: number) => number): THREE.BufferGeometry {
@@ -32,7 +34,7 @@ function colored(geo: THREE.BufferGeometry, color: THREE.Color | ((y: number, i:
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setAttribute('aSway', new THREE.BufferAttribute(sw, 1));
   if (g.attributes.uv) g.deleteAttribute('uv');
-  g.computeVertexNormals();
+  smoothNormals(g);
   return g;
 }
 
@@ -40,8 +42,9 @@ function blob(r: number, seed: number, squash = 0.75, detail = 1): THREE.BufferG
   const g = new THREE.IcosahedronGeometry(r, detail);
   const p = g.attributes.position;
   const rng = createRng(seed);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.78 + rng() * 0.4;
+    const k = 0.78 + rough(i) * 0.4;
     p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * squash, p.getZ(i) * k);
   }
   return g;
@@ -148,11 +151,12 @@ function shrubGeometry(): THREE.BufferGeometry {
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.7 + rng() * 0.5;
+    const k = 0.7 + rough(i) * 0.5;
     p.setXYZ(i, p.getX(i) * k * 1.3, p.getY(i) * k * 0.75, p.getZ(i) * k);
   }
   return colored(g, new THREE.Color(0xffffff), () => 0);
@@ -201,6 +205,7 @@ export class Vegetation {
     const build = (name: string, geo: THREE.BufferGeometry, mat: THREE.Material, list: Placement[], tint: THREE.Color[] | null, opt: { yScale?: number; sink?: number; shadows: boolean }) => {
       this.geometries.push(geo);
       if (!list.length) return;
+      addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: opts.quality.level });
       const im = new THREE.InstancedMesh(geo, mat, list.length);
       im.name = name;
       const m = new THREE.Matrix4();

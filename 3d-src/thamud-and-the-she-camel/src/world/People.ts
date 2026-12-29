@@ -18,29 +18,26 @@
 import {
   BoxGeometry,
   Color,
-  CylinderGeometry,
   DynamicDrawUsage,
   Group,
-  IcosahedronGeometry,
   InstancedBufferAttribute,
   InstancedMesh,
-  LatheGeometry,
   Matrix4,
   MeshBasicMaterial,
   MeshStandardMaterial,
   Quaternion,
-  Vector2,
   Vector3,
   type BufferGeometry,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { turned } from './turned';
 import type { CamelPose, EnvState, FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { clamp01, lerp, mulberry32, smoothstep } from '../core/math';
 import { EXODUS_ROUTE, FOLD, HOUSES, LEDGE, PLOT, SQUARE, TROUGHS, WELL } from './layout';
 import { terrainHeight } from './terrainHeight';
 import { FLOCK_KINDS, GAIT_VERTEX } from './people/animals';
+import { robedFigure } from '../gfx/robed';
 
 export interface PeopleOptions {
   quality: QualityProfile;
@@ -50,50 +47,16 @@ export interface PeopleOptions {
 type XZ = [number, number];
 
 /** Robed figure ~1.75 m tall with a head cloth draped over the shoulders; no facial features. */
-function buildPerson(): BufferGeometry {
-  // Robe: flared hem, waist, chest and sloping shoulders (elliptical: narrower front to back).
-  const prof: Array<[number, number]> = [
-    [0.0, 0.0], [0.31, 0.0], [0.3, 0.12], [0.26, 0.45], [0.22, 0.85], [0.2, 1.0], [0.215, 1.18],
-    [0.225, 1.3], [0.2, 1.38], [0.12, 1.44], [0.06, 1.47], [0.0, 1.48],
-  ];
-  const robe = new LatheGeometry(prof.map(([r, y]) => new Vector2(r, y)), 16);
-  robe.scale(1, 1, 0.72);
-  const head = new IcosahedronGeometry(0.11, 2);
-  head.scale(0.95, 1.12, 1);
-  head.translate(0, 1.6, 0.015);
-  // Head cloth falling to the shoulders and down the back.
-  const clothProf: Array<[number, number]> = [[0.0, 1.77], [0.1, 1.74], [0.135, 1.66], [0.15, 1.52], [0.22, 1.36], [0.25, 1.22], [0.0, 1.22]];
-  const cloth = new LatheGeometry(clothProf.map(([r, y]) => new Vector2(r, y)), 14);
-  cloth.scale(1, 1, 0.8);
-  cloth.translate(0, 0, -0.03);
-  // Sleeves hanging at the sides, slightly forward.
-  const parts: BufferGeometry[] = [robe, head, cloth];
-  for (const side of [-1, 1]) {
-    const arm = new CylinderGeometry(0.055, 0.085, 0.62, 8, 1, false);
-    arm.rotateZ(side * 0.12);
-    arm.rotateX(-0.12);
-    arm.translate(side * 0.25, 1.02, 0.03);
-    parts.push(arm);
-  }
-  const flat = parts.map((g) => {
-    g.deleteAttribute('uv');
-    g.deleteAttribute('normal');
-    const ng = g.index ? g.toNonIndexed() : g;
-    if (ng !== g) g.dispose();
-    return ng;
-  });
-  const merged = mergeGeometries(flat)!;
-  for (const g of flat) g.dispose();
-  const g = mergeVertices(merged, 1e-4);
-  merged.dispose();
-  g.computeVertexNormals();
+function buildPerson(lite: boolean): BufferGeometry {
+  const g = robedFigure(lite).rotateY(Math.PI);
+  g.deleteAttribute('aPart');
   return g;
 }
 
 /** A clay jar carried on the shoulder (shown with the people at the well). */
 function buildJar(): BufferGeometry {
   const prof: Array<[number, number]> = [[0.001, 0], [0.09, 0], [0.15, 0.13], [0.12, 0.3], [0.06, 0.36], [0.07, 0.4]];
-  const g = new LatheGeometry(prof.map(([r, y]) => new Vector2(r, y)), 8);
+  const g = turned(prof, 8);
   g.deleteAttribute('uv');
   return g;
 }
@@ -224,7 +187,7 @@ if (thD > vFade) discard;`,
         .replace('#include <common>', `#include <common>\nattribute float aFade;\nvarying float vFade;\n${extra}`)
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFade = aFade;');
     };
-    this.material = new MeshStandardMaterial({ roughness: 0.92, metalness: 0 });
+    this.material = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
     this.material.customProgramCacheKey = () => 'th-person';
     this.material.onBeforeCompile = (shader) => {
       fadeVertex(shader);
@@ -246,7 +209,7 @@ if (thD > vFade) discard;`,
     };
 
     // ---- Meshes --------------------------------------------------------------
-    const personGeo = buildPerson();
+    const personGeo = buildPerson(q.level === 'low');
     this.fadeAttr = new InstancedBufferAttribute(new Float32Array(total), 1);
     this.fadeAttr.setUsage(DynamicDrawUsage);
     personGeo.setAttribute('aFade', this.fadeAttr);

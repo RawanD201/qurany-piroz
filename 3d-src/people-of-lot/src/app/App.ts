@@ -50,7 +50,7 @@ import { Settlement } from '../world/settlement/Settlement';
 import { createRuinTexture, createSharedUniforms, type SharedUniforms } from '../world/sharedUniforms';
 import { createGroundMapTexture } from '../world/textures';
 import type { WebGLSupport } from './capabilities';
-import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, type DeviceInfo } from './quality';
+import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, qualityProfile, type DeviceInfo } from './quality';
 import { loadSettings, saveSettings } from './settings';
 
 export interface AppOptions {
@@ -161,7 +161,7 @@ export class App {
     await nextFrame();
 
     // The picture pass smooths edges itself; only the low level draws straight to the screen.
-    const early = this.settings.quality === 'auto' ? autoQuality(detectDevice()) : this.settings.quality;
+    const early = this.settings.quality === 'auto' ? autoQuality() : this.settings.quality;
     try {
       this.renderer = new THREE.WebGLRenderer({ antialias: early === 'low', powerPreference: 'high-performance', stencil: false, alpha: false });
     } catch (err) {
@@ -171,7 +171,7 @@ export class App {
     }
     const gl = this.renderer.getContext() as WebGL2RenderingContext;
     this.device = detectDevice(gl);
-    this.autoLevel = autoQuality(this.device);
+    this.autoLevel = autoQuality(gl);
     this.quality = this.resolveQuality();
     this.adaptive.setMin(this.quality.minPixelRatio / this.quality.maxPixelRatio);
     this.ui.setQualityLabel(t(`settings.quality.${this.autoLevel}`));
@@ -312,7 +312,7 @@ export class App {
 
   private resolveQuality(): QualityProfile {
     const level = this.settings.quality === 'auto' ? this.autoLevel : this.settings.quality;
-    const base = QUALITY_PROFILES[level];
+    const base = qualityProfile(level);
     return { ...base, shadows: base.shadows && this.settings.shadows };
   }
 
@@ -881,7 +881,7 @@ export class App {
 
   private draw(): void {
     const tod = this.env.timeOfDay;
-    if (this.post) {
+    if (this.post && !this.adaptive.exhausted) {
       this.post.render(this.scene, this.camera, { exposure: tod.exposure, cool: tod.cool, veil: tod.veil, sunDir: tod.shaftDir, sunColor: tod.shaftColor });
     } else {
       this.renderer.render(this.scene, this.camera);

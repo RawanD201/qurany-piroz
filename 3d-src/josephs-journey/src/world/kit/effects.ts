@@ -225,6 +225,9 @@ void main() {
   float a = (1.0 - smoothstep(0.0, 1.0, r)) * vA * 0.16;
   if (a < 0.003) discard;
   gl_FragColor = vec4(uColor, a);
+  // These are screen colours: made linear, so that both ways of drawing show them alike.
+  gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  #include <colorspace_fragment>
 }
 `;
 

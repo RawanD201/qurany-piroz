@@ -6,6 +6,8 @@ import type { FrameContext, QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { LOCATIONS, type Placement, flowerPlacements, grassPlacements, olivePlacements, rockPlacements, shrubPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { perPoint } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 /**
  * Per-vertex attributes of the plant geometries:
@@ -156,11 +158,12 @@ function flowerGeometry(): THREE.BufferGeometry {
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.7 + rng() * 0.5;
+    const k = 0.7 + rough(i) * 0.5;
     p.setXYZ(i, p.getX(i) * k * 1.3, p.getY(i) * k * 0.75, p.getZ(i) * k);
   }
   g.computeVertexNormals();
@@ -227,6 +230,7 @@ export class Vegetation {
       o: { tint?: THREE.Color[]; yScale?: number; sink?: number; shadows: boolean; seed?: boolean },
     ): THREE.InstancedMesh | null => {
       if (!list.length) return null;
+      addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: this.opts.quality.level });
       const im = new THREE.InstancedMesh(geo, mat, list.length);
       im.name = name;
       const m = new THREE.Matrix4();

@@ -7,7 +7,8 @@ import { CAMP_RADIUS, LOCATIONS, type Slot, camelCampSlots, hadyShownSlots, hady
 import type { SharedUniforms } from '../sharedUniforms';
 import { type Column, type ColumnPose } from './column';
 import { COAT_COLORS, camelGeometry, camelMaterial } from './camelModel';
-import { IHRAM_COLORS, figureMaterial, seatedGeometry } from './figures';
+import { IHRAM_COLORS, figureMaterial } from './figures';
+import { seatedGeometry } from './pilgrim';
 
 type Mode = 'hidden' | 'column' | 'walk' | 'slot' | 'graze';
 
@@ -111,7 +112,7 @@ export class Herd {
     this.object.add(this.mesh);
     this.pickables.push(this.mesh);
     if (opts.riders > 0) {
-      const rg = seatedGeometry(false);
+      const rg = seatedGeometry(true);
       rg.setAttribute('aWalk', new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2));
       this.riderMesh = new THREE.InstancedMesh(rg, figureMaterial(opts.shared, `${opts.name}Riders`), n);
       this.riderMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

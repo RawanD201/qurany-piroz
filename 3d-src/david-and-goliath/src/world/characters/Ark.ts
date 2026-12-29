@@ -96,12 +96,12 @@ export class Ark {
         varying vec3 vN;
         varying vec3 vV;
         void main() {
-          // Soft edges (view-facing), brightest low down, fading upwards.
+          // No edge to be seen: it fades out toward its sides, and upwards.
           float rim = pow(abs(dot(normalize(vN), normalize(vV))), 1.6);
           float h = clamp(vP.y / 5.0, 0.0, 1.0);
           float fade = (1.0 - h) * (1.0 - h) * smoothstep(0.0, 0.25, vP.y + 0.2);
           float ripple = 0.85 + 0.15 * sin(vP.y * 3.0 - uTime * 1.2);
-          float a = (0.35 + rim) * fade * ripple * uIntensity * 0.9;
+          float a = rim * fade * ripple * uIntensity * 0.75;
           if (a < 0.003) discard;
           vec3 col = mix(vec3(1.0, 0.86, 0.6), vec3(1.0, 0.97, 0.9), rim);
           gl_FragColor = vec4(col * a, a);

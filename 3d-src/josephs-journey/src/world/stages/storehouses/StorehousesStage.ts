@@ -177,7 +177,7 @@ export class StorehousesStage extends BaseStage {
     this.object.add(this.sheaves);
 
     // Palms along the canal, reeds on its banks.
-    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm' });
+    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm', doubleSide: true });
     const reedMat = createPlantMaterial({ uniforms: U, stiffness: 0.05, key: 'reed' });
     const palm = buildPalm(71, 8);
     const reeds = buildReeds(9);

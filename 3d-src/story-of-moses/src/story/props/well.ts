@@ -70,6 +70,19 @@ export class Rope {
   }
 }
 
+/** The same surface seen from its other side: faces and light turned inward (the inside of a ring). */
+function inward(g: BufferGeometry): BufferGeometry {
+  const index = g.getIndex()!;
+  for (let i = 0; i < index.count; i += 3) {
+    const b = index.getX(i + 1);
+    index.setX(i + 1, index.getX(i + 2));
+    index.setX(i + 2, b);
+  }
+  const n = g.getAttribute('normal');
+  for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+  return g;
+}
+
 export class Well {
   readonly object = new Group();
   readonly bucket = new Object3D();
@@ -104,8 +117,7 @@ export class Well {
       for (let i = 0; i < 2; i++) stones.push(stone(tx + side * 2.55, -0.05, tz - 0.25 + i * 0.5, [0.18, 0.27, 0.28], rng, grey, 2));
     }
     this.object.add(kit.solid('stone', stones));
-    const inside = new CylinderGeometry(1.2, 1.2, 3, 28, 1, true).translate(0, -0.72, 0);
-    inside.scale(-1, 1, 1);
+    const inside = inward(new CylinderGeometry(1.2, 1.2, 3, 28, 1, true)).translate(0, -0.72, 0);
     const shaft = paint(inside, hex(0x2a231c));
     const floor = paint(new CircleGeometry(1.2, 28).rotateX(-Math.PI / 2).translate(0, -2.2, 0), hex(0x050607));
     this.object.add(kit.solid('stone', [shaft, floor], false));

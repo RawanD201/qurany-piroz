@@ -13,6 +13,8 @@ import { worldNoise } from '../core/noise';
 import { FIELDS, PASTURE, PATHS, SPRING, SQUARE, WELL, WORLD } from './layout';
 import { MASSIF_SHAPES, terrainHeight } from './terrainHeight';
 import { SAND_GLSL, patchSurface } from './shaders';
+import { GROUND_ORDER } from './wellShaft';
+import { addRelief } from '../gfx/relief';
 
 export interface TerrainOptions {
   quality: QualityProfile;
@@ -139,6 +141,7 @@ export class Terrain implements SceneModule {
       vertexBody: 'vField = aField;',
       dustAmount: 0.25,
     });
+    addRelief(this.material, { kind: 'ground', level: q.level, strength: 0.8 });
 
     const disc = this.buildDisc(q.terrainSegments);
     const ring = this.buildRing(q.level === 'low' ? 72 : 120, q.level === 'low' ? 18 : 26);
@@ -146,6 +149,7 @@ export class Terrain implements SceneModule {
       this.geometries.push(g);
       const m = new Mesh(g, this.material);
       m.receiveShadow = q.shadows;
+      m.renderOrder = GROUND_ORDER;
       this.object.add(m);
     }
   }

@@ -304,7 +304,7 @@ export class Parts {
         tail.push(sway, sway);
         if (j < steps) {
           const q = base + j * 2;
-          idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2);
+          idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3);
         }
       }
     }

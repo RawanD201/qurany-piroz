@@ -161,7 +161,7 @@ export class PrisonStage extends BaseStage {
     this.object.add(this.birds.mesh);
 
     // Palms beyond the yard.
-    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm' });
+    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm', doubleSide: true });
     const palm = buildPalm(41, 8);
     this.owned.push(palmMat, palm);
     this.object.add(plantSet(palm, palmMat, [[-18, 26], [16, 30], [24, 12], [-26, 6], [8, 44], [-10, 40]].map(([x, z], i) => ({ x, y: g(x, z), z, yaw: i, s: 0.9 + (i % 3) * 0.1 })), q.shadows));

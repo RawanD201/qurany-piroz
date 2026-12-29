@@ -4,6 +4,7 @@ import { createRng } from '../../core/noise';
 import type { FrameContext, GroupId, GroupStates, WorldSystem } from '../../core/types';
 import { ENVOY_PATH, SHEBA, alongPath, cx, facingYaw, pathLength, sx } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { CAMEL_HIP, CAMEL_LEGS, camelParts } from './camel';
 import { COUNCIL_ROBES, COURT_ROBES, SHEBA_ROBES, chestGeometry, figureMaterial, seatedGeometry, staffGeometry, standingGeometry } from './figures';
 
 interface Member {
@@ -94,7 +95,7 @@ export class Crowds implements WorldSystem {
     this.standing.geometry.setAttribute('aBow', this.bowAttr);
     this.seated.geometry.setAttribute('aWalk', this.seatWalkAttr);
     this.seated.geometry.setAttribute('aBow', this.seatBowAttr);
-    this.chests = new THREE.InstancedMesh(chestGeometry(), new THREE.MeshStandardMaterial({ color: 0x8a5a2e, roughness: 0.6, metalness: 0.3 }), 8);
+    this.chests = new THREE.InstancedMesh(chestGeometry(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }), 8);
     this.staffs = new THREE.InstancedMesh(staffGeometry(), new THREE.MeshStandardMaterial({ color: 0x5a4030, roughness: 0.8 }), 16);
     for (const m of [this.standing, this.seated, this.chests, this.staffs]) {
       m.frustumCulled = false;
@@ -117,49 +118,25 @@ export class Crowds implements WorldSystem {
   // ---------------------------------------------------------------- camels
 
   private buildCamels(): void {
-    const hide = new THREE.MeshStandardMaterial({ color: 0xb08a5c, roughness: 0.95 });
-    const packMat = new THREE.MeshStandardMaterial({ color: 0x8a3a2a, roughness: 0.9 });
-    const body = new THREE.SphereGeometry(0.5, 12, 8);
-    body.scale(0.95, 0.85, 1.9);
-    const hump = new THREE.SphereGeometry(0.42, 10, 8);
-    hump.scale(1, 0.9, 1.3);
-    const neck = new THREE.CylinderGeometry(0.16, 0.24, 1.1, 8);
-    const head = new THREE.SphereGeometry(0.2, 10, 8);
-    head.scale(0.9, 0.85, 1.7);
-    const leg = new THREE.CylinderGeometry(0.08, 0.06, 1.25, 6);
-    leg.translate(0, -0.62, 0);
-    const pack = new THREE.BoxGeometry(1.25, 0.55, 0.7);
+    const hide = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+    const shape = camelParts();
     for (let k = 0; k < 2; k++) {
       const root = new THREE.Group();
       root.name = 'Camel';
-      const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0) => {
-        const mesh = new THREE.Mesh(g, m);
-        mesh.position.set(x, y, z);
-        mesh.rotation.x = rx;
+      const add = (g: THREE.BufferGeometry, to: THREE.Object3D) => {
+        const mesh = new THREE.Mesh(g, hide);
         mesh.castShadow = true;
-        root.add(mesh);
-        return mesh;
+        mesh.receiveShadow = true;
+        to.add(mesh);
       };
-      add(body, hide, 0, 1.55, 0);
-      add(hump, hide, 0, 1.98, -0.05);
-      add(neck, hide, 0, 1.9, 0.95, 0.7);
-      add(head, hide, 0, 2.3, 1.42);
-      add(pack, packMat, 0, 2.0, -0.55);
-      const legs: THREE.Object3D[] = [];
-      for (const [lx, lz] of [
-        [-0.28, 0.6],
-        [0.28, 0.6],
-        [-0.28, -0.65],
-        [0.28, -0.65],
-      ]) {
+      add(shape.body, root);
+      const legs = CAMEL_LEGS.map(([lx, lz]) => {
         const pivot = new THREE.Group();
-        pivot.position.set(lx, 1.3, lz);
-        const m = new THREE.Mesh(leg, hide);
-        m.castShadow = true;
-        pivot.add(m);
+        pivot.position.set(lx, CAMEL_HIP, lz);
+        add(lz > 0 ? shape.front : shape.back, pivot);
         root.add(pivot);
-        legs.push(pivot);
-      }
+        return pivot;
+      });
       root.traverse((o) => (o.userData.hotspot = 'gift'));
       root.visible = false;
       this.object.add(root);
@@ -344,8 +321,9 @@ export class Crowds implements WorldSystem {
       c.root.rotation.y = c.yaw;
       c.root.position.y += Math.abs(Math.sin(c.phase)) * 0.05 * c.walk;
       c.legs.forEach((leg, i) => {
-        const diag = i === 0 || i === 3 ? 1 : -1;
-        leg.rotation.x = Math.sin(c.phase) * 0.38 * c.walk * diag;
+        // Camels pace: both legs of one side go forward together, the hind one a little ahead.
+        const side = i % 2 === 0 ? 0 : Math.PI;
+        leg.rotation.x = Math.sin(c.phase + side + (i > 1 ? 0.5 : 0)) * 0.3 * c.walk;
       });
     }
     // Attendants follow the Queen.
@@ -430,8 +408,8 @@ export class Crowds implements WorldSystem {
           ni++;
         }
         if (m.carry && ci < this.chests.instanceMatrix.count) {
-          d.position.set(m.x, y + 1.62, m.z);
-          d.translateZ(0.05);
+          // On the head, on a ring of cloth.
+          d.position.set(m.x, y + 1.91, m.z);
           d.updateMatrix();
           this.chests.setMatrixAt(ci++, d.matrix);
         }
@@ -447,7 +425,7 @@ export class Crowds implements WorldSystem {
       if (gid === 'envoys' && this.states.envoys === 'presenting' && (camX < 0) === (cx(0) < 0)) {
         for (const [x, z] of this.chestSpots) {
           if (ci >= this.chests.instanceMatrix.count) break;
-          d.position.set(x, this.ground(x, z) + 0.18, z);
+          d.position.set(x, this.ground(x, z) + 0.14, z);
           d.rotation.set(0, 0, 0);
           d.updateMatrix();
           this.chests.setMatrixAt(ci++, d.matrix);

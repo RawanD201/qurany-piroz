@@ -25,6 +25,7 @@ import {
 import type { SharedUniforms } from '../sharedUniforms';
 import { GLSL_WIND } from '../storm';
 import { GLSL_FALL_PARS, type FallParams, MeshBuilder, STILL, type WindowSpec, fallProgress } from './MeshBuilder';
+import { addRelief } from '../../gfx/relief';
 
 export interface SettlementOptions {
   shared: SharedUniforms;
@@ -233,6 +234,7 @@ export class Settlement {
         .replace('#include <common>', `#include <common>\n${GLSL_FALL_PARS}`)
         .replace('#include <begin_vertex>', 'float lt = fallProgress();\nmat3 R = fallRotation(lt);\nvec3 transformed = fallPosition(position, lt, R);');
     };
+    addRelief(mat, { kind: 'wall', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geo, mat);
     this.mesh.name = 'SettlementMesh';
     this.mesh.customDepthMaterial = depth;

@@ -1,4 +1,7 @@
 import type { QualityLevel, QualityProfile } from '../core/types';
+import { chooseLevel, fitToScreen, readMachine } from './device';
+
+export { AdaptiveResolution } from './device';
 
 export const QUALITY_PROFILES: Readonly<Record<QualityLevel, QualityProfile>> = {
   low: {
@@ -81,83 +84,12 @@ export function detectDevice(gl?: WebGL2RenderingContext | null): DeviceInfo {
   };
 }
 
-/** Picks an initial quality level for "auto". Conservative on phones; users can raise it in Settings. */
-export function autoQuality(d: DeviceInfo): QualityLevel {
-  if (d.smallScreen || (d.mobileUA && d.lowMemory)) return 'low';
-  if (d.mobileUA || d.touch || d.cores <= 4) return 'medium';
-  return 'high';
+/** The level that suits this device (see device.ts). */
+export function autoQuality(gl?: WebGLRenderingContext | WebGL2RenderingContext | null): QualityLevel {
+  return chooseLevel(readMachine(gl));
 }
 
-/**
- * Adaptive resolution: goes straight to about the pixel ratio at which the frames run smoothly,
- * and up again when there is room. Where fewer pixels do not help, the picture stays sharp.
- */
-export class AdaptiveResolution {
-  private avg = 1 / 60;
-  private cooldown = 1.5;
-  private ceiling = 1;
-  /** Seconds for which the ceiling still holds. */
-  private held = 0;
-  /** Seconds in which going lower is known to be of no use. */
-  private useless = 0;
-  private before: { scale: number; fps: number } | null = null;
-  scale = 1;
-
-  constructor(private minScale = 0.6) {}
-
-  reset(): void {
-    this.scale = 1;
-    this.settle(1.5);
-    this.held = this.useless = 0;
-    this.before = null;
-  }
-
-  setMin(minScale: number): void {
-    this.minScale = Math.min(1, minScale);
-    this.scale = Math.max(this.scale, this.minScale);
-  }
-
-  private settle(seconds: number): void {
-    this.avg = 1 / 60;
-    this.cooldown = seconds;
-  }
-
-  /** Returns true when the scale changed. */
-  update(realDt: number): boolean {
-    // Not the single long frames in which something is being made ready.
-    if (realDt <= 0 || realDt > 0.12) return false;
-    this.avg += (realDt - this.avg) * 0.05;
-    this.cooldown -= realDt;
-    this.held -= realDt;
-    this.useless -= realDt;
-    if (this.cooldown > 0) return false;
-    const fps = 1 / this.avg;
-    const { before } = this;
-    if (before) {
-      this.before = null;
-      if (fps < 52 && fps < before.fps * 1.03) {
-        this.scale = before.scale;
-        this.useless = 25;
-        this.settle(1.5);
-        return true;
-      }
-    }
-    if (fps < 52 && this.scale > this.minScale && this.useless <= 0) {
-      this.before = { scale: this.scale, fps };
-      // The work grows with the square of the scale.
-      this.scale = Math.max(this.minScale, Math.min(this.scale - 0.08, this.scale * Math.sqrt(fps / 66)));
-      this.ceiling = this.scale;
-      this.held = 14;
-      this.settle(1.2);
-      return true;
-    }
-    // Not up again at once to where it was too slow a moment ago.
-    const top = this.held > 0 ? this.ceiling : 1;
-    if (fps > 57 && this.scale < top - 0.01) {
-      this.scale = Math.min(top, this.scale + 0.05);
-      this.settle(2);
-      return true;
-    }
-    return false;
-  }
+/** A level's settings, fitted to the screen. */
+export function qualityProfile(level: QualityLevel): QualityProfile {
+  return fitToScreen(QUALITY_PROFILES[level]);
 }

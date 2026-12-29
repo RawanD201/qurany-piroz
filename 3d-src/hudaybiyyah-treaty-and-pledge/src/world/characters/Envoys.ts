@@ -6,7 +6,8 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { LOCATIONS, ROAD_EAST, meetingSeats, pointOnPolyline } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { COAT_COLORS, camelGeometry, camelMaterial } from './camelModel';
-import { ROBE_COLORS, figureMaterial, robedGeometry, seatedGeometry } from './figures';
+import { ROBE_COLORS, figureMaterial } from './figures';
+import { seatedGeometry, travellerGeometry } from './pilgrim';
 
 type Mode = 'hidden' | 'ride' | 'dismount' | 'seated' | 'leave' | 'walk' | 'fallen';
 
@@ -77,10 +78,10 @@ export class Envoys {
     cg.setAttribute('aGait', this.camelGait);
     cg.setAttribute('aKneel', this.camelKneel);
     this.camels = new THREE.InstancedMesh(cg, camelMaterial(opts.shared, 'EnvoyCamels'), riders);
-    const rg = seatedGeometry(true);
+    const rg = seatedGeometry(false, true);
     rg.setAttribute('aWalk', new THREE.InstancedBufferAttribute(new Float32Array(riders * 2), 2));
     this.riders = new THREE.InstancedMesh(rg, figureMaterial(opts.shared, 'EnvoyRiders'), riders);
-    const wg = robedGeometry();
+    const wg = travellerGeometry(false);
     this.walkerWalk = new THREE.InstancedBufferAttribute(new Float32Array(2 * 2), 2);
     wg.setAttribute('aWalk', this.walkerWalk);
     this.walkers = new THREE.InstancedMesh(wg, figureMaterial(opts.shared, 'EnvoyWalkers'), 2);

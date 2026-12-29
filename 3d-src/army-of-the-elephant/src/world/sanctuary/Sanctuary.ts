@@ -4,6 +4,7 @@ import type { QualityProfile } from '../../core/types';
 import { KAABA, LOCATIONS, houses, terrainHeight, type House } from '../layout';
 import { MeshBuilder } from '../MeshBuilder';
 import type { SharedUniforms } from '../sharedUniforms';
+import { addRelief } from '../../gfx/relief';
 
 const C = (hex: number) => new THREE.Color(hex);
 const STONE_GREY = C(0x8c8278);
@@ -12,6 +13,19 @@ const CLOTH = C(0x1a1714);
 const WOOD = C(0x4a3626);
 const OPENING = C(0x1a120c);
 const ROOF = C(0x9c7c5c);
+
+/** The same surface seen from its other side: faces and light turned inward (the inside of a ring). */
+function inward(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const index = g.getIndex()!;
+  for (let i = 0; i < index.count; i += 3) {
+    const b = index.getX(i + 1);
+    index.setX(i + 1, index.getX(i + 2));
+    index.setX(i + 2, b);
+  }
+  const n = g.getAttribute('normal');
+  for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+  return g;
+}
 
 /**
  * The Sacred House, the well of Zamzam and the dwellings of the valley.
@@ -39,6 +53,7 @@ export class Sanctuary {
       metalness: 0,
     });
     stoneMat.name = 'Walls';
+    addRelief(stoneMat, { kind: 'wall', level: opts.quality.level });
     this.materials.push(stoneMat);
 
     this.buildKaaba(stoneMat);
@@ -112,18 +127,17 @@ export class Sanctuary {
     const y = terrainHeight(x, z);
     const b = new MeshBuilder();
     b.frame(x, y, z, 0.3);
-    const ring = new THREE.CylinderGeometry(1.35, 1.45, 0.85, 18, 1, true);
+    const ring = new THREE.CylinderGeometry(1.35, 1.45, 0.85, 36, 1, true);
     ring.translate(0, 0.42, 0);
     b.geometry(ring, new THREE.Matrix4(), STONE_GREY);
-    const inner = new THREE.CylinderGeometry(1.0, 1.0, 0.85, 18, 1, true);
-    inner.scale(-1, 1, 1);
+    const inner = inward(new THREE.CylinderGeometry(1.0, 1.0, 0.85, 36, 1, true));
     inner.translate(0, 0.42, 0);
     b.geometry(inner, new THREE.Matrix4(), STONE_DARK);
-    const rim = new THREE.RingGeometry(1.0, 1.42, 18, 1);
+    const rim = new THREE.RingGeometry(1.0, 1.36, 36, 1);
     rim.rotateX(-Math.PI / 2);
     rim.translate(0, 0.86, 0);
     b.geometry(rim, new THREE.Matrix4(), STONE_GREY);
-    const water = new THREE.CircleGeometry(1.0, 18);
+    const water = new THREE.CircleGeometry(1.0, 36);
     water.rotateX(-Math.PI / 2);
     water.translate(0, 0.25, 0);
     b.geometry(water, new THREE.Matrix4(), OPENING);

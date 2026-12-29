@@ -109,6 +109,9 @@ void main() {
   a *= vColor.a;
   if (a < 0.003) discard;
   gl_FragColor = vec4(vColor.rgb, a);
+  // These are screen colours: made linear, so that both ways of drawing show them alike.
+  gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  #include <colorspace_fragment>
 }
 `;
 
@@ -143,6 +146,9 @@ void main() {
   a = min(a, 0.22);
   if (a < 0.002) discard;
   gl_FragColor = vec4(uColor, a);
+  // These are screen colours: made linear, so that both ways of drawing show them alike.
+  gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  #include <colorspace_fragment>
 }
 `;
 
@@ -173,6 +179,9 @@ uniform vec3 uColor;
 varying float vEnd;
 void main() {
   gl_FragColor = vec4(uColor, uRain * (0.15 + 0.35 * vEnd));
+  // These are screen colours: made linear, so that both ways of drawing show them alike.
+  gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  #include <colorspace_fragment>
 }
 `;
 

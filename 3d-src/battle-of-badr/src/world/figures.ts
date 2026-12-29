@@ -5,8 +5,10 @@
  * shield of hide or wood, a plain iron cap for some of the Meccan force and
  * plain banners without emblems. Every figure stands on y = 0 facing +Z.
  */
-import { CylinderGeometry, IcosahedronGeometry, LatheGeometry, PlaneGeometry, SphereGeometry, Vector2, type BufferGeometry } from 'three';
+import { CylinderGeometry, IcosahedronGeometry, PlaneGeometry, SphereGeometry, type LatheGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { turned } from './turned';
+import { robedFigure } from '../gfx/robed';
 
 function merge(parts: BufferGeometry[]): BufferGeometry {
   const flat = parts.map((g) => {
@@ -24,30 +26,13 @@ function merge(parts: BufferGeometry[]): BufferGeometry {
   return g;
 }
 
-const lathe = (pts: Array<[number, number]>, seg: number): LatheGeometry => new LatheGeometry(pts.map(([r, y]) => new Vector2(r, y)), seg);
+const lathe = (pts: Array<[number, number]>, seg: number): LatheGeometry => turned(pts, seg);
 
 /** Robed figure ~1.75 m tall with a head cloth over the shoulders, a waist sash, no facial features. */
-export function buildPerson(): BufferGeometry {
-  const robe = lathe(
-    [[0.0, 0.0], [0.3, 0.0], [0.29, 0.12], [0.25, 0.45], [0.21, 0.86], [0.195, 0.98], [0.21, 1.02], [0.215, 1.18], [0.225, 1.3], [0.2, 1.38], [0.12, 1.44], [0.06, 1.47], [0.0, 1.48]],
-    16,
-  );
-  robe.scale(1, 1, 0.72);
-  const head = new IcosahedronGeometry(0.11, 2);
-  head.scale(0.95, 1.12, 1);
-  head.translate(0, 1.6, 0.015);
-  const cloth = lathe([[0.0, 1.77], [0.1, 1.74], [0.135, 1.66], [0.15, 1.52], [0.22, 1.36], [0.25, 1.22], [0.0, 1.22]], 14);
-  cloth.scale(1, 1, 0.8);
-  cloth.translate(0, 0, -0.03);
-  const parts: BufferGeometry[] = [robe, head, cloth];
-  for (const side of [-1, 1]) {
-    const arm = new CylinderGeometry(0.055, 0.085, 0.62, 8, 1, false);
-    arm.rotateZ(side * 0.12);
-    arm.rotateX(-0.12);
-    arm.translate(side * 0.25, 1.02, 0.03);
-    parts.push(arm);
-  }
-  return merge(parts);
+export function buildPerson(lite = false): BufferGeometry {
+  const g = robedFigure(lite).rotateY(Math.PI);
+  g.deleteAttribute('aPart');
+  return g;
 }
 
 /** A seated rider: torso, head and cloth, legs straddling the mount. Origin at the seat. */

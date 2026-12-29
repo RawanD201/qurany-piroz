@@ -161,7 +161,7 @@ export class MarketStage extends BaseStage {
     this.object.add(this.cupGlow.mesh);
 
     // Palms and shrubs outside the walls.
-    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm' });
+    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm', doubleSide: true });
     const lowMat = createPlantMaterial({ uniforms: U, stiffness: 0.12, key: 'low' });
     const palm = buildPalm(81, 8.5);
     const shrub = buildShrub(83);

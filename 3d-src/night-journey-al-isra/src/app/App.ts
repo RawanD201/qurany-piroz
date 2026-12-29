@@ -19,7 +19,7 @@ import {
 } from 'three';
 import type { EnvState, FrameContext, Interactable, NarrationCue, ObjectId, QualityProfile, SpawnPoint, WalkWorld } from '../core/types';
 import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
-import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice } from '../core/quality';
+import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, qualityProfile } from '../core/quality';
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
 import { ListenerBag } from '../core/events';
 import { copyEnv, createEnv } from '../core/env';
@@ -210,7 +210,7 @@ export class App {
 
     const level = this.settings.quality === 'auto' ? detectAutoQuality(probeGl) : this.settings.quality;
     releaseProbe(probeGl);
-    this.quality = QUALITY_PRESETS[level];
+    this.quality = qualityProfile(level);
     this.ctx.quality = this.quality;
 
     const renderer = new WebGLRenderer({
@@ -443,7 +443,7 @@ export class App {
   private renderScene(renderer: WebGLRenderer, exposure: number): void {
     const U = this.uniforms;
     renderer.toneMappingExposure = exposure;
-    if (this.post) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: 1, sunDir: U.uMoonDir.value, sunColor: U.uMoonColor.value });
+    if (this.post && !this.dynRes?.exhausted) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: 1, sunDir: U.uMoonDir.value, sunColor: U.uMoonColor.value });
     else renderer.render(this.scene, this.camera);
   }
 
@@ -888,7 +888,7 @@ export class App {
     if (changed.includes('arabicCaptions')) this.lastCueKey = '';
     if (changed.includes('quality')) {
       const level = this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality;
-      this.applyQuality(QUALITY_PRESETS[level]);
+      this.applyQuality(qualityProfile(level));
     }
   }
 

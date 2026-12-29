@@ -27,6 +27,7 @@ import { rimFragments } from '../ruins';
 import type { SharedUniforms } from '../sharedUniforms';
 import { createFlames } from '../characters/figures';
 import { GLSL_SINK_PARS, MeshBuilder, STILL, type SinkParams } from './MeshBuilder';
+import { addRelief } from '../../gfx/relief';
 
 export interface SettlementOptions {
   shared: SharedUniforms;
@@ -165,6 +166,19 @@ function lathe(points: Array<[number, number]>, segments = 12): THREE.BufferGeom
   );
 }
 
+/** The same surface seen from its other side: faces and light turned inward (the inside of a ring). */
+function inward(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const index = g.getIndex()!;
+  for (let i = 0; i < index.count; i += 3) {
+    const b = index.getX(i + 1);
+    index.setX(i + 1, index.getX(i + 2));
+    index.setX(i + 2, b);
+  }
+  const n = g.getAttribute('normal');
+  for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+  return g;
+}
+
 /**
  * The town (houses, courtyard compounds, the enclosure and the well) and
  * Qarun's dwelling (outer wall and gateway, colonnaded forecourt with a pool,
@@ -209,6 +223,7 @@ export class Settlement {
     townMat.name = 'Town';
     townMat.normalScale.set(0.85, 0.85);
     this.addMesh('Town', town, townMat, makeSinking(townMat, shared, true), true);
+    addRelief(townMat, { kind: 'wall', level: opts.quality.level });
 
     // ------------------------------------------------------------ the dwelling
     const est = new MeshBuilder();
@@ -625,7 +640,7 @@ export class Settlement {
       const f = PLAN.fountain;
       this.at(all, this.unit(f.lx, f.lz, f.r * 2, 3, 0.5));
       const ring = new THREE.CylinderGeometry(f.r, f.r + 0.15, 0.6, 24, 1, true).translate(0, 0.3, 0);
-      const inner = new THREE.CylinderGeometry(f.r - 0.3, f.r - 0.3, 0.6, 24, 1, true).translate(0, 0.3, 0).scale(-1, 1, -1);
+      const inner = inward(new THREE.CylinderGeometry(f.r - 0.3, f.r - 0.3, 0.6, 24, 1, true)).translate(0, 0.3, 0);
       const cap = new THREE.RingGeometry(f.r - 0.3, f.r + 0.02, 24).rotateX(-Math.PI / 2).translate(0, 0.6, 0);
       const disc = new THREE.CircleGeometry(f.r - 0.3, 24).rotateX(-Math.PI / 2);
       const spout = lathe([
@@ -951,15 +966,14 @@ export class Settlement {
     const w = LOCATIONS.well;
     const y = sampleGrid(grid, w.x, w.z);
     mb.frame(w.x, y, w.z, 0, STILL);
-    const ring = new THREE.CylinderGeometry(1.25, 1.35, 0.9, 16, 1, true);
+    const ring = new THREE.CylinderGeometry(1.25, 1.35, 0.9, 32, 1, true);
     const m = new THREE.Matrix4().makeTranslation(w.x, y + 0.45, w.z);
     mb.geometry(ring, m, C(0xd8c6a8));
-    const inner = new THREE.CylinderGeometry(1.0, 1.0, 0.9, 16, 1, true);
-    inner.scale(-1, 1, 1);
+    const inner = inward(new THREE.CylinderGeometry(1.0, 1.0, 0.9, 32, 1, true));
     mb.geometry(inner, m, C(0x5a4a3a));
-    const cap = new THREE.RingGeometry(1.0, 1.35, 16).rotateX(-Math.PI / 2);
+    const cap = new THREE.RingGeometry(1.0, 1.26, 32).rotateX(-Math.PI / 2);
     mb.geometry(cap, new THREE.Matrix4().makeTranslation(w.x, y + 0.91, w.z), C(0xe2d2b6));
-    const waterDisc = new THREE.CircleGeometry(1.0, 16).rotateX(-Math.PI / 2);
+    const waterDisc = new THREE.CircleGeometry(1.0, 32).rotateX(-Math.PI / 2);
     mb.geometry(waterDisc, new THREE.Matrix4().makeTranslation(w.x, y + 0.2, w.z), C(0x0e0c0a));
     for (const g of [ring, inner, cap, waterDisc]) g.dispose();
     mb.box(-1.25, 1.3, 0, 0.16, 2.6, 0.16, WOOD);

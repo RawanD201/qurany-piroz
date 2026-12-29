@@ -5,9 +5,10 @@
  *
  * Local frame: +Z forward (head), +Y up, origin on the ground under the body.
  */
-import { BufferAttribute, IcosahedronGeometry, LatheGeometry, Vector2, type BufferGeometry, type Color } from 'three';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { BufferAttribute, IcosahedronGeometry, type BufferGeometry, type Color } from 'three';
+import { turned } from './turned';
 import { GeoBuilder, tint } from './geo';
+import { robedFigure } from '../gfx/robed';
 
 function blob(b: GeoBuilder, x: number, y: number, z: number, sx: number, sy: number, sz: number, color: Color | number, detail = 1): void {
   const g = new IcosahedronGeometry(1, detail);
@@ -75,36 +76,9 @@ export function buildRider(seatY: number, robe: number, seatZ = 0.1): BufferGeom
 }
 
 /** Robed figure ~1.75 m tall with a head cloth over the shoulders; no facial features. */
-export function buildPerson(bend = 0): BufferGeometry {
-  const prof: Array<[number, number]> = [
-    [0.0, 0.0], [0.31, 0.0], [0.3, 0.12], [0.26, 0.45], [0.22, 0.85], [0.2, 1.0], [0.215, 1.18],
-    [0.225, 1.3], [0.2, 1.38], [0.12, 1.44], [0.06, 1.47], [0.0, 1.48],
-  ];
-  const robe = new LatheGeometry(prof.map(([r, y]) => new Vector2(r, y)), 14);
-  robe.scale(1, 1, 0.72);
-  const head = new IcosahedronGeometry(0.11, 2);
-  head.scale(0.95, 1.12, 1);
-  head.translate(0, 1.6, 0.015);
-  const clothProf: Array<[number, number]> = [[0.0, 1.77], [0.1, 1.74], [0.135, 1.66], [0.15, 1.52], [0.22, 1.36], [0.25, 1.22], [0.0, 1.22]];
-  const cloth = new LatheGeometry(clothProf.map(([r, y]) => new Vector2(r, y)), 12);
-  cloth.scale(1, 1, 0.8);
-  cloth.translate(0, 0, -0.03);
-  const parts: BufferGeometry[] = [robe, head, cloth];
-  const arms = new GeoBuilder();
-  for (const side of [-1, 1]) arms.cylinder(side * 0.25, 1.02, 0.03 + bend * 0.25, 0.055, 0.085, 0.62, 7, 0xffffff, 0, -0.12 - bend * 0.9, side * 0.12);
-  parts.push(arms.build()!);
-  const flat = parts.map((g) => {
-    if (g.getAttribute('uv')) g.deleteAttribute('uv');
-    if (g.getAttribute('normal')) g.deleteAttribute('normal');
-    if (g.getAttribute('color')) g.deleteAttribute('color');
-    const ng = g.index ? g.toNonIndexed() : g;
-    if (ng !== g) g.dispose();
-    return ng;
-  });
-  const merged = mergeGeometries(flat)!;
-  for (const g of flat) g.dispose();
-  const g = mergeVertices(merged, 1e-4);
-  merged.dispose();
+export function buildPerson(bend = 0, lite = false): BufferGeometry {
+  const g = robedFigure(lite).rotateY(Math.PI);
+  g.deleteAttribute('aPart');
   if (bend > 0) {
     // Lean the upper body forward (digging, lifting): rotate points above the hips about x.
     const p = g.getAttribute('position');
@@ -126,7 +100,7 @@ export function buildPerson(bend = 0): BufferGeometry {
 
 /** A shallow palm-leaf basket (for carrying earth). */
 export function buildBasket(): BufferGeometry {
-  const g = new LatheGeometry([[0.001, 0], [0.18, 0.02], [0.27, 0.16], [0.29, 0.2]].map(([r, y]) => new Vector2(r, y)), 9);
+  const g = turned([[0.001, 0], [0.18, 0.02], [0.27, 0.16], [0.29, 0.2], [0.265, 0.2], [0.17, 0.05], [0.001, 0.04]], 12);
   g.deleteAttribute('uv');
   const n = g.getAttribute('position').count;
   const col = new Float32Array(n * 3);

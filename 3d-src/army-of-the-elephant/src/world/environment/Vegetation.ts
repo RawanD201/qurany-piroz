@@ -5,6 +5,8 @@ import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Placement, rockPlacements, shrubPlacements, treePlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { perPoint, smoothNormals } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 function colored(geo: THREE.BufferGeometry, color: THREE.Color, sway: (y: number) => number): THREE.BufferGeometry {
   const g = geo.index ? geo.toNonIndexed() : geo;
@@ -52,16 +54,17 @@ function acaciaGeometry(): THREE.BufferGeometry {
   // Flat crown: a few overlapping, flattened clumps.
   for (let i = 0; i < 7; i++) {
     const t = tips[i % tips.length];
-    const g = new THREE.IcosahedronGeometry(1, 0);
+    const g = new THREE.IcosahedronGeometry(1, 1);
     const p = g.attributes.position;
+    const rough = perPoint(g, rng);
     for (let k = 0; k < p.count; k++) {
-      const j = 0.8 + rng() * 0.35;
+      const j = 0.8 + rough(k) * 0.35;
       p.setXYZ(k, p.getX(k) * j, p.getY(k) * j * 0.32, p.getZ(k) * j);
     }
     const sc = 1.6 + rng() * 1.1;
     g.scale(sc, sc, sc);
     g.translate(t[0] * 0.8 + (rng() - 0.5) * 1.2, t[1] + 0.25 + rng() * 0.3, t[2] * 0.8 + (rng() - 0.5) * 1.2);
-    g.computeVertexNormals();
+    smoothNormals(g);
     const leaf = new THREE.Color().setHSL(0.17 + rng() * 0.05, 0.32, 0.2 + rng() * 0.06);
     parts.push(colored(g, leaf, (y) => 0.3 + Math.max(0, y - 3) * 0.12));
   }
@@ -74,20 +77,22 @@ function shrubGeometry(): THREE.BufferGeometry {
   const g = new THREE.IcosahedronGeometry(0.8, 1);
   const p = g.attributes.position;
   const rng = createRng(77);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.75 + rng() * 0.45;
+    const k = 0.75 + rough(i) * 0.45;
     p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.15, p.getY(i) * k * 0.65) + 0.35, p.getZ(i) * k * 1.2);
   }
-  g.computeVertexNormals();
+  smoothNormals(g);
   return colored(g, new THREE.Color(0xffffff), (y) => y * 0.3);
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.7 + rng() * 0.5;
+    const k = 0.7 + rough(i) * 0.5;
     p.setXYZ(i, p.getX(i) * k * 1.3, p.getY(i) * k * 0.75, p.getZ(i) * k);
   }
   g.computeVertexNormals();
@@ -145,6 +150,7 @@ export class Vegetation {
 
     const build = (name: string, geo: THREE.BufferGeometry, mat: THREE.Material, list: Placement[], tint: THREE.Color[] | null, opt: { yScale?: number; sink?: number; shadows: boolean }) => {
       if (!list.length) return;
+      addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: opts.quality.level });
       const im = new THREE.InstancedMesh(geo, mat, list.length);
       im.name = name;
       const m = new THREE.Matrix4();

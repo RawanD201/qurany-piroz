@@ -4,6 +4,8 @@ import { createRng } from '../../core/noise';
 import type { FrameContext, LocationId, QualityProfile, WorldSystem } from '../../core/types';
 import { type GardenTree, courtTrees, cx, shebaTrees, sx } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { smoothNormals } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 type Kind = GardenTree['kind'];
 
@@ -26,7 +28,7 @@ function paint(g: THREE.BufferGeometry, c: THREE.ColorRepresentation, jitter = 0
 function finish(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const g = mergeGeometries(parts, false) as THREE.BufferGeometry;
   for (const p of parts) p.dispose();
-  g.computeVertexNormals();
+  smoothNormals(g);
   g.computeBoundingSphere();
   return g;
 }
@@ -183,6 +185,7 @@ export class Vegetation implements WorldSystem {
         if (!keep.length) continue;
         const geo = BUILDERS[kind](opts.quality.level === 'low' ? 0 : 1);
         geo.setAttribute('aSway', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count).fill(1 / HEIGHTS[kind]), 1));
+        addRelief(mat, { kind: 'plant', level: opts.quality.level });
         const mesh = new THREE.InstancedMesh(geo, mat, keep.length);
         const d = new THREE.Object3D();
         keep.forEach((t, i) => {

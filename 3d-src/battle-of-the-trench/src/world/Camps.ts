@@ -25,7 +25,6 @@ import {
   Group,
   InstancedBufferAttribute,
   InstancedMesh,
-  LatheGeometry,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
@@ -33,13 +32,13 @@ import {
   PlaneGeometry,
   Quaternion,
   ShaderMaterial,
-  Vector2,
   Vector3,
   UniformsLib,
   UniformsUtils,
   type IUniform,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { turned } from './turned';
 import type { EnvState, FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32, smoothstep } from '../core/math';
@@ -173,8 +172,8 @@ function blackTent(w: number, l: number, h: number): BufferGeometry {
 
 /** A round pavilion (qubba) of pale leather or cloth. */
 function pavilion(hex: number, r: number, h: number): BufferGeometry {
-  const prof = [[0.01, h], [r * 0.25, h * 0.92], [r * 0.85, h * 0.62], [r, h * 0.55], [r, 0.0]].map(([a, b]) => new Vector2(a, b));
-  const g = new LatheGeometry(prof, 14);
+  const prof: Array<[number, number]> = [[0.01, h], [r * 0.25, h * 0.92], [r * 0.85, h * 0.62], [r, h * 0.55], [r, 0.0]];
+  const g = turned(prof, 14);
   const parts = [part(g, hex, 1), pole(0, h, h + 0.6, 0, 0.035, 0x5a4330)];
   return merge(parts);
 }
@@ -189,8 +188,8 @@ function banner(hex: number): BufferGeometry {
 
 /** A cooking pot on three stones (tips over in the storm). */
 function potGeo(): BufferGeometry {
-  const prof = [[0.01, 0.12], [0.22, 0.14], [0.3, 0.3], [0.26, 0.5], [0.2, 0.55]].map(([a, b]) => new Vector2(a, b));
-  const parts = [part(new LatheGeometry(prof, 10), 0x2f2a26, 0.15)];
+  const prof: Array<[number, number]> = [[0.01, 0.12], [0.22, 0.14], [0.3, 0.3], [0.26, 0.5], [0.2, 0.55]];
+  const parts = [part(turned(prof, 10), 0x2f2a26, 0.15)];
   for (let i = 0; i < 3; i++) {
     const s = new CylinderGeometry(0.11, 0.14, 0.18, 5);
     const a = (i / 3) * Math.PI * 2;
@@ -390,6 +389,9 @@ void main() {
   // Ash (dark grey) where fires burned; trampled, scuffed earth where tents stood.
   vec3 col = mix(pow(vec3(0.42, 0.36, 0.3), vec3(2.2)), pow(vec3(0.12, 0.11, 0.1), vec3(2.2)), vKind);
   gl_FragColor = vec4(col, a * mix(0.55, 0.9, vKind));
+  // These are screen colours: made linear, so that both ways of drawing show them alike.
+  gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  #include <colorspace_fragment>
   #include <fog_fragment>
 }
 `;

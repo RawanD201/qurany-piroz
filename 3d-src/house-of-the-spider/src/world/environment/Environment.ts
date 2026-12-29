@@ -3,6 +3,7 @@ import type { FrameContext, QualityProfile } from '../../core/types';
 import type { SharedUniforms } from '../sharedUniforms';
 import { Sky } from './Sky';
 import { TimeOfDay } from './TimeOfDay';
+import { fitShadowOffset } from '../../gfx/shadowOffset';
 
 export interface EnvironmentOptions {
   shared: SharedUniforms;
@@ -33,8 +34,6 @@ export class Environment {
     const key = this.timeOfDay.keyLight;
     key.castShadow = opts.quality.shadows;
     key.shadow.mapSize.set(opts.quality.shadowMapSize, opts.quality.shadowMapSize);
-    key.shadow.bias = -0.0006;
-    key.shadow.normalBias = 0.04;
     key.shadow.camera.near = 10;
     key.shadow.camera.far = 3200;
     this.object.add(this.sky.mesh, key, key.target, this.timeOfDay.hemi);
@@ -83,6 +82,7 @@ export class Environment {
       cam.bottom = -r;
       cam.updateProjectionMatrix();
     }
+    fitShadowOffset(key.shadow);
   }
 
   dispose(): void {

@@ -28,6 +28,7 @@ import {
 import type { FrameContext, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { DEG, clamp01, damp, smoothstep } from '../core/math';
+import { fitShadowOffset } from '../gfx/shadowOffset';
 
 export interface AtmosphereOptions {
   scene: Scene;
@@ -169,8 +170,6 @@ export class Atmosphere implements SceneModule {
       s.camera.bottom = -this.shadowExtent;
       s.camera.near = 10;
       s.camera.far = 900;
-      s.bias = -0.0004;
-      s.normalBias = 0.6;
       s.camera.updateProjectionMatrix();
     }
     this.object.add(this.sun, this.sun.target, this.hemi);
@@ -258,6 +257,7 @@ export class Atmosphere implements SceneModule {
     this.sun.target.position.set(tx, cam.y - 5, tz);
     this.sun.position.set(tx, cam.y - 5, tz).addScaledVector(this.lightDir, 450);
     this.sun.target.updateMatrixWorld();
+    fitShadowOffset(this.sun.shadow);
 
     // Fog.
     const fogCol = this.fogCol.copy(hor).multiplyScalar(0.85 + 0.15 * day);

@@ -1,4 +1,7 @@
 import type { QualityLevel, QualityProfile } from '../core/types';
+import { chooseLevel, fitToScreen, readMachine } from './device';
+
+export { AdaptiveResolution } from './device';
 
 export const QUALITY_PROFILES: Readonly<Record<QualityLevel, QualityProfile>> = {
   low: {
@@ -69,53 +72,12 @@ export function detectDevice(gl?: WebGL2RenderingContext | null): DeviceInfo {
   };
 }
 
-/** Picks an initial quality level for "auto". Conservative on phones; users can raise it in Settings. */
-export function autoQuality(d: DeviceInfo): QualityLevel {
-  if (d.smallScreen || (d.mobileUA && d.lowMemory)) return 'low';
-  if (d.mobileUA || d.touch || d.cores <= 4) return 'medium';
-  return 'high';
+/** The level that suits this device (see device.ts). */
+export function autoQuality(gl?: WebGLRenderingContext | WebGL2RenderingContext | null): QualityLevel {
+  return chooseLevel(readMachine(gl));
 }
 
-/**
- * Adaptive resolution: lowers the pixel ratio when frames are slow and raises
- * it again when there is headroom. Uses a smoothed frame time and hysteresis
- * so it does not oscillate.
- */
-export class AdaptiveResolution {
-  private avg = 1 / 60;
-  private cooldown = 2;
-  scale = 1;
-
-  constructor(private minScale = 0.6) {}
-
-  reset(): void {
-    this.scale = 1;
-    this.avg = 1 / 60;
-    this.cooldown = 2;
-  }
-
-  setMin(minScale: number): void {
-    this.minScale = minScale;
-    this.scale = Math.max(this.scale, minScale);
-  }
-
-  /** Returns true when the scale changed. */
-  update(realDt: number): boolean {
-    if (realDt <= 0 || realDt > 0.5) return false; // ignore hitches (tab switches, loading)
-    this.avg += (realDt - this.avg) * 0.05;
-    this.cooldown -= realDt;
-    if (this.cooldown > 0) return false;
-    const fps = 1 / this.avg;
-    if (fps < 42 && this.scale > this.minScale) {
-      this.scale = Math.max(this.minScale, this.scale - 0.1);
-      this.cooldown = 1.5;
-      return true;
-    }
-    if (fps > 57 && this.scale < 1) {
-      this.scale = Math.min(1, this.scale + 0.05);
-      this.cooldown = 3;
-      return true;
-    }
-    return false;
-  }
+/** A level's settings, fitted to the screen. */
+export function qualityProfile(level: QualityLevel): QualityProfile {
+  return fitToScreen(QUALITY_PROFILES[level]);
 }

@@ -225,7 +225,7 @@ export function buildPalace(out: PieceCollector, level: QualityLevel): void {
   for (let i = 0; i < 7; i++) {
     const z = 2690 + i * 7.4;
     out.at(-977, z);
-    const v = new CylinderGeometry(3.4, 3.4, 30, level === 'low' ? 10 : 18, 6, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI / 2);
+    const v = new CylinderGeometry(3.4, 3.4, 30, level === 'low' ? 10 : 18, 6, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2).rotateY(Math.PI / 2);
     v.scale(1, 0.72, 1);
     out.add('adobe', paint(v.translate(-977, F + 2.5, z), BRICK));
     plaster(30.4, 7.2, -977, z, blockRings(F - 0.4, F + 2.7, 0.02, 0.1), BRICK);

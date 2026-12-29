@@ -20,19 +20,18 @@ import {
   Euler,
   Group,
   IcosahedronGeometry,
-  LatheGeometry,
   MeshStandardMaterial,
   Quaternion,
   Skeleton,
   SkinnedMesh,
   SphereGeometry,
   TorusGeometry,
-  Vector2,
   Vector3,
   type BufferGeometry,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { turned } from '../kit/turned';
 import type { FigureKind, FigureState, PoseId } from '../../core/types';
 import { clamp01, mulberry32 } from '../../core/math';
 
@@ -229,7 +228,7 @@ const single = (bone: number) => (_x: number, _y: number, _z: number, out: Influ
 };
 
 function lathe(points: ReadonlyArray<readonly [number, number]>, seg: number): BufferGeometry {
-  return new LatheGeometry(points.map(([r, y]) => new Vector2(r, y)), seg);
+  return turned(points, seg);
 }
 
 function buildParts(variant: FigureVariant): Part[] {

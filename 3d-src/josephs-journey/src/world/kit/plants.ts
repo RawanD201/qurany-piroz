@@ -21,6 +21,7 @@ import {
 import type { SharedUniforms } from '../../core/uniforms';
 import { mulberry32 } from '../../core/math';
 import { GeoBuilder, tint } from './geo';
+import { perPoint, smoothNormals } from '../../gfx/whole';
 
 const SWAY = /* glsl */ `
 #ifdef USE_INSTANCING
@@ -69,11 +70,12 @@ function frond(builder: GeoBuilder, len: number, droop: number, yaw: number, pit
 function lumpy(r: number, detail: number, rand: () => number, sx: number, sy: number, sz: number): BufferGeometry {
   const g = new IcosahedronGeometry(r, detail);
   const p = g.getAttribute('position');
+  const rough = perPoint(g, rand);
   for (let k = 0; k < p.count; k++) {
-    const j = 0.8 + rand() * 0.4;
+    const j = 0.8 + rough(k) * 0.4;
     p.setXYZ(k, p.getX(k) * j * sx, p.getY(k) * j * sy, p.getZ(k) * j * sz);
   }
-  g.computeVertexNormals();
+  smoothNormals(g);
   return g;
 }
 

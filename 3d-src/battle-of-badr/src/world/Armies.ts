@@ -337,8 +337,8 @@ float bdD = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 4375
 if (bdD > vFade) discard;`,
         );
     };
-    const cloth = (key: string) => {
-      const m = new MeshStandardMaterial({ roughness: 0.93, metalness: 0 });
+    const cloth = (key: string, vertexColors = false) => {
+      const m = new MeshStandardMaterial({ vertexColors, roughness: 0.93, metalness: 0 });
       m.customProgramCacheKey = () => key;
       m.onBeforeCompile = (shader) => {
         fadeVertex(shader);
@@ -347,7 +347,7 @@ if (bdD > vFade) discard;`,
       this.materials.push(m);
       return m;
     };
-    const personMat = cloth('bd-person');
+    const personMat = cloth('bd-person', true);
     const gearMat = new MeshStandardMaterial({ roughness: 0.75, metalness: 0.1 });
     this.materials.push(gearMat);
     const ironMat = new MeshStandardMaterial({ color: new Color().setHex(0x5e5b56), roughness: 0.5, metalness: 0.55 });
@@ -396,7 +396,7 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
       this.object.add(m);
       return m;
     };
-    const personGeo = buildPerson();
+    const personGeo = buildPerson(q.level !== 'high');
     this.fadeAttr = new InstancedBufferAttribute(new Float32Array(total), 1);
     this.fadeAttr.setUsage(DynamicDrawUsage);
     personGeo.setAttribute('aFade', this.fadeAttr);

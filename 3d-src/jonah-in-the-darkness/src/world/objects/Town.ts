@@ -3,6 +3,7 @@ import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { JETTY, TOWN, coastX, inland, terrainHeight } from '../layout';
 import { createWallTexture } from './textures';
+import { addRelief } from '../../gfx/relief';
 
 /**
  * The town of Yunus's people, seen only from a distance. The Quran does not
@@ -28,7 +29,7 @@ export class Town implements WorldSystem {
     box.translate(0, 0.5, 0);
     const count = opts.quality.townCount;
     const lit = new Float32Array(count);
-    const houses = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ map: wallTex, color: 0xb8a88e, roughness: 0.95 }), count);
+    const houses = new THREE.InstancedMesh(box, addRelief(new THREE.MeshStandardMaterial({ map: wallTex, color: 0xb8a88e, roughness: 0.95 }), { kind: 'wall', level: opts.quality.level }), count);
     houses.name = 'Houses';
     const dummy = new THREE.Object3D();
     let n = 0;

@@ -230,7 +230,7 @@ export class HouseholdStage extends BaseStage {
     // Garden plants (they grow with env.garden) and palms outside.
     const treeMat = createPlantMaterial({ uniforms: U, stiffness: 0.004, key: 'tree', growth: this.growth });
     const lowMat = createPlantMaterial({ uniforms: U, stiffness: 0.12, key: 'low', growth: this.growth });
-    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm' });
+    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm', doubleSide: true });
     this.owned.push(treeMat, lowMat, palmMat);
     const sycamore = buildSycamore(3);
     const palm = buildPalm(19, 7.5);

@@ -5,6 +5,8 @@ import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type PlantLife, type TreeKind, rockPlacements, shrubPlacements, treePlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { perPoint } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 /**
  * Trees, shrubs and boulders (original low-poly models), instanced. Every
@@ -158,11 +160,12 @@ function shrubGeometry(): THREE.BufferGeometry {
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.72 + rng() * 0.45;
+    const k = 0.72 + rough(i) * 0.45;
     // Flattened tops and bedding: limestone blocks rather than round pebbles.
     const y = p.getY(i);
     p.setXYZ(i, p.getX(i) * k * 1.35, (y > 0.45 ? 0.45 + (y - 0.45) * 0.3 : y) * k * 0.85, p.getZ(i) * k * 1.05);
@@ -302,6 +305,7 @@ export class Vegetation {
         cg.boundingSphere = geo.boundingSphere?.clone() ?? null;
         if (cg.boundingSphere) cg.boundingSphere.radius *= 1.6;
         this.geometries.push(cg);
+        addRelief(mats.mat, { kind: 'plant', level: opts.quality.level });
         const im = new THREE.InstancedMesh(cg, mats.mat, items.length);
         im.name = name;
         im.customDepthMaterial = mats.depth;
@@ -376,6 +380,7 @@ export class Vegetation {
     const s = new THREE.Vector3();
     const pos = new THREE.Vector3();
     for (const items of chunks.values()) {
+      addRelief(rockMat, { kind: 'ground', level: opts.quality.level });
       const rim = new THREE.InstancedMesh(rockGeo, rockMat, items.length);
       rim.name = 'Boulders';
       items.forEach((r, i) => {

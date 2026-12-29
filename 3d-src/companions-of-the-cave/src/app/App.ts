@@ -31,7 +31,9 @@ import { createSharedUniforms, type SharedUniforms } from '../world/sharedUnifor
 import { createDetailTexture, createGroundMap, createPathMap } from '../world/textures';
 import { STAY_DAYS, TimeController, YEAR_DAYS } from '../world/time';
 import type { WebGLSupport } from './capabilities';
-import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, type DeviceInfo } from './quality';
+import { Picture } from '../gfx/PostFX';
+import { fitCasters } from '../gfx/shadowOffset';
+import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, qualityProfile, type DeviceInfo } from './quality';
 import { loadSettings, saveSettings } from './settings';
 
 export interface AppOptions {
@@ -96,6 +98,7 @@ export class App {
   private readonly timeCtl = new TimeController();
   private readonly audio = new AudioManager();
   private readonly adaptive = new AdaptiveResolution();
+  private picture: Picture | null = null;
   private readonly d = new Disposer();
   private readonly textures: THREE.Texture[] = [];
   private mode: Mode = 'loading';
@@ -161,8 +164,9 @@ export class App {
   private async build(): Promise<void> {
     const gl = this.renderer.getContext() as WebGL2RenderingContext;
     this.device = detectDevice(gl);
-    this.autoLevel = autoQuality(this.device);
+    this.autoLevel = autoQuality(gl);
     this.quality = this.resolveQuality();
+    this.picture = new Picture(this.renderer);
     this.adaptive.setMin(this.quality.minPixelRatio / this.quality.maxPixelRatio);
     this.ui.setQualityLabel(t(`settings.quality.${this.autoLevel}`));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -198,7 +202,7 @@ export class App {
 
     this.ui.setLoading(0.62, t('loading.city'));
     await nextFrame();
-    this.city = new City({ shared: this.shared, grid });
+    this.city = new City({ shared: this.shared, grid, quality: this.quality });
     this.scene.add(this.city.object);
 
     this.ui.setLoading(0.78, t('loading.people'));
@@ -249,7 +253,10 @@ export class App {
     this.ui.setLoading(0.92, t('loading.plants'));
     await nextFrame();
     try {
+      this.picture.ready(this.quality.level);
+      fitCasters(this.scene);
       this.renderer.compile(this.scene, this.camera);
+      this.renderer.setRenderTarget(null);
     } catch {
       /* compile is an optimisation only */
     }
@@ -265,7 +272,7 @@ export class App {
 
   private resolveQuality(): QualityProfile {
     const level = this.settings.quality === 'auto' ? this.autoLevel : this.settings.quality;
-    const base = QUALITY_PROFILES[level];
+    const base = qualityProfile(level);
     return { ...base, shadows: base.shadows && this.settings.shadows };
   }
 
@@ -857,7 +864,7 @@ export class App {
       r.setScissorTest(false);
       r.toneMappingExposure = this.exposureFor(this.insideSmooth);
       this.env.followCamera(this.camera);
-      r.render(this.scene, this.camera);
+      this.picture?.render(this.scene, this.camera, this.adaptive.exhausted ? 'low' : this.quality.level);
       return;
     }
     const size = r.getSize(this.tmpSize);
@@ -1007,6 +1014,7 @@ export class App {
     for (const tx of this.textures) tx.dispose();
     this.audio.dispose();
     this.ui?.dispose();
+    this.picture?.dispose();
     this.renderer?.dispose();
     this.renderer?.domElement.remove();
   }

@@ -5,6 +5,8 @@ import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Placement, palmPlacements, rockPlacements, shrubPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { perPoint, smoothNormals } from '../../gfx/whole';
+import { addRelief } from '../../gfx/relief';
 
 function colored(geo: THREE.BufferGeometry, color: THREE.Color, sway: (y: number) => number): THREE.BufferGeometry {
   const g = geo.index ? geo.toNonIndexed() : geo;
@@ -86,20 +88,22 @@ function shrubGeometry(): THREE.BufferGeometry {
   const g = new THREE.IcosahedronGeometry(0.8, 1);
   const p = g.attributes.position;
   const rng = createRng(77);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.75 + rng() * 0.45;
+    const k = 0.75 + rough(i) * 0.45;
     p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.15, p.getY(i) * k * 0.65) + 0.35, p.getZ(i) * k * 1.2);
   }
-  g.computeVertexNormals();
+  smoothNormals(g);
   return colored(g, new THREE.Color(0xffffff), (y) => y * 0.3);
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.7 + rng() * 0.5;
+    const k = 0.7 + rough(i) * 0.5;
     p.setXYZ(i, p.getX(i) * k * 1.3, p.getY(i) * k * 0.75, p.getZ(i) * k);
   }
   g.computeVertexNormals();
@@ -161,6 +165,7 @@ export class Vegetation {
 
     const build = (name: string, geo: THREE.BufferGeometry, mat: THREE.Material, list: Placement[], tint: THREE.Color[] | null, opt: { yScale?: number; sink?: number; shadows: boolean }) => {
       if (!list.length) return;
+      addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: opts.quality.level });
       const im = new THREE.InstancedMesh(geo, mat, list.length);
       im.name = name;
       const m = new THREE.Matrix4();

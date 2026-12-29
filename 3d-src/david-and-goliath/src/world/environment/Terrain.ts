@@ -5,6 +5,7 @@ import type { QualityProfile } from '../../core/types';
 import { type GridSpec, type HeightGrid, buildHeightGrid } from '../heightGrid';
 import { GROUND_MAP, RIVER_HALF, RIVER_LEVEL, SETTLEMENT, WALK_BOUNDS, riverX } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { addRelief } from '../../gfx/relief';
 
 export function gridSpecFor(q: QualityProfile): GridSpec {
   const core = { x: { min: WALK_BOUNDS.minX - 60, max: WALK_BOUNDS.maxX + 60 }, z: { min: WALK_BOUNDS.minZ - 60, max: WALK_BOUNDS.maxZ + 60 } };
@@ -112,7 +113,7 @@ export class Terrain {
           }`,
         );
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.name = 'Terrain';
     this.mesh.receiveShadow = true;

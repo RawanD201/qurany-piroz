@@ -28,7 +28,9 @@ import { GARDENS, WALK_CENTER, gardenAt, insetIn } from '../world/layout';
 import { createSharedUniforms, type SharedUniforms } from '../world/sharedUniforms';
 import { createFrondTexture, createGrainTexture, createGroundDetailTexture, createGroundMapTexture, createVineLeafTexture, createWallTextures } from '../world/textures';
 import type { WebGLSupport } from './capabilities';
-import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, type DeviceInfo } from './quality';
+import { Picture } from '../gfx/PostFX';
+import { fitCasters } from '../gfx/shadowOffset';
+import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, qualityProfile, type DeviceInfo } from './quality';
 import { loadSettings, saveSettings } from './settings';
 
 export interface AppOptions {
@@ -99,6 +101,7 @@ export class App {
   private director!: Director;
   private readonly audio = new AudioManager();
   private readonly adaptive = new AdaptiveResolution();
+  private picture: Picture | null = null;
   private readonly d = new Disposer();
   private readonly textures: THREE.Texture[] = [];
   private mode: Mode = 'loading';
@@ -163,8 +166,10 @@ export class App {
     this.ui.setLoading(0.03, t('loading.title'));
     await nextFrame();
 
+    // The picture pass smooths edges itself; only the low level draws straight to the screen.
+    const early = this.settings.quality === 'auto' ? autoQuality() : this.settings.quality;
     try {
-      this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: false, alpha: false });
+      this.renderer = new THREE.WebGLRenderer({ antialias: early === 'low', powerPreference: 'high-performance', stencil: false, alpha: false });
     } catch (err) {
       this.mode = 'error';
       this.ui.showError('webgl', String(err));
@@ -172,8 +177,9 @@ export class App {
     }
     const gl = this.renderer.getContext() as WebGL2RenderingContext;
     this.device = detectDevice(gl);
-    this.autoLevel = autoQuality(this.device);
+    this.autoLevel = autoQuality(gl);
     this.quality = this.resolveQuality();
+    this.picture = new Picture(this.renderer);
     this.adaptive.setMin(this.quality.minPixelRatio / this.quality.maxPixelRatio);
     this.ui.setQualityLabel(t(`settings.quality.${this.autoLevel}`));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -267,7 +273,10 @@ export class App {
     this.ui.setLoading(0.92, t('loading.effects'));
     await nextFrame();
     try {
+      this.picture.ready(this.quality.level);
+      fitCasters(this.scene);
       this.renderer.compile(this.scene, this.camera);
+      this.renderer.setRenderTarget(null);
     } catch {
       /* compile is an optimisation only */
     }
@@ -283,7 +292,7 @@ export class App {
 
   private resolveQuality(): QualityProfile {
     const level = this.settings.quality === 'auto' ? this.autoLevel : this.settings.quality;
-    const base = QUALITY_PROFILES[level];
+    const base = qualityProfile(level);
     return { ...base, shadows: base.shadows && this.settings.shadows };
   }
 
@@ -773,7 +782,7 @@ export class App {
     if (this.settings.adaptiveResolution && (this.mode === 'free' || this.mode === 'guided') && dt > 0) {
       if (this.adaptive.update(realDt)) this.applyPixelRatio();
     }
-    if (render) this.renderer.render(this.scene, this.camera);
+    if (render) this.picture?.render(this.scene, this.camera, this.adaptive.exhausted ? 'low' : this.quality.level);
   }
 
   private updateHover(realDt: number): void {
@@ -850,6 +859,7 @@ export class App {
     for (const tx of this.textures) tx.dispose();
     this.audio.dispose();
     this.ui?.dispose();
+    this.picture?.dispose();
     this.renderer?.dispose();
     this.renderer?.domElement.remove();
   }

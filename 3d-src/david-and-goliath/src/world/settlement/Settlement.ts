@@ -5,6 +5,7 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Block, type Building, GATHERING, LOCATIONS, buildings, toWorld } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { WALL_TILE_METRES } from '../textures';
+import { addRelief } from '../../gfx/relief';
 
 const WALL = new THREE.Color(0xffffff);
 const ROOF = new THREE.Color(0x9a8366);
@@ -134,6 +135,7 @@ export class Settlement {
       metalness: 0,
     });
     this.material.name = 'Settlement';
+    addRelief(this.material, { kind: 'wall', level: opts.quality.level });
     this.mesh = new THREE.Mesh(merged, this.material);
     this.mesh.name = 'Buildings';
     this.mesh.castShadow = true;

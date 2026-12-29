@@ -136,7 +136,7 @@ export class ReunionStage extends BaseStage {
     this.object.add(this.flames.mesh);
 
     // Palms and shrubs; the family's camels at the foot of the approach.
-    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm' });
+    const palmMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'palm', doubleSide: true });
     const lowMat = createPlantMaterial({ uniforms: U, stiffness: 0.12, key: 'low' });
     const palm = buildPalm(91, 8.5);
     const shrub = buildShrub(93, [0x5f7a3a, 0x6b8a40, 0x7a8a4a]);

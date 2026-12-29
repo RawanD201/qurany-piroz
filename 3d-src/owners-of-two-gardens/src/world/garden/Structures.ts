@@ -6,6 +6,7 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { BRIDGE, CHANNELS, GARDENS, GATE_HALF, MAIN_CHANNEL_Z, WALL_HEIGHT, WALL_THICK, terrainHeight } from '../layout';
 import { RUIN_GLSL, type SharedUniforms } from '../sharedUniforms';
 import { WALL_TILE_METRES } from '../textures';
+import { addRelief } from '../../gfx/relief';
 
 /** Deck height of the footbridge (flat, a little above the higher bank). */
 export function bridgeDeckY(): number {
@@ -188,6 +189,7 @@ export class Structures {
     };
     wallMat.onBeforeCompile = wallVertex;
     wallMat.customProgramCacheKey = () => 'GardenWalls';
+    addRelief(wallMat, { kind: 'wall', level: opts.quality.level });
     const wallDepth = new THREE.MeshDepthMaterial();
     wallDepth.onBeforeCompile = (shader) => {
       wallVertex(shader);

@@ -88,7 +88,7 @@ export class RoadStage extends BaseStage {
     this.mesh(rocks.build()!, rockMat, { cast: true });
 
     // Palms, reeds, shrubs.
-    const treeMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'tree' });
+    const treeMat = createPlantMaterial({ uniforms: U, stiffness: 0.003, key: 'tree', doubleSide: true });
     const lowMat = createPlantMaterial({ uniforms: U, stiffness: 0.12, key: 'low' });
     const reedMat = createPlantMaterial({ uniforms: U, stiffness: 0.05, key: 'reed' });
     this.owned.push(treeMat, lowMat, reedMat);

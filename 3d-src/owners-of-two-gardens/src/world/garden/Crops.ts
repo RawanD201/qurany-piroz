@@ -6,6 +6,7 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Placement, cropPlacements, scrubPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { createPlantMaterials, setInstanceRandoms } from './plantMaterial';
+import { perPoint, smoothNormals } from '../../gfx/whole';
 
 /** Three crossed cards forming one tuft of grain. */
 function tuftGeometry(): THREE.BufferGeometry {
@@ -158,23 +159,25 @@ function withColor(g: THREE.BufferGeometry): THREE.BufferGeometry {
 }
 
 function shrubGeometry(): THREE.BufferGeometry {
-  const g = new THREE.IcosahedronGeometry(0.8, 0);
+  const g = new THREE.IcosahedronGeometry(0.8, 1);
   const p = g.attributes.position;
   const rng = createRng(77);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.75 + rng() * 0.45;
+    const k = 0.75 + rough(i) * 0.45;
     p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.15, p.getY(i) * k * 0.65) + 0.35, p.getZ(i) * k * 1.2);
   }
-  g.computeVertexNormals();
+  smoothNormals(g);
   return withColor(g);
 }
 
 function rockGeometry(): THREE.BufferGeometry {
-  const g = new THREE.DodecahedronGeometry(1, 0);
+  const g = new THREE.DodecahedronGeometry(1, 1);
   const p = g.attributes.position;
   const rng = createRng(91);
+  const rough = perPoint(g, rng);
   for (let i = 0; i < p.count; i++) {
-    const k = 0.7 + rng() * 0.5;
+    const k = 0.7 + rough(i) * 0.5;
     p.setXYZ(i, p.getX(i) * k * 1.3, p.getY(i) * k * 0.75, p.getZ(i) * k);
   }
   g.computeVertexNormals();

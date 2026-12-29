@@ -5,6 +5,7 @@ import type { QualityProfile } from '../../core/types';
 import { type GridSpec, type HeightGrid, buildHeightGrid } from '../heightGrid';
 import { GROUND_MAP, OVERLOOK, PATHS, RIVER, WALK_CENTER, closestOnPolyline, riverHalfWidth, terrainHeight } from '../layout';
 import { RUIN_GLSL, type SharedUniforms } from '../sharedUniforms';
+import { addRelief } from '../../gfx/relief';
 
 export function gridSpecFor(q: QualityProfile): GridSpec {
   return { spacing: q.gridSpacing, coreHalf: 270, growth: q.level === 'low' ? 1.08 : 1.06, extent: 7000 };
@@ -126,7 +127,7 @@ export class Terrain {
         )
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = gRough;');
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.name = 'Terrain';
     this.mesh.receiveShadow = true;

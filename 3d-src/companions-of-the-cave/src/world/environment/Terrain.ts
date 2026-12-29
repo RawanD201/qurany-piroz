@@ -7,6 +7,7 @@ import { type GridSpec, type HeightGrid, buildHeightGrid } from '../heightGrid';
 import { CITY, WALK_BOUNDS } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { FIELD_YEAR0, FIELD_YEAR_SPAN, GROUND_MAP, PATH_MAP } from '../textures';
+import { addRelief } from '../../gfx/relief';
 
 export function gridSpecFor(q: QualityProfile): GridSpec {
   return {
@@ -210,7 +211,7 @@ export class Terrain {
           }`,
         );
     };
-    this.material = mat;
+    this.material = addRelief(mat, { kind: 'ground', level: opts.quality.level });
     this.mesh = new THREE.Group();
     this.mesh.name = 'Terrain';
     const g = this.grid;
