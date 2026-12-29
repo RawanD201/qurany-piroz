@@ -832,8 +832,10 @@
 
         <!-- «دەنگەژین», the recitation app for a car's screen: only on an Android tablet, which is
              what a car's screen is to a browser (see platform.js). /dengejin.apk is sent on to the
-             file itself by vercel.json. -->
-        <a id="dengejin-btn" class="car-app" hidden href="/dengejin.apk">
+             file itself by vercel.json. The version in the link is there for the browser: Cloudflare
+             has it remember for four hours where an .apk was sent on to, so a new version needs an
+             address it has not seen. Change it together with the one in vercel.json. -->
+        <a id="dengejin-btn" class="car-app" hidden href="/dengejin.apk?v=1.0.3">
           <img class="car-app__icon" src="/dengejin-icon.png" alt="" width="64" height="64">
           <span class="car-app__text">
             <strong class="car-app__name" data-i18n="index.dengejin">دەنگەژین</strong>

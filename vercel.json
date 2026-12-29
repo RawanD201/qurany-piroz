@@ -223,6 +223,10 @@
       ]
     },
     {
+      "source": "/dengejin.apk",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
       "source": "/hevi/data/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
