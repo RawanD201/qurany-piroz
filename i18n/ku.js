@@ -25,6 +25,7 @@ QPI18n.register('ku', {
   "index.explore3d": "Bi 3D bigere",
   "index.explore3dNote": "Herem û çîrokên Quranê bi 3D, di geroka xwe ya webê de",
   "index.explore3dShort": "3D",
+  "index.catalogue": "Hemû taybetmendiyên sepanê bibîne, bi wêneyan",
   "index.album": "Albûma wêneyan",
   "index.albumNote": "Wêneyên pêxemberan Muhammed, Îsa û Mûsa",
   "index.albumShort": "Albûm",

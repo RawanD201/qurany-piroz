@@ -25,6 +25,7 @@ QPI18n.register('kmr', {
   "index.explore3d": "سێ-ڕەهەندییان بگەڕە",
   "index.explore3dNote": "حەرەم و چیرۆکێن قورئانێ ب سێڕەهەندی، د وێبگەڕا خۆ دا",
   "index.explore3dShort": "سێ-ڕەهەندی",
+  "index.catalogue": "هەمی تایبەتمەندیێن بەرنامەی ببینە، ب وێنەیان",
   "index.album": "ئەلبوما وێنەیان",
   "index.albumNote": "وێنەیێن پێغەمبەران موحەممەد، عیسا و مووسا",
   "index.albumShort": "ئەلبوم",

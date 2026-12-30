@@ -23,6 +23,7 @@ QPI18n.register('sdh', {
   "index.explore3d": "سێ-ڕەهەندییەکێ بگێڵە",
   "index.explore3dNote": "حەرەم و گێڕانەوەکێ قورئانی بە سێڕەهەندی، بە وێبگەڕەکەت",
   "index.explore3dShort": "سێ-ڕەهەندی",
+  "index.catalogue": "گرد تایبەتمەندییەکێ بەرنامەکەی بوینە، بە وێنەوە",
   "index.album": "ئەلبومو وێنەکا",
   "index.albumNote": "وێنەکاو پێغەمبەران موحەممەد، عیسا و مووسا",
   "index.albumShort": "ئەلبوم",

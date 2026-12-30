@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Made by scripts/build-catalogue.py. Change scripts/catalogue/ instead. -->
+<html lang="ckb" dir="rtl" data-effects="off">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{@title}} — قورئانی پیرۆز</title>
+    <meta name="description" content="{{@lede}}">
+    <link rel="canonical" href="https://qurany-piroz.com/catalogue/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{@title}}">
+    <meta property="og:description" content="{{@lede}}">
+    <meta property="og:url" content="https://qurany-piroz.com/catalogue/">
+    <meta property="og:image" content="https://qurany-piroz.com/catalogue/images/surah-screen.webp">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/i18n.js?v={{i18n}}"></script>
+    <script src="/app-icon.js?v=20261228a"></script>
+    <script src="/fiqh/font-size.js?v=20261209a"></script>
+    <link rel="stylesheet" href="/fiqh/pages.css?v=20261228a">
+    <link rel="stylesheet" href="/catalogue/catalogue.css?v={{version}}">
+  </head>
+  <body data-version="{{version}}">
+    <header class="bar">
+      <a class="bar__home" href="/"><img class="app-logo" src="/logo.png" alt="" width="28" height="28"><span data-i18n="common.appShort">قورئانی پیرۆز</span></a>
+      <div class="qp-lang-bar"></div>
+      <div class="fs" role="group" aria-label="{{@textSize}}" data-label="@textSize" hidden>
+        <button type="button" data-step="-1" aria-label="{{@textSmaller}}" title="{{@textSmaller}}" data-label="@textSmaller"><span class="fs__a fs__a--s" aria-hidden="true">ئا</span><span aria-hidden="true">−</span></button>
+        <button type="button" class="fs__val" data-step="0" aria-label="{{@textNormal}}" title="{{@textNormal}}" data-label="@textNormal">١٠٠٪</button>
+        <button type="button" data-step="1" aria-label="{{@textBigger}}" title="{{@textBigger}}" data-label="@textBigger"><span class="fs__a fs__a--l" aria-hidden="true">ئا</span><span aria-hidden="true">+</span></button>
+      </div>
+    </header>
+    <main>
+      <header class="top">
+        <h1 data-k="@title">{{@title}}</h1>
+        <p class="lede" data-k="@lede" data-count="{{n}}">{{@lede}}</p>
+        <p class="note" data-k="@pictures">{{@pictures}}</p>
+      </header>
+      <form class="find" role="search">
+        <input type="search" id="find" autocomplete="off" spellcheck="false" placeholder="{{@search}}" aria-label="{{@search}}" data-label="@search">
+        <p class="find__none" role="status" data-k="@none" hidden>{{@none}}</p>
+      </form>
+      <nav class="contents" aria-label="{{@contents}}" data-label="@contents"><ol>{{contents}}</ol></nav>
+{{chapters}}
+    </main>
+    <footer>© <span data-i18n="common.appName">قورئانی پیرۆز — پەڕتووکی خودا</span></footer>
+    <dialog class="view" aria-label="{{@picture}}" data-label="@picture">
+      <button type="button" class="view__close" data-label="@close" aria-label="{{@close}}" title="{{@close}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="view__step" data-by="-1" data-label="@previous" aria-label="{{@previous}}" title="{{@previous}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="view__step" data-by="1" data-label="@next" aria-label="{{@next}}" title="{{@next}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </dialog>
+    <script src="/catalogue/catalogue.js?v={{version}}" defer></script>
+  </body>
+</html>

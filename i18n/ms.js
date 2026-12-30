@@ -25,6 +25,7 @@ QPI18n.register('ms', {
   "index.explore3d": "Terokai dalam 3D",
   "index.explore3dNote": "Haram dan kisah-kisah al-Quran dalam 3D, terus dalam pelayar web anda",
   "index.explore3dShort": "3D",
+  "index.catalogue": "Lihat semua ciri aplikasi, bergambar",
   "index.album": "Album Foto",
   "index.albumNote": "Gambar para nabi Muhammad, Isa dan Musa",
   "index.albumShort": "Album",

@@ -25,6 +25,7 @@ QPI18n.register('sv', {
   "index.explore3d": "Utforska i 3D",
   "index.explore3dNote": "Haram och Koranens berättelser i 3D, i din webbläsare",
   "index.explore3dShort": "3D",
+  "index.catalogue": "Se allt som appen kan göra, i bilder",
   "index.album": "Fotoalbum",
   "index.albumNote": "Bilder av profeterna Muhammed, Jesus och Mose",
   "index.albumShort": "Album",

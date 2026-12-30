@@ -25,6 +25,7 @@ QPI18n.register('zh-Hans', {
   "index.explore3d": "探索 3D 体验",
   "index.explore3dNote": "以 3D 游览禁寺与《古兰经》中的故事，直接在网页浏览器中",
   "index.explore3dShort": "3D",
+  "index.catalogue": "看图了解应用的全部功能",
   "index.album": "相册",
   "index.albumNote": "先知穆罕默德、耶稣和摩西的图片",
   "index.albumShort": "相册",

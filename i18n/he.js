@@ -25,6 +25,7 @@ QPI18n.register('he', {
   "index.explore3d": "גלו בתלת־ממד",
   "index.explore3dNote": "החראם וסיפורי הקוראן בתלת־ממד, ישירות בדפדפן שלכם",
   "index.explore3dShort": "תלת־ממד",
+  "index.catalogue": "ראו את כל מה שהאפליקציה יודעת לעשות, בתמונות",
   "index.album": "אלבום תמונות",
   "index.albumNote": "תמונות של הנביאים מוחמד, ישו ומשה",
   "index.albumShort": "אלבום",

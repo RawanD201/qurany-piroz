@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261230c';
+  var VERSION = '20261230d';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -328,6 +328,7 @@
     'index.ogDescription': 'بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی',
     'index.description': 'بەرنامەی مۆبایلیی \'قورئانی پیرۆز — پەڕتووکی خودا\' بەرنامەیەکی کوردییە بە شازدە زمانی جیهان و بە ٤٧ تەفسیری جیهانییەوە لەپێناو گرتنەبەری گەشتێکی پڕ لە تێگەیشتن بەنێو ئایەتەکانی قورئان بە هەبوونی دەیان تایبەتمەندێتیی پێویست و بێوێنە.',
     'index.donations': '🤍 بەخشین',
+    'index.catalogue': 'هەموو تایبەتمەندییەکانی بەرنامەکە ببینە، بە وێنەوە',
     'index.dengejin': 'دەنگەژین',
     'index.dengejinNote': 'خوێندنەوەی قورئان بۆ شاشەی ناو سەیارە',
     'index.haram': 'بە حەرەمدا بگەڕێ',
@@ -460,6 +461,7 @@
     'index.ogDescription': 'A mobile app for a journey of understanding through the verses of the Quran in Kurdish',
     'index.description': 'The “Qurany Piroz — The Book of God” mobile app is a Kurdish app in sixteen of the world’s languages, with 47 tafsirs from around the world, for a journey full of understanding through the verses of the Quran — with dozens of essential and one-of-a-kind features.',
     'index.donations': '🤍 Donate',
+    'index.catalogue': 'See everything the app can do, with pictures',
     'index.dengejin': 'Dengejin',
     'index.dengejinNote': 'Qur’an recitation for the screen in your car',
     'index.haram': 'Explore the Haram',
@@ -593,6 +595,7 @@
     'index.ogDescription': 'کُردی زبان میں قرآن کی آیات کے ذریعے فہم و بصیرت کے سفر کے لیے ایک موبائل ایپ',
     'index.description': 'موبائل ایپ «قرآنِ پیروز — اللہ کی کتاب» ایک کُردی ایپ ہے جو دنیا کی سولہ زبانوں میں، دنیا بھر کی ۴۷ تفاسیر کے ساتھ، قرآن کی آیات کے درمیان فہم و بصیرت سے بھرپور سفر کے لیے بنائی گئی ہے — درجنوں ضروری اور بے مثال خصوصیات کے ساتھ۔',
     'index.donations': '🤍 عطیہ',
+    'index.catalogue': 'ایپ کی تمام خصوصیات تصویروں کے ساتھ دیکھیں',
     'index.dengejin': 'دەنگەژین',
     'index.dengejinNote': 'گاڑی کی اسکرین کے لیے قرآن کی تلاوت',
     'index.haram': 'حرم کی سیر کریں',
@@ -725,6 +728,7 @@
     'index.ogDescription': 'تطبيق للهواتف لرحلة فهم بين آيات القرآن باللغة الكردية',
     'index.description': 'تطبيق «قرآني بيروز — كتاب الله» للهواتف تطبيقٌ كرديٌّ بستّ عشرة لغةً من لغات العالم، ومعه ٤٧ تفسيرًا من أنحاء العالم، لرحلةٍ مليئةٍ بالفهم بين آيات القرآن، مع عشرات الميزات الضرورية والفريدة.',
     'index.donations': '🤍 تبرّع',
+    'index.catalogue': 'شاهد كل ميزات التطبيق بالصور',
     'index.dengejin': 'دەنگەژین',
     'index.dengejinNote': 'تلاوة القرآن على شاشة السيارة',
     'index.haram': 'استكشف الحرم',
@@ -857,6 +861,7 @@
     'index.ogDescription': 'برنامه‌ای موبایلی برای سفری در فهم آیات قرآن به زبان کُردی',
     'index.description': 'برنامهٔ موبایل «قرآنی پیروز — کتاب خدا» برنامه‌ای کُردی است به شانزده زبان دنیا و با ۴۷ تفسیر از سراسر جهان، برای سفری سرشار از فهم در میان آیات قرآن، با ده‌ها ویژگی ضروری و بی‌همتا.',
     'index.donations': '🤍 کمک مالی',
+    'index.catalogue': 'همهٔ ویژگی‌های برنامه را با تصویر ببینید',
     'index.dengejin': 'دەنگەژین',
     'index.dengejinNote': 'تلاوت قرآن برای صفحه‌نمایش خودرو',
     'index.haram': 'حرم را کاوش کنید',
@@ -989,6 +994,7 @@
     'index.ogDescription': 'Kürtçe Kur\'an âyetleri arasında bir anlama yolculuğu için mobil uygulama',
     'index.description': '“Qurany Piroz — Allah\'ın Kitabı” mobil uygulaması, Kur\'an âyetleri arasında anlayışla dolu bir yolculuk için hazırlanmış bir Kürt uygulamasıdır: dünyanın on altı dilinde, dünyanın dört bir yanından 47 tefsirle ve onlarca gerekli ve eşsiz özellikle.',
     'index.donations': '🤍 Bağış',
+    'index.catalogue': 'Uygulamanın bütün özelliklerini resimlerle görün',
     'index.dengejin': 'Dengejin',
     'index.dengejinNote': 'Arabanızın ekranı için Kur’an tilaveti',
     'index.haram': 'Harem\'i keşfedin',

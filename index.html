@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261230c"></script>
+    <script src="/i18n.js?v=20261230d"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -120,6 +120,21 @@
         max-width: 440px;
         text-align: justify;
       }
+
+      /* /catalogue/: everything the app can do, with pictures. Under what the app is, over its buttons. */
+      .catalogue-link {
+        display: inline-block;
+        margin: -16px 0 24px;
+        padding: 6px 0;
+        color: var(--brand);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
+      }
+      .catalogue-link:hover { text-decoration-thickness: 2px; }
+      .catalogue-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
 
       .downloads {
         display: flex;
@@ -804,6 +819,8 @@
         <p class="description" data-i18n="index.description">
           بەرنامەی مۆبایلیی 'قورئانی پیرۆز — پەڕتووکی خودا' بەرنامەیەکی کوردییە بە شازدە زمانی جیهان و بە ٤٧ تەفسیری جیهانییەوە لەپێناو گرتنەبەری گەشتێکی پڕ لە تێگەیشتن بەنێو ئایەتەکانی قورئان بە هەبوونی دەیان تایبەتمەندێتیی پێویست و بێوێنە.
         </p>
+
+        <a class="catalogue-link" id="catalogue-link" href="/catalogue/" data-i18n="index.catalogue">هەموو تایبەتمەندییەکانی بەرنامەکە ببینە، بە وێنەوە</a>
 
         <div class="downloads">
           <a id="ios-btn" class="btn btn-ios" hidden href="https://apps.apple.com/us/app/%D9%82%D9%88%D8%B1%D8%A6%D8%A7%D9%86%DB%8C-%D9%BE%DB%8C%D8%B1%DB%86%D8%B2-%D9%BE%DB%95%DA%95%D8%AA%D9%88%D9%88%DA%A9%DB%8C-%D8%AE%D9%88%D8%AF%D8%A7/id1240368293?ign-itscg=30200&ign-itsct=apps_box_link&mttnsubad=1240368293" target="_blank" rel="noopener">

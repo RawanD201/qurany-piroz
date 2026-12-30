@@ -25,6 +25,7 @@ QPI18n.register('de', {
   "index.explore3d": "In 3D erkunden",
   "index.explore3dNote": "Der Haram und die Erzählungen des Korans in 3D, direkt im Webbrowser",
   "index.explore3dShort": "3D",
+  "index.catalogue": "Alles, was die App kann, in Bildern ansehen",
   "index.album": "Fotoalbum",
   "index.albumNote": "Bilder der Propheten Muhammad, Jesus und Mose",
   "index.albumShort": "Album",

@@ -25,6 +25,7 @@ QPI18n.register('bn', {
   "index.explore3d": "3D-তে ঘুরে দেখুন",
   "index.explore3dNote": "হারাম ও কুরআনের ঘটনাবলি 3D-তে, আপনার ওয়েব ব্রাউজারেই",
   "index.explore3dShort": "3D",
+  "index.catalogue": "অ্যাপের সব সুবিধা ছবিসহ দেখুন",
   "index.album": "ছবির অ্যালবাম",
   "index.albumNote": "নবী মুহাম্মদ, ঈসা ও মূসার ছবি",
   "index.albumShort": "অ্যালবাম",

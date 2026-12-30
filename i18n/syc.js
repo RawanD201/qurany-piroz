@@ -23,6 +23,7 @@ QPI18n.register('syc', {
   "index.explore3d": "ܣܥܘܪ ܒ 3D",
   "index.explore3dNote": "ܡܣܓܕ ܐܠܚܪܐܡ ܘܫܪ̈ܥܐ ܕܩܘܪܐܢ ܒ 3D، ܒܡܦܠܚܢܘܬܐ ܕܐܢܛܪܢܝܛ ܕܝܠܟ",
   "index.explore3dShort": "3D",
+  "index.catalogue": "ܚܙܝ ܟܠܗܝܢ ܕܝܠܝ̈ܬܐ ܕܬܛܒܝܩܐ ܒܨܘܪ̈ܬܐ",
   "index.album": "ܐܠܒܘܡ ܕܨܘܪ̈ܬܐ",
   "index.albumNote": "ܨܘܪ̈ܬܐ ܕܢܒܝ̈ܐ ܡܘܚܡܕ، ܝܫܘܥ ܘܡܘܫܐ",
   "index.albumShort": "ܐܠܒܘܡ",

@@ -25,6 +25,7 @@ QPI18n.register('ja', {
   "index.explore3d": "3Dで探索",
   "index.explore3dNote": "ハラームとクルアーンの物語を3Dで、Webブラウザから",
   "index.explore3dShort": "3D",
+  "index.catalogue": "アプリの全機能を画像つきで見る",
   "index.album": "フォトアルバム",
   "index.albumNote": "預言者ムハンマド、イエス、モーセの絵",
   "index.albumShort": "アルバム",

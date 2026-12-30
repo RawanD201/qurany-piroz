@@ -25,6 +25,7 @@ QPI18n.register('ru', {
   "index.explore3d": "Исследовать в 3D",
   "index.explore3dNote": "Харам и коранические повествования в 3D — прямо в браузере",
   "index.explore3dShort": "3D",
+  "index.catalogue": "Посмотреть все возможности приложения в картинках",
   "index.album": "Фотоальбом",
   "index.albumNote": "Изображения пророков Мухаммада, Иисуса и Моисея",
   "index.albumShort": "Альбом",

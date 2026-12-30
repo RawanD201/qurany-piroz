@@ -25,6 +25,7 @@ QPI18n.register('hi', {
   "index.explore3d": "3D में घूमकर देखें",
   "index.explore3dNote": "हरम और क़ुरआन के क़िस्से 3D में, आपके वेब ब्राउज़र में",
   "index.explore3dShort": "3D",
+  "index.catalogue": "ऐप की सारी सुविधाएँ चित्रों के साथ देखें",
   "index.album": "फ़ोटो एल्बम",
   "index.albumNote": "पैग़म्बर मुहम्मद, ईसा और मूसा के चित्र",
   "index.albumShort": "एल्बम",
