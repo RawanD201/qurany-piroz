@@ -4,8 +4,9 @@
  * tracks).
  *
  * The sky turns with the hours around the celestial pole, at about 26° north.
- * The bright stars are the real ones, carried back to about 620 CE. Which of
- * them stood overhead, and the moon's phase and course, are artistic choices:
+ * The stars and the Milky Way are the real ones, carried back to about 620 CE.
+ * Which of them stood overhead, and the moon's phase and course, are artistic choices
+ * (it keeps to the stars of the zodiac, the road the moon really travels):
  * the Quran does not mention the moon in this account and does not date the
  * journey. The moon goes down before the light rises above Jerusalem, so that
  * the stars come out fully. Dawn begins only in the last chapter.
@@ -25,9 +26,13 @@ import {
   Mesh,
   Object3D,
   Points,
+  LinearFilter,
+  RepeatWrapping,
   type Scene,
   ShaderMaterial,
   SphereGeometry,
+  type Texture,
+  TextureLoader,
   Vector3,
 } from 'three';
 import type { FrameContext, QualityProfile, SceneModule } from '../core/types';
@@ -37,13 +42,14 @@ import { fitShadowOffset } from '../gfx/shadowOffset';
 import { platformDistance, worldToPlatform } from '../world/layout';
 import { baseLevel, terrainHeight } from '../world/terrainHeight';
 import { SKY_FRAG, SKY_VERT, STAR_FRAG, STAR_VERT } from './skyShader';
-import { BRIGHT_STARS, celestialDir, starTint } from './stars';
+import milkyWay from './milky-way.jpg';
+import { celestialDir, readStars, starTint } from './stars';
 
 const LATITUDE = 26 * DEG;
 const MOON_TRANSIT = 19.7;
-const MOON_DEC = 6 * DEG;
+const MOON_DEC = 5.5 * DEG;
 /** Star time (hours) = clock time minus this. */
-const STAR_TIME = 6.3;
+export const STAR_TIME = 7.8;
 
 /** Direction (world) of a body with declination `dec` and hour angle `ha` (radians, positive west). */
 function bodyDir(dec: number, ha: number, out: Vector3): Vector3 {
@@ -92,6 +98,7 @@ export class Atmosphere implements SceneModule {
   private readonly celestial = new Group();
   private readonly starMat: ShaderMaterial;
   private readonly starGeo: BufferGeometry;
+  private readonly milky: Texture;
   private readonly moonDir = new Vector3();
   private readonly sunDir = new Vector3();
   private readonly tmp = new Vector3();
@@ -120,6 +127,11 @@ export class Atmosphere implements SceneModule {
     this.skyGeo = new SphereGeometry(1, 48, 24);
     const pole = celestialDir(192.86 / 15, 27.13, new Vector3());
     const centre = celestialDir(266.4 / 15, -28.94, new Vector3());
+    this.milky = new TextureLoader().load(milkyWay);
+    this.milky.wrapS = RepeatWrapping;
+    this.milky.minFilter = LinearFilter;
+    this.milky.generateMipmaps = false;
+    const cirrus = { value: 0 };
     this.skyMat = new ShaderMaterial({
       vertexShader: SKY_VERT,
       fragmentShader: SKY_FRAG,
@@ -133,9 +145,9 @@ export class Atmosphere implements SceneModule {
         uDawn: this.U.uDawn,
         uMoonColor: { value: MOONLIGHT.clone() },
         uMoonUp: { value: 1 },
-        uStars: { value: 1 },
-        uMilky: { value: 1 },
-        uCirrus: { value: 0 },
+        uMilkyTex: { value: this.milky },
+        uMilky: { value: 0 },
+        uCirrus: cirrus,
         uPhase: { value: 0.72 },
         uGalPole: { value: pole },
         uGalCentre: { value: centre },
@@ -152,14 +164,15 @@ export class Atmosphere implements SceneModule {
     this.sky.renderOrder = 4;
     this.object.add(this.sky);
 
-    const n = BRIGHT_STARS.length;
+    const list = readStars();
+    const n = list.length;
     const pos = new Float32Array(n * 3);
     const mag = new Float32Array(n);
     const col = new Float32Array(n * 3);
-    BRIGHT_STARS.forEach(([ra, dec, m, bv], i) => {
-      celestialDir(ra, dec, this.tmp).multiplyScalar(this.radius * 0.96).toArray(pos, i * 3);
-      mag[i] = m;
-      col.set(starTint(bv), i * 3);
+    list.forEach((s, i) => {
+      celestialDir(s.ra, s.dec, this.tmp).multiplyScalar(this.radius * 0.96).toArray(pos, i * 3);
+      mag[i] = s.mag;
+      col.set(starTint(s.bv, s.mag), i * 3);
     });
     this.starGeo = new BufferGeometry();
     this.starGeo.setAttribute('position', new BufferAttribute(pos, 3));
@@ -168,7 +181,16 @@ export class Atmosphere implements SceneModule {
     this.starMat = new ShaderMaterial({
       vertexShader: STAR_VERT,
       fragmentShader: STAR_FRAG,
-      uniforms: { uPixel: { value: 1 }, uVisibility: { value: 1 }, uTime: this.U.uTime },
+      uniforms: {
+        uNoiseTex: this.U.uNoiseTex,
+        uTime: this.U.uTime,
+        uMoonDir: this.U.uMoonDir,
+        uCirrus: cirrus,
+        uPixel: { value: 1 },
+        uLimit: { value: 0 },
+        uMoonlight: { value: 0 },
+        uTwinkle: { value: 1 },
+      },
       transparent: true,
       depthWrite: false,
       blending: AdditiveBlending,
@@ -176,6 +198,10 @@ export class Atmosphere implements SceneModule {
     });
     const stars = new Points(this.starGeo, this.starMat);
     stars.frustumCulled = false;
+    stars.onBeforeRender = (renderer) => {
+      this.starMat.uniforms.uPixel.value = renderer.getPixelRatio();
+      this.starMat.uniformsNeedUpdate = true;
+    };
     stars.renderOrder = 4;
     this.celestial.matrixAutoUpdate = false;
     this.celestial.add(stars);
@@ -216,8 +242,8 @@ export class Atmosphere implements SceneModule {
     // Sky colours.
     const z = U.uSkyZenith.value;
     const hzn = U.uSkyHorizon.value;
-    z.setRGB(0.0022, 0.0042, 0.0125).lerp(this.tint(0.0042, 0.0095, 0.031), Math.min(1, moon));
-    hzn.setRGB(0.0095, 0.0155, 0.032).lerp(this.tint(0.024, 0.044, 0.098), Math.min(1, moon));
+    z.setRGB(0.0024, 0.0042, 0.0102).lerp(this.tint(0.0044, 0.0089, 0.0245), Math.min(1, moon));
+    hzn.setRGB(0.0095, 0.0148, 0.027).lerp(this.tint(0.024, 0.041, 0.082), Math.min(1, moon));
     z.lerp(this.tint(0.03, 0.062, 0.17), dawn * 0.85);
     hzn.lerp(this.tint(0.135, 0.17, 0.27), dawn * 0.85);
 
@@ -233,14 +259,16 @@ export class Atmosphere implements SceneModule {
     this.celestial.matrixWorldNeedsUpdate = true;
     this.sky.position.copy(cam.position);
 
-    const stars = clamp01(env.stars);
-    const wash = 1 - 0.5 * Math.min(1, moon);
+    // The eye loses the faint stars first, under the moon as in the first light of day, and the Milky Way with them.
+    const bright = Math.min(1, moon);
+    const lost = 1.9 * bright + 8.5 * Math.pow(dawn, 0.7) + 0.7 * (1 - clamp01(env.stars));
     S.uMoonUp.value = Math.min(1.1, moon);
-    S.uStars.value = (0.75 + 0.75 * stars) * wash * (1 - dawn);
-    S.uMilky.value = (0.55 + 0.9 * stars) * (1 - 0.72 * Math.min(1, moon));
+    S.uMilky.value = dawn < 0.7 ? 0.075 * Math.pow(10, -0.4 * lost) : 0;
     S.uCirrus.value = 0.85 * smoothstep(0.05, 0.4, moon) + 0.5 * dawn;
-    this.starMat.uniforms.uVisibility.value = (0.8 + 0.45 * stars) * (1 - 0.3 * Math.min(1, moon)) * (1 - dawn * 0.93);
-    this.starMat.uniforms.uPixel.value = Math.min(2, window.devicePixelRatio || 1);
+    const T = this.starMat.uniforms;
+    T.uLimit.value = 8 - lost;
+    T.uMoonlight.value = bright;
+    T.uTwinkle.value = ctx.reducedMotion ? 0 : 1;
 
     // The key light: the moon, and at the very end the first grey light from the east.
     const groundY = terrainHeight(cam.position.x, cam.position.z);
@@ -313,6 +341,7 @@ export class Atmosphere implements SceneModule {
     this.skyMat.dispose();
     this.starGeo.dispose();
     this.starMat.dispose();
+    this.milky.dispose();
     this.moonLight.dispose();
     this.hemi.dispose();
     this.object.clear();

@@ -48,15 +48,15 @@ page (and to the licence for the CC BY-SA image). Keep these credits if the file
 A fifth image, "Door of the Kaaba, Makkah" (CC BY-SA 3.0), was downloaded for evaluation but
 **not used**: the CC0 photograph shows the whole curtain and made it unnecessary.
 
-## The night sky of Makkah (`/3d/makkah-sixth-century/`)
+## The night sky of six simulations (Makkah, Moses, Lot, the crossing of the sea, Abraham, the Night Journey)
 
-Built by `3d-src/makkah-sixth-century/scripts/stars/build.mjs`; the page credits all of them under "About and sources".
+Built by `3d-src/makkah-sixth-century/scripts/stars/build.mjs`. The two files are the same in all six: in `src/sky/` (Makkah), `src/env/` (the Night Journey) and `src/gfx/stars/` (the other four). Each page credits the sources in its "About" panel.
 
 | File | Source | Licence | Changes made |
 | --- | --- | --- | --- |
-| `src/sky/starData.ts`, stars to magnitude 6.5 | Yale Bright Star Catalogue, 5th revised edition (Hoffleit & Warren 1991, ADC V/50); colours from SIMBAD (Wenger et al. 2000, CDS, Strasbourg) | Freely distributed; credit asked for | Place, magnitude and colour only, rounded |
-| `src/sky/starData.ts`, stars from 6.5 to 7.4 | Gaia DR3 (ESA/Gaia/DPAC) | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/); credit ESA/Gaia/DPAC | Turned into visual magnitudes, rounded |
-| `src/sky/milky-way.jpg` | Gaia DR3 flux maps (ESA/Gaia/DPAC; maps by T. Boch, CDS, Strasbourg) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) | The light of the stars fainter than G 8.5, drawn as a picture in galactic coordinates |
+| `starData.ts`, stars to magnitude 6.5 | Yale Bright Star Catalogue, 5th revised edition (Hoffleit & Warren 1991, ADC V/50); colours from SIMBAD (Wenger et al. 2000, CDS, Strasbourg) | Freely distributed; credit asked for | Place, magnitude and colour only, rounded |
+| `starData.ts`, stars from 6.5 to 7.4 | Gaia DR3 (ESA/Gaia/DPAC) | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/); credit ESA/Gaia/DPAC | Turned into visual magnitudes, rounded |
+| `milky-way.jpg` | Gaia DR3 flux maps (ESA/Gaia/DPAC; maps by T. Boch, CDS, Strasbourg) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) | The light of the stars fainter than G 8.5, drawn as a picture in galactic coordinates |
 
 ## The preservation of the Qur'an (`/preservation`)
 

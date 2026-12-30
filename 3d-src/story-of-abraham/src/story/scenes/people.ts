@@ -5,6 +5,7 @@ import { createRng } from '../../core/noise';
 import { clamp01, lerp } from '../../core/math';
 import type { Heavens } from '../../core/types';
 import type { Flames } from '../../gfx/flames';
+import { seenAt } from '../../gfx/stars/stars';
 import type { XZ } from '../../world/layout';
 import { IDOLS } from '../../world/town/Idols';
 import { BENCH_LIFT, FIRE, HOME, KING, RISE } from '../../world/town/plan';
@@ -24,8 +25,22 @@ const skyDir = (out: Vector3, elev: number, az: number): Vector3 => out.set(Math
 // The star, the moon and the sun (6:75-79)
 // ---------------------------------------------------------------------------
 
+/** Where the star is among the others: right ascension (hours), declination (degrees). No star of the maps is meant: the Quran does not name it. */
+export const THE_STAR = [10.46, 36.7] as const;
+/** Star time (hours) through the chapter: the whole sky goes down with the star, comes up with the moon, and goes down with it again. */
+export const starTime = (t: number): number => {
+  if (t < 14.4) return lerp(16.2, 18.45, clamp01(t / 14.4));
+  if (t < 22.5) return lerp(18.45, 20.1, (t - 14.4) / 8.1);
+  if (t < 40) return lerp(3.1, 4.6, clamp01((t - 22.5) / 6.8));
+  return 17.6;
+};
+
 class TheHeavens extends Scene {
-  override readonly heavens: Heavens = { star: { dir: new Vector3(), power: 1 }, moon: { dir: new Vector3(0, -1, 0), power: 0 } };
+  override readonly heavens: Heavens = {
+    star: { dir: new Vector3(), power: 1 },
+    moon: { dir: new Vector3(0, -1, 0), power: 0 },
+    turn: { latitude: 31.5, north: 0, hour: starTime(0) },
+  };
 
   constructor(kit: Kit, stage: Stage) {
     super(kit, stage);
@@ -48,11 +63,13 @@ class TheHeavens extends Scene {
   }
 
   protected play({ t, night }: SceneFrame): void {
-    const { star, moon } = this.heavens;
-    skyDir(star.dir, lerp(21, -1.6, clamp01(t / 14.4)), lerp(301, 305, clamp01(t / 14.4)));
+    const { star, moon, turn } = this.heavens;
+    turn.hour = starTime(t);
+    seenAt(...THE_STAR, turn, star.dir);
     star.power = 1 - ramp(t, 14.3, 15);
-    if (t < 22.5) skyDir(moon.dir, lerp(-2.4, 19, clamp01((t - 15) / 7.5)), lerp(92, 99, clamp01((t - 15) / 7.5)));
-    else skyDir(moon.dir, lerp(16, -2.2, clamp01((t - 22.5) / 6.8)), lerp(254, 259, clamp01((t - 22.5) / 6.8)));
+    // Low enough to be seen below the verse on a phone.
+    if (t < 22.5) skyDir(moon.dir, lerp(-2.4, 13.5, clamp01((t - 15) / 7.5)), lerp(92, 99, clamp01((t - 15) / 7.5)));
+    else skyDir(moon.dir, lerp(12.5, -2.2, clamp01((t - 22.5) / 6.8)), lerp(254, 259, clamp01((t - 22.5) / 6.8)));
     moon.power = t > 15 && t < 29.8 ? 1 : 0;
     this.sound.crickets = 0.7 * night;
     this.sound.birds = 0.7 * swell(t, 30, 34, 44, 47);

@@ -76,7 +76,7 @@ export class Environment {
 
   update(ctx: FrameContext): void {
     this.timeOfDay.update(ctx.realDt);
-    this.sky.update(ctx.camera);
+    this.sky.update(ctx.camera, ctx.reducedMotion);
     this.vegetation.update(ctx);
     const key = this.timeOfDay.keyLight;
     // Snap the shadow focus to a coarse grid to avoid shimmering.

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import type { Heavens, ITimeOfDay, TimeOfDayName } from '../../core/types';
+import type { Heavens, ITimeOfDay, StageId, TimeOfDayName } from '../../core/types';
 import { clamp01, degToRad, lerp, smooth01 } from '../../core/math';
 import type { Sky } from '../../gfx/Sky';
+import type { SkyTurn } from '../../gfx/stars/stars';
 import type { SharedUniforms } from '../sharedUniforms';
 
 /**
@@ -38,7 +39,7 @@ interface Preset {
   daylight: number;
 }
 
-const PRESETS: Record<TimeOfDayName, Preset> = {
+export const PRESETS: Record<TimeOfDayName, Preset> = {
   afternoon: {
     sun: [33, 262], moon: [-30, 0], key: [33, 262],
     keyColor: 0xffecd0, keyIntensity: 3.5,
@@ -60,16 +61,16 @@ const PRESETS: Record<TimeOfDayName, Preset> = {
     sun: [-28, 0], moon: [-20, 100], key: [44, 262],
     keyColor: 0x9fb4e4, keyIntensity: 0.62,
     ambientSky: 0x44598c, ambientGround: 0x262833, ambient: 0.8,
-    zenith: 0x060d22, horizon: 0x1f3054, ground: 0x0b101c, fog: 0x17223c, fogDensity: 0.00013,
-    glow: 0x000000, glowAmount: 0, clouds: 0.08, cloudLit: 0x4a5a80, cloudShadow: 0x10172b,
+    zenith: 0x0a0f1c, horizon: 0x1d2739, ground: 0x0b101c, fog: 0x151d2b, fogDensity: 0.00013,
+    glow: 0x000000, glowAmount: 0, clouds: 0.08, cloudLit: 0x171d2a, cloudShadow: 0x0a0e17,
     stars: 1, moonVis: 0, storm: 0, exposure: 1.3, wind: 0.22, daylight: 0.03,
   },
   night: {
-    sun: [-28, 180], moon: [36, -38], key: [36, -38],
+    sun: [-28, 180], moon: [34, -86], key: [34, -86],
     keyColor: 0xa6bff2, keyIntensity: 1.55,
     ambientSky: 0x4a639a, ambientGround: 0x2a2b36, ambient: 0.85,
-    zenith: 0x0a1636, horizon: 0x2b3f68, ground: 0x0b101c, fog: 0x1d2b49, fogDensity: 0.00018,
-    glow: 0x000000, glowAmount: 0, clouds: 0.26, cloudLit: 0x66789f, cloudShadow: 0x141c33,
+    zenith: 0x0c1730, horizon: 0x2a3954, ground: 0x0b101c, fog: 0x1f2a42, fogDensity: 0.00018,
+    glow: 0x000000, glowAmount: 0, clouds: 0.26, cloudLit: 0x566179, cloudShadow: 0x151b2a,
     stars: 1, moonVis: 1, storm: 0, exposure: 1.2, wind: 0.35, daylight: 0.04,
   },
   predawn: {
@@ -106,13 +107,26 @@ const PRESETS: Record<TimeOfDayName, Preset> = {
   },
 };
 
+/**
+ * The stars over each hour. The Quran dates none of these nights, so which of the real stars stand
+ * overhead is an artistic choice; the moon, where there is one, is kept among the stars of the
+ * zodiac, the road it really travels.
+ */
+const LATITUDE: Record<StageId, number> = { town: 31.5, hills: 31.5, valley: 21.4 };
+/** Star time at night and before dawn: over the valley the Milky Way rises, elsewhere Orion goes down. */
+const HOURS: Record<StageId, readonly [night: number, predawn: number]> = { town: [10, 11.7], hills: [10, 11.7], valley: [14.2, 10.5] };
+export function starsOver(name: TimeOfDayName, stage: StageId): SkyTurn | null {
+  if (name !== 'dusk' && name !== 'starry' && name !== 'night' && name !== 'predawn') return null;
+  return { latitude: LATITUDE[stage], north: 0, hour: HOURS[stage][name === 'predawn' ? 1 : 0] };
+}
+
 const DIRS = ['sun', 'moon', 'key'] as const;
 const COLORS = ['keyColor', 'ambientSky', 'ambientGround', 'zenith', 'horizon', 'ground', 'fog', 'glow', 'cloudLit', 'cloudShadow'] as const;
 const NUMBERS = ['keyIntensity', 'ambient', 'fogDensity', 'glowAmount', 'clouds', 'stars', 'moonVis', 'storm', 'exposure', 'wind', 'daylight'] as const;
 
 type State = Record<(typeof DIRS)[number], THREE.Vector3> & Record<(typeof COLORS)[number], THREE.Color> & Record<(typeof NUMBERS)[number], number>;
 
-function dirFrom([elev, az]: [number, number]): THREE.Vector3 {
+export function dirFrom([elev, az]: [number, number]): THREE.Vector3 {
   const e = degToRad(elev);
   const a = degToRad(az);
   return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)).normalize();
@@ -161,6 +175,8 @@ export class TimeOfDay implements ITimeOfDay {
   private duration = 0;
   /** What the scene itself puts in the sky, when the story is about the sky. */
   heavens: Heavens | null = null;
+  /** The land that is shown; set before set(). */
+  stage: StageId = 'town';
   private readonly tmp = new THREE.Color();
 
   constructor(
@@ -210,6 +226,9 @@ export class TimeOfDay implements ITimeOfDay {
   set(name: TimeOfDayName, seconds = 0): void {
     this.name = name;
     this.from = cloneState(this.cur);
+    // The stars change place with the picture or by day, never before the eyes.
+    const stars = starsOver(name, this.stage);
+    if (stars && (seconds <= 0 || this.cur.stars < 0.03)) this.sky.turn(stars);
     this.to = toState(name);
     this.duration = Math.max(0, seconds);
     this.t = this.duration > 0 ? 0 : 1;
@@ -252,13 +271,17 @@ export class TimeOfDay implements ITimeOfDay {
     k.uSunColor.value.copy(s.keyColor).multiplyScalar(1 - storm);
     k.uGlowColor.value.copy(s.glow);
     k.uGlow.value = s.glowAmount;
-    k.uStars.value = s.stars * (1 - storm) * (1 - 0.45 * byMoon);
+    k.uStars.value = s.stars * (1 - storm);
     k.uMoon.value = moonVis * (1 - storm * 0.9);
     k.uCloudCover.value = Math.min(0.95, s.clouds);
     k.uCloudLit.value.copy(s.cloudLit);
+    if (byMoon > 0) k.uCloudLit.value.add(this.tmp.setRGB(0.08, 0.1, 0.145).multiplyScalar(byMoon * (1 - s.daylight)));
     k.uCloudShadow.value.copy(s.cloudShadow);
     k.uStar.value = heavens ? heavens.star.power : 0;
-    if (heavens) k.uStarDir.value.copy(heavens.star.dir);
+    if (heavens) {
+      k.uStarDir.value.copy(heavens.star.dir);
+      this.sky.turn(heavens.turn);
+    }
 
     u.uSunDir.value.copy(s.sun);
     u.uMoonDir.value.copy(moon);

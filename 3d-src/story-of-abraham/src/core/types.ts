@@ -2,6 +2,7 @@
  * Shared contracts between modules. Each subsystem's public class `implements`
  * the matching interface here; the App integrates against these interfaces only.
  */
+import type { SkyTurn } from '../gfx/stars/stars';
 import type * as THREE from 'three';
 
 export type Vec3Tuple = [number, number, number];
@@ -65,6 +66,8 @@ export type TimeOfDayName = 'starry' | 'night' | 'predawn' | 'sunrise' | 'mornin
 export interface Heavens {
   star: { dir: THREE.Vector3; power: number };
   moon: { dir: THREE.Vector3; power: number };
+  /** The turning of all the other stars. */
+  turn: SkyTurn;
 }
 
 export interface ITimeOfDay {

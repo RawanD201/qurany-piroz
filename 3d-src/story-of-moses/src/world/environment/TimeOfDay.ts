@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { ITimeOfDay, TimeOfDayName } from '../../core/types';
 import { clamp01, degToRad, lerp, smooth01 } from '../../core/math';
 import type { Sky } from '../../gfx/Sky';
+import type { SkyTurn } from '../../gfx/stars/stars';
 import type { SharedUniforms } from '../sharedUniforms';
 
 /**
@@ -40,7 +41,7 @@ interface Preset {
   daylight: number;
 }
 
-const PRESETS: Record<TimeOfDayName, Preset> = {
+export const PRESETS: Record<TimeOfDayName, Preset> = {
   afternoon: {
     sun: [33, 144], moon: [-30, 0], key: [33, 144],
     keyColor: 0xffecd0, keyIntensity: 3.5,
@@ -78,8 +79,8 @@ const PRESETS: Record<TimeOfDayName, Preset> = {
     sun: [-28, 180], moon: [36, -38], key: [36, -38],
     keyColor: 0xa6bff2, keyIntensity: 1.55,
     ambientSky: 0x4a639a, ambientGround: 0x2a2b36, ambient: 0.85,
-    zenith: 0x0a1636, horizon: 0x2b3f68, ground: 0x0b101c, fog: 0x1d2b49, fogDensity: 0.00018,
-    glow: 0x000000, glowAmount: 0, clouds: 0.26, cloudLit: 0x66789f, cloudShadow: 0x141c33,
+    zenith: 0x0c1730, horizon: 0x2a3954, ground: 0x0b101c, fog: 0x1f2a42, fogDensity: 0.00018,
+    glow: 0x000000, glowAmount: 0, clouds: 0.26, cloudLit: 0x566179, cloudShadow: 0x151b2a,
     stars: 1, moonVis: 1, storm: 0, exposure: 1.2, wind: 0.35, daylight: 0.04,
   },
   predawn: {
@@ -123,13 +124,25 @@ const PRESETS: Record<TimeOfDayName, Preset> = {
  */
 const LAND_SUN: Partial<Record<TimeOfDayName, number>> = { predawn: 62, sunrise: 68, morning: 88, clouded: 150, forenoon: 150, storm: 250, afternoon: 262, dusk: 291 };
 
+/**
+ * The stars over each hour. The Quran dates none of these nights, so which of the real stars stand
+ * overhead is an artistic choice; the moon, where there is one, is kept among the stars of the
+ * zodiac, the road it really travels.
+ */
+const EVENING_LAND: SkyTurn = { latitude: 29, north: 45, hour: 10.5 };
+const EVENING_SEA: SkyTurn = { latitude: 29, north: -113, hour: 1.2 };
+export function starsOver(name: TimeOfDayName, land: boolean): SkyTurn | null {
+  if (name === 'predawn') return { latitude: 29, north: 0, hour: land ? 12.4 : 10.5 };
+  return name === 'dusk' || name === 'night' ? (land ? EVENING_LAND : EVENING_SEA) : null;
+}
+
 const DIRS = ['sun', 'moon', 'key'] as const;
 const COLORS = ['keyColor', 'ambientSky', 'ambientGround', 'zenith', 'horizon', 'ground', 'fog', 'glow', 'cloudLit', 'cloudShadow'] as const;
 const NUMBERS = ['keyIntensity', 'ambient', 'fogDensity', 'glowAmount', 'clouds', 'stars', 'moonVis', 'storm', 'exposure', 'wind', 'daylight'] as const;
 
 type State = Record<(typeof DIRS)[number], THREE.Vector3> & Record<(typeof COLORS)[number], THREE.Color> & Record<(typeof NUMBERS)[number], number>;
 
-function dirFrom([elev, az]: [number, number]): THREE.Vector3 {
+export function dirFrom([elev, az]: [number, number]): THREE.Vector3 {
   const e = degToRad(elev);
   const a = degToRad(az);
   return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)).normalize();
@@ -201,6 +214,7 @@ export class TimeOfDay implements ITimeOfDay {
     this.hemiLight.name = 'hemiLight';
     this.fog = new THREE.FogExp2(0xcdd6dc, 0.0002);
     scene.fog = this.fog;
+    sky.turn(EVENING_SEA);
     this.apply(0);
   }
 
@@ -233,6 +247,9 @@ export class TimeOfDay implements ITimeOfDay {
   set(name: TimeOfDayName, seconds = 0): void {
     this.name = name;
     this.from = cloneState(this.cur);
+    // The stars change place with the picture or by day, never before the eyes.
+    const stars = starsOver(name, this.land);
+    if (stars && (seconds <= 0 || this.cur.stars < 0.03)) this.sky.turn(stars);
     this.to = toState(name, this.land);
     this.duration = Math.max(0, seconds);
     this.t = this.duration > 0 ? 0 : 1;

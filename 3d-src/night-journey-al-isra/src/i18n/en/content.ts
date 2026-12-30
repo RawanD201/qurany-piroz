@@ -247,7 +247,7 @@ export const content: ContentStrings = {
       sections: {
         verse: 'by night',
         summary: 'The verse says the journey was by night. It does not describe the sky, the moon or the stars of that night.',
-        shown: 'The stars turn slowly as the hours pass. The moon’s phase and course are an artistic choice, not a claim about that night.',
+        shown: 'The stars are the real ones, placed as they stood around 620 CE, and they turn slowly as the hours pass. Which of them are in the sky, and the moon’s phase and course, are an artistic choice, not a claim about that night.',
       },
     },
     light: {

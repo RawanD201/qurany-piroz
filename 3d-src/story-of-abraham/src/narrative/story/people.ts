@@ -13,9 +13,9 @@ export const PEOPLE_CHAPTERS: readonly Chapter[] = [
     initial: world('town', 'the-heavens', 'starry'),
     shots: [
       // The star goes down beyond the sleeping town.
-      { kind: 'path', duration: 15, points: [toward(RISE, 320, -7.6, 2.6, 1.5), toward(RISE, 320, -6, 2.2, 1.45)], targets: [toward(RISE, 320, 100, 2, 19), toward(RISE, 320, 100, -1, 13)], fov: 46 },
-      { kind: 'path', duration: 7.5, points: [toward(RISE, 98, -6.4, -2.2, 1.35), toward(RISE, 98, -5.8, -2, 1.35)], targets: [toward(RISE, 98, 100, 0, 15), toward(RISE, 98, 100, 0, 19)], fov: 46 },
-      { kind: 'path', duration: 7.5, points: [toward(RISE, 257, -6.2, 2.3, 1.4), toward(RISE, 257, -5.6, 2.1, 1.4)], targets: [toward(RISE, 257, 100, 0, 16), toward(RISE, 257, 100, 0, 9)], fov: 46 },
+      { kind: 'path', duration: 15, points: [toward(RISE, 320, -7.6, 2.6, 1.5), toward(RISE, 320, -6, 2.2, 1.45)], targets: [toward(RISE, 311, 100, 2, 19), toward(RISE, 311, 100, -1, 13)], fov: 46 },
+      { kind: 'path', duration: 7.5, points: [toward(RISE, 98, -6.4, -2.2, 1.35), toward(RISE, 98, -5.8, -2, 1.35)], targets: [toward(RISE, 104, 100, 0, 15), toward(RISE, 104, 100, 0, 19)], fov: 46 },
+      { kind: 'path', duration: 7.5, points: [toward(RISE, 257, -6.2, 2.3, 1.4), toward(RISE, 257, -5.6, 2.1, 1.4)], targets: [toward(RISE, 250, 100, 0, 16), toward(RISE, 250, 100, 0, 9)], fov: 46 },
       { kind: 'path', duration: 9, points: [toward(RISE, 70, -7.2, -2.4, 1.3), toward(RISE, 70, -6.2, -2.2, 1.3)], targets: [toward(RISE, 70, 100, 0, 11), toward(RISE, 70, 100, 0, 15)], fov: 46 },
       // The day passes over the town.
       { kind: 'path', duration: 5.5, points: [g(RISE.x + 30, 17, RISE.z + 34), g(RISE.x + 24, 18, RISE.z + 30)], targets: [g(20, 4, 20), g(16, 4, 10)], fov: 44 },

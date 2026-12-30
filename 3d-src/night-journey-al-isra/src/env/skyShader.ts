@@ -1,5 +1,26 @@
-/** The night sky: one dome shader, and one for the bright stars drawn as points. */
-import { NIGHT_SKY_GLSL } from '../gfx/glsl';
+/** The night sky: one dome shader, and one for the stars drawn as points. */
+import { MOON_GLSL } from '../gfx/glsl';
+
+/** What stands between the eye and the stars: the air, and thin high cloud. Needs `uNoiseTex` and `uTime`. */
+const AIR_GLSL = /* glsl */ `
+/** How much more air there is toward a height than overhead (Kasten & Young 1989). */
+float airMass(float up) {
+  up = max(up, 0.0);
+  return 1.0 / (up + 0.50572 * pow(degrees(asin(min(up, 1.0))) + 6.07995, -1.6364));
+}
+/** Share of a star's light, by colour, that comes through it: low down it grows dim and warm. */
+vec3 throughAir(float up) { return pow(vec3(10.0), vec3(-0.056, -0.088, -0.14) * (airMass(up) - 1.0)); }
+/** Thin, high cloud, drawn out by the wind: 0..1. */
+float cloudVeil(vec3 d) {
+  vec2 p = d.xz / (d.y + 0.16);
+  vec2 q = vec2(p.x * 0.8 - p.y * 0.6, p.x * 0.6 + p.y * 0.8);
+  vec2 warp = texture2D(uNoiseTex, q * 0.05).rg - 0.5;
+  float w = texture2D(uNoiseTex, q * vec2(0.055, 0.19) + warp * 0.14 + uTime * vec2(0.00035, 0.0002)).r;
+  w = w * 0.6 + texture2D(uNoiseTex, q * vec2(0.17, 0.62) + warp * 0.22).g * 0.4;
+  float where = texture2D(uNoiseTex, q * 0.021 + 0.37).g;
+  return smoothstep(0.47, 0.9, w + (where - 0.5) * 0.5) * smoothstep(0.015, 0.16, d.y);
+}
+`;
 
 export const SKY_VERT = /* glsl */ `
 varying vec3 vDir;
@@ -23,37 +44,27 @@ uniform vec3 uGalCentre;
 uniform mat3 uCelestial;
 uniform float uDawn;
 uniform float uMoonUp;
-uniform float uStars;
+/** The Milky Way in galactic coordinates, and how bright it is drawn. */
+uniform sampler2D uMilkyTex;
 uniform float uMilky;
 uniform float uCirrus;
 uniform float uPhase;
 uniform float uTime;
 varying vec3 vDir;
-${NIGHT_SKY_GLSL}
+${MOON_GLSL}
+${AIR_GLSL}
 
-/** Light of the galaxy around direction c (celestial frame): rgb, and in a how much dust hides the stars. */
-vec4 galaxy(vec3 c) {
-  float b = asin(clamp(dot(c, uGalPole), -1.0, 1.0));
-  float l = atan(dot(c, cross(uGalPole, uGalCentre)), dot(c, uGalCentre));
-  float turn = l / 6.2831853;
-  // Whole numbers of tiles around the circle, so that the noise closes on itself.
-  float n1 = textureLod(uNoiseTex, vec2(turn * 3.0, b * 0.52 + 0.31), 1.0).r;
-  float n2 = textureLod(uNoiseTex, vec2(turn * 8.0 + n1 * 0.12, b * 1.35 + 0.7), 0.0).g;
-  float n3 = textureLod(uNoiseTex, vec2(turn * 21.0, b * 3.4 + 0.2), 0.0).r;
-  float centre = exp(-l * l * 1.5);
-  float cygnus = exp(-(l - 1.3) * (l - 1.3) * 5.0);
-  float arms = 0.36 + 1.0 * centre + 0.42 * cygnus + 0.12 * cos(l);
-  float wide = mix(0.1, 0.2, centre);
-  float mid = b - (n1 - 0.5) * 0.07;
-  float band = exp(-mid * mid / (2.0 * wide * wide)) * 0.42 + exp(-mid * mid / (2.0 * wide * wide * 0.16)) * 0.62;
-  float clouds = 0.35 + 1.15 * smoothstep(0.28, 0.75, n1 * 0.42 + n2 * 0.38 + n3 * 0.2);
-  // The great rift: dust between us and the middle of the galaxy.
-  float rift = smoothstep(-0.7, -0.1, l) * (1.0 - smoothstep(1.1, 1.75, l));
-  float path = 0.028 + 0.045 * sin(l * 2.2 + 0.4) + (n1 - 0.5) * 0.16 + (n2 - 0.5) * 0.07;
-  float lane = exp(-pow((b - path) / mix(0.022, 0.052, rift), 2.0)) * mix(0.3, 0.95, rift) * smoothstep(0.3, 0.6, n2 * 0.55 + n1 * 0.45 + rift * 0.16);
-  float dust = clamp(lane + band * smoothstep(0.55, 0.72, n3 * 0.5 + n2 * 0.5) * 0.35, 0.0, 0.94);
-  vec3 tint = mix(vec3(0.52, 0.64, 0.95), vec3(1.0, 0.83, 0.62), clamp(centre * 1.1 * band + 0.12, 0.0, 1.0));
-  return vec4(tint * band * arms * clouds * (1.0 - dust), dust);
+/** Light of the stars too faint to be seen one by one, around direction c (celestial frame). */
+vec3 milkyWay(vec3 c) {
+  float b = asin(clamp(dot(c, uGalPole), -1.0, 1.0)) / radians(50.0);
+  float l = atan(dot(c, cross(uGalPole, uGalCentre)), dot(c, uGalCentre)) / 6.2831853;
+  vec3 v = texture2D(uMilkyTex, vec2(l, b * 0.5 + 0.5)).rgb;
+  // It is made of stars by the million: a fine, uneven grain, not a smooth cloud.
+  vec2 g = vec2(l * 36.0, b * 5.0);
+  v *= 0.72 + 0.56 * (0.55 * textureLod(uNoiseTex, g, 0.0).a + 0.45 * textureLod(uNoiseTex, g * 2.0 + 0.37, 0.0).a);
+  // The picture holds the square root of the light, and ends 50 degrees from the band.
+  // A dark-adapted eye evens it out a little, so the dust does not look like smoke.
+  return pow(mix(v * v, vec3(0.003), smoothstep(0.86, 0.97, abs(b))), vec3(0.8));
 }
 
 void main() {
@@ -63,7 +74,6 @@ void main() {
   vec3 col = mix(uHorizon, uZenith, pow(h, 0.42));
   // Below the horizon (seen only from high up): the same haze, a little darker.
   col *= mix(0.6, 1.0, smoothstep(-0.2, 0.0, up));
-  float air = smoothstep(-0.01, 0.34, up);
 
   // Dawn: a cool arch of light in the east with a warm foot.
   vec3 flat3 = normalize(vec3(d.x, 0.0, d.z) + 1e-4);
@@ -74,26 +84,18 @@ void main() {
     + vec3(0.5, 0.24, 0.1) * foot * pow(toSun, 4.0) * uDawn
     + vec3(0.2, 0.15, 0.13) * low * pow(toSun, 3.0));
 
-  vec3 c = uCelestial * d;
-  vec4 g = galaxy(c);
-  float seen = air * (1.0 - uDawn);
-  col += g.rgb * uMilky * seen * 0.075;
-  col += starField(c, uTime) * uStars * air * (1.0 - g.a * 0.7) * (1.0 + 1.5 * min(g.g, 1.0)) * 0.55;
+  float veil = up > 0.015 ? cloudVeil(d) * uCirrus : 0.0;
+  if (uMilky > 0.0001 && up > 0.0) col += milkyWay(uCelestial * d) * throughAir(up) * (uMilky * (1.0 - 0.6 * veil));
 
   // The moon with its soft ring of lit air.
   float mc = max(dot(d, uMoonDir), 0.0);
   col += uMoonColor * uMoonUp * (pow(mc, 1400.0) * 0.55 + pow(mc, 190.0) * 0.085 + pow(mc, 26.0) * 0.035 + pow(mc, 5.0) * 0.012);
   vec4 disc = moonDisc(d, uMoonDir, 0.0098, uPhase);
-  col = mix(col, disc.rgb * 3.4, disc.a * smoothstep(-0.02, 0.03, uMoonDir.y) * (1.0 - 0.6 * uDawn));
+  // The lit air is in front of the moon: its dark part is never darker than the sky beside it.
+  col = mix(col, max(col, disc.rgb * 1.3), disc.a * smoothstep(-0.02, 0.03, uMoonDir.y) * (1.0 - 0.6 * uDawn));
 
   // Thin, high cloud: only where the moon shows it.
-  if (uCirrus > 0.002 && up > 0.02) {
-    vec2 p = d.xz / (up + 0.16);
-    vec2 q = vec2(p.x * 0.8 - p.y * 0.6, p.x * 0.6 + p.y * 0.8);
-    vec2 warp = texture2D(uNoiseTex, q * 0.05).rg - 0.5;
-    float w = texture2D(uNoiseTex, q * vec2(0.055, 0.19) + warp * 0.14 + uTime * vec2(0.00035, 0.0002)).r;
-    w = w * 0.62 + texture2D(uNoiseTex, q * vec2(0.17, 0.62) + warp * 0.22).g * 0.38;
-    float veil = smoothstep(0.46, 0.86, w) * smoothstep(0.02, 0.2, up) * uCirrus;
+  if (veil > 0.0) {
     col += uMoonColor * uMoonUp * veil * (0.022 + 0.42 * pow(mc, 24.0) + 0.06 * pow(mc, 4.0));
     col += vec3(0.24, 0.13, 0.1) * veil * uDawn * toSun * 0.6;
   }
@@ -107,36 +109,75 @@ void main() {
 export const STAR_VERT = /* glsl */ `
 attribute float aMag;
 attribute vec3 aColor;
+uniform sampler2D uNoiseTex;
+uniform vec3 uMoonDir;
+/** Pixels of the picture to one point of the page. */
 uniform float uPixel;
-uniform float uVisibility;
+/** The faintest magnitude that shows overhead. */
+uniform float uLimit;
+/** 0..1 how much of the moon's light is about. */
+uniform float uMoonlight;
+/** 0 keeps the stars still. */
+uniform float uTwinkle;
+uniform float uCirrus;
 uniform float uTime;
 varying vec3 vColor;
-varying float vAlpha;
+varying float vGlow;
+varying float vCore;
+varying float vHalf;
+${AIR_GLSL}
 void main() {
   vec4 wp = modelMatrix * vec4(position, 1.0);
   vec3 dir = normalize(wp.xyz - cameraPosition);
-  // Brightness on a gentler scale than nature's, so that the fainter ones still count.
-  float I = pow(10.0, -0.26 * (aMag - 1.0));
-  float low = 1.0 - smoothstep(0.05, 0.55, dir.y);
-  float phase = position.x * 0.013 + position.z * 0.021;
-  // Stars near the horizon are seen through more air and flicker more.
-  float twinkle = 1.0 - (0.1 + 0.28 * low) * (0.5 + 0.5 * sin(uTime * (2.3 + fract(aMag * 13.7) * 4.0) + phase) * sin(uTime * 5.1 + phase * 1.7));
-  vAlpha = I * uVisibility * twinkle * smoothstep(0.0, 0.3, dir.y);
-  vColor = mix(aColor, aColor * vec3(1.15, 0.9, 0.7), low * 0.6);
-  gl_PointSize = clamp(2.4 + 1.9 * sqrt(I), 2.4, 9.0) * uPixel;
   gl_Position = projectionMatrix * viewMatrix * wp;
   gl_Position.z = gl_Position.w * 0.99999;
+
+  float air = airMass(dir.y);
+  float moon = max(dot(dir, uMoonDir), 0.0);
+  // In the lit air around the moon only the brighter ones hold out; behind it, none.
+  float limit = uLimit - uMoonlight * (0.7 * pow(moon, 6.0) + 1.6 * pow(moon, 60.0)) - 0.22 * (air - 1.0);
+  float seen = smoothstep(0.0, 1.1, limit - aMag) * step(moon, 0.999952) * step(0.0, dir.y);
+  if (seen <= 0.0) {
+    gl_PointSize = 0.0;
+    gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+    return;
+  }
+
+  // The eye takes equal steps of magnitude as nearly equal steps of brightness; the screen does with this.
+  float I = 0.08 * pow(10.0, -0.29 * (aMag - 6.0)) * seen;
+  I *= 1.0 - 0.6 * (dir.y > 0.015 ? cloudVeil(dir) * uCirrus : 0.0);
+
+  // The unsteady air makes the low ones flicker, in colour too; overhead they burn almost still.
+  float phase = fract(sin(dot(position, vec3(0.0129, 0.0782, 0.0377))) * 437.58) * 6.2831853;
+  float shake = uTwinkle * min(0.05 * pow(air, 1.4), 0.5);
+  float beat = 0.5 * sin(uTime * 6.3 + phase) + 0.3 * sin(uTime * 10.7 + phase * 2.3) + 0.2 * sin(uTime * 17.1 + phase * 3.7);
+  I *= exp(shake * beat * 1.5);
+  vec3 split = 1.0 + 0.35 * shake * sin(uTime * 8.1 + phase * 1.7 + vec3(0.0, 2.1, 4.2));
+
+  vColor = aColor * throughAir(dir.y) * split;
+  // A point of light is as wide as the eye blurs it, never narrower than the screen can draw.
+  float fine = 0.42 * (1.0 + 0.09 * max(0.0, 2.6 - aMag));
+  vCore = max(fine, 0.62 / uPixel);
+  float glow = I * (fine / vCore);
+  vColor *= glow;
+  // Around the brightest, a little of the light strays.
+  vGlow = 0.055 * smoothstep(0.25, 2.0, glow);
+  vHalf = vCore * 3.2 + 8.0 * smoothstep(0.25, 3.0, glow);
+  gl_PointSize = 2.0 * vHalf * uPixel;
 }
 `;
 
 export const STAR_FRAG = /* glsl */ `
 varying vec3 vColor;
-varying float vAlpha;
+varying float vGlow;
+varying float vCore;
+varying float vHalf;
 void main() {
-  vec2 p = gl_PointCoord * 2.0 - 1.0;
-  float r = dot(p, p);
-  float a = (exp(-r * 9.0) * 1.7 + exp(-r * 2.6) * 0.12 * (1.0 - r)) * vAlpha;
-  if (a < 0.004 || r > 1.0) discard;
+  vec2 p = (gl_PointCoord * 2.0 - 1.0) * vHalf;
+  float r2 = dot(p, p);
+  float edge = 1.0 - r2 / (vHalf * vHalf);
+  if (edge <= 0.0) discard;
+  float a = exp(-0.5 * r2 / (vCore * vCore)) + vGlow * edge * edge / (1.0 + r2 * 0.6);
   gl_FragColor = vec4(vColor * a, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

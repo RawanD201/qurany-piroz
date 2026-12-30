@@ -122,7 +122,7 @@ export class Environment implements IEnvironment {
 
   update(ctx: FrameContext): void {
     this.timeOfDay.update(ctx.dt > 0 ? ctx.dt : ctx.realDt, this.corridorFactor);
-    this.sky.update(ctx.camera);
+    this.sky.update(ctx.camera, ctx.reducedMotion);
     // Keep the shadow frustum centred slightly ahead of the camera, snapped to avoid shimmering.
     ctx.camera.getWorldDirection(this.focus);
     this.focus.y = 0;

@@ -10,19 +10,22 @@
 | Olive trees, cypresses, acacias | `world/Vegetation.ts` (instanced, procedural shapes) |
 | Lamp glows | `world/Lamps.ts` |
 | The symbolic light, its trail and the ascent beam | `world/LightForm.ts`, `world/journeyPath.ts` |
-| Sky, stars, Milky Way, moon, moonlight, dawn, fog | `env/Atmosphere.ts` |
+| Sky, moon, moonlight, dawn, fog | `env/Atmosphere.ts` |
 | Surface detail (sand, rock, ashlar, plaster, cloth) | `world/shaders.ts` (GLSL value noise in world space) |
 | All sound | `audio/AudioEngine.ts` (Web Audio synthesis) |
 | Icons | `ui/dom.ts` (inline SVG paths) |
 | Favicon | `public/favicon.svg` (hand-written SVG) |
 
-No third-party 3D models, textures, images, audio files or recitations are used.
+Apart from the stars and the Milky Way (below), no third-party 3D models, textures,
+images, audio files or recitations are used.
 
 ## Bundled third-party files
 
 | Asset | Source | Licence |
 | --- | --- | --- |
 | Amiri Quran font (Arabic subset, woff2/woff) | `@fontsource/amiri-quran` 5.3.0 (Amiri project by Khaled Hosny) | SIL Open Font License 1.1 |
+| Stars (`src/env/starData.ts`) | Yale Bright Star Catalogue, 5th revised edition; colours from SIMBAD (CDS, Strasbourg); from magnitude 6.5 to 7.4 Gaia DR3 (ESA/Gaia/DPAC) | Catalogue freely distributed, credit asked for; Gaia CC BY-SA 3.0 IGO; named in the About panel |
+| Milky Way (`src/env/milky-way.jpg`) | Gaia DR3 flux maps (ESA/Gaia/DPAC; maps by CDS, Strasbourg) | ODbL 1.0; named in the About panel |
 
 ## Text data
 

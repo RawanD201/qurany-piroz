@@ -3,6 +3,7 @@ import { clamp01, damp, lerp } from '../../core/math';
 import type { ITimeOfDay, TimeOfDayName } from '../../core/types';
 import type { SharedUniforms } from '../sharedUniforms';
 import type { Sky } from '../../gfx/Sky';
+import type { SkyTurn } from '../../gfx/stars/stars';
 
 /**
  * A lighting preset. Colours are sRGB hex (converted to linear at load);
@@ -42,7 +43,7 @@ interface Preset {
  * the sunrise" (15:73), the punishment "early in the morning" (54:38). All
  * colours and the other times are artistic choices.
  */
-const PRESETS: Record<TimeOfDayName, Preset> = {
+export const PRESETS: Record<TimeOfDayName, Preset> = {
   afternoon: {
     sunElev: 36, sunAzim: 225, key: 0xffedd0, keyIntensity: 3.5,
     hemiSky: 0xa9c6ea, hemiGround: 0x9a7f5c, hemiIntensity: 0.95,
@@ -67,8 +68,8 @@ const PRESETS: Record<TimeOfDayName, Preset> = {
   night: {
     sunElev: -30, sunAzim: 270, keyElev: 40, keyAzim: 125, key: 0xa0b9f0, keyIntensity: 1.45,
     hemiSky: 0x4a639a, hemiGround: 0x292a38, hemiIntensity: 0.85,
-    zenith: 0x0a1636, horizon: 0x2b3f68, fog: 0x1d2b49, fogDensity: 0.00032,
-    glow: 0x000000, glowAmount: 0, cloudCover: 0.3, cloudLit: 0x66789f, cloudShadow: 0x141c33,
+    zenith: 0x0c1730, horizon: 0x2a3954, fog: 0x1f2a42, fogDensity: 0.00032,
+    glow: 0x000000, glowAmount: 0, cloudCover: 0.3, cloudLit: 0x566179, cloudShadow: 0x151b2a,
     stars: 1, moon: 1, exposure: 1.2, wind: 0.2, daylight: 0.04,
   },
   predawn: {
@@ -101,6 +102,14 @@ const PRESETS: Record<TimeOfDayName, Preset> = {
   },
 };
 
+/**
+ * The stars over each hour. The Quran dates none of these nights, so which of the real stars stand
+ * overhead is an artistic choice; the moon, where there is one, is kept among the stars of the
+ * zodiac, the road it really travels.
+ */
+const EVENING: SkyTurn = { latitude: 31, north: 45, hour: 10 };
+export const STARS: Partial<Record<TimeOfDayName, SkyTurn>> = { dusk: EVENING, night: EVENING, predawn: { latitude: 31, north: 45, hour: 14.6 } };
+
 interface Live {
   sunDir: THREE.Vector3;
   keyDir: THREE.Vector3;
@@ -125,7 +134,7 @@ interface Live {
   daylight: number;
 }
 
-function dirFrom(elev: number, azim: number, out = new THREE.Vector3()): THREE.Vector3 {
+export function dirFrom(elev: number, azim: number, out = new THREE.Vector3()): THREE.Vector3 {
   const e = THREE.MathUtils.degToRad(elev);
   const a = THREE.MathUtils.degToRad(azim);
   return out.set(Math.cos(e) * Math.cos(a), Math.sin(e), -Math.cos(e) * Math.sin(a)).normalize();
@@ -216,6 +225,7 @@ export class TimeOfDay implements ITimeOfDay {
     this.from = toLive(PRESETS.afternoon);
     this.to = toLive(PRESETS.afternoon);
     this.live = toLive(PRESETS.afternoon);
+    sky.turn(EVENING);
     this.apply();
   }
 
@@ -253,6 +263,9 @@ export class TimeOfDay implements ITimeOfDay {
   set(name: TimeOfDayName, seconds = 0): void {
     this.name = name;
     this.from = { ...this.live, sunDir: this.live.sunDir.clone(), keyDir: this.live.keyDir.clone(), key: this.live.key.clone(), hemiSky: this.live.hemiSky.clone(), hemiGround: this.live.hemiGround.clone(), zenith: this.live.zenith.clone(), horizon: this.live.horizon.clone(), fog: this.live.fog.clone(), glow: this.live.glow.clone(), cloudLit: this.live.cloudLit.clone(), cloudShadow: this.live.cloudShadow.clone() };
+    // The stars change place with the picture or by day, never before the eyes.
+    const stars = STARS[name];
+    if (stars && (seconds <= 0 || this.live.stars < 0.03)) this.sky.turn(stars);
     this.to = toLive(PRESETS[name]);
     this.duration = seconds;
     this.t = seconds > 0 ? 0 : 1;

@@ -1,5 +1,8 @@
 import * as THREE from 'three';
-import { NIGHT_SKY_GLSL } from './glsl';
+import { clamp01 } from '../core/math';
+import { MOON_GLSL } from './glsl';
+import { MILKY_WAY_GLSL, NightSky } from './nightSky';
+import type { SkyTurn } from './stars/stars';
 
 /** Uniforms of the sky dome (written by TimeOfDay). Colours are linear. */
 export interface SkyUniforms {
@@ -12,6 +15,7 @@ export interface SkyUniforms {
   uGlowColor: THREE.IUniform<THREE.Color>;
   uGlow: THREE.IUniform<number>;
   uSunSize: THREE.IUniform<number>;
+  /** 0 day .. 1 the full dark of night, when every star is out. */
   uStars: THREE.IUniform<number>;
   uMoon: THREE.IUniform<number>;
   /** One star brighter than the others: where it is, and how bright (0: none). */
@@ -32,28 +36,12 @@ void main() {
 }
 `;
 
-const FRAG = /* glsl */ `
-uniform vec3 uSunDir;
-uniform vec3 uMoonDir;
-uniform vec3 uZenith;
-uniform vec3 uHorizon;
-uniform vec3 uFogColor;
-uniform vec3 uSunColor;
-uniform vec3 uGlowColor;
-uniform float uGlow;
-uniform float uSunSize;
-uniform float uStars;
-uniform float uMoon;
-uniform vec3 uStarDir;
-uniform float uStar;
-uniform float uCloudCover;
-uniform vec3 uCloudLit;
-uniform vec3 uCloudShadow;
-uniform float uTime;
+/** The clouds, for the dome and for the stars behind them: `float openSky(dir)` is the light they let through. */
+const CLOUD_GLSL = /* glsl */ `
 uniform sampler2D uNoiseTex;
-varying vec3 vDir;
-${NIGHT_SKY_GLSL}
-
+uniform float uStars;
+uniform float uCloudCover;
+uniform float uTime;
 float cloudField(vec2 p, vec2 drift) {
   vec2 w = texture2D(uNoiseTex, p * 0.038 + drift * 0.4).rg - 0.5;
   vec2 q = p * 0.085 + w * 0.13 + drift;
@@ -70,6 +58,45 @@ float cloudField(vec2 p, vec2 drift) {
 #endif
   return n;
 }
+vec2 cloudPlane(vec3 d) { return d.xz / (max(d.y, 0.0) + 0.13) * 2.3; }
+vec2 cloudDrift() { return vec2(0.0011, 0.0006) * uTime; }
+/** High, thin cirrus; at night, unlit, hardly any of it is seen. */
+float cirrus(vec2 p, vec2 drift, float up) {
+  float c = texture2D(uNoiseTex, vec2(p.x * 0.018 + p.y * 0.012, p.y * 0.075 - p.x * 0.03) + drift * 0.3).g;
+  c *= texture2D(uNoiseTex, p * 0.03 + 0.4).r * 2.0;
+  return smoothstep(0.4, 0.95, c) * smoothstep(0.04, 0.26, up) * 0.42 * (1.0 - 0.75 * uStars);
+}
+float cloudEdge() { return mix(0.585, 0.3, smoothstep(0.1, 0.95, uCloudCover)); }
+float cloudDensity(float n, float edge) { return smoothstep(edge, edge + 0.15 + uCloudCover * 0.1, n); }
+float cloudFade(float up) { return smoothstep(0.0, 0.13, up); }
+float openSky(vec3 d) {
+  vec2 p = cloudPlane(d);
+  vec2 drift = cloudDrift();
+  float open = 1.0 - cirrus(p, drift, d.y) * 0.8;
+  if (uCloudCover > 0.01) open *= 1.0 - cloudDensity(cloudField(p, drift), cloudEdge()) * cloudFade(d.y);
+  return open;
+}
+`;
+
+const FRAG = /* glsl */ `
+uniform vec3 uSunDir;
+uniform vec3 uMoonDir;
+uniform vec3 uZenith;
+uniform vec3 uHorizon;
+uniform vec3 uFogColor;
+uniform vec3 uSunColor;
+uniform vec3 uGlowColor;
+uniform float uGlow;
+uniform float uSunSize;
+uniform float uMoon;
+uniform vec3 uStarDir;
+uniform float uStar;
+uniform vec3 uCloudLit;
+uniform vec3 uCloudShadow;
+varying vec3 vDir;
+${CLOUD_GLSL}
+${MOON_GLSL}
+${MILKY_WAY_GLSL}
 
 void main() {
   vec3 d = normalize(vDir);
@@ -90,19 +117,16 @@ void main() {
 
   float open = 1.0;
   if (d.y > 0.0) {
-    vec2 p = d.xz / (up + 0.13) * 2.3;
-    vec2 drift = vec2(0.0011, 0.0006) * uTime;
-    // High, thin cirrus.
-    float cirrus = texture2D(uNoiseTex, vec2(p.x * 0.018 + p.y * 0.012, p.y * 0.075 - p.x * 0.03) + drift * 0.3).g;
-    cirrus *= texture2D(uNoiseTex, p * 0.03 + 0.4).r * 2.0;
-    float thin = smoothstep(0.4, 0.95, cirrus) * smoothstep(0.04, 0.26, up) * 0.42;
+    vec2 p = cloudPlane(d);
+    vec2 drift = cloudDrift();
+    float thin = cirrus(p, drift, up);
     vec3 veil = mix(uCloudLit, uGlowColor, risen * low * 0.4 * side) + uGlowColor * uGlow * pow(sd, 6.0) * 0.5;
     col = mix(col, veil, thin);
     open *= 1.0 - thin * 0.8;
 
     float n = cloudField(p, drift);
-    float edge = mix(0.585, 0.3, smoothstep(0.1, 0.95, uCloudCover));
-    float dens = smoothstep(edge, edge + 0.15 + uCloudCover * 0.1, n);
+    float edge = cloudEdge();
+    float dens = cloudDensity(n, edge);
     if (dens > 0.001 && uCloudCover > 0.01) {
       // Self-shadowing: how much cloud lies between this point and the light.
       vec3 L = sun.y > -0.12 ? sun : normalize(uMoonDir);
@@ -113,15 +137,12 @@ void main() {
       float light = exp(-shadow * 0.75) * 0.88 + 0.12 * (1.0 - dens);
       vec3 cloud = mix(uCloudShadow, uCloudLit, light);
       cloud += uGlowColor * uGlow * risen * (pow(sd, 5.0) * 0.9 * (1.0 - dens * 0.75) + low * side * light * 0.12);
-      float fade = smoothstep(0.0, 0.13, up);
+      float fade = cloudFade(up);
       col = mix(col, cloud, dens * fade * 0.96);
       disc *= 1.0 - dens * fade;
       open *= 1.0 - dens * fade;
     }
-    if (uStars > 0.001) {
-      float high = smoothstep(0.01, 0.3, up);
-      col += (starField(d, uTime) * 0.95 + milkyWay(d) * 0.075) * uStars * open * high;
-    }
+    if (uMilky > 0.0001) col += milkyWay(d) * open;
     if (uStar > 0.001) {
       // A hard point, a small halo, and the slight trembling of the air low in the sky.
       vec3 s = normalize(uStarDir);
@@ -135,8 +156,9 @@ void main() {
       vec3 m = normalize(uMoonDir);
       float md = max(dot(d, m), 0.0);
       col += vec3(0.32, 0.4, 0.58) * (pow(md, 24.0) * 0.05 + pow(md, 420.0) * 0.22) * uMoon * (0.4 + 0.6 * open);
-      vec4 disk = moonDisc(d, m, 0.0125, 0.93);
-      col = mix(col, disk.rgb * 1.9, disk.a * uMoon * mix(0.35, 1.0, open));
+      vec4 disk = moonDisc(d, m, 0.0095, 0.93);
+      // The lit air is in front of the moon: its dark part is never darker than the sky beside it.
+      col = mix(col, max(col, disk.rgb * 0.95), disk.a * uMoon * mix(0.35, 1.0, open));
     }
   }
   col += uSunColor * disc;
@@ -150,12 +172,13 @@ void main() {
 `;
 
 /**
- * Procedural sky dome: gradient, sun and glow, self-shadowed clouds, moon,
- * stars and the Milky Way. Follows the camera; drawn behind everything.
+ * Sky dome: gradient, sun and glow, self-shadowed clouds, the moon, and the real
+ * stars and Milky Way. Follows the camera; drawn behind everything.
  */
 export class Sky {
   readonly mesh: THREE.Mesh;
   readonly uniforms: SkyUniforms;
+  private readonly night: NightSky;
 
   constructor(time: THREE.IUniform<number>, noise: THREE.IUniform<THREE.DataTexture | null>, detail: 0 | 1 | 2) {
     this.uniforms = {
@@ -177,10 +200,13 @@ export class Sky {
       uCloudShadow: { value: new THREE.Color(0.5, 0.5, 0.55) },
       uTime: time,
     };
+    const defines = { CLOUD_OCTAVES: 3 + detail, CLOUD_STEPS: 2 + detail };
+    const { uStars, uCloudCover, uTime, uMoonDir } = this.uniforms;
+    this.night = new NightSky({ clouds: CLOUD_GLSL, defines, uniforms: { uNoiseTex: noise, uStars, uCloudCover, uTime }, moonDir: uMoonDir }, 8800);
     const mat = new THREE.ShaderMaterial({
       name: 'Sky',
-      uniforms: { ...this.uniforms, uNoiseTex: noise },
-      defines: { CLOUD_OCTAVES: 3 + detail, CLOUD_STEPS: 2 + detail },
+      uniforms: { ...this.uniforms, ...this.night.milky, uNoiseTex: noise },
+      defines,
       vertexShader: VERT,
       fragmentShader: FRAG,
       side: THREE.BackSide,
@@ -193,13 +219,24 @@ export class Sky {
     // After the solid ground, so only what is left of the sky is shaded.
     this.mesh.renderOrder = 20;
     this.mesh.frustumCulled = false;
+    this.mesh.add(this.night.stars);
   }
 
-  update(camera: THREE.Camera): void {
+  /** Turns the stars over the place. */
+  turn(turn: SkyTurn): void {
+    this.night.turn(turn);
+  }
+
+  /** still: the stars do not twinkle. */
+  update(camera: THREE.Camera, still: boolean): void {
+    const u = this.uniforms;
     this.mesh.position.copy(camera.position);
+    // A moon low in the sky lights the air less.
+    this.night.update(u.uStars.value, u.uMoon.value * clamp01(0.25 + u.uMoonDir.value.y * 1.6), still);
   }
 
   dispose(): void {
+    this.night.dispose();
     this.mesh.geometry.dispose();
     (this.mesh.material as THREE.Material).dispose();
     this.mesh.removeFromParent();

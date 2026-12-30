@@ -4,12 +4,13 @@
 
 All of the following are created procedurally at run time by this project:
 terrain and coastlines, sea surface and water walls (GLSL shaders), sky, sun,
-moon, stars and clouds, rocks, shrubs, palms, acacias, tents, belongings, fire
+moon and clouds, rocks, shrubs, palms, acacias, tents, belongings, fire
 pits and flames, the river city with its palace, houses, gardens and boats, the
 human and animal figures, the detail textures of ground, rock and water, all
 particle effects (spray, droplets, mist, surge, dust, rain, swarm, embers), the
 hotspot markers, the UI icons (simple SVG paths) and the favicon, and all sounds
-(Web Audio synthesis from noise and oscillators). No photographs, recordings,
+(Web Audio synthesis from noise and oscillators). Only the stars and the Milky Way
+are taken from outside (see Content). No photographs, recordings,
 film footage, textures or 3D models from other works are used.
 
 ## Runtime dependencies (bundled into the build)
@@ -28,6 +29,8 @@ film footage, textures or 3D models from other works are used.
 | English translation | M. M. Pickthall (1930), Tanzil file `en.pickthall` | Public domain (see CONTENT-SOURCES.md); Tanzil translations are offered for non-commercial use |
 | Central Kurdish translation | Hevi translation (وەرگێڕانی هێڤی), Aland Kawa Ali Ahmad | © the translator; used with permission, not to be copied separately |
 | Arabic explanation | al-Tafsir al-Muyassar (King Fahd Glorious Quran Printing Complex), Tanzil file `ar.muyassar` | Distributed by Tanzil for non-commercial use with attribution |
+| The stars (`src/gfx/stars/starData.ts`) | Yale Bright Star Catalogue, 5th revised edition; colours from SIMBAD (CDS, Strasbourg); from magnitude 6.5 to 7.4 Gaia DR3 (ESA/Gaia/DPAC) | Catalogue freely distributed, credit asked for; Gaia CC BY-SA 3.0 IGO; named under “About & sources” |
+| The Milky Way (`src/gfx/stars/milky-way.jpg`) | Gaia DR3 flux maps (ESA/Gaia/DPAC; maps by CDS, Strasbourg) | ODbL 1.0; named under “About & sources” |
 
 ## Development dependencies (not shipped)
 

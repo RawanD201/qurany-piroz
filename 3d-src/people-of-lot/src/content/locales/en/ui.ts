@@ -162,7 +162,7 @@ export const uiEn = {
     'Prophets and angels are not depicted, no dialogue is invented for any figure, and there is no music or voice acting. An optional device voice can read the narrator’s text aloud.',
   'about.assets': 'Software and assets',
   'about.assetsText':
-    'All 3D models, textures and sounds are generated in code for this project. Built with three.js (MIT licence). Arabic font: Amiri Quran (SIL Open Font License 1.1).',
+    'The 3D models, textures and sounds are generated in code for this project. The stars at night are real: each stands in its true place among the others, as bright as it really is (Yale Bright Star Catalogue; colours from SIMBAD, CDS, Strasbourg; the faintest from Gaia DR3). The Milky Way is drawn from its light as the Gaia space telescope measured it (ESA/Gaia/DPAC; maps by CDS, ODbL). The Quran gives no dates for these nights, so which stars stand in the sky is an artistic choice. Built with three.js (MIT licence). Arabic font: Amiri Quran (SIL Open Font License 1.1).',
   'about.privacy': 'Privacy',
   'about.privacyText': 'No account, tracking or analytics. Settings are stored only in this browser, if storage is available.',
 
