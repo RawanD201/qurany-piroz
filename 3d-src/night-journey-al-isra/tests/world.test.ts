@@ -48,7 +48,7 @@ const makkah = new Makkah({ quality: q, uniforms: u });
 const jerusalem = new Jerusalem({ quality: q, uniforms: u });
 const towns = new Towns({ quality: q, uniforms: u });
 const vegetation = new Vegetation({ quality: q, uniforms: u, taken: [...makkah.obstacles, ...jerusalem.obstacles, ...towns.obstacles], open: CAMERA_WAYS });
-const walk = createWalkWorld([...makkah.obstacles, ...jerusalem.obstacles, ...towns.obstacles, ...vegetation.obstacles]);
+const walk = createWalkWorld([...makkah.obstacles, ...jerusalem.obstacles, ...towns.obstacles, ...vegetation.obstacles], [...makkah.solids, ...jerusalem.solids, ...towns.solids, ...vegetation.solids]);
 
 function lineClear(a: Vector3, b: Vector3, margin = 2): boolean {
   const n = Math.ceil(a.distanceTo(b) / 20);

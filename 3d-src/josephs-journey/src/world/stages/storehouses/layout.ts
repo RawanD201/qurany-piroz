@@ -35,7 +35,16 @@ export const QUEUE: ReadonlyArray<readonly [number, number]> = [
   [1.5, 118], [1.5, 80], [0.5, 40], [0, 20], [0, 12.6],
 ];
 
+/** The overseer's shaded platform: its middle, its size, and how high it is above the yard. */
+export const PLATFORM = { x: -5.5, z: 7.5, w: 6, d: 3.4, h: 0.4 } as const;
+
+/** What one stands on: the land, and the platform on it. */
 export function storeGround(x: number, z: number): number {
+  const P = PLATFORM;
+  return storeLand(x, z) + (Math.abs(x - P.x) < P.w / 2 && Math.abs(z - P.z) < P.d / 2 ? P.h : 0);
+}
+
+export function storeLand(x: number, z: number): number {
   const inYard = x > YARD.x0 - 2 && x < YARD.x1 + 2 && z > YARD.z0 - 2 && z < YARD.z1 + 2;
   if (inYard) return 0.3;
   let h = 0.3 + worldNoise.fbm(x * 0.01, z * 0.01, 3) * 0.5;
@@ -47,11 +56,11 @@ export function storeGround(x: number, z: number): number {
 }
 
 const marks: Record<string, Mark> = {
-  // On the shaded platform (0.4 m above the yard).
-  overseer: { x: -3.4, z: 7.6, y: 0.4, yaw: 0 },
+  // On the shaded platform.
+  overseer: { x: -3.4, z: 7.6, yaw: 0 },
   overseerWalk: { x: -24, z: 30, yaw: 0.4 },
   fieldEdge: { x: -16, z: 24, yaw: Math.PI },
-  scribe: { x: -6.4, z: 8.6, y: 0.4, yaw: 0.35 },
+  scribe: { x: -6.4, z: 8.6, yaw: 0.35 },
   measureSpot: { x: 2.6, z: 9.2, yaw: Math.PI },
   gateIn: { x: 0, z: 10.4, yaw: Math.PI },
   farmersA: { x: -18, z: 38, yaw: 0.3 },
@@ -64,7 +73,6 @@ const marks: Record<string, Mark> = {
 const obstacles: Obstacle[] = [
   ...roomWalls(YARD.x0, YARD.x1, YARD.z0, YARD.z1, 0.8, [['s', 0, YARD.gateW]]),
   ...GRANARIES.map(([x, z, r]): Obstacle => ({ kind: 'circle', x, z, r: r + 0.1 })),
-  { kind: 'box', x: 0, z: CANAL_Z, halfX: 400, halfZ: 1.6, yaw: 0 },
 ];
 
 export const STORE_LAYOUT: StageLayout = {
@@ -81,6 +89,7 @@ export const STORE_LAYOUT: StageLayout = {
     seekers: { kind: 'seeker', count: 12, spread: 1.25 },
   },
   ground: storeGround,
+  water: [{ kind: 'box', x: 0, z: CANAL_Z, halfX: 400, halfZ: 1.6, yaw: 0 }],
   obstacles,
   bounds: { center: [0, 14], radius: 60 },
   solids: obstacles.filter((o) => o.kind === 'circle'),

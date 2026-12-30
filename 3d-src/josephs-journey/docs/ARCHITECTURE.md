@@ -49,7 +49,13 @@ ChapterDef ─ shots: ShotDef[] ─ stage: StageId          (one of 10 environme
 - `narrative/cameraPath.ts` — Catmull-Rom through camera keys (world positions
   or offsets from an actor), looking at points or at an actor's head.
 - `app/CameraDirector.ts` — applies the path, keeps the camera above the ground
-  and out of walls, adds a subtle hand-held drift (not with reduced motion).
+  and out of everything that stands or moves on the stage (`controls/solid/guard.ts`),
+  adds a subtle hand-held drift (not with reduced motion).
+- `narrative/ways.ts` — once for a shot, the figures' straight lines are led
+  around what stands there, the animals and each other.
+- `world/stages/standing.ts` — what is solid: every part a geometry builder or a
+  plant puts up records itself, so nothing has to be listed twice; plus door
+  leaves, people and animals as they are at that moment.
 
 ## 3. Stages (`src/world/stages/<id>/`)
 
@@ -139,3 +145,6 @@ no music.
   camera reference exists and evaluates; **the two prophets are never framed
   face-on from close by**; cameras out of walls and pillars; cuts dip to black
   and every shot plays in order; captions only in guided mode.
+- `tests/solid.test.ts` — plays every shot on the built stages: camera, people and
+  animals go through nothing. `tests/shapes.test.ts` holds the solids against the
+  triangles that are really drawn.

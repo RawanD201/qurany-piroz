@@ -8,13 +8,15 @@
 import { Group, InstancedMesh, Matrix4, Quaternion, Vector3, Color, Euler } from 'three';
 import type { FrameContext, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
+import { era } from '../core/era';
 import { mulberry32, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
-import { Flora, type Plant, type PlantKind } from '../plants/Flora';
-import { bedAt, gardenAt, laneEdge, lavaAt, lavaIn } from './cover';
+import { Flora, SHRUB_WIDE, plantSolids, type Plant, type PlantKind } from '../plants/Flora';
+import { bedAt, ditchAt, dugAt, gardenAt, laneEdge, lavaAt, lavaIn } from './cover';
 import { BAQI, DRYING_FLOOR, VALLEYS, WORLD } from './map/geography';
 import type { Garden, Plan } from './map/plan';
 import { occupied } from './occupied';
+import { Solids } from './solids';
 import { greenAt } from './Terrain';
 import { baseLevel, terrainHeight, terrainSlope } from './terrainHeight';
 import { toWorld } from './town/building';
@@ -31,6 +33,9 @@ export interface VegetationOptions {
   /** Buildings already standing: nothing grows through them. */
   taken: readonly Obstacle[];
 }
+
+/** Whether the trench or its bank lies there. */
+const dug = (x: number, z: number): boolean => Math.abs(ditchAt(x, z)) < 12 && dugAt(x, z) > 0.05;
 
 /** Where the palms of a garden stand: in rows, a few missing, some young. */
 export function palmsOf(g: Garden, gap: number): Array<{ x: number; z: number; size: number }> {
@@ -56,6 +61,8 @@ export function palmsOf(g: Garden, gap: number): Array<{ x: number; z: number; s
 export class Vegetation implements SceneModule {
   readonly object = new Group();
   readonly obstacles: Obstacle[] = [];
+  /** Stones and shrubs strewn around the visitor. */
+  readonly loose: Solids;
   private readonly flora: Flora;
   private readonly strewn: Strewn;
 
@@ -66,9 +73,16 @@ export class Vegetation implements SceneModule {
     const much = level === 'high' ? 1 : level === 'medium' ? 0.7 : 0.4;
     const plants: Record<PlantKind, Plant[]> = { olive: [], palm: [], cypress: [], acacia: [], shrub: [], tuft: [], rock: [] };
     const rand = mulberry32(5150);
-    const busy = occupied(opts.taken);
+    const built = occupied(opts.taken);
+    const busy = (x: number, z: number, r: number): boolean => built(x, z, r) || dug(x, z);
     const put = (kind: PlantKind, x: number, z: number, scale: number, tone?: number): void => {
       plants[kind].push({ x, z, scale, rot: rand() * TAU, tone });
+    };
+
+    /** A shrub, where its twigs reach over no way, wall or grave. */
+    const bush = (x: number, z: number, scale: number, tone?: number): void => {
+      const wide = SHRUB_WIDE * scale;
+      if (laneEdge(x, z) > wide + 0.2 && !busy(x, z, wide)) put('shrub', x, z, scale, tone);
     };
 
     // ------------------------------------------------------------- the gardens
@@ -77,7 +91,8 @@ export class Vegetation implements SceneModule {
 
     // ------------------------------------- the drying floor: its palms, in a row on one side
     const { x: fx, z: fz, yaw, half } = DRYING_FLOOR;
-    for (const [lx, lz, s] of [[-16.5, -13, 0.95], [-12.5, -13.6, 1.08], [-7.6, -13.2, 0.9], [-17, -7.5, 1.02], [-17.4, -1.6, 0.86], [17.2, 12.6, 1], [4, 13.6, 0.92], [-2.5, 13.4, 0.55]]) {
+    // They were cut when the mosque was built (Sahih al-Bukhari 428).
+    if (era() === 'before') for (const [lx, lz, s] of [[-16.5, -13, 0.95], [-12.5, -13.6, 1.08], [-7.6, -13.2, 0.9], [-17, -7.5, 1.02], [-17.4, -1.6, 0.86], [17.2, 12.6, 1], [4, 13.6, 0.92], [-2.5, 13.4, 0.55]]) {
       const [x, z] = toWorld({ x: fx, z: fz, rot: yaw }, (lx / 19) * half[0], (lz / 16) * half[1]);
       put('palm', x, z, s);
     }
@@ -95,7 +110,7 @@ export class Vegetation implements SceneModule {
           if (bedAt(x, z) < 1 || laneEdge(x, z) < 1.5 || gardenAt(x, z) > 0.1 || busy(x, z, 1.4)) continue;
           if (what < 0.34 && lavaIn(x, z) < 0) put('palm', x, z, 0.5 + size * 0.6);
           else if (what < 0.62) put('acacia', x, z, 0.7 + size * 0.7);
-          else put('shrub', x, z, 0.9 + size * 1.1);
+          else bush(x, z, 0.9 + size * 1.1);
         }
       }
     }
@@ -111,12 +126,13 @@ export class Vegetation implements SceneModule {
       }
     }
     // --------------------------------------------- al-Baqi', the field of boxthorn
-    for (let i = 0; i < 520 * much; i++) {
+    // It was cleared where graves were dug.
+    for (let i = 0; i < (era() === 'before' ? 520 : 230) * much; i++) {
       const a = rand() * TAU;
       const r = Math.sqrt(rand());
       const [x, z] = [BAQI.x + Math.cos(a) * r * BAQI.rx, BAQI.z + Math.sin(a) * r * BAQI.rz];
       const size = rand();
-      if (laneEdge(x, z) > 1.2 && !busy(x, z, 1.2) && gardenAt(x, z) < 0.1 && grove.noise(x / 24, z / 24) > -0.45) put('shrub', x, z, 1.1 + size * 1.5, 0.92);
+      if (gardenAt(x, z) < 0.1 && grove.noise(x / 24, z / 24) > -0.45) bush(x, z, 1.1 + size * 1.5, 0.92);
     }
     // ------------------------------------------------------------ open ground
     const { x0, x1, z0, z1 } = WORLD;
@@ -130,7 +146,7 @@ export class Vegetation implements SceneModule {
       const up = terrainHeight(x, z) - baseLevel(x, z);
       if (slope > 0.42) continue;
       if (slope < 0.26 && up < 30 && what < 0.09 * patchy * (1 - lava)) put('acacia', x, z, 0.65 + size * 0.75);
-      else if (Math.hypot(x - fx, z - fz) > 28) put('shrub', x, z, 0.6 + size * 0.9);
+      else if (Math.hypot(x - fx, z - fz) > 28) bush(x, z, 0.6 + size * 0.9);
     }
 
     this.flora = new Flora({
@@ -143,9 +159,10 @@ export class Vegetation implements SceneModule {
       far: level === 'high' ? 80 : level === 'medium' ? 58 : 40,
     });
     this.strewn = new Strewn(opts, busy);
+    this.loose = this.strewn.solids;
     this.object.add(this.flora.object, this.strewn.flora.object);
 
-    for (const [kind, r] of [['palm', 0.35], ['acacia', 0.3]] as const) for (const p of plants[kind]) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: r * p.scale + 0.1 });
+    for (const kind of ['palm', 'acacia', 'shrub'] as const) for (const p of plants[kind]) this.obstacles.push(...plantSolids(kind, p, terrainHeight(p.x, p.z)));
   }
 
   update(ctx: FrameContext): void {
@@ -167,6 +184,8 @@ export class Vegetation implements SceneModule {
  */
 class Strewn {
   readonly flora: Flora;
+  /** Those of them that are too large to step over. */
+  readonly solids = new Solids(terrainHeight);
   private readonly at = new Vector3(1e6, 0, 1e6);
   private readonly meshes = new Map<PlantKind, InstancedMesh>();
 
@@ -203,6 +222,7 @@ class Strewn {
     this.flora.object.visible = show;
     if (!show) return;
     this.at.copy(eye);
+    this.solids.clear();
     const cap = Strewn.CAP[this.o.quality.level];
     const { cell, reach } = cap;
     const n: Record<string, number> = { rock: 0, tuft: 0, shrub: 0 };
@@ -264,6 +284,7 @@ class Strewn {
         const grown = 1 - smoothstep(reach * 0.8, reach, d) * 0.8;
         m4.compose(p.set(x, h - (kind === 'rock' ? scale * 0.25 : 0.06), z), q.setFromEuler(e.set(tilt, turn, tilt * 0.6)), s.set(scale, scale * (0.8 + a * 0.4), scale).multiplyScalar(grown));
         const c = n[kind]++;
+        if (scale > (kind === 'rock' ? 0.45 : 0.3) && kind !== 'tuft') this.solids.add(plantSolids(kind, { x, z, scale: scale * grown, rot: turn }, h));
         mesh.setMatrixAt(c, m4);
         if (kind === 'rock') mesh.setColorAt(c, tint.setRGB(1 - 0.1 * lava, 1, 1 + 0.16 * lava).multiplyScalar((0.8 + a * 0.4) * tone));
         else mesh.setColorAt(c, tint.setRGB(0.84 + a * 0.3 + dry * 0.5, 0.88 + b * 0.2 + dry * 0.12, 0.82 + a * 0.2 - dry * 0.16).multiplyScalar(tone));

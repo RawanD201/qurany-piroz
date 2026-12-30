@@ -1,5 +1,8 @@
 /** A land outside Egypt: its ground, boulders and plants, and where one can walk on it. */
 import { Group } from 'three';
+import { present, visitor } from '../controls/solid/bodies';
+import { Solids } from '../controls/solid/solids';
+import { VISITOR, slide } from '../controls/solid/walk';
 import { createRng } from '../core/noise';
 import { worldNoise } from '../core/simplex';
 import type { ICollision } from '../core/modules';
@@ -9,7 +12,8 @@ import { LandGround } from '../world/land/LandGround';
 import { LANDS, type LandId } from '../world/land/lands';
 import type { XZ } from '../world/layout';
 import { type SharedUniforms, kitUniforms } from '../world/sharedUniforms';
-import type { Obstacle, Stage } from './Scene';
+import type { Stage } from './Scene';
+import type { Things } from '../controls/solid/things';
 import type { Vector3 } from 'three';
 
 function planting(id: LandId, k: number, ground: (x: number, z: number) => number): Record<PlantKind, Plant[]> {
@@ -103,8 +107,10 @@ function planting(id: LandId, k: number, ground: (x: number, z: number) => numbe
 
 export class LandStage implements Stage, ICollision {
   readonly object = new Group();
-  /** Things of the scene that nobody walks through. */
-  obstacles: readonly Obstacle[] = [];
+  /** Trees, bushes and stones of the land. */
+  readonly solids: Solids;
+  /** What the scene has set down on it. */
+  things: Things | null = null;
   private readonly land: LandGround;
   private flora: Flora;
 
@@ -112,6 +118,7 @@ export class LandStage implements Stage, ICollision {
     this.object.name = `Stage ${id}`;
     this.land = new LandGround(shared, quality, LANDS[id], id);
     this.flora = this.grow(quality);
+    this.solids = new Solids(this.land.ground, this.flora.solids);
     this.object.add(this.land.mesh);
   }
 
@@ -158,30 +165,20 @@ export class LandStage implements Stage, ICollision {
 
   isWalkable(x: number, z: number): boolean {
     if (Math.hypot(x, z) > 1500 || this.slope(x, z) > 0.95) return false;
-    return !this.obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r);
+    return !this.solids.hit(x, z, VISITOR) && !this.things?.hit(x, z, VISITOR);
   }
 
   move(x: number, z: number, dx: number, dz: number, out: XZ): XZ {
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.75));
-    const [sx, sz] = [dx / steps, dz / steps];
-    let [cx, cz] = [x, z];
-    for (let i = 0; i < steps; i++) {
-      if (this.isWalkable(cx + sx, cz + sz)) [cx, cz] = [cx + sx, cz + sz];
-      else if (Math.abs(sx) > 1e-6 && this.isWalkable(cx + sx, cz)) cx += sx;
-      else if (Math.abs(sz) > 1e-6 && this.isWalkable(cx, cz + sz)) cz += sz;
-      else break;
-    }
-    out.x = cx;
-    out.z = cz;
-    return out;
+    return slide(x, z, dx, dz, (px, pz) => this.isWalkable(px, pz), out);
   }
 
   nearestWalkable(x: number, z: number, out: XZ): XZ {
-    for (let r = 0; r < 400; r += r < 40 ? 2 : 8) {
+    for (let r = 0; r < 400; r += r < 6 ? 0.5 : r < 40 ? 2 : 8) {
       const n = r ? Math.max(12, Math.round(r * 0.6)) : 1;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
-        if (!this.isWalkable(x + Math.cos(a) * r, z + Math.sin(a) * r)) continue;
+        // Not into the middle of a group either.
+        if (!this.isWalkable(x + Math.cos(a) * r, z + Math.sin(a) * r) || present.depth(x + Math.cos(a) * r, z + Math.sin(a) * r, VISITOR, visitor) > 0) continue;
         out.x = x + Math.cos(a) * r;
         out.z = z + Math.sin(a) * r;
         return out;

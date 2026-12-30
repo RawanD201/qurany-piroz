@@ -17,6 +17,9 @@
  * Feet stay where they are set down (figures/gait.ts), find the height of the
  * ground under them, and leave their prints in the earth (figures/Footprints.ts).
  * Fading uses per-instance dithered discard (no transparency sorting).
+ *
+ * Everyone goes round what stands there and round each other, and waits for or steps
+ * round the visitor (figures/crowd.ts knows where everybody is).
  */
 import {
   BufferAttribute,
@@ -36,13 +39,17 @@ import {
   type PerspectiveCamera,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
-import type { ArkPose, EnvState, FrameContext, Interactable, Obstacle, QualityProfile, SceneModule } from '../core/types';
+import type { ArkPose, EnvState, FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
+import { detour, straight, type XZ as Point } from '../controls/solid/detour';
 import type { SharedUniforms } from '../core/uniforms';
 import { clamp01, damp, dampAngle, mulberry32, smoothstep, TAU } from '../core/math';
+import { CHAPTERS } from '../content/chapters';
 import { OBJECT_AVAILABILITY } from '../content/objects';
-import { ARK, ARK_SITE, SETTLEMENT, SON_HILL } from './layout';
+import type { SolidWorld } from './SolidWorld';
+import { ARK, ARK_SITE, CUBIT, SETTLEMENT, SON_HILL } from './layout';
 import { terrainHeight } from './terrainHeight';
 import { ANIMAL_KINDS } from './figures/animals';
+import { Crowd, shapeOf } from './figures/crowd';
 import { Footprints, type PrintKind } from './figures/Footprints';
 import { FOUR_BEATS, TWO_BEATS, footAlong, reachOf } from './figures/gait';
 import { createFigureMaterials } from './figures/material';
@@ -70,6 +77,13 @@ interface Walker {
   gait: number;
   /** Steps each foot has taken: a print is left with every new one. */
   steps: [number, number];
+  /** The point of its way it is heading for, and on which side it last passed somebody. */
+  leg: number;
+  side: number;
+  /** Which way along it: 1 or -1; for a passer-by, the corner he left last. */
+  dir: number;
+  /** Seconds left of a stop, or for how long someone has been held up. */
+  pause: number;
 }
 
 /** Metres covered by two steps of a person. */
@@ -82,14 +96,34 @@ const FEET_SEEN = 70;
 /** How many of its latest steps are drawn behind each of a column that is already on its way. */
 const STEPS_BEHIND = 9;
 
-/** Corners of a route are taken over this distance on either side (metres). */
-const CORNER = 1.1;
+/** The heading on a route is taken over this distance on either side (metres). */
+const CORNER = 0.35;
+/** Room around someone who walks: to walls, and to others (metres). */
+const BODY = 0.32;
+const APART = 0.42;
+/** Ways past somebody: straight on, then farther and farther to one side (radians). */
+const PAST = [0, 0.5, 1, 1.55, -0.5, -1, -1.55, 2.2, -2.2] as const;
 
 /** A route through ark-local space. Points with y = 0 lie on the ground. */
 class Route {
   readonly pts: P3[];
   readonly cum: number[] = [0];
-  constructor(pts: P3[]) {
+  /** Its corners are rounded where `round` gives a radius for them. */
+  constructor(corners: P3[], round: Record<number, number> = {}) {
+    const pts: P3[] = [];
+    corners.forEach((c, i) => {
+      const r = round[i];
+      if (!r) return void pts.push(c);
+      const [a, b] = [corners[i - 1], corners[i + 1]];
+      const [la, lb] = [a, b].map((p) => Math.hypot(p[0] - c[0], p[2] - c[2]));
+      const [ua, ub] = [[(a[0] - c[0]) / la, (a[2] - c[2]) / la], [(b[0] - c[0]) / lb, (b[2] - c[2]) / lb]];
+      // A quarter of a circle between two legs that meet at a right angle.
+      for (let k = 0; k <= 16; k++) {
+        const t = (k / 16) * (Math.PI / 2);
+        const [ka, kb] = [r * (1 - Math.sin(t)), r * (1 - Math.cos(t))];
+        pts.push([c[0] + ua[0] * ka + ub[0] * kb, c[1], c[2] + ua[1] * ka + ub[1] * kb]);
+      }
+    });
     this.pts = pts;
     for (let i = 1; i < pts.length; i++) {
       const [ax, ay, az] = pts[i - 1];
@@ -133,19 +167,28 @@ class Route {
 const RAMP_X = (ARK.ramp.xInner + ARK.ramp.xOuter) / 2;
 const SILL = ARK.door.sill;
 const INSIDE: P3 = [-ARK.innerHalfX + 2.6, SILL, 0];
-const DOOR: P3 = [-ARK.beam / 2 + 0.2, SILL, 0];
-const LANDING: P3 = [(ARK.landing.x0 + ARK.landing.x1) / 2, SILL, 0];
+/** On the landing, where the way turns to the door, in as wide a bend as fits. */
+const LANDING: P3 = [RAMP_X, SILL, 0];
+const BEND = 4;
 const RAMP_TOP: P3 = [RAMP_X, SILL, ARK.ramp.zHigh];
 const RAMP_FOOT: P3 = [RAMP_X, 0, ARK.ramp.zLow];
 /** Far end of the terrace, where the column waits. */
 const QUEUE_END: P3 = [RAMP_X, 0, ARK_SITE.terraceHalfLength];
-const BOARD_ROUTE = new Route([QUEUE_END, RAMP_FOOT, RAMP_TOP, LANDING, DOOR, INSIDE]);
+const BOARD_ROUTE = new Route([QUEUE_END, RAMP_FOOT, RAMP_TOP, LANDING, INSIDE], { 3: BEND });
 const SPACING = 5;
+/** The least distance between two groups when one has to wait for the other. */
+const CLOSEST = 4.2;
+/** How much faster than the others someone goes who has been held up (metres a second). */
+const CATCH_UP = 1.2;
 /** An ordinary walk (metres a second). */
 const WALK = 1.3;
 /** How long the passers-by stand and look at the ark being built (seconds). */
 const MOCK_PAUSE = 7;
-const OUT_SPACING = 4;
+const OUT_SPACING = 4.5;
+/** The visitor, or the story's camera when it is down among them. */
+const VISITOR = 0.45;
+/** From this much on, someone who fades in or out is there. */
+const SOLID = 0.3;
 
 /** A bird in flight: body, tail and two wings that beat in the vertex shader (aWing: 0 root .. 1 tip). */
 function buildBird(): BufferGeometry {
@@ -186,6 +229,10 @@ interface Member {
   fade: number;
   /** Steps each foot has taken. */
   steps: number[];
+  /** Its number in the crowd. */
+  body: number;
+  /** How far it has turned aside where it rests (radians). */
+  aside: number;
 }
 
 interface ProcessionGroup {
@@ -198,14 +245,20 @@ interface ProcessionGroup {
   /** Where it ends up on the ledge (ark-local). */
   dest: P3;
   outRoute: Route;
-  obstacle: Obstacle | null;
+  /** How far it has come on its way aboard and out again, and where the story wanted it then. */
+  boarded: number;
+  left: number;
+  wantIn: number;
+  wantOut: number;
+  /** How far it was a frame ago: when that is where it still is, it stands. */
+  stood: number;
 }
 
 export class Figures implements SceneModule {
   readonly object = new Group();
   readonly interactables: Interactable[] = [];
-  /** Ark-local obstacles for the pairs resting in their rooms (inactive while a room is empty). */
-  readonly roomObstacles: Obstacle[] = [];
+  /** Where everybody is, for whoever wants to pass. */
+  readonly crowd = new Crowd();
 
   private readonly geometries: BufferGeometry[] = [];
   private readonly materials: Material[] = [];
@@ -238,12 +291,22 @@ export class Figures implements SceneModule {
   private readonly townPlaza: XZ[] = [];
   private readonly townAway: XZ[] = [];
   private readonly townThreshold: number[] = [];
+  /** The way of each from the plaza to where they go. */
+  private readonly townWays: Point[][] = [];
   private readonly mockers: Walker[] = [];
   private readonly mockPath: XZ[] = [];
+  /** From each corner of that path to the next. */
+  private readonly mockWays: Point[][] = [];
+  /** Whether something that never moves stands there. */
+  private standing: (x: number, z: number, r: number) => boolean = () => false;
   /** Seconds spent at each corner of that path and on the way to the next, and all of them together. */
   private readonly mockTimes: number[] = [];
   private mockRound = 0;
   private readonly groups: ProcessionGroup[] = [];
+  /** The same in the order in which they leave. */
+  private leaving: ProcessionGroup[] = [];
+  /** Rooms that no pair has. */
+  private spare: Array<{ x: number; z: number; side: number }> = [];
   private readonly believerBase: number;
   private readonly son: Walker;
 
@@ -351,7 +414,7 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       });
     }
 
-    const walker = (x: number, z: number): Walker => ({ x, z, yaw: rand() * TAU, phase: rand() * 10, scale: 0.92 + rand() * 0.14, fade: 0, step: rand() * TAU, gait: 0, steps: [0, 0] });
+    const walker = (x: number, z: number): Walker => ({ x, z, yaw: rand() * TAU, phase: rand() * 10, scale: 0.92 + rand() * 0.14, fade: 0, step: rand() * TAU, gait: 0, steps: [0, 0], leg: 0, side: 1, dir: -1, pause: 0 });
 
     const [pcx, pcz] = SETTLEMENT.plaza.center;
     for (let i = 0; i < townCount; i++) {
@@ -364,6 +427,7 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       this.townPlaza.push(plaza);
       this.townAway.push(away);
       this.townThreshold.push(rand());
+      this.townWays.push([plaza, away]);
       this.town.push(walker(plaza[0], plaza[1]));
     }
 
@@ -376,7 +440,9 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       const [nx, nz] = this.mockPath[(i + 1) % this.mockPath.length];
       this.mockTimes.push(MOCK_PAUSE + Math.hypot(nx - x, nz - z) / WALK);
       this.mockRound += this.mockTimes[i];
+      this.mockWays.push([[x, z], [nx, nz]]);
     });
+    for (let i = 0; i < total; i++) this.crowd.add();
     for (let i = 0; i < mockCount; i++) {
       const w = walker(this.mockPath[0][0], this.mockPath[0][1]);
       this.mockers.push(w);
@@ -427,43 +493,49 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     rooms.sort((a, b) => Math.abs(a.z) - Math.abs(b.z) || b.side - a.side);
 
     const n = ANIMAL_KINDS.length;
+    this.spare = rooms.slice(n);
     const groupCount = n + believerGroups.length;
     const dests: P3[] = [];
     for (let j = 0; j < groupCount; j++) {
-      // Spread out over the ledge beside the ark (local -X side, toward the bow).
-      const row = j % 3;
-      const colI = Math.floor(j / 3);
-      dests.push([-17 - row * 5.5 - rand() * 2, 0, 38 + colI * 10 + rand() * 4]);
+      // Spread out over the ledge beside the ark (local -X side, toward the bow) in two rows. They walk
+      // along the hull and turn off, each to a place that is not behind anyone who has arrived.
+      const far = j % 2;
+      const i = Math.floor(j / 2);
+      dests.push([(far ? -22.8 : -17.5) - rand() * 0.8, 0, (far ? 44 : 35) + i * 6 + rand() * 1.2]);
     }
-    const outBase: P3[] = [INSIDE, DOOR, LANDING, RAMP_TOP, RAMP_FOOT, [RAMP_X, 0, ARK.ramp.zLow + 14]];
+    const outRoute = (to: P3): Route => new Route([INSIDE, LANDING, RAMP_TOP, RAMP_FOOT, [RAMP_X, 0, to[2]], to], { 1: BEND, 4: 3 });
 
     ANIMAL_KINDS.forEach((kind, k) => {
-      const lateral = kind.length > 3 ? 1.05 : kind.length > 2 ? 0.95 : 0.75;
+      // The widest walk closest, so that two abreast fit between the hull and the rail of the ramp.
+      const lateral = kind.length > 3 ? 0.85 : kind.length > 2 ? 0.95 : 0.75;
+      const { shape, height, back } = shapeOf(this.animals[k].geometry);
       const outOrder = believerGroups.length + (n - 1 - k);
       this.groups.push({
-        members: [0, 1].map((m) => ({ mesh: k, index: m, lateral: m === 0 ? -lateral : lateral, stride: kind.stride, phase: m * 0.7, gait: 0, fade: 0, steps: [0, 0, 0, 0] })),
+        members: [0, 1].map((m) => ({ mesh: k, index: m, lateral: m === 0 ? -lateral : lateral, stride: kind.stride, phase: m * 0.7, gait: 0, fade: 0, steps: [0, 0, 0, 0], body: this.crowd.add(shape, height), aside: 0 })),
         boardOrder: k,
         outOrder,
-        room: rooms[k] ?? null,
+        // As far back as the trough lets them.
+        room: rooms[k] ? { ...rooms[k], x: rooms[k].side * Math.min(ARK.innerHalfX - 2.2, ARK.innerHalfX - 0.92 + back) } : null,
         dest: dests[outOrder],
-        outRoute: new Route([...outBase, dests[outOrder]]),
-        obstacle: null,
+        outRoute: outRoute(dests[outOrder]),
+        boarded: 0,
+        left: 0,
+        wantIn: 0,
+        wantOut: 0,
+        stood: 0,
       });
-      const g = this.groups[this.groups.length - 1];
-      if (g.room) {
-        g.obstacle = { kind: 'circle', space: 'ark', x: g.room.x, z: g.room.z, r: 1.7, yMin: -1e6, yMax: -1e6 };
-        this.roomObstacles.push(g.obstacle);
-      }
     });
     let pi = this.believerBase;
     believerGroups.forEach((size, gI) => {
       const members: Member[] = [];
       for (let m = 0; m < size; m++) {
-        members.push({ mesh: 'person', index: pi++, lateral: (m - (size - 1) / 2) * 0.95, stride: PERSON_STRIDE, phase: rand() * 6, gait: 0, fade: 0, steps: [0, 0] });
+        members.push({ mesh: 'person', body: pi, aside: 0, index: pi++, lateral: (m - (size - 1) / 2) * 0.95, stride: PERSON_STRIDE, phase: rand() * 6, gait: 0, fade: 0, steps: [0, 0] });
       }
       // Believers come last when boarding and first when leaving (11:40, 11:48).
-      this.groups.push({ members, boardOrder: n + gI, outOrder: gI, room: null, dest: dests[gI], outRoute: new Route([...outBase, dests[gI]]), obstacle: null });
+      this.groups.push({ members, boardOrder: n + gI, outOrder: gI, room: null, dest: dests[gI], outRoute: outRoute(dests[gI]), boarded: 0, left: 0, wantIn: 0, wantOut: 0, stood: 0 });
     });
+
+    this.leaving = [...this.groups].sort((a, b) => a.outOrder - b.outOrder);
 
     this.prints = new Footprints(level === 'high' ? 4096 : level === 'medium' ? 2048 : 900, u);
     this.object.add(this.prints.mesh);
@@ -505,6 +577,131 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
 
   // ---------------------------------------------------------------------------
 
+  /**
+   * Once everything is built: everyone gets a place of their own on open ground, not where the
+   * story's camera or the visitor comes down (`open`), and a way there round what stands between.
+   */
+  settle(solid: SolidWorld, open: readonly Point[] = []): void {
+    solid.crowd = this.crowd;
+    const { standing } = solid;
+    this.standing = standing;
+    const kept: Point[] = [...open, ...CHAPTERS.filter((c) => c.spawn.space === 'world').map((c): Point => [c.spawn.x, c.spawn.z])];
+    const taken: Point[] = [];
+    /** The nearest free spot to where chance has put someone. */
+    const spot = ([x, z]: Point): XZ => {
+      for (let r = 0; r < 16; r += 0.6) {
+        for (let k = 0; k < (r ? 14 : 1); k++) {
+          const p: XZ = [x + Math.cos(k * 0.449) * r, z + Math.sin(k * 0.449) * r];
+          const far = (q: Point, d: number): boolean => Math.hypot(q[0] - p[0], q[1] - p[1]) > d;
+          if (standing(p[0], p[1], 0.6) || !taken.every((q) => far(q, 1.1)) || !kept.every((q) => far(q, 1.6))) continue;
+          taken.push(p);
+          return p;
+        }
+      }
+      return [x, z];
+    };
+    this.town.forEach((w, i) => {
+      this.townPlaza[i] = spot(this.townPlaza[i]);
+      this.townAway[i] = spot(this.townAway[i]);
+      [w.x, w.z] = this.townPlaza[i];
+    });
+    this.town.forEach((_, i) => {
+      const [plaza, away] = [this.townPlaza[i], this.townAway[i]];
+      // Not close by where others will be standing.
+      const others = this.townAway.filter((p) => p !== away);
+      const round = this.wayRound(plaza, away, (x, z) => others.some((p) => Math.abs(p[0] - x) < 0.95 && Math.abs(p[1] - z) < 0.95));
+      this.townWays[i] = [plaza, ...(round ?? this.wayRound(plaza, away) ?? [])];
+    });
+    this.stow(solid);
+    this.mockPath.forEach((p, i) => (this.mockPath[i] = spot(p)));
+    this.mockRound = 0;
+    this.mockPath.forEach((p, i) => {
+      const w = [p, ...(this.wayRound(p, this.mockPath[(i + 1) % this.mockPath.length]) ?? [])];
+      this.mockWays[i] = w;
+      this.mockTimes[i] = MOCK_PAUSE + w.reduce((l, q, k) => l + (k ? Math.hypot(q[0] - w[k - 1][0], q[1] - w[k - 1][1]) : 0), 0) / WALK;
+      this.mockRound += this.mockTimes[i];
+    });
+  }
+
+  /** A way on foot round everything that stands between, and round where somebody is `taken` to be. */
+  private wayRound(from: Point, to: Point, taken: (x: number, z: number) => boolean = () => false): Point[] | null {
+    const blocked = (x: number, z: number, r: number): boolean => this.standing(x, z, r) || taken(x, z);
+    return straight(from, to, blocked, 0.45) ? [to] : detour(from, to, blocked, 0.45, { cell: 0.8, pad: 14 });
+  }
+
+  /** Somebody who gets no farther looks for another way, round those who stand there now. */
+  private turnBack(i: number, w: Walker): void {
+    const way = this.townWays[i];
+    const here: Point = [w.x, w.z];
+    const y = terrainHeight(w.x, w.z);
+    const end = w.dir > 0 ? way[way.length - 1] : way[0];
+    const round = this.wayRound(here, end, (x, z) => this.crowd.depth(x, z, y, y + 1.7, 0.5, i) > 0);
+    if (!round) return;
+    if (w.dir > 0) {
+      this.townWays[i] = [...way.slice(0, w.leg), here, ...round];
+      w.leg++;
+    } else {
+      this.townWays[i] = [...round.reverse(), here, ...way.slice(w.leg + 1)];
+      w.leg = round.length - 1;
+    }
+  }
+
+  /** Moves the pairs a little in their rooms where stores stand, or one room on. */
+  private stow(solid: SolidWorld): void {
+    for (const g of this.groups) {
+      if (!g.room) continue;
+      search: for (const room of [g.room, ...this.spare.map((r) => ({ ...r, x: r.side * Math.abs(g.room!.x) }))]) {
+        for (const dz of [0, 0.1, -0.1, 0.2, -0.2, 0.3, -0.3, 0.4, -0.4]) {
+          const at = { ...room, z: room.z + dz };
+          if (g.members.some((mem) => {
+            const [x, z, yaw] = this.inRoom(mem, at);
+            return this.crowd.reaches(mem.body, x, z, yaw, (px, pz, r) => solid.stowed(px, pz, SILL, r - 0.04));
+          })) continue;
+          this.spare = this.spare.filter((r) => r.z !== room.z || r.side !== room.side);
+          g.room = at;
+          break search;
+        }
+      }
+    }
+  }
+
+  /** Where an animal stands in its room, in the ark's space: x, z and heading. */
+  private inRoom(mem: Member, room: { x: number; z: number; side: number }): [number, number, number] {
+    // Close enough to each other to be clear of the stores by the partitions.
+    return [room.x, room.z + Math.sign(mem.lateral) * Math.min(0.75, Math.abs(mem.lateral)) * 1.1, -room.side * Math.PI * 0.5 + mem.lateral * 0.12];
+  }
+
+  /** How deep someone on foot would reach into anybody there, or into the visitor. */
+  private touch(i: number, x: number, z: number, y: number, ctx: FrameContext): number {
+    const cam = ctx.camera.position;
+    const others = this.crowd.depth(x, z, y, y + 1.7, APART, i);
+    return Math.abs(cam.y - y - 1.7) > 1.2 ? others : Math.max(others, APART + VISITOR - Math.hypot(cam.x - x, cam.z - z));
+  }
+
+  /** One step of someone on foot toward a point, round whoever is in the way. Returns how far they came. */
+  private walkTo(i: number, w: Walker, to: Point, ctx: FrameContext): number {
+    const { dt } = ctx;
+    const [dx, dz] = [to[0] - w.x, to[1] - w.z];
+    const straightOn = Math.min(Math.hypot(dx, dz), WALK * dt);
+    if (straightOn <= 0) return 0;
+    const heading = Math.atan2(dx, dz);
+    const y = terrainHeight(w.x, w.z);
+    const now = this.touch(i, w.x, w.z, y, ctx);
+    for (const turn of PAST) {
+      const a = heading + turn * w.side;
+      const l = turn ? WALK * dt * 0.8 : straightOn;
+      const [x, z] = [w.x + Math.sin(a) * l, w.z + Math.cos(a) * l];
+      const deep = this.touch(i, x, z, y, ctx);
+      if ((deep > 0 && deep >= now) || (this.standing(x, z, BODY) && !this.standing(w.x, w.z, BODY))) continue;
+      if (turn < 0) w.side = -w.side;
+      w.x = x;
+      w.z = z;
+      w.yaw = dampAngle(w.yaw, a, 4, dt);
+      return l;
+    }
+    return 0;
+  }
+
   private writePerson(i: number, m: Matrix4, fade: number, phase: number, gait: number): void {
     m.toArray(this.personMatrix, i * 16);
     this.personState[i * 4] = fade;
@@ -520,6 +717,7 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     this.s.setScalar(scale);
     this.m4.compose(this.v, this.q, this.s);
     this.writePerson(i, this.m4, fade, phase, gait);
+    this.crowd.set(i, x, y, z, yaw, fade > SOLID);
   }
 
   /** Deals everyone who is visible to the fine model nearby and the coarse one farther off. */
@@ -598,6 +796,41 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     return earth;
   }
 
+  /** Where a procession member is `d` metres along its route (this.v, this.fore, this.hind); returns its heading. */
+  private poseOnRoute(mem: Member, route: Route, ark: Readonly<ArkPose>, d: number): number {
+    const stance = mem.mesh === 'person' ? null : this.stances[mem.mesh];
+    const fore = stance ? stance.z[0] : 0.3;
+    const hind = stance ? stance.z[1] : -0.3;
+    this.onRoute(route, ark, d + fore, mem.lateral, this.fore);
+    this.onRoute(route, ark, d + hind, mem.lateral, this.hind);
+    this.v.lerpVectors(this.hind, this.fore, -hind / (fore - hind));
+    if (!stance) this.onRoute(route, ark, d, mem.lateral, this.v);
+    return Math.atan2(this.fore.x - this.hind.x, this.fore.z - this.hind.z);
+  }
+
+  /** How deep a body of the procession would reach into the visitor there. */
+  private meetsVisitor(mem: Member, at: Vector3, yaw: number, ctx: FrameContext): number {
+    const cam = ctx.camera.position;
+    return this.crowd.meets(mem.body, at.x, at.y, at.z, yaw, cam.x, cam.z, cam.y - 1.7, cam.y + 0.1, VISITOR);
+  }
+
+  /**
+   * How far a group has come: as far as the story wants it, unless the visitor stands in its way
+   * or the group in front had to wait. Held up, it catches up by and by.
+   */
+  private follow(g: ProcessionGroup, route: Route, was: number, want: number, wanted: number, front: number, ctx: FrameContext): number {
+    if (ctx.jumped || want <= was) return want;
+    const d = Math.min(want, was + Math.max(0, want - wanted) + CATCH_UP * ctx.dt, Math.max(was, front - CLOSEST));
+    route.at(d, this.v);
+    const cam = ctx.camera.position;
+    if (this.v.applyMatrix4(ctx.ark.matrix).distanceTo(cam) > 8) return d;
+    const blocked = g.members.some((mem) => {
+      const then = this.meetsVisitor(mem, this.v, this.poseOnRoute(mem, route, ctx.ark, Math.max(0, d)), ctx);
+      return then > 0 && then > this.meetsVisitor(mem, this.v, this.poseOnRoute(mem, route, ctx.ark, Math.max(0, was)), ctx);
+    });
+    return blocked ? was : d;
+  }
+
   /**
    * Places a procession member `d` metres along its route, `turned` away from the way it leads.
    * An animal stands on its fore and its hind feet, so its body follows the slope between them
@@ -610,16 +843,10 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     const beats = person ? TWO_BEATS : FOUR_BEATS;
     const stance = person ? null : this.stances[mem.mesh as number];
     const reach = reachOf(mem.stride);
-    const fore = stance ? stance.z[0] : 0.3;
-    const hind = stance ? stance.z[1] : -0.3;
     const F = this.fore;
     const B = this.hind;
-    this.onRoute(route, ark, d + fore, mem.lateral, F);
-    this.onRoute(route, ark, d + hind, mem.lateral, B);
-    const yaw = Math.atan2(F.x - B.x, F.z - B.z);
+    const yaw = this.poseOnRoute(mem, route, ark, d);
     const pitch = stance ? Math.atan2(F.y - B.y, Math.hypot(F.x - B.x, F.z - B.z)) : 0;
-    this.v.lerpVectors(B, F, -hind / (fore - hind));
-    if (person) this.onRoute(route, ark, d, mem.lateral, this.v);
     const at = this.v;
 
     // On a slope the legs stay upright, so the feet are a little downhill of the shoulders and haunches.
@@ -656,6 +883,7 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       this.setPerson(mem.index, at.x, at.y, at.z, yaw + turned, 1, fade, mem.phase + own, mem.gait, under[0], under[1]);
       return;
     }
+    this.crowd.set(mem.body, at.x, at.y, at.z, yaw + turned, fade > SOLID, Math.tan(pitch));
     this.q.setFromEuler(this.e.set(-pitch, yaw + turned, 0, 'YXZ'));
     this.writeAnimal(mem, fade, mem.phase + own, reach, lean, under);
   }
@@ -671,8 +899,16 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
   }
 
   /** Places an animal at rest on the ark's own floor, which carries it along. */
-  private placeInRoom(mem: Member, ark: Readonly<ArkPose>, lx: number, ly: number, lz: number, localYaw: number): void {
+  private placeInRoom(mem: Member, ctx: FrameContext, lx: number, ly: number, lz: number, localYaw: number): void {
+    const { ark } = ctx;
     this.v.set(lx, ly, lz).applyMatrix4(ark.matrix);
+    // Not on top of a visitor who happens to stand there.
+    if (mem.fade === 0 && this.meetsVisitor(mem, this.v, ark.yaw + localYaw, ctx) > 0) {
+      this.hideMember(mem);
+      return;
+    }
+    mem.fade = 1;
+    this.crowd.set(mem.body, this.v.x, this.v.y, this.v.z, ark.yaw + localYaw, true);
     this.q.setFromRotationMatrix(ark.matrix).multiply(this.turned.setFromAxisAngle(this.up, localYaw));
     mem.gait = 0;
     this.writeAnimal(mem, 1, mem.phase + mem.index * 1.9 + (mem.mesh as number), 0, 0, this.under.fill(0));
@@ -687,6 +923,7 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       this.animalFade[mem.mesh].setX(mem.index, 0);
     }
     mem.fade = 0;
+    this.crowd.set(mem.body, 0, 0, 0, 0, false);
   }
 
   private updateProcession(ctx: FrameContext): void {
@@ -706,37 +943,50 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     const onLedge = env.arkPath > 0.95 && ark.grounded;
     this.anchorValid = false;
 
+    const active = gathering || env.boarding > 0;
+    let front = Infinity;
     for (const g of this.groups) {
-      const dB = head - g.boardOrder * SPACING;
-      const dO = onLedge ? outHead - g.outOrder * OUT_SPACING : 0;
-      if (g.obstacle) {
-        const occupied = dO <= 0 && (dB >= R || (env.boarding >= 1 && env.arkBuild > 0.99));
-        g.obstacle.yMin = occupied ? SILL - 0.3 : -1e6;
-        g.obstacle.yMax = occupied ? SILL + 2.5 : -1e6;
-      }
+      const want = head - g.boardOrder * SPACING;
+      g.boarded = active && ark.rampEnabled ? this.follow(g, BOARD_ROUTE, g.boarded, want, g.wantIn, front, ctx) : want;
+      g.wantIn = want;
+      front = g.boarded < R ? g.boarded : Infinity;
+    }
+    front = Infinity;
+    for (const g of this.leaving) {
+      const want = onLedge ? outHead - g.outOrder * OUT_SPACING : 0;
+      g.left = onLedge && want > 0 ? this.follow(g, g.outRoute, Math.max(0, g.left), want, Math.max(0, g.wantOut), front, ctx) : want;
+      g.wantOut = want;
+      front = g.left < g.outRoute.length ? g.left : Infinity;
+    }
+
+    for (const g of this.groups) {
+      const dB = g.boarded;
+      const dO = g.left;
       for (const mem of g.members) {
         let walking: boolean;
         if (dO > 0) {
-          // Leaving the ark onto the ledge, then resting where they arrive.
+          // Leaving the ark onto the ledge, then resting where they arrive, turned a little aside from each other.
           const route = g.outRoute;
           const d = Math.min(dO, route.length);
-          walking = dO < route.length;
+          walking = dO < route.length && dO !== g.stood;
           mem.phase = (d / mem.stride) * TAU;
           mem.gait = damp(mem.gait, walking ? 1 : 0, 6, ctx.jumped ? 1 : dt);
-          this.placeOnRoute(mem, route, ctx, d, walking ? 0 : Math.sin(mem.index * 2.1 + mem.lateral) * 0.35, 1);
+          const rest = dO < route.length ? 0 : Math.sign(mem.lateral) * (0.05 + Math.abs(Math.sin(mem.index * 2.1 + mem.lateral)) * (Math.abs(mem.lateral) === 0.85 ? 0 : 0.18));
+          mem.aside = damp(mem.aside, rest, 2, ctx.jumped ? 10 : dt);
+          this.placeOnRoute(mem, route, ctx, d, mem.aside, 1);
           if (!this.anchorValid && walking) {
             this.boardAnchor.copy(this.v).y += 5;
             this.anchorValid = true;
           }
-        } else if (dB >= R || (env.boarding >= 1 && env.arkBuild > 0.99)) {
+        } else if (dB >= R) {
           // Inside: animals in their rooms; the believers are out of sight.
           if (g.room && mem.mesh !== 'person') {
-            const yaw = -g.room.side * Math.PI * 0.5 + mem.lateral * 0.12;
-            this.placeInRoom(mem, ark, g.room.x, SILL, g.room.z + mem.lateral * 1.1, yaw);
+            const [x, z, yaw] = this.inRoom(mem, g.room);
+            this.placeInRoom(mem, ctx, x, SILL, z, yaw);
           } else this.hideMember(mem);
-        } else if (gathering || env.boarding > 0) {
+        } else if (active) {
           const d = Math.max(0, dB);
-          walking = env.boarding > 0.0005 && d > 0;
+          walking = env.boarding > 0.0005 && d > 0 && dB !== g.stood;
           mem.phase = (d / mem.stride) * TAU;
           mem.gait = damp(mem.gait, walking ? 1 : 0, 6, ctx.jumped ? 1 : dt);
           // Fade out just inside the door.
@@ -750,6 +1000,7 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
           this.hideMember(mem);
         }
       }
+      g.stood = dO > 0 ? dO : dB;
     }
 
     // Shut away in their rooms, the animals are seen only from inside the ark.
@@ -776,13 +1027,15 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       // Window gap point on the hull side, and a far point out over the land.
       const gx = -ARK.beam / 2 - 0.3;
       const gy = ARK.wallTop + 0.25;
-      const gz = 12 + pair * 9;
+      // Midway between two of the posts in it, which stand five cubits apart.
+      const gz = 12.87 + pair * 20 * CUBIT;
       const fx = gx - 120 - pair * 25;
       const fy = gy + 30 + pair * 6;
       const fz = gz + 60 - pair * 40;
       const t = goingOut ? local : 1 - local;
       const lx = gx + (fx - gx) * t + (i % 2) * 1.4;
-      const ly = gy + (fy - gy) * t + Math.sin(t * 8 + i) * 2 * t;
+      // Level until they are clear of the eaves.
+      const ly = gy + ((fy - gy) * t + Math.sin(t * 8 + i) * 2 * t) * smoothstep(0.01, 0.12, t);
       const lz = gz + (fz - gz) * t;
       this.v.set(lx, ly, lz).applyMatrix4(ark.matrix);
       const heading = ark.yaw + Math.atan2(goingOut ? fx - gx : gx - fx, goingOut ? fz - gz : gz - fz);
@@ -794,6 +1047,26 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     }
     this.birds.instanceMatrix.needsUpdate = true;
     this.birdFade.needsUpdate = true;
+  }
+
+  /** Puts a passer-by where he would be after so many seconds on his round. */
+  private setOut(w: Walker, seconds: number): void {
+    let left = seconds % this.mockRound;
+    let a = 0;
+    while (a < this.mockPath.length - 1 && left >= this.mockTimes[a]) left -= this.mockTimes[a++];
+    const way = this.mockWays[a];
+    Object.assign(w, { dir: a, leg: 1, pause: Math.max(0, MOCK_PAUSE - left), x: way[0][0], z: way[0][1] });
+    for (let on = Math.max(0, left - MOCK_PAUSE) * WALK; w.leg < way.length; w.leg++) {
+      const [[ax, az], [bx, bz]] = [way[w.leg - 1], way[w.leg]];
+      const l = Math.hypot(bx - ax, bz - az);
+      w.yaw = Math.atan2(bx - ax, bz - az);
+      const k = Math.min(1, on / l);
+      w.x = ax + (bx - ax) * k;
+      w.z = az + (bz - az) * k;
+      if (on < l) break;
+      on -= l;
+    }
+    w.leg = Math.min(w.leg, way.length - 1);
   }
 
   update(ctx: FrameContext): void {
@@ -811,26 +1084,31 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
       const w = this.town[i];
       const th = this.townThreshold[i];
       const goAway = leave > th * 0.9;
-      const tgt = goAway ? this.townAway[i] : this.townPlaza[i];
-      const dx = tgt[0] - w.x;
-      const dz = tgt[1] - w.z;
-      const dist = Math.hypot(dx, dz);
-      let moving = false;
-      if (dist > 0.3 && !ctx.jumped) {
-        const step = Math.min(dist, WALK * dt);
-        w.x += (dx / dist) * step;
-        w.z += (dz / dist) * step;
-        w.yaw = dampAngle(w.yaw, Math.atan2(dx, dz), 4, dt);
-        this.stride(w, step, dt);
-        moving = true;
+      const way = this.townWays[i];
+      const end = goAway ? way.length - 1 : 0;
+      const dir = goAway ? 1 : -1;
+      let step = 0;
+      if (ctx.jumped) {
+        [w.x, w.z] = way[end];
+        w.leg = end;
+        w.dir = dir;
+        w.pause = 0;
       } else {
-        if (ctx.jumped) {
-          w.x = tgt[0];
-          w.z = tgt[1];
+        if (dir !== w.dir) w.leg = Math.max(0, Math.min(way.length - 1, w.leg + dir));
+        w.dir = dir;
+        if (w.leg !== end && Math.hypot(way[w.leg][0] - w.x, way[w.leg][1] - w.z) < 0.4) w.leg += dir;
+        const left = Math.hypot(way[w.leg][0] - w.x, way[w.leg][1] - w.z);
+        if (left > 0.3) step = this.walkTo(i, w, way[w.leg], ctx);
+        // `pause`: how long he has come no nearer. Close to where he wants to be, he leaves it at that.
+        const nearer = left - Math.hypot(way[w.leg][0] - w.x, way[w.leg][1] - w.z) > 0.2 * WALK * dt;
+        w.pause = left <= 0.3 || nearer ? 0 : w.pause + dt;
+        if (w.pause > 2.5 && (w.leg !== end || left > 2)) {
+          this.turnBack(i, w);
+          w.pause = 0;
         }
-        this.stride(w, 0, dt);
       }
-      if (!moving && !goAway) {
+      this.stride(w, step, dt);
+      if (!step && !goAway) {
         const face = Math.atan2(pcx - w.x, pcz - w.z) + Math.sin(t * 0.13 + w.phase) * 0.9;
         w.yaw = ctx.jumped ? face : dampAngle(w.yaw, face, 2.5, dt);
       }
@@ -845,20 +1123,25 @@ transformed.x *= 1.0 - abs(lift) * 0.22;`,
     for (let i = 0; i < this.mockers.length; i++) {
       const w = this.mockers[i];
       // They walk round at an ordinary pace and stop at every corner to look.
-      let left = (t + (i / this.mockers.length) * this.mockRound) % this.mockRound;
-      let a = 0;
-      while (a < this.mockPath.length - 1 && left >= this.mockTimes[a]) left -= this.mockTimes[a++];
-      const b = (a + 1) % this.mockPath.length;
-      const pause = left < MOCK_PAUSE;
-      const kk = pause ? 0 : Math.min(1, (left - MOCK_PAUSE) / (this.mockTimes[a] - MOCK_PAUSE));
-      const [wasX, wasZ] = [w.x, w.z];
-      w.x = this.mockPath[a][0] + (this.mockPath[b][0] - this.mockPath[a][0]) * kk;
-      w.z = this.mockPath[a][1] + (this.mockPath[b][1] - this.mockPath[a][1]) * kk;
-      this.stride(w, Math.min(1, Math.hypot(w.x - wasX, w.z - wasZ)), dt);
-      const heading = pause
-        ? Math.atan2(ARK_SITE.center[0] - w.x, ARK_SITE.center[1] - w.z)
-        : Math.atan2(this.mockPath[b][0] - this.mockPath[a][0], this.mockPath[b][1] - this.mockPath[a][1]);
-      w.yaw = ctx.jumped ? heading : dampAngle(w.yaw, heading, 3, dt);
+      let step = 0;
+      if (ctx.jumped || (w.fade <= 0 && !passVisible)) this.setOut(w, t + (i / this.mockers.length) * this.mockRound);
+      else if (w.pause > 0) w.pause -= dt;
+      else {
+        const way = this.mockWays[w.dir];
+        step = this.walkTo(idx, w, way[w.leg], ctx);
+        const left = Math.hypot(way[w.leg][0] - w.x, way[w.leg][1] - w.z);
+        const last = w.leg === way.length - 1;
+        // At a corner where somebody stands, a little before it.
+        if (left < 0.3 || (last && dt > 0 && step === 0 && left < 1.8)) {
+          if (last) Object.assign(w, { dir: (w.dir + 1) % this.mockPath.length, leg: 1, pause: MOCK_PAUSE });
+          else w.leg++;
+        }
+      }
+      this.stride(w, step, dt);
+      if (w.pause > 0 || ctx.jumped) {
+        const heading = w.pause > 0 ? Math.atan2(ARK_SITE.center[0] - w.x, ARK_SITE.center[1] - w.z) : w.yaw;
+        w.yaw = ctx.jumped ? heading : dampAngle(w.yaw, heading, 3, dt);
+      }
       w.fade = clamp01(w.fade + (passVisible ? 1 : -1) * dt * 0.6);
       if (ctx.jumped) w.fade = passVisible ? 1 : 0;
       this.walkOnGround(idx++, w, ctx);

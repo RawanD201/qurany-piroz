@@ -407,6 +407,15 @@ function makeCampSlots(count: number, tentCount: number, seed = 101): Slot[] {
   return out;
 }
 
+/** The way to the tree and back that the gathering leaves open: whether somebody of radius `r` would stand on it. */
+export function onPledgeWay(x: number, z: number, r: number): boolean {
+  const t = LOCATIONS.tree;
+  const l = Math.hypot(t.x, t.z);
+  const ahead = (-(x - t.x) * t.x - (z - t.z) * t.z) / l;
+  const aside = ((x - t.x) * t.z - (z - t.z) * t.x) / l;
+  return ahead > 0 && ahead < 15 && Math.abs(aside) < 1.5 + r;
+}
+
 /** Places around the tree for the pledge: a crowd in rings, nearest first. */
 export function pledgeSlots(count: number): Slot[] {
   return cached(`pledgeSlots:${count}`, () => makePledgeSlots(count));
@@ -571,6 +580,30 @@ function keepClear(x: number, z: number): boolean {
   return true;
 }
 
+/** Half the width that a travelling column takes up on the route, with the animals at its sides, and on the road (m). */
+const COLUMN_HALF: ReadonlyArray<readonly [Polyline, number]> = [
+  [ROUTE_NORTH, 7.8],
+  [ROAD_EAST, 5],
+];
+
+/** What would grow or lie in the way of a column stands beside it. `r`: its half-width. */
+function besideColumn(p: Placement, r: number): Placement {
+  let { x, z } = p;
+  for (let tries = 0; tries < 4; tries++) {
+    let clear = true;
+    for (const [route, half] of COLUMN_HALF) {
+      const h = closestOnPolyline(route, x, z);
+      if (h.d >= half + r) continue;
+      clear = false;
+      const side = (x - h.x) * -h.tz + (z - h.z) * h.tx < 0 ? -1 : 1;
+      x = h.x - h.tz * side * (half + r + 0.2);
+      z = h.z + h.tx * side * (half + r + 0.2);
+    }
+    if (clear) break;
+  }
+  return { ...p, x, z };
+}
+
 /** Acacias (samur and talh) dotted over the valley floor, denser along the wadi. */
 export function acaciaPlacements(scale: number): Placement[] {
   const rng = createRng(4848);
@@ -584,9 +617,10 @@ export function acaciaPlacements(scale: number): Placement[] {
     const e = valleyEdge(x, z);
     if (e > 1.05) continue;
     const wadi = Math.abs(z - 120 - Math.sin(x / 260) * 60);
-    const p = 0.25 + 0.75 * (1 - smoothstep(20, 160, wadi));
-    if (rng() > p * (1 - smoothstep(0.85, 1.05, e))) continue;
-    out.push({ x, z, rot: rng() * Math.PI * 2, scale: 0.55 + rng() * 0.6 });
+    const likely = 0.25 + 0.75 * (1 - smoothstep(20, 160, wadi));
+    if (rng() > likely * (1 - smoothstep(0.85, 1.05, e))) continue;
+    const p = { x, z, rot: rng() * Math.PI * 2, scale: 0.55 + rng() * 0.6 };
+    out.push(besideColumn(p, 5 * p.scale));
   }
   return out;
 }
@@ -604,7 +638,8 @@ export function shrubPlacements(scale: number): Placement[] {
     if (Math.hypot(x - LOCATIONS.meeting.x, z - LOCATIONS.meeting.z) < 22) continue;
     if (onTrack(x, z)) continue;
     if (valleyEdge(x, z) > 1.2) continue;
-    out.push({ x, z, rot: rng() * Math.PI * 2, scale: 0.35 + rng() * 0.7 });
+    const p = { x, z, rot: rng() * Math.PI * 2, scale: 0.35 + rng() * 0.7 };
+    out.push(besideColumn(p, 1.1 * p.scale));
   }
   return out;
 }
@@ -620,7 +655,8 @@ export function rockPlacements(scale: number): Placement[] {
     if (!keepClear(x, z)) continue;
     const onHill = valleyEdge(x, z) > 0.9 || HILLS.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r * 1.1);
     if (!onHill && rng() > 0.12) continue;
-    out.push({ x, z, rot: rng() * Math.PI * 2, scale: onHill ? 1 + rng() * 4.5 : 0.3 + rng() * 0.8 });
+    const p = { x, z, rot: rng() * Math.PI * 2, scale: onHill ? 1 + rng() * 4.5 : 0.3 + rng() * 0.8 };
+    out.push(besideColumn(p, 1.5 * p.scale));
   }
   return out;
 }

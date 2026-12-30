@@ -86,7 +86,9 @@ low), always 1:3. Each figure has a column slot, a camp spot, a night spot
 Its target position blends these by `march/qMarch`, `rest`/`fires`, `ranks`,
 `advance`, `clash` (milling of the front rows), `rout` (the Meccan force over
 the dune, fading beyond 300 m) and `gather`; figures walk toward the target at
-a capped speed and face where they walk or what they watch. One instanced mesh
+a capped speed and face where they walk or what they watch. The `Crowd`
+(`controls/solid/crowd.ts`) takes them round tents, wells, trees, the visitor
+and one another. One instanced mesh
 each for bodies, spears, shields, caps, banners, riders, camels and horses;
 invisible instanced boxes are the pick proxies.
 
@@ -126,3 +128,6 @@ music, no weapon sounds.
   (nobody before the march, both camps at nightfall, the believers resting in
   the rain, the lines formed, the Meccan force gone and nobody lying on the
   field at the end).
+- `tests/solid.test.ts` — plays the whole story: neither the camera nor anyone
+  who moves goes through a thing or a figure. `tests/shapes.test.ts` — what is
+  really drawn is also in the list of obstacles.

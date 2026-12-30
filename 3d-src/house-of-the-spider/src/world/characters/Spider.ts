@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { clamp, clamp01, damp, smooth01, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, HotspotId, WorldSystem } from '../../core/types';
+import { POST_FACE_X } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { motionFrom, webOffset } from '../webMath';
 
@@ -180,6 +181,13 @@ function legSegmentGeometry(profile: ReadonlyArray<readonly [number, number]>, s
   return g;
 }
 
+/** Distance from a point to the segment a–b. */
+function toSegment(p: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3): number {
+  const [ex, ey, ez] = [b.x - a.x, b.y - a.y, b.z - a.z];
+  const t = clamp01(((p.x - a.x) * ex + (p.y - a.y) * ey + (p.z - a.z) * ez) / Math.max(1e-6, ex * ex + ey * ey + ez * ez));
+  return Math.hypot(p.x - a.x - ex * t, p.y - a.y - ey * t, p.z - a.z - ez * t);
+}
+
 export interface SpiderOptions {
   male: boolean;
   shared: SharedUniforms;
@@ -233,6 +241,8 @@ export class Spider implements WorldSystem {
   private readonly sc = new THREE.Vector3();
   private readonly world = new THREE.Vector3();
   private gaitPhase = 0;
+  /** Hip, knee and foot of each leg in the body's frame, as last drawn. */
+  private readonly joints: Array<[THREE.Vector3, THREE.Vector3, THREE.Vector3]> = [];
 
   constructor(private readonly opts: SpiderOptions) {
     this.male = opts.male;
@@ -359,6 +369,7 @@ export class Spider implements WorldSystem {
           t: -1,
           phase: (i * 0.5 + (side === 1 ? 0.25 : 0)) * Math.PI * 2,
         });
+        this.joints.push([hip, rest.clone(), rest.clone()]);
       }
     }
     this.root.add(this.legMesh, this.shinMesh, this.kneeMesh);
@@ -465,6 +476,44 @@ export class Spider implements WorldSystem {
     const phi = (f(2) - 0.5) * Math.PI * 0.95;
     out.set(s.s[0] * Math.sin(theta) * Math.sin(phi), s.y + s.s[1] * Math.cos(theta), s.z + s.s[2] * Math.sin(theta) * Math.cos(phi) + 0.02);
     return this.root.localToWorld(out);
+  }
+
+  /** From the world into the body's frame. */
+  private toBody(p: THREE.Vector3): THREE.Vector3 {
+    const c = Math.cos(this.heading - Math.PI / 2);
+    const s = Math.sin(this.heading - Math.PI / 2);
+    const { x, y } = p.sub(this.world);
+    return p.set(x * c + y * s, y * c - x * s, p.z);
+  }
+
+  /** Whether a ball of radius `r` there touches the body or a leg. */
+  touches(x: number, y: number, z: number, r: number): boolean {
+    if (!this.object.visible || this.world.distanceTo(this.tmp.set(x, y, z)) > 3.4 + r) return false;
+    const p = this.toBody(this.tmp);
+    const { abdomen, ceph } = this.p;
+    if (Math.hypot(p.x, p.y - abdomen.y, p.z - abdomen.z) < abdomen.s[1] + r || Math.hypot(p.x, p.y - ceph.y, p.z - ceph.z) < ceph.s[1] + 0.12 + r) return true;
+    for (const [hip, knee, foot] of this.joints) if (Math.min(toSegment(p, hip, knee), toSegment(p, knee, foot)) < 0.07 + r) return true;
+    return false;
+  }
+
+  /** Moves a point out of her body, to its surface. */
+  pushOut(p: THREE.Vector3): void {
+    const q = this.toBody(this.tmp.copy(p));
+    let moved = false;
+    for (let pass = 0; pass < 6; pass++) {
+      let inside = false;
+      for (const { y, z, s } of [this.p.abdomen, this.p.ceph]) {
+        const n = this.tmp2.set(q.x / s[0], (q.y - y) / s[1], (q.z - z) / s[2]);
+        const d = n.length();
+        if (d >= 0.999) continue;
+        inside = moved = true;
+        // Out of one part and into the other at her waist: then up onto her back.
+        if (d < 1e-3 || pass > 2) q.z = z + s[2] * Math.sqrt(Math.max(0, 1 - n.x * n.x - n.y * n.y)) + 0.005;
+        else q.set((n.x / d) * s[0], y + (n.y / d) * s[1], z + (n.z / d) * s[2]);
+      }
+      if (!inside) break;
+    }
+    if (moved) p.copy(this.root.localToWorld(q));
   }
 
   private updateRoot(): void {
@@ -577,6 +626,8 @@ export class Spider implements WorldSystem {
           stepping[leg.group] = true;
         }
       }
+      // At the post her feet stand on the wood, not in it.
+      leg.foot.x = Math.max(POST_FACE_X + 0.03, leg.foot.x);
       // The foot in the world: on the moving web, lifted while stepping or plucking.
       let liftZ = 0;
       if (leg.t >= 0) liftZ = Math.sin(Math.PI * leg.t) * 0.35;
@@ -621,6 +672,8 @@ export class Spider implements WorldSystem {
     up.normalize();
     const knee = this.kneeV.copy(H).addScaledVector(d, leg.a * cosA).addScaledVector(up, leg.a * sinA);
     const footEnd = this.tmp.copy(H).addScaledVector(d, dist);
+    this.joints[i][1].copy(knee);
+    this.joints[i][2].copy(footEnd);
     const r = this.p.legRadius * (leg.index === 2 ? 0.85 : 1);
     this.setSegment(this.legMesh, i, H, knee, r);
     this.setSegment(this.shinMesh, i, knee, footEnd, r * 0.8);

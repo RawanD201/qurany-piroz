@@ -6,6 +6,8 @@ import { Collision } from '../controls/Collision';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { present, visitor } from '../controls/solid/bodies';
+import { Eye } from '../controls/solid/eye';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, damp, degToRad, smoothstep } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
@@ -96,6 +98,8 @@ export class App {
   private input!: InputManager;
   private collision!: Collision;
   private player!: PlayerController;
+  /** Keeps the camera out of houses, tents, trees and people. */
+  private eye!: Eye;
   private picker!: Picker;
   private rig!: CameraRig;
   private director!: Director;
@@ -204,9 +208,10 @@ export class App {
     for (const m of [materials.person, materials.animal]) patchStandardMaterial(m, this.shared, { key: 'figures' });
     this.prints = new Footprints(level === 'high' ? 6144 : level === 'medium' ? 3072 : 900, { uTime: this.shared.uTime, uSunDir: this.shared.uLightDir }, ground);
     this.env.populate(people, materials);
-    const cast = { shared: this.shared, quality: this.quality, materials, prints: this.prints, ground, people, getSeaState: getSea };
+    const cast = { shared: this.shared, quality: this.quality, materials, prints: this.prints, ground, people, getSeaState: getSea, solid: (x: number, z: number, r: number, y: number) => this.env.solids.hit(x, z, r, y) };
     this.crowd = new Crowd(cast);
     this.pursuers = new Pursuers(cast);
+    this.crowd.t.heed(this.pursuers.t);
     this.scene.add(this.prints.mesh);
     this.scene.add(this.crowd.object, this.pursuers.object);
 
@@ -216,7 +221,8 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, getSeaState: getSea });
     this.scene.add(this.effects.object, this.markers.object);
 
-    this.collision = new Collision(getSea);
+    this.collision = new Collision(getSea, (x, z, r) => this.env.solids.hit(x, z, r));
+    this.eye = new Eye(this.camera, this.env.air);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -237,7 +243,7 @@ export class App {
       getObjects: () => [...this.markers.pickables, ...this.crowd.pickables, ...this.pursuers.pickables, ...this.env.pickables],
       getSunDir: () => this.shared.uSunDir.value,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => terrainHeight(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => terrainHeight(x, z), getFocus: (s, out) => this.world.getFocus(s, out), way: (a, b) => this.eye.way(a, b) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -766,6 +772,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.eye.keep(realDt);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -794,6 +801,7 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    this.eye.focus();
     this.advance(dt, realDt);
     const cam = this.camera.position;
     const s = toS(cam.z);
@@ -839,9 +847,14 @@ export class App {
     this.env.timeOfDay.setStormOverride(this.effects.rainAmount);
     this.effects.setNight(night);
     this.crowd.setNight(night);
+    // Whoever is drawn from here on enters himself anew.
+    present.begin();
+    visitor.here = false;
+    if (this.mode === 'free' || this.mode === 'intro') visitor.enter(this.player.position.x, this.player.position.y - EYE_HEIGHT, this.player.position.z);
     this.water.update(ctx);
     this.env.update(ctx);
     this.effects.update(ctx);
+    this.env.updateFolk(ctx);
     this.crowd.update(ctx);
     this.pursuers.update(ctx);
     this.prints.hazed.value = clamp01(1 - this.env.timeOfDay.daylight * 1.4 + this.env.timeOfDay.veil * 0.7);

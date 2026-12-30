@@ -1,8 +1,10 @@
 import * as THREE from 'three';
+import { clamp01 } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { HARBOR_Z, REST, SHORE_Z, coastX, inland, terrainHeight } from '../layout';
 import { addRelief } from '../../gfx/relief';
+import { type Body, convex } from '../solids';
 
 /**
  * Coordinates along one axis: fine spacing inside `dense` ranges, growing
@@ -24,6 +26,18 @@ export function buildAxis(min: number, max: number, dense: Array<[number, number
   return out;
 }
 
+/** The cell of an axis in which a value lies. */
+function cellOf(axis: readonly number[], v: number): number {
+  let lo = 0;
+  let hi = axis.length - 2;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (axis[mid] <= v) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
 export interface TerrainOptions {
   quality: QualityProfile;
   time: THREE.IUniform<number>;
@@ -39,6 +53,11 @@ export class Terrain implements WorldSystem {
   readonly object = new THREE.Group();
   private readonly mesh: THREE.Mesh;
   private readonly rocks: THREE.InstancedMesh;
+  /** The rocks, which nobody can pass through. */
+  readonly solids: Body[] = [];
+  private readonly xs: number[];
+  private readonly zs: number[];
+  private readonly heights: Float32Array;
 
   constructor(opts: TerrainOptions) {
     this.object.name = 'Terrain';
@@ -47,12 +66,15 @@ export class Terrain implements WorldSystem {
     const zs = buildAxis(-3600, 2200, [[SHORE_Z - 160, SHORE_Z + 140, 4], [HARBOR_Z - 240, HARBOR_Z + 200, 8], [-1400, 150, 16]], 40, d);
     const nx = xs.length;
     const nz = zs.length;
+    this.xs = xs;
+    this.zs = zs;
+    this.heights = new Float32Array(nx * nz);
     const pos = new Float32Array(nx * nz * 3);
     for (let j = 0; j < nz; j++) {
       for (let i = 0; i < nx; i++) {
         const k = (j * nx + i) * 3;
         pos[k] = xs[i];
-        pos[k + 1] = terrainHeight(xs[i], zs[j]);
+        pos[k + 1] = this.heights[j * nx + i] = terrainHeight(xs[i], zs[j]);
         pos[k + 2] = zs[j];
       }
     }
@@ -177,11 +199,25 @@ export class Terrain implements WorldSystem {
       s.set(size * (0.8 + rng() * 0.5), size * (0.5 + rng() * 0.4), size * (0.8 + rng() * 0.5));
       m.compose(p, q, s);
       this.rocks.setMatrixAt(placed++, m);
+      this.solids.push(convex(rockGeo, m));
     }
     this.rocks.count = placed;
     this.rocks.instanceMatrix.needsUpdate = true;
     this.rocks.computeBoundingSphere();
     this.object.add(this.rocks);
+  }
+
+  /** Height of the ground as it is drawn: far from the coast its mesh is coarse, and metres above or below `terrainHeight`. */
+  heightAt(x: number, z: number): number {
+    const { xs, zs, heights: h } = this;
+    const i = cellOf(xs, x);
+    const j = cellOf(zs, z);
+    const u = clamp01((x - xs[i]) / (xs[i + 1] - xs[i]));
+    const v = clamp01((z - zs[j]) / (zs[j + 1] - zs[j]));
+    const a = j * xs.length + i;
+    const c = a + xs.length;
+    // Each cell is two triangles, cut from its north-east to its south-west corner.
+    return u + v < 1 ? h[a] + u * (h[a + 1] - h[a]) + v * (h[c] - h[a]) : h[c + 1] + (1 - u) * (h[c] - h[c + 1]) + (1 - v) * (h[a + 1] - h[c + 1]);
   }
 
   update(_ctx: FrameContext): void {

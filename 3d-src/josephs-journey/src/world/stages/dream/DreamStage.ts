@@ -12,7 +12,7 @@ import type { DreamSymbolId, FrameContext, StageLighting } from '../../../core/t
 import { clamp01, mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
-import { DREAM_LAYOUT, SYMBOLS, WATER_Z, dreamGround, leanTarget } from './layout';
+import { DREAM_LAYOUT, SYMBOLS, WATER_Z, dreamGround, eaten, leanTarget, leanWay } from './layout';
 import { buildHorizon, buildTerrain, mixHex } from '../../kit/terrain';
 import { GeoBuilder } from '../../kit/geo';
 import { buildTuft, createPlantMaterial, plantSet, type Placement } from '../../kit/plants';
@@ -115,10 +115,12 @@ export class DreamStage extends BaseStage {
     this.lean = new Herd({ species: 'leanCow', count: 7, cell: q.creatureCell, uniforms: U, shadows: q.shadows, glow: 0xffc890 });
     this.owned.push(this.fat, this.lean);
     this.object.add(this.fat.mesh, this.lean.mesh);
+    this.standing.herds.push(this.fat, this.lean);
 
     // The ears.
     const mkEars = (dry: boolean, id: DreamSymbolId) => {
       const geo = earGeometry(dry);
+      geo.userData.solids = [{ kind: 'circle', x: 0, z: 0, r: 0.25, from: 0, top: 1.7 }];
       const glow = { value: 0 };
       const glowCol = new Color().setHex(dry ? 0xffc890 : 0xd8f0a0);
       const mat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
@@ -217,20 +219,16 @@ export class DreamStage extends BaseStage {
     // Fat cows graze; they fade as the lean cows arrive over them (staggered).
     const fatVis = clamp01(env.fatCows);
     SYMBOLS['fat-cows'].items.forEach(([x, z, yaw], i) => {
-      const d = smoothstep(0.1 + i * 0.1, 0.35 + i * 0.1, env.devour);
+      const d = eaten(i, env.devour);
       const fade = fatVis * (1 - d) * (hl && hl !== 'fat-cows' ? 0.55 : 1);
       this.fat.set(i, x, g(x, z), z, yaw + Math.sin(t * 0.1 + i) * 0.2, 1, t * 0.6 + i, 0, fade, 0.55 + 0.35 * Math.sin(t * 0.4 + i * 1.7), gFat * pulse);
     });
     this.fat.mesh.visible = fatVis > 0.01;
     this.fat.commit();
     const leanVis = clamp01(env.leanCows);
-    SYMBOLS['lean-cows'].items.forEach(([x0, z0, yaw0], i) => {
-      const [x1, z1] = leanTarget(i);
-      const k = smoothstep(0.02 + i * 0.08, 0.3 + i * 0.08, env.devour);
-      const x = x0 + (x1 - x0) * k;
-      const z = z0 + (z1 - z0) * k;
-      const moving = k > 0.01 && k < 0.99;
-      const yaw = moving ? Math.atan2(x1 - x0, z1 - z0) : yaw0;
+    SYMBOLS['lean-cows'].items.forEach((_, i) => {
+      const [x, z, yaw, walking] = leanWay(i, env.devour);
+      const moving = walking > 0;
       this.lean.set(i, x, g(x, z), z, yaw, 1, t * 2.4 + i, moving ? 0.7 : 0, leanVis * (hl && hl !== 'lean-cows' ? 0.55 : 1), moving ? 0.1 : 0.45 + 0.3 * Math.sin(t * 0.5 + i), gLean * pulse);
     });
     this.lean.mesh.visible = leanVis > 0.01;

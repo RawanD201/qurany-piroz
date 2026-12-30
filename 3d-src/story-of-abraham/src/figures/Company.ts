@@ -21,6 +21,7 @@ import {
   Sphere,
   Vector3,
 } from 'three';
+import { present, roomOf } from '../controls/solid/bodies';
 import type { SurfaceUniforms } from '../gfx/uniforms';
 import { ANIMAL_KINDS } from './animals';
 import type { Footprints, PrintKind } from './Footprints';
@@ -55,6 +56,8 @@ export interface Walker {
   fade: number;
   /** Gives way to another pose of the same person. */
   out?: boolean;
+  /** Whom he belongs to: a horse to its cart. */
+  of?: object;
   /** Phase of the stride (radians). */
   step: number;
   /** 0 standing .. 1 walking. */
@@ -141,6 +144,7 @@ export class Company {
 
   constructor(private readonly o: CompanyOptions) {
     this.materials = o.materials ?? createFigureMaterials(o.uniforms);
+    this.object.name = 'figures';
     const white = new Color(1, 1, 1);
     this.slots = o.models.map((model) =>
       model.tiers.map((shape, tier) => {
@@ -190,6 +194,8 @@ export class Company {
     const { stance } = kind;
     const y = ground(w.x, w.z);
     if (w.fade <= 0) return y;
+    // Seen or not, he is there, and nobody walks through him.
+    if (w.fade > 0.5 && !w.out) present.add(w.of ?? w, w.x, w.z, w.yaw, roomOf(kind.name), w.scale, y);
     const far = Math.hypot(w.x - this.cam.x, y - this.cam.y, w.z - this.cam.z);
     this.ball.center.set(w.x, y + 1, w.z);
     // Someone out of sight can still cast a shadow into it, but only from close by.

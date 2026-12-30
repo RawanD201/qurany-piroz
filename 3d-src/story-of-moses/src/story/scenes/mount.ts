@@ -1,5 +1,6 @@
 /** Chapters at the mount. ARTISTIC beyond the words of the verses; where the mount is, the Quran does not say. */
 import { Color, type Mesh, MeshStandardMaterial } from 'three';
+import { moves } from '../../controls/solid/things';
 import { createRng } from '../../core/noise';
 import { FaceLight } from '../../gfx/faceLight';
 import type { Flames } from '../../gfx/flames';
@@ -264,7 +265,7 @@ class RaisedMountain extends CampScene {
     super(kit, stage, 26, 24);
     this.rock = crag(kit, [150, 46, 118], LANDS.mount.look);
     this.own(this.rock.material as MeshStandardMaterial);
-    this.add(this.rock);
+    this.add(moves(this.rock));
     const rng = createRng(171);
     const roles: Role[] = [];
     const up = { x: 96, z: 70 };
@@ -306,13 +307,14 @@ class RaisedMountain extends CampScene {
     for (const m of this.lying) m.visible = t < 5.2;
     const g = this.stage.ground(camp.x, camp.z);
     // Torn from the slope behind the camp, lifted, and held above them.
-    const lift = ramp(t, 27.5, 38);
-    const over = ramp(t, 29, 39);
-    const back = ramp(t, 49.5, 58);
+    // It is high before it comes over them, and is away from them before it comes down.
+    const lift = ramp(t, 27.5, 35);
+    const over = ramp(t, 30.5, 39.5) * (1 - ramp(t, 49.5, 56));
+    const back = ramp(t, 52.5, 58.5);
     this.rock.visible = t > 27;
     const [x0, z0] = [camp.x - 210, camp.z - 190];
     const h = 72;
-    this.rock.position.set(x0 + (camp.x - x0) * over * (1 - back), g - 60 + (60 + h) * lift * (1 - back) - 60 * back, z0 + (camp.z - z0) * over * (1 - back));
+    this.rock.position.set(x0 + (camp.x - x0) * over, g - 60 + (60 + h) * lift * (1 - back) - 60 * back, z0 + (camp.z - z0) * over);
     this.rock.rotation.set(0.03 * Math.sin(time * 0.31), 0.5 + 0.12 * over, 0.025 * Math.sin(time * 0.27 + 1));
     if (dt > 0) {
       const p = this.rock.position;

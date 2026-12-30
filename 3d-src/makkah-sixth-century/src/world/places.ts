@@ -1,16 +1,21 @@
-/** Every place that carries its name: those the traced map numbers, the Kaaba, and two mountains beyond the map. */
+/**
+ * Every place that carries its name: those the traced map numbers, the Kaaba, two mountains
+ * beyond the map, and before the Prophet's mission the idols the histories name.
+ */
+import { idolsStand } from '../core/era';
 import { HORNS, PIT, RINGS, STAIRS } from './KaabaRoom';
 import { PILLARS, PILLAR_RADIUS } from './kaabaLight';
 import { HIJR, KAABA, KAABA_ROOM, ZAMZAM, kaabaToWorld } from './layout';
 import { makkahMarks } from './makkahMarks';
 import type { MakkahPlaceId } from './makkahPlaces';
+import { AROUND, FAR, HUBAL, ISAF, NAILA, PLINTH, WITHIN, footOf, type IdolId } from './idolPlan';
 import { sceneAt, terrainHeight } from './terrainHeight';
 import type { Building } from './town/building';
 
 /** What is named inside the Kaaba. */
 export type InsideId = 'k-pillars' | 'k-pit' | 'k-horns' | 'k-stairs' | 'k-rings';
-export type PlaceId = MakkahPlaceId | InsideId | 'kaaba' | 'hijr' | 'zamzam' | 'hira' | 'thawr';
-export type PlaceKind = 'mountain' | 'pass' | 'valley' | 'house' | 'market' | 'sacred';
+export type PlaceId = MakkahPlaceId | InsideId | IdolId | 'kaaba' | 'hijr' | 'zamzam' | 'hira' | 'thawr';
+export type PlaceKind = 'mountain' | 'pass' | 'valley' | 'house' | 'market' | 'sacred' | 'idol';
 
 /** What a visitor before the door of the Kaaba can do with it. */
 export type Door = 'open-door' | 'close-door';
@@ -67,6 +72,7 @@ export function namedPlaces(buildings: readonly Building[]): NamedPlace[] {
     { id: 'hijr', n: 0, kind: 'sacred', x: hx, y: HIJR.height + 0.4, z: hz, at: 0.8, near: 6, far: 120, rank: 1.2 },
     { id: 'zamzam', n: 0, kind: 'sacred', x: ZAMZAM.x, y: 3.1, z: ZAMZAM.z, at: 1.4, near: 6, far: 130, rank: 1.2 },
   );
+  if (idolsStand()) out.push(...idolPlaces());
   for (const [id, lat, lon] of BEYOND) {
     const [x, z] = summit(...sceneAt(lat, lon));
     const top = terrainHeight(x, z);
@@ -75,10 +81,25 @@ export function namedPlaces(buildings: readonly Building[]): NamedPlace[] {
   return out;
 }
 
+/** The idols that are named, under the open sky. */
+function idolPlaces(): NamedPlace[] {
+  const put = (id: IdolId, x: number, z: number, h: number, near: number, far: number, rank: number): NamedPlace => {
+    const g = terrainHeight(x, z);
+    return { id, n: 0, kind: 'idol', x, y: g + h + 0.35, z, at: g + h * 0.6, near, far, rank };
+  };
+  // One of the tallest, on the side from which one comes, speaks for all of them.
+  const one = AROUND.filter((s) => s !== ISAF && s !== NAILA).reduce((a, b) => (Math.hypot(b.x - 15, b.z - 17) - b.h * 3 < Math.hypot(a.x - 15, a.z - 17) - a.h * 3 ? b : a));
+  return [
+    put('idols', one.x, one.z, one.h, 3, 190, 1.35),
+    put('isaf', (ISAF.x + NAILA.x) / 2, (ISAF.z + NAILA.z) / 2, 1.7, 3, 110, 1.25),
+    ...(['nahik', 'mutim', 'khalasa'] as const).map((id) => put(id, FAR[id].x, FAR[id].z, footOf(FAR[id]) - terrainHeight(FAR[id].x, FAR[id].z) + FAR[id].h, 4, 260, 1.45)),
+  ];
+}
+
 export function kaabaPlaces(): NamedPlace[] {
-  const put = (id: InsideId, lx: number, y: number, lz: number, rank: number): NamedPlace => {
+  const put = (id: InsideId | 'k-hubal' | 'k-gods', lx: number, y: number, lz: number, rank: number): NamedPlace => {
     const [x, z] = kaabaToWorld(lx, lz);
-    return { id, n: 0, kind: 'sacred', x, y, z, at: y, near: 1.1, far: 14, rank, inside: true };
+    return { id, n: 0, kind: id === 'k-hubal' || id === 'k-gods' ? 'idol' : 'sacred', x, y, z, at: y, near: 1.1, far: 14, rank, inside: true };
   };
   const { floor } = KAABA_ROOM;
   return [
@@ -87,6 +108,7 @@ export function kaabaPlaces(): NamedPlace[] {
     put('k-horns', HORNS.x + 0.22, HORNS.y + 0.42, HORNS.z, 1.4),
     put('k-stairs', STAIRS.x - STAIRS.half, floor + 2.5, -2.1, 1),
     put('k-rings', RINGS.x + 0.1, RINGS.y + 0.34, RINGS.z, 1.1),
+    ...(idolsStand() ? [put('k-hubal', HUBAL.x, floor + PLINTH.h + HUBAL.h + 0.2, HUBAL.z, 1.6), put('k-gods', WITHIN[4].x, floor + 1.72, WITHIN[4].z, 1.25)] : []),
   ];
 }
 

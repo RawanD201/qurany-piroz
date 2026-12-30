@@ -24,7 +24,7 @@ npm run dev        # http://localhost:5180/story-of-moses/
 | `npm run preview` | Serve the production build (http://localhost:4180/story-of-moses/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): sea math, terrain, collision, director, settings, content, quotations |
+| `npm test` | Unit tests (Vitest): sea math, terrain, collision, director, settings, content, quotations; `solid` and `shapes`: nothing goes through anything |
 | `npm run validate:content` | Content integrity only (verse references, classifications, Quran data) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-download the Arabic text and translation from Tanzil (writes `src/content/quran/data/`) |
@@ -62,6 +62,10 @@ build time to change it. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
   parted, closed and calmed.
 * **Places** — four: the river city and the shore, Madyan, the mount and the
   wilderness.
+* **Nothing passes through anything** — neither the visitor, nor the camera, nor people
+  and animals go through walls, trees, stones or each other (`src/controls/solid/`). What
+  is solid is measured from what is drawn; in the scenes everybody follows the line he is
+  given and goes round what stands there (`src/story/Choreo.ts`).
 * **The sea** — opens from the shore outwards and closes from the far shore, 3 km
   long, between falling walls of water about 46 m high. The bed is dry (20:77).
 * **Verses** — every passage can be read in full, with its source.

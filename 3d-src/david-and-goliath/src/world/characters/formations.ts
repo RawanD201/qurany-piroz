@@ -10,6 +10,7 @@
 import { createRng } from '../../core/noise';
 import type { JalutArmyFormation, JalutState, TalutArmyFormation, TownsFormation } from '../../core/types';
 import {
+  ARK_TRACK,
   ARMY_ROAD,
   BATTLE,
   CAMP,
@@ -26,6 +27,7 @@ import {
   type XZ,
   buildings,
   campfires,
+  closestOnPolyline,
   fields,
   pointOnPolyline,
   riverX,
@@ -116,7 +118,7 @@ export function talutLeadPlan(f: TalutArmyFormation, instant: boolean): Plan {
     case 'divided':
       return {
         start: { x: fx - 3, z: FORD_Z, heading: FACE.east },
-        actions: [{ kind: 'show' }, { kind: 'wait', seconds: 2 }, { kind: 'walk', path: [[fx + 2, FORD_Z], [LOCATIONS.fordEast.x, FORD_Z], [EAST_ASSEMBLY_X + 5, FORD_Z]], speed: 1.9 }, { kind: 'face', heading: FACE.east }],
+        actions: [{ kind: 'show' }, { kind: 'wait', seconds: 2 }, { kind: 'walk', path: [[fx + 2, FORD_Z], [LOCATIONS.fordEast.x, FORD_Z], [EAST_ASSEMBLY_X + 5, FORD_Z]], speed: 2.05 }, { kind: 'face', heading: FACE.east }],
         instant,
       };
     case 'company':
@@ -171,28 +173,48 @@ function bankAssignments(r: TalutRoles): BankAssignment[] {
   const rng = createRng(3141);
   const out: BankAssignment[] = new Array(r.n);
   const spacing = 0.85;
-  const perRow = Math.floor((BANK_Z * 2) / spacing);
-  let k = 0;
-  // Those who go down to the water (drinkers and those who take a handful), interleaved.
-  for (let i = 0; i < r.n; i++) {
-    if (isFew(r, i) && !isScooper(r, i)) continue;
-    const row = Math.floor(k / perRow);
-    let z = -BANK_Z + (k % perRow) * spacing + (row % 2) * 0.42;
-    if (Math.abs(z - FORD_Z) < 7) z += Math.sign(z - FORD_Z || 1) * 7;
-    k++;
-    const slot = bankSlot(z, row);
-    out[i] = { slot, approach: [slot[0] - 26 - rng() * 22, slot[1] + (rng() - 0.5) * 6] };
+  // Places along the water, one behind another in files; the ford stays open for the crossing.
+  const files: number[] = [];
+  for (let z = -BANK_Z; z < BANK_Z; z += spacing) if (Math.abs(z - FORD_Z) >= 7) files.push(z);
+  const go = (i: number, file: number, row: number) => {
+    const slot = bankSlot(files[file], row);
+    // They come straight down to the water, those of the front rows before the others.
+    out[i] = { slot, approach: [slot[0] - 20 - row * 6.5 - rng() * 5, slot[1]] };
+  };
+  // Those who take a handful are spread along the water's edge. Nobody stands behind them,
+  // so that they can leave again.
+  const scoopers = Array.from({ length: r.n }, (_, i) => i).filter((i) => isScooper(r, i));
+  const open = new Set<number>();
+  scoopers.forEach((i, k) => {
+    const file = Math.floor(((k + 0.5) * files.length) / scoopers.length);
+    open.add(file);
+    go(i, file, 0);
+  });
+  // The others drink beside and behind them.
+  const places: Array<[file: number, row: number]> = [];
+  for (let row = 0; places.length < r.n - r.few; row++) {
+    for (let file = 0; file < files.length; file++) if (!open.has(file)) places.push([file, row]);
   }
+  let k = 0;
+  for (let i = 0; i < r.n; i++) if (!isFew(r, i)) go(i, ...places[k++]);
   // Those who do not drink stand back from the water.
+  const back: XZ[] = [];
   for (let i = 0; i < r.n; i++) {
     if (out[i]) continue;
-    let z = -BANK_Z + rng() * BANK_Z * 2;
-    if (Math.abs(z - FORD_Z) < 9) z += 18;
-    const slot = bankSlot(z, 6 + rng() * 3);
-    out[i] = { slot, approach: [slot[0] - 18 - rng() * 18, slot[1] + (rng() - 0.5) * 6] };
+    let slot: XZ;
+    do {
+      let z = -BANK_Z + rng() * BANK_Z * 2;
+      if (Math.abs(z - FORD_Z) < 9) z += 18;
+      slot = bankSlot(z, 7.5 + rng() * 3);
+    } while (back.some(([x, z]) => Math.hypot(x - slot[0], z - slot[1]) < 1));
+    back.push(slot);
+    out[i] = { slot, approach: [slot[0] - 22 - rng() * 14, slot[1]] };
   }
   return out;
 }
+
+/** The open strip behind those who drink, along which the few go to the ford. */
+const bankLane = (z: number): number => riverX(z) - RIVER_HALF - 8;
 
 let bankCache: { key: string; list: BankAssignment[] } | null = null;
 function bank(r: TalutRoles): BankAssignment[] {
@@ -275,8 +297,8 @@ export function talutArmyPlans(f: TalutArmyFormation, r: TalutRoles, instant: bo
         const { slot, approach } = list[i];
         const few = isFew(r, i);
         const scoop = isScooper(r, i);
-        const toSlot: Action = { kind: 'walk', path: [slot], speed: 1.25 + rng() * 0.3 };
-        const delay: Action = { kind: 'wait', seconds: rng() * 5 };
+        const toSlot: Action = { kind: 'walk', path: [slot], speed: 1.3 + rng() * 0.2 };
+        const delay: Action = { kind: 'wait', seconds: rng() * 3 };
         let actions: Action[];
         if (!few) {
           actions = [{ kind: 'show' }, delay, toSlot, { kind: 'face', heading: FACE.east }, { kind: 'pose', pose: 'drink', seconds: Infinity }];
@@ -285,8 +307,12 @@ export function talutArmyPlans(f: TalutArmyFormation, r: TalutRoles, instant: bo
           const head: Action[] = scoop
             ? [{ kind: 'show' }, delay, toSlot, { kind: 'face', heading: FACE.east }, { kind: 'pose', pose: 'scoop', seconds: 2.6 }, { kind: 'pose', pose: 'stand', seconds: 1.2 }]
             : [{ kind: 'show' }, delay, toSlot, { kind: 'face', heading: FACE.east }, { kind: 'pose', pose: 'stand', seconds: 6 }];
-          // Afterwards the few make their way towards Talut at the ford.
-          actions = [...head, { kind: 'walk', path: [[gather[0] - 4, slot[1] * 0.4 + gather[1] * 0.6], gather], speed: 1.5 }, { kind: 'face', heading: FACE.east }];
+          // Afterwards the few make their way towards Talut at the ford, behind those who drink.
+          const side = Math.sign(slot[1] - FORD_Z) || 1;
+          const way: XZ[] = [[bankLane(slot[1]) + rng() * 1.2, slot[1]]];
+          for (let z = Math.abs(slot[1] - FORD_Z) - 16; z > 12; z -= 16) way.push([bankLane(FORD_Z + side * z) + rng() * 1.2, FORD_Z + side * z]);
+          way.push([gather[0] - 1.2, FORD_Z + side * 8], [gather[0] - 0.7, gather[1]], gather);
+          actions = [...head, { kind: 'walk', path: way, speed: 1.5 }, { kind: 'face', heading: FACE.east }];
         }
         if (instant) {
           // Snapshot: everyone at the water's edge, drinking or standing.
@@ -322,7 +348,7 @@ export function talutArmyPlans(f: TalutArmyFormation, r: TalutRoles, instant: bo
         } else {
           plans[i] = {
             start: { x: g[0], z: g[1], heading: FACE.east },
-            actions: [{ kind: 'show' }, { kind: 'pose', pose: 'stand', seconds: 0 }, { kind: 'wait', seconds: 3 + row * 0.62 + rng() * 0.3 }, { kind: 'walk', path, speed: 1.95 + rng() * 0.2 }, { kind: 'face', heading: FACE.east }],
+            actions: [{ kind: 'show' }, { kind: 'pose', pose: 'stand', seconds: 0 }, { kind: 'wait', seconds: 3 + row * 0.68 + rng() * 0.15 }, { kind: 'walk', path, speed: 1.95 + rng() * 0.05 }, { kind: 'face', heading: FACE.east }],
           };
         }
       }
@@ -346,10 +372,12 @@ export function talutArmyPlans(f: TalutArmyFormation, r: TalutRoles, instant: bo
         } else {
           const cur = current[i];
           const from = cur ?? { x: companySlot(r, i, fromX)[0], z: dest[1] };
-          const spread = f === 'victory' ? (rng() - 0.5) * 3 : 0;
+          const spread = f === 'victory' ? (rng() - 0.5) * 0.6 : 0;
+          // Rank after rank, so that no one treads on those before them.
+          const after = Math.floor(r.rank[i] / r.cols) * 0.35 + rng() * 0.3;
           plans[i] = {
             start: { x: from.x, z: from.z, heading: FACE.east },
-            actions: [{ kind: 'show' }, { kind: 'pose', pose: 'stand', seconds: 0 }, { kind: 'wait', seconds: rng() * 1.5 + (f === 'victory' ? 4 : 0.4) }, { kind: 'walk', path: [[dest[0], dest[1] + spread]], speed: f === 'victory' ? 1.8 : 1.6 }, { kind: 'face', heading: FACE.east }],
+            actions: [{ kind: 'show' }, { kind: 'pose', pose: 'stand', seconds: 0 }, { kind: 'wait', seconds: after + (f === 'victory' ? 4 : 0.4) }, { kind: 'walk', path: [[dest[0], dest[1] + spread]], speed: f === 'victory' ? 1.8 : 1.6 }, { kind: 'face', heading: FACE.east }],
           };
         }
       }
@@ -400,8 +428,8 @@ function settlementSpots(n: number): Array<{ p: XZ; h: number; wander: XZ[] | nu
   return out;
 }
 
-/** Semicircle rows in the gathering place, facing `focus` from the south. */
-function arcSlots(n: number, focus: Pos, r0: number, spread: number, centreDir = 0): XZ[] {
+/** Semicircle rows in the gathering place, facing `focus` from the south. `keep`: places nobody takes. */
+function arcSlots(n: number, focus: Pos, r0: number, spread: number, centreDir = 0, keep: (x: number, z: number) => boolean = () => false): XZ[] {
   const out: XZ[] = [];
   let row = 0;
   while (out.length < n && row < 40) {
@@ -410,7 +438,8 @@ function arcSlots(n: number, focus: Pos, r0: number, spread: number, centreDir =
     const m = Math.max(1, Math.floor(arc / 0.95));
     for (let j = 0; j < m && out.length < n; j++) {
       const th = centreDir - spread + (2 * spread * (j + 0.5 + (row % 2) * 0.5)) / m;
-      out.push([focus.x + Math.sin(th) * r, focus.z + Math.cos(th) * r]);
+      const p: XZ = [focus.x + Math.sin(th) * r, focus.z + Math.cos(th) * r];
+      if (!keep(...p)) out.push(p);
     }
     row++;
   }
@@ -442,6 +471,7 @@ export function townsPlans(f: TownsFormation, n: number, instant: boolean): Plan
     case 'assembly':
     case 'turnAway': {
       const slots = arcSlots(n, ASSEMBLY_FOCUS, 6.2, 1.15);
+      const furthest = Math.max(...slots.map(([x, z]) => Math.hypot(x - ASSEMBLY_FOCUS.x, z - ASSEMBLY_FOCUS.z)));
       for (let i = 0; i < n; i++) {
         const [x, z] = slots[i];
         const h = headingTo(x, z, ASSEMBLY_FOCUS.x, ASSEMBLY_FOCUS.z);
@@ -452,7 +482,8 @@ export function townsPlans(f: TownsFormation, n: number, instant: boolean): Plan
           const home = MAIN_STREET.length * (0.1 + rng() * 0.75);
           const hp = pointOnPolyline(MAIN_STREET, home);
           actions.push(
-            { kind: 'wait', seconds: 1 + rng() * 9 },
+            // Those who stand furthest out go first; the others could not get past them.
+            { kind: 'wait', seconds: 1 + (furthest - Math.hypot(x - ASSEMBLY_FOCUS.x, z - ASSEMBLY_FOCUS.z)) * 1.3 + rng() * 3 },
             { kind: 'walk', path: [[GATHERING.x - GATHERING.r + 1, exitZ], [hp.x, hp.z + (rng() - 0.5) * 2.6]], speed: 1.15 + rng() * 0.35 },
             { kind: 'hide' },
           );
@@ -464,7 +495,9 @@ export function townsPlans(f: TownsFormation, n: number, instant: boolean): Plan
     case 'awaiting':
     case 'gathered': {
       // Around the open place where the ark will be set down.
-      const slots = arcSlots(n, ARK_FOCUS, 5.5, 1.5, Math.PI * 0.85);
+      // They leave the way open by which it comes, and room for Talut.
+      const lead = talutTownPlan('withArk', true).start as Pos;
+      const slots = arcSlots(n, ARK_FOCUS, 5.5, 1.5, Math.PI * 0.85, (x, z) => closestOnPolyline(ARK_TRACK, x, z).d < 1.5 || Math.hypot(x - lead.x, z - lead.z) < 1.1);
       for (let i = 0; i < n; i++) {
         const [x, z] = slots[i];
         const gate = LOCATIONS.eastGate;
@@ -502,6 +535,9 @@ export function townsPlans(f: TownsFormation, n: number, instant: boolean): Plan
 
 export { KINGSHIP_FOCUS, ASSEMBLY_FOCUS };
 
+/** Talut comes past the end of the rows, between the people and the prophet's door. */
+const TALUT_WAY: XZ[] = [[PROPHET_DOOR.x - 11, PROPHET_DOOR.z + 5.4], [PROPHET_DOOR.x - 7.2, PROPHET_DOOR.z + 0.7], [PROPHET_DOOR.x - 3.5, PROPHET_DOOR.z + 2.4]];
+
 /** Talut in the settlement (chapters 3–4). */
 export function talutTownPlan(state: 'arrives' | 'withArk', instant: boolean): Plan {
   if (state === 'arrives') {
@@ -509,7 +545,7 @@ export function talutTownPlan(state: 'arrives' | 'withArk', instant: boolean): P
     if (instant) return { start: { x: dest[0], z: dest[1], heading: FACE.south }, actions: [{ kind: 'show' }], instant: true };
     return {
       start: { x: GATHERING.x - 40, z: GATHERING.z - 3, heading: FACE.east },
-      actions: [{ kind: 'show' }, { kind: 'walk', path: [[GATHERING.x - GATHERING.r - 2, GATHERING.z - 3], [dest[0] - 3, dest[1] + 3], dest], speed: 1.25 }, { kind: 'face', heading: FACE.south }],
+      actions: [{ kind: 'show' }, { kind: 'walk', path: [[GATHERING.x - GATHERING.r - 2, GATHERING.z - 3], ...TALUT_WAY, dest], speed: 1.25 }, { kind: 'face', heading: FACE.south }],
     };
   }
   const p: XZ = [LOCATIONS.arkRest.x - 4.5, LOCATIONS.arkRest.z - 3.5];
@@ -584,7 +620,8 @@ export function jalutArmyPlans(f: JalutArmyFormation, l: JalutLayout, instant: b
           ? { actions: [{ kind: 'drop' }, { kind: 'hide' }], start: { x: sx, z: sz, heading: FACE.east }, instant: true }
           : {
               actions: [
-                { kind: 'wait', seconds: 0.4 + (1 - row / l.rows) * 0.8 + rng() * 2.6 },
+                // The rear ranks turn first; those before them follow as the way opens.
+                { kind: 'wait', seconds: 0.4 + (1 - (row + 1) / l.rows) * 3 + rng() * 0.8 },
                 { kind: 'drop' },
                 { kind: 'face', heading: FACE.east + (rng() - 0.5) * 0.6 },
                 { kind: 'walk', path: [[sx + 25 + rng() * 25, sz + (rng() - 0.5) * 8], mid, [farX, farZ]], speed: 3 + rng() * 1.6 },

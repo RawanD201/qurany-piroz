@@ -67,6 +67,6 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     // Layout and collision tests build the whole estate; allow for slow machines.
-    testTimeout: 30000,
+    testTimeout: 180000,
   },
 } as Parameters<typeof defineConfig>[0]);

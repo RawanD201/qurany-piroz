@@ -132,18 +132,8 @@ export interface SceneModule {
 // Walking (consumed by controls/)
 // ---------------------------------------------------------------------------
 
-export type Obstacle =
-  | { kind: 'circle'; x: number; z: number; r: number }
-  | {
-      kind: 'box';
-      /** Centre. */
-      x: number;
-      z: number;
-      halfX: number;
-      halfZ: number;
-      /** Rotation about +Y in radians (same convention as Object3D.rotation.y). */
-      yaw: number;
-    };
+import type { Air } from '../controls/solid/guard';
+export type { Obstacle } from '../controls/solid/solids';
 
 /** Where the free-exploration visitor appears for a chapter. */
 export interface SpawnPoint {
@@ -163,8 +153,12 @@ export interface WalkWorld {
   groundHeight(x: number, z: number): number;
   /** True if a body of radius `r` at (x, z) would overlap a building, wall or other obstacle. */
   blocked(x: number, z: number, r: number): boolean;
+  /** The same for what hides the view behind it: houses, walls and trunks, but not jars and bushes. */
+  hides(x: number, z: number, r: number): boolean;
   /** True if (x, z) lies inside one of the explorable areas. */
   inBounds(x: number, z: number): boolean;
+  /** Everything as it stands in the way of a camera. */
+  readonly air: Air;
 }
 
 // ---------------------------------------------------------------------------

@@ -10,6 +10,7 @@
  *   - Units are metres. +Y is up. North is -Z, East is +X.
  *   - World origin is near the settlement; terrain spans a disc of radius 800 m.
  */
+import type { SolidWorld } from '../world/SolidWorld';
 import type { Matrix4, Object3D, PerspectiveCamera, Vector3 } from 'three';
 
 // ---------------------------------------------------------------------------
@@ -217,11 +218,8 @@ export interface WalkWorld {
   groundHeight(x: number, z: number): number;
   waterLevel(): number;
   readonly arkSurfaces: ReadonlyArray<WalkSurface>;
-  /** Ark-space obstacles for walkers on the ark (partitions, posts...). */
-  readonly arkObstacles: ReadonlyArray<Obstacle>;
-  /** Ark-space obstacles that block walkers on the ground only (the hull from outside). */
-  readonly arkExterior: ReadonlyArray<Obstacle>;
-  readonly worldObstacles: ReadonlyArray<Obstacle>;
+  /** All that stands in the way: buildings, plants, the ark's parts, people and animals. */
+  readonly solid: SolidWorld;
   ark(): Readonly<ArkPose>;
   /** Players may not walk further than this from the world origin. */
   readonly boundsRadius: number;

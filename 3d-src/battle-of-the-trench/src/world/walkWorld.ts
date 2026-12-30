@@ -1,62 +1,14 @@
 /**
  * The walking model shared by the player and the tests: the floor height (the
- * land as dug so far) and collision against houses, walls, palms, boulders,
- * standing tents and the shut gate of the strongholds. Static obstacles are
- * bucketed in a coarse grid.
+ * land as dug so far) and what is solid: houses, walls, palms, boulders,
+ * standing tents, tethered animals and the shut gate of the strongholds. The
+ * figures ask the same list; where they are themselves, the player learns from
+ * them (People.against).
  */
 import type { EnvState, Obstacle, WalkWorld } from '../core/types';
-import { groundHeight } from './terrainHeight';
-import { WORLD } from './layout';
-
-const CELL = 20;
-
-export class ObstacleGrid {
-  private readonly cells = new Map<number, Obstacle[]>();
-
-  constructor(list: readonly Obstacle[]) {
-    for (const o of list) {
-      // Inflated so a query circle (r ≤ 1 m) near a cell border still finds it.
-      const ext = (o.kind === 'circle' ? o.r : Math.hypot(o.halfX, o.halfZ)) + 1;
-      const x0 = Math.floor((o.x - ext) / CELL);
-      const x1 = Math.floor((o.x + ext) / CELL);
-      const z0 = Math.floor((o.z - ext) / CELL);
-      const z1 = Math.floor((o.z + ext) / CELL);
-      for (let i = x0; i <= x1; i++) {
-        for (let j = z0; j <= z1; j++) {
-          const k = this.key(i, j);
-          let arr = this.cells.get(k);
-          if (!arr) this.cells.set(k, (arr = []));
-          arr.push(o);
-        }
-      }
-    }
-  }
-
-  private key(i: number, j: number): number {
-    return (i + 1000) * 4000 + (j + 1000);
-  }
-
-  /** True if a circle of radius r at (x, z) overlaps any obstacle. */
-  hits(x: number, z: number, r: number): boolean {
-    const arr = this.cells.get(this.key(Math.floor(x / CELL), Math.floor(z / CELL)));
-    if (!arr) return false;
-    for (const o of arr) {
-      if (o.kind === 'circle') {
-        const rr = o.r + r;
-        if ((x - o.x) ** 2 + (z - o.z) ** 2 < rr * rr) return true;
-      } else {
-        const dx = x - o.x;
-        const dz = z - o.z;
-        const c = Math.cos(o.yaw);
-        const s = Math.sin(o.yaw);
-        const lx = dx * c - dz * s;
-        const lz = dx * s + dz * c;
-        if (Math.abs(lx) < o.halfX + r && Math.abs(lz) < o.halfZ + r) return true;
-      }
-    }
-    return false;
-  }
-}
+import { Solids } from '../controls/solid/solids';
+import { groundHeight, terrainHeight } from './terrainHeight';
+import { beyondPlay } from './layout';
 
 /**
  * The slope rule shared by the player and the tests. The ground is compared over a
@@ -92,18 +44,24 @@ export function tooSteep(w: Pick<WalkWorld, 'groundHeight'>, x: number, z: numbe
 /** Something that blocks walking depending on the story (tents, a gate). */
 export type DynamicBlocker = (x: number, z: number, r: number, env: Readonly<EnvState>) => boolean;
 
-export function createWalkWorld(obstacles: readonly Obstacle[], dynamic: readonly DynamicBlocker[], env: () => Readonly<EnvState>): WalkWorld {
-  const grid = new ObstacleGrid(obstacles);
+export function createWalkWorld(obstacles: readonly Obstacle[] | Solids, dynamic: readonly DynamicBlocker[], env: () => Readonly<EnvState>): WalkWorld {
+  const solids = obstacles instanceof Solids ? obstacles : new Solids(terrainHeight, obstacles);
   return {
     groundHeight(x, z) {
       return groundHeight(x, z, env().dig);
     },
     blocked(x, z, r) {
-      if (grid.hits(x, z, r)) return true;
+      if (solids.hit(x, z, r)) return true;
       const e = env();
       for (const d of dynamic) if (d(x, z, r, e)) return true;
       return false;
     },
-    boundsRadius: WORLD.playRadius,
+    blockedAt(x, y, z, r) {
+      return solids.hitAt(x, y, z, r);
+    },
+    free(p, r) {
+      return solids.free(p, r);
+    },
+    within: (x, z) => beyondPlay(x, z) < 0,
   };
 }

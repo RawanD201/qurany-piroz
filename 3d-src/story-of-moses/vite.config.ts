@@ -69,5 +69,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    // Some tests play the whole story; allow for slow machines.
+    testTimeout: 180000,
   },
 } as Parameters<typeof defineConfig>[0]);

@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createRng } from '../../core/noise';
+import type { Body, Embodied } from '../../controls/solid/bodies';
 import type { BirdsState, FrameContext, WorldSystem } from '../../core/types';
-import { cx, sx } from '../layout';
+import { courtCover, cx, sx } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 
 /** A small generic bird; wing vertices carry aWing (-1 / 1) for flapping in the shader. */
@@ -47,7 +48,7 @@ interface Bird {
   scale: number;
   color: THREE.Color;
   /** Circling flight: centre, radius, height, angular speed, phase. */
-  orbit: { cx: number; cz: number; r: number; h: number; w: number; a: number } | null;
+  orbit: { cx: number; cz: number; r: number; h: number; w: number; a: number; sway: number } | null;
 }
 
 const COLORS = [0xf0ece4, 0xe6e2da, 0x8a8a90, 0x7a5a3a, 0x2a2a2e, 0xc8a070, 0x5a6a7a].map((c) => new THREE.Color(c));
@@ -57,8 +58,12 @@ const COLORS = [0xf0ece4, 0xe6e2da, 0x8a8a90, 0x7a5a3a, 0x2a2a2e, 0xc8a070, 0x5a
  * birds were among his hosts (27:17) and that he reviewed them (27:20); how
  * they were gathered is not described, so this staging is artistic.
  */
-export class Birds implements WorldSystem {
+export class Birds implements WorldSystem, Embodied {
   readonly object = new THREE.Group();
+  /** Those that sit where people walk. */
+  readonly bodies: Body[] = [];
+  /** Supplied by the App: whether there is room to sit there for a bird of radius `r`. */
+  room: (x: number, z: number, r: number) => boolean = () => true;
   readonly pickables: THREE.Object3D[] = [];
   private readonly mesh: THREE.InstancedMesh;
   private readonly flapAttr: THREE.InstancedBufferAttribute;
@@ -105,8 +110,8 @@ export class Birds implements WorldSystem {
     const list: Bird[] = [];
     const color = () => COLORS[Math.floor(rng() * COLORS.length)];
     const perch = (x: number, y: number, z: number, yaw: number, scale = 1) => list.push({ perched: true, x, y, z, yaw, scale, color: color(), orbit: null });
-    const flyer = (ox: number, oz: number, r: number, h: number) =>
-      list.push({ perched: false, x: 0, y: 0, z: 0, yaw: 0, scale: 1.6 + rng() * 0.8, color: color(), orbit: { cx: ox, cz: oz, r, h, w: (0.25 + rng() * 0.25) * (rng() < 0.5 ? -1 : 1), a: rng() * 6.28 } });
+    const flyer = (ox: number, oz: number, r: number, h: number, sway = 1.5) =>
+      list.push({ perched: false, x: 0, y: 0, z: 0, yaw: 0, scale: 1.6 + rng() * 0.8, color: color(), orbit: { cx: ox, cz: oz, r, h, w: (0.25 + rng() * 0.25) * (rng() < 0.5 ? -1 : 1), a: rng() * 6.28, sway } });
     if (s === 'assembled') {
       // Rows before the portico, facing Solomon (north).
       for (let row = 0; row < 6; row++) {
@@ -114,7 +119,8 @@ export class Birds implements WorldSystem {
           const x = cx(-11 + k * 2 + (row % 2) * 0.9 + (rng() - 0.5) * 0.5);
           const z = 8 + row * 2.6 + (rng() - 0.5) * 0.5;
           if (Math.abs(x - cx(0)) < 1.4 && row < 2) continue; // room for the hoopoe's place
-          perch(x, 0.02, z, Math.PI + (rng() - 0.5) * 0.4, 1.8 + rng() * 1.4);
+          perch(x, 0, z, Math.PI + (rng() - 0.5) * 0.4, 1.8 + rng() * 1.4);
+          this.settle(list[list.length - 1]);
         }
       }
       for (let k = 0; k < 18; k++) {
@@ -122,15 +128,33 @@ export class Birds implements WorldSystem {
         perch(cx(45.6), 8.15, z, -Math.PI / 2, 1.3);
         perch(cx(-45.6), 8.15, z + 2, Math.PI / 2, 1.3);
       }
-      for (let k = 0; k < 14; k++) flyer(cx(0), 30, 18 + rng() * 22, 16 + rng() * 14);
+      // Each on a circle of its own, so that they never meet.
+      for (let k = 0; k < 14; k++) flyer(cx(0), 30, 18 + k * 1.6 + rng() * 0.5, 16 + rng() * 14);
     } else {
       for (let k = 0; k < 8; k++) perch(cx(45.6), 8.15, 10 + k * 9, -Math.PI / 2, 1.2);
-      for (let k = 0; k < 10; k++) flyer(cx(0), 40, 30 + rng() * 40, 26 + rng() * 20);
+      for (let k = 0; k < 10; k++) flyer(cx(0), 40, 30 + k * 4 + rng() * 2.5, 26 + rng() * 20);
     }
-    // A few birds over the Queen's gardens.
-    for (let k = 0; k < 9; k++) flyer(sx(-20 + rng() * 40), 150 + rng() * 80, 25 + rng() * 40, 14 + rng() * 18);
+    // A few birds over the Queen's gardens, one above the other.
+    for (let k = 0; k < 9; k++) flyer(sx(-20 + rng() * 40), 150 + rng() * 80, 25 + rng() * 40, 14 + ((k * 5) % 9) * 2.2 + rng() * 0.4, 0.4);
     for (let k = 0; k < 6; k++) perch(sx(-6.2 + rng() * 0.4), 0.25, 60 + k * 18, rng() * 6.28, 1);
     this.birds = list;
+    this.bodies.length = 0;
+    for (const b of list) if (b.perched && b.y < 2) this.bodies.push({ x: b.x, z: b.z, r: 0.11 * b.scale, y0: b.y - 0.05 * b.scale, y1: b.y + 0.08 * b.scale });
+  }
+
+  /** Sets a bird down on whatever lies there, beside the people and the kerbs. */
+  private settle(b: Bird): void {
+    const { x, z } = b;
+    const r = 0.13 * b.scale;
+    search: for (let d = 0; d < 2; d += 0.1) {
+      for (let k = 0; k < (d > 0 ? 12 : 1); k++) {
+        const a = (k / 12) * Math.PI * 2;
+        b.x = x + Math.cos(a) * d;
+        b.z = z + Math.sin(a) * d;
+        if (this.room(b.x, b.z, r)) break search;
+      }
+    }
+    b.y = courtCover(b.x - cx(0), b.z) + 0.05 * b.scale;
   }
 
   update(ctx: FrameContext): void {
@@ -144,7 +168,7 @@ export class Birds implements WorldSystem {
         o.a += o.w * ctx.dt;
         b.x = o.cx + Math.cos(o.a) * o.r;
         b.z = o.cz + Math.sin(o.a) * o.r;
-        b.y = o.h + Math.sin(o.a * 3) * 1.5;
+        b.y = o.h + Math.sin(o.a * 3) * o.sway;
         // Facing along the circle.
         b.yaw = Math.atan2(-Math.sin(o.a) * Math.sign(o.w), Math.cos(o.a) * Math.sign(o.w));
       }

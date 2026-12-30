@@ -27,7 +27,7 @@ npm run dev        # http://localhost:5240/army-of-the-elephant/
 | `npm run preview` | Serve the production build (http://localhost:4240/army-of-the-elephant/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, layout, height grid, event timeline, formation, flocks, collision, director, settings |
+| `npm test` | Unit tests (Vitest): content, layout, height grid, event timeline, formation, flocks, collision, director, settings; `solid.test.ts` plays the whole story and `shapes.test.ts` compares with what is drawn, to see that nothing goes through anything |
 | `npm run validate:content` | Content integrity only (references, verbatim quotations, labelling of traditional claims, Quran data) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-extract the cited verses from the Tanzil files (writes `src/content/quran/data/`) |
@@ -162,5 +162,7 @@ match English, and that quotations are verbatim from the cited verses.
   Safari/Firefox — please check there before publishing.
 * The event is a stylised visualisation (GPU animation and particles), not a
   physical simulation. Distances are greatly shortened.
-* Collision uses footprints; you cannot enter buildings or tents, and you cannot
-  touch or enter the Sacred House.
+* Everything solid is listed in `controls/Collision.ts` (houses, tents, trees, rocks,
+  elephants); you cannot enter buildings or tents, and you cannot touch or enter the
+  Sacred House. The story camera goes round the same things (`controls/solid/guard.ts`)
+  or cuts where there is no way, and people go round them and each other (`throng.ts`).

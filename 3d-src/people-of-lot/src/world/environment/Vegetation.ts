@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { type Obstacle, boulder } from '../../controls/obstacles';
 import type { FrameContext, QualityProfile } from '../../core/types';
-import { Flora, type Plant, type PlantKind } from '../../plants/Flora';
+import { Flora, type Plant, type PlantKind, standing } from '../../plants/Flora';
 import { Grass } from '../../plants/Grass';
 import { GLSL_RUIN } from '../destruction';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
@@ -11,6 +12,31 @@ import type { SharedUniforms } from '../sharedUniforms';
 /** How far beyond the wall scenery is torn up when the ground is overturned (metres). */
 export const RUIN_SCENERY_REACH = 85;
 
+/** Trunks and crowns as circles one over another, boulders as they lie. */
+function solidPlants(flora: Flora, all: Record<PlantKind, Plant[]>, here: (p: Plant) => boolean, ground: (x: number, z: number) => number): Obstacle[] {
+  const out: Obstacle[] = [];
+  const [pos, turn, size, v] = [new THREE.Vector3(), new THREE.Quaternion(), new THREE.Vector3(), new THREE.Vector3()];
+  for (const kind of ['palm', 'tree', 'shrub'] as const) {
+    const layers = flora.layers[kind] ?? [];
+    const [low, high] = [Math.min(...layers.map((l) => l.from)), Math.max(...layers.map((l) => l.to))];
+    for (const p of all[kind].filter(here)) {
+      standing(kind, p, ground, pos, turn, size);
+      for (const l of layers) {
+        v.set(l.x, (l.from + l.to) / 2, l.z).multiply(size).applyQuaternion(turn).add(pos);
+        const half = ((l.to - l.from) / 2) * size.y;
+        const r = l.r * p.scale;
+        // It leans: one side of it is higher than the other.
+        out.push({ kind: 'circle', tag: 'plant', x: v.x, z: v.z, r, y0: v.y - half - (l.from > low ? r * 0.06 : 1), y1: v.y + half + (l.to < high ? r * 0.06 : 0) });
+      }
+    }
+  }
+  for (const p of all.rock.filter(here)) {
+    standing('rock', p, ground, pos, turn, size);
+    out.push(boulder('rock', pos, turn, size));
+  }
+  return out;
+}
+
 /**
  * Palms, trees, bushes, boulders, grass and the standing crops. What grows near
  * the township is kept apart, so that it is gone once the ground is overturned.
@@ -19,6 +45,9 @@ export class Vegetation {
   readonly object = new THREE.Group();
   /** What grows on the land that is turned over; it rides on the plate. */
   readonly within: THREE.Group;
+  /** What of it stands in the way (grass and reeds are walked through), and what is left of that after the overturning. */
+  readonly solids: Obstacle[];
+  readonly solidsAfter: Obstacle[];
   private readonly town: Flora;
   private readonly near: Flora;
   private readonly rest: Flora;
@@ -52,6 +81,9 @@ export class Vegetation {
     this.near = flora(1);
     this.rest = flora(2);
     this.within = this.town.object;
+    const solid = (f: Flora, which: number): Obstacle[] => solidPlants(f, all, (p) => zone(p) === which, ground);
+    this.solidsAfter = solid(this.rest, 2);
+    this.solids = [...this.solidsAfter, ...solid(this.town, 0), ...solid(this.near, 1)];
     this.object.add(this.near.object, this.rest.object);
     const count = q.level === 'high' ? 26000 : q.level === 'medium' ? 11000 : 0;
     this.grass = count

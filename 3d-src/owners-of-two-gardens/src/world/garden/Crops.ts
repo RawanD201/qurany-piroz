@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Solid } from '../../controls/solid/solids';
 import { createRng, fbm2 } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
@@ -56,6 +57,8 @@ function instanced(geo: THREE.BufferGeometry, mat: THREE.Material, list: Placeme
  */
 export class Crops {
   readonly object = new THREE.Group();
+  /** The bushes and rocks. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -129,6 +132,8 @@ export class Crops {
     shrubMesh.name = 'Shrubs';
     const rockMesh = instanced(rockGeo, rockMat, rocks, ground, 0.7, 0.35);
     rockMesh.name = 'Rocks';
+    this.addRound(shrubGeo, shrubs, ground, 0.8, 0.1);
+    this.addRound(rockGeo, rocks, ground, 0.7, 0.35);
     const rng = createRng(4321);
     const shrubColors = [0x7a7448, 0x6a6640, 0x8a7e56, 0x5e603e, 0x8c8466].map((c) => new THREE.Color(c));
     const rockColors = [0x9a8672, 0x8a7a68, 0x7c6c5c, 0xa8927a].map((c) => new THREE.Color(c));
@@ -138,6 +143,22 @@ export class Crops {
     rockMesh.receiveShadow = true;
     rockMesh.castShadow = q.level === 'high';
     this.object.add(field, shrubMesh, rockMesh);
+  }
+
+  /** Bushes and rocks, as round as they are. */
+  private addRound(geo: THREE.BufferGeometry, list: readonly Placement[], ground: (x: number, z: number) => number, yScale: number, sink: number): void {
+    geo.computeBoundingBox();
+    const { min, max } = geo.boundingBox as THREE.Box3;
+    for (const p of list) {
+      const k = p.scale;
+      const base = ground(p.x, p.z) - sink * k;
+      const [cx, cz] = [((min.x + max.x) / 2) * k, ((min.z + max.z) / 2) * k];
+      const [c, s] = [Math.cos(p.rot), Math.sin(p.rot)];
+      this.solids.push({
+        kind: 'rock', x: p.x + cx * c + cz * s, z: p.z - cx * s + cz * c, rot: p.rot,
+        hw: ((max.x - min.x) / 2) * k, hd: ((max.z - min.z) / 2) * k, y0: base + min.y * k * yScale, y1: base + max.y * k * yScale,
+      });
+    }
   }
 
   dispose(): void {

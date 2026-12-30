@@ -15,6 +15,7 @@ import {
 import type { SharedUniforms } from '../sharedUniforms';
 import { perPoint, smoothNormals } from '../../gfx/whole';
 import { addRelief } from '../../gfx/relief';
+import type { Obstacle } from '../../controls/Collision';
 
 /** Adds vertex colours and a sway weight to a geometry (non-indexed, no uvs). */
 function colored(geo: THREE.BufferGeometry, color: THREE.Color | ((y: number, i: number) => THREE.Color), sway: (y: number) => number): THREE.BufferGeometry {
@@ -169,6 +170,8 @@ function rockGeometry(): THREE.BufferGeometry {
  */
 export class Vegetation {
   readonly object = new THREE.Group();
+  /** What of it is solid: trunks, crowns, shrubs and the larger rocks (reeds and grass are walked through). */
+  readonly solids: Obstacle[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -238,12 +241,30 @@ export class Vegetation {
     const vs = q.vegetationScale;
     const shrubColors = [0x7a7a4c, 0x6a6a44, 0x8a8058, 0x5e6440, 0x8c8a6c].map((c) => new THREE.Color(c));
     const rockColors = [0xb4ab98, 0xa49a88, 0x968c7a, 0xbcb2a0].map((c) => new THREE.Color(c));
-    build('Olives', oliveGeometry(), leafMat, olivePlacements(vs), null, { shadows: q.level !== 'low', sink: 0.1 });
-    build('Terebinths', treeGeometry(), leafMat, treePlacements(vs), null, { shadows: q.level !== 'low', sink: 0.15 });
-    build('RiverTrees', riverTreeGeometry(), leafMat, riverTreePlacements(vs), null, { shadows: q.level === 'high', sink: 0.1 });
+    const olives = olivePlacements(vs);
+    const trees = treePlacements(vs);
+    const riverTrees = riverTreePlacements(vs);
+    const shrubs = shrubPlacements(vs);
+    const rocks = rockPlacements(vs);
+    this.outline(olives, ground, [{ r: 0.56, from: -1, to: 2 }, { r: 2.95, from: 1.35, to: 4.15 }]);
+    this.outline(trees, ground, [{ r: 0.52, from: -1, to: 3 }, { r: 4.05, from: 2.3, to: 6.7 }]);
+    this.outline(riverTrees, ground, [{ r: 0.6, from: -1, to: 1.6 }, { r: 2.7, from: 1.35, to: 6.3 }]);
+    this.outline(shrubs, ground, [{ r: 0.92, from: -1, to: 0.88 }]);
+    for (const { x, z, rot, scale } of rocks) this.solids.push({ kind: 'rect', tag: 'rock', x, z, hw: 1.5 * scale, hd: 1.18 * scale, rot, y0: ground(x, z) - 1.2 * scale, y1: ground(x, z) + 0.56 * scale });
+    build('Olives', oliveGeometry(), leafMat, olives, null, { shadows: q.level !== 'low', sink: 0.1 });
+    build('Terebinths', treeGeometry(), leafMat, trees, null, { shadows: q.level !== 'low', sink: 0.15 });
+    build('RiverTrees', riverTreeGeometry(), leafMat, riverTrees, null, { shadows: q.level === 'high', sink: 0.1 });
     build('Reeds', reedGeometry(), reedMat, reedPlacements(vs), null, { shadows: false, sink: 0.05 });
-    build('Shrubs', shrubGeometry(), shrubMat, shrubPlacements(vs), shrubColors, { shadows: false, sink: 0.1 });
-    build('Rocks', rockGeometry(), rockMat, rockPlacements(vs), rockColors, { shadows: q.level === 'high', sink: 0.35 });
+    build('Shrubs', shrubGeometry(), shrubMat, shrubs, shrubColors, { shadows: false, sink: 0.1 });
+    build('Rocks', rockGeometry(), rockMat, rocks, rockColors, { shadows: q.level === 'high', sink: 0.35 });
+  }
+
+  /** The outlines of the models above, at each place where one stands. */
+  private outline(list: Placement[], ground: (x: number, z: number) => number, parts: ReadonlyArray<{ r: number; from: number; to: number }>): void {
+    for (const { x, z, scale } of list) {
+      const g = ground(x, z);
+      for (const { r, from, to } of parts) this.solids.push({ kind: 'circle', tag: 'plant', x, z, r: r * scale, y0: g + from * scale, y1: g + to * scale });
+    }
   }
 
   dispose(): void {

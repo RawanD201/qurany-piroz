@@ -83,6 +83,11 @@ stand for "Go there", `world/areas.ts` where one may walk.
 Custom shaders tone-map and colour-convert like built-in materials. Depth
 precision: the camera's near plane grows with height above the ground.
 
+Everything drawn is solid: each builder lists its pieces as it draws them
+(`solids`, `controls/solid/`), and `world/walkWorld.ts` answers from these lists
+for the visitor on foot and for the story's camera. A glide with no open way
+becomes a cut behind the fade.
+
 ## 4. Frame order (`app/App.ts`)
 
 1. `Timeline.update(dt)` (× narration pace) → `EnvState` (monotone-cubic tracks;
@@ -91,8 +96,8 @@ precision: the camera's near plane grows with height above the ground.
 2. At a chapter's end: wait for the visitor (Continue) or move on (setting).
 3. `LightPoseSolver.update(env)` → position, heading, height, visibility, upright.
 4. Camera: `PlayerController` (free), `CameraDirector` (guided: world or
-   light-relative keys, blended, kept above ground and outside the Kaaba), or the
-   intro orbit; near plane.
+   light-relative keys, blended, kept above ground and out of everything solid),
+   or the intro orbit; near plane.
 5. Shared uniforms (`uTime`, `uLamps`, `uLightPos`, `uLightGlow`); the
    atmosphere writes the moon, sun, sky, fog and dawn.
 6. Modules; audio; interactions (markers, crosshair focus, captions, progress);
@@ -144,3 +149,7 @@ and a short synthetic reverb. Mute button in the HUD (M).
   walkable ring; ramp walkable but walls not; city clear of the platform; areas;
   regions; dawn only at the end; camera keys above ground; the return visible
   from Makkah.
+- `tests/solid.test.ts` — the story's camera, every skip between chapters and
+  moments, and the start screen fly through nothing.
+- `tests/shapes.test.ts` — the same measured against the drawn triangles, and
+  wherever a visitor may stand.

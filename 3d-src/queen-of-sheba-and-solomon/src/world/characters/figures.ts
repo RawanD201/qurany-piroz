@@ -40,7 +40,8 @@ function finishFigure(geo: THREE.BufferGeometry, height: number, headY: number):
  * only ever shown like this: no faces and no individual features.
  */
 export function standingGeometry(): THREE.BufferGeometry {
-  return robedFigure();
+  // Modelled turned to -z; everyone here is placed by where +z should point.
+  return robedFigure().rotateY(Math.PI);
 }
 
 /** A seated silhouette (sitting on a bench about 0.5 m high, facing +z). */

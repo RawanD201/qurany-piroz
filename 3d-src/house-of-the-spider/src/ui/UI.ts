@@ -69,6 +69,7 @@ export class UI implements IUI {
   private readonly loadingBar: HTMLElement;
   private readonly loadingLabel: HTMLElement;
   private readonly hud: HTMLElement;
+  private readonly cut: HTMLElement;
   private readonly hudMode: HTMLElement;
   private readonly hudChapter: HTMLElement;
   private readonly soundBtn: HTMLButtonElement;
@@ -232,11 +233,13 @@ export class UI implements IUI {
 
     this.hoverLabel = el('div', { class: 'rt-hover-label', attrs: { 'aria-hidden': 'true', hidden: true } });
     this.toastEl = el('div', { class: 'rt-toast', attrs: { role: 'status', hidden: true } });
+    this.cut = el('div', { class: 'rt-cut', attrs: { 'aria-hidden': 'true' } });
     this.modalLayer = el('div', { class: 'rt-modal-layer' });
 
     append(
       this.root,
       this.live,
+      this.cut,
       this.hud,
       this.keyVerse,
       this.narration,
@@ -1246,6 +1249,14 @@ export class UI implements IUI {
       this.toastEl.classList.remove('rt-visible');
       window.setTimeout(() => (this.toastEl.hidden = true), 300);
     }, 3200);
+  }
+
+  /** A short fade from black over a change of place to which no open way leads. */
+  flashCut(): void {
+    if (this.settings.reducedMotion) return;
+    this.cut.classList.remove('rt-cut-play');
+    void this.cut.offsetWidth;
+    this.cut.classList.add('rt-cut-play');
   }
 
   refreshText(): void {

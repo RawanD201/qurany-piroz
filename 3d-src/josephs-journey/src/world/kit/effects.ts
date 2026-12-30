@@ -92,6 +92,7 @@ export class Flames {
     this.mesh.count = points.length;
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 5;
+    this.mesh.name = 'light-flames';
   }
 
   set level(v: number) {
@@ -173,6 +174,7 @@ export class LightShaft {
     const down = new Vector3(0, -1, 0);
     this.mesh.quaternion.setFromUnitVectors(down, dir.clone().normalize());
     this.mesh.renderOrder = 6;
+    this.mesh.name = 'light-shaft';
   }
 
   set intensity(v: number) {
@@ -259,6 +261,7 @@ export class Mist {
     }
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 4;
+    this.mesh.name = 'light-mist';
   }
 
   set level(v: number) {
@@ -392,6 +395,7 @@ export class Glow {
     this.mesh.position.set(x, y, z);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 6;
+    this.mesh.name = 'light-glow';
   }
 
   set level(v: number) {

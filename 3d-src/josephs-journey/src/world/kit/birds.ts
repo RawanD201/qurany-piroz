@@ -85,6 +85,7 @@ transformed.y += abs(aWing) * jjF * 0.16 + abs(aWing) * 0.02;`,
     this.mesh = new InstancedMesh(g, this.mat, count);
     this.mesh.instanceMatrix.setUsage(DynamicDrawUsage);
     this.mesh.frustumCulled = false;
+    this.mesh.name = 'birds';
   }
 
   /** Place bird i (facing along yaw) flapping at `rate` (rad/s; 0 = gliding). */

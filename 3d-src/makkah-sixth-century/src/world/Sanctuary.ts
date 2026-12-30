@@ -2,12 +2,12 @@
  * What stands in the open sanctuary beside the Kaaba: the low semicircular wall
  * of al-Hijr, and the well of Zamzam with a frame for drawing water, jars and a
  * water skin's trough. ARTISTIC RECONSTRUCTION. The idols that Islamic sources
- * say stood here until 630 CE are left out.
+ * say stood here until 630 CE are in Idols.ts, for the time before the Prophet's mission.
  */
 import { BufferGeometry, CircleGeometry, Color, Float32BufferAttribute, Group, LatheGeometry, Mesh, MeshBasicMaterial, TorusGeometry, Vector2, type Material } from 'three';
 import { jar, mud, paint, pole } from '../build/kit';
 import type { SurfaceKind } from '../build/surfaces';
-import type { QualityProfile } from '../core/types';
+import type { Obstacle, QualityProfile } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32 } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
@@ -117,6 +117,27 @@ function shaft(x: number, y: number, z: number, r: number, sides: number): Buffe
   return g;
 }
 
+/** Jars by the well: offset, kind and size. */
+const JARS: ReadonlyArray<readonly [number, number, number, number]> = [[1.1, 2.15, 0, 0.72], [1.7, 1.95, 1, 0.8], [2.1, 1.35, 0, 0.6], [-1.9, -1.7, 1, 0.74]];
+/** Stones to sit on, and their size. */
+const SEATS = [[-14, 22, 0.5], [-15.3, 21.1, 0.38], [23, -12, 0.46]] as const;
+
+/** What one runs into at the well and beside it. `fine`: the small things are there too. */
+export function sanctuaryObstacles(fine: boolean): Obstacle[] {
+  const { x, z, radius: r } = ZAMZAM;
+  const y = terrainHeight(x, z);
+  const out: Obstacle[] = [
+    { kind: 'circle', x, z, r: r + 0.12, top: y + 0.85 },
+    { kind: 'box', x, z, halfX: r + 0.35, halfZ: 0.18, yaw: 0, from: y + 2.3, top: y + 2.75 },
+  ];
+  for (const s of [-1, 1]) out.push({ kind: 'circle', x: x + s * (r + 0.2), z, r: 0.16, top: y + 2.75 });
+  if (!fine) return out;
+  for (const [dx, dz, , size] of JARS) out.push({ kind: 'circle', x: x + dx, z: z + dz, r: 0.34 * size + 0.04, top: y + 1.1 * size });
+  out.push({ kind: 'box', x: x - 0.4, z: z - r - 1.15, halfX: 0.88, halfZ: 0.4, yaw: 0.2, top: y + 0.4 });
+  for (const [sx, sz, s] of SEATS) out.push({ kind: 'circle', x: sx, z: sz, r: s * 0.98, top: terrainHeight(sx, sz) + s });
+  return out;
+}
+
 export class Sanctuary {
   readonly object = new Group();
   private readonly materials: Material[] = [];
@@ -183,12 +204,11 @@ export class Sanctuary {
         out.add('cloth', paint(coil, rope), 'fine');
       }
       const clay = [0x9c7350, 0x8a6446, 0xab8160].map(hex);
-      const jars: Array<[number, number, number, number]> = [[1.1, 2.15, 0, 0.72], [1.7, 1.95, 1, 0.8], [2.1, 1.35, 0, 0.6], [-1.9, -1.7, 1, 0.74]];
-      jars.forEach(([dx, dz, kind, size], i) => out.add('clay', jar(kind, x + dx, terrainHeight(x + dx, z + dz) - 0.03, z + dz, size, rng() * 6, clay[i % 3], 30), 'fine'));
+      JARS.forEach(([dx, dz, kind, size], i) => out.add('clay', jar(kind, x + dx, terrainHeight(x + dx, z + dz) - 0.03, z + dz, size, rng() * 6, clay[i % 3], 30), 'fine'));
       // A stone trough.
       out.add('stone', mud({ w: 1.7, d: 0.72, radius: 0.12, wobble: 0.03, step: 0.6, rings: [[0, 0], [0.02, 0.4], [0.05, 0.44], [0.12, 0.44], [0.16, 0.3]] }, x - 0.4, y - 0.06, z - r - 1.15, 0.2, hex(0x9a8f7c)));
       // Stones to sit on, near the open side.
-      for (const [sx, sz, s] of [[-14, 22, 0.5], [-15.3, 21.1, 0.38], [23, -12, 0.46]] as const) {
+      for (const [sx, sz, s] of SEATS) {
         out.at(sx, sz, 0);
         out.add('stone', mud({ w: s * 2, d: s * 1.6, radius: s * 0.6, wobble: 0.08, step: 0.5, rings: [[0.03, 0], [0, s * 0.5], [s * 0.25, s * 0.92], [s * 0.5, s]] }, sx, -0.08, sz, rng() * 3, hex(0x8d8272)));
       }

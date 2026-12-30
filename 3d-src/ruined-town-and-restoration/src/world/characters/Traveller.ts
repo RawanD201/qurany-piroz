@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { clamp01, damp, lerp, smooth01 } from '../../core/math';
+import type { Bodies, Shape } from '../../controls/solid/bodies';
+import { PERSON_SHAPE } from '../../controls/solid/bodies';
 import type { FrameContext, TravellerState, WorldSystem } from '../../core/types';
 import { LOCATIONS, ROAD_SW, closestOnPolyline, pointOnPolyline } from '../layout';
 import { turned } from '../turned';
@@ -57,6 +59,10 @@ const SANDAL = new THREE.Color(0x3a2c22);
 
 /** Where he walks from (on the road) and the path to the resting place. */
 const WALK_START_U = 46;
+
+/** Room he takes up when he sits, knees up, and when he lies on his back, and how high that is. */
+const SITTING: Shape = [[-0.1, 0.3], [0.45, 0.25]];
+const LYING: Shape = [[-0.75, 0.25], [-0.3, 0.3], [0.15, 0.3], [0.65, 0.25]];
 
 export class Traveller implements WorldSystem {
   readonly object = new THREE.Group();
@@ -220,6 +226,15 @@ export class Traveller implements WorldSystem {
     for (let i = 0; i < pts.length - 1; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
     this.routeLen = len;
     this.setState('hidden');
+  }
+
+  /** Enters him among those who are there, as he stands, sits or lies at this moment. */
+  enter(bodies: Bodies): void {
+    if (this.st === 'hidden' || this.opacity <= 0.01) return;
+    const { x, y, z } = this.root.position;
+    const { hipsY, bodyPitch } = this.pose;
+    const [shape, top] = bodyPitch < -0.5 ? [LYING, 0.45] : hipsY < 0.6 ? [SITTING, 1.15] : [PERSON_SHAPE, 1.85];
+    bodies.add(this, x, z, this.heading, shape, 1, y + top);
   }
 
   get state(): TravellerState {

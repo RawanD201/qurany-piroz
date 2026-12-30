@@ -4,6 +4,9 @@ import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { LOCATIONS, buildings, potteryShards, roofDebris, rubbleStones, toWorld, wallPieces } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import type { Solid } from '../../controls/solid/solids';
+import { turnedSolid } from '../turnedSolid';
+import type { Mound } from './footing';
 import { MeshBuilder } from './MeshBuilder';
 
 export interface RuinedTownOptions {
@@ -31,6 +34,10 @@ const PLASTER = C(0xbfae92);
  */
 export class RuinedTown implements WorldSystem {
   readonly object = new THREE.Group();
+  /** What the walls have lost and what stands about in them: one cannot pass through it. */
+  readonly solids: Solid[] = [];
+  /** Mounds of rubble, which one climbs over. */
+  readonly mounds: Mound[] = [];
   private readonly disposables: Array<{ dispose(): void }> = [];
 
   constructor(opts: RuinedTownOptions) {
@@ -57,7 +64,11 @@ export class RuinedTown implements WorldSystem {
         const bh = 0.18 + rng() * 0.28;
         const bx = (rng() - 0.5) * (p.len - bw);
         const bz = (rng() - 0.5) * p.thick * 0.3;
-        mb.box(bx, h + bh / 2 - 0.04, bz, bw, bh, p.thick * (0.7 + rng() * 0.3), tint, { topTint: 0.86 });
+        const bd = p.thick * (0.7 + rng() * 0.3);
+        mb.box(bx, h + bh / 2 - 0.04, bz, bw, bh, bd, tint, { topTint: 0.86 });
+        const [c, s] = [Math.cos(p.rot), Math.sin(p.rot)];
+        const top = g - sink + h;
+        this.solids.push({ kind: 'rect', x: p.x + bx * c + bz * s, z: p.z - bx * s + bz * c, hw: bw / 2, hd: bd / 2, rot: p.rot, y0: top - 0.04, y1: top + bh - 0.04 });
       }
     }
     // Rubble mounds where houses fell most completely.
@@ -69,7 +80,9 @@ export class RuinedTown implements WorldSystem {
         const [x, z] = toWorld(b, (rng() - 0.5) * b.w * 0.8, (rng() - 0.5) * b.d * 0.8);
         const r = 0.9 + rng() * 1.4 * b.damage;
         const hgt = 0.25 + rng() * 0.55 * b.damage;
-        m4.compose(new THREE.Vector3(x, ground(x, z) - 0.05, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * 6), new THREE.Vector3(r * 1.3, hgt, r));
+        const turn = rng() * 6;
+        m4.compose(new THREE.Vector3(x, ground(x, z) - 0.05, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn), new THREE.Vector3(r * 1.3, hgt, r));
+        this.mounds.push({ x, y: ground(x, z) - 0.05, z, rx: r * 1.3, rz: r, h: hgt, turn });
         mb.geometry(mound, m4, TINTS[2].clone().multiplyScalar(0.8));
       }
     }
@@ -83,11 +96,13 @@ export class RuinedTown implements WorldSystem {
       const hgt = 0.6 + rng() * 2.4;
       m4.compose(new THREE.Vector3(x, ground(x, z) + hgt / 2 - 0.1, z), new THREE.Quaternion(), new THREE.Vector3(1, hgt, 1));
       mb.geometry(drum, m4, TINTS[1]);
+      this.solids.push({ kind: 'circle', x, z, r: 0.45, y0: ground(x, z) - 0.2, y1: ground(x, z) + hgt - 0.1 });
     }
     {
       const [x, z] = toWorld(hall, 1.5, 0.2);
       m4.compose(new THREE.Vector3(x, ground(x, z) + 0.38, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.4, Math.PI / 2)), new THREE.Vector3(0.9, 1.6, 0.9));
       mb.geometry(drum, m4, TINTS[3]);
+      this.solids.push(turnedSolid('slab', m4, [0.45, 0.5, 0.45]));
     }
     // The dry well: a ring of stones around a dark shaft, one coping stone fallen.
     {
@@ -100,7 +115,7 @@ export class RuinedTown implements WorldSystem {
       const shaft = new THREE.CylinderGeometry(0.85, 0.85, 0.2, 14);
       m4.compose(new THREE.Vector3(w.x, gy + 0.32, w.z), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1));
       mb.geometry(shaft, m4, C(0x080605));
-      mb.orientedBox(w.x + 1.6, gy + 0.2, w.z + 0.6, 1.1, 0.35, 0.6, 0.5, 0.15, 0.2, TINTS[1]);
+      this.solids.push(mb.orientedBox(w.x + 1.6, gy + 0.2, w.z + 0.6, 1.1, 0.35, 0.6, 0.5, 0.15, 0.2, TINTS[1]));
       ring.dispose();
       shaft.dispose();
     }
@@ -121,10 +136,10 @@ export class RuinedTown implements WorldSystem {
     const db = new MeshBuilder();
     for (const d of roofDebris()) {
       if (d.kind === 'beam') {
-        db.orientedBox(d.x, d.y, d.z, d.w, d.h, d.d, d.yaw, d.tilt, d.roll, rng() < 0.4 ? BEAM_DARK : BEAM);
+        this.solids.push(db.orientedBox(d.x, d.y, d.z, d.w, d.h, d.d, d.yaw, d.tilt, d.roll, rng() < 0.4 ? BEAM_DARK : BEAM));
       } else {
         // Roof slabs: packed earth over reeds; the underside shows plaster.
-        db.orientedBox(d.x, d.y, d.z, d.w, d.h, d.d, d.yaw, d.tilt, d.roll, rng() < 0.5 ? SLAB : PLASTER.clone().multiplyScalar(0.85));
+        this.solids.push(db.orientedBox(d.x, d.y, d.z, d.w, d.h, d.d, d.yaw, d.tilt, d.roll, rng() < 0.5 ? SLAB : PLASTER.clone().multiplyScalar(0.85)));
       }
     }
     const debrisGeo = db.build();
@@ -165,6 +180,8 @@ export class RuinedTown implements WorldSystem {
       scl.set(s.s, s.s, s.s);
       m4.compose(pos, qn, scl);
       rubble.setMatrixAt(i, m4);
+      // Small stones on the ground are stepped over.
+      if (s.y + s.s * 1.4 > 0.35) this.solids.push(turnedSolid('lump', m4, [1.32, 0.84, 1.06]));
       const k = 0.82 + rng() * 0.25;
       rubble.setColorAt(i, tint.setRGB(k, k * 0.95, k * 0.86));
     });

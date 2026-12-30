@@ -2,11 +2,21 @@ import type { ICollision } from '../core/modules';
 import type { SurfaceKind } from '../core/types';
 import { type HeightGrid, sampleGrid } from '../world/heightGrid';
 import { LOCATIONS, TOWN_RADIUS, WALK_RADIUS, buildings, groundKind, olivePlacements, toLocal, wallPieces } from '../world/layout';
+import { STEP_OVER, createFooting } from '../world/ruins/footing';
+import type { Bodies } from './solid/bodies';
+import type { Air } from './solid/guard';
+import { type Solid, Solids } from './solid/solids';
+
+export { STEP_OVER };
 
 /** Radius of the walker (m). */
 export const PLAYER_RADIUS = 0.35;
-/** Wall fragments lower than this can be stepped over. */
-export const STEP_OVER = 0.8;
+/** What is no higher than this above the feet is stepped over. */
+const STEP = 0.36;
+/** Room a standing person needs above the ground. */
+const TALL = 1.8;
+/** The visitor among the `Bodies`. */
+export const VISITOR = {};
 
 /** What an obstacle belongs to (used for picking as well). */
 export type ObstacleTag = 'house' | 'hall' | 'townWall' | 'tower' | 'fieldWall' | 'well' | 'tree' | 'donkey' | 'traveller';
@@ -15,33 +25,6 @@ export type ObstacleTag = 'house' | 'hall' | 'townWall' | 'tower' | 'fieldWall' 
 export type Obstacle =
   | { kind: 'rect'; tag: ObstacleTag; x: number; z: number; hw: number; hd: number; rot: number; y0: number; y1: number; building?: number }
   | { kind: 'circle'; tag: ObstacleTag; x: number; z: number; r: number; y0: number; y1: number };
-
-const CELL = 8;
-
-class SpatialHash {
-  private readonly cells = new Map<number, number[]>();
-  constructor(readonly items: Obstacle[]) {
-    items.forEach((o, i) => {
-      const ext = o.kind === 'circle' ? o.r : Math.hypot(o.hw, o.hd);
-      for (let cx = Math.floor((o.x - ext) / CELL); cx <= Math.floor((o.x + ext) / CELL); cx++) {
-        for (let cz = Math.floor((o.z - ext) / CELL); cz <= Math.floor((o.z + ext) / CELL); cz++) {
-          const k = SpatialHash.key(cx, cz);
-          let list = this.cells.get(k);
-          if (!list) this.cells.set(k, (list = []));
-          list.push(i);
-        }
-      }
-    });
-  }
-
-  static key(cx: number, cz: number): number {
-    return (cx + 4096) * 8192 + (cz + 4096);
-  }
-
-  query(x: number, z: number): number[] | undefined {
-    return this.cells.get(SpatialHash.key(Math.floor(x / CELL), Math.floor(z / CELL)));
-  }
-}
 
 /** True if (x, z) is inside obstacle `o` expanded by `margin`. */
 export function insideObstacle(o: Obstacle, x: number, z: number, margin: number): boolean {
@@ -73,30 +56,39 @@ export function staticObstacles(vegetationScale = 1): Obstacle[] {
   return out;
 }
 
-/** True when a static obstacle blocks walking (low wall fragments can be stepped over). */
-function blocking(o: Obstacle): boolean {
-  if (o.kind === 'circle') return true;
-  return o.y1 - 0.25 - (o.y0 + 0.6) >= STEP_OVER;
+/** What stands there for good, without its picking margins. A tree is as high as its trunk here: `Vegetation.solids` knows the rest. */
+function standing(o: Obstacle, ground: number): Obstacle {
+  if (o.kind === 'rect') return { ...o, y1: o.y1 - 0.25 };
+  return { ...o, y0: ground - 1, y1: ground + (o.tag === 'well' ? 1 : 1.4) };
 }
 
 /**
- * Walkability and ground height. Standing wall fragments (higher than a
- * step), the well and tree trunks block movement; doorways, breaches and
- * the fallen parts of walls are open, so every ruined house can be entered.
- * The donkey (when present) is a small moving obstacle.
+ * Walkability, ground height and, for the cameras, the open air. Wall
+ * fragments higher than a step, fallen beams and slabs, the well, stones and
+ * trees block movement; doorways, breaches and the fallen parts of walls are
+ * open, and one climbs over mounds of rubble and what is left of low walls.
+ * The man and his donkey (`bodies`) stop the visitor too.
  */
-export class Collision implements ICollision {
-  private readonly hash: SpatialHash;
+export class Collision implements ICollision, Air {
+  private readonly solids: Solids;
   private readonly all: Obstacle[];
-  /** Dynamic obstacles (the donkey and the man), refreshed by the App. */
+  /** The donkey and the man as they are picked, refreshed by the App. */
   readonly dynamic: Obstacle[] = [];
+  /** Those who are there at this moment. */
+  bodies: Bodies | null = null;
 
   constructor(
     private readonly grid: HeightGrid,
     vegetationScale = 1,
+    private readonly footing: (x: number, z: number) => number = createFooting(grid),
   ) {
     this.all = staticObstacles(vegetationScale);
-    this.hash = new SpatialHash(this.all.filter(blocking));
+    this.solids = new Solids(this.all.map((o) => standing(o, sampleGrid(grid, o.x, o.z))));
+  }
+
+  /** More that one cannot pass through. */
+  add(list: readonly Solid[]): void {
+    this.solids.add(list);
   }
 
   /** Every obstacle (for picking), including the dynamic ones. */
@@ -105,15 +97,26 @@ export class Collision implements ICollision {
   }
 
   groundHeight(x: number, z: number): number {
-    return sampleGrid(this.grid, x, z);
+    return this.footing(x, z);
+  }
+
+  /** Whether a ball of radius `r` in the air would touch anything (for the cameras). */
+  blockedAt(x: number, y: number, z: number, r: number): boolean {
+    return this.solids.blockedAt(x, y, z, r) || (this.bodies?.depth(x, z, r, VISITOR, y - r) ?? 0) > 0;
   }
 
   isWalkable(x: number, z: number): boolean {
     if (Math.hypot(x, z) > WALK_RADIUS) return false;
-    const list = this.hash.query(x, z);
-    if (list) for (const i of list) if (insideObstacle(this.hash.items[i], x, z, PLAYER_RADIUS)) return false;
-    for (const o of this.dynamic) if (insideObstacle(o, x, z, PLAYER_RADIUS)) return false;
-    return true;
+    const feet = this.footing(x, z);
+    return !this.solids.blocks(x, z, PLAYER_RADIUS, feet + STEP, feet + TALL);
+  }
+
+  /** Whether one can step from one point to another: no wall, no ledge, and no closer to somebody than before. */
+  private canStep(x: number, z: number, nx: number, nz: number): boolean {
+    if (!this.isWalkable(nx, nz)) return false;
+    if (Math.abs(this.footing(nx, nz) - this.footing(x, z)) > STEP_OVER + 0.05 + 1.2 * Math.hypot(nx - x, nz - z)) return false;
+    const near = this.bodies?.depth(nx, nz, PLAYER_RADIUS, VISITOR) ?? 0;
+    return near <= 0 || near < (this.bodies?.depth(x, z, PLAYER_RADIUS, VISITOR) ?? 0);
   }
 
   move(x: number, z: number, dx: number, dz: number, out: { x: number; z: number }): { x: number; z: number } {
@@ -124,12 +127,12 @@ export class Collision implements ICollision {
     const sx = dx / steps;
     const sz = dz / steps;
     for (let i = 0; i < steps; i++) {
-      if (this.isWalkable(cx + sx, cz + sz)) {
+      if (this.canStep(cx, cz, cx + sx, cz + sz)) {
         cx += sx;
         cz += sz;
-      } else if (Math.abs(sx) > 1e-6 && this.isWalkable(cx + sx, cz)) {
+      } else if (Math.abs(sx) > 1e-6 && this.canStep(cx, cz, cx + sx, cz)) {
         cx += sx;
-      } else if (Math.abs(sz) > 1e-6 && this.isWalkable(cx, cz + sz)) {
+      } else if (Math.abs(sz) > 1e-6 && this.canStep(cx, cz, cx, cz + sz)) {
         cz += sz;
       } else {
         break;
@@ -141,7 +144,8 @@ export class Collision implements ICollision {
   }
 
   nearestWalkable(x: number, z: number, out: { x: number; z: number }): { x: number; z: number } {
-    if (this.isWalkable(x, z)) {
+    const open = (px: number, pz: number): boolean => this.isWalkable(px, pz) && !(this.bodies && this.bodies.depth(px, pz, PLAYER_RADIUS, VISITOR) > 0);
+    if (open(x, z)) {
       out.x = x;
       out.z = z;
       return out;
@@ -152,7 +156,7 @@ export class Collision implements ICollision {
         const a = (i / n) * Math.PI * 2;
         const px = x + Math.cos(a) * r;
         const pz = z + Math.sin(a) * r;
-        if (this.isWalkable(px, pz)) {
+        if (open(px, pz)) {
           out.x = px;
           out.z = pz;
           return out;

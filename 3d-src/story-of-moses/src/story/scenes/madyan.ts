@@ -11,21 +11,23 @@ import { type Role, ring } from '../Troupe';
 import { hearth, tents } from '../props/camp';
 import { Well } from '../props/well';
 
-/** Beasts drinking side by side at the trough, heads over it. */
+/** Beasts drinking side by side at the trough, heads over it. On the side of the well there is no room behind them: those stand there already. */
 function atTrough(n: number, side: 1 | -1, from: number, to: number, kinds: readonly ModelName[], rng: () => number, away: XZ): Role[] {
   const out: Role[] = [];
   for (let i = 0; i < n; i++) {
     const x = -2.1 + (4.2 * (i + 0.5)) / n + (rng() - 0.5) * 0.12;
     const z = 3.6 + side * (1.32 + rng() * 0.12);
     const start = { x: x * 3.4 + (rng() - 0.5) * 5, z: 3.6 + side * (9 + rng() * 6) };
-    const leave = to + rng() * 3;
+    // The outer ones leave first, each past its own end of the trough.
+    const leave = to + Math.min(i, n - 1 - i) * 1.1 + rng() * 0.4;
+    const end = i * 2 < n ? -1 : 1;
     out.push({
       model: kinds[i % kinds.length],
       ...start,
       face: side > 0 ? Math.PI : 0,
       walks: [
-        { at: from + rng() * 3, points: [start, { x, z: z + side * 1.4 }, { x, z }], speed: 0.8 },
-        { at: leave, points: [{ x, z }, { x: x * 1.5 + side * 2, z: z + side * 2.6 }, { x: away.x + (rng() - 0.5) * 9, z: away.z + (rng() - 0.5) * 9 }], speed: 0.95 },
+        { at: from + rng() * 3, points: side > 0 ? [start, { x, z: z + 1.4 }, { x, z }] : [{ x, z: z - 0.05 }, { x, z }], speed: 0.8 },
+        { at: leave, points: [{ x, z }, side > 0 ? { x: x + end * 0.8, z: z + 2.2 } : { x: end * 3.7, z: z - 0.95 }, { x: away.x + (rng() - 0.5) * 9, z: away.z + (rng() - 0.5) * 9 }], speed: 0.95 },
       ],
     });
   }
@@ -43,12 +45,11 @@ class WaterOfMadyan extends Scene {
     this.well = new Well(kit);
     this.well.object.position.set(0, stage.floor(0, 0), 0);
     this.add(this.well.object);
-    this.obstacles.push({ x: 0, z: 0, r: 2.1 }, { x: 0, z: 3.6, r: 1.6 });
     const roles: Role[] = [];
     // The shepherds of the tribe, some drawing, some with their staffs among the beasts.
     const west: XZ = { x: -74, z: 58 };
     const men: Array<[ModelName, number, number, number | XZ]> = [
-      ['hauling', 2.35, 0.35, { x: 0, z: 0 }], ['man', 1.7, 2.3, { x: 0, z: 0.5 }], ['elder', -2.7, 0.6, { x: 0, z: 0 }], ['man', -2.6, 2.5, { x: 0, z: 3.6 }],
+      ['hauling', 2.35, 0.35, { x: 0, z: 0 }], ['man', 2.6, 2.25, { x: 0, z: 0.5 }], ['elder', -2.7, 0.6, { x: 0, z: 0 }], ['man', -2.6, 2.5, { x: 0, z: 3.6 }],
       ['man', -4.4, 4.4, { x: -1, z: 4 }], ['elder', 4.7, 4.6, { x: 0, z: 4 }], ['man', 6.6, 1.2, { x: 0, z: 2 }], ['bearer', -6.2, 0.4, { x: 0, z: 1 }], ['man', -8.4, 7.2, { x: 0, z: 6 }],
       ['elder', 7.6, 9.6, { x: 0, z: 7 }], ['man', 3.2, 12.2, { x: 0, z: 7 }], ['man', -11, 3, { x: -6, z: 6 }],
     ];
@@ -59,7 +60,7 @@ class WaterOfMadyan extends Scene {
       r.walks = [{ at: go, points: [{ x, z }, { x: x - 6 - rng() * 3, z: z + 7 + rng() * 4 }, { x: -34 + rng() * 6, z: 30 + rng() * 8 }, { x: west.x + rng() * 8, z: west.z + rng() * 10 }, { x: -130, z: 104 }], speed: 1.35 + rng() * 0.15 }];
       roles.push(r);
     });
-    roles.push(...atTrough(7, 1, -14, 23, ['sheep', 'goat', 'sheep'], rng, west), ...atTrough(6, -1, -14, 22, ['goat', 'sheep', 'sheep'], rng, { x: -60, z: 40 }));
+    roles.push(...atTrough(7, 1, -24, 22, ['sheep', 'goat', 'sheep'], rng, west), ...atTrough(6, -1, -14, 22, ['goat', 'sheep', 'sheep'], rng, { x: -60, z: 40 }));
     // Beasts waiting for their turn, lying about the place of watering.
     for (const [x, z, n, r] of [[-15, 12, 26, 7], [12, 17, 20, 6], [-24, 2, 16, 5.5]] as const) {
       for (const b of ring({ x, z }, 0, r, { n, seed: Math.round(x * 7 + z), models: ['sheep', 'sheep', 'goat', 'sheep'], face: { x: 0, z: 5 }, apart: 1.15 })) {
@@ -100,7 +101,9 @@ class WaterOfMadyan extends Scene {
         const side = i % 2 ? 1 : -1;
         const x = -2 + (Math.floor(i / 2) + 0.5) * 0.68;
         const z = 3.6 + side * 1.36;
-        b.walks = [{ at: 35.9, points: [{ x: x + 2.2 + rng(), z: z + side * (2.4 + rng() * 1.6) }, { x: x + 0.3, z: z + side * 1.1 }, { x, z }], speed: 0.95 }];
+        const from = { x: x + 0.3 + rng() * 0.3, z: z + side * (2.4 + rng() * 1.6) };
+        // On the side of the well there is no room behind them: those stand there already.
+        b.walks = [{ at: 35.9, points: side > 0 ? [from, { x, z: z + 1.1 }, { x, z }] : [{ x: x + 0.2, z: z - 0.08 }, { x, z }], speed: 0.95 }];
         b.turns = [{ at: 35.9, model: b.model, face: side > 0 ? Math.PI : 0 }];
       } else {
         const to = { x: 8 + rng() * 7, z: 7 + rng() * 7 };

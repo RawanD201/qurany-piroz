@@ -125,7 +125,7 @@ const chDream: ChapterDef = {
         jacob: [{ t: 0, at: 'jacobDoor', pose: 'sit' }],
         joseph: [{ t: 0, at: 'besideJacob', pose: 'kneel' }],
       },
-      camera: [cam(0, [0.5, 1.9, -1.6], [0.6, 0.45, 12], 52), cam(1, [-0.3, 1.8, -1.0], [1.0, 0.45, 12], 48)],
+      camera: [cam(0, [0.6, 1.72, -1.5], [0.6, 0.45, 12], 52), cam(1, [-0.5, 1.7, -1.2], [1.0, 0.45, 12], 48)],
       cues: [
         ['quran', 'c1', 11, ['12:5']],
         ['quran', 'c2', 13, ['12:6']],
@@ -191,7 +191,7 @@ const chWell: ChapterDef = {
         jacob: [{ t: 0, at: 'jacobDoor', pose: 'sit' }, { t: 0.3, at: 'tentStep', face: 'campfolk' }],
         youngest: [{ t: 0, at: 'youngestHome' }],
       },
-      camera: [cam(0, [2.6, 2.4, 0.8], [-20, 2, 34], 50), cam(1, [3.4, 2.6, 2.2], [-50, 6, 66], 40)],
+      camera: [cam(0, [2.7, 1.8, 0.8], [-20, 2, 34], 50), cam(1, [3.3, 1.72, 2.2], [-50, 6, 66], 40)],
       cues: [
         ['quran', 'c1', 10, ['12:15']],
         ['reconstruction', 'c2', 9, []],
@@ -336,7 +336,7 @@ const chHousehold: ChapterDef = {
         wife: [{ t: 0, at: 'wife' }],
         servants: [{ t: 0, at: 'servants', face: 'josephBefore' }],
       },
-      camera: [cam(0, [3, 4.8, 27], [0, 1.6, 10], 50), cam(0.45, [3.4, 2.6, 10], [0, 1.4, -1], 48), cam(1, [2.8, 2.2, 7.6], [-0.4, 1.4, -1.8], 44)],
+      camera: [cam(0, [2.2, 4.2, 28], [0, 1.6, 10], 50), cam(0.24, [0.2, 2.5, 20], [0, 1.5, 8], 50), cam(0.31, [0.2, 2.4, 16.4], [0, 1.4, 4], 49), cam(0.45, [3.4, 2.6, 10], [0, 1.4, -1], 48), cam(1, [2.8, 2.2, 7.6], [-0.4, 1.4, -1.8], 44)],
       cues: [
         ['quran', 'c1', 12, ['12:21']],
         ['interpretation', 'c2', 13, ['12:21', '12:30', '12:51']],
@@ -430,7 +430,7 @@ const chPrison: ChapterDef = {
         wife: [{ t: 0, at: 'hostess', pose: 'sitHigh' }, { t: 0.5, at: 'hostess', pose: 'sitHigh' }, { t: 0.56, at: 'hostess', pose: 'stand' }],
         joseph: [{ t: 0, at: 'hallDoor', vis: 0 }, { t: 0.5, at: 'hallDoor', vis: 0 }, { t: 0.55, at: 'hallDoor', vis: 1 }, { t: 0.68, at: 'hallCenter' }],
       },
-      camera: [cam(0, [14, 2.6, 9.2], [20, 1.2, 3.6], 50), cam(0.48, [13.2, 2.4, 3], [20, 1.2, 7.6], 50), cam(0.56, [6.8, 1.85, 6.6], [18, 1.5, 6], 46), cam(1, [9.4, 1.8, 6.3], [19, 1.4, 6], 44)],
+      camera: [cam(0, [14, 2.6, 9.2], [20, 1.2, 3.6], 50), cam(0.36, [13.4, 2.4, 4], [20, 1.2, 7.2], 50), cam(0.44, [11.6, 2.0, 6], [20, 1.2, 6.6], 49), cam(0.5, [8.3, 1.9, 6.3], [19, 1.4, 6.2], 47), cam(0.56, [6.8, 1.85, 6.6], [18, 1.5, 6], 46), cam(1, [9.4, 1.8, 6.3], [19, 1.4, 6], 44)],
       cues: [
         ['quran', 'c1', 12, ['12:30']],
         ['quran', 'c2', 14, ['12:31']],
@@ -442,10 +442,10 @@ const chPrison: ChapterDef = {
       stage: 'household',
       env: [{ t: 0, sunElevation: 4, sunAzimuth: 280, lamps: 0.5, garden: 1 }, { t: 1, sunElevation: -8, lamps: 1 }],
       actors: {
-        joseph: [{ t: 0, at: 'josephBefore', pose: 'raise' }, { t: 0.62, at: 'josephBefore', pose: 'raise' }, { t: 0.7, at: 'josephBefore', pose: 'stand' }, { t: 0.82, at: 'josephBefore' }, { t: 1, at: 'enter' }],
+        joseph: [{ t: 0, at: 'josephBefore', pose: 'raise' }, { t: 0.62, at: 'josephBefore', pose: 'raise' }, { t: 0.7, at: 'josephBefore', pose: 'stand' }, { t: 0.82, at: 'josephBefore' }, { t: 1, at: 'poolside' }],
         guards: [{ t: 0, at: 'gate', vis: 0 }, { t: 0.72, at: 'gate', vis: 1 }, { t: 0.86, at: 'enter', face: 'josephBefore' }],
       },
-      camera: [cam(0, [1.2, 1.8, 7.4], [0, 2.4, -6], 46), cam(0.7, [1.8, 2.2, 8.6], [0, 1.8, -6], 48), cam(1, [12, 6, 6], [0, 1.4, 10], 50)],
+      camera: [cam(0, [1.2, 1.8, 7.4], [0, 2.4, -6], 46), cam(0.7, [1.8, 2.2, 8.6], [0, 1.8, -6], 48), cam(1, [9.6, 5.4, 7.6], [0, 1.4, 10], 50)],
       cues: [
         ['quran', 'c1', 13, ['12:32']],
         ['quran', 'c2', 13, ['12:33']],
@@ -462,7 +462,7 @@ const chPrison: ChapterDef = {
         compB: [{ t: 0, at: 'compB', pose: 'sit' }],
         guard: [{ t: 0, at: 'guard' }],
       },
-      camera: [cam(0, [-6.0, 3.0, -4.6], [0.4, 1.0, -0.6], 52), cam(0.3, [-5.4, 2.6, -5.2], [0.6, 1.2, -0.4], 50), cam(1, [-5.0, 2.5, -5.0], [0.4, 1.5, 0], 46)],
+      camera: [cam(0, [-6.0, 3.0, -4.6], [0.4, 1.0, -0.6], 52), cam(0.3, [-5.3, 2.7, -4.85], [0.6, 1.2, -0.4], 50), cam(1, [-5.0, 2.5, -4.9], [0.4, 1.5, 0], 46)],
       cues: [
         ['quran', 'c1', 6, ['12:36']],
         ['quran', 'c2', 7, ['12:36']],
@@ -497,7 +497,7 @@ const chPrison: ChapterDef = {
         joseph: [{ t: 0, at: 'seat', pose: 'sit' }, { t: 0.08, at: 'seat', pose: 'stand' }, { t: 0.26, at: 'inner', face: 'door' }],
         guard: [{ t: 0, at: 'guard' }],
       },
-      camera: [cam(0, [-1.6, 1.8, -1.2], [0, 1.4, 6], 48), cam(0.48, [-1.2, 1.9, -0.6], [0.2, 1.6, 8], 46), cam(0.56, [-3.4, 3.2, -3.8], [0.4, 1.0, 5], 52), cam(1, [-3.0, 3.0, -4.2], [0.4, 1.2, 5], 50)],
+      camera: [cam(0, [-3.1, 1.9, -1.2], [0, 1.4, 6], 48), cam(0.48, [-2.8, 1.95, -0.6], [0.2, 1.6, 8], 46), cam(0.56, [-3.4, 3.2, -3.8], [0.4, 1.0, 5], 52), cam(1, [-3.0, 3.0, -4.2], [0.4, 1.2, 5], 50)],
       cues: [
         ['quran', 'c1', 10, ['12:42']],
         ['quran', 'c2', 11, ['12:42']],
@@ -569,7 +569,7 @@ const chKingsDream: ChapterDef = {
         joseph: [{ t: 0, at: 'seat', pose: 'sit' }, { t: 0.14, at: 'seat', pose: 'stand' }, { t: 0.3, at: 'inner', face: 'messengerIn' }],
         guard: [{ t: 0, at: 'guard' }],
       },
-      camera: [cam(0, [-2.6, 1.9, -1.6], [0.2, 1.4, 6], 48), cam(1, [-1.4, 1.75, -1.0], [0.4, 1.4, 5], 44)],
+      camera: [cam(0, [-3.4, 1.95, -1.5], [0.2, 1.4, 6], 48), cam(1, [-2.4, 1.8, -0.9], [0.4, 1.4, 5], 44)],
       cues: [
         ['quran', 'c1', 11, ['12:45']],
         ['quran', 'c2', 15, ['12:46']],
@@ -648,7 +648,7 @@ const chRelease: ChapterDef = {
         wife: [{ t: 0, at: 'women', vis: 0 }, { t: 0.48, at: 'women', vis: 0 }, { t: 0.5, at: 'wifeFront', vis: 1, face: 'throne' }],
         guards: [{ t: 0, at: 'guards' }],
       },
-      camera: [cam(0, [0.8, 2.2, -2.6], [0, 2.0, -17], 44), cam(0.5, [-4.2, 2.0, -5], [0, 1.8, -14], 46), cam(1, [-3.6, 2.0, -6.4], [0, 2.0, -16], 42)],
+      camera: [cam(0, [0.8, 2.2, -2.6], [0, 2.0, -17], 44), cam(0.5, [-4.35, 2.0, -5.2], [0, 1.8, -14], 46), cam(1, [-4.05, 2.0, -6.4], [0, 2.0, -16], 42)],
       cues: [
         ['quran', 'c1', 7, ['12:51']],
         ['quran', 'c2', 7, ['12:51']],
@@ -692,7 +692,7 @@ const chStore: ChapterDef = {
         joseph: [{ t: 0, at: 'door' }, { t: 0.32, at: 'josephBefore', face: 'throne' }, { t: 0.8, at: 'josephBefore' }, { t: 0.95, at: 'beside' }],
         guards: [{ t: 0, at: 'guards' }],
       },
-      camera: [cam(0, [0.6, 2.2, 15.2], [0, 1.8, 4], 46), cam(0.3, [0.8, 1.9, -5.4], [0, 1.7, -14], 42), cam(0.8, [1.4, 2.0, -7.2], [0, 2.0, -16], 40), cam(1, [6.6, 3.2, -9.6], [-1, 2.0, -18], 44)],
+      camera: [cam(0, [0.6, 2.2, 15.2], [0, 1.8, 4], 46), cam(0.3, [0.8, 1.9, -5.4], [0, 1.7, -14], 42), cam(0.8, [1.4, 2.0, -7.2], [0, 2.0, -16], 40), cam(0.9, [3.2, 2.75, -8.2], [-0.4, 2.0, -17], 42), cam(1, [6.6, 3.2, -9.6], [-1, 2.0, -18], 44)],
       cues: [
         ['quran', 'c1', 9, ['12:54']],
         ['quran', 'c2', 10, ['12:54']],
@@ -728,7 +728,7 @@ const chStore: ChapterDef = {
         seekers: [{ t: 0, at: 'queue:0.0', vis: 0 }, { t: 0.2, at: 'queue:0.25', vis: 1 }, { t: 0.72, at: 'queue:0.96' }],
         carriers: [{ t: 0, at: 'measureSpot', pose: 'offer' }],
       },
-      camera: [cam(0, [24, 10, 44], [0, 2, 20], 46), cam(0.6, [-3, 2.0, 2.8], [0, 1.6, 30], 46), cam(1, [-6.4, 2.2, 3.4], [0, 1.4, 28], 42)],
+      camera: [cam(0, [24, 10, 44], [0, 2, 20], 46), cam(0.4, [7, 6.2, 16], [0, 1.8, 24], 46), cam(0.6, [-3, 2.0, 2.8], [0, 1.6, 30], 46), cam(1, [-6.4, 2.2, 3.4], [0, 1.4, 28], 42)],
       cues: [
         ['quran', 'c1', 11, ['12:48']],
         ['summary', 'c2', 10, ['12:58']],
@@ -748,7 +748,7 @@ const chBrothers: ChapterDef = {
   refs: ['12:58', '12:59', '12:67', '12:69', '12:70', '12:76', '12:80', '12:84', '12:87'],
   reading: [{ surah: 12, from: 58, to: 87 }],
   focus: ['measure', 'gates', 'saddlebags', 'cup', 'tent', 'jacob'],
-  explore: { shot: 0, u: 0.6, spawn: { x: 9, z: 10, yaw: Math.PI * 0.85 } },
+  explore: { shot: 0, u: 0.6, spawn: { x: 7.8, z: 10.2, yaw: Math.PI * 0.85 } },
   shots: [
     shot('brothers', 0, {
       stage: 'market',
@@ -760,7 +760,7 @@ const chBrothers: ChapterDef = {
         officials: [{ t: 0, at: 'doorJ' }],
         seekers: [{ t: 0, at: 'seekers' }],
       },
-      camera: [cam(0, [1.4, 3.1, -12.6], [0, 0.9, -2], 50), cam(0.5, [-1.4, 3.0, -12.4], [0.4, 1.0, -2], 46), cam(1, [14.2, 3.4, -9.5], [0, 1.4, -4], 46)],
+      camera: [cam(0, [1.4, 3.1, -12.6], [0, 0.9, -2], 50), cam(0.5, [-1.4, 3.0, -12.4], [0.4, 1.0, -2], 46), cam(0.68, [3.4, 3.1, -11], [0.3, 1.1, -2.5], 46), cam(0.84, [9, 3.3, -10], [0, 1.3, -3.5], 46), cam(1, [14.4, 3.4, -9.9], [0, 1.4, -4], 46)],
       cues: [
         ['quran', 'c1', 10, ['12:58']],
         ['quran', 'c2', 10, ['12:59']],
@@ -894,7 +894,7 @@ const chReunion: ChapterDef = {
         youngest: [{ t: 0, at: 'asideJ', vis: 0 }, { t: 0.5, at: 'asideJ', vis: 1 }, { t: 0.56, at: 'measure', face: 'before' }],
         officials: [{ t: 0, at: 'doorJ' }],
       },
-      camera: [cam(0, [-0.8, 3.8, -12.8], [0, 1.2, -1.5], 48), cam(0.55, [0.9, 3.4, -12.4], [0, 1.4, -2], 44), cam(1, [-10.6, 3.2, -3.4], [0, 1.6, -7], 44)],
+      camera: [cam(0, [-0.8, 3.8, -12.8], [0, 1.2, -1.5], 48), cam(0.55, [0.9, 3.4, -12.4], [0, 1.4, -2], 44), cam(0.76, [-4, 3.2, -10.2], [0, 1.5, -5], 44), cam(1, [-7.2, 3.1, -5.1], [0, 1.6, -7.4], 46)],
       cues: [
         ['quran', 'c1', 12, ['12:88']],
         ['quran', 'c2', 8, ['12:89']],
@@ -911,7 +911,7 @@ const chReunion: ChapterDef = {
         campfolk: [{ t: 0, at: 'campfolk', face: 'jacob' }],
         bearer: [{ t: 0, at: 'out:0.85', vis: 0 }, { t: 0.42, at: 'out:0.85', vis: 1 }, { t: 0.66, at: 'bearerEnd', face: 'jacob' }],
       },
-      camera: [cam(0, [11, 2.6, 7.5], [0, 1.1, 6], 46), cam(0.45, [12, 3.2, 8], [-20, 2, 34], 46), cam(0.7, [9.2, 1.9, 6.8], [0, 1.0, 5], 44), cam(1, [2.2, 2.2, -0.4], [-4, 3, 18], 50)],
+      camera: [cam(0, [11, 2.6, 7.5], [0, 1.1, 6], 46), cam(0.45, [12, 3.2, 8], [-20, 2, 34], 46), cam(0.7, [9.2, 1.9, 6.8], [0, 1.0, 5], 44), cam(0.87, [3.4, 1.7, 4.6], [-2, 1.6, 8], 48), cam(1, [2.8, 1.75, 0.9], [-4, 3, 18], 50)],
       cues: [
         ['quran', 'c1', 11, ['12:93']],
         ['quran', 'c2', 10, ['12:94']],

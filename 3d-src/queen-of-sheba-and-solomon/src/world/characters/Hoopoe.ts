@@ -1,11 +1,15 @@
 import * as THREE from 'three';
 import { clamp01, damp, smoothstep } from '../../core/math';
+import type { Body, Embodied } from '../../controls/solid/bodies';
 import type { FrameContext, HoopoeState, LetterState, WorldSystem } from '../../core/types';
 import { HOOPOE_ARRIVE_PATH, HOOPOE_DELIVER_PATH, HOOPOE_DROP, PLACES, type P3, facingYaw } from '../layout';
 
 const CINNAMON = new THREE.Color(0xd98a58);
 const BLACK = new THREE.Color(0x1a1410);
 const WHITE = new THREE.Color(0xf2ece0);
+const NONE: readonly Body[] = [];
+/** It hovers rather than fly closer than this to the camera (m). */
+const KEEP_OFF = 0.8;
 
 function coloured(g: THREE.BufferGeometry, fn: (x: number, y: number, z: number) => THREE.Color): THREE.BufferGeometry {
   const pos = g.attributes.position;
@@ -34,8 +38,9 @@ interface Flight {
  * never "speaks" in this experience: its report is shown only as the verses
  * (27:22–26).
  */
-export class Hoopoe implements WorldSystem {
+export class Hoopoe implements WorldSystem, Embodied {
   readonly object = new THREE.Group();
+  private readonly body0: Body[] = [{ x: 0, z: 0, r: 0.16, y0: 0, y1: 0 }];
   readonly pickables: THREE.Object3D[] = [];
   state: HoopoeState = 'hidden';
   private readonly body = new THREE.Group();
@@ -133,6 +138,18 @@ export class Hoopoe implements WorldSystem {
     return out.copy(this.object.position);
   }
 
+  /** Where it sits; in the air it keeps out of the way itself. */
+  get bodies(): readonly Body[] {
+    if (!this.object.visible || this.flight) return NONE;
+    const [b] = this.body0;
+    const p = this.object.position;
+    b.x = p.x;
+    b.z = p.z;
+    b.y0 = p.y - 0.12;
+    b.y1 = p.y + 0.32;
+    return this.body0;
+  }
+
   /** Point under the bill where a carried letter hangs. */
   carryPoint(out: THREE.Vector3): THREE.Vector3 {
     this.tmp.set(0, -0.1, 0.12).applyQuaternion(this.object.quaternion);
@@ -206,7 +223,10 @@ export class Hoopoe implements WorldSystem {
       const remain = (1 - f.u) * f.length;
       const v = f.speed * (0.35 + 0.65 * smoothstep(0, 14, remain));
       const prevU = f.u;
-      f.u = Math.min(1, f.u + (v * dt) / f.length);
+      const next = Math.min(1, f.u + (v * dt) / f.length);
+      const { position } = ctx.camera;
+      const closer = f.curve.getPointAt(next, this.tmp).distanceTo(position);
+      if (closer > KEEP_OFF || closer > this.object.position.distanceTo(position)) f.u = next;
       if (f.drop >= 0 && prevU < f.drop && f.u >= f.drop) {
         this.carryPoint(this.tmp);
         this.onDrop(this.tmp.clone());

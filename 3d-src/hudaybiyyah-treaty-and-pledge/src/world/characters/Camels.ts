@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Blocked } from '../../controls/solid/detour';
 import { damp, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { CamelFormation, FrameContext, HadyState } from '../../core/types';
@@ -7,16 +8,14 @@ import { CAMP_RADIUS, LOCATIONS, type Slot, camelCampSlots, hadyShownSlots, hady
 import type { SharedUniforms } from '../sharedUniforms';
 import { type Column, type ColumnPose } from './column';
 import { COAT_COLORS, camelGeometry, camelMaterial } from './camelModel';
+import { CAMEL, type Crowd, type Group, type Mover, mover, roomy } from './crowd';
 import { IHRAM_COLORS, figureMaterial } from './figures';
 import { seatedGeometry } from './pilgrim';
 
 type Mode = 'hidden' | 'column' | 'walk' | 'slot' | 'graze';
 
-interface Camel {
+interface Camel extends Mover {
   mode: Mode;
-  x: number;
-  z: number;
-  heading: number;
   tx: number;
   tz: number;
   tface: number;
@@ -52,6 +51,7 @@ export interface HerdOptions {
   laterals: number[];
   /** Share of column camels that carry a rider. */
   riders: number;
+  walls?: Blocked;
 }
 
 /**
@@ -60,7 +60,7 @@ export interface HerdOptions {
  * driven out to be seen by the envoy (Bukhari 2731). Numbers and positions are
  * reconstruction (Ibn Ishaq gives seventy sacrificial camels).
  */
-export class Herd {
+export class Herd implements Group {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
   private readonly mesh: THREE.InstancedMesh;
@@ -77,7 +77,7 @@ export class Herd {
   private readonly up = new THREE.Vector3(0, 1, 0);
   private readonly pose: ColumnPose = { x: 0, z: 0, heading: 0, moving: false };
   private readonly centroid = new THREE.Vector3();
-  private visibleCount = 0;
+  private here: Camel[] = [];
 
   constructor(private readonly opts: HerdOptions) {
     this.object.name = opts.name;
@@ -102,7 +102,7 @@ export class Herd {
       this.mesh.setColorAt(i, COAT_COLORS[Math.floor(this.rng() * COAT_COLORS.length)]);
       this.mesh.setMatrixAt(i, this.zero);
       this.camels.push({
-        mode: 'hidden', x: 0, z: 0, heading: 0, tx: 0, tz: 0, tface: 0, kneelTarget: 0, kneel: 0,
+        ...mover(CAMEL, 0.2), mode: 'hidden', tx: 0, tz: 0, tface: 0, kneelTarget: 0, kneel: 0,
         speed: 1.4, wait: 0, phase: this.rng() * 10, walking: 0,
         rank: r0 + ((r1 - r0) * i) / Math.max(1, n - 1) + (this.rng() - 0.5) * 2,
         lateral: opts.laterals[i % opts.laterals.length] + (this.rng() - 0.5) * 0.6,
@@ -131,11 +131,20 @@ export class Herd {
     }
   }
 
+  shown(): readonly Camel[] {
+    return this.here;
+  }
+
+  private show(): void {
+    this.here = this.camels.filter((c) => c.mode !== 'hidden');
+  }
+
   /** Riding camels: 'hidden' | 'journey' | 'camp' | 'departing' | 'nextYear'. */
   setCamelFormation(f: CamelFormation, instant = false): void {
     if (f === 'hidden') this.hideAll();
     else if (f === 'camp') this.toSlots(camelCampSlots(this.camels.length), instant, true);
     else this.toColumn();
+    this.show();
   }
 
   /** Sacrificial animals. */
@@ -145,6 +154,7 @@ export class Herd {
     else if (s === 'journey' || s === 'nextYear') this.toColumn();
     else if (s === 'grazing') this.toSlots(hadySlots(n), instant, false, true);
     else if (s === 'shown') this.toSlots(hadyShownSlots(n), instant, false, false, AROUND_CAMP_NORTH);
+    this.show();
   }
 
   private hideAll(): void {
@@ -156,10 +166,14 @@ export class Herd {
       c.mode = 'column';
       c.kneelTarget = 0;
       c.kneel = 0;
+      this.opts.column.pose(c.rank, c.lateral, this.pose);
+      Object.assign(c.body, { x: this.pose.x, z: this.pose.z, yaw: this.pose.heading });
+      c.fresh = false;
     }
   }
 
-  private toSlots(slots: Slot[], instant: boolean, kneelBySlot: boolean, graze = false, via: Array<[number, number]> = []): void {
+  private toSlots(places: Slot[], instant: boolean, kneelBySlot: boolean, graze = false, via: Array<[number, number]> = []): void {
+    const slots = roomy(places, true, this.opts.walls ?? (() => false));
     this.camels.forEach((c, i) => {
       c.via = via.map(([x, z]) => [x + (this.rng() - 0.5) * 8, z + (this.rng() - 0.5) * 8] as [number, number]);
       const s = slots[i] ?? slots[i % Math.max(1, slots.length)];
@@ -170,15 +184,14 @@ export class Herd {
       c.hz = s.z;
       c.kneelTarget = kneelBySlot && s.sit ? 1 : graze && s.sit ? 1 : 0;
       if (instant || c.mode === 'hidden') {
-        c.x = s.x;
-        c.z = s.z;
-        c.heading = s.face;
+        Object.assign(c.body, { x: s.x, z: s.z, yaw: s.face });
+        c.fresh = true;
         c.kneel = c.kneelTarget;
         c.mode = graze ? 'graze' : 'slot';
       } else {
         c.mode = 'walk';
         c.wait = this.rng() * 3;
-        const d = Math.hypot(s.x - c.x, s.z - c.z);
+        const d = Math.hypot(s.x - c.body.x, s.z - c.body.z);
         c.speed = (1.3 + this.rng() * 0.3) * Math.min(2.2, Math.max(1, d / 60));
         c.kneel = 0;
       }
@@ -193,40 +206,31 @@ export class Herd {
 
   /** 0..1 how many camels are visible and resting within ~80 m of `p`. */
   nearness(p: THREE.Vector3): number {
-    if (!this.visibleCount) return 0;
+    if (!this.here.length) return 0;
     const d = Math.hypot(this.centroid.x - p.x, this.centroid.z - p.z);
     return Math.max(0, 1 - d / 160);
   }
 
-  update(ctx: FrameContext): void {
+  step(ctx: FrameContext, crowd: Crowd): void {
     const dt = ctx.dt;
-    const g = (x: number, z: number) => sampleGrid(this.opts.grid, x, z);
     const col = this.opts.column;
-    let cx = 0;
-    let cz = 0;
-    let count = 0;
-    this.camels.forEach((c, i) => {
-      if (c.mode === 'hidden') {
-        this.mesh.setMatrixAt(i, this.zero);
-        this.riderMesh?.setMatrixAt(i, this.zero);
-        return;
-      }
+    const { throng } = crowd;
+    for (const c of this.here) {
+      const b = c.body;
+      // One that kneels stays where it is.
+      b.yields = c.kneel > 0.5 ? 0.02 : 0.2;
       let moving = false;
-      if (c.mode === 'column') {
-        col.pose(c.rank, c.lateral, this.pose);
-        c.x = this.pose.x;
-        c.z = this.pose.z;
-        c.heading = this.pose.heading;
-        moving = this.pose.moving && col.kind !== null;
-      } else if (c.mode === 'walk') {
+      if (c.mode === 'column') moving = crowd.keepUp(b, col.pose(c.rank, c.lateral, this.pose), col.speed, dt);
+      else if (c.mode === 'walk') {
         if (c.wait > 0) c.wait -= dt;
         else if (c.via.length) {
           moving = true;
-          if (!this.step(c, c.via[0][0], c.via[0][1], dt)) c.via.shift();
-        } else moving = this.step(c, c.tx, c.tz, dt);
+          if (!this.go(c, c.via[0][0], c.via[0][1], dt, crowd, 1, 6)) c.via.shift();
+        } else moving = this.go(c, c.tx, c.tz, dt, crowd);
         if (!moving && c.wait <= 0) c.mode = c.graze ? 'graze' : 'slot';
       } else if (c.mode === 'slot') {
-        c.heading += wrapAngle(c.tface - c.heading) * damp(1.5, dt);
+        throng.rest(b);
+        if (c.kneel < 0.5) throng.turn(b, b.yaw + wrapAngle(c.tface - b.yaw) * damp(1.5, dt));
       } else if (c.mode === 'graze') {
         // Wander slowly around the home place, pausing to browse.
         c.timer -= dt;
@@ -236,50 +240,61 @@ export class Herd {
           c.tx = c.hx + Math.cos(a) * 4;
           c.tz = c.hz + Math.sin(a) * 4;
         }
-        if (c.kneelTarget < 0.5) moving = this.step(c, c.tx, c.tz, dt, 0.45);
+        if (c.kneelTarget < 0.5) moving = this.go(c, c.tx, c.tz, dt, crowd, 0.45);
       }
       c.walking += ((moving ? 1 : 0) - c.walking) * damp(4, dt);
       if (moving) c.phase += dt * 4.2 * Math.min(1.8, c.speed / 1.4);
       const kt = moving ? 0 : c.kneelTarget;
       c.kneel += (kt - c.kneel) * damp(0.8, dt);
-      this.q.setFromAxisAngle(this.up, c.heading);
-      const y = g(c.x, c.z);
-      this.v.set(c.x, y, c.z);
+    }
+  }
+
+  write(): void {
+    let cx = 0;
+    let cz = 0;
+    this.camels.forEach((c, i) => {
+      if (c.mode === 'hidden') {
+        this.mesh.setMatrixAt(i, this.zero);
+        this.riderMesh?.setMatrixAt(i, this.zero);
+        return;
+      }
+      const { x, z, yaw } = c.body;
+      this.q.setFromAxisAngle(this.up, yaw);
+      const y = sampleGrid(this.opts.grid, x, z);
+      this.v.set(x, y, z);
       this.m.compose(this.v, this.q, this.one);
       this.mesh.setMatrixAt(i, this.m);
       this.gait.setXY(i, c.phase, c.walking);
       this.kneelAttr.setX(i, c.kneel);
       if (this.riderMesh) {
         if (c.rider && c.mode === 'column') {
-          this.v.set(c.x, y + 1.93 + Math.abs(Math.sin(c.phase)) * 0.04 * c.walking, c.z);
+          this.v.set(x, y + 1.93 + Math.abs(Math.sin(c.phase)) * 0.04 * c.walking, z);
           this.m.compose(this.v, this.q, this.one);
           this.riderMesh.setMatrixAt(i, this.m);
         } else {
           this.riderMesh.setMatrixAt(i, this.zero);
         }
       }
-      cx += c.x;
-      cz += c.z;
-      count++;
+      cx += x / this.here.length;
+      cz += z / this.here.length;
     });
-    this.visibleCount = count;
-    if (count) this.centroid.set(cx / count, g(cx / count, cz / count) + 1.6, cz / count);
+    if (this.here.length) this.centroid.set(cx, sampleGrid(this.opts.grid, cx, cz) + 1.6, cz);
     this.mesh.instanceMatrix.needsUpdate = true;
     this.gait.needsUpdate = true;
     this.kneelAttr.needsUpdate = true;
     if (this.riderMesh) this.riderMesh.instanceMatrix.needsUpdate = true;
   }
 
-  private step(c: Camel, x: number, z: number, dt: number, speedScale = 1): boolean {
-    const dx = x - c.x;
-    const dz = z - c.z;
-    const d = Math.hypot(dx, dz);
-    if (d < 0.3) return false;
-    const step = Math.min(d, c.speed * speedScale * dt);
-    c.x += (dx / d) * step;
-    c.z += (dz / d) * step;
-    c.heading += wrapAngle(Math.atan2(dx, dz) - c.heading) * damp(3, dt);
-    return true;
+  /** Moves towards (x, z), round whoever and whatever is in the way; returns true while still on the way. */
+  private go(c: Camel, x: number, z: number, dt: number, crowd: Crowd, speedScale = 1, near = 0.3): boolean {
+    const b = c.body;
+    const d = Math.hypot(x - b.x, z - b.z);
+    // Where others are already, near enough will do.
+    if (d < near || (d < 6 && b.stuck > 2) || b.stuck > 20) {
+      crowd.throng.rest(b);
+      return false;
+    }
+    return crowd.throng.walk(b, x, z, c.speed * speedScale, dt) > 0 || b.stuck < 1;
   }
 
   dispose(): void {

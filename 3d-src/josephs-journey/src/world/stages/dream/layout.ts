@@ -11,7 +11,7 @@
 import type { DreamSymbolId, Mark, Obstacle } from '../../../core/types';
 import type { StageLayout } from '../../../narrative/blocking';
 import { worldNoise } from '../../../core/noise';
-import { smoothstep } from '../../../core/math';
+import { smoothstep, wrapAngle } from '../../../core/math';
 
 export interface SymbolGroup {
   id: DreamSymbolId;
@@ -31,7 +31,7 @@ const seven = (x0: number, z0: number, dx: number, dz: number, yaw: number, wobb
 /** Exactly four symbol groups of seven — nothing else is a dream symbol. */
 export const SYMBOLS: Readonly<Record<DreamSymbolId, SymbolGroup>> = {
   'fat-cows': { id: 'fat-cows', items: seven(-23, -7, 3.3, 1.9, 0.5, 0.7, 1), center: [-13, -1.3] },
-  'lean-cows': { id: 'lean-cows', items: seven(-38, -16, 3.0, 1.7, 0.75, 0.6, 9), center: [-29, -11] },
+  'lean-cows': { id: 'lean-cows', items: seven(-37, -17.5, 3.0, 1.2, 0.75, 0.6, 9), center: [-28, -13.9] },
   'green-ears': { id: 'green-ears', items: seven(7, -5.2, 1.05, 0.15, 0, 0.12, 4), center: [10.2, -4.7] },
   'dry-ears': { id: 'dry-ears', items: seven(7, 2.4, 1.05, -0.12, 0, 0.12, 6), center: [10.2, 2] },
 };
@@ -42,6 +42,33 @@ export const SYMBOL_ORDER: readonly DreamSymbolId[] = ['fat-cows', 'lean-cows', 
 export function leanTarget(i: number): readonly [number, number, number] {
   const f = SYMBOLS['fat-cows'].items[i];
   return [f[0] + 0.6, f[1] - 0.4, f[2]];
+}
+
+/** Across the row of the fat cows, away from the viewer. */
+const ACROSS = [0.5, -0.867] as const;
+
+/**
+ * A lean cow on its way (`devour` 0..1): all of them walk along behind the fat ones, one after
+ * the other, until each is behind its own, and then come over it. Returns x, z, heading, and
+ * how much it is walking.
+ */
+export function leanWay(i: number, devour: number): readonly [number, number, number, number] {
+  const [ax, az, yaw] = SYMBOLS['lean-cows'].items[i];
+  const [cx, cz] = leanTarget(i);
+  const [bx, bz] = [cx + ACROSS[0] * 4.4, cz + ACROSS[1] * 4.4];
+  const along = smoothstep(0.02, 0.52, devour);
+  const over = smoothstep(0.5 + i * 0.03, 0.72 + i * 0.03, devour);
+  const x = ax + (bx - ax) * along + (cx - bx) * over;
+  const z = az + (bz - az) * along + (cz - bz) * over;
+  const heading = Math.atan2(bx - ax, bz - az);
+  const turn = wrapAngle(Math.atan2(cx - bx, cz - bz) - heading) * smoothstep(0, 0.35, over);
+  // From how it stands into its walk, and round to the fat one.
+  return [x, z, yaw + wrapAngle(heading - yaw) * smoothstep(0, 0.08, along) + turn, (along > 0 && along < 1) || (over > 0 && over < 1) ? 1 : 0];
+}
+
+/** How far a fat cow has faded as its lean one comes over it. */
+export function eaten(i: number, devour: number): number {
+  return smoothstep(0.52 + i * 0.03, 0.74 + i * 0.03, devour);
 }
 
 export const WATER_Z = -46;

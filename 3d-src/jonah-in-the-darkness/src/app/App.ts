@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
+import { Collision } from '../controls/Collision';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { SwimController } from '../controls/SwimController';
@@ -34,18 +35,19 @@ import { Director } from '../narrative/Director';
 import { HOTSPOTS, VIEWPOINTS, VIEWPOINT_IDS, lookAngles } from '../narrative/hotspots';
 import { UI } from '../ui/UI';
 import { LuminousLight } from '../world/creatures/LuminousLight';
+import { FishBody } from '../world/creatures/fishShape';
 import { Whale } from '../world/creatures/Whale';
 import { Particles } from '../world/effects/Particles';
 import { Sky, createSkyUniforms } from '../world/environment/Sky';
 import { Terrain } from '../world/environment/Terrain';
 import { TimeOfDay } from '../world/environment/TimeOfDay';
-import { TOWN, distanceToShore, terrainHeight } from '../world/layout';
+import { TOWN, distanceToShore } from '../world/layout';
 import { Gourd } from '../world/objects/Gourd';
 import { Ship } from '../world/objects/Ship';
 import { Town } from '../world/objects/Town';
 import { Ocean, createShoreTexture } from '../world/ocean/Ocean';
 import { waveHeight } from '../world/ocean/waves';
-import { FREE_SHIP, createStoryState, evaluateStory, insideCavity, worldToWhaleLocal } from '../world/story';
+import { FREE_SHIP, createStoryState, evaluateStory, insideCavity, seaScale, worldToWhaleLocal } from '../world/story';
 import type { WebGLSupport } from './capabilities';
 import { Picture } from '../gfx/PostFX';
 import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, qualityProfile, type DeviceInfo } from './quality';
@@ -101,6 +103,7 @@ export class App {
   private particles!: Particles;
   private markers!: HotspotMarkers;
   private input!: InputManager;
+  private collision!: Collision;
   private swim!: SwimController;
   private picker!: Picker;
   private rig!: CameraRig;
@@ -119,6 +122,8 @@ export class App {
   private sceneId: SceneId = 'free-night';
   private freeWorldState: FreeWorld = 'night';
   private freeTime = 0;
+  /** How fast the fish swims in free exploration (0..1): it waits for whoever is in its way. */
+  private fishPace = 1;
   private introTime = 0;
   private mode: Mode = 'loading';
   private medium: Medium = 'air';
@@ -244,7 +249,14 @@ export class App {
     });
     this.input.setLookSettings(this.settings.lookSensitivity, this.settings.reverseDrag);
     this.ui.setTouchActive(this.input.touchActive);
-    this.swim = new SwimController(this.camera);
+    this.collision = new Collision({
+      ground: (x, z) => this.terrain.heightAt(x, z),
+      standing: [...this.terrain.solids, ...this.town.solids],
+      gourd: this.gourd.solids,
+      ship: this.ship,
+      fish: new FishBody(),
+    });
+    this.swim = new SwimController(this.camera, this.collision);
     this.swim.speedMultiplier = this.settings.walkSpeed;
     this.input.controls.enableGoingTo({ renderer: this.renderer, scene: this.scene, go: (point) => this.swim.goTo(point, this.settings.reducedMotion) });
     this.picker = new Picker({
@@ -256,6 +268,8 @@ export class App {
       getFocus: (s, out) => this.world.getFocus(s, out),
       getFrame: (f, out) => this.world.getFrame(f, out),
       clampCamera: (p) => this.world.clampCamera(p),
+      air: this.collision,
+      foresee: (seconds) => this.evaluate(seconds),
     });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
@@ -312,6 +326,14 @@ export class App {
     this.sceneId = scene;
     evaluateStory(scene, 0, this.time, this.story);
     this.seaScale = this.story.sea;
+    this.collision.place(this.story);
+  }
+
+  /** The story `ahead` seconds from now, on the sea as it is. */
+  private evaluate(ahead = 0): void {
+    evaluateStory(this.sceneId, this.sceneTime() + ahead, this.time + ahead, this.story);
+    this.story.sea = this.seaScale;
+    this.collision.place(this.story);
   }
 
   private sceneTime(): number {
@@ -377,7 +399,7 @@ export class App {
       return out.identity();
     },
     clampCamera: (p) => {
-      const g = terrainHeight(p.x, p.z);
+      const g = this.terrain.heightAt(p.x, p.z);
       if (p.y < g + 0.6) p.y = g + 0.6;
       if (g < -0.5) {
         const h = waveHeight(p.x, p.z, this.time, this.seaScale);
@@ -780,11 +802,13 @@ export class App {
 
     // 1. The story at this moment.
     const snap = this.input.consume(realDt);
-    if (this.mode === 'free') this.freeTime += dt;
+    if (this.mode === 'free') {
+      this.fishPace += ((this.swim.aheadOfFish ? 0 : 1) - this.fishPace) * damp(1.5, dt);
+      this.freeTime += dt * this.fishPace;
+    }
     if (this.mode === 'intro') this.introTime += realDt;
-    evaluateStory(this.sceneId, this.sceneTime(), this.time, this.story);
-    this.seaScale += (this.story.sea - this.seaScale) * damp(0.8, realDt);
-    this.story.sea = this.seaScale;
+    this.seaScale += (seaScale(this.sceneId) - this.seaScale) * damp(0.8, realDt);
+    this.evaluate();
 
     // 2. Camera.
     if (this.mode === 'guided') {
@@ -831,7 +855,7 @@ export class App {
       worldToWhaleLocal(this.p3, st.whale.pos, st.whale.yaw, st.whale.pitch, this.p3b);
       if (insideCavity(this.p3b, 1.02)) medium = 'belly';
     }
-    if (medium === 'air' && cam.y < sea && terrainHeight(cam.x, cam.z) < cam.y) medium = 'water';
+    if (medium === 'air' && cam.y < sea && this.terrain.heightAt(cam.x, cam.z) < cam.y) medium = 'water';
     this.medium = medium;
     const depth = Math.max(0, sea - cam.y);
 
@@ -887,7 +911,8 @@ export class App {
     this.particles.setState(st, medium === 'water', fogDensity, this.tmpColor.copy(v.uwFog).multiplyScalar(3));
 
     // 6. Fade and vignette.
-    const fadeStep = realDt * this.fadeSpeed;
+    // Played faster, the story also fades faster, or it would pass through the fish before it is dark.
+    const fadeStep = realDt * speed * this.fadeSpeed;
     if (this.fade < this.fadeTarget) this.fade = Math.min(this.fadeTarget, this.fade + fadeStep);
     else if (this.fade > this.fadeTarget) this.fade = Math.max(this.fadeTarget, this.fade - fadeStep);
     if (this.opts.vignette) {

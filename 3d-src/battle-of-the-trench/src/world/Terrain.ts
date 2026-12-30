@@ -1,23 +1,25 @@
 /**
- * Terrain mesh from baseHeight(): a square grid warped to be finest near the
- * middle of the trench and the camp (cell size grows with distance), clipped
- * to a disc, plus a low-detail ring out to the horizon.
+ * The land as far as the horizon, in squares that are fine beside the trench, the
+ * camps, the town and the strongholds and grow coarser with the distance from them.
+ * Every square hides the joints to coarser neighbours behind a short skirt.
  *
  * The trench corridor is cut out of this mesh: the Trench module draws that
  * strip with the same colours and shader, so the seam is invisible and the
  * pit can be dug without the terrain poking through.
  *
- * Vertex colours paint silt and gravel on the plain, darker soil in the palm
- * groves, worn tracks and the shallow watercourse; `aRock` marks basalt (lava
- * fields, Mount Sal', steep far hills), shaded procedurally (shaders.ts).
+ * Vertex colours paint silt and gravel on the plain, trampled ground and bare
+ * rock; `aRock` marks basalt (lava fields, Mount Sal', the mountains), shaded
+ * procedurally (shaders.ts). The ways, the beds and the soil of the gardens are
+ * finer than the mesh: the shader takes them from the map (coverPixels in land.ts).
  */
-import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshStandardMaterial } from 'three';
+import { BufferAttribute, BufferGeometry, Color, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, Vector4, type IUniform } from 'three';
 import type { FrameContext, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { clamp01, distToSegment, smoothstep } from '../core/math';
 import { worldNoise } from '../core/noise';
-import { BELIEVERS_CAMP, GHATAFAN_CAMP, GROVES, PATHS, QURAYSH_CAMP, SETTLEMENT, STRONGHOLDS, TRENCH, UHUD, WADI, WORLD } from './layout';
-import { baseHeight, harraMask, rampWeight, salRadius, trenchDistance } from './terrainHeight';
+import { BELIEVERS_CAMP, GHATAFAN_CAMP, ORIGIN, PATHS, QURAYSH_CAMP, SAL, SETTLEMENT, STRONGHOLDS, TRENCH, UHUD, beyondPlay, trenchReach } from './layout';
+import { baseHeight, harraMask, hillAt, rampWeight, reckonHeight, trenchDistance } from './terrainHeight';
+import { coverPixels } from './yathrib/land';
 import { BASALT_GLSL, GROUND_GLSL, patchSurface } from './shaders';
 import { addRelief } from '../gfx/relief';
 
@@ -33,9 +35,7 @@ const C = {
   siltDark: srgb(0x9e8668),
   gravel: srgb(0x8d7c69),
   path: srgb(0xb9a382),
-  soil: srgb(0x7c6650),
   scrub: srgb(0x7f7a52),
-  wadi: srgb(0xaa9a83),
   trampled: srgb(0xa58d6f),
   basalt: srgb(0x4a3f37),
   far: srgb(0x9a7f62),
@@ -45,34 +45,17 @@ const C = {
 
 const tmp = new Color();
 
+/** Metres to the nearest track of the story (those of the map are drawn by the shader). */
 function pathDistance(x: number, z: number): number {
   let best = Infinity;
-  for (const p of PATHS) {
-    for (let i = 0; i < p.length - 1; i++) {
-      const d = distToSegment(x, z, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]);
-      if (d < best) best = d;
-    }
-  }
+  for (const p of PATHS) for (let i = 0; i < p.length - 1; i++) best = Math.min(best, distToSegment(x, z, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]));
   return best;
-}
-
-/** 0..1 inside a palm grove (soft edges, broken up by noise). */
-export function groveMask(x: number, z: number): number {
-  let m = 0;
-  for (const g of GROVES) {
-    const dx = (x - g.c[0]) / g.rx;
-    const dz = (z - g.c[1]) / g.rz;
-    const q = Math.sqrt(dx * dx + dz * dz) + worldNoise.noise(x * 0.01 + 4, z * 0.01 - 2) * 0.25;
-    m = Math.max(m, 1 - smoothstep(0.7, 1.05, q));
-  }
-  return m;
 }
 
 /** Ground colour and rockiness (0..1 basalt) at (x, z). Shared with the trench strip. */
 export function groundColor(x: number, z: number, ny: number, out: Color): { color: Color; rock: number } {
   const n1 = worldNoise.fbm(x * 0.006 + 11, z * 0.006 - 4, 3);
   const n2 = worldNoise.noise(x * 0.05, z * 0.05);
-  const r = Math.hypot(x, z);
   out.copy(C.silt).lerp(C.siltDark, clamp01(0.5 + n1 * 1.2));
   // Broad, pale crusts and darker damp hollows break up the plain.
   const crust = worldNoise.noise(x * 0.0025 + 1.3, z * 0.0025 - 6.1);
@@ -82,8 +65,6 @@ export function groundColor(x: number, z: number, ny: number, out: Color): { col
   out.lerp(C.gravel, reg * 0.5 * smoothstep(-100, -400, z));
   // Scrub on the plain.
   out.lerp(C.scrub, smoothstep(0.35, 0.75, worldNoise.noise(x * 0.02 + 5, z * 0.02 - 1)) * 0.25);
-  // Darker, watered soil in the palm groves.
-  out.lerp(C.soil, groveMask(x, z) * 0.75);
   // Trampled ground around the settlement and the camps.
   const ds = Math.hypot(x - SETTLEMENT.center[0], z - SETTLEMENT.center[1]);
   out.lerp(C.trampled, (1 - smoothstep(SETTLEMENT.radius * 0.6, SETTLEMENT.radius * 1.1, ds)) * 0.45);
@@ -94,30 +75,20 @@ export function groundColor(x: number, z: number, ny: number, out: Color): { col
     out.lerp(C.trampled, (1 - smoothstep(cp.radius * 0.7, cp.radius * 1.15, d + n2 * 8)) * 0.22);
   }
   const dsh = Math.hypot(x - STRONGHOLDS.center[0], z - STRONGHOLDS.center[1]);
-  out.lerp(C.trampled, (1 - smoothstep(40, 70, dsh)) * 0.4);
-  // The dry watercourse.
-  if (z < -500) {
-    let best = Infinity;
-    for (let i = 0; i < WADI.length - 1; i++) best = Math.min(best, distToSegment(x, z, WADI[i][0], WADI[i][1], WADI[i + 1][0], WADI[i + 1][1]));
-    out.lerp(C.wadi, (1 - smoothstep(4, 26, best + n2 * 4)) * 0.7);
-  }
+  const court = 1 - smoothstep(48, 74, dsh);
   // Worn tracks.
-  const dp = pathDistance(x, z);
-  out.lerp(C.path, (1 - smoothstep(1.2, 3.2, dp + n2 * 0.7)) * 0.45);
-  // Basalt: lava fields, Mount Sal' and the steep far hills.
-  let rock = harraMask(x, z);
-  const q = salRadius(x, z);
-  rock = Math.max(rock, (1 - smoothstep(0.7, 1.05, q)) * (0.55 + 0.45 * (1 - ny)));
-  if (r > 1300) {
-    out.lerp(C.far, smoothstep(1300, 2600, r) * 0.6);
-    rock = Math.max(rock, smoothstep(0.95, 0.75, ny) * smoothstep(1300, 2000, r));
-    // Uhud: bare reddish granite and dark rock, not sand.
-    const uh = Math.hypot((x - UHUD.center[0]) / (UHUD.halfLength * 1.05), (z - UHUD.center[1]) / (UHUD.halfDepth * 1.3));
-    const onUhud = 1 - smoothstep(0.75, 1.05, uh);
-    out.lerp(C.granite, onUhud * 0.85);
-    rock = Math.max(rock, onUhud * 0.35);
-  }
+  out.lerp(C.path, (1 - smoothstep(1.2, 3.2, pathDistance(x, z) + n2 * 0.7)) * 0.45);
+  // Basalt: the lava fields and Mount Sal'. The ground inside the strongholds is trodden earth.
+  const lava = harraMask(x, z) * (1 - 0.8 * court);
+  const hill = hillAt(x, z);
+  const north = smoothstep(-1500, -2600, z);
+  let rock = Math.max(lava, hill * (0.55 + 0.45 * (1 - ny)) * (1 - 0.65 * north));
+  // Uhud: bare reddish granite and dark rock, not sand.
+  out.lerp(C.granite, hill * north * 0.85);
+  // Steep far hills.
+  rock = Math.max(rock, smoothstep(0.95, 0.75, ny) * smoothstep(1300, 2000, Math.hypot(x, z)) * (1 - 0.65 * north * hill));
   out.lerp(C.basalt, rock * 0.85);
+  out.lerp(C.trampled, court * 0.75);
   const v = 0.95 + n2 * 0.05;
   out.r *= v;
   out.g *= v;
@@ -125,9 +96,32 @@ export function groundColor(x: number, z: number, ny: number, out: Color): { col
   return { color: out, rock };
 }
 
+let cover: { uCover: IUniform<DataTexture>; uCoverBox: IUniform<Vector4> } | null = null;
+/** The ways, gardens and beds of the map for the ground shader (shared by the terrain and the trench strip). */
+export function groundUniforms(): NonNullable<typeof cover> {
+  if (cover) return cover;
+  const { data, nx, nz, x0, z0, cell } = coverPixels();
+  const map = new DataTexture(data, nx, nz);
+  map.magFilter = LinearFilter;
+  map.minFilter = LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
+  cover = { uCover: { value: map }, uCoverBox: { value: new Vector4(x0 - ORIGIN[0], z0 - ORIGIN[1], 1 / (nx * cell), 1 / (nz * cell)) } };
+  return cover;
+}
+export const GROUND_HEADER = 'uniform sampler2D uCover;\nuniform vec4 uCoverBox;';
+
 /** Surface material for the ground (also used by the trench strip, with a dig term). */
 export function groundAlbedoGlsl(): string {
-  return `float hh;
+  return `vec2 cuv = (vThWorld.xz - uCoverBox.xy) * uCoverBox.zw;
+  if (cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0) {
+    vec4 cv = texture2D(uCover, cuv);
+    float ragged = 1.6 * (bt_vnoise(vThWorld * 0.31) - 0.5);
+    diffuseColor.rgb = mix(diffuseColor.rgb, bt_srgb(vec3(0.486, 0.4, 0.314)), 0.75 * smoothstep(0.1, 0.9, cv.g + 0.12 * ragged));
+    diffuseColor.rgb = mix(diffuseColor.rgb, bt_srgb(vec3(0.667, 0.604, 0.514)), 0.7 * (1.0 - smoothstep(-3.0, 6.0, cv.b * 31.9 - 8.0 + 2.0 * ragged)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, bt_srgb(vec3(0.74, 0.655, 0.53)), 0.62 * (1.0 - smoothstep(0.2, 3.8, cv.r * 31.9 - 8.0 + ragged)));
+  }
+  float hh;
   float k = bt_groundK(vThWorld, thWN, hh);
   thAlbedo = vec3(k);
   if (vRock > 0.01) {
@@ -137,6 +131,120 @@ export function groundAlbedoGlsl(): string {
     hh = mix(hh, hb, vRock);
   }
   thBump = hh;`;
+}
+
+/** Cells along each side of a square. */
+const N = 32;
+/** The largest squares: 4096 m, with cells of 128 m. */
+const LARGEST = 4096;
+
+/** The size a cell may have at a distance of (up to) `r` around a point (m). */
+function cellFor(x: number, z: number, r: number, share: number): number {
+  const line = trenchReach(x, z) - r;
+  let cell = line < 50 ? 4 : line < 240 * share ? 8 : line < 1000 * share ? 16 : line < 2600 * share ? 32 : line < 5200 ? 64 : 128;
+  const near = (at: readonly [number, number], reach: number, to: number): void => {
+    if (Math.hypot(x - at[0], z - at[1]) - r < reach) cell = Math.min(cell, to);
+  };
+  near(SETTLEMENT.center, 200 * share, 8);
+  near(STRONGHOLDS.center, 170 * share, 8);
+  near(SAL.center, 330 * share, 8);
+  for (const camp of [QURAYSH_CAMP, GHATAFAN_CAMP]) near(camp.center, 120 * share, 8);
+  const out = beyondPlay(x, z) - r;
+  cell = Math.min(cell, out < 0 ? 16 : out < 1300 * share ? 32 : out < 3600 ? 64 : 128);
+  // The mountain on the horizon keeps its crests.
+  if (Math.abs(x - UHUD.center[0]) - r < UHUD.halfLength && Math.abs(z - UHUD.center[1]) - r < UHUD.halfDepth) cell = Math.min(cell, 32);
+  return cell;
+}
+
+/** Every square of the land: its corner and its size. */
+function squares(level: QualityProfile['level']): Array<readonly [number, number, number]> {
+  const out: Array<readonly [number, number, number]> = [];
+  const [share, coarser] = level === 'high' ? [1, 1] : level === 'medium' ? [0.6, 1] : [0.6, 2];
+  const split = (x: number, z: number, size: number): void => {
+    const half = size / 2;
+    if (size / N > cellFor(x + half, z + half, half * Math.SQRT2, share) * coarser) for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) split(x + i * half, z + j * half, half);
+    else out.push([x, z, size]);
+  };
+  for (let x = -2; x < 3; x++) for (let z = -2; z < 3; z++) split(x * LARGEST, z * LARGEST, LARGEST);
+  return out;
+}
+
+/** Is a triangle inside the trench corridor (drawn by the Trench module)? */
+function isCut(a: number, b: number, c: number, xm: number): boolean {
+  if (xm < TRENCH.x0 - 3 || xm > TRENCH.x1 + 3) return false;
+  const w = TRENCH.rim + 1.5 + rampWeight(xm) * 13;
+  if (Math.min(Math.abs(a), Math.abs(b), Math.abs(c)) < w) return true;
+  return Math.min(a, b, c) < 0 && Math.max(a, b, c) > 0 && Math.max(Math.abs(a), Math.abs(b), Math.abs(c)) < 22;
+}
+
+function buildSquare(x0: number, z0: number, size: number): BufferGeometry {
+  const cell = size / N;
+  const n = N + 1;
+  // Heights with one more row on every side, for the slopes at the edge.
+  const m = n + 2;
+  const reckon = cell > 8 ? reckonHeight : baseHeight;
+  const h = new Float32Array(m * m);
+  for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) h[j * m + i] = reckon(x0 + (i - 1) * cell, z0 + (j - 1) * cell);
+  const total = n * n + 4 * n;
+  const pos = new Float32Array(total * 3);
+  const nor = new Float32Array(total * 3);
+  const col = new Float32Array(total * 3);
+  const rockA = new Float32Array(total);
+  const cross = z0 < 400 && z0 + size > -200 && x0 < TRENCH.x1 + 40 && x0 + size > TRENCH.x0 - 40;
+  const off = new Float32Array(n * n).fill(1e4);
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      const k = j * n + i;
+      const at = (j + 1) * m + i + 1;
+      const x = x0 + i * cell;
+      const z = z0 + j * cell;
+      const nx = h[at - 1] - h[at + 1];
+      const nz = h[at - m] - h[at + m];
+      const len = Math.hypot(nx, 2 * cell, nz);
+      pos.set([x, h[at], z], k * 3);
+      nor.set([nx / len, (2 * cell) / len, nz / len], k * 3);
+      const { color, rock } = groundColor(x, z, (2 * cell) / len, tmp);
+      col.set([color.r, color.g, color.b], k * 3);
+      rockA[k] = rock;
+      if (cross) off[k] = trenchDistance(x, z);
+    }
+  }
+  const idx: number[] = [];
+  const face = (a: number, b: number, c: number): void => {
+    if (cross && isCut(off[a], off[b], off[c], (pos[a * 3] + pos[b * 3] + pos[c * 3]) / 3)) return;
+    idx.push(a, b, c);
+  };
+  for (let j = 0; j < N; j++) {
+    for (let i = 0; i < N; i++) {
+      const a = j * n + i;
+      face(a, a + n, a + 1);
+      face(a + 1, a + n, a + n + 1);
+    }
+  }
+  // The skirt: the edge once more, a little lower, seen from both sides.
+  const deep = 0.6 + cell * 0.3;
+  for (let side = 0; side < 4; side++) {
+    for (let i = 0; i < n; i++) {
+      const top = side === 0 ? i : side === 1 ? N * n + i : side === 2 ? i * n : i * n + N;
+      const low = n * n + side * n + i;
+      for (const a of [pos, nor, col]) a.copyWithin(low * 3, top * 3, top * 3 + 3);
+      pos[low * 3 + 1] -= deep;
+      rockA[low] = rockA[top];
+      if (i === 0) continue;
+      const before = side < 2 ? top - 1 : top - n;
+      // None beside the trench: it would hang into the pit, and there are no joints there.
+      if (Math.min(Math.abs(off[top]), Math.abs(off[before])) < 45) continue;
+      idx.push(before, top, low - 1, top, low, low - 1, top, before, low - 1, low, top, low - 1);
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(pos, 3));
+  g.setAttribute('normal', new BufferAttribute(nor, 3));
+  g.setAttribute('color', new BufferAttribute(col, 3));
+  g.setAttribute('aRock', new BufferAttribute(rockA, 1));
+  g.setIndex(idx);
+  g.computeBoundingSphere();
+  return g;
 }
 
 export class Terrain implements SceneModule {
@@ -152,7 +260,8 @@ export class Terrain implements SceneModule {
       uniforms: opts.uniforms,
       key: 'bt-ground',
       functions: GROUND_GLSL + BASALT_GLSL,
-      fragmentHeader: 'varying float vRock;',
+      fragmentHeader: `${GROUND_HEADER}\nvarying float vRock;`,
+      extra: groundUniforms(),
       albedo: groundAlbedoGlsl(),
       bumpScale: 0.75,
       detailOctaves: q.detailOctaves,
@@ -162,143 +271,13 @@ export class Terrain implements SceneModule {
     });
     addRelief(this.material, { kind: 'ground', level: q.level, strength: 0.85 });
 
-    const disc = this.buildDisc(q.terrainSegments);
-    const ring = this.buildRing(q.level === 'low' ? 200 : q.level === 'medium' ? 320 : 420, q.level === 'low' ? 34 : q.level === 'medium' ? 52 : 64);
-    for (const g of [disc, ring]) {
+    for (const [x, z, size] of squares(q.level)) {
+      const g = buildSquare(x, z, size);
       this.geometries.push(g);
       const m = new Mesh(g, this.material);
       m.receiveShadow = q.shadows;
       this.object.add(m);
     }
-  }
-
-  private buildDisc(segments: number): BufferGeometry {
-    const R = WORLD.terrainRadius;
-    const n = segments + 1;
-    const warp = (i: number): number => {
-      const u = (i / segments) * 2 - 1;
-      return Math.sign(u) * Math.pow(Math.abs(u), 1.35) * R;
-    };
-    const coords = new Float64Array(n);
-    for (let i = 0; i < n; i++) coords[i] = warp(i);
-    const pos = new Float32Array(n * n * 3);
-    const nor = new Float32Array(n * n * 3);
-    const col = new Float32Array(n * n * 3);
-    const rockA = new Float32Array(n * n);
-    const keep = new Uint8Array(n * n);
-    const dist = new Float32Array(n * n);
-    const inX = new Uint8Array(n * n);
-    for (let j = 0; j < n; j++) {
-      for (let i = 0; i < n; i++) {
-        const k = j * n + i;
-        const x = coords[i];
-        const z = coords[j];
-        const cell = Math.max(coords[Math.min(n - 1, i + 1)] - coords[i], 1);
-        if (Math.hypot(x, z) > R + cell * 1.5) continue;
-        keep[k] = 1;
-        const h = baseHeight(x, z);
-        const e = Math.max(1.5, cell * 0.5);
-        const nx = baseHeight(x - e, z) - baseHeight(x + e, z);
-        const nz = baseHeight(x, z - e) - baseHeight(x, z + e);
-        const len = Math.hypot(nx, 2 * e, nz);
-        pos[k * 3] = x;
-        pos[k * 3 + 1] = h;
-        pos[k * 3 + 2] = z;
-        nor[k * 3] = nx / len;
-        nor[k * 3 + 1] = (2 * e) / len;
-        nor[k * 3 + 2] = nz / len;
-        const { color, rock } = groundColor(x, z, (2 * e) / len, tmp);
-        col[k * 3] = color.r;
-        col[k * 3 + 1] = color.g;
-        col[k * 3 + 2] = color.b;
-        rockA[k] = rock;
-        dist[k] = trenchDistance(x, z);
-        inX[k] = x > TRENCH.x0 - 3 && x < TRENCH.x1 + 3 ? 1 : 0;
-      }
-    }
-    // Is this triangle inside the trench corridor (drawn by the Trench module)?
-    const cut = (a: number, b: number, c: number): boolean => {
-      if (!inX[a] && !inX[b] && !inX[c]) return false;
-      const da = dist[a];
-      const db = dist[b];
-      const dc = dist[c];
-      const xm = (pos[a * 3] + pos[b * 3] + pos[c * 3]) / 3;
-      const w = TRENCH.rim + 1.5 + rampWeight(xm) * 13;
-      const minAbs = Math.min(Math.abs(da), Math.abs(db), Math.abs(dc));
-      if (minAbs < w) return true;
-      const maxAbs = Math.max(Math.abs(da), Math.abs(db), Math.abs(dc));
-      const straddle = Math.min(da, db, dc) < 0 && Math.max(da, db, dc) > 0;
-      return straddle && maxAbs < 22;
-    };
-    const idx: number[] = [];
-    for (let j = 0; j < n - 1; j++) {
-      for (let i = 0; i < n - 1; i++) {
-        const a = j * n + i;
-        const b = a + 1;
-        const c = a + n;
-        const d = c + 1;
-        if (!keep[a] || !keep[b] || !keep[c] || !keep[d]) continue;
-        if (!cut(a, c, b)) idx.push(a, c, b);
-        if (!cut(b, c, d)) idx.push(b, c, d);
-      }
-    }
-    const g = new BufferGeometry();
-    g.setAttribute('position', new BufferAttribute(pos, 3));
-    g.setAttribute('normal', new BufferAttribute(nor, 3));
-    g.setAttribute('color', new BufferAttribute(col, 3));
-    g.setAttribute('aRock', new BufferAttribute(rockA, 1));
-    g.setIndex(idx);
-    g.computeBoundingSphere();
-    return g;
-  }
-
-  private buildRing(segments: number, rings: number): BufferGeometry {
-    const r0 = WORLD.terrainRadius - 40;
-    const r1 = WORLD.farRadius;
-    const n = segments;
-    const pos: number[] = [];
-    const nor: number[] = [];
-    const col: number[] = [];
-    const rockA: number[] = [];
-    for (let j = 0; j <= rings; j++) {
-      // Rings get wider with distance.
-      const t = j / rings;
-      const r = r0 + (r1 - r0) * t * t;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const x = Math.cos(a) * r;
-        const z = Math.sin(a) * r;
-        // Tuck the inner edge under the detailed disc.
-        const h = baseHeight(x, z) - (j === 0 ? 0.8 : 0);
-        const e = 8 + r * 0.01;
-        const nx = baseHeight(x - e, z) - baseHeight(x + e, z);
-        const nz = baseHeight(x, z - e) - baseHeight(x, z + e);
-        const len = Math.hypot(nx, 2 * e, nz);
-        pos.push(x, h, z);
-        nor.push(nx / len, (2 * e) / len, nz / len);
-        const { color, rock } = groundColor(x, z, (2 * e) / len, tmp);
-        col.push(color.r, color.g, color.b);
-        rockA.push(rock);
-      }
-    }
-    const idx: number[] = [];
-    for (let j = 0; j < rings; j++) {
-      for (let i = 0; i < n; i++) {
-        const a = j * n + i;
-        const b = j * n + ((i + 1) % n);
-        const c = (j + 1) * n + i;
-        const d = (j + 1) * n + ((i + 1) % n);
-        idx.push(a, b, c, b, d, c);
-      }
-    }
-    const g = new BufferGeometry();
-    g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
-    g.setAttribute('normal', new BufferAttribute(new Float32Array(nor), 3));
-    g.setAttribute('color', new BufferAttribute(new Float32Array(col), 3));
-    g.setAttribute('aRock', new BufferAttribute(new Float32Array(rockA), 1));
-    g.setIndex(idx);
-    g.computeBoundingSphere();
-    return g;
   }
 
   /** The shared ground material (the trench strip clones its look). */
@@ -313,6 +292,7 @@ export class Terrain implements SceneModule {
   dispose(): void {
     for (const g of this.geometries) g.dispose();
     this.material.dispose();
+    cover?.uCover.value.dispose();
     this.object.clear();
   }
 }

@@ -1,13 +1,13 @@
 /**
  * The ground, 0 at the drying floor in the middle of the oasis. The land is the real one:
  * heights measured from space (reliefData.ts), sharpened with the ridges, gullies and
- * boulders that so coarse a measurement leaves out. The valleys are cut into it and the
- * lava lies on it where cover.ts has them.
+ * boulders that so coarse a measurement leaves out. The valleys and the trench are cut
+ * into it and the lava lies on it where cover.ts has them.
  */
 import { clamp, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
 import { worldNoise } from '../core/simplex';
-import { bedAt, bedDepth, lavaIn } from './cover';
+import { bedAt, bedDepth, ditchAt, dugAt, lavaIn } from './cover';
 import { FAR, NEAR, type ReliefGrid } from './reliefData';
 
 interface Grid {
@@ -94,6 +94,24 @@ const KNOLLS: ReadonlyArray<readonly [number, number, number, number, number]> =
   [-774, -1465, 46, 34, 11], // Dhubab
 ];
 
+/** Half the width of the trench at its top and at its floor, and its depth: its sides have begun to crumble. */
+export const DITCH = { top: 3.3, floor: 0.8, deep: 1.9 } as const;
+/** The earth thrown up beside it: the middle of the bank, half its width and its height. */
+export const BANK = { mid: 6.6, half: 3, up: 1.25 } as const;
+
+/** What the trench takes from the ground at a point, or its bank adds to it. */
+function trench(x: number, z: number): number {
+  const d = ditchAt(x, z);
+  if (Math.abs(d) > 12) return 0;
+  const k = dugAt(x, z);
+  if (k <= 0) return 0;
+  // Neither edge runs quite straight.
+  const at = d + 0.45 * rough.noise(x / 6.5, z / 6.5);
+  const cut = clamp((DITCH.top - Math.abs(at)) / (DITCH.top - DITCH.floor), 0, 1);
+  const bank = Math.max(0, 1 - ((at - BANK.mid) / BANK.half) ** 2);
+  return k * (BANK.up * bank * (0.86 + 0.24 * rough.noise(x / 11, z / 11)) - DITCH.deep * cut);
+}
+
 /** Height of the ground at (x, z) in metres. */
 export function terrainHeight(x: number, z: number): number {
   const { h, floor } = measured(x, z);
@@ -127,7 +145,7 @@ export function terrainHeight(x: number, z: number): number {
     const cut = 1 - smoothstep(-2.5, 7 + 3 * rough.noise(x / 26, z / 26), bed);
     if (cut > 0) y -= cut * (bedDepth(x, z) - 0.35 * rough.noise(x / 19, z / 19));
   }
-  return y;
+  return y + trench(x, z);
 }
 
 /** Broad level of the land, without its hills: where haze gathers. */

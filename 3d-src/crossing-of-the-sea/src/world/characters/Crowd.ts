@@ -23,7 +23,7 @@ const COATS = [0xffffff, 0xe6d8c6, 0xcdb79c, 0xf2e8da];
  */
 export class Crowd implements ICrowd {
   readonly object = new THREE.Group();
-  private readonly t: Travellers;
+  readonly t: Travellers;
   private _formation: CrowdFormation = 'hidden';
   private readonly specs: Record<Exclude<CrowdFormation, 'hidden'>, FormationSpec>;
 

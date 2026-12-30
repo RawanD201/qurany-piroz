@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { type Bodies, PERSON_SHAPE } from '../../controls/solid/bodies';
+import type { Solid } from '../../controls/solid/solids';
 import { angleDelta, damp, degToRad } from '../../core/math';
 import type { ActorAction, ActorId, ActorPlacement, FollowSubject, FrameContext } from '../../core/types';
-import { WORKERS, type WorkerTask } from '../layout';
+import { WORKERS, type WorkerPlacement, type WorkerTask } from '../layout';
 import { COMPANION_STYLE, Figure, OWNER_STYLE, WORK_POSES } from './Figure';
 
 /** Walking pace of the two men (m/s). */
@@ -33,6 +35,8 @@ const WORKER_ROBES = [0x6e5a44, 0x5a4c3c, 0x7a6a52, 0x4e463c, 0x665846, 0x726250
 export class Characters {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
+  /** The labourers with what they carry, while they are shown. */
+  readonly solids: Solid[] = [];
   private readonly actors: Record<ActorId, Actor>;
   private readonly workers: THREE.Mesh;
   private readonly workerMat: THREE.MeshStandardMaterial;
@@ -60,7 +64,9 @@ export class Characters {
       fig.setPoseDef(WORK_POSES[w.task]);
       const g = fig.bake();
       fig.dispose();
+      this.addSolid(g, w);
       for (const extra of this.props(w.task)) {
+        this.addSolid(extra, w);
         parts.push(extra.applyMatrix4(placeMatrix(w.x, ground(w.x, w.z), w.z, w.yawDeg)));
       }
       g.applyMatrix4(placeMatrix(w.x, ground(w.x, w.z), w.z, w.yawDeg));
@@ -111,6 +117,27 @@ export class Characters {
       out.push(colorize(stick, 0x6a5038));
     }
     return out;
+  }
+
+  /** A labourer, or a thing beside them, takes up as much room as it is wide (before it is put in its place). */
+  private addSolid(g: THREE.BufferGeometry, w: WorkerPlacement): void {
+    g.computeBoundingBox();
+    const { min, max } = g.boundingBox as THREE.Box3;
+    const rot = degToRad(w.yawDeg);
+    const [cx, cz] = [(min.x + max.x) / 2, (min.z + max.z) / 2];
+    const y = this.ground(w.x, w.z);
+    this.solids.push({
+      kind: 'rect', x: w.x + cx * Math.cos(rot) + cz * Math.sin(rot), z: w.z - cx * Math.sin(rot) + cz * Math.cos(rot), rot,
+      hw: (max.x - min.x) / 2, hd: (max.z - min.z) / 2, y0: y + min.y, y1: y + max.y, when: () => this.workers.visible,
+    });
+  }
+
+  /** Enters the two men where they are at this moment. */
+  enter(bodies: Bodies): void {
+    for (const id of ['owner', 'companion'] as const) {
+      const a = this.actors[id];
+      if (a.visible) bodies.add(a, a.x, a.z, a.yaw, PERSON_SHAPE, 1.15, this.ground(a.x, a.z) + 1.85);
+    }
   }
 
   setWorkersVisible(v: boolean): void {

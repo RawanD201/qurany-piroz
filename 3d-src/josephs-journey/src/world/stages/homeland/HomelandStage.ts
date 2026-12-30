@@ -6,11 +6,12 @@
  */
 import type { Mesh} from 'three';
 import { BufferAttribute, BufferGeometry, MeshStandardMaterial, Vector3 } from 'three';
-import type { FrameContext, StageLighting } from '../../../core/types';
-import { clamp01, mulberry32, smoothstep } from '../../../core/math';
+import type { EnvState, FrameContext, StageLighting } from '../../../core/types';
+import { clamp01, damp, mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
-import { FOLD, HEARTH, HOMELAND_LAYOUT, PATH_OUT, RISE, TENTS, TREES, homelandGround, type TentDef } from './layout';
+import { FOLD, HEARTH, HOMELAND_LAYOUT, PATH_OUT, RISE, TENTS, TREES, homelandGround, tentRoof, tentSolids, type TentDef } from './layout';
+import { flock, type Flock } from './flock';
 import { buildHorizon, buildTerrain, mixHex } from '../../kit/terrain';
 import { createSurfaceMaterial } from '../../kit/surface';
 import { GeoBuilder, tint } from '../../kit/geo';
@@ -24,6 +25,8 @@ import { rockGeometry } from '../../kit/rocks';
 import type { PointLightSpec } from '../lights';
 
 const SHEEP = 22;
+/** Height of the visitor's eyes. */
+const EYE = 1.7;
 
 export class HomelandStage extends BaseStage {
   readonly lighting: StageLighting = { sky: true, daylight: 1, interiorAmbient: 0.25, fog: 1, shadowRadius: 46, shadowCenter: [2, 0, 8] };
@@ -36,7 +39,12 @@ export class HomelandStage extends BaseStage {
   private readonly falseShirt: Mesh;
   private readonly gladShirt: Mesh;
   private readonly bags: Mesh;
-  private readonly sheepHome: Array<[number, number, number]> = [];
+  private readonly flock: Flock;
+  /** Each sheep's own time; it stands still while the visitor is at its side. */
+  private readonly sheepTime = new Float64Array(SHEEP);
+  /** How much each one is walking, by how far it has come since the last frame. */
+  private readonly sheepWalk = new Float64Array(SHEEP);
+  private readonly sheepGone = new Float64Array(SHEEP);
 
   constructor(c: StageContext) {
     super('homeland', HOMELAND_LAYOUT, c);
@@ -177,13 +185,16 @@ export class HomelandStage extends BaseStage {
     this.sheep = new Herd({ species: 'sheep', count: SHEEP, cell: q.creatureCell * 0.7, uniforms: U, shadows: q.shadows });
     this.owned.push(this.sheep);
     this.object.add(this.sheep.mesh);
+    const home: Array<[number, number, number]> = [];
     for (let i = 0; i < SHEEP; i++) {
       const a = rand() * Math.PI * 2;
       const r = Math.sqrt(rand()) * (FOLD.r - 1.2);
-      this.sheepHome.push([FOLD.x + Math.cos(a) * r, FOLD.z + Math.sin(a) * r, rand() * 6.28]);
+      home.push([FOLD.x + Math.cos(a) * r, FOLD.z + Math.sin(a) * r, rand() * 6.28]);
     }
+    this.flock = flock(home, this.standing.solids.hit);
     this.camels = new Herd({ species: 'camelLoaded', count: 5, cell: q.creatureCell, uniforms: U, shadows: q.shadows });
     this.owned.push(this.camels);
+    this.standing.herds.push(this.sheep, this.camels);
     this.object.add(this.camels.mesh);
     const bags = new GeoBuilder();
     saddlebags(bags, -8.4, g(-8.4, 13.6), 13.6, 0.4);
@@ -224,20 +235,7 @@ export class HomelandStage extends BaseStage {
     const s = Math.sin(t.yaw);
     const W = (lx: number, lz: number): [number, number] => [t.x + lx * c + lz * s, t.z - lx * s + lz * c];
     const base = g(t.x, t.z);
-    const front = t.main ? t.h * 0.78 : t.h * 0.5;
-    const back = t.h * 0.45;
-    const poles = [-t.w / 3, 0, t.w / 3];
-    const roofH = (u: number, v: number): number => {
-      // v in -1 (back) .. +1 (front); ridge at v = 0 raised on the poles, sagging between them.
-      const ridge = t.h;
-      const edge = v > 0 ? front : back;
-      const k = Math.abs(v);
-      let h = ridge + (edge - ridge) * Math.pow(k, 0.85);
-      let sag = 1e9;
-      for (const p of poles) sag = Math.min(sag, Math.abs(u - p));
-      h -= Math.min(0.32, sag * sag * 0.06) * (1 - k * 0.5);
-      return h;
-    };
+    const { front, poles, height: roofH } = tentRoof(t);
     const pos: number[] = [];
     const idx: number[] = [];
     const col: number[] = [];
@@ -316,6 +314,7 @@ export class HomelandStage extends BaseStage {
     inner.computeVertexNormals();
     cloth.addColored(geo);
     cloth.addColored(inner, 0.8);
+    cloth.solid(...tentSolids(t, base));
     // Poles and guy ropes (as thin poles).
     for (const p of poles) {
       const [x, z] = W(p, 0);
@@ -345,21 +344,40 @@ export class HomelandStage extends BaseStage {
     this.falseShirt.visible = env.falseShirt > 0.5;
     this.gladShirt.visible = env.gladShirt > 0.5;
 
-    // Sheep: grazing slowly around the fold by day, resting inside at night.
-    const g = homelandGround;
-    const out = smoothstep(0.35, 0.8, env.campLife) * (1 - night);
+    // A sheep the visitor stands beside waits.
+    const eye = ctx.camera.position;
     for (let i = 0; i < SHEEP; i++) {
-      const [hx, hz, ph] = this.sheepHome[i];
-      const wander = t * 0.02 + ph;
-      const ox = out * (Math.cos(ph) * 10 + Math.cos(wander) * 3);
-      const oz = out * (Math.sin(ph) * 8 + 8 + Math.sin(wander * 0.8) * 3);
-      const x = hx + ox;
-      const z = hz + oz;
-      const yaw = ph + Math.sin(t * 0.05 + ph) * 0.6;
-      const walking = out * Math.max(0, Math.sin(t * 0.3 + ph * 3)) * 0.5;
-      this.sheep.set(i, x, g(x, z), z, yaw, 1, t * 4 + ph, walking, 1, out * 0.8 + (1 - out) * 0.25);
+      const { at } = this.sheep;
+      const near = Math.hypot(at[i * 6] - eye.x, at[i * 6 + 2] - eye.z) < 1.3 && Math.abs(at[i * 6 + 1] + EYE - eye.y) < 1;
+      if (!near) this.sheepTime[i] += ctx.dt;
+      const { gone } = this.flock.place(i, this.sheepOut(env));
+      const on = Math.abs(gone - this.sheepGone[i]) > 0.1 * ctx.dt ? 1 : 0;
+      this.sheepGone[i] = gone;
+      this.sheepWalk[i] = damp(this.sheepWalk[i], on, 4, ctx.dt);
     }
+    this.placeHerds(env, t);
+    this.camels.commit();
     this.sheep.commit();
+    this.bags.visible = env.homeCamels > 0.5;
+  }
+
+  /** How much of the flock is out of the fold. */
+  private sheepOut(env: Readonly<EnvState>): number {
+    return smoothstep(0.35, 0.8, env.campLife) * smoothstep(-9, -2, env.sunElevation);
+  }
+
+  protected override placeHerds(env: Readonly<EnvState>, t: number): void {
+    // Sheep: grazing beside the fold by day, resting inside at night; in and out through its opening, one behind the other.
+    const g = homelandGround;
+    const out = this.sheepOut(env);
+    for (let i = 0; i < SHEEP; i++) {
+      const s = this.flock.place(i, out);
+      const own = this.sheepTime[i];
+      const walk = this.sheepWalk[i];
+      const x = s.x + Math.cos(own * 0.05 + s.turn) * 0.1;
+      const z = s.z + Math.sin(own * 0.04 + s.turn) * 0.1;
+      this.sheep.set(i, x, g(x, z), z, s.yaw + Math.sin(own * 0.05 + s.turn) * 0.35 * (1 - walk), 1, (s.gone / 0.95) * Math.PI * 2 + s.turn, walk, 1, (out * 0.8 + (1 - out) * 0.25) * (1 - walk));
+    }
 
     // The brothers' camels by the camp when they travel.
     const m = HOMELAND_LAYOUT.marks.camels;
@@ -370,7 +388,5 @@ export class HomelandStage extends BaseStage {
       this.camels.set(i, x, g(x, z), z, m.yaw + Math.sin(i * 1.9) * 0.4, 1, t * 0.5 + i, 0, vis, 0.25 + 0.2 * Math.sin(t * 0.3 + i));
     }
     this.camels.mesh.visible = vis > 0.02;
-    this.camels.commit();
-    this.bags.visible = vis > 0.5;
   }
 }

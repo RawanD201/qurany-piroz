@@ -4,7 +4,8 @@
  * On foot, collisions slide along walls, houses and other obstacles (WalkWorld.blocked);
  * slopes steeper than ~45° and the edge of the map (WalkWorld.inBounds) stop the walker.
  * In the air W follows the look, faster the higher one is; Space rises and C sinks, and
- * double-clicking glides to what one sees.
+ * double-clicking glides to what one sees. One flies over and between houses and trees,
+ * never through them, and every glide is tried out beforehand (route).
  */
 import { Euler, Vector3, type PerspectiveCamera, type Scene, type WebGLRenderer } from 'three';
 import type { FrameContext, SpawnPoint, WalkWorld } from '../core/types';
@@ -28,6 +29,10 @@ export interface PlayerControllerOptions {
   /** Shows a short notice. */
   notify: (text: string) => void;
   texts: { up: string; down: string; flyHint: string };
+  /** How deep a body of radius `r` would reach into a person or an animal there; 0 for not at all. */
+  crowd?: (x: number, z: number, r: number) => number;
+  /** Does something behind a short fade: used where there is no open way to glide. */
+  jump: (mid: () => void) => void;
 }
 
 export type BlockReason = 'edge';
@@ -48,10 +53,19 @@ const RADIUS = 0.35;
 const CLEARANCE = 0.12;
 const STEP_UP = 0.6;
 const MAX_SUBSTEP = 0.2;
-/** Lowest flight above the ground, and the clearance needed over a house. */
+/** Lowest flight above the ground, and how high one hovers before a point in the distance. */
 const LOW = 1.8;
 const ROOF = 9.5;
 const CEILING = 950;
+/** Room kept around the eye in the air. */
+const AIR = 0.55;
+/** Nothing that people built or that grows here is this high. */
+const SKY = 30;
+/** Below this one could run into people and animals. */
+const HEADS = 3.2;
+
+type Path = (e: number) => [x: number, y: number, z: number];
+const ease = (t: number): number => t * t * (3 - 2 * t);
 
 const RISE_KEYS: Record<string, number> = { Space: 1, PageUp: 1, KeyC: -1, PageDown: -1 };
 
@@ -77,6 +91,8 @@ export class PlayerController {
   private readonly walk: WalkWorld;
   private readonly getSettings: () => Readonly<Settings>;
   private readonly flyHint: string;
+  private readonly crowd: (x: number, z: number, r: number) => number;
+  private readonly jump: (mid: () => void) => void;
   private readonly walker = new Walker();
   private readonly listeners = new AbortController();
 
@@ -95,7 +111,7 @@ export class PlayerController {
   private vy = 0;
   private vz = 0;
   private readonly rising = new Set<string>();
-  private flight: { from: AirView; to: AirView; t: number; seconds: number; arc: number; land: boolean } | null = null;
+  private flight: { from: AirView; to: AirView; t: number; seconds: number; path: Path; land: boolean } | null = null;
   private turn: { yaw: number; pitch: number; left: number } | null = null;
   private readonly euler = new Euler(0, 0, 0, 'YXZ');
 
@@ -105,6 +121,8 @@ export class PlayerController {
     this.walk = opts.walk;
     this.getSettings = opts.getSettings;
     this.flyHint = opts.texts.flyHint;
+    this.crowd = opts.crowd ?? (() => 0);
+    this.jump = opts.jump;
     this.controls = new HaramControls({
       view: opts.canvas,
       overlay: opts.touchRoot,
@@ -213,6 +231,25 @@ export class PlayerController {
     this.stand(x, z);
   }
 
+  /** Something now stands where one is: a step aside on the same floor, or in the air a little higher. */
+  makeRoom(): void {
+    const w = this.walk;
+    if (this.travel === 'fly') {
+      if (this.flight || w.blockedAt(this.x, this.y, this.z, 0.9)) this.hover(this.view);
+      return;
+    }
+    if (!w.blocked(this.x, this.z, RADIUS)) return;
+    for (let r = 0.15; r <= 8; r += 0.15) {
+      for (let a = 0; a < 24; a++) {
+        const ang = this.yaw + (a / 24) * Math.PI * 2;
+        const [x, z] = [this.x + Math.sin(ang) * r, this.z + Math.cos(ang) * r];
+        if (w.blocked(x, z, RADIUS) || !w.inBounds(x, z) || Math.abs(w.groundHeight(x, z) - this.feet) > 1) continue;
+        this.stand(x, z);
+        return;
+      }
+    }
+  }
+
   private stand(x: number, z: number): void {
     this.x = x;
     this.z = z;
@@ -230,29 +267,99 @@ export class PlayerController {
   }
 
   /** At once in the air, looking as told. */
-  hover(v: AirView): void {
+  hover(to: AirView): void {
     this.goBy('fly');
     this.flight = this.turn = null;
+    const v = this.raised(to);
     Object.assign(this, { x: v.x, y: v.y, z: v.z, yaw: wrapAngle(v.yaw), pitch: clampPitch(v.pitch) });
     this.applyCamera(0);
   }
 
-  /** Glides there, high enough over what lies between; `land`: goes on on foot. */
-  flyTo(to: AirView, land = false): void {
-    const from = this.view;
-    const far = Math.hypot(to.x - from.x, to.z - from.z);
-    // How far the mountains between rise above the straight way.
-    let arc = land ? 0 : Math.min(60, far * 0.06);
-    for (let i = 1; i < 24; i++) {
-      const t = i / 24;
-      const line = from.y + (to.y - from.y) * t;
-      const need = this.walk.groundHeight(from.x + (to.x - from.x) * t, from.z + (to.z - from.z) * t) + 14 - line;
-      if (need > 0) arc = Math.max(arc, need / Math.max(0.25, 4 * t * (1 - t)));
+  /** The same view from as much higher as it takes to touch nothing. */
+  private raised(v: AirView): AirView {
+    const w = this.walk;
+    let y = Math.max(v.y, w.groundHeight(v.x, v.z) + LOW);
+    const roof = w.roof(v.x, v.z);
+    if (roof !== null) y = Math.max(y, roof + LOW);
+    for (let i = 0; i < 60 && w.blockedAt(v.x, y, v.z, 0.9); i++) y += 1;
+    return { ...v, y };
+  }
+
+  /** Whether the eye can be there: over the ground, and in nothing solid. */
+  private open(x: number, y: number, z: number, r: number, low: number): boolean {
+    const w = this.walk;
+    const high = y - w.groundHeight(x, z);
+    if (high < low) return false;
+    const roof = w.roof(x, z);
+    if (roof !== null && y < roof + 1) return false;
+    return high > SKY || !w.blockedAt(x, y, z, r);
+  }
+
+  /** Whether one can glide all along a path; close to its ends there may be a little less room. */
+  private clear(path: Path, length: number): boolean {
+    const n = Math.max(24, Math.min(8000, Math.ceil(length / 0.3)));
+    const [a, b] = [path(0), path(1)];
+    for (let i = 1; i < n; i++) {
+      const [x, y, z] = path(i / n);
+      const end = Math.min(Math.hypot(x - a[0], y - a[1], z - a[2]), Math.hypot(x - b[0], y - b[1], z - b[2]));
+      if (!this.open(x, y, z, end < 1.6 ? 0.3 : 0.5, end < 1.6 ? 1.2 : 1.5)) return false;
     }
+    return true;
+  }
+
+  /** A way through the air that touches nothing: in one curve, or else up, across and down; null where there is none. */
+  private route(from: AirView, to: AirView, land: boolean): Path | null {
+    const w = this.walk;
+    const far = Math.hypot(to.x - from.x, to.z - from.z);
+    const line = (t: number): [number, number] => [from.x + (to.x - from.x) * t, from.z + (to.z - from.z) * t];
+    // How far the mountains between rise above the straight way.
+    let arc = land || far < 30 ? 0 : Math.min(60, far * 0.06);
+    let high = Math.max(from.y, to.y);
+    const steps = Math.max(24, Math.ceil(far / 3));
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const [x, z] = line(t);
+      const g = w.groundHeight(x, z);
+      const need = g + 14 - from.y - (to.y - from.y) * t;
+      if (far >= 30 && need > 0 && i && i < steps) arc = Math.max(arc, need / Math.max(0.25, 4 * t * (1 - t)));
+      high = Math.max(high, g + 5, w.top(x, z, 2) + 2);
+    }
+    for (const a of [arc, arc + 12, arc * 1.7 + 34]) {
+      const path: Path = (e) => {
+        const [x, z] = line(e);
+        return [x, from.y + (to.y - from.y) * e + a * 4 * e * (1 - e), z];
+      };
+      if (this.clear(path, far + Math.abs(to.y - from.y) + 2 * a)) return path;
+    }
+    for (const k of [0.1, 0.22, 0.36]) {
+      const path: Path = (e) => {
+        const [x, z] = line(ease(clamp01((e - k) / (1 - 2 * k))));
+        return [x, e < 0.5 ? from.y + (high - from.y) * ease(clamp01(e / 0.42)) : to.y + (high - to.y) * (1 - ease(clamp01((e - 0.58) / 0.42))), z];
+      };
+      if (this.clear(path, far * 1.5 + 2 * (2 * high - from.y - to.y))) return path;
+    }
+    return null;
+  }
+
+  /** Glides there, high enough over what lies between; `land`: goes on on foot. */
+  flyTo(goal: AirView, land = false): void {
+    const from = this.view;
+    const to = land ? goal : this.raised(goal);
+    const path = this.route(from, to, land);
+    if (!path) {
+      // Under a roof, or closed in on every side.
+      this.jump(() => {
+        if (land) this.spawn(to);
+        else this.hover(to);
+      });
+      return;
+    }
+    const far = Math.hypot(to.x - from.x, to.z - from.z);
+    const [, top] = path(0.5);
     this.goBy('fly');
     this.y = from.y;
     this.turn = null;
-    this.flight = { from, to, t: 0, seconds: clamp(1.6 + (far + Math.abs(to.y - from.y)) / 170, 1.8, 7), arc: far < 30 ? 0 : arc, land };
+    this.flight = { from, to, t: 0, seconds: clamp(1.6 + (far + Math.max(Math.abs(to.y - from.y), 2 * top - from.y - to.y)) / 170, 1.8, 7), path, land };
   }
 
   /** Rises from where one stands. */
@@ -293,7 +400,10 @@ export class PlayerController {
   private nearestOpen(x: number, z: number): [number, number] {
     const ok = (px: number, pz: number): boolean => {
       const w = this.walk;
-      if (!w.inBounds(px, pz) || w.roof(px, pz) !== null || w.blocked(px, pz, RADIUS + 0.3)) return false;
+      if (!w.inBounds(px, pz) || w.roof(px, pz) !== null || w.blocked(px, pz, RADIUS + 0.3) || this.crowd(px, pz, 0.7) > 0) return false;
+      // Nothing overhead either, such as the crown of a palm.
+      const g = w.groundHeight(px, pz);
+      for (let y = g + EYE; y < g + SKY; y += 0.6) if (w.blockedAt(px, y, pz, 0.5)) return false;
       return Math.hypot(w.groundHeight(px + 2, pz) - w.groundHeight(px - 2, pz), w.groundHeight(px, pz + 2) - w.groundHeight(px, pz - 2)) < 2.6;
     };
     for (let r = 0; r <= 900; r += r < 40 ? 2 : 12) {
@@ -352,7 +462,7 @@ export class PlayerController {
     this.applyCamera(dt);
   }
 
-  /** Free flight: along the look, faster the higher one is. */
+  /** Free flight: along the look, faster the higher one is, and past what stands there. */
   private soar(input: ControlInput, pace: number, dt: number): void {
     const w = this.walk;
     const ground = w.groundHeight(this.x, this.z);
@@ -367,31 +477,53 @@ export class PlayerController {
     this.vx = damp(this.vx, (-sy * cp * iy + cy * ix) * speed, 5, dt);
     this.vz = damp(this.vz, (-cy * cp * iy - sy * ix) * speed, 5, dt);
     this.vy = damp(this.vy, (Math.sin(this.pitch) * iy + clamp(up, -1, 1) * 0.7) * speed, 5, dt);
-    const [nx, nz] = [this.x + this.vx * dt, this.z + this.vz * dt];
-    if (w.inAir(nx, nz)) [this.x, this.z] = [nx, nz];
-    else {
-      this.vx = this.vz = 0;
-      this.blocked('edge');
+    const [x, y, z] = [this.x, this.y, this.z];
+    const [mx, my, mz] = [this.vx * dt, this.vy * dt, this.vz * dt];
+    // In small steps, so that nothing is jumped over; high above everything one will do.
+    const steps = high > SKY + 15 && this.y - w.groundHeight(x + mx, z + mz) > SKY ? 1 : Math.ceil(Math.hypot(mx, my, mz) / 0.3);
+    for (let i = 0; i < steps; i++) this.drift(mx / steps, my / steps, mz / steps);
+    // Whoever has come too close to something rises out of it.
+    if (!this.fits(this.x, this.y, this.z)) this.y = Math.min(CEILING, this.y + 4 * dt);
+    if (dt > 0) {
+      const [ax, ay, az] = [(this.x - x) / dt, (this.y - y) / dt, (this.z - z) / dt];
+      if (Math.hypot(ax, az) < Math.hypot(this.vx, this.vz) - 0.05) [this.vx, this.vz] = [ax, az];
+      if (Math.abs(ay) < Math.abs(this.vy) - 0.05) this.vy = ay;
     }
     this.blockedTimer = Math.max(0, this.blockedTimer - dt);
-    const under = w.groundHeight(this.x, this.z);
-    let floor = under + LOW;
-    // Over the roofs, not through the walls.
-    const roof = w.roof(this.x, this.z);
-    if (roof !== null) floor = roof + LOW;
-    else if (this.y < under + ROOF && w.blocked(this.x, this.z, 0.6)) floor = under + ROOF;
-    this.y = Math.min(CEILING, this.y + this.vy * dt);
-    if (this.y < floor) this.y = damp(this.y, floor, 9, dt);
     this.applyCamera(dt);
+  }
+
+  private fits(x: number, y: number, z: number): boolean {
+    const w = this.walk;
+    const roof = w.roof(x, z);
+    if (roof !== null && y < roof + LOW) return false;
+    const high = y - w.groundHeight(x, z);
+    return high > SKY || (!w.blockedAt(x, y, z, AIR) && (high > HEADS || this.crowd(x, z, AIR) <= 0));
+  }
+
+  /** One small step in the air: the full move, or else along whatever is in the way. */
+  private drift(dx: number, dy: number, dz: number): void {
+    const w = this.walk;
+    if (!w.inAir(this.x + dx, this.z + dz)) {
+      this.blocked('edge');
+      dx = dz = 0;
+    }
+    for (const [ax, ay, az] of [[dx, dy, dz], [dx, dy, 0], [0, dy, dz], [dx, 0, dz], [dx, 0, 0], [0, 0, dz], [0, dy, 0]]) {
+      const [x, z] = [this.x + ax, this.z + az];
+      const y = Math.min(CEILING, Math.max(this.y + ay, w.groundHeight(x, z) + LOW));
+      if (!w.inAir(x, z) || !this.fits(x, y, z)) continue;
+      this.x = x;
+      this.y = y;
+      this.z = z;
+      return;
+    }
   }
 
   private glide(dt: number): void {
     const f = this.flight!;
     f.t = Math.min(1, f.t + dt / f.seconds);
     const e = f.t * f.t * f.t * (f.t * (f.t * 6 - 15) + 10);
-    this.x = f.from.x + (f.to.x - f.from.x) * e;
-    this.z = f.from.z + (f.to.z - f.from.z) * e;
-    this.y = f.from.y + (f.to.y - f.from.y) * e + f.arc * 4 * e * (1 - e);
+    [this.x, this.y, this.z] = f.path(e);
     // The head turns first toward the goal.
     const h = clamp01(e * 1.25);
     this.yaw = wrapAngle(f.from.yaw + wrapAngle(f.to.yaw - f.from.yaw) * h);
@@ -420,6 +552,9 @@ export class PlayerController {
       return false;
     }
     if (w.blocked(nx, nz, RADIUS)) return false;
+    // Nor through people and animals; out of their way one can always step.
+    const deep = this.crowd(nx, nz, RADIUS);
+    if (deep > 0 && deep >= this.crowd(this.x, this.z, RADIUS)) return false;
     const ground = w.groundHeight(nx, nz);
     // Too steep to climb (steps up to STEP_UP are fine).
     if (ground - this.feet > Math.max(STEP_UP, Math.hypot(nx - this.x, nz - this.z) * 1.05)) return false;

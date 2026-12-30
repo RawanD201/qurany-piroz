@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Obstacle } from '../controls/Collision';
+import type { Obstacle, ObstacleTag } from '../controls/Collision';
 import type { IPicker } from '../core/modules';
 import type { HotspotId, PickResult } from '../core/types';
 import { hollowSdf } from '../world/destruction';
@@ -41,6 +41,9 @@ const VALID: ReadonlySet<string> = new Set<HotspotId>([
   'onlookers',
   'names',
 ]);
+
+/** Plants, rocks and the like only stand in the way of feet and cameras. */
+const ONLY_IN_THE_WAY: ReadonlySet<ObstacleTag> = new Set<ObstacleTag>(['part', 'prop', 'plant', 'rock']);
 
 /**
  * Semantic picking. Small objects (markers, figures, the procession) are
@@ -88,6 +91,7 @@ export class Picker implements IPicker {
     const o = ray.origin;
     const d = ray.direction;
     for (const ob of this.opts.getObstacles()) {
+      if (ONLY_IN_THE_WAY.has(ob.tag)) continue;
       let t: number | null;
       if (ob.kind === 'rect') {
         // Into the box's local frame (rotation about y).

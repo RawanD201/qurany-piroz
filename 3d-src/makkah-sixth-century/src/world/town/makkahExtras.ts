@@ -58,7 +58,7 @@ export function addExtras(out: PieceCollector, obstacles: Obstacle[], o: ExtrasO
     const y = Math.min(terrainHeight(x, z), terrainHeight(x + Math.cos(yaw) * len * 0.5, z - Math.sin(yaw) * len * 0.5), terrainHeight(x - Math.cos(yaw) * len * 0.5, z + Math.sin(yaw) * len * 0.5));
     out.at(x, z, terrainHeight(x, z));
     out.add(stone ? 'stone' : 'adobe', mud({ w: len + 0.35, d, step: o.fine ? 1.5 : 5, radius: 0.12, wobble: 0.07, ragged: stone ? 0.16 : 0.12, rings: blockRings(0, h + 0.5, 0.06, 0.16) }, x, y - 0.5, z, yaw, pick(stone ? STONE : EARTH)));
-    obstacles.push({ kind: 'box', x, z, halfX: len / 2 + 0.1, halfZ: d / 2, yaw });
+    obstacles.push({ kind: 'box', x, z, halfX: len / 2 + 0.15, halfZ: d / 2 + 0.04, yaw, top: y + h + 0.15 });
   };
   for (const p of wallPieces(YARD_WALLS, 5)) if (!o.busy(p.x, p.z, 0.2)) wall(p.x, p.z, p.len, p.yaw, 1.15 + rng() * 0.35, 0.42, false);
   for (const p of wallPieces(CEMETERY_WALLS, 6)) wall(p.x, p.z, p.len, p.yaw, 0.8, 0.55, true);
@@ -86,6 +86,7 @@ export function addExtras(out: PieceCollector, obstacles: Obstacle[], o: ExtrasO
     const yaw = 0.12 * (rng() - 0.5);
     out.add('stone', mud({ w: 0.75, d: 1.9, step: 4, radius: 0.3, wobble: 0.05, rings: [[0, 0], [0.12, 0.24], [0.28, 0.32]] }, x, y - 0.08, z, yaw, pick(EARTH)));
     out.add('stone', box(0.4, 0.5 + rng() * 0.25, 0.14, x, y - 0.1, z - 0.95, yaw + (rng() - 0.5) * 0.3, pick(STONE)));
+    obstacles.push({ kind: 'box', x, z: z - 0.04, halfX: 0.4, halfZ: 1, yaw, top: y + 0.6 });
   }
 
   // Boulders that came down from the mountain, the larger ones beneath.
@@ -103,7 +104,7 @@ export function addExtras(out: PieceCollector, obstacles: Obstacle[], o: ExtrasO
       const [w, d] = [size, size * (0.65 + rng() * 0.35)];
       const b = Math.min(w, d);
       out.add('stone', mud({ w, d, step: o.fine ? 0.5 : 1.4, radius: b * 0.42, wobble: 0.16, ragged: 0.12, rings: [[b * 0.16, 0], [0, high * 0.35], [b * 0.05, high * 0.65], [b * 0.2, high * 0.9], [b * 0.38, high]] }, x, y, z, rng() * 6, pick(STONE).clone().lerp(hex(0xb7ab95), 0.45)));
-      if (i <= count * 0.72) obstacles.push({ kind: 'circle', x, z, r: size * 0.5 });
+      obstacles.push({ kind: 'circle', x, z, r: size * 0.5, top: y + high });
     }
   }
 
@@ -134,7 +135,7 @@ export function addExtras(out: PieceCollector, obstacles: Obstacle[], o: ExtrasO
         else if (kind < 0.8) out.add('clay', basket(gxx, gy, gzz, 0.27, 0.28, hex(0xb39a63)), 'fine');
         else out.add('clay', heap(gxx, gy + 0.02, gzz, 0.4, 0.2, pick(GOODS)), 'fine');
       }
-      obstacles.push({ kind: 'box', x, z, halfX: w / 2, halfZ: d / 2, yaw });
+      obstacles.push({ kind: 'box', x, z, halfX: w / 2 + 0.1, halfZ: d / 2 + 0.1, yaw, top: terrainHeight(x, z) + 2.5 });
       o = { ...o, busy: ((before) => (bx: number, bz: number, r: number) => before(bx, bz, r) || Math.hypot(bx - x, bz - z) < 2.4 + r)(o.busy) };
     }
   }

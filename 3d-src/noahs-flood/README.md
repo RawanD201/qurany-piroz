@@ -49,8 +49,8 @@ path with `NOAH_BASE_PATH` and the "Return to the main website" link with
   Pause, resume, replay, previous/next, a timeline to drag or click (←/→ jump
   5 seconds), chapter navigator, "Explore here".
 - **Free exploration** — walk the settlement, the construction site, the
-  floodwaters and every storey of the ark (riding it as it floats), with
-  collision, deep-water and edge limits. The controls are the
+  floodwaters and every storey of the ark (riding it as it floats). Everything
+  drawn is solid, people and animals too; deep water and the edge stop one as well. The controls are the
   Haram explorer’s (see Controls); E, a click or a tap inspects.
 - **Inspectable places** — 14 objects and places with labelled explanations and
   a "Read the verses" link; the sky (rain) and the water are inspectable too.

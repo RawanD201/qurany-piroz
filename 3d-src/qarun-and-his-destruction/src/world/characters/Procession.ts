@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { clamp01, damp } from '../../core/math';
+import type { Shape, Throng } from '../../controls/solid/throng';
+import { clamp01, damp, smoothstep } from '../../core/math';
 import type { FrameContext, HotspotId, ProcessionState } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
-import { PROCESSION_ROUTE, ROUTE_GATE_U, ROUTE_SQUARE_U, pointOnPolyline } from '../layout';
+import { PROCESSION_ROUTE, ROUTE_GATE_U, ROUTE_NARROW_U, ROUTE_SQUARE_U, pointOnPolyline } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { figureGeometry, figureMaterial } from './figures';
 
@@ -16,6 +17,16 @@ interface Member {
   lat: number;
   color: number;
 }
+
+/** How far to the side they go in the narrow way past the pool. */
+const NARROW: Record<Role, (lat: number) => number> = {
+  banner: (lat) => lat * 0.5,
+  attendant: (lat) => Math.sign(lat) * (Math.abs(lat) > 2 ? 0.99 : 0.33),
+  porter: (lat) => lat * 0.41,
+  bearer: (lat) => lat,
+  parasol: (lat) => lat * 0.62,
+  tray: (lat) => lat * 0.55,
+};
 
 /** Rich robes (reconstruction): the Quran says only that he went forth "in his pomp" (28:79). */
 const RICH = { crimson: 0x8e1b26, saffron: 0xc98a22, indigo: 0x262c66, white: 0xe9e0cc, purple: 0x55275a, teal: 0x1d6658 };
@@ -63,6 +74,42 @@ const CHESTS = [
 ];
 const SPEED = 1.15;
 
+/** The room that the litter and a chest take up, with the poles on which they are carried. */
+const LITTER_ROOM: Shape = [
+  [-2.1, 0.9],
+  [-1.15, 1],
+  [0, 1],
+  [1.15, 1],
+  [2.1, 0.9],
+];
+const CHEST_ROOM: Shape = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].map((ahead) => [ahead, 0.55] as const);
+
+/** The way in steps of half a metre, its corners rounded off, so that nobody swings round sideways: x, z, and the direction. */
+const STEP = 0.5;
+const WAY = ((): Float64Array => {
+  const reach = 5;
+  const n = Math.ceil(PROCESSION_ROUTE.length / STEP) + 1;
+  const out = new Float64Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    let x = 0;
+    let z = 0;
+    for (let k = -reach; k <= reach; k++) {
+      const p = pointOnPolyline(PROCESSION_ROUTE, (i + k) * STEP);
+      x += p.x / (reach * 2 + 1);
+      z += p.z / (reach * 2 + 1);
+    }
+    out.set([x, z], i * 4);
+  }
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [Math.max(0, i - 1) * 4, Math.min(n - 1, i + 1) * 4];
+    const [dx, dz] = [out[b] - out[a], out[b + 1] - out[a + 1]];
+    const d = Math.hypot(dx, dz) || 1;
+    out[i * 4 + 2] = dx / d;
+    out[i * 4 + 3] = dz / d;
+  }
+  return out;
+})();
+
 /** Vertex colours on a geometry (for merging parts of one prop). */
 function tinted(geo: THREE.BufferGeometry, hex: number): THREE.BufferGeometry {
   const g = geo.index ? geo.toNonIndexed() : geo;
@@ -95,6 +142,19 @@ function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   for (const p of parts) p.dispose();
   g.computeBoundingSphere();
   return g;
+}
+
+interface Pose {
+  x: number;
+  y: number;
+  z: number;
+  yaw: number;
+}
+
+/** How far a point lies ahead of someone, and to the side. */
+function beside(who: Pose, p: { x: number; z: number }): [number, number] {
+  const [dx, dz, c, s] = [p.x - who.x, p.z - who.z, Math.cos(who.yaw), Math.sin(who.yaw)];
+  return [-dx * s - dz * c, dx * c - dz * s];
 }
 
 /** Each prop is two merged geometries: painted (cloth, wood) and gilded. */
@@ -130,8 +190,16 @@ export class Procession {
   private readonly s = new THREE.Vector3(1, 1, 1);
   private readonly up = new THREE.Vector3(0, 1, 0);
   private readonly zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  /** The bodies of the members, then of the chests and of the litter. */
+  private readonly bodies: number[];
 
-  constructor(private readonly opts: { shared: SharedUniforms; grid: HeightGrid; envMap: THREE.Texture | null }) {
+  constructor(private readonly opts: { shared: SharedUniforms; grid: HeightGrid; envMap: THREE.Texture | null; throng: Throng }) {
+    const { throng } = opts;
+    this.bodies = [
+      ...MEMBERS.map((m) => throng.add(undefined, 1, m.role === 'tray' ? 2.4 : undefined)),
+      ...CHESTS.map(() => throng.add(CHEST_ROOM, 1, 2.1)),
+      throng.add(LITTER_ROOM, 1, 4.7),
+    ];
     this.object.name = 'Procession';
     const n = MEMBERS.length;
     const geo = figureGeometry();
@@ -282,6 +350,7 @@ export class Procession {
     else if (s === 'square') this.head = ROUTE_SQUARE_U - 6;
     this.walking = s === 'hidden' ? 0 : 1;
     this.place();
+    if (s === 'hidden') for (const b of this.bodies) this.opts.throng.take(b);
   }
 
   /** Where the litter is (for camera framing and sound). */
@@ -296,27 +365,68 @@ export class Procession {
     return clamp01(1 - d / 160) * this.walking;
   }
 
-  private at(back: number, lat: number, out: { x: number; z: number; y: number; yaw: number }): void {
-    const p = pointOnPolyline(PROCESSION_ROUTE, this.head - back);
-    out.x = p.x - p.tz * lat;
-    out.z = p.z + p.tx * lat;
+  private at(back: number, lat: number, out: Pose): void {
+    const u = Math.min(WAY.length / 4 - 1.001, Math.max(0, (this.head - back) / STEP));
+    const i = Math.floor(u);
+    const f = u - i;
+    const v = (k: number): number => WAY[i * 4 + k] + (WAY[i * 4 + 4 + k] - WAY[i * 4 + k]) * f;
+    const [tx, tz] = [v(2), v(3)];
+    out.x = v(0) - tz * lat;
+    out.z = v(1) + tx * lat;
     out.y = sampleGrid(this.opts.grid, out.x, out.z);
-    out.yaw = Math.atan2(-p.tx, -p.tz);
+    out.yaw = Math.atan2(-tx, -tz);
   }
 
-  private readonly pos = { x: 0, y: 0, z: 0, yaw: 0 };
+  /** How narrow the way is there: 1 between the pool and the palm, 0 in the open. */
+  private narrow(back: number): number {
+    return 1 - smoothstep(4.5, 8.5, Math.abs(this.head - back - ROUTE_NARROW_U));
+  }
+
+  /** Where a member goes; whoever carries a load goes with it, as it turns. */
+  private member(m: Member, out: Pose): void {
+    const n = this.narrow(m.role === 'bearer' ? LITTER_BACK : m.role === 'porter' ? CHESTS[0].back : m.back);
+    const lat = m.lat + (NARROW[m.role](m.lat) - m.lat) * n;
+    const load = m.role === 'bearer' ? LITTER_BACK : m.role === 'porter' ? CHESTS[0].back : NaN;
+    if (Number.isNaN(load)) {
+      this.at(m.back, lat, out);
+      return;
+    }
+    const side = m.role === 'bearer' ? lat : 0;
+    this.at(load, lat - side, out);
+    const [ahead, c, s] = [load - m.back, Math.cos(out.yaw), Math.sin(out.yaw)];
+    out.x += c * side - s * ahead;
+    out.z -= s * side + c * ahead;
+    out.y = sampleGrid(this.opts.grid, out.x, out.z);
+  }
+
+  /** Whether somebody stands before them, whom they would walk into. */
+  private barred(p: { x: number; z: number }): boolean {
+    const pos = this.pos;
+    for (let i = 0; i < MEMBERS.length; i++) {
+      this.member(MEMBERS[i], pos);
+      const [ahead, side] = beside(pos, p);
+      if (ahead > 0.1 && ahead < 1.6 && Math.abs(side) < 0.75) return true;
+    }
+    this.at(LITTER_BACK, 0, pos);
+    const [ahead, side] = beside(pos, p);
+    return ahead > 0.5 && ahead < 3.2 && Math.abs(side) < 1.45;
+  }
+
+  private readonly pos: Pose = { x: 0, y: 0, z: 0, yaw: 0 };
 
   private place(): void {
     const pos = this.pos;
     const bob = Math.abs(Math.sin(this.phase)) * 0.035 * this.walking;
+    const { throng } = this.opts;
     MEMBERS.forEach((mb, i) => {
-      this.at(mb.back, mb.lat, pos);
+      this.member(mb, pos);
+      throng.put(this.bodies[i], pos.x, pos.z);
       this.q.setFromAxisAngle(this.up, pos.yaw);
       this.m.compose(this.v.set(pos.x, pos.y - 0.03, pos.z), this.q, this.s.set(1, 1, 1));
       this.figures.setMatrixAt(i, this.m);
       this.walkAttr.setXY(i, this.phase + i * 1.7, this.walking);
     });
-    // Props held by their bearers: standards and parasols at the right hand, trays on the head.
+    // Props held by their bearers: standards at the right hand, parasols at the outer one, trays on the head.
     const props: Array<{ kind: keyof Procession['kinds']; role: Role; dx: number; dy: number }> = [
       { kind: 'banner', role: 'banner', dx: -0.34, dy: 0 },
       { kind: 'parasol', role: 'parasol', dx: -0.3, dy: 0.2 },
@@ -326,22 +436,29 @@ export class Procession {
       let k = 0;
       MEMBERS.forEach((mb) => {
         if (mb.role !== pr.role) return;
-        this.at(mb.back, mb.lat - pr.dx, pos);
+        this.member(mb, pos);
+        const dx = pr.kind === 'parasol' && mb.lat < 0 ? -pr.dx : pr.dx;
+        // Close beside the litter the parasols are held up over its canopy.
+        const dy = pr.dy + (pr.kind === 'parasol' ? 0.9 * Math.min(1, this.narrow(mb.back) * 1.6) : 0);
+        pos.x -= Math.cos(pos.yaw) * dx;
+        pos.z += Math.sin(pos.yaw) * dx;
         this.q.setFromAxisAngle(this.up, pos.yaw);
-        this.m.compose(this.v.set(pos.x, pos.y + pr.dy + bob, pos.z), this.q, this.s.set(1, 1, 1));
+        this.m.compose(this.v.set(pos.x, pos.y + dy + bob, pos.z), this.q, this.s.set(1, 1, 1));
         this.kinds[pr.kind].base.setMatrixAt(k, this.m);
         this.kinds[pr.kind].gold.setMatrixAt(k, this.m);
         k++;
       });
     }
     CHESTS.forEach((c, k) => {
-      this.at(c.back, c.lat, pos);
+      this.at(c.back, c.lat + (NARROW.porter(c.lat) - c.lat) * this.narrow(c.back), pos);
+      throng.put(this.bodies[MEMBERS.length + k], pos.x, pos.z, pos.yaw + Math.PI);
       this.q.setFromAxisAngle(this.up, pos.yaw);
       this.m.compose(this.v.set(pos.x, pos.y + bob - 0.05, pos.z), this.q, this.s.set(1, 1, 1));
       this.kinds.chest.base.setMatrixAt(k, this.m);
       this.kinds.chest.gold.setMatrixAt(k, this.m);
     });
     this.at(LITTER_BACK, 0, pos);
+    throng.put(this.bodies[MEMBERS.length + CHESTS.length], pos.x, pos.z, pos.yaw + Math.PI);
     this.q.setFromAxisAngle(this.up, pos.yaw);
     this.m.compose(this.v.set(pos.x, pos.y + bob * 1.4 - 0.05, pos.z), this.q, this.s.set(1, 1, 1));
     this.kinds.litter.base.setMatrixAt(0, this.m);
@@ -355,12 +472,13 @@ export class Procession {
     this.walkAttr.needsUpdate = true;
   }
 
-  update(ctx: FrameContext, daylight: number): void {
+  /** `visitor`: whoever explores the town now; the procession waits when they stand in its way. */
+  update(ctx: FrameContext, daylight: number, visitor: { x: number; z: number } | null = null): void {
     if (this.state === 'hidden') return;
     const dt = ctx.dt;
     const end = PROCESSION_ROUTE.length - 2;
-    const moving = this.head < end ? 1 : 0;
-    this.walking += (moving - this.walking) * damp(3, dt);
+    const moving = this.head < end && !(visitor && this.barred(visitor)) ? 1 : 0;
+    this.walking += (moving - this.walking) * damp(moving ? 3 : 6, dt);
     this.head = Math.min(end, this.head + SPEED * dt * this.walking);
     this.phase += dt * 5.6 * this.walking;
     this.goldMat.envMapIntensity = 0.3 + 0.9 * daylight;

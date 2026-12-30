@@ -123,8 +123,10 @@ export class PlayerController implements IPlayerController {
     this.writeCamera();
   }
 
-  ensureValidPosition(): boolean {
-    if (this.collision.isWalkable(this.position.x, this.position.z)) return false;
+  /** `anew`: what stands around has just been changed, and may have closed the visitor in. */
+  ensureValidPosition(anew = false): boolean {
+    const { x, z } = this.position;
+    if (this.collision.isWalkable(x, z) && (!anew || this.collision.hasWayOut(x, z))) return false;
     this.standAt(this.position.x, this.position.z);
     return true;
   }

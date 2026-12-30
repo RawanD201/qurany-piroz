@@ -142,9 +142,9 @@ src/narrative/                 # timeline
 src/world/                     # layout, terrain, Makkah, Jerusalem, vegetation, lamps, the light and its path, walking
 src/env/                       # sky, stars, moon, light, fog, dawn
 src/audio/                     # procedural sound
-src/controls/                  # first-person controls, joystick
+src/controls/                  # first-person controls, joystick; what is solid, for visitor and camera (solid/)
 src/interaction/               # picking, regions and markers
 src/ui/, src/styles/           # interface (textContent-only DOM), CSS
-tests/                         # content, locale and world tests
+tests/                         # content, locale and world tests; nothing passes through anything
 docs/                          # architecture, content policy, sources, assets, deployment, implementation report
 ```

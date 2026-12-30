@@ -3,12 +3,13 @@ import { type BufferGeometry, Color, Euler, Group, InstancedMesh, Matrix4, Quate
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { jar, logs, pole } from '../../build/kit';
 import type { SurfaceKind } from '../../build/surfaces';
+import { fit } from '../../controls/solid/fit';
+import type { Obstacle } from '../../controls/solid/solids';
 import { createRng } from '../../core/noise';
 import { castAsSheet } from '../../gfx/shadowOffset';
 import { TENT_CLOTH, TENT_SHAPES, buildTent } from '../../world/environment/tents';
 import type { XZ } from '../../world/layout';
 import { type Kit, hex } from '../Kit';
-import type { Obstacle } from '../Scene';
 import { stone } from './stones';
 
 export interface Pitch extends XZ {
@@ -24,6 +25,7 @@ export function tents(kit: Kit, places: readonly Pitch[], ground: (x: number, z:
   const e = new Euler();
   const tint = new Color();
   const rng = createRng(seed + 400);
+  const obstacles: Obstacle[] = [];
   TENT_SHAPES.forEach((shape, k) => {
     const mine = places.filter((_, i) => i % TENT_SHAPES.length === k);
     if (!mine.length) return;
@@ -36,7 +38,6 @@ export function tents(kit: Kit, places: readonly Pitch[], ground: (x: number, z:
     const shades = mine.map(() => TENT_CLOTH[Math.floor(rng() * TENT_CLOTH.length)]);
     for (const [kind, list] of lists) {
       const geo = mergeGeometries(list);
-      for (const g of list) g.dispose();
       if (!geo) throw new Error('tent geometry merge failed');
       const mesh = new InstancedMesh(geo, kit.surface(kind), mine.length);
       mine.forEach((t, i) => {
@@ -46,8 +47,10 @@ export function tents(kit: Kit, places: readonly Pitch[], ground: (x: number, z:
         const roll = Math.atan2(ground(t.x + Math.cos(t.yaw) * 2, t.z - Math.sin(t.yaw) * 2) - ground(t.x - Math.cos(t.yaw) * 2, t.z + Math.sin(t.yaw) * 2), 4);
         m.compose(new Vector3(t.x, ground(t.x, t.z) - 0.03, t.z), q.setFromEuler(e.set(pitch, t.yaw, roll, 'YXZ')), new Vector3(s, s, s));
         mesh.setMatrixAt(i, m);
+        for (const g of list) obstacles.push(...fit(g, m));
         if (kind === 'cloth') mesh.setColorAt(i, tint.setHex(shades[i]));
       });
+      for (const g of list) g.dispose();
       mesh.computeBoundingSphere();
       mesh.castShadow = kit.quality.shadows && kind !== 'clay';
       castAsSheet(mesh);
@@ -55,7 +58,7 @@ export function tents(kit: Kit, places: readonly Pitch[], ground: (x: number, z:
       object.add(mesh);
     }
   });
-  return { object, obstacles: places.map((p) => ({ x: p.x, z: p.z, r: 2.9 * (p.scale ?? 1) })) };
+  return { object, obstacles };
 }
 
 /** Places for tents in loose rings round a middle, open toward it. */

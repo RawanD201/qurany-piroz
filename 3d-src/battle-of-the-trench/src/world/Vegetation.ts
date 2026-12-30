@@ -1,6 +1,6 @@
 /**
  * Plants and loose stones, all instanced:
- *   - date palms in the groves around the settlement and the strongholds,
+ *   - date palms in the walled gardens of the map, in three degrees of detail,
  *   - acacias, low desert shrubs and grass tufts on the plain,
  *   - black basalt boulders on the lava fields (harra) and on Mount Sal'.
  * Crowns sway in the wind (uWind) — strongly in the storm.
@@ -24,20 +24,21 @@ import { distToSegment, mulberry32 } from '../core/math';
 import { worldNoise } from '../core/noise';
 import {
   BELIEVERS_CAMP,
+  DHUBAB,
   FORTS,
+  GARDENS,
   GHATAFAN_CAMP,
-  GROVES,
   HOUSES,
   MOSQUE,
   PATHS,
   QURAYSH_CAMP,
   SAL,
+  SETTLEMENT,
   STRONGHOLDS,
   TRENCH,
-  WORLD,
+  beyondPlay,
 } from './layout';
-import { harraMask, salRadius, terrainHeight, trenchDistance } from './terrainHeight';
-import { groveMask } from './Terrain';
+import { bedEdge, groveMask, harraMask, hillAt, reckonHeight, terrainHeight, trenchDistance, wayAt } from './terrainHeight';
 import { GeoBuilder, tint } from './geo';
 import { BASALT_GLSL, patchSurface } from './shaders';
 import { perPoint, smoothNormals } from '../gfx/whole';
@@ -93,10 +94,13 @@ function frond(builder: GeoBuilder, len: number, droop: number, yaw: number, pit
   builder.add(g, color);
 }
 
+/** Height of the crown of a palm of unit size. */
+const palmHeight = (rand: () => number): number => 7 + rand() * 3;
+
 function buildPalm(seed: number): BufferGeometry {
   const rand = mulberry32(seed);
   const b = new GeoBuilder();
-  const H = 7 + rand() * 3;
+  const H = palmHeight(rand);
   const segs = 7;
   let x = 0;
   const lean = 0.03 + rand() * 0.05;
@@ -129,6 +133,23 @@ function buildPalmFar(seed: number): BufferGeometry {
     const yaw = (i / 7) * Math.PI * 2 + rand() * 0.4;
     frondCoarse(b, 3.6, 1.5, yaw, 0.55 + rand() * 0.4, H, 0.3, tint(green[i % 3], 0.9 + rand() * 0.2));
   }
+  return b.build()!;
+}
+
+/** A palm on the horizon: a trunk and a crown of a few leaves. */
+function buildPalmMark(): BufferGeometry {
+  const b = new GeoBuilder();
+  const H = 8;
+  for (const yaw of [0, Math.PI / 2]) b.quad(0, H / 2, 0, 0.42, H, yaw, 0x63503d);
+  const pos: number[] = [];
+  for (let i = 0; i < 6; i++) {
+    const [a, c] = [(i / 6) * Math.PI * 2, ((i + 1.25) / 6) * Math.PI * 2];
+    pos.push(0, H + 1, 0, Math.sin(c) * 3.3, H - 0.6 - (i % 2), Math.cos(c) * 3.3, Math.sin(a) * 3.3, H - 0.6 - (i % 2), Math.cos(a) * 3.3);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
+  g.computeVertexNormals();
+  b.add(g, tint(0x5b7334, 0.95));
   return b.build()!;
 }
 
@@ -238,6 +259,18 @@ interface Placement {
   yaw: number;
 }
 
+/** The palms of one square of land: from afar they are drawn together, from near each by its own distance. */
+interface Orchard {
+  x: number;
+  z: number;
+  /** How far its palms stand from its middle. */
+  r: number;
+  palms: number[];
+  coarse: InstancedMesh;
+  mark: InstancedMesh;
+}
+const SQUARE = 300;
+
 export class Vegetation implements SceneModule {
   readonly object = new Group();
   readonly obstacles: Obstacle[] = [];
@@ -248,10 +281,15 @@ export class Vegetation implements SceneModule {
   private readonly meshes: InstancedMesh[] = [];
   private palms: Placement[] = [];
   private palmMatrices: Matrix4[] = [];
+  private readonly orchards: Orchard[] = [];
   private palmNear: InstancedMesh[] = [];
   private palmFar!: InstancedMesh;
   private nearRadius = 220;
+  /** Beyond this palms are only marks. */
+  private coarseRadius = 700;
   private readonly lodAt = new Vector3(1e9, 0, 0);
+  /** What is built, in squares of 40 m: middle, radius to keep clear. */
+  private readonly built = new Map<number, Array<readonly [number, number, number]>>();
 
   constructor(opts: VegetationOptions) {
     this.object.name = 'vegetation';
@@ -288,94 +326,96 @@ export class Vegetation implements SceneModule {
     const rand = mulberry32(2027);
     const density = q.vegetationDensity;
 
-    // ---- Palms: orchards (walled plots of trees in rows) around the town ----------------
+    for (const h of HOUSES) if (h.near) this.keepClear(h.x, h.z, Math.hypot(h.halfX, h.halfZ) + (h.yard ? h.yard + 1 : 2));
+    for (const f of FORTS) this.keepClear(f.x, f.z, f.size * 1.6 + 3);
+
+    // ---- Palms: in rows in the walled gardens of the map ---------------------------------
     const palms: Placement[] = [];
-    const cell = new Map<number, Placement[]>();
-    const tooClose = (x: number, z: number, gap: number) => {
-      const cx = Math.floor(x / 8);
-      const cz = Math.floor(z / 8);
-      for (let i = -1; i <= 1; i++) {
-        for (let j = -1; j <= 1; j++) {
-          for (const p of cell.get((cx + i) * 10000 + cz + j) ?? []) if ((p.x - x) ** 2 + (p.z - z) ** 2 < gap * gap) return true;
-        }
-      }
-      return false;
-    };
-    const addPalm = (x: number, z: number) => {
-      const p = { x, z, s: 0.8 + rand() * 0.5, yaw: rand() * 6.28 };
-      palms.push(p);
-      const k = Math.floor(x / 8) * 10000 + Math.floor(z / 8);
-      const list = cell.get(k);
-      if (list) list.push(p);
-      else cell.set(k, [p]);
-    };
-    const palmTarget = Math.round(1700 * density);
-    for (let plot = 0; plot < 400 && palms.length < palmTarget; plot++) {
-      const g = GROVES[Math.floor(rand() * GROVES.length)];
-      const a = rand() * Math.PI * 2;
-      const r = Math.sqrt(rand());
-      const px = g.c[0] + Math.cos(a) * r * g.rx;
-      const pz = g.c[1] + Math.sin(a) * r * g.rz;
-      if (groveMask(px, pz) < 0.5) continue;
-      const w = 26 + rand() * 30;
-      const d = 22 + rand() * 26;
-      const yaw = (rand() - 0.5) * 0.5;
-      const c = Math.cos(yaw);
-      const sn = Math.sin(yaw);
-      const step = 5.6 + rand() * 1.2;
-      for (let u = -w / 2; u <= w / 2; u += step) {
-        for (let v = -d / 2; v <= d / 2; v += step) {
-          if (rand() < 0.12) continue;
-          const lx = u + (rand() - 0.5) * 1.6;
-          const lz = v + (rand() - 0.5) * 1.6;
-          const x = px + lx * c + lz * sn;
-          const z = pz - lx * sn + lz * c;
-          if (!this.clear(x, z, 2.5) || tooClose(x, z, 4.4)) continue;
-          addPalm(x, z);
+    for (const g of GARDENS) {
+      const c = Math.cos(g.yaw);
+      const sn = Math.sin(g.yaw);
+      const step = (g.near ? 6.2 : 7.6) + rand() * 0.8;
+      const [across, along] = [g.w - 7, g.d - 7];
+      const skip = 1 - (g.near ? 0.9 : 0.8) * density;
+      for (let u = -across / 2; u <= across / 2; u += step) {
+        for (let v = -along / 2; v <= along / 2; v += step) {
+          const [ju, jv] = [(rand() - 0.5) * 1.6, (rand() - 0.5) * 1.6];
+          if (rand() < skip) continue;
+          const lx = u + ju;
+          const lz = v + jv;
+          palms.push({ x: g.x + lx * c + lz * sn, z: g.z - lx * sn + lz * c, s: 0.8 + rand() * 0.5, yaw: rand() * 6.28 });
         }
       }
     }
     // A few single palms by the houses.
-    for (let i = 0; i < 3000 && palms.length < palmTarget + 60; i++) {
-      const h = HOUSES[Math.floor(rand() * HOUSES.length)];
+    const near = HOUSES.filter((h) => h.near);
+    const single: Placement[] = [];
+    for (let i = 0; i < 3000 && single.length < Math.round(70 * density); i++) {
+      const h = near[Math.floor(rand() * near.length)];
       const a = rand() * Math.PI * 2;
-      const x = h.x + Math.cos(a) * (Math.max(h.halfX, h.halfZ) + 6 + rand() * 6);
-      const z = h.z + Math.sin(a) * (Math.max(h.halfX, h.halfZ) + 6 + rand() * 6);
-      if (!this.clear(x, z, 2) || tooClose(x, z, 6)) continue;
-      addPalm(x, z);
+      const r = Math.hypot(h.halfX, h.halfZ) + h.yard + 4 + rand() * 7;
+      const [x, z] = [h.x + Math.cos(a) * r, h.z + Math.sin(a) * r];
+      if (!this.clear(x, z, 2) || groveMask(x, z) > 0.05 || single.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < 64)) continue;
+      single.push({ x, z, s: 0.8 + rand() * 0.5, yaw: rand() * 6.28 });
     }
+    palms.push(...single);
     this.palms = palms;
-    // Two levels of detail per variant: full palms near the viewer, coarse ones beyond.
+    this.nearRadius = q.level === 'low' ? 110 : q.level === 'medium' ? 170 : 240;
+    this.coarseRadius = q.level === 'low' ? 420 : q.level === 'medium' ? 700 : 1000;
+    // Full palms near the viewer, coarse ones beyond, and marks as far as the horizon.
     const nearGeos = [buildPalm(1), buildPalm(2), buildPalm(3)];
     const farGeo = buildPalmFar(9);
-    this.geometries.push(...nearGeos, farGeo);
-    this.palmNear = nearGeos.map((g) => {
-      const m = new InstancedMesh(g, this.plantMat, Math.max(1, palms.length));
+    const markGeo = buildPalmMark();
+    this.geometries.push(...nearGeos, farGeo, markGeo);
+    const up = new Vector3(0, 1, 0);
+    const grounds = palms.map((p) => (beyondPlay(p.x, p.z) < 60 ? terrainHeight : reckonHeight)(p.x, p.z));
+    this.palmMatrices = palms.map((p, i) => new Matrix4().compose(new Vector3(p.x, grounds[i] - 0.1, p.z), new Quaternion().setFromAxisAngle(up, p.yaw), new Vector3(p.s, p.s, p.s)));
+    const squares = new Map<string, number[]>();
+    palms.forEach((p, i) => {
+      const key = `${Math.floor(p.x / SQUARE)},${Math.floor(p.z / SQUARE)}`;
+      const list = squares.get(key);
+      if (list) list.push(i);
+      else squares.set(key, [i]);
+    });
+    for (const list of squares.values()) {
+      const x = list.reduce((sum, i) => sum + palms[i].x, 0) / list.length;
+      const z = list.reduce((sum, i) => sum + palms[i].z, 0) / list.length;
+      const coarse = this.orchard(farGeo, list);
+      const mark = this.orchard(markGeo, list);
+      // Both show the same palms.
+      mark.instanceMatrix = coarse.instanceMatrix;
+      this.orchards.push({ x, z, r: Math.max(...list.map((i) => Math.hypot(palms[i].x - x, palms[i].z - z))), palms: list, coarse, mark });
+    }
+    // As many as ever stand near the viewer at once.
+    let most = 1;
+    for (const o of this.orchards) most = Math.max(most, this.orchards.reduce((sum, b) => sum + (Math.hypot(b.x - o.x, b.z - o.z) < this.nearRadius + b.r + o.r ? b.palms.length : 0), 0));
+    const pool = (g: BufferGeometry): InstancedMesh => {
+      const m = new InstancedMesh(g, this.plantMat, most);
       m.count = 0;
-      m.castShadow = q.level === 'high';
       m.receiveShadow = true;
       m.frustumCulled = false;
       this.meshes.push(m);
       this.object.add(m);
       return m;
+    };
+    this.palmNear = nearGeos.map(pool);
+    for (const m of this.palmNear) m.castShadow = q.level === 'high';
+    this.palmFar = pool(farGeo);
+    const crowns = [1, 2, 3].map((seed) => palmHeight(mulberry32(seed)));
+    palms.forEach((p, i) => {
+      if (beyondPlay(p.x, p.z) > 60) return;
+      const g = grounds[i];
+      const H = crowns[i % 3];
+      this.obstacles.push(
+        { kind: 'circle', x: p.x, z: p.z, r: 0.28 * p.s + 0.05, top: g + H * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 3.8 * p.s, from: g + (H - 4.1) * p.s, top: g + (H + 1.7) * p.s },
+      );
     });
-    this.palmFar = new InstancedMesh(farGeo, this.plantMat, Math.max(1, palms.length));
-    this.palmFar.count = 0;
-    this.palmFar.receiveShadow = true;
-    this.palmFar.frustumCulled = false;
-    this.meshes.push(this.palmFar);
-    this.object.add(this.palmFar);
-    this.palmMatrices = palms.map((p) =>
-      new Matrix4().compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.1, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s, p.s)),
-    );
-    this.nearRadius = q.level === 'low' ? 140 : q.level === 'medium' ? 220 : 320;
-    for (const p of palms) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.28 * p.s + 0.05 });
 
     // ---- Acacias, shrubs and grass on the plain ------------------------------------------
     const acacias: Placement[] = [];
-    for (let i = 0; i < 2000 && acacias.length < Math.round(70 * density) + 10; i++) {
-      const x = (rand() * 2 - 1) * 1050;
-      const z = -1000 + rand() * 1300;
+    for (let i = 0; i < 4000 && acacias.length < Math.round(110 * density) + 14; i++) {
+      const [x, z] = this.anywhere(rand);
       if (!this.clear(x, z, 6) || harraMask(x, z) > 0.3) continue;
       if (acacias.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < 900)) continue;
       acacias.push({ x, z, s: 0.8 + rand() * 0.5, yaw: rand() * 6.28 });
@@ -386,13 +426,19 @@ export class Vegetation implements SceneModule {
       const list = acacias.filter((_, i) => i % 2 === k);
       this.addInstances(g, this.stiffMat, list, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.05, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s, p.s)), q.shadows);
     });
-    for (const p of acacias) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.22 * p.s });
+    // The boughs spread low: one walks round a young tree, and under a tall one.
+    for (const p of acacias) {
+      const g = terrainHeight(p.x, p.z) - 0.05;
+      this.obstacles.push(
+        { kind: 'circle', x: p.x, z: p.z, r: 0.22 * p.s + 0.03, top: g + 2 * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 1.05 * p.s, from: g + 1.5 * p.s, top: g + 3 * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 3.4 * p.s, from: g + 2.15 * p.s, top: g + 3.9 * p.s },
+      );
+    }
 
     const shrubs: Placement[] = [];
-    for (let i = 0; i < 9000 && shrubs.length < Math.round(700 * density) + 60; i++) {
-      const x = (rand() * 2 - 1) * 1100;
-      const z = -1100 + rand() * 1500;
-      if (Math.hypot(x, z) > WORLD.playRadius + 80) continue;
+    for (let i = 0; i < 12000 && shrubs.length < Math.round(1300 * density) + 100; i++) {
+      const [x, z] = this.anywhere(rand);
       if (!this.clear(x, z, 1.4)) continue;
       shrubs.push({ x, z, s: 0.55 + rand() * 0.8, yaw: rand() * 6.28 });
     }
@@ -400,33 +446,37 @@ export class Vegetation implements SceneModule {
     this.geometries.push(shrubGeo);
     this.addInstances(shrubGeo, this.stiffMat, shrubs, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.1, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s * 0.85, p.s)), false);
 
+    // What is lower than the knee is stepped over; the others one walks round.
+    for (const p of shrubs) if (p.s > 0.7) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.6 * p.s, top: terrainHeight(p.x, p.z) + 0.52 * p.s });
+
     const tufts: Placement[] = [];
-    for (let i = 0; i < 12000 && tufts.length < Math.round(800 * density); i++) {
-      // Grass mostly in and around the groves and along the tracks.
-      const g = GROVES[Math.floor(rand() * GROVES.length)];
-      const a = rand() * 6.28;
-      const r = Math.sqrt(rand()) * 1.1;
-      const x = g.c[0] + Math.cos(a) * r * g.rx;
-      const z = g.c[1] + Math.sin(a) * r * g.rz;
+    const green = GARDENS.filter((g) => g.near && (Math.hypot(g.x - SETTLEMENT.center[0], g.z - SETTLEMENT.center[1]) < 480 || Math.hypot(g.x - STRONGHOLDS.center[0], g.z - STRONGHOLDS.center[1]) < 420 || Math.hypot(g.x, g.z) < 1300));
+    for (let i = 0; i < 12000 && tufts.length < Math.round(1300 * density); i++) {
+      // Grass in the gardens and beside their walls.
+      const g = green[Math.floor(rand() * green.length)];
+      const x = g.x + (rand() - 0.5) * (g.w + 6);
+      const z = g.z + (rand() - 0.5) * (g.d + 6);
       if (!this.clear(x, z, 0.6)) continue;
       tufts.push({ x, z, s: 0.7 + rand() * 0.7, yaw: rand() * 6.28 });
     }
     const tuftGeo = buildTuft(32, 0.55, 0x8a8a4c);
     this.geometries.push(tuftGeo);
     this.addInstances(tuftGeo, this.plantMat, tufts, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.02, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s, p.s)), false);
+    this.meshes[this.meshes.length - 1].name = 'grass';
 
     // ---- Basalt boulders --------------------------------------------------------------
     const stones: Placement[] = [];
-    for (let i = 0; i < 30000 && stones.length < Math.round(1500 * density) + 200; i++) {
-      const x = (rand() * 2 - 1) * 1150;
-      const z = -700 + rand() * 1900;
-      if (Math.hypot(x, z) > WORLD.terrainRadius - 40) continue;
-      const h = harraMask(x, z);
-      const sal = 1 - Math.min(1, Math.max(0, (salRadius(x, z) - 0.6) / 0.6));
-      const p = Math.max(h, sal * 0.6);
-      if (rand() > p) continue;
-      if (!this.clear(x, z, 1.5, true)) continue;
-      stones.push({ x, z, s: 0.3 + rand() * rand() * 2.4, yaw: rand() * 6.28 });
+    // On the lava to the east and beside the strongholds, on Mount Sal' and on Dhubab.
+    for (const [[cx, cz], reach, many] of [[[1420, -240], 440, 560], [STRONGHOLDS.center, 420, 640], [SAL.center, 400, 460], [DHUBAB.center, 52, 40]] as ReadonlyArray<readonly [readonly [number, number], number, number]>) {
+      const enough = stones.length + Math.round(many * density) + 30;
+      for (let i = 0; i < 9000 && stones.length < enough; i++) {
+        const a = rand() * Math.PI * 2;
+        const r = Math.sqrt(rand()) * reach;
+        const [x, z] = [cx + Math.cos(a) * r, cz + Math.sin(a) * r];
+        if (rand() > Math.max(harraMask(x, z), hillAt(x, z) * 0.6)) continue;
+        if (!this.clear(x, z, 1.5, true)) continue;
+        stones.push({ x, z, s: 0.3 + rand() * rand() * 2.4, yaw: rand() * 6.28 });
+      }
     }
     // Large stones get the finer shape; small ones (most of them) a coarse one.
     const stoneGeos = [buildBoulder(3), buildBoulder(17), buildBoulder(5, 0), buildBoulder(23, 0)];
@@ -435,22 +485,35 @@ export class Vegetation implements SceneModule {
       const list = stones.filter((p, i) => (k < 2 ? p.s >= 0.9 : p.s < 0.9) && i % 2 === k % 2);
       this.addInstances(g, this.rockMat, list, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) + p.s * 0.12, p.z), new Quaternion().setFromAxisAngle(new Vector3(0.3, 1, 0.2).normalize(), p.yaw), new Vector3(p.s, p.s, p.s)), q.shadows);
     });
-    for (const p of stones) if (p.s > 0.7) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: p.s * 0.8 });
+    for (const p of stones) if (p.s > 0.5) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: p.s * 1.08, top: terrainHeight(p.x, p.z) + p.s * 0.75 });
+  }
+
+  /** Somewhere on the land one can walk over. */
+  private anywhere(rand: () => number): readonly [number, number] {
+    for (;;) {
+      const [x, z] = [-1250 + rand() * 5700, -950 + rand() * 4850];
+      if (beyondPlay(x, z) < 40) return [x, z];
+    }
+  }
+
+  private keepClear(x: number, z: number, r: number): void {
+    const key = Math.floor(x / 40) * 4096 + Math.floor(z / 40);
+    const list = this.built.get(key);
+    if (list) list.push([x, z, r]);
+    else this.built.set(key, [[x, z, r]]);
   }
 
   /** True if (x, z) is free for a plant of radius r (away from structures, the trench, tracks and camps). */
   private clear(x: number, z: number, r: number, rocky = false): boolean {
-    if (Math.hypot(x, z) > WORLD.terrainRadius) return false;
     // The trench corridor and the space either side of it.
     if (x > TRENCH.x0 - 10 && x < TRENCH.x1 + 10) {
       const d = trenchDistance(x, z);
       if (d > -28 - r && d < 34 + r) return false;
     }
-    if (!rocky && harraMask(x, z) > 0.4) return false;
-    if (!rocky && salRadius(x, z) < 1.05) return false;
+    if (!rocky && (harraMask(x, z) > 0.4 || hillAt(x, z) > 0.2)) return false;
+    if (bedEdge(x, z) < 6 + r || wayAt(x, z) < 1.4 + r) return false;
     if (Math.abs(x - MOSQUE.center[0]) < MOSQUE.halfX + 6 + r && Math.abs(z - MOSQUE.center[1]) < MOSQUE.halfZ + 6 + r) return false;
-    for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < Math.max(h.halfX, h.halfZ) * 1.45 + (h.yard ? 9 : 2) + r) return false;
-    for (const f of FORTS) if (Math.hypot(x - f.x, z - f.z) < f.size * 1.6 + 4 + r) return false;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [bx, bz, br] of this.built.get((Math.floor(x / 40) + i) * 4096 + Math.floor(z / 40) + j) ?? []) if (Math.hypot(x - bx, z - bz) < br + r) return false;
     const S = STRONGHOLDS;
     if (Math.hypot(x - S.center[0], z - S.center[1]) < Math.max(S.halfX, S.halfZ) * 1.25 + r) return false;
     for (const p of PATHS) {
@@ -461,8 +524,18 @@ export class Vegetation implements SceneModule {
     const C = BELIEVERS_CAMP;
     if (Math.abs(x - C.center[0]) < C.halfX + 10 + r && Math.abs(z - C.center[1]) < C.halfZ + 12 + r) return false;
     for (const cp of [QURAYSH_CAMP, GHATAFAN_CAMP]) if (Math.hypot(x - cp.center[0], z - cp.center[1]) < cp.radius * 1.3 + r) return false;
-    if (Math.hypot(x - SAL.center[0], z - (SAL.center[1] - SAL.rz)) < 8 + r) return false;
     return true;
+  }
+
+  /** The palms of one square in one degree of detail. */
+  private orchard(geo: BufferGeometry, list: readonly number[]): InstancedMesh {
+    const mesh = new InstancedMesh(geo, this.plantMat, list.length);
+    list.forEach((k, i) => mesh.setMatrixAt(i, this.palmMatrices[k]));
+    mesh.computeBoundingSphere();
+    mesh.visible = false;
+    this.meshes.push(mesh);
+    this.object.add(mesh);
+    return mesh;
   }
 
   private addInstances(geo: BufferGeometry, mat: MeshStandardMaterial, list: readonly Placement[], matrix: (p: Placement, m: Matrix4) => void, shadows: boolean): void {
@@ -481,7 +554,7 @@ export class Vegetation implements SceneModule {
     this.object.add(mesh);
   }
 
-  /** Re-sorts the palms into near (full) and far (coarse) meshes when the viewer has moved. */
+  /** Chooses again how finely each palm is drawn when the viewer has moved. */
   update(ctx: FrameContext): void {
     const cam = ctx.camera.position;
     if (this.lodAt.distanceToSquared(cam) < 15 * 15) return;
@@ -489,15 +562,22 @@ export class Vegetation implements SceneModule {
     const r2 = this.nearRadius * this.nearRadius;
     const counts = [0, 0, 0];
     let far = 0;
-    this.palms.forEach((p, i) => {
-      const d2 = (p.x - cam.x) ** 2 + (p.z - cam.z) ** 2;
-      if (d2 < r2) {
-        const k = i % 3;
-        this.palmNear[k].setMatrixAt(counts[k]++, this.palmMatrices[i]);
-      } else {
-        this.palmFar.setMatrixAt(far++, this.palmMatrices[i]);
+    for (const o of this.orchards) {
+      const d = Math.hypot(o.x - cam.x, o.z - cam.z);
+      const each = d < this.nearRadius + o.r;
+      o.coarse.visible = !each && d < this.coarseRadius;
+      o.mark.visible = !each && !o.coarse.visible;
+      if (!each) continue;
+      for (const i of o.palms) {
+        const p = this.palms[i];
+        if ((p.x - cam.x) ** 2 + (p.z - cam.z) ** 2 < r2) {
+          const k = i % 3;
+          this.palmNear[k].setMatrixAt(counts[k]++, this.palmMatrices[i]);
+        } else {
+          this.palmFar.setMatrixAt(far++, this.palmMatrices[i]);
+        }
       }
-    });
+    }
     this.palmNear.forEach((m, k) => {
       m.count = counts[k];
       m.instanceMatrix.needsUpdate = true;

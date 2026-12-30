@@ -21,7 +21,7 @@ import {
 } from 'three';
 import type { FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
-import { clamp, wrapAngle } from '../core/math';
+import { clamp, smoothstep, wrapAngle } from '../core/math';
 import { buildCamelGeometry, createSkeleton } from './camel/camelModel';
 import { CamelRig } from './camel/CamelRig';
 import { terrainHeight } from './terrainHeight';
@@ -177,15 +177,19 @@ if (uFade < 0.999 && th_h2(floor(gl_FragCoord.xy)) > uFade) discard;`,
       const rel = wrapAngle(Math.atan2(this.toCam.x, this.toCam.z) - yaw);
       if (Math.abs(rel) < 2.1) look = clamp(rel, -1, 1) * (1 - Math.max(env.camelDrink, env.camelGraze));
     }
+    // Until she stands where the story has her, she neither drinks nor grazes.
+    const there = 1 - smoothstep(0.2, 1, pose.behind ?? 0);
     this.rig.update(
       {
         dt: ctx.dt,
         time: ctx.time,
         speed: Math.abs(pose.speed),
-        drink: env.camelDrink,
-        graze: env.camelGraze,
+        drink: env.camelDrink * there,
+        graze: env.camelGraze * there,
         fall: env.camelFall,
         look,
+        // Whoever stands beside her does not get her head in the face.
+        steady: 1 - smoothstep(2.9, 3.8, dist),
         reducedMotion: ctx.reducedMotion,
       },
       terrainHeight,

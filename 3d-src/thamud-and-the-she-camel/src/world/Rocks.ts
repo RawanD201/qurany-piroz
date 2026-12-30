@@ -38,10 +38,10 @@ import {
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { EnvState, FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
+import type { EnvState, FrameContext, Interactable, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { clamp01, mulberry32, smoothstep } from '../core/math';
-import { MASSIF_BOTTOM, WALL_FRACTION, toFacadeLocal, type FacadeFrame, type MassifShape } from './rock/massifShape';
+import { MASSIF_BOTTOM, WALL_FRACTION, drawnAngle, toFacadeLocal, type FacadeFrame, type MassifShape } from './rock/massifShape';
 import { MASSIF_SHAPES, terrainHeight } from './terrainHeight';
 import { NOISE_GLSL, ROCK_GLSL, patchSurface } from './shaders';
 
@@ -54,6 +54,8 @@ export interface RocksOptions {
 const PASSAGE = 0.9;
 /** Height of the door threshold above the facade base (two steps). */
 const SILL = 0.35;
+/** How far pillars, cornices and frames stand out from a facade (m). */
+const CARVED = 0.45;
 
 /** A dwelling that can be entered, in facade-local coordinates. */
 export interface CarvedRoom {
@@ -236,6 +238,9 @@ function buildMassifGeometry(shape: MassifShape, cell: number): BufferGeometry {
 // Facades
 // ---------------------------------------------------------------------------
 
+/** How far the panel reaches into the rock around it. */
+const facadeMargin = (cell: number): number => Math.min(1.6, cell * 0.8);
+
 function buildFacade(f: FacadeFrame, cell: number, parts: Parts, recessBacks: Parts): void {
   const d = f.def;
   const W = d.width;
@@ -243,7 +248,7 @@ function buildFacade(f: FacadeFrame, cell: number, parts: Parts, recessBacks: Pa
   const dw = d.door.w;
   const top = SILL + d.door.h;
   const [cy0, cy1] = cutRange(f);
-  const margin = Math.min(1.6, cell * 0.8);
+  const margin = facadeMargin(cell);
   const wp = W / 2 + margin;
   const y0 = cy0 - margin;
   const y1 = cy1 + margin * 0.8;
@@ -559,6 +564,10 @@ export class Rocks implements SceneModule {
   private readonly glowMat: MeshBasicMaterial;
   private readonly proxyMat: MeshBasicMaterial;
   private readonly geometries: BufferGeometry[] = [];
+  /** What stands before the rock and in its rooms: carved ledges, shelves, jars, and the stones that lie there after the event. */
+  readonly obstacles: Obstacle[] = [];
+  /** Edge length of the rock's mesh: between its corners it lies a little off the true shape. */
+  private readonly cell: number;
   private readonly rubble: InstancedMesh;
   private readonly falling: InstancedMesh;
   private readonly stones: FallingStone[] = [];
@@ -572,6 +581,7 @@ export class Rocks implements SceneModule {
 
   constructor(opts: RocksOptions) {
     this.object.name = 'rocks';
+    this.cell = opts.quality.rockCell;
     const q = opts.quality;
     const U = opts.uniforms;
 
@@ -658,6 +668,16 @@ export class Rocks implements SceneModule {
 
         if (f.def.room) this.addRoom(shape, f);
         this.addRubble(f, rand);
+        // The ledge under an upper dwelling, and the sill of its door.
+        if (f.def.level > 0) this.addSolid(f, 0, f.def.width / 2 - 0.3, 0, 0.9, f.base - 0.45, f.base + SILL);
+        else {
+          // The panel beside the doorway, which stands free where two carvings meet, and the feet of the pillars.
+          const [W, door, style] = [f.def.width / 2, f.def.door.w / 2, f.def.style];
+          const [half, high] = [(W + facadeMargin(cell) - door) / 2, f.base + f.def.height + facadeMargin(cell)];
+          for (const side of [-1, 1]) this.addSolid(f, side * (door + half), half, -0.3, 0.1, f.base - 2, high);
+          const pillars = style === 0 ? [W - 0.55] : style === 2 ? [door + 1, W - 0.5] : [];
+          for (const x of pillars) for (const side of [-1, 1]) this.addSolid(f, side * x, 0.38, 0, 0.27, f.base - 0.5, f.base + f.def.height * 0.62);
+        }
       }
 
       if (shape.def.tier === 'near') {
@@ -766,6 +786,14 @@ export class Rocks implements SceneModule {
       center: new Vector3(f.footX - f.nx * (PASSAGE + r.d / 2), f.base + SILL + 1.6, f.footZ - f.nz * (PASSAGE + r.d / 2)),
     };
     this.rooms.push(room);
+    // The shelf on the right, the sill under the lamp, and the two jars (see buildRoomGeometry).
+    const { floorY } = room;
+    const back = -PASSAGE - r.d;
+    this.addSolid(f, r.w / 2 - 0.25, 0.25, back + 1.2, -PASSAGE - 1, floorY + 1.1, floorY + 1.25);
+    const lamp = back + r.d * 0.45;
+    this.addSolid(f, -r.w / 2 + 0.175, 0.175, lamp - 0.3, lamp + 0.3, floorY + 1.15, floorY + 1.25);
+    this.addSolid(f, r.w / 2 - 0.7, 0.24, back + 0.86, back + 1.34, floorY, floorY + 0.75);
+    this.addSolid(f, r.w / 2 - 1.25, 0.2, back + 0.75, back + 1.15, floorY, floorY + 0.6);
     const proxy = new Mesh(new BoxGeometry(r.w - 0.2, r.h - 0.2, r.d - 0.2), this.proxyMat);
     proxy.geometry.translate(0, SILL + r.h / 2, -PASSAGE - r.d / 2);
     proxy.applyMatrix4(facadeMatrix(f));
@@ -788,6 +816,21 @@ export class Rocks implements SceneModule {
     });
   }
 
+  /** A box given in the facade's own measures: its middle `lx` and half width along the wall, `z0`..`z1` out of it, and world heights. */
+  private addSolid(f: FacadeFrame, lx: number, halfX: number, z0: number, z1: number, from: number, top: number): void {
+    const lz = (z0 + z1) / 2;
+    this.obstacles.push({
+      kind: 'box',
+      x: f.footX + f.tx * lx + f.nx * lz,
+      z: f.footZ + f.tz * lx + f.nz * lz,
+      halfX,
+      halfZ: (z1 - z0) / 2,
+      yaw: Math.atan2(f.nx, f.nz),
+      from,
+      top,
+    });
+  }
+
   private addRubble(f: FacadeFrame, rand: () => number): void {
     const W = f.def.width;
     const groundY = (x: number, z: number) => terrainHeight(x, z);
@@ -806,7 +849,9 @@ export class Rocks implements SceneModule {
         new Vector3(s, s, s),
       );
       this.rubbleMat.push(m);
-      this.rubbleScale.push(rand());
+      const late = rand();
+      this.rubbleScale.push(late);
+      this.obstacles.push({ kind: 'circle', x, z, r: s * 1.1, top: groundY(x, z) + s * 1.2, when: () => this.lastRuin > 0.4 + late * 0.4 });
     }
     // Two stones fall from high on each panel.
     for (let i = 0; i < 2; i++) {
@@ -816,7 +861,7 @@ export class Rocks implements SceneModule {
       const x = f.footX + f.tx * lx + f.nx * lz;
       const z = f.footZ + f.tz * lx + f.nz * lz;
       const s = 0.22 + rand() * 0.3;
-      this.stones.push({
+      const stone = {
         x,
         z,
         y0: f.base + f.def.height * (0.6 + rand() * 0.35),
@@ -824,7 +869,9 @@ export class Rocks implements SceneModule {
         delay: rand() * 0.5,
         scale: s,
         spin: new Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(),
-      });
+      };
+      this.stones.push(stone);
+      this.obstacles.push({ kind: 'circle', x, z, r: s * 1.1, top: stone.y1 + s, when: () => this.lastRuin > 0.3 + stone.delay * 0.4 });
     }
   }
 
@@ -840,8 +887,9 @@ export class Rocks implements SceneModule {
       const lim = s.maxRadius + r;
       if (dx * dx + dz * dz > lim * lim) continue;
       const d = Math.hypot(dx, dz);
-      const th = Math.atan2(dz, dx);
-      if (d - r < s.radiusAt(th, 0.6)) {
+      const th = drawnAngle(Math.atan2(dz, dx));
+      const aside = (this.cell * 0.6) / Math.max(1, d);
+      if (d - r - this.cell * 0.1 < Math.max(s.radiusAt(th, 0.6), s.radiusAt(drawnAngle(th - aside), 0.6), s.radiusAt(drawnAngle(th + aside), 0.6))) {
         if (this.inCarved(x, z, r)) continue;
         return true;
       }
@@ -858,6 +906,44 @@ export class Rocks implements SceneModule {
     return false;
   }
 
+  /** True if a ball of radius r in the air would touch the rock (carved rooms and their doorways are open). */
+  blockedAt(x: number, y: number, z: number, r: number): boolean {
+    for (const s of this.near) {
+      if (y - r > s.def.height * 1.2) continue;
+      const dx = x - s.cx;
+      const dz = z - s.cz;
+      const lim = s.maxRadius + r + CARVED;
+      if (dx * dx + dz * dz > lim * lim) continue;
+      const d = Math.hypot(dx, dz);
+      const th = drawnAngle(Math.atan2(dz, dx));
+      const Hw = s.wallHeight(th);
+      const rim = s.radiusAt(th, Hw);
+      let inside = d < rim && y - r - CARVED < s.topHeight(th, Math.pow(d / rim, 1 / 0.85));
+      // The wall leans and has hollows: as far to all sides as the ball and the mesh reach.
+      const [up, aside] = [Math.max(r, this.cell * 0.75), this.cell / Math.max(1, d)];
+      for (let k = 0; k < 9 && !inside && y - r - CARVED <= Hw; k++) {
+        inside = d - r - CARVED < s.radiusAt(drawnAngle(th + ((k % 3) - 1) * aside), Math.min(y + (Math.floor(k / 3) - 1) * up, Hw));
+      }
+      if (inside && !this.inRoom(x, y, z, r)) return true;
+    }
+    return false;
+  }
+
+  /** Whether a ball is in the air of a carved room, or of its doorway. */
+  private inRoom(x: number, y: number, z: number, r: number): boolean {
+    for (const room of this.rooms) {
+      toFacadeLocal(room.facade, x, 0, z, this.loc);
+      const [lx, , lz] = this.loc;
+      const { door, room: size } = room.facade.def;
+      if (y - r < room.floorY - 0.1 || !this.inCarvedLocal(room, lx, lz, r)) continue;
+      const doorway = lz > room.room.z1 - 0.05;
+      if (y + r < room.floorY + (doorway ? door.h : size!.h)) return true;
+      // Before the carved wall the air is open; higher up the rock stands forward again.
+      if (lz > CARVED + r && y + r < room.facade.base + room.facade.def.height) return true;
+    }
+    return false;
+  }
+
   private inCarved(x: number, z: number, r: number): boolean {
     for (const room of this.rooms) {
       toFacadeLocal(room.facade, x, 0, z, this.loc);
@@ -868,9 +954,10 @@ export class Rocks implements SceneModule {
 
   private inCarvedLocal(room: CarvedRoom, lx: number, lz: number, r: number): boolean {
     const p = room.passage;
-    if (lx > p.x0 + r && lx < p.x1 - r && lz > p.z0 && lz < p.z1) return true;
+    // As far in as it takes to be clear of the wall beside the doorway.
+    if (lx > p.x0 + r && lx < p.x1 - r && lz > p.z0 - r && lz < p.z1) return true;
     const q = room.room;
-    return lx > q.x0 + r && lx < q.x1 - r && lz > q.z0 + r && lz < q.z1 - 0.01;
+    return lx > q.x0 + r && lx < q.x1 - r && lz > q.z0 + r && lz < q.z1 - r;
   }
 
   /** Floor height of steps, ledges and rooms at (x, z), or null where the terrain applies. */

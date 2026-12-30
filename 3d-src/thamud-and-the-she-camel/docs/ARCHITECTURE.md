@@ -75,10 +75,12 @@ Mesh size: ~15 k (low) / 27 k (medium) / 43 k (high) triangles, built in
 1. `Timeline.update(dt)` → `EnvState` (monotone-cubic tracks; smooth blend on
    forward chapter changes, fade-to-black + snap otherwise), then the viewing
    choice for chapter 6 is applied (`syncEnv`).
-2. `CamelPoseSolver.update()` → `CamelPose`.
+2. `CamelPoseSolver.update()` → `CamelPose` (she waits while the visitor stands
+   in her way, and then catches up with the story).
 3. Camera: `PlayerController` (free), `CameraDirector` (guided: world- or
-   camel-relative keys, gentle path for chapter 6 when chosen), or the intro
-   orbit; then earthquake shake (reduced with reduced motion).
+   camel-relative keys, gentle path for chapter 6 when chosen; kept out of
+   everything solid; a blend takes an open way, or the fade), or the intro
+   orbit above the rock (`app/orbit.ts`); then earthquake shake (reduced with reduced motion).
 4. Shared uniforms (`uTime`, `uQuake`, `uRuin`, `uLife`, `uDust`); the
    atmosphere writes sun/sky/fog/wind/daylight/night/flash.
 5. Modules: atmosphere, terrain, rocks, settlement, vegetation, camel, people,
@@ -89,7 +91,7 @@ Mesh size: ~15 k (low) / 27 k (medium) / 43 k (high) triangles, built in
 
 | Area | Files |
 | --- | --- |
-| App shell | `main.ts`, `app/App.ts`, `app/CameraDirector.ts` |
+| App shell | `main.ts`, `app/App.ts`, `app/CameraDirector.ts`, `app/orbit.ts` |
 | Core | `core/*` — types, math, noise, env tracks, settings (guarded storage), quality + dynamic resolution, uniforms, events, dispose |
 | Content | `content/chapters.ts`, `content/objects.ts` (+ reflection), `content/quran/*` |
 | i18n | `i18n/index.ts` (language choice, digits, separators), `i18n/{en,ckb,ar}/ui.ts`, `i18n/{en,ckb,ar}/content.ts` |
@@ -97,16 +99,22 @@ Mesh size: ~15 k (low) / 27 k (medium) / 43 k (high) triangles, built in
 | World | `world/layout.ts`, `terrainHeight.ts`, `Terrain.ts`, `rock/massifShape.ts`, `Rocks.ts`, `Settlement.ts`, `Vegetation.ts`, `People.ts` (+ `people/animals.ts`), `Camel.ts` (+ `camel/*`), `camelPose.ts`, `Effects.ts`, `walkWorld.ts`, `shaders.ts`, `waterMaterial.ts`, `geo.ts`, `path.ts` |
 | Environment | `env/Atmosphere.ts` |
 | Audio | `audio/AudioEngine.ts` |
-| Controls | `controls/PlayerController.ts`, `controls/controls.css` |
+| Controls | `controls/PlayerController.ts`, `controls/controls.css`, `controls/solid/*` (what is solid, the camera's guard, the crowd) |
 | Interaction | `interaction/Interactions.ts` |
 | UI | `ui/UI.ts`, `ui/dom.ts`, `styles/*.css` |
 
 ## 7. Walking
 
 Positions are tested against the rock (radial shape test with exceptions for
-carved passages and rooms), a grid of circle/box obstacles (houses, courtyard
-walls, troughs, well, stalls, fold, palms, acacias, boulders) and the she-camel
-(an ellipse along her body). Movement slides along obstacles axis by axis; the
+carved passages and rooms) and one grid of circles and boxes with heights
+(`controls/solid/solids.ts`): houses, courtyard walls, stairs, troughs, well,
+stalls, fold, palms, acacias, large shrubs and stones, the carvings and shelves
+of the dwellings, and after the event what is left of the houses and the stones
+before the rock. The camera asks the same list, and so do the figures: the
+`Crowd` (`controls/solid/crowd.ts`) takes people and flocks round all of it,
+round the visitor, round the she-camel and round one another. The visitor stops
+at figures and is led out of what comes to lie, or appears, on the very spot.
+Movement slides along obstacles axis by axis; the
 floor comes from `floorAt` (steps and room floors) or the terrain; steps up to
 0.6 m are climbed; the play radius is 430 m.
 
@@ -146,6 +154,10 @@ Geometry and texture counts stay constant across chapter jumps.
   reachable up its steps with solid walls, rock and the well blocking; facades
   never overlap; rooms inside solid rock; the she-camel faces into her trough;
   terrain finite and flat in the valley; camera keys outside the rock.
+- `tests/solid.test.ts` — plays the whole story: neither the camera nor anyone
+  who moves goes through a thing or a figure; the camera's way is open at every
+  quality; the she-camel waits for the visitor, who is never shut in.
+  `tests/shapes.test.ts` — what is really drawn is also in the list of obstacles.
 - `tests/camel.test.ts` — Surface Nets on a sphere; camel proportions,
   normalised skin weights, triangle budget; planted feet stay within 5 cm while
   walking and return home at rest; drinking reaches the trough; the fall

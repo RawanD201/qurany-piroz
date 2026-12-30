@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createRng } from '../../core/noise';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
-import { tents } from '../layout';
+import { type Tent, type XZ, tents } from '../layout';
 import { MeshBuilder } from '../MeshBuilder';
 
 const C = (hex: number) => new THREE.Color(hex);
@@ -11,6 +11,16 @@ const BAND = [C(0x7a2a1c), C(0x2e3a52), C(0x8a6a2a)];
 const POLE = C(0x4a3626);
 const STONE = C(0x5e554e);
 const ASH = C(0x2a2622);
+
+/** In front of a tent, or as near to that as the tents around it leave room. */
+function firePlace(t: Tent): XZ {
+  for (const turn of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, Math.PI]) {
+    const l = t.size + 2.5;
+    const [x, z] = [t.x + Math.sin(t.rot + turn) * l, t.z + Math.cos(t.rot + turn) * l];
+    if (tents().every((o) => o === t || Math.hypot(o.x - x, o.z - z) > o.size * 0.9 + 1.2)) return [x, z];
+  }
+  return [t.x + Math.sin(t.rot) * (t.size * 0.9 + 1.2), t.z + Math.cos(t.rot) * (t.size * 0.9 + 1.2)];
+}
 
 /**
  * The army's encampment far to the east: tents of dark goat-hair cloth and
@@ -74,8 +84,7 @@ export class Camp {
       }
       // Some tents have a fire place in front.
       if (rng() < 0.22) {
-        const fx = t.x + Math.sin(t.rot) * (t.size + 2.5);
-        const fz = t.z + Math.cos(t.rot) * (t.size + 2.5);
+        const [fx, fz] = firePlace(t);
         const fy = ground(fx, fz);
         b.frame(fx, fy, fz, 0);
         for (let i = 0; i < 7; i++) {

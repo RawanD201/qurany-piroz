@@ -78,7 +78,7 @@ export const content: ContentStrings = {
       subtitle: 'Hosts came against you',
       stage: 'Threat',
       cues: {
-        c1: 'This landscape is an artistic reconstruction of Madinah and its surroundings, compressed so that it can be walked. The Quran does not describe the town, the trench or the camps; their layout here follows historical reports and is labelled as reconstruction.',
+        c1: 'This landscape is the real land of Madinah in its true size, with heights measured from space. The Quran does not describe the town, the trench or the camps; houses, gardens and camps are rebuilt from historical reports and labelled as reconstruction.',
         c2: "O ye who believe! Remember Allah's favour unto you when there came against you hosts,",
         c3: 'The early biographers, such as Ibn Ishaq, date these events to the month of Shawwal in the fifth year after the Hijra (about 627 CE). Musa ibn ʿUqba, whose dating is quoted in Sahih al-Bukhari, placed them a year earlier.',
         c4: 'According to Ibn Ishaq, leaders of the Banu al-Nadir, who had been exiled from Madinah, persuaded Quraysh of Makkah and then the tribes of Ghatafan to march on the city together, with other allies.',
@@ -99,7 +99,7 @@ export const content: ContentStrings = {
         p4: 'Jabir ibn ʿAbdullah related that the diggers met a hard rock they could not break. They had eaten nothing for three days; the Prophet, a stone tied over his stomach from hunger, struck it and it crumbled like sand (Sahih al-Bukhari 4101).',
         p5: 'No one is singled out in this scene. The Prophet Muhammad is not depicted in any form; the reports are given in words only.',
         p6: 'Verily in the messenger of Allah ye have a good example for him who looketh unto Allah and the Last Day, and remembereth Allah much.',
-        p7: 'The exact line, length and size of the trench are not known. Here it runs between the eastern and western lava fields, about 4.4 m deep and 9 m wide, with its earth piled as a bank on the Madinah side.',
+        p7: 'The exact line, length and size of the trench are not known. Here it follows the report of al-Waqidi: from the houses of Banu Salima in the west, past Dhubab, to Ratij in the east. It is about 4.4 m deep and 9 m wide, with its earth piled as a bank on the Madinah side.',
         p8: 'Al-Waqidi gives about six days for the digging; other reports give longer. Ibn Ishaq relates that the women and children were placed in the fortified houses as the enemy approached.',
       },
     },
@@ -112,7 +112,7 @@ export const content: ContentStrings = {
         k2: 'ʿAʾisha related that this verse refers to the day of the Trench (Sahih al-Bukhari 4103).',
         k3: 'Commentators explained “above” and “below” as the upper, eastern side of the valley and its lower, western side; al-Zamakhshari, for example, places Ghatafan on the one and Quraysh on the other. Others, as al-Tabari records, read the phrase as “from every side”.',
         k4: 'Ibn Ishaq relates that Quraysh and their allies camped where the watercourses meet, near Ruma, and Ghatafan beside Uhud, while the believers, about three thousand, camped with their backs to Mount Salʿ and the trench before them.',
-        k5: 'The camps, tents, banners, animals and routes shown here are reconstructions; the sources do not describe how the camps were laid out.',
+        k5: 'The camps, tents, banners, animals and routes shown here are reconstructions; the sources do not describe how the camps were laid out. Here they stand closer to the trench than the reports place them.',
         k6: 'And when the true believers saw the clans, they said: This is that which Allah and His messenger promised us. Allah and His messenger are true.',
         k7: 'The horsemen who rode up to the trench found no way across. Ibn Ishaq reports that they called it a stratagem the Arabs had never used.',
         k8: 'It did but confirm them in their faith and resignation.',
@@ -186,14 +186,14 @@ export const content: ContentStrings = {
       name: 'Madinah',
       sections: {
         yathrib: 'In 33:13 the town is called by its older name, Yathrib, in the words of those urging others to turn back.',
-        town: 'The town is an artistic reconstruction: flat-roofed houses of mud brick and palm trunks, some with walled yards, scattered among palm groves in a main quarter and smaller hamlets. No plan of the town survives in the sources used here.',
+        town: 'The town stands on the map of the simulation “Madinah (Yathrib)”: clans living apart, each with its houses, towers and walled palm gardens, where scholars’ maps have them. Those maps differ by a few hundred metres. The flat-roofed houses of mud brick and palm trunks, the lanes and the gardens themselves are an artistic reconstruction.',
         depiction: 'Townspeople appear only as faceless, robed silhouettes; no individual is identified.',
       },
     },
     mosque: {
       name: 'The mosque',
       sections: {
-        shape: 'The mosque is shown as a walled courtyard of mud brick with a shade of palm trunks and fronds along its southern (qibla) side, after the common description of the early mosque. Its size and details here are artistic choices.',
+        shape: 'The mosque stands at its real place. It is shown as a walled courtyard of mud brick with a shade of palm trunks and fronds along its southern (qibla) side, after the common description of the early mosque. Its size and details here are artistic choices.',
         depiction: NOT_DEPICTED,
       },
     },
@@ -201,28 +201,28 @@ export const content: ContentStrings = {
       name: 'Fortified houses (utum)',
       sections: {
         shelter: 'Families of Madinah owned fortified houses — towers called utum. Ibn Ishaq relates that during the siege the women and children were placed in them.',
-        towers: 'The towers’ form — stone, with a raised door and a parapet — is a reconstruction; their number and positions are invented.',
+        towers: 'The towers’ form — stone, with a raised door and a parapet — is a reconstruction. They stand in the quarters of the clans that owned them; the exact place of most of them is not known.',
       },
     },
     'palm-groves': {
       name: 'Palm groves',
       sections: {
         defence: 'Historians of Madinah, such as al-Samhudi, describe the city’s groves, walls and buildings as closing several of its approaches, which left the trench to be dug only on the open side.',
-        extent: 'The extent and density of the groves shown here are a reconstruction.',
+        extent: 'The gardens lie around the quarters, on the soil between the lava fields. How far each one reached and how densely it was planted is a reconstruction.',
       },
     },
     'lava-fields': {
       name: 'The lava fields (harra)',
       sections: {
         harra: 'East and west of Madinah lie lava fields — broken basalt, hard going for horses and camels. Historians such as al-Samhudi describe the trench as running across the open ground between them.',
-        shape: 'Their outlines, and the distances between the places in this scene, are compressed and simplified.',
+        shape: 'Their edges are drawn after scholars’ maps, and all distances are true to size. The eastern lava begins about half a kilometre beyond the end of the trench.',
       },
     },
     'mount-sal': {
       name: 'Mount Salʿ',
       sections: {
         camp: 'Ibn Ishaq relates that the believers camped with their backs to Salʿ, a hill north-west of the mosque, with the trench between them and the enemy.',
-        hill: 'The hill’s size, shape and distance from the town are reconstructions.',
+        hill: 'The hill stands at its real place, about half a kilometre behind the trench, and its shape follows heights measured from space.',
       },
     },
     'believers-camp': {
@@ -240,7 +240,7 @@ export const content: ContentStrings = {
         notInQuran: 'The Quran does not mention the trench. The verses speak of the hosts that came, the trial, the wind and the unseen hosts, and the outcome (33:9–27).',
         digging: 'Sahih al-Bukhari relates that the Emigrants and the Ansar dug it themselves on cold mornings and carried the earth on their backs, encouraging one another with verses of their pledge (nos. 4099, 4100).',
         idea: 'Later reports, such as those of al-Waqidi and Ibn Saʿd, credit Salman al-Farisi with proposing the trench.',
-        size: 'Its line, length and size are not known. Here it is about 4.4 m deep and 9 m wide, with steep walls, its earth piled as a bank on the Madinah side, and ramps where the diggers climbed out. Walk down a ramp to stand on its floor.',
+        size: 'Its exact line, length and size are not known. Al-Waqidi relates that it ran from the land of Banu Salima past Dhubab to Ratij; here it follows that line for about 2.2 km and breaks off where the dry bed of Buthan crosses it. It is about 4.4 m deep and 9 m wide, with steep walls, its earth piled as a bank on the Madinah side, and ramps where the diggers climbed out. Walk down a ramp to stand on its floor.',
       },
     },
     'trench-rock': {
@@ -272,7 +272,7 @@ export const content: ContentStrings = {
       sections: {
         who: 'Ibn Ishaq relates that Quraysh, with their allies from Kinana and Tihama, camped where the watercourses meet near Ruma. Ibn Kathir names Abu Sufyan ibn Harb as their leader.',
         below: 'Al-Zamakhshari explains “from below you” in 33:10 as the lower, western side of the valley, from which Quraysh came.',
-        layout: 'The camp — its tents, banners, fires, horses and camels — is a reconstruction. Its position is placed on the western side of the plain to follow the reports.',
+        layout: 'The camp — its tents, banners, fires, horses and camels — is a reconstruction. It stands on the western side of the plain, as the reports say, but closer to the trench: Ruma lies about 2 km farther out.',
       },
     },
     'ghatafan-camp': {
@@ -280,7 +280,7 @@ export const content: ContentStrings = {
       sections: {
         who: 'Ibn Ishaq relates that Ghatafan and their allies from Najd camped beside Uhud. Ibn Kathir names ʿUyayna ibn Hisn as their leader.',
         above: 'Al-Zamakhshari explains “from above you” in 33:10 as the upper, eastern side of the valley, from which Ghatafan came.',
-        layout: 'The low, dark goat-hair tents and the layout of the camp are a reconstruction.',
+        layout: 'The low, dark goat-hair tents and the layout of the camp are a reconstruction. It stands closer to the trench than the foot of Uhud, where the report places it.',
       },
     },
     'the-clans': {
@@ -324,14 +324,14 @@ export const content: ContentStrings = {
       sections: {
         brought: 'And He brought those of the People of the Scripture who supported them down from their strongholds, and cast panic into their hearts.',
         who: 'The biographers and hadith collections identify them as the Banu Qurayza, whose strongholds lay south-east of Madinah (Ibn Kathir). Ibn Ishaq relates that they had abandoned their agreement during the siege; Sahih al-Bukhari (no. 4122) relates that they were besieged after the confederates left.',
-        shown: 'The strongholds’ architecture is a reconstruction. They are shown only from outside: watchers on the towers during the siege; afterwards empty walls and an open gate. No violence and no people are shown at the end.',
+        shown: 'The strongholds stand beside the quarter of Banu Qurayza, at the edge of the lava, about 4 km from the trench. Their exact place and their architecture are a reconstruction. They are shown only from outside: watchers on the towers during the siege; afterwards empty walls and an open gate. No violence and no people are shown at the end.',
       },
     },
     uhud: {
       name: 'Mount Uhud',
       sections: {
         mountain: 'Mount Uhud rises north of Madinah. Ibn Ishaq places the camp of Ghatafan beside it. The Battle of Uhud had been fought at its foot two years earlier.',
-        distance: 'Uhud is shown much nearer than it is; all distances in the scene are compressed.',
+        distance: 'The mountain has its real place, size and shape. Its foot lies about 3 km north of the trench.',
       },
     },
   },

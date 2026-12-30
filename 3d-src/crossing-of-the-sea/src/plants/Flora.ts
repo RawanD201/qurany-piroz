@@ -20,6 +20,8 @@ import {
   Vector3,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
+import { fit } from '../controls/solid/fit';
+import type { Obstacle } from '../controls/solid/solids';
 import type { SurfaceUniforms } from '../gfx/uniforms';
 import { buildPalm, buildReeds, buildRock, buildShrub, buildTree, buildTuft } from './geometry';
 import { createLeafTexture } from './leafTexture';
@@ -140,6 +142,8 @@ function rockShader(u: SurfaceUniforms) {
 
 export class Flora {
   readonly object = new Group();
+  /** Trunks, crowns, bushes and stones; one walks through grass and reeds. */
+  readonly solids: Obstacle[] = [];
   private readonly patches: Patch[] = [];
   private readonly geometries: BufferGeometry[] = [];
   private readonly materials: Material[] = [];
@@ -227,6 +231,7 @@ export class Flora {
           const v = vary(p.x, p.z, 2);
           scl.set(p.scale, p.scale * (kind === 'palm' ? 1 : 0.86 + vary(p.x, p.z, 3) * 0.24), p.scale * (kind === 'rock' ? 0.75 + v * 0.5 : 1));
           mesh.setMatrixAt(i, m4.compose(pos, quat, scl));
+          if (kind !== 'tuft' && kind !== 'reed') this.solids.push(...fit(near[variant], m4));
           mesh.setColorAt(i, tint.setRGB(0.8 + v * 0.36, 0.84 + v * 0.24, 0.78 + (1 - v) * 0.24));
         });
         mesh.computeBoundingSphere();

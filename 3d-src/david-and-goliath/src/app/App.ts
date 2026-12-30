@@ -3,6 +3,8 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { CameraGuard } from '../controls/solid/guard';
+import { Throng } from '../controls/solid/throng';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -10,23 +12,15 @@ import { Disposer } from '../core/events';
 import { clamp, clamp01, degToRad, smoothstep } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
 import type {
-  ArkState,
   CaptionId,
-  DawudState,
   FollowSubject,
   FrameContext,
   HotspotId,
-  JalutArmyFormation,
-  JalutState,
   Moment,
-  ProphetLightState,
   QualityLevel,
   QualityProfile,
   Settings,
-  TalutArmyFormation,
-  TalutState,
   TimelineEvent,
-  TownsFormation,
   ViewpointId,
   WorldControl,
   WorldSnapshot,
@@ -38,36 +32,11 @@ import { CHAPTERS, CONFRONTATION_CHAPTER } from '../narrative/chapters';
 import { Director } from '../narrative/Director';
 import { HOTSPOTS, VIEWPOINTS, VIEWPOINT_IDS } from '../narrative/hotspots';
 import { UI } from '../ui/UI';
-import { Ark } from '../world/characters/Ark';
-import { Crowd } from '../world/characters/Crowd';
-import {
-  ELDER_COLORS,
-  JALUT_COLOR,
-  JALUT_COLORS,
-  TALUT_COLOR,
-  TALUT_COLORS,
-  TOWNS_COLORS,
-} from '../world/characters/figures';
-import {
-  ELDERS,
-  KINGSHIP_FOCUS,
-  type Pos,
-  dawudAdvancePlan,
-  isFew,
-  jalutArmyPlans,
-  jalutLayout,
-  jalutPlan,
-  talutArmyPlans,
-  talutLeadPlan,
-  talutRoles,
-  talutTownPlan,
-  townsPlans,
-} from '../world/characters/formations';
-import { SymbolicLight } from '../world/characters/SymbolicLight';
+import { Cast, TRADITIONAL_JALUT_SCALE } from '../world/characters/Cast';
 import { Effects } from '../world/effects/Effects';
 import { Environment } from '../world/environment/Environment';
 import { sampleGrid } from '../world/heightGrid';
-import { GATHERING, PROPHET_DOOR, RIVER_HALF, SETTLEMENT, riverX } from '../world/layout';
+import { RIVER_HALF, SETTLEMENT, riverX } from '../world/layout';
 import { Camps } from '../world/settlement/Camps';
 import { Settlement } from '../world/settlement/Settlement';
 import { type SharedUniforms, createSharedUniforms } from '../world/sharedUniforms';
@@ -102,10 +71,8 @@ const nextFrame = () =>
     window.setTimeout(finish, 60);
   });
 
-/** Jalut's height when the traditional depiction (1 Samuel 17:4) is switched on. */
-const TRADITIONAL_JALUT_SCALE = 1.55;
-/** Talut is drawn taller than others (2:247, "increased him ... in stature"). */
-const TALUT_SCALE = 1.16;
+/** Room kept around the story's camera, more than its near plane reaches (m). */
+const CAMERA_ROOM = 0.5;
 
 /** World state for each moment of free exploration. */
 const MOMENTS: Record<Moment, WorldSnapshot> = {
@@ -137,14 +104,9 @@ export class App {
   private env!: Environment;
   private settlement!: Settlement;
   private camps!: Camps;
-  private towns!: Crowd;
-  private talutArmy!: Crowd;
-  private talut!: Crowd;
-  private jalutArmy!: Crowd;
-  private jalut!: Crowd;
-  private prophetLight!: SymbolicLight;
-  private dawudLight!: SymbolicLight;
-  private ark!: Ark;
+  private cast!: Cast;
+  /** The room everybody takes up who is about. */
+  private readonly throng = new Throng();
   private effects!: Effects;
   private markers!: HotspotMarkers;
   private input!: InputManager;
@@ -158,8 +120,6 @@ export class App {
   private picture: Picture | null = null;
   private readonly d = new Disposer();
   private readonly textures: THREE.Texture[] = [];
-  private roles!: ReturnType<typeof talutRoles>;
-  private jLayout!: ReturnType<typeof jalutLayout>;
   private mode: Mode = 'loading';
   private moment: Moment = 'settlement';
   private time = 0;
@@ -171,12 +131,6 @@ export class App {
   private hovered: HotspotId | null = null;
   private failed = false;
   private viewportH = 800;
-  // Story state (what each actor is doing).
-  private townsF: TownsFormation = 'hidden';
-  private talutArmyF: TalutArmyFormation = 'hidden';
-  private talutS: TalutState = 'hidden';
-  private jalutS: JalutState = 'hidden';
-  private dawudS: DawudState = 'hidden';
   private eventCaption: CaptionId | null = null;
   private shownCaption: CaptionId | null = null;
   private timers: Array<{ at: number; fn: () => void }> = [];
@@ -263,57 +217,20 @@ export class App {
 
     this.ui.setLoading(0.6, t('loading.people'));
     await nextFrame();
-    const q = this.quality;
-    this.roles = talutRoles(q.talutArmy, q.talutFew);
-    this.jLayout = jalutLayout(q.jalutArmy);
-    const roles = this.roles;
-    this.towns = new Crowd({
-      name: 'Townspeople',
+    const { throng } = this;
+    this.collision = new Collision(grid, this.env.vegetation.solids, throng);
+    this.collision.visitor = throng.add([[0, 0.3]]);
+    this.cast = new Cast({
       shared: this.shared,
+      quality: this.quality,
       ground,
-      count: q.townspeople,
-      colors: (i) => (i < ELDERS ? ELDER_COLORS[i % ELDER_COLORS.length] : TOWNS_COLORS[i % TOWNS_COLORS.length]),
-      lite: false,
-      castShadow: q.level !== 'low',
-      hotspot: () => 'leaders',
-    });
-    this.talutArmy = new Crowd({
-      name: 'TalutArmy',
-      shared: this.shared,
-      ground,
-      count: q.talutArmy,
-      colors: (i) => TALUT_COLORS[i % TALUT_COLORS.length],
-      spear: (i) => ((i * 2654435761) >>> 0) % 100 < 42,
-      standardBearers: roles.standardBearers,
-      standardColors: [0xc8b48a, 0xb8a27a, 0xd0c09a].map((c) => new THREE.Color(c)),
       cloth,
-      lite: true,
-      castShadow: q.crowdShadows,
-      hotspot: (i) => (this.talutArmyF === 'camp' || this.talutArmyF === 'march' ? 'army' : isFew(this.roles, i) ? 'few' : 'drank'),
+      platformTop: Settlement.platformTop(grid),
+      throng,
+      walls: this.collision.hit,
+      onCamp: (camp, visible) => this.camps.setVisible(camp, visible),
     });
-    // Dawud is one of the few, but he is NEVER drawn as a figure: only as a light.
-    this.talutArmy.setGhost(roles.dawud, true);
-    this.talut = new Crowd({ name: 'Talut', shared: this.shared, ground, count: 1, colors: () => TALUT_COLOR, lite: false, castShadow: q.level !== 'low', hotspot: () => 'talut', scale: () => TALUT_SCALE });
-    this.jalutArmy = new Crowd({
-      name: 'JalutArmy',
-      shared: this.shared,
-      ground,
-      count: q.jalutArmy,
-      colors: (i) => JALUT_COLORS[i % JALUT_COLORS.length],
-      spear: (i) => ((i * 2246822519) >>> 0) % 100 < 58,
-      standardBearers: this.jLayout.standardBearers,
-      standardColors: [0x6a2e24, 0x5a2a22, 0x7a3a28].map((c) => new THREE.Color(c)),
-      cloth,
-      lite: true,
-      castShadow: q.crowdShadows,
-      hotspot: () => 'jalutArmy',
-    });
-    this.jalut = new Crowd({ name: 'Jalut', shared: this.shared, ground, count: 1, colors: () => JALUT_COLOR, lite: false, castShadow: q.level !== 'low', hotspot: () => 'jalut' });
-    this.prophetLight = new SymbolicLight({ name: 'ProphetLight', shared: this.shared, hotspot: 'prophet', color: 0xfff6e2, halo: 0xffe6b8, size: [1.5, 2.3], motes: 28, lightIntensity: 14 });
-    this.prophetLight.position.set(PROPHET_DOOR.x, ground(PROPHET_DOOR.x, PROPHET_DOOR.z) + 1.25, PROPHET_DOOR.z);
-    this.dawudLight = new SymbolicLight({ name: 'DawudLight', shared: this.shared, hotspot: 'dawud', color: 0xfff8ea, halo: 0xffdca0, size: [1.4, 2.2], motes: 36, lightIntensity: 22 });
-    this.ark = new Ark(this.shared, ground, Settlement.platformTop(grid));
-    this.scene.add(this.towns.object, this.talutArmy.object, this.talut.object, this.jalutArmy.object, this.jalut.object, this.prophetLight.object, this.dawudLight.object, this.ark.object);
+    this.scene.add(this.cast.object);
 
     this.ui.setLoading(0.8, t('loading.effects'));
     await nextFrame();
@@ -321,7 +238,6 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, groundHeight: ground, getMoment: () => this.moment });
     this.scene.add(this.effects.object, this.markers.object);
 
-    this.collision = new Collision(grid);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -338,12 +254,12 @@ export class App {
     this.input.controls.enableWalking({ renderer: this.renderer, scene: this.scene, ...this.player.walking });
     this.player.walker.speedMultiplier = this.settings.walkSpeed;
     this.picker = new Picker({
-      getObjects: () => [...this.markers.pickables, ...this.prophetLight.pickables, ...this.dawudLight.pickables, ...this.ark.pickables],
-      getCrowds: () => [this.talut, this.jalut, this.towns, this.talutArmy, this.jalutArmy],
+      getObjects: () => [...this.markers.pickables, ...this.cast.prophetLight.pickables, ...this.cast.dawudLight.pickables, ...this.cast.ark.pickables],
+      getCrowds: () => [this.cast.talut, this.cast.jalut, this.cast.towns, this.cast.talutArmy, this.cast.jalutArmy],
       getObstacles: () => this.collision.obstacles,
       groundHeight: (x, z) => this.groundAt(x, z),
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out), guard: new CameraGuard(this.collision, { room: CAMERA_ROOM, low: 0.8 }) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -398,66 +314,6 @@ export class App {
 
   // ======================================================================== story state
 
-  private positions(c: Crowd): Pos[] {
-    return c.agents.map((a) => ({ x: a.x, z: a.z }));
-  }
-
-  private setTowns(f: TownsFormation, instant: boolean): void {
-    this.townsF = f;
-    this.towns.apply(townsPlans(f, this.towns.count, instant));
-  }
-
-  private setTalutArmy(f: TalutArmyFormation, instant: boolean): void {
-    this.talutArmyF = f;
-    this.talutArmy.apply(talutArmyPlans(f, this.roles, instant, this.positions(this.talutArmy)));
-    this.camps.setVisible(0, f !== 'hidden');
-    if (this.talutS === 'leads') this.talut.applyOne(0, talutLeadPlan(f, instant));
-    // Keep Dawud's place in the advance if he has left the ranks.
-    if (this.dawudS === 'advance' && f !== 'victory') this.placeDawudAdvance(true);
-  }
-
-  private setTalut(s: TalutState, instant: boolean): void {
-    this.talutS = s;
-    if (s === 'hidden') this.talut.applyOne(0, { actions: [{ kind: 'hide' }], instant: true });
-    else if (s === 'leads') this.talut.applyOne(0, talutLeadPlan(this.talutArmyF, true));
-    else this.talut.applyOne(0, talutTownPlan(s, instant));
-  }
-
-  private setJalutArmy(f: JalutArmyFormation, instant: boolean): void {
-    if (f !== 'routed') this.jalutArmy.hideAll();
-    this.jalutArmy.apply(jalutArmyPlans(f, this.jLayout, instant));
-    this.camps.setVisible(1, f !== 'hidden');
-  }
-
-  private setJalut(s: JalutState, instant: boolean): void {
-    this.jalutS = s;
-    if (s !== 'fallen') this.jalut.hideAll();
-    this.jalut.applyOne(0, jalutPlan(s, instant));
-  }
-
-  private setDawud(s: DawudState, instant: boolean): void {
-    this.dawudS = s;
-    const targets: Record<DawudState, number> = { hidden: 0, inRanks: 0.32, advance: 0.78, victory: 0.95, kingship: 1.0 };
-    this.dawudLight.setTarget(targets[s], instant);
-    if (s === 'advance') this.placeDawudAdvance(instant);
-  }
-
-  private placeDawudAdvance(instant: boolean): void {
-    const i = this.roles.dawud;
-    const a = this.talutArmy.agents[i];
-    const plan = dawudAdvancePlan({ x: a.x, z: a.z });
-    if (instant) plan.instant = true;
-    this.talutArmy.applyOne(i, plan);
-  }
-
-  private setArk(s: ArkState, instant: boolean): void {
-    this.ark.setState(s, instant);
-  }
-
-  private setProphet(s: ProphetLightState, instant: boolean): void {
-    this.prophetLight.setTarget(s === 'present' ? 0.7 : 0, instant);
-  }
-
   private clearTimers(): void {
     this.timers = [];
   }
@@ -470,16 +326,7 @@ export class App {
     this.clearTimers();
     this.effects.reset();
     this.env.timeOfDay.set(s.timeOfDay, 0);
-    this.setTowns(s.townspeople, true);
-    // Talut follows the army's formation when he leads it.
-    this.talutS = s.talut;
-    this.setTalutArmy(s.talutArmy, true);
-    this.setTalut(s.talut, true);
-    this.setJalutArmy(s.jalutArmy, true);
-    this.setJalut(s.jalut, true);
-    this.setProphet(s.prophet, true);
-    this.setDawud(s.dawud, true);
-    this.setArk(s.ark, true);
+    this.cast.apply(s);
     this.eventCaption = null;
     this.updateJalutScale();
   }
@@ -491,7 +338,7 @@ export class App {
   }
 
   private updateJalutScale(): void {
-    this.jalut?.setScale(0, this.settings.traditionalDepiction ? TRADITIONAL_JALUT_SCALE : 1);
+    this.cast?.setJalutScale(this.settings.traditionalDepiction);
   }
 
   // ======================================================================== world facade
@@ -506,39 +353,11 @@ export class App {
         case 'timeOfDay':
           this.env.timeOfDay.set(e.name, e.seconds ?? 0);
           break;
-        case 'townspeople':
-          this.setTowns(e.formation, !!e.instant);
-          if (e.formation === 'gathered' && this.talutS === 'withArk') {
-            const a = this.talut.agents[0];
-            this.talut.applyOne(0, { actions: [{ kind: 'wait', seconds: 1 }, { kind: 'face', heading: Math.atan2(-(GATHERING.x + 9 - a.x), -(GATHERING.z + 7 - a.z)) }] });
-          }
-          break;
-        case 'talutArmy':
-          this.setTalutArmy(e.formation, !!e.instant);
-          break;
-        case 'talut':
-          this.setTalut(e.state, !!e.instant);
-          break;
-        case 'jalutArmy':
-          this.setJalutArmy(e.formation, !!e.instant);
-          break;
-        case 'jalut':
-          this.setJalut(e.state, !!e.instant);
-          break;
-        case 'prophet':
-          this.setProphet(e.state, false);
-          break;
-        case 'dawud':
-          this.setDawud(e.state, !!e.instant);
-          break;
-        case 'ark':
-          this.setArk(e.state, !!e.instant);
-          break;
         case 'confrontation':
           this.confrontation();
           break;
         case 'audio':
-          this.audio.cue(e.cue, e.cue === 'rout' ? this.distanceTo(this.jalutArmy.focus(this.tmpV2)) : 0);
+          this.audio.cue(e.cue, e.cue === 'rout' ? this.distanceTo(this.cast.jalutArmy.focus(this.tmpV2)) : 0);
           break;
         case 'caption':
           this.eventCaption = e.caption;
@@ -546,28 +365,11 @@ export class App {
         case 'keyVerse':
           this.ui.showKeyVerse(e.ref);
           break;
+        default:
+          this.cast.run(e);
       }
     },
-    getFocus: (subject: FollowSubject, out) => {
-      switch (subject) {
-        case 'townspeople':
-          return this.towns.focus(out);
-        case 'talut':
-          return this.talut.position(0, out).setY(out.y + 1.6);
-        case 'talutArmy':
-          return this.talutArmy.focus(out);
-        case 'few':
-          return this.talutArmy.focus(out, (i) => isFew(this.roles, i));
-        case 'jalut':
-          return this.jalut.position(0, out).setY(out.y + 1.6);
-        case 'jalutArmy':
-          return this.jalutArmy.focus(out);
-        case 'dawud':
-          return out.copy(this.dawudLight.position);
-        case 'ark':
-          return this.ark.getFocus(out);
-      }
-    },
+    getFocus: (subject: FollowSubject, out) => this.cast.getFocus(subject, out),
     groundHeight: (x, z) => this.groundAt(x, z),
   };
 
@@ -582,24 +384,22 @@ export class App {
    * arc (1 Samuel 17) are shown instead — always captioned as such.
    */
   private confrontation(): void {
-    const from = this.tmpV.copy(this.dawudLight.position);
-    const jp = this.jalut.position(0, new THREE.Vector3());
+    const from = this.tmpV.copy(this.cast.dawudLight.position);
+    const jp = this.cast.jalut.position(0, new THREE.Vector3());
     const scale = this.settings.traditionalDepiction ? TRADITIONAL_JALUT_SCALE : 1;
     if (this.settings.traditionalDepiction) {
       this.audio.cue('sling', this.distanceTo(from));
       this.effects.playSling(from.clone().setY(from.y + 0.2), jp.clone().setY(jp.y + 1.62 * scale), 2.0, 0.6, () => this.jalutFalls());
     } else {
-      this.dawudLight.pulse(0.7);
+      this.cast.dawudLight.pulse(0.7);
       this.audio.cue('reveal');
       this.schedule(2.6, () => this.jalutFalls());
     }
   }
 
   private jalutFalls(): void {
-    if (this.jalutS === 'fallen') return;
-    this.jalutS = 'fallen';
-    this.jalut.applyOne(0, jalutPlan('fallen', false));
-    const p = this.jalut.position(0, new THREE.Vector3());
+    if (!this.cast.jalutFalls()) return;
+    const p = this.cast.jalut.position(0, new THREE.Vector3());
     this.audio.cue('fall', this.distanceTo(p));
     this.schedule(1.1, () => this.effects.puff(p.x - 1.2, p.y, p.z, 1));
   }
@@ -966,6 +766,12 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    // Those who walk about go round the visitor.
+    const { throng } = this;
+    if (this.mode === 'free' || this.mode === 'intro') throng.put(this.collision.visitor, this.player.position.x, this.player.position.z);
+    else throng.take(this.collision.visitor);
+    this.updateNearPlane();
+
     // Scheduled moments (world time; they wait while paused).
     if (this.timers.length) {
       const due = this.timers.filter((x) => x.at <= this.time);
@@ -990,25 +796,10 @@ export class App {
     this.env.update(ctx);
     this.settlement.update(ctx);
     this.camps.update(ctx, this.env.timeOfDay.daylight);
-    this.towns.update(ctx);
-    this.talutArmy.update(ctx);
-    this.talut.update(ctx);
-    this.jalutArmy.update(ctx);
-    this.jalut.update(ctx);
-    // The symbolic lights.
-    this.prophetLight.update(ctx);
-    if (this.dawudS === 'kingship') {
-      this.dawudLight.position.set(KINGSHIP_FOCUS.x, this.groundAt(KINGSHIP_FOCUS.x, KINGSHIP_FOCUS.z) + 1.3, KINGSHIP_FOCUS.z);
-    } else {
-      this.talutArmy.position(this.roles.dawud, this.dawudLight.position);
-      this.dawudLight.position.y += 1.25;
-    }
-    this.dawudLight.update(ctx);
-    this.ark.update(ctx);
+    this.cast.update(ctx);
     const scale = this.viewportH / (2 * Math.tan((this.camera.fov * Math.PI) / 360));
     this.effects.setViewportScale(scale);
-    this.prophetLight.setViewportScale(scale);
-    this.dawudLight.setViewportScale(scale);
+    this.cast.setViewportScale(scale);
     this.updateEffects(ctx);
     this.markers.update(ctx);
     this.updateCaption();
@@ -1029,17 +820,26 @@ export class App {
     if (render) this.picture?.render(this.scene, this.camera, this.adaptive.exhausted ? 'low' : this.quality.level);
   }
 
+  /** The near plane comes closer beside a wall or a person, or one would look into them. */
+  private updateNearPlane(): void {
+    const { x, y, z } = this.camera.position;
+    const near = this.collision.blockedAt(x, y, z, 0.7) ? 0.1 : 0.3;
+    if (near === this.camera.near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
+  }
+
   private updateEffects(ctx: FrameContext): void {
     this.dust1.length = 0;
     this.dust2.length = 0;
     this.splash.length = 0;
     const reduced = ctx.reducedMotion;
-    this.talutArmy.sampleWalking(reduced ? 10 : 36, this.dust1);
-    this.jalutArmy.sampleWalking(reduced ? 14 : 60, this.dust2);
+    this.cast.talutArmy.sampleWalking(reduced ? 10 : 36, this.dust1);
+    this.cast.jalutArmy.sampleWalking(reduced ? 14 : 60, this.dust2);
     for (const [x, z] of this.dust1) if (Math.abs(x - riverX(z)) < RIVER_HALF) this.splash.push([x, z]);
     // Feet raise dust on the dry road and field, not on the green river banks.
     const dustIn = this.dust1.filter(([x, z]) => Math.abs(x - riverX(z)) > 90);
-    this.env.timeOfDay.dust = clamp01(this.jalutArmy.walkingCount / 600) * 0.6;
+    this.env.timeOfDay.dust = clamp01(this.cast.jalutArmy.walkingCount / 600) * 0.6;
     this.effects.update(ctx, {
       ground: (x, z) => this.groundAt(x, z),
       dust: [
@@ -1057,8 +857,9 @@ export class App {
   private updateCaption(): void {
     let c: CaptionId | null = this.mode === 'guided' ? this.eventCaption : null;
     if (!c && this.settings.traditionalDepiction && (this.mode === 'guided' || this.mode === 'free')) {
-      const jalutShown = this.jalutS === 'front' || this.jalutS === 'advance' || this.jalutS === 'fallen';
-      if (jalutShown && this.distanceTo(this.jalut.position(0, this.tmpV)) < 900) c = 'traditional';
+      const { jalutS } = this.cast;
+      const jalutShown = jalutS === 'front' || jalutS === 'advance' || jalutS === 'fallen';
+      if (jalutShown && this.distanceTo(this.cast.jalut.position(0, this.tmpV)) < 900) c = 'traditional';
     }
     if (c !== this.shownCaption) {
       this.shownCaption = c;
@@ -1104,7 +905,7 @@ export class App {
     const low = 1 - smoothstep(20, 90, height);
     const riverD = Math.abs(cam.x - riverX(cam.z)) - RIVER_HALF;
     let marching = 0;
-    for (const c of [this.talutArmy, this.jalutArmy]) {
+    for (const c of [this.cast.talutArmy, this.cast.jalutArmy]) {
       const n = c.walkingCount;
       if (n === 0) continue;
       const f = c.walkingFocus(this.tmpV2);
@@ -1121,7 +922,7 @@ export class App {
         forward: this.tmpV,
         daylight: this.env.timeOfDay.daylight,
         wind: this.env.timeOfDay.wind,
-        nearSettlement: (1 - smoothstep(1.0, 2.6, e)) * low * (this.townsF === 'hidden' ? 0.3 : 1),
+        nearSettlement: (1 - smoothstep(1.0, 2.6, e)) * low * (this.cast.townsF === 'hidden' ? 0.3 : 1),
         nearRiver: clamp01(1 - riverD / 70) * low,
         marching,
         fire,
@@ -1143,10 +944,7 @@ export class App {
     this.input?.dispose();
     this.markers?.dispose();
     this.effects?.dispose();
-    for (const c of [this.towns, this.talutArmy, this.talut, this.jalutArmy, this.jalut]) c?.dispose();
-    this.prophetLight?.dispose();
-    this.dawudLight?.dispose();
-    this.ark?.dispose();
+    this.cast?.dispose();
     this.camps?.dispose();
     this.settlement?.dispose();
     this.env?.dispose();

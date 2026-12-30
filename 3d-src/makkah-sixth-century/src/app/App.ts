@@ -8,6 +8,7 @@ import type { FrameContext, QualityProfile, WalkWorld } from '../core/types';
 import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
 import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, qualityProfile } from '../core/quality';
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
+import { rememberEra, resolveEra, setEra, type Era } from '../core/era';
 import { ListenerBag } from '../core/events';
 import { clamp } from '../core/math';
 import { resolveLanguage, setLocale, strings } from '../i18n';
@@ -17,9 +18,9 @@ import { terrainHeight } from '../world/terrainHeight';
 import { Terrain } from '../world/Terrain';
 import { Makkah } from '../world/Makkah';
 import { Vegetation } from '../world/Vegetation';
-import { occupied } from '../world/occupied';
+import { Solids } from '../world/solids';
 import { airView, viewpoint } from '../world/viewpoints';
-import { createWalkWorld } from '../world/walkWorld';
+import { createWalkWorld, floorHeight } from '../world/walkWorld';
 import { KAABA_DOOR, KAABA_ROOM, insideKaaba, kaabaToWorld } from '../world/layout';
 import { kaabaPlaces, namedPlaces, reachable, type Door, type NamedPlace, type PlaceId } from '../world/places';
 import { Birds } from '../life/Birds';
@@ -107,7 +108,7 @@ export class App {
   private names: Names | null = null;
   private walk: WalkWorld | null = null;
   private places: NamedPlace[] = [];
-  private readonly insidePlaces = kaabaPlaces();
+  private insidePlaces: NamedPlace[] = [];
   /** The visitor has been told that the door of the Kaaba opens. */
   private toldOfDoor = false;
   private uiTimer = 0;
@@ -123,6 +124,7 @@ export class App {
   private readonly tmpV = new Vector3();
 
   constructor(private readonly root: HTMLElement, private readonly opts: AppOptions) {
+    setEra(resolveEra());
     setLocale(resolveLanguage());
     this.reducedMotion = resolveReducedMotion(this.settings);
     const div = (cls: string): HTMLDivElement => {
@@ -214,9 +216,8 @@ export class App {
     this.scene.add(vegetation.object);
 
     await step(0.68, s.people);
-    const busy = occupied([...makkah.obstacles, ...vegetation.obstacles]);
-    const paths = new Paths(busy);
-    const folk = new Townsfolk({ uniforms: u, quality: q, paths, busy, ground: terrain.surface });
+    const solids = new Solids(floorHeight, [...makkah.obstacles, ...vegetation.obstacles]);
+    const folk = new Townsfolk({ uniforms: u, quality: q, paths: new Paths(solids.keepOff), solids, ground: terrain.surface });
     const birds = new Birds(q.birds, u);
     folk.object.visible = this.settings.people;
     this.scene.add(folk.object, birds.mesh);
@@ -227,7 +228,7 @@ export class App {
     this.m = { terrain, makkah, vegetation, folk, birds, atmosphere };
     bakeLamps(makkah.lampField, u);
 
-    const walk = (this.walk = createWalkWorld([...makkah.obstacles, ...vegetation.obstacles]));
+    const walk = (this.walk = createWalkWorld(solids));
     const player = (this.player = new PlayerController({
       camera: this.camera,
       canvas: renderer.domElement,
@@ -241,18 +242,19 @@ export class App {
       reducedMotion: () => this.reducedMotion,
       notify: (text) => this.toast(text, true),
       texts: strings().ui.hud,
+      crowd: (x, z, r) => (this.settings.people ? folk.traffic.against(x, z, r) : 0),
+      jump: (mid) => this.fadeTransition(mid),
     }));
     player.onInspect = () => this.inspectFocused();
     player.onTap = (x, y) => this.tap(x, y);
     player.onGoTo = (to) => this.flyThere(to);
     player.onBlocked = () => this.toast(strings().ui.app.toasts[player.travel === 'fly' ? 'edgeAir' : 'edge']);
-    this.places = namedPlaces(makkah.buildings);
     this.names = new Names(
       (p) => this.ui.placeName(p.id),
       (p) => this.ui.openPlace(p.id),
     );
     this.ui.setNames(this.names.layer);
-    this.ui.setPlaces(this.places);
+    this.namePlaces();
 
     await step(0.9, s.shaders);
     skyAt(this.clock.ms, this.sky);
@@ -331,8 +333,10 @@ export class App {
   /** A small near plane on the ground, a larger one high in the air (depth precision). */
   private updateNearPlane(): void {
     const cam = this.camera;
-    const h = cam.position.y - terrainHeight(cam.position.x, cam.position.z);
-    const near = clamp(h * 0.012, 0.2, 3);
+    const { x, y, z } = cam.position;
+    const h = y - terrainHeight(x, z);
+    // Closer still beside a wall, or one would look through it.
+    const near = h < 90 && this.walk?.blockedAt(x, y, z, 2.2) ? 0.1 : clamp(h * 0.012, 0.2, 3);
     if (Math.abs(near - cam.near) > 0.02) {
       cam.near = near;
       cam.updateProjectionMatrix();
@@ -406,6 +410,28 @@ export class App {
     this.ui.setMode('explore');
     this.ui.setTravel(player.travel);
     this.refreshControls();
+  }
+
+  /** Which places there are, and their names, in the time shown. */
+  private namePlaces(): void {
+    if (!this.m) return;
+    this.places = namedPlaces(this.m.makkah.buildings);
+    this.insidePlaces = kaabaPlaces();
+    this.names?.clear();
+    this.ui.setPlaces(this.places);
+  }
+
+  /** The other time: the idols stand, or they are gone. All else stays, and so does the visitor. */
+  private chooseEra(e: Era): void {
+    setEra(e);
+    rememberEra(e);
+    setLocale(strings().lang);
+    this.namePlaces();
+    this.ui.eraChanged();
+    // Nobody finds themselves within a stone.
+    if (this.mode === 'explore') this.player?.makeRoom();
+    if (this.renderer) this.renderer.shadowMap.needsUpdate = true;
+    if (this.mode === 'explore') this.toast(strings().ui.era[e === 'before' ? 'nowBefore' : 'nowAfter'], true);
   }
 
   private setTravel(way: Travel): void {
@@ -674,6 +700,7 @@ export class App {
         else if (this.focus) this.ui.openPlace(this.focus);
       },
       toggleSound: () => this.toggleSound(),
+      chooseEra: (e) => this.chooseEra(e),
     };
   }
 

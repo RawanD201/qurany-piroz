@@ -11,6 +11,7 @@ import type { Mark, Obstacle } from '../../../core/types';
 import type { StageLayout } from '../../../narrative/blocking';
 import { worldNoise } from '../../../core/noise';
 import { smoothstep } from '../../../core/math';
+import { ledgesOf } from '../../kit/ground';
 
 export const TERRACE = {
   x0: -14, x1: 14, z0: -13, z1: 8,
@@ -31,6 +32,8 @@ export function reunionGround(x: number, z: number): number {
   const T = TERRACE;
   const D = T.dais;
   if (x > D.x0 && x < D.x1 && z > D.z0 && z < D.z1) return T.h + D.h;
+  // Its three steps.
+  if (Math.abs(x) < 1.5 && z >= D.z1 && z < D.z1 + 0.9) return T.h + (D.h * (3 - Math.min(2, Math.floor((z - D.z1) / 0.3)))) / 4;
   if (x > T.x0 && x < T.x1 && z > T.z0 && z < T.z1) return T.h;
   // Steps down to the south (three steps over 1.5 m).
   if (Math.abs(x) < T.stepsW / 2 && z >= T.z1 && z < T.z1 + 1.5) {
@@ -40,7 +43,9 @@ export function reunionGround(x: number, z: number): number {
   let h = worldNoise.fbm(x * 0.015, z * 0.015, 3) * 0.6;
   h -= smoothstep(60, 110, z) * 3.5;
   h += smoothstep(40, 160, -z) * 10;
-  return h;
+  // Level at the foot of the steps, so the lowest is no higher than the others.
+  const foot = 1 - smoothstep(0.5, 5, Math.hypot(Math.max(0, Math.abs(x) - T.stepsW / 2), z - T.z1 - 1.5));
+  return h + (Math.max(0, h) - h) * foot;
 }
 
 const T = TERRACE;
@@ -49,8 +54,8 @@ const marks: Record<string, Mark> = {
   arrive: { x: 4, z: 17, yaw: Math.PI * 1.1 },
   family: { x: 6, z: 21, yaw: Math.PI * 1.15 },
   embrace: { x: 0.4, z: 12.4, yaw: Math.PI },
-  daisJ: { x: -1.0, z: -10.6, yaw: 0 },
-  daisM: { x: 1.0, z: -10.6, yaw: 0 },
+  daisJ: { x: -1.0, z: -10.6, yaw: 0, seat: true },
+  daisM: { x: 1.0, z: -10.6, yaw: 0, seat: true },
   josephHall: { x: 4.8, z: -6.4, yaw: -Math.PI / 2 },
   josephPray: { x: 0, z: 6.0, yaw: 0 },
   brothersRow: { x: -0.6, z: -4.6, yaw: Math.PI / 2 },
@@ -76,6 +81,7 @@ export const REUNION_LAYOUT: StageLayout = {
     attendants: { kind: 'egyptian', count: 4, spread: 1.5 },
   },
   ground: reunionGround,
+  ledges: [...ledgesOf(T.dais, 1.5, 0.6), ...ledgesOf(T, T.stepsW / 2, 1)],
   obstacles,
   bounds: { center: [0, 4], radius: 46 },
   solids: obstacles,

@@ -118,7 +118,8 @@ export class Birds {
       const a = wind + b.oz / f.r;
       const x = f.x + Math.cos(a) * r + 18 * Math.sin(wind * 0.21);
       const z = f.z + Math.sin(a) * r * 0.8 + 14 * Math.cos(wind * 0.17);
-      const y = f.y + b.oy + 5 * Math.sin(wind * 0.6 + b.seed);
+      // Well over the roofs and the palms, also where the land rises.
+      const y = Math.max(f.y + b.oy + 5 * Math.sin(wind * 0.6 + b.seed), terrainHeight(x, z) + 19 + b.oy * 0.3);
       const yaw = Math.atan2(-Math.sin(a), Math.cos(a) * 0.8);
       this.q.setFromEuler(this.e.set(0, yaw, f.kite ? -0.3 : -0.42, 'YXZ'));
       this.mesh.setMatrixAt(i, this.m.compose(this.v.set(x, y, z), this.q, this.s.setScalar(b.size)));

@@ -55,6 +55,7 @@ export function box(w: number, h: number, d: number, x: number, y: number, z: nu
   const g = new BoxGeometry(w, h, d);
   g.rotateY(yaw);
   g.translate(x, y + h / 2, z);
+  g.userData.yaw = yaw;
   return paint(g, color);
 }
 
@@ -67,6 +68,7 @@ export function pole(a: [number, number, number], b: [number, number, number], r
   g.rotateX(Math.acos(Math.max(-1, Math.min(1, dy / len))));
   g.rotateY(Math.atan2(dx, dz));
   g.translate(a[0], a[1], a[2]);
+  g.userData.yaw = Math.atan2(dx, dz);
   return paint(g, color);
 }
 
@@ -172,6 +174,7 @@ export function mud(s: MudSolid, x: number, y: number, z: number, yaw: number, c
     nor.setXYZ(a, v[0] / l, v[1] / l, v[2] / l);
     nor.setXYZ(b, v[0] / l, v[1] / l, v[2] / l);
   }
+  g.userData.yaw = yaw;
   return paint(g, color, true);
 }
 
@@ -329,5 +332,6 @@ export function logs(x: number, y: number, z: number, yaw: number, rows: number,
 /** Everything in `list` turned by `matrix` (used for fallen pieces). */
 export function placed(g: BufferGeometry, matrix: Matrix4): BufferGeometry {
   g.applyMatrix4(matrix);
+  delete g.userData.yaw;
   return g;
 }

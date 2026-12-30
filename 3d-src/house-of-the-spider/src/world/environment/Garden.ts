@@ -3,12 +3,17 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { smooth01 } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
-import { LEAF_PATH, POST, RETREAT, RETREAT_MOUTH, STALK, STEMS, groundHeight } from '../layout';
+import { LEAF_PATH, POST, RETREAT, RETREAT_MOUTH, STALK, STEMS, TEARS, groundHeight } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { ball, type Rod, type Solid } from '../solids';
 import { createLeafTexture, createWoodTexture } from '../textures';
+import { motionFrom, webOffset } from '../webMath';
 
 /** Seconds the falling leaf takes from the bush to the ground. */
 export const LEAF_FALL_SECONDS = 3.6;
+/** How near its middle is to the web when its tip strikes it (cm), and the seconds in which the web tears. */
+const LEAF_STRIKES = 5;
+export const LEAF_TEARS_SECONDS = 0.18;
 
 /** Adds wind sway to a material: vertices move by aSway (0 at the base) and the shared wind. */
 function addSway(mat: THREE.Material, shared: SharedUniforms, amount: number): void {
@@ -79,6 +84,14 @@ function tube(pts: [number, number, number][], r0: number, r1: number, radial = 
   return g;
 }
 
+/** The same tube as rods, for whoever must not pass through it. */
+function rods(pts: readonly [number, number, number][], r0: number, r1: number): Rod[] {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
+  const n = Math.max(4, pts.length * 3);
+  const at = curve.getSpacedPoints(n).map((p) => p.toArray());
+  return at.slice(1).map((b, i) => ({ kind: 'rod', a: at[i], b, ra: r0 + ((r1 - r0) * i) / n, rb: r0 + ((r1 - r0) * (i + 1)) / n }));
+}
+
 export interface GardenOptions {
   shared: SharedUniforms;
   quality: QualityProfile;
@@ -94,16 +107,21 @@ export class Garden implements WorldSystem {
   readonly object = new THREE.Group();
   /** Pickable parts, tagged with userData.hotspot. */
   readonly pickables: THREE.Object3D[] = [];
+  /** Everything here that is solid, except the grass. */
+  readonly solids: Solid[] = [];
   readonly retreat: THREE.Mesh;
   private readonly fallingLeaf: THREE.Mesh;
   private readonly leafCurve: THREE.CatmullRomCurve3;
   private fall = -1;
-  private leafZ = 1;
-  /** Called when the falling leaf passes through the plane of the web. */
+  private struck = false;
+  /** How far along its way it meets the web, and where that place of the web hangs now. */
+  private readonly leafMeets: number;
+  private readonly web = { x: 0, y: 0, z: 0 };
+  /** Called when the falling leaf strikes the web. */
   onLeafThroughWeb: (() => void) | null = null;
   private readonly disposables: Array<{ dispose(): void }> = [];
 
-  constructor(opts: GardenOptions) {
+  constructor(private readonly opts: GardenOptions) {
     this.object.name = 'Garden';
     const q = opts.quality;
     const shadows = q.shadows;
@@ -121,6 +139,7 @@ export class Garden implements WorldSystem {
     cap.translate(0, POST.height + 2, 0);
     const postParts = [postGeo, cap];
     const fence = new THREE.Group();
+    fence.name = 'Fence';
     // The fence runs away from the web, towards the house; nothing of it stands in front of the web.
     for (const z of [-690, -460, -230, 0]) {
       const lean = z === 0 ? 0 : (rng() - 0.5) * 0.03;
@@ -136,6 +155,8 @@ export class Garden implements WorldSystem {
         }
         fence.add(m);
       }
+      // A little wider where it leans, up to the tip of its cap.
+      this.solids.push({ kind: 'block', at: [POST.x, groundHeight(POST.x, z) - 3 + POST.height / 2 + 2, z], half: [POST.half + 0.1 + Math.abs(lean) * POST.height, POST.height / 2 + 2, POST.half + 0.1] });
     }
     for (const y of [36, 92]) {
       const rail = new THREE.Mesh(new THREE.BoxGeometry(3, 7, 720), woodMat);
@@ -143,6 +164,7 @@ export class Garden implements WorldSystem {
       rail.castShadow = shadows;
       rail.receiveShadow = shadows;
       this.disposables.push(rail.geometry);
+      this.solids.push({ kind: 'block', at: [rail.position.x, y, -350], half: [1.5, 3.5, 360] });
       fence.add(rail);
     }
     this.disposables.push(postGeo, cap);
@@ -152,8 +174,10 @@ export class Garden implements WorldSystem {
     const barkMat = new THREE.MeshStandardMaterial({ color: 0x5b4632, roughness: 0.95 });
     this.disposables.push(barkMat);
     const stemGeos = STEMS.map((s, i) => tube(s.pts, s.radius, i < 2 ? 0.16 : s.radius * 0.25));
+    STEMS.forEach((s, i) => this.solids.push(...rods(s.pts, s.radius, i < 2 ? 0.16 : s.radius * 0.25)));
     const stems = new THREE.Mesh(mergeGeometries(stemGeos, false) as THREE.BufferGeometry, barkMat);
     for (const g of stemGeos) g.dispose();
+    stems.name = 'Stems';
     stems.castShadow = shadows;
     stems.receiveShadow = shadows;
     stems.userData.hotspot = 'frame';
@@ -186,7 +210,11 @@ export class Garden implements WorldSystem {
         const dir = new THREE.Vector3(rng() - 0.5, 0.5 + rng() * 0.5, rng() - 0.3).normalize();
         const qq = new THREE.Quaternion().setFromUnitVectors(up, dir);
         qq.multiply(new THREE.Quaternion().setFromAxisAngle(up, rng() * Math.PI * 2));
-        leafSpots.push(new THREE.Matrix4().compose(tmp.clone(), qq, new THREE.Vector3(scale, scale, scale)));
+        const spot = new THREE.Matrix4().compose(tmp.clone(), qq, new THREE.Vector3(scale, scale, scale));
+        leafSpots.push(spot);
+        // With the room in which the wind moves it.
+        const end = (y: number, z: number) => new THREE.Vector3(0, y, z).applyMatrix4(spot).toArray();
+        this.solids.push({ kind: 'rod', a: end(0.6, 0.1), b: end(3.9, -0.25), ra: 1.15 * scale + 0.2, rb: 1.15 * scale + 0.45 });
         colors.push(new THREE.Color().setHSL(0.24 + rng() * 0.06, 0.45 + rng() * 0.2, 0.32 + rng() * 0.16));
       }
     });
@@ -195,6 +223,7 @@ export class Garden implements WorldSystem {
       leaves.setMatrixAt(i, m);
       leaves.setColorAt(i, colors[i]);
     });
+    leaves.name = 'Leaves';
     leaves.castShadow = shadows;
     leaves.receiveShadow = shadows;
     this.disposables.push(leaves);
@@ -207,6 +236,8 @@ export class Garden implements WorldSystem {
     const head = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), straw);
     head.scale.set(0.35, 2.2, 0.35);
     head.position.set(STALK[STALK.length - 1][0], STALK[STALK.length - 1][1] + 1.8, STALK[STALK.length - 1][2]);
+    stalk.name = head.name = 'Stalk';
+    this.solids.push(...rods(STALK, 0.2, 0.08), { kind: 'rod', a: [head.position.x, head.position.y - 1.8, head.position.z], b: [head.position.x, head.position.y + 1.8, head.position.z], ra: 0.35, rb: 0.35 });
     stalk.castShadow = shadows;
     stalk.userData.hotspot = 'frame';
     this.pickables.push(stalk);
@@ -259,6 +290,7 @@ export class Garden implements WorldSystem {
       m4.compose(pos, qq, s);
       grass.setMatrixAt(placed++, m4);
     }
+    grass.name = 'Grass';
     grass.count = placed;
     grass.receiveShadow = shadows;
     this.disposables.push(grass);
@@ -282,7 +314,10 @@ export class Garden implements WorldSystem {
       s.set(k, k * (0.8 + rng() * 0.5), k);
       m4.compose(pos, qq, s);
       daisies.setMatrixAt(i, m4);
+      const top: [number, number, number] = [pos.x, pos.y + 15 * s.y, pos.z];
+      this.solids.push({ kind: 'rod', a: [pos.x, pos.y, pos.z], b: top, ra: 0.2, rb: 0.7 }, ball(top, 1.25 * k + 0.6));
     }
+    daisies.name = 'Daisies';
     this.disposables.push(daisies);
     this.object.add(daisies);
 
@@ -292,6 +327,7 @@ export class Garden implements WorldSystem {
     this.disposables.push(dryTex, dryMat);
     const retreatGeo = this.curledLeaf();
     this.retreat = new THREE.Mesh(retreatGeo, dryMat);
+    this.retreat.name = 'Retreat';
     this.retreat.castShadow = shadows;
     this.retreat.receiveShadow = shadows;
     this.retreat.userData.hotspot = 'retreat';
@@ -303,11 +339,15 @@ export class Garden implements WorldSystem {
     const fallGeo = leafGeometry(5, 2.6);
     fallGeo.translate(0, -2.5, 0);
     this.fallingLeaf = new THREE.Mesh(fallGeo, dryMat);
+    this.fallingLeaf.name = 'FallingLeaf';
     this.fallingLeaf.castShadow = shadows;
     this.fallingLeaf.visible = false;
     this.disposables.push(fallGeo);
     this.object.add(this.fallingLeaf);
     this.leafCurve = new THREE.CatmullRomCurve3(LEAF_PATH.map((p) => new THREE.Vector3(...p)));
+    let u = 0;
+    while (u < 1 && this.leafCurve.getPointAt(u).z > 0) u += 0.002;
+    this.leafMeets = u;
   }
 
   /** A daisy: a thin stem, a ring of white petals and a yellow heart (head about 2 cm across). */
@@ -366,6 +406,7 @@ export class Garden implements WorldSystem {
       const curl = 2.3 + s * 1.0;
       const rho = Math.max(0.15, half / curl) * (1.0 - s * 0.35);
       const c = mouth.clone().addScaledVector(axis, s * L);
+      this.solids.push(ball(c.clone().addScaledVector(n2, rho * 0.4).toArray(), rho + 0.05));
       for (let k = 0; k <= segA; k++) {
         const a = (k / segA - 0.5) * 2 * curl;
         const p = c.clone().addScaledVector(n1, Math.sin(a) * rho).addScaledVector(n2, (1 - Math.cos(a)) * rho - rho * 0.6);
@@ -391,7 +432,7 @@ export class Garden implements WorldSystem {
   /** Lets the leaf fall from the bush, through the web, to the ground. */
   dropLeaf(): void {
     this.fall = 0;
-    this.leafZ = 1;
+    this.struck = false;
     this.fallingLeaf.visible = true;
   }
 
@@ -406,6 +447,12 @@ export class Garden implements WorldSystem {
     }
   }
 
+  /** Whether a ball of radius `r` there touches the falling or the fallen leaf. */
+  leafTouches(x: number, y: number, z: number, r: number): boolean {
+    const p = this.fallingLeaf.position;
+    return this.fallingLeaf.visible && Math.hypot(x - p.x, y - p.y, z - p.z) < 2.9 + r;
+  }
+
   update(ctx: FrameContext): void {
     if (this.fall >= 0 && ctx.dt > 0) {
       this.fall = Math.min(1, this.fall + ctx.dt / LEAF_FALL_SECONDS);
@@ -414,10 +461,17 @@ export class Garden implements WorldSystem {
       // Sideways flutter and tumbling.
       const f = ctx.reducedMotion ? 0 : 1;
       p.x += Math.sin(this.fall * 18) * 1.5 * f * (1 - this.fall);
+      // The gust carries it with the web: it meets the web where the tear opens, however far that hangs out.
+      const { x, y, z } = webOffset(motionFrom(this.opts.shared), TEARS[0].x, TEARS[0].y, this.web);
+      const near = smooth01(1 - Math.abs(u - this.leafMeets) / 0.4);
+      p.set(p.x + x * near, p.y + y * near, p.z + z * near);
       this.fallingLeaf.position.copy(p);
       this.fallingLeaf.rotation.set(Math.sin(this.fall * 11) * 1.4 * f - 0.4, this.fall * 9 * f, Math.cos(this.fall * 7) * 0.9 * f);
-      if (this.leafZ > 0 && p.z <= 0) this.onLeafThroughWeb?.();
-      this.leafZ = p.z;
+      // The threads give way as the leaf comes against them.
+      if (!this.struck && p.z - z < LEAF_STRIKES) {
+        this.struck = true;
+        this.onLeafThroughWeb?.();
+      }
       if (this.fall >= 1) this.setLeafFallen(true);
     }
   }

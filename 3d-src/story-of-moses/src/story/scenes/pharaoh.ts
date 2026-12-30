@@ -295,7 +295,10 @@ class TheSigns extends Scene {
     ring({ x: M.x, z: M.z - 4.6 }, 0, 3.4, { n: 17, seed: 134, models: ['elder', 'man', 'man'], face: M, apart: 1 }).forEach((r, i) => {
       roles.push({ ...r, tint: [LINEN, 0xc4b496, 0xe0d5bb][i % 3], seen: plead, walks: [{ at: 73.4 + rng() * 1.6, points: [{ x: r.x, z: r.z }, { x: X + (r.x - X) * 0.7, z: 2836 }, { x: X, z: 2806 }], speed: 1.25 }] });
     });
-    const onRamp = (x: number, z: number): number => ground(x, z) + T.ramp(x - TOWER.x, z - TOWER.z);
+    const onRamp = (x: number, z: number): number => {
+      const up = T.ramp(x - TOWER.x, z - TOWER.z);
+      return up > 0 ? Math.max(ground(x, z), ty + up) : ground(x, z);
+    };
     const stair = (x: number, z: number): number => (z > QUAY.z1 - 0.06 && z < QUAY.z1 + 7 && Math.abs(x - X) < 9 ? 9.35 - 0.36 * (Math.min(11, Math.max(0, Math.round((z - QUAY.z1 - 0.25) / 0.55))) + 1) : onRamp(x, z));
     this.people(roles, 7135, stair);
   }
@@ -358,7 +361,9 @@ class TheDeparture extends Scene {
     for (let i = 0; i < 12; i++) {
       const x = X - 2.4 + (i % 3) * 2.4;
       const z = 2800 - Math.floor(i / 3) * 5 - (i % 3) * 1.4;
-      roles.push({ model: 'rider', x, z, face: 0, seen: [13.6, 27], walks: [{ at: 12.6 + i * 0.12, points: [{ x, z }, { x, z: 2872 }, { x: x + (i % 2 ? 60 : -60), z: 2878 }], speed: 6.2 }] });
+      // Those on the left turn left, those on the right turn right.
+      const to = i % 3 === 1 ? (Math.floor(i / 3) % 2 ? 60 : -60) : i % 3 ? 60 : -60;
+      roles.push({ model: 'rider', x, z, face: 0, seen: [13.6, 27], walks: [{ at: 12.6 + i * 0.12, points: [{ x, z }, { x, z: 2872 }, { x: x + to, z: 2878 }], speed: 6.2 }] });
     }
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) roles.push({ model: i % 2 ? 'soldier' : 'torch', x: X + s * (AVENUE_HALF - 2.4), z: PRECINCT.z1 + 5 + i * 5.5, face: -s * (Math.PI / 2), seen: [13.6, 27] });
     this.folk = this.people(roles, 2653);

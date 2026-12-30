@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clamp, lerp, smoothstep } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, StoryState, WorldSystem } from '../../core/types';
+import { type Body, Plate, bough, rod } from '../solids';
 import { DECK_Y, MAST } from '../story';
 import { createPlankTexture, createSailTexture } from './textures';
 
@@ -74,6 +75,53 @@ function deckHalfWidth(u: number): number {
   return halfBeam(u) * Math.pow(Math.sin(phi), 0.8) * 0.98;
 }
 
+/** Half-width of the hull at any height; 0 below its keel. */
+function halfWidthAt(u: number, y: number): number {
+  const c = 1 - (y - keel(u)) / (sheer(u) - keel(u));
+  return c >= 1 ? 0 : halfBeam(u) * Math.pow(Math.sin(Math.acos(clamp(c, 0, 1))), 0.8);
+}
+
+/** Up to here the laden deck is full of people and cargo, with a lantern above them. */
+const DECK_TOP = DECK_Y + 3.2;
+
+/** The hull in three layers, narrower towards the keel, the topmost with all that stands on the deck. */
+function hullBodies(): Body[] {
+  return [
+    [-1.5, -0.9],
+    [-0.9, 0],
+    [0, DECK_TOP],
+  ].map(([low, high]) => {
+    const side: Array<[number, number]> = [];
+    for (let i = 0; i <= 20; i++) {
+      const u = 0.004 + (i / 20) * 0.992;
+      const w = halfWidthAt(u, Math.min(high, sheer(u))) + 0.05;
+      if (w > 0.05) side.push([w, -HALF + u * LENGTH]);
+    }
+    const outline = [...side, ...side.map(([x, z]): [number, number] => [-x, z]).reverse()];
+    return new Plate(outline, new THREE.Vector3(0, (low + high) / 2, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), (high - low) / 2, 0.05);
+  });
+}
+
+/** The sail as the wind fills it. */
+class SailBody implements Body {
+  readonly lo = [-5.6, DECK_Y + 4, MAST.z] as const;
+  readonly hi = [5.6, DECK_Y + 11.4, MAST.z + 2.2] as const;
+  fill = 1;
+  moored = false;
+
+  distance(x: number, y: number, z: number): number {
+    const cx = clamp(x, -5.5, 5.5);
+    let v = clamp((DECK_Y + 11.3 - y) / 7.2, 0, 1);
+    // When moored its foot is drawn up (by 1.8 v² of its 7.2 m).
+    if (this.moored) v = Math.min(1, (1 - Math.sqrt(Math.max(0, 1 - v))) * 2);
+    const cy = DECK_Y + 11.3 - 7.2 * v + (this.moored ? v * v * 1.8 : 0);
+    const belly = (1 - (cx / 5.5) ** 2) * Math.sin(v * Math.PI * 0.9) * 1.3 * this.fill;
+    // It is steepest near its rim; the wind breathes in it.
+    const off = (Math.abs(z - MAST.z - 0.4 - belly) - 0.17 * this.fill) * 0.8;
+    return Math.hypot(x - cx, y - cy, Math.max(off, 0)) + Math.min(off, 0) * (x === cx && Math.abs(y - cy) < 1e-6 ? 1 : 0);
+  }
+}
+
 function deckGeometry(): THREE.BufferGeometry {
   const n = 30;
   const pos: number[] = [];
@@ -133,7 +181,37 @@ export function silhouetteGeometry(): THREE.BufferGeometry {
   return geo;
 }
 
-const SAILORS = 7;
+/**
+ * Where each sailor stands, and his way (x, z on the deck) to his place among those who gather
+ * before the mast: round the mast, the cargo and the shelter. The places leave a gap for the
+ * light (story.DECK_SPOT). `by`: the share of the gathering by which he has arrived; those at
+ * the bow and the stern have further to go.
+ */
+const SAILORS: ReadonlyArray<{ way: ReadonlyArray<readonly [number, number]>; by: number }> = [
+  { way: [[0, 2.7], [0.8, 1.7], [1.3, 0.67]], by: 0.6 },
+  { way: [[-1.9, 1.6], [-1.31, -0.04]], by: 0.7 },
+  { way: [[1.95, -0.2], [2.15, -0.7]], by: 0.7 },
+  { way: [[-2.05, -2.1], [-1.55, -1.6]], by: 0.7 },
+  { way: [[0.05, 8.2], [0, 2.9], [-0.75, 1.6], [-0.15, 0.72]], by: 1 },
+  { way: [[2.25, -3.3], [1.91, -2.36]], by: 0.7 },
+  { way: [[0, -9.8], [-1.25, -9.2], [-1.58, -8.6], [-1.68, -7.6], [-1.95, -6], [-2.25, -5.5], [-2.3, -2.9], [-1.7, -2.5], [-0.75, -2.45]], by: 1 },
+];
+
+/** A point of a way with `k` of its length done. */
+function alongWay(way: ReadonlyArray<readonly [number, number]>, k: number, out: { x: number; z: number }): void {
+  let length = 0;
+  for (let i = 1; i < way.length; i++) length += Math.hypot(way[i][0] - way[i - 1][0], way[i][1] - way[i - 1][1]);
+  let rest = length * k;
+  for (let i = 1; i < way.length; i++) {
+    const [a, b] = [way[i - 1], way[i]];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const u = Math.min(1, rest / l);
+    out.x = lerp(a[0], b[0], u);
+    out.z = lerp(a[1], b[1], u);
+    if (rest <= l) return;
+    rest -= l;
+  }
+}
 
 export interface ShipOptions {
   time: THREE.IUniform<number>;
@@ -149,10 +227,14 @@ export class Ship implements WorldSystem {
   private readonly sail: THREE.Mesh;
   private readonly sailBase: Float32Array;
   private readonly sailors: THREE.InstancedMesh;
-  private readonly sailorIdle: Array<{ x: number; z: number; yaw: number; ring: number }> = [];
+  private readonly sailorYaw: number[] = [];
+  private readonly spot = { x: 0, z: 0 };
   private readonly textures: THREE.Texture[] = [];
   private readonly dummy = new THREE.Object3D();
   private gather = 0;
+  /** What nobody can pass through, in the ship's own frame. */
+  readonly solids: Body[] = hullBodies();
+  private readonly sailBody = new SailBody();
 
   constructor(opts: ShipOptions) {
     this.object.name = 'LadenShip';
@@ -176,8 +258,13 @@ export class Ship implements WorldSystem {
     woodMat.name = 'Timber';
     const parts: THREE.BufferGeometry[] = [];
     // Stern post curling up and inward, and a lower stem at the bow.
-    parts.push(tube([[0, 1.2, -HALF + 0.6], [0, 3.0, -HALF - 0.3], [0, 4.6, -HALF + 0.2], [0, 4.9, -HALF + 1.0]], 0.2));
-    parts.push(tube([[0, 0.4, HALF - 0.4], [0, 2.2, HALF + 0.35], [0, 3.1, HALF + 0.2]], 0.17));
+    for (const [points, r] of [
+      [[[0, 1.2, -HALF + 0.6], [0, 3.0, -HALF - 0.3], [0, 4.6, -HALF + 0.2], [0, 4.9, -HALF + 1.0]], 0.2],
+      [[[0, 0.4, HALF - 0.4], [0, 2.2, HALF + 0.35], [0, 3.1, HALF + 0.2]], 0.17],
+    ] as Array<[Array<[number, number, number]>, number]>) {
+      parts.push(tube(points, r));
+      this.solids.push(...bough(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), 8, r));
+    }
     // Mast and yard.
     const mast = new THREE.CylinderGeometry(0.14, 0.2, 12.6, 8);
     mast.translate(MAST.x, DECK_Y + 6.3, MAST.z);
@@ -186,6 +273,7 @@ export class Ship implements WorldSystem {
     yard.rotateZ(Math.PI / 2);
     yard.translate(MAST.x, DECK_Y + 11.4, MAST.z + 0.25);
     parts.push(yard);
+    this.solids.push(rod([MAST.x, DECK_Y, MAST.z], [MAST.x, DECK_Y + 12.6, MAST.z], 0.2, 0.14), rod([MAST.x - 6.3, DECK_Y + 11.4, MAST.z + 0.25], [MAST.x + 6.3, DECK_Y + 11.4, MAST.z + 0.25], 0.1));
     // Gunwale rails.
     for (const side of [1, -1]) {
       const pts: Array<[number, number, number]> = [];
@@ -210,6 +298,8 @@ export class Ship implements WorldSystem {
       blade.rotateZ(0.12 * side);
       blade.translate(side * 2.3, 2.7, -HALF + 3.0);
       parts.push(blade);
+      const along = (y: number): [number, number, number] => new THREE.Vector3(0, y, 0).applyEuler(new THREE.Euler(0.75, 0, 0.12 * side, 'ZYX')).add(new THREE.Vector3(side * 2.3, 2.7, -HALF + 3.0)).toArray();
+      this.solids.push(rod(along(0), along(-6.4), 0.1), rod(along(-4.9), along(-6.3), 0.34));
     }
     // A small shelter at the stern.
     const hut = new THREE.BoxGeometry(2.4, 1.3, 2.2);
@@ -234,7 +324,10 @@ export class Ship implements WorldSystem {
     // Rigging.
     const top = new THREE.Vector3(MAST.x, DECK_Y + 12.4, MAST.z);
     const lines: number[] = [];
-    const seg = (a: THREE.Vector3, b: THREE.Vector3) => lines.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    const seg = (a: THREE.Vector3, b: THREE.Vector3): void => {
+      lines.push(a.x, a.y, a.z, b.x, b.y, b.z);
+      this.solids.push(rod(a.toArray(), b.toArray(), 0.03));
+    };
     seg(top, new THREE.Vector3(0, 3.0, HALF + 0.2));
     seg(top, new THREE.Vector3(0, 4.6, -HALF + 0.3));
     for (const side of [1, -1]) {
@@ -255,6 +348,7 @@ export class Ship implements WorldSystem {
     sailMat.name = 'Sail';
     this.sail = new THREE.Mesh(sailGeo, sailMat);
     this.sail.name = 'Sail';
+    this.solids.push(this.sailBody);
 
     // Cargo: jars (amphorae) and bales — "laden".
     const jarProfile = [
@@ -327,21 +421,10 @@ export class Ship implements WorldSystem {
     // Sailors: faceless silhouettes standing about the deck.
     const sailorMat = new THREE.MeshStandardMaterial({ color: 0x3a3029, roughness: 1 });
     sailorMat.name = 'Sailors';
-    this.sailors = new THREE.InstancedMesh(silhouetteGeometry(), sailorMat, SAILORS);
+    this.sailors = new THREE.InstancedMesh(silhouetteGeometry(), sailorMat, SAILORS.length);
     this.sailors.name = 'Sailors';
     this.sailors.frustumCulled = false;
-    const idle = [
-      [0, 2.7],
-      [-1.9, 1.6],
-      [1.95, -0.2],
-      [-2.05, -2.1],
-      [0.05, 8.2],
-      [2.0, -2.6],
-      [0, -9.8],
-    ];
-    for (let i = 0; i < SAILORS; i++) {
-      this.sailorIdle.push({ x: idle[i][0], z: idle[i][1], yaw: rng() * 6.28, ring: (i / SAILORS) * Math.PI * 2 + 0.4 });
-    }
+    for (let i = 0; i < SAILORS.length; i++) this.sailorYaw.push(rng() * 6.28);
 
     // Picking proxy.
     const proxy = new THREE.Mesh(new THREE.BoxGeometry(BEAM * 2, 6, LENGTH), new THREE.MeshBasicMaterial({ visible: false }));
@@ -359,22 +442,24 @@ export class Ship implements WorldSystem {
   private placeSailors(gather: number, time: number): void {
     const cx = 0.3;
     const cz = -1.2;
-    for (let i = 0; i < SAILORS; i++) {
-      const s = this.sailorIdle[i];
-      const a = s.ring;
-      const gx = cx + Math.cos(a) * 1.9;
-      const gz = cz + Math.sin(a) * 2.2;
-      const k = smoothstep(i * 0.06, 0.6 + i * 0.06, gather);
-      const x = lerp(s.x, gx, k);
-      const z = lerp(s.z, gz, k);
+    for (const [i, { way, by }] of SAILORS.entries()) {
+      const k = by === 1 ? gather : smoothstep(0, by, gather);
+      alongWay(way, k, this.spot);
+      const { x, z } = this.spot;
       const faceCentre = Math.atan2(cx - x, cz - z);
       this.dummy.position.set(x, DECK_Y, z);
-      this.dummy.rotation.set(0, lerp(s.yaw, faceCentre, k) + Math.sin(time * 0.4 + i) * 0.05, 0);
+      this.dummy.rotation.set(0, lerp(this.sailorYaw[i], faceCentre, k) + Math.sin(time * 0.4 + i) * 0.05, 0);
       this.dummy.scale.setScalar(0.96 + (i % 3) * 0.03);
       this.dummy.updateMatrix();
       this.sailors.setMatrixAt(i, this.dummy.matrix);
     }
     this.sailors.instanceMatrix.needsUpdate = true;
+  }
+
+  /** Sets the bodies as the sail is set at this moment of the story. */
+  trim(st: StoryState): void {
+    this.sailBody.moored = st.ship.moored;
+    this.sailBody.fill = st.ship.moored ? 0.35 : 1;
   }
 
   setPose(st: StoryState, time: number, reducedMotion: boolean): void {

@@ -136,7 +136,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       { at: 3, type: 'caption', id: 'darkness-belly' },
       { at: 15, type: 'caption', id: null },
       // The camera passes through the body (~23.3–23.9 s) and the water surface (~44.6 s) behind short fades.
-      { at: 22.8, type: 'fade', to: 1, seconds: 0.45 },
+      { at: 22.3, type: 'fade', to: 1, seconds: 0.45 },
       { at: 24.2, type: 'fade', to: 0, seconds: 0.9 },
       { at: 25, type: 'caption', id: 'darkness-sea' },
       { at: 35, type: 'caption', id: null },

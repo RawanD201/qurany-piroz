@@ -33,6 +33,8 @@ import { JARS } from '../settlement/kit';
 export interface HoldBuild {
   /** One group per storey. */
   storeys: Group[];
+  /** What stands or hangs in the way: lamps, sacks and jars. */
+  things: InstancedMesh[];
   update(time: number): void;
   dispose(): void;
 }
@@ -180,6 +182,7 @@ export function buildHold(u: SharedUniforms, level: 'low' | 'medium' | 'high'): 
     return o.matrix.clone();
   };
 
+  const things: InstancedMesh[] = [];
   const flames: InstancedMesh[] = [];
   const pitch = ARK.rooms.pitch;
   const depth = ARK.rooms.depth;
@@ -188,7 +191,7 @@ export function buildHold(u: SharedUniforms, level: 'low' | 'medium' | 'high'): 
     for (let i = 0; i < LAMP_COUNT; i++) {
       for (const side of [-1, 1]) lamps.push(place(side * LAMP_X, fy + LAMP_HEIGHT, LAMP_Z0 + i * LAMP_SPACING, side > 0 ? 0 : Math.PI, 1));
     }
-    instanced(lampGeo, lampMat, lamps, storeys[storey]);
+    things.push(instanced(lampGeo, lampMat, lamps, storeys[storey]));
     flames.push(instanced(flameGeo, flameMat, lamps, storeys[storey]));
 
     const straw: [Matrix4[], Matrix4[]] = [[], []];
@@ -221,12 +224,13 @@ export function buildHold(u: SharedUniforms, level: 'low' | 'medium' | 'high'): 
       }
     }
     straws.forEach((g, i) => straw[i].length && instanced(g, strawMat, straw[i], storeys[storey]));
-    if (sacks.length) instanced(sackGeo, clayMat, sacks, storeys[storey], sackCol);
-    if (jars.length) instanced(jarGeo, clayMat, jars, storeys[storey], jarCol);
+    if (sacks.length) things.push(instanced(sackGeo, clayMat, sacks, storeys[storey], sackCol));
+    if (jars.length) things.push(instanced(jarGeo, clayMat, jars, storeys[storey], jarCol));
   });
 
   return {
     storeys,
+    things,
     update(time: number): void {
       const f = 0.92 + 0.05 * Math.sin(time * 7.3) + 0.04 * Math.sin(time * 13.1);
       flameMat.color.setRGB(9 * f, 4.1 * f, 1.15 * f);

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createRng } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
-import { glassHallColumns } from '../../controls/Collision';
+import { glassHallColumns, type Obstacle } from '../../controls/Collision';
 import { COURT, COURT_X, courtTerrain } from '../layout';
 import { Batch } from './Batch';
 import type { Materials } from './materials';
@@ -14,22 +14,24 @@ import type { Materials } from './materials';
  */
 export class CourtPalace {
   readonly object = new THREE.Group();
+  /** Everything built here that one could run into (world coordinates). */
+  readonly solids: Obstacle[] = [];
 
   constructor(mat: Materials, q: QualityProfile) {
     this.object.name = 'CourtPalace';
     this.object.position.x = COURT_X;
     const stone = new Batch('Court:stone', 4);
     const paving = new Batch('Court:paving', 4);
-    const floor = new Batch('Court:floor', 4);
+    const floor = new Batch('Court:floor', 4, false);
     const wood = new Batch('Court:wood', 2);
     const gold = new Batch('Court:gold', 0);
     const bronze = new Batch('Court:bronze', 0);
     const cloth = new Batch('Court:cloth', 0);
     const ivory = new Batch('Court:ivory', 0);
-    const plain = new Batch('Court:plain', 0);
+    const plain = new Batch('Court:plain', 0, false);
     const plaster = new Batch('Court:plaster', 4);
-    const dark = new Batch('Court:dark', 0);
-    const frieze = new Batch('Court:frieze', 0);
+    const dark = new Batch('Court:dark', 0, false);
+    const frieze = new Batch('Court:frieze', 0, false);
     const C = COURT;
     const PALE = 0xfffaf0;
     const rng = createRng(1027);
@@ -172,7 +174,8 @@ export class CourtPalace {
     stone.boxMinMax(-h.door, f + 9.5, h.z1, h.door, top, h.z1 + w);
     stone.boxMinMax(-12.6, top, h.z1, 12.6, f + 18.3, h.z1 + w);
     stone.boxMinMax(-12.6, top, h.z0 - w, 12.6, f + 18.3, h.z0);
-    stone.boxMinMax(h.x0 - w - 0.3, top - 0.5, h.z0 - w - 0.3, h.x1 + w + 0.3, top, h.z1 + w + 0.3, PALE);
+    // Only around the walls: the nave inside is open up to its raised roof.
+    stone.frame(h.x0 - w - 0.3, top - 0.5, h.z0 - w - 0.3, h.x1 + w + 0.3, top, h.z1 + w + 0.3, w + 0.3, PALE);
     // Door frame and open cedar leaves.
     stone.boxMinMax(-h.door - 0.9, f, h.z1 + w, -h.door, f + 10.4, h.z1 + w + 0.3, PALE);
     stone.boxMinMax(h.door, f, h.z1 + w, h.door + 0.9, f + 10.4, h.z1 + w + 0.3, PALE);
@@ -293,7 +296,8 @@ export class CourtPalace {
     stone.boxMinMax(g.x1, 0, g.z0, g.x1 + gw, g.height, g.door.z0);
     stone.boxMinMax(g.x1, 0, g.door.z1, g.x1 + gw, g.height, g.z1);
     stone.boxMinMax(g.x1, 10, g.door.z0, g.x1 + gw, g.height, g.door.z1);
-    stone.boxMinMax(g.x0 - gw - 0.3, g.height - 0.5, g.z0 - gw - 0.3, g.x1 + gw + 0.3, g.height + 0.2, g.z1 + gw + 0.3, PALE);
+    // Only around the walls: the hall is open to the sky above the glass.
+    stone.frame(g.x0 - gw - 0.3, g.height - 0.5, g.z0 - gw - 0.3, g.x1 + gw + 0.3, g.height + 0.2, g.z1 + gw + 0.3, gw + 0.3, PALE);
     // Stone border around the glass, and a slim darker edge where the glass begins.
     floor.boxMinMax(g.x0, -0.03, g.z0, g.x1, 0.015, gg.z0);
     floor.boxMinMax(g.x0, -0.03, gg.z1, g.x1, 0.015, g.z1);
@@ -345,6 +349,7 @@ export class CourtPalace {
     const add = (b: Batch, m: THREE.Material, cast = true) => {
       const mesh = b.mesh(m, { castShadow: cast });
       if (mesh) this.object.add(mesh);
+      for (const o of b.solids) this.solids.push({ ...o, x: o.x + COURT_X });
     };
     add(stone, mat.courtStone);
     add(paving, mat.courtPaving, false);

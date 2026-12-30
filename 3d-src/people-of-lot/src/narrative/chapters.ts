@@ -77,7 +77,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       {
         kind: 'path',
         duration: 16,
-        points: [[-19.5, { ground: 2.7 }, 9], [-9, { ground: 2.6 }, 14.5]],
+        points: [[-19.5, { ground: 3.2 }, 9], [-9, { ground: 3.2 }, 14.5]],
         targets: [[0, { ground: 1.6 }, 0], [2, { ground: 1.6 }, -2]],
         fov: 50,
       },
@@ -214,7 +214,10 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
         targets: [[DOOR.x, { ground: 1.6 }, DOOR.z], [DOOR.x + 3, { ground: 1.3 }, DOOR.z - 4]],
         fov: 48,
       },
-      { kind: 'follow', duration: 46, subject: 'household', offset: [-9.5, 3.2, 6.5], lookOffset: [8, 0.8, -5.5], fov: 50 },
+      { kind: 'follow', duration: 16, subject: 'household', offset: [-9.5, 3.2, 6.5], lookOffset: [8, 0.8, -5.5], fov: 50 },
+      // Out of the east gate, seen from before it: beside them there is no way through for the camera.
+      { kind: 'static', duration: 12, position: [220, { ground: 3.4 }, 8], target: [198, { ground: 1.2 }, 4], fov: 50 },
+      { kind: 'follow', duration: 18, subject: 'household', offset: [-9.5, 3.2, 6.5], lookOffset: [8, 0.8, -5.5], fov: 50 },
     ],
     events: [
       { at: 2, type: 'household', formation: 'departing' },

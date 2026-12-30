@@ -31,6 +31,7 @@ import { Grass } from './plants/Grass';
 import { buildPalm, buildReeds, buildRock, buildShrub, buildTree, buildTuft } from './plants/geometry';
 import { createLeafTexture } from './plants/leafTexture';
 import { castAsSheet } from '../gfx/shadowOffset';
+import { layers } from '../controls/solid/outline';
 
 /** A palm planted by another module (the settlement's courtyards). */
 export interface PalmSpot {
@@ -188,6 +189,8 @@ export class Vegetation implements SceneModule {
   readonly object = new Group();
   /** World-space obstacles (tree trunks, large rocks). */
   readonly obstacles: Obstacle[] = [];
+  /** Trunks, crowns, bushes and rocks as they are drawn; grass and reeds give way. */
+  readonly solids: Obstacle[] = [];
 
   private readonly patches: Patch[] = [];
   private readonly geometries: BufferGeometry[] = [];
@@ -416,6 +419,7 @@ export class Vegetation implements SceneModule {
 
     for (const k of looks) {
       this.geometries.push(...k.geos, ...(k.far ?? []));
+      const bodies = k.geos.map((g) => (k.kind === 'tuft' || k.kind === 'reed' ? [] : layers(g)));
       // Bucket into chunks, one per variant.
       const buckets = new Map<string, Placement[]>();
       placements[k.kind].forEach((p, i) => {
@@ -437,6 +441,13 @@ export class Vegetation implements SceneModule {
           scl.set(p.scale, p.scale * (k.kind === 'palm' ? 1 : squash), p.scale * (k.kind === 'rock' ? 0.75 + v * 0.5 : 1));
           m4.compose(pos, quat, scl);
           mesh.setMatrixAt(i, m4);
+          const [c, s] = [Math.cos(p.rotY), Math.sin(p.rotY)];
+          for (const b of bodies[variant]) {
+            const [lx, lz] = [b.x * scl.x, b.z * scl.z];
+            // Leaning, its upper parts are a little to the side.
+            const lean = Math.abs(p.tilt) * b.top * scl.y;
+            this.solids.push({ kind: 'circle', space: 'world', x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: b.r * Math.max(scl.x, scl.z) + lean, yMin: pos.y + b.from * scl.y, yMax: pos.y + b.top * scl.y });
+          }
           // Per-instance tint for natural variety.
           tint.setRGB(0.8 + v * 0.36, 0.84 + v * 0.24, 0.78 + (1 - v) * 0.24);
           mesh.setColorAt(i, tint);

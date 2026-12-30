@@ -15,16 +15,21 @@ import {
   FORTS,
   GHATAFAN_CAMP,
   HOUSES,
+  ORIGIN,
   QURAYSH_CAMP,
   RAMPS,
   SAL,
   STRONGHOLDS,
   TRENCH,
-  WORLD,
+  TRENCH_PARTS,
+  beyondPlay,
+  isDug,
+  trenchReach,
   trenchSlope,
   trenchZ,
 } from '../src/world/layout';
-import { baseHeight, digFraction, groundHeight, harraMask, salRadius, trenchDistance, trenchOffset } from '../src/world/terrainHeight';
+import { baseHeight, bedEdge, digFraction, groundHeight, harraMask, hillAt, trenchDistance, trenchOffset } from '../src/world/terrainHeight';
+import { TRENCH as MAP_TRENCH } from '../src/world/yathrib/geography';
 import { Settlement } from '../src/world/Settlement';
 import { Vegetation } from '../src/world/Vegetation';
 import { Camps } from '../src/world/Camps';
@@ -65,6 +70,7 @@ const full = (): EnvState => ({ ...createEnv(), dig: 1, camp: 1, guards: 1, appr
 describe('The trench', () => {
   it('is not there before digging and is fully dug at the end', () => {
     for (let x = TRENCH.x0 + 40; x < TRENCH.x1 - 40; x += 37) {
+      if (!isDug(x, 40)) continue;
       const [cx, cz] = across(x, 0);
       expect(groundHeight(cx, cz, 0)).toBeCloseTo(baseHeight(cx, cz), 9);
       expect(groundHeight(cx, cz, 1) - baseHeight(cx, cz)).toBeCloseTo(-TRENCH.depth, 6);
@@ -93,12 +99,17 @@ describe('The trench', () => {
     expect(groundHeight(nx, nz, 1) - baseHeight(nx, nz)).toBeCloseTo(0, 6);
   });
 
-  it('shallows out into the lava fields at both ends', () => {
-    for (const x of [TRENCH.x0 + 1, TRENCH.x1 - 1]) {
+  it('shallows out at its ends, beside the houses of Ratij and Banu Haram and on both banks of Buthan', () => {
+    for (const x of TRENCH_PARTS.flatMap(([a, b]) => [a + 1, b - 1])) {
       const [cx, cz] = across(x, 0);
-      expect(trenchOffset(cx, cz, 1)).toBeGreaterThan(-0.2);
-      expect(harraMask(x + (x < 0 ? -40 : 40), cz)).toBeGreaterThan(0.5);
+      expect(trenchOffset(cx, cz, 1), `x=${x}`).toBeGreaterThan(-0.2);
     }
+    for (const x of [TRENCH.x0, TRENCH.x1]) expect(Math.min(...HOUSES.map((h) => Math.hypot(h.x - x, h.z - trenchZ(x)))), `x=${x}`).toBeLessThan(170);
+    expect(bedEdge((TRENCH_PARTS[0][1] + TRENCH_PARTS[1][0]) / 2, trenchZ(-655))).toBeLessThan(0);
+  });
+
+  it('is the line of the map of Madinah', () => {
+    for (const [mx, mz] of MAP_TRENCH.flat()) expect(trenchZ(mx - ORIGIN[0])).toBeCloseTo(mz - ORIGIN[1], 6);
   });
 });
 
@@ -132,7 +143,7 @@ describe('Walking at the trench', () => {
 
   it('can walk along the floor from anywhere in the trench to a ramp', () => {
     const exits = RAMPS.map((r) => r.x);
-    for (let x = TRENCH.x0 + 30; x < TRENCH.x1 - 30; x += 53) {
+    for (let x = TRENCH_PARTS[1][0] + 30; x < TRENCH.x1 - 30; x += 53) {
       const target = exits.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
       // Walk along the centre line in short segments (it curves gently).
       let ok = true;
@@ -142,7 +153,7 @@ describe('Walking at the trench', () => {
     }
   });
 
-  it('is open at both ends, where the trench meets the lava fields', () => {
+  it('is open at both ends', () => {
     for (const x of [TRENCH.x0 - 30, TRENCH.x1 + 30]) expect(walkable(w, across(x, 30), across(x, -30))).toBe(true);
   });
 });
@@ -176,7 +187,7 @@ describe('Spawns, places and cameras (low and high quality)', () => {
         const p = findFree(ch.spawn.x, ch.spawn.z);
         expect(p, ch.id).not.toBeNull();
         expect(Math.hypot(p![0] - ch.spawn.x, p![1] - ch.spawn.z), ch.id).toBeLessThan(12);
-        expect(Math.hypot(p![0], p![1]), ch.id).toBeLessThan(WORLD.playRadius);
+        expect(beyondPlay(p![0], p![1]), ch.id).toBeLessThan(0);
       });
     });
 
@@ -187,7 +198,7 @@ describe('Spawns, places and cameras (low and high quality)', () => {
         const p = findFree(def.visit.x, def.visit.z);
         expect(p, id).not.toBeNull();
         expect(Math.hypot(p![0] - def.visit.x, p![1] - def.visit.z), id).toBeLessThan(12);
-        expect(Math.hypot(p![0], p![1]), id).toBeLessThan(WORLD.playRadius);
+        expect(beyondPlay(p![0], p![1]), id).toBeLessThan(0);
       }
     });
 
@@ -215,7 +226,7 @@ describe('Spawns, places and cameras (low and high quality)', () => {
         const e = tl.evaluate(k.t, createEnv());
         const [x, y, z] = k.pos;
         expect(y - groundHeight(x, z, e.dig), `${ch.id} @${k.t}`).toBeGreaterThan(1.2);
-        expect(Math.hypot(x, z), `${ch.id} @${k.t}`).toBeLessThan(WORLD.terrainRadius);
+        expect(beyondPlay(x, z), `${ch.id} @${k.t}`).toBeLessThan(300);
       }
     });
   });
@@ -223,8 +234,8 @@ describe('Spawns, places and cameras (low and high quality)', () => {
 
 describe('Layout of the reconstruction', () => {
   it('keeps houses, towers and the strongholds clear of the trench', () => {
-    for (const h of HOUSES) expect(trenchDistance(h.x, h.z)).toBeGreaterThan(60);
-    for (const f of FORTS) expect(trenchDistance(f.x, f.z)).toBeGreaterThan(60);
+    for (const h of HOUSES) expect(trenchReach(h.x, h.z), `${h.quarter} ${h.x.toFixed(0)}, ${h.z.toFixed(0)}`).toBeGreaterThan(TRENCH.corridor);
+    for (const f of FORTS) expect(trenchReach(f.x, f.z)).toBeGreaterThan(TRENCH.corridor);
     expect(trenchDistance(STRONGHOLDS.center[0], STRONGHOLDS.center[1])).toBeGreaterThan(200);
   });
 
@@ -232,7 +243,8 @@ describe('Layout of the reconstruction', () => {
     const [cx, cz] = BELIEVERS_CAMP.center;
     expect(trenchDistance(cx, cz)).toBeGreaterThan(TRENCH.bankOut);
     expect(cz).toBeLessThan(SAL.center[1] - SAL.rz * 0.8);
-    expect(salRadius(cx, cz)).toBeGreaterThan(1);
+    expect(hillAt(cx, cz)).toBeLessThan(0.1);
+    expect(hillAt(...SAL.center)).toBe(1);
     for (const camp of [QURAYSH_CAMP, GHATAFAN_CAMP]) expect(trenchDistance(camp.center[0], camp.center[1])).toBeLessThan(-300);
   });
 
@@ -246,8 +258,9 @@ describe('Layout of the reconstruction', () => {
   });
 
   it('has a finite ground everywhere in the play area', () => {
-    for (let x = -1100; x <= 1100; x += 97) {
-      for (let z = -1100; z <= 1100; z += 89) {
+    for (let x = -1300; x <= 4500; x += 97) {
+      for (let z = -1000; z <= 4000; z += 89) {
+        if (beyondPlay(x, z) > 0) continue;
         const h = groundHeight(x, z, 1);
         expect(Number.isFinite(h)).toBe(true);
         expect(Math.abs(h)).toBeLessThan(120);

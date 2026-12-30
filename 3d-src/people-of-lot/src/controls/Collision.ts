@@ -1,29 +1,34 @@
 import type { ICollision } from '../core/modules';
 import type { SurfaceKind } from '../core/types';
+import { Euler, Quaternion } from 'three';
 import { ejecta } from '../world/plate';
 import { ruinHeight } from '../world/destruction';
 import { type HeightGrid, sampleGrid } from '../world/heightGrid';
 import { LOCATIONS, STALLS, WALK_RADIUS, buildings, enclosure, groundKind, toWorld, townDistance } from '../world/layout';
-import { ruinBlocks, ruinFragments } from '../world/ruins';
+import { blockOutline, ruinBlocks, ruinFragments } from '../world/ruins';
+import { type Obstacle, type ObstacleTag, apart, tilted, touchesTilted } from './obstacles';
+import type { Air } from './solid/guard';
+import type { Throng } from './solid/throng';
+
+export { type Obstacle, type ObstacleTag, insideObstacle } from './obstacles';
 
 /** Radius of the walker (m). */
 export const PLAYER_RADIUS = 0.35;
+/** The same beside people: one can pass between two who stand close together. */
+export const PLAYER_AMONG_PEOPLE = 0.25;
+/** What is no higher than this is stepped over, and what hangs higher than HEAD is walked under (m). */
+const STEP = 0.35;
+const HEAD = 1.9;
 
-/** What an obstacle belongs to (used for picking as well). */
-export type ObstacleTag = 'houses' | 'courtyard' | 'lotsHouse' | 'wall' | 'tower' | 'well' | 'stall' | 'ruin';
-
-/** An obstacle: an oriented box (rect) or a vertical cylinder (circle), with a height range. */
-export type Obstacle =
-  | { kind: 'rect'; tag: ObstacleTag; x: number; z: number; hw: number; hd: number; rot: number; y0: number; y1: number }
-  | { kind: 'circle'; tag: ObstacleTag; x: number; z: number; r: number; y0: number; y1: number };
-
-const CELL = 8;
+const CELL = 6;
+/** The largest radius that may be asked about (m). */
+const REACH = 1;
 
 class SpatialHash {
   private readonly cells = new Map<number, number[]>();
-  constructor(readonly items: Obstacle[]) {
+  constructor(readonly items: readonly Obstacle[]) {
     items.forEach((o, i) => {
-      const ext = o.kind === 'circle' ? o.r : Math.hypot(o.hw, o.hd);
+      const ext = REACH + (o.kind === 'circle' ? o.r : o.kind === 'rect' ? Math.hypot(o.hw, o.hd) : o.reach);
       for (let cx = Math.floor((o.x - ext) / CELL); cx <= Math.floor((o.x + ext) / CELL); cx++) {
         for (let cz = Math.floor((o.z - ext) / CELL); cz <= Math.floor((o.z + ext) / CELL); cz++) {
           const k = SpatialHash.key(cx, cz);
@@ -42,18 +47,6 @@ class SpatialHash {
   query(x: number, z: number): number[] | undefined {
     return this.cells.get(SpatialHash.key(Math.floor(x / CELL), Math.floor(z / CELL)));
   }
-}
-
-/** True if (x, z) is inside obstacle `o` expanded by `margin`. */
-export function insideObstacle(o: Obstacle, x: number, z: number, margin: number): boolean {
-  if (o.kind === 'circle') return Math.hypot(x - o.x, z - o.z) < o.r + margin;
-  const c = Math.cos(o.rot);
-  const s = Math.sin(o.rot);
-  const dx = x - o.x;
-  const dz = z - o.z;
-  const lx = dx * c - dz * s;
-  const lz = dx * s + dz * c;
-  return Math.abs(lx) < o.hw + margin && Math.abs(lz) < o.hd + margin;
 }
 
 let intactCache: Obstacle[] | null = null;
@@ -84,67 +77,167 @@ export function intactObstacles(): Obstacle[] {
   return out;
 }
 
-/** Obstacles of the aftermath (larger fragments and rubble mounds). */
+/** Obstacles of the aftermath: fragments of walls and roofs, heaps of rubble, blocks of the land itself, and what was thrown out. */
 export function ruinObstacles(): Obstacle[] {
   if (ruinCache) return ruinCache;
   const out: Obstacle[] = [];
+  const e = new Euler();
   for (const f of ruinFragments()) {
     if (f.kind === 'mound') {
-      if (f.r > 1.8) out.push({ kind: 'circle', tag: 'ruin', x: f.x, z: f.z, r: f.r * 0.7, y0: f.y - f.r, y1: f.y + f.h * f.r });
+      // A heap, narrower towards its top.
+      for (const [from, to] of [[0, 0.35], [0.35, 0.7], [0.7, 1.1]]) {
+        out.push({ kind: 'circle', tag: 'ruin', x: f.x, z: f.z, r: 1.1 * f.r * Math.cos(Math.asin(Math.pow(from, 1 / 1.3))), y0: f.y - f.r, y1: f.y + f.h * f.r * to });
+      }
       continue;
     }
-    const upright = Math.abs(Math.cos(f.tilt));
-    const height = f.h * upright;
-    if (height < 0.9) continue;
-    const depth = f.t / 2 + Math.abs(Math.sin(f.tilt)) * f.h * 0.5;
-    out.push({ kind: 'rect', tag: 'ruin', x: f.x, z: f.z, hw: f.w / 2, hd: depth, rot: f.yaw, y0: f.y - f.h, y1: f.y + f.h });
+    const turn = new Quaternion().setFromEuler(e.set(f.tilt, f.yaw, f.roll, 'YXZ'));
+    // Its faces are uneven, and its upper edge is ragged.
+    const more = f.tone === 2 ? 0.15 : 0.45;
+    out.push(tilted('ruin', f, turn, { x: f.w / 2 + 0.1, y: (f.h + more) / 2, z: f.t / 2 + 0.1 }, { shift: { y: more / 2 } }));
   }
-  for (const b of ruinBlocks()) out.push({ kind: 'circle', tag: 'ruin', x: b.x, z: b.z, r: b.r * 0.86, y0: b.y - b.thick, y1: b.y + b.thick });
-  for (const e of ejecta()) if (e.size > 1.1) out.push({ kind: 'circle', tag: 'ruin', x: e.end.x, z: e.end.z, r: e.size * 0.75, y0: e.end.y - e.size, y1: e.end.y + e.size * 0.7 });
+  for (const b of ruinBlocks()) {
+    const { rim, low, high } = blockOutline(b);
+    const r = Math.max(...rim);
+    out.push(tilted('ruin', b, new Quaternion().setFromEuler(e.set(b.tilt, b.yaw, b.roll, 'YXZ')), { x: r, y: (high - low) / 2, z: r }, { round: true, rim, shift: { y: (high + low) / 2 } }));
+  }
+  for (const p of ejecta()) if (p.size > 1.1) out.push({ kind: 'circle', tag: 'ruin', x: p.end.x, z: p.end.z, r: p.size * 0.75, y0: p.end.y - p.size, y1: p.end.y + p.size * 0.7 });
   ruinCache = out;
   return out;
 }
 
+/** What stands there in one state of the world. */
+class Things {
+  private readonly hash: SpatialHash;
+
+  constructor(
+    items: readonly Obstacle[],
+    private readonly ground: (x: number, z: number) => number,
+  ) {
+    this.hash = new SpatialHash(items);
+  }
+
+  get items(): readonly Obstacle[] {
+    return this.hash.items;
+  }
+
+  /** Whether someone standing there would touch something. The people of the town go under their awnings and stand in their stalls. */
+  hit(x: number, z: number, r: number, townsman: boolean): boolean {
+    const list = this.hash.query(x, z);
+    if (!list) return false;
+    let g = NaN;
+    for (const i of list) {
+      const o = this.hash.items[i];
+      if (townsman && (o.tag === 'stall' || o.tag === 'cloth')) continue;
+      if (o.kind === 'tilted') {
+        const near = o.reach + r;
+        if ((x - o.x) ** 2 + (z - o.z) ** 2 > near * near) continue;
+        if (g !== g) g = this.ground(x, z);
+        if (o.y1 < g + STEP || o.y0 > g + HEAD) continue;
+        // From above the ankles to the crown of the head.
+        for (let y = g + STEP + r; ; y += 0.4) {
+          const top = g + HEAD - r;
+          if (touchesTilted(o, x, Math.min(y, top), z, r)) return true;
+          if (y >= top) break;
+        }
+        continue;
+      }
+      const d2 = apart(o, x, z);
+      if (d2 >= r * r && d2 > 0) continue;
+      if (g !== g) g = this.ground(x, z);
+      if (o.y1 > g + STEP && o.y0 < g + HEAD) return true;
+    }
+    return false;
+  }
+
+  hitAt(x: number, y: number, z: number, r: number): boolean {
+    const list = this.hash.query(x, z);
+    if (!list) return false;
+    for (const i of list) {
+      const o = this.hash.items[i];
+      const up = Math.max(o.y0 - y, y - o.y1, 0);
+      if (up >= r && up > 0) continue;
+      if (o.kind === 'tilted' ? touchesTilted(o, x, y, z, r) : apart(o, x, z) + up * up < r * r) return true;
+    }
+    return false;
+  }
+}
+
+/** What there is besides houses and walls: things built onto them, plants, stones (see Settlement, Vegetation, Plate). */
+export interface Scenery {
+  standing: readonly Obstacle[];
+  after: readonly Obstacle[];
+}
+
 /**
- * Walkability and ground height. The standing township blocks movement at
- * its buildings, compound walls and enclosure (courtyards and streets are
- * open); after the overturning the ground follows the ruin map and the larger
- * fragments block movement.
+ * Walkability and ground height, and what is solid for everybody else: people, animals and
+ * cameras. The standing township blocks movement at its buildings, compound walls, enclosure,
+ * plants and whatever stands about (courtyards and streets are open), and so do people and
+ * animals; after the overturning the ground follows the ruin map and the fragments block movement.
  */
-export class Collision implements ICollision {
-  private readonly intact: SpatialHash;
-  private readonly ruins: SpatialHash;
+export class Collision implements ICollision, Air {
+  private readonly intact: Things;
+  private readonly ruins: Things;
+  /** The visitor's own body among the people. */
+  visitor = -1;
 
   constructor(
     private readonly grid: HeightGrid,
     private readonly isAftermath: () => boolean,
+    scenery: Scenery = { standing: [], after: [] },
+    /** Everybody who is about. */
+    private readonly people: Throng | null = null,
+    /** How far the ground has taken its last shape (0..1), also while it does. */
+    private readonly ruin: () => number = () => (isAftermath() ? 1 : 0),
   ) {
     const items = intactObstacles().map((o) => {
       if (o.tag !== 'wall' && o.tag !== 'tower' && o.tag !== 'well' && o.tag !== 'stall') return o;
       const g = sampleGrid(grid, o.x, o.z);
       return { ...o, y0: g - 1, y1: g + (o.tag === 'tower' ? 6.8 : o.tag === 'wall' ? 4.4 : 2.6) };
     });
-    this.intact = new SpatialHash(items);
-    this.ruins = new SpatialHash(ruinObstacles());
+    this.intact = new Things([...items, ...scenery.standing], (x, z) => sampleGrid(grid, x, z));
+    this.ruins = new Things([...ruinObstacles(), ...scenery.after], (x, z) => sampleGrid(grid, x, z) + ruinHeight(x, z, 1));
+  }
+
+  private get things(): Things {
+    return this.isAftermath() ? this.ruins : this.intact;
   }
 
   /** Obstacles of the current state (for picking). */
   get obstacles(): readonly Obstacle[] {
-    return this.isAftermath() ? this.ruins.items : this.intact.items;
+    return this.things.items;
   }
 
   groundHeight(x: number, z: number): number {
     const h = sampleGrid(this.grid, x, z);
-    return this.isAftermath() ? h + ruinHeight(x, z, 1) : h;
+    const ruin = this.ruin();
+    return ruin > 0 ? h + ruinHeight(x, z, ruin) : h;
+  }
+
+  /** Whether one of the people, or an animal, of radius `r` standing there would touch a thing (not a person). */
+  readonly hit = (x: number, z: number, r: number): boolean => this.things.hit(x, z, r, true);
+
+  /** Whether a ball in the air would touch a thing or a person. */
+  blockedAt(x: number, y: number, z: number, r: number): boolean {
+    return this.things.hitAt(x, y, z, r) || (this.people !== null && this.people.hitAt(x, y, z, r, this.groundHeight(x, z), this.visitor));
+  }
+
+  private standable(x: number, z: number): boolean {
+    return Math.hypot(x, z) <= WALK_RADIUS && !this.things.hit(x, z, PLAYER_RADIUS, false);
+  }
+
+  private crowded(x: number, z: number): number {
+    return this.people ? this.people.depth(x, z, PLAYER_AMONG_PEOPLE, this.visitor) : 0;
   }
 
   isWalkable(x: number, z: number): boolean {
-    if (Math.hypot(x, z) > WALK_RADIUS) return false;
-    const hash = this.isAftermath() ? this.ruins : this.intact;
-    const list = hash.query(x, z);
-    if (!list) return true;
-    for (const i of list) if (insideObstacle(hash.items[i], x, z, PLAYER_RADIUS)) return false;
-    return true;
+    return this.standable(x, z) && this.crowded(x, z) <= 0;
+  }
+
+  /** Whether one may step from a place to the next; out of somebody's way always. */
+  private open(x: number, z: number, nx: number, nz: number): boolean {
+    if (!this.standable(nx, nz)) return false;
+    const there = this.crowded(nx, nz);
+    return there <= 0 || there < this.crowded(x, z);
   }
 
   move(x: number, z: number, dx: number, dz: number, out: { x: number; z: number }): { x: number; z: number } {
@@ -155,12 +248,12 @@ export class Collision implements ICollision {
     const sx = dx / steps;
     const sz = dz / steps;
     for (let i = 0; i < steps; i++) {
-      if (this.isWalkable(cx + sx, cz + sz)) {
+      if (this.open(cx, cz, cx + sx, cz + sz)) {
         cx += sx;
         cz += sz;
-      } else if (Math.abs(sx) > 1e-6 && this.isWalkable(cx + sx, cz)) {
+      } else if (Math.abs(sx) > 1e-6 && this.open(cx, cz, cx + sx, cz)) {
         cx += sx;
-      } else if (Math.abs(sz) > 1e-6 && this.isWalkable(cx, cz + sz)) {
+      } else if (Math.abs(sz) > 1e-6 && this.open(cx, cz, cx, cz + sz)) {
         cz += sz;
       } else {
         break;

@@ -8,9 +8,9 @@
  * marker in the sky above the confederate camps only opens the information
  * panel with the text and the commentators' views.
  */
-import { BoxGeometry, Group, Mesh, MeshBasicMaterial, SphereGeometry, type BufferGeometry } from 'three';
+import { BoxGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, Quaternion, SphereGeometry, Vector3, type BufferGeometry } from 'three';
 import type { FrameContext, Interactable, SceneModule } from '../core/types';
-import { GHATAFAN_CAMP, GROVES, QURAYSH_CAMP, SPOTS, UHUD } from './layout';
+import { GARDENS, GHATAFAN_CAMP, QURAYSH_CAMP, SETTLEMENT, SPOTS, UHUD } from './layout';
 import { terrainHeight } from './terrainHeight';
 
 export class Landmarks implements SceneModule {
@@ -36,38 +36,45 @@ export class Landmarks implements SceneModule {
     const [ux, uz] = UHUD.center;
     this.interactables.push({
       id: 'uhud',
-      targets: [proxy(box, ux, UHUD.height * 0.4, uz, UHUD.halfLength * 1.6, UHUD.height * 0.9, UHUD.halfDepth * 1.4)],
-      maxDistance: 4000,
+      targets: [proxy(box, ux, UHUD.height * 0.35, uz, UHUD.halfLength * 1.8, UHUD.height * 0.7, UHUD.halfDepth * 1.5)],
+      maxDistance: 7000,
       isAvailable: () => true,
       anchor: (out) => {
-        out.set(SPOTS.uhud[0], terrainHeight(SPOTS.uhud[0], SPOTS.uhud[1]) + 60, SPOTS.uhud[1]);
+        out.set(SPOTS.uhud[0], terrainHeight(SPOTS.uhud[0], SPOTS.uhud[1]) + 30, SPOTS.uhud[1]);
         return true;
       },
     });
 
-    const lava = [SPOTS.harraEast, SPOTS.harraWest].map(([x, z]) => proxy(box, x, terrainHeight(x, z) + 2, z, 160, 6, 700));
+    const lava = [SPOTS.harraEast, SPOTS.harraWest].map(([x, z]) => proxy(box, x, terrainHeight(x, z) + 2, z, 260, 6, 420));
     this.interactables.push({
       id: 'lava-fields',
       targets: lava,
       maxDistance: 600,
       isAvailable: () => true,
       anchor: (out) => {
-        const [x, z] = SPOTS.harraWest;
+        const [x, z] = SPOTS.harraEast;
         out.set(x, terrainHeight(x, z) + 6, z);
         return true;
       },
     });
 
-    const groves = GROVES.slice(0, 4).map((g) => proxy(box, g.c[0], terrainHeight(g.c[0], g.c[1]) + 5, g.c[1], g.rx * 1.4, 10, g.rz * 1.4));
+    // The gardens that one can walk to, as one set of boxes.
+    const near = GARDENS.filter((g) => g.near);
+    const groves = new InstancedMesh(box, this.mat, near.length);
+    const up = new Vector3(0, 1, 0);
+    near.forEach((g, i) => groves.setMatrixAt(i, new Matrix4().compose(new Vector3(g.x, terrainHeight(g.x, g.z) + 5, g.z), new Quaternion().setFromAxisAngle(up, g.yaw), new Vector3(g.w, 10, g.d))));
+    groves.computeBoundingSphere();
+    groves.frustumCulled = false;
+    this.object.add(groves);
+    const [tx, tz] = SETTLEMENT.center;
+    const first = near.reduce((a, b) => (Math.hypot(b.x - tx, b.z - tz) < Math.hypot(a.x - tx, a.z - tz) ? b : a));
     this.interactables.push({
       id: 'palm-groves',
-      targets: groves,
+      targets: [groves],
       maxDistance: 500,
       isAvailable: () => true,
       anchor: (out) => {
-        const x = 300;
-        const z = 520;
-        out.set(x, terrainHeight(x, z) + 11, z);
+        out.set(first.x, terrainHeight(first.x, first.z) + 11, first.z);
         return true;
       },
     });

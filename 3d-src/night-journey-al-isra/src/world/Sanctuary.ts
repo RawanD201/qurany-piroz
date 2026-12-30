@@ -7,7 +7,7 @@
 import { BufferGeometry, CircleGeometry, Color, Float32BufferAttribute, Group, LatheGeometry, Mesh, MeshBasicMaterial, TorusGeometry, Vector2, type Material } from 'three';
 import { jar, mud, paint, pole } from '../build/kit';
 import type { SurfaceKind } from '../build/surfaces';
-import type { QualityProfile } from '../core/types';
+import type { Obstacle, QualityProfile } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32 } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
@@ -119,6 +119,7 @@ function shaft(x: number, y: number, z: number, r: number, sides: number): Buffe
 
 export class Sanctuary {
   readonly object = new Group();
+  readonly solids: Obstacle[];
   private readonly materials: Material[] = [];
 
   constructor(opts: { quality: QualityProfile; uniforms: SharedUniforms }) {
@@ -130,7 +131,10 @@ export class Sanctuary {
 
     const [hx, hz] = kaabaToWorld(HIJR.center[0], HIJR.center[1]);
     out.at(hx, hz, 0);
-    out.add('masonry', hijrWall(low ? 24 : 64));
+    // It bends round open ground: its obstacles are listed piece by piece (Makkah.ts).
+    const bent = hijrWall(low ? 24 : 64);
+    bent.userData.solid = false;
+    out.add('masonry', bent);
 
     // Zamzam: a round curb of stones, and two forked posts with a roller between them.
     const { x, z, radius: r } = ZAMZAM;
@@ -194,6 +198,7 @@ export class Sanctuary {
       }
     }
 
+    this.solids = out.solids;
     const mats = new Map<SurfaceKind, Material>();
     for (const { kind, tier, geometry } of out.build()) {
       let m = mats.get(kind);

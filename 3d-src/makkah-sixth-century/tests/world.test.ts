@@ -1,6 +1,7 @@
 /** The town: where one can stand, where people go, and that the sanctuary is left empty. */
 import { PerspectiveCamera } from 'three';
 import { describe, expect, it } from 'vitest';
+import { idolsStand } from '../src/core/era';
 import { QUALITY_PRESETS } from '../src/core/quality';
 import type { FrameContext } from '../src/core/types';
 import { createSharedUniforms } from '../src/core/uniforms';
@@ -12,24 +13,22 @@ import { Makkah } from '../src/world/Makkah';
 import { Vegetation } from '../src/world/Vegetation';
 import { KAABA, KAABA_DOOR, KAABA_ROOM, KAABA_STEPS, SANCTUARY_RADIUS, insideKaaba, kaabaToWorld } from '../src/world/layout';
 import { MAKKAH_MAP } from '../src/world/makkahGround';
-import { occupied } from '../src/world/occupied';
 import { makkahMarks } from '../src/world/makkahMarks';
 import { kaabaPlaces, namedPlaces, reachable } from '../src/world/places';
+import { Solids } from '../src/world/solids';
 import { terrainHeight } from '../src/world/terrainHeight';
 import { buildingTop } from '../src/world/town/building';
 import { PLAN, makkahBuildings } from '../src/world/town/makkahPlan';
 import { airView, viewpoint } from '../src/world/viewpoints';
-import { createWalkWorld } from '../src/world/walkWorld';
+import { createWalkWorld, floorHeight } from '../src/world/walkWorld';
 
 const q = QUALITY_PRESETS.low;
 const u = createSharedUniforms();
 const makkah = new Makkah({ quality: q, uniforms: u });
 const plants = new Vegetation({ quality: q, uniforms: u, taken: makkah.obstacles });
-const obstacles = [...makkah.obstacles, ...plants.obstacles];
-const walk = createWalkWorld(obstacles);
-const busy = occupied(obstacles);
-const paths = new Paths(busy);
-const folk = new Townsfolk({ uniforms: u, quality: q, paths, busy, ground: terrainHeight });
+const solids = new Solids(floorHeight, [...makkah.obstacles, ...plants.obstacles]);
+const walk = createWalkWorld(solids);
+const folk = new Townsfolk({ uniforms: u, quality: q, paths: new Paths(solids.keepOff), solids, ground: terrainHeight });
 const places = namedPlaces(makkah.buildings);
 
 function frames(hour: number, x: number, z: number, seconds: number): void {
@@ -121,7 +120,7 @@ describe('the people', () => {
     expect(folk.caravans.length).toBe(2);
     for (const c of folk.caravans) expect(c.track.length).toBeGreaterThan(1200);
   });
-  const nearest = (): number => Math.min(...folk.people.map((p) => Math.hypot(p.w.x, p.w.z)), ...folk.beasts.map((b) => Math.hypot(b.w.x, b.w.z)), ...folk.caravans.flatMap((c) => c.walkers.map((m) => (m.w.fade > 0.01 ? Math.hypot(m.w.x, m.w.z) : 999))));
+  const nearest = (): number => Math.min(...[...folk.people, ...folk.standers].map((p) => Math.hypot(p.w.x, p.w.z)), ...folk.beasts.map((b) => Math.hypot(b.w.x, b.w.z)), ...folk.caravans.flatMap((c) => c.walkers.map((m) => (m.w.fade > 0.01 ? Math.hypot(m.w.x, m.w.z) : 999))));
   it('never enter the sanctuary, wherever the visitor stands', () => {
     for (const [x, z] of [[30, 20], [-36, 172], [121, -70], [36, 637]]) {
       frames(9.5, x, z, 12);
@@ -129,8 +128,7 @@ describe('the people', () => {
     }
   });
   it('do not stand in walls', () => {
-    const inside = folk.people.filter((p) => busy(p.w.x, p.w.z, 0.05)).length;
-    expect(inside / folk.people.length).toBeLessThan(0.03);
+    for (const p of [...folk.people, ...folk.standers]) expect(solids.keepOff(p.w.x, p.w.z, 0.2), `${p.w.x},${p.w.z}`).toBe(false);
   });
   it('are in the lanes near the visitor', () => {
     frames(9.5, 82, -100, 3);
@@ -214,7 +212,7 @@ describe('the Kaaba', () => {
   });
   it('names what stands inside only there', () => {
     const inside = kaabaPlaces();
-    expect(inside.length).toBe(5);
+    expect(inside.length).toBe(idolsStand() ? 7 : 5);
     for (const p of inside) {
       expect(insideKaaba(p), p.id).toBe(true);
       expect(places.some((o) => o.id === p.id), p.id).toBe(false);

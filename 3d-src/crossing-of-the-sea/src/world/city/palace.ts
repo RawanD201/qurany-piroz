@@ -84,6 +84,7 @@ export function buildPalace(out: PieceCollector, level: QualityLevel): void {
     const p = ramp.getAttribute('position');
     for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, 1.5 - ((p.getZ(i) + 8.5) / 17) * 1.75);
     ramp.computeVertexNormals();
+    ramp.userData.layer = 0.2;
     out.add('masonry', paint(ramp.translate(cx, F - 1.49, P.z1 + 8.4), PAVING));
   }
 

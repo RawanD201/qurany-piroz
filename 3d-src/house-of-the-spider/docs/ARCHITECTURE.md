@@ -84,6 +84,16 @@ storm, golden, dusk, night), `effects/Rain.ts`.
 pinch) and `controls/OrbitController.ts`: free exploration circles around a
 target; viewpoints place the camera and the target.
 
+No camera passes through anything (`controls/Collision.ts`): the plants, the
+fence, the house and the trees record their bodies where they are drawn
+(`world/solids.ts`), the web is a sheet that swings with the wind and is open
+where it is torn (`world/web/webSolid.ts`), and the spiders, the fly and the
+parcels are where they are at the time. The room kept around a camera grows with
+its distance from the web, as its near plane does. The visitor's circle widens,
+narrows or rises around what is in its way and stops where there is no way round;
+the story flies into a chapter only where the way is open, and else cuts. Only
+grass and rain brush past a camera.
+
 ## Modules
 
 | Area | Files |
@@ -102,4 +112,5 @@ target; viewpoints place the camera and the target.
 `npm run check` and `npm run build`. In development, `window.__app` exposes the
 App: `__app.step(seconds)` advances the world deterministically,
 `__app.startGuided(i)` opens a chapter, and `__app.debugCam = { pos, target }`
-holds the camera.
+holds the camera. `tests/solid.test.ts` plays the story and circles the garden
+without a renderer; `tests/shapes.test.ts` compares the bodies with what is drawn.

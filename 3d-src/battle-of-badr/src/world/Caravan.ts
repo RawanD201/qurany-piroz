@@ -199,6 +199,23 @@ if (fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) 
     this.peopleFade.needsUpdate = true;
   }
 
+  /** Whether a ball in the air would touch a camel or a driver. */
+  touches(x: number, y: number, z: number, r: number): boolean {
+    if (!this.visible || y - r > terrainHeight(x, z) + 3) return false;
+    for (let i = 0; i < this.n; i++) {
+      const d = this.lastPath - i * SPACING;
+      if (d <= 0 || d >= CARAVAN_ROUTE.length) continue;
+      const yaw = CARAVAN_ROUTE.at(d, this.xz);
+      const [dx, dz] = [x - this.xz[0], z - this.xz[1]];
+      if (Math.abs(dx) + Math.abs(dz) > 8) continue;
+      const ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+      const aside = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+      if (ahead > -1.1 - r && ahead < 2.1 + r && Math.abs(aside) < 0.75 + r) return true;
+      if (i % 4 === 0 && Math.hypot(ahead, aside - 1.6) < 0.36 + r) return true;
+    }
+    return false;
+  }
+
   dispose(): void {
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials) m.dispose();

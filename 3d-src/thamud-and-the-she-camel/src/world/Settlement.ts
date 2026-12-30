@@ -82,6 +82,8 @@ export class Settlement implements SceneModule {
   private readonly geometries: BufferGeometry[] = [];
   private shaft: ReturnType<typeof wellShaft> | null = null;
   private readonly intact = new Group();
+  /** The houses have fallen in: what stands there now is solid instead of them. */
+  private fallen = false;
   private readonly ruined = new Group();
   private readonly fold: InstancedMesh;
   private readonly troughWater: Mesh;
@@ -165,7 +167,9 @@ export class Settlement implements SceneModule {
       m.castShadow = q.shadows;
       m.receiveShadow = q.shadows;
       this.object.add(m);
-      this.obstacles.push({ kind: 'box', x: LEDGE.center[0], z: LEDGE.center[1], halfX: LEDGE.halfX * 0.9, halfZ: LEDGE.halfZ * 0.85, yaw: 0 });
+      // An oval, as two boxes laid across one another.
+      const top = terrainHeight(LEDGE.center[0], LEDGE.center[1]) + 1;
+      for (const [kx, kz] of [[1.02, 0.6], [0.72, 0.98]]) this.obstacles.push({ kind: 'box', x: LEDGE.center[0], z: LEDGE.center[1], halfX: LEDGE.halfX * kx, halfZ: LEDGE.halfZ * kz, yaw: 0, top });
     }
 
     // Water in the well and the troughs, and the spring pool.
@@ -222,7 +226,7 @@ export class Settlement implements SceneModule {
           new Vector3(s, s * (0.8 + rand() * 0.5), s),
         );
         this.fold.setMatrixAt(n++, m4);
-        if (i % 2 === 0) this.obstacles.push({ kind: 'circle', x, z, r: 0.45 });
+        this.obstacles.push({ kind: 'circle', x, z, r: 0.5 * s, top: terrainHeight(x, z) + 1.5 * s });
       }
       this.fold.count = n;
       this.fold.castShadow = q.shadows;
@@ -353,6 +357,13 @@ export class Settlement implements SceneModule {
       const [x, z] = W(lx, lz);
       b.box(x, y, z, sx, sy, sz, h.yaw + yawOff, col);
     };
+    // The same box as something solid, for as long as the house stands or once it has fallen in.
+    const stands = () => !this.fallen;
+    const lies = () => this.fallen;
+    const solid = (lx: number, lz: number, sx: number, sz: number, top: number, when?: () => boolean, yawOff = 0) => {
+      const [x, z] = W(lx, lz);
+      this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: h.yaw + yawOff, top, when });
+    };
     const quad = (b: GeoBuilder, lx: number, y: number, lz: number, w: number, hh: number, face: number, col: Color | number) => {
       const [x, z] = W(lx, lz);
       b.quad(x, y, z, w, hh, h.yaw + face, col);
@@ -379,6 +390,8 @@ export class Settlement implements SceneModule {
     for (let k = 0; k < 9; k++) {
       const t = k / 9;
       box(geo, -h.halfX - 0.55, y0 + 0.4 + t * (H - 0.4) / 2 + 0.2, -h.halfZ + 1 + t * (h.halfZ * 2 - 2.4), 1.0, 0.4 + t * (H - 0.4), 0.6, stone);
+      // No gaps are left between the steps.
+      solid(-h.halfX - 0.55, -h.halfZ + 1 + t * (h.halfZ * 2 - 2.4), 1.05, (h.halfZ * 2 - 2.4) / 9 + 0.05, y0 + 0.8 + t * (H - 0.4), k < 4 ? undefined : stands);
     }
     if (h.style === 1) {
       const tx = h.halfX - 1.6;
@@ -388,6 +401,7 @@ export class Settlement implements SceneModule {
         box(geo, tx + mx, y0 + H + 3.85, tz + mz, 0.6, 0.7, 0.6, plaster);
       }
       quad(glow, tx, y0 + H + 2.2, tz + 1.62, 0.5, 0.7, 0, 0xffffff);
+      solid(tx, tz, 3.3, 3.3, y0 + H + 4.2, stands);
     }
     if (h.style === 2) {
       const d = 9;
@@ -400,29 +414,27 @@ export class Settlement implements SceneModule {
       box(geo, -h.halfX + side / 2, y0 + wh / 2 + 0.2, h.halfZ + d - t / 2, side, wh + 0.4, t, stone);
       box(geo, h.halfX - side / 2, y0 + wh / 2 + 0.2, h.halfZ + d - t / 2, side, wh + 0.4, t, stone);
       // Courtyard walls block walking (the gate stays open).
-      const ob = (lx: number, lz: number, hx: number, hz: number) => {
-        const [x, z] = W(lx, lz);
-        this.obstacles.push({ kind: 'box', x, z, halfX: hx, halfZ: hz, yaw: h.yaw });
-      };
-      ob(-h.halfX + t / 2, h.halfZ + d / 2, t / 2, d / 2);
-      ob(h.halfX - t / 2, h.halfZ + d / 2, t / 2, d / 2);
-      ob(-h.halfX + side / 2, h.halfZ + d - t / 2, side / 2, t / 2);
-      ob(h.halfX - side / 2, h.halfZ + d - t / 2, side / 2, t / 2);
+      const high = y0 + wh + 0.4;
+      solid(-h.halfX + t / 2, h.halfZ + d / 2, t, d, high, stands);
+      solid(h.halfX - t / 2, h.halfZ + d / 2, t, d, high, stands);
+      solid(-h.halfX + side / 2, h.halfZ + d - t / 2, side, t, high, stands);
+      solid(h.halfX - side / 2, h.halfZ + d - t / 2, side, t, high, stands);
       // Ruined courtyard: breaches in the walls.
       for (let k = 0; k < 6; k++) {
         const lz = h.halfZ + 0.75 + k * 1.5;
         const hh2 = 0.6 + rand() * 1.8;
         box(ruin, -h.halfX + t / 2, y0 + hh2 / 2 + 0.2, lz, t, hh2 + 0.4, 1.5, stone);
+        solid(-h.halfX + t / 2, lz, t, 1.5, y0 + hh2 + 0.4, lies);
         const hh3 = 0.6 + rand() * 1.8;
         box(ruin, h.halfX - t / 2, y0 + hh3 / 2 + 0.2, lz, t, hh3 + 0.4, 1.5, stone);
+        solid(h.halfX - t / 2, lz, t, 1.5, y0 + hh3 + 0.4, lies);
       }
     }
-    this.obstacles.push({ kind: 'box', x: h.x, z: h.z, halfX: h.halfX + 0.25, halfZ: h.halfZ + 0.25, yaw: h.yaw });
-    // The outside stair.
-    {
-      const [x, z] = W(-h.halfX - 0.55, 0);
-      this.obstacles.push({ kind: 'box', x, z, halfX: 0.5, halfZ: h.halfZ - 0.4, yaw: h.yaw });
-    }
+    solid(0, 0, h.halfX * 2 + 0.5, h.halfZ * 2 + 0.5, y0 + H + 0.65, stands);
+    // The beam ends.
+    this.obstacles.push({ kind: 'box', x: W(0, h.halfZ + 0.2)[0], z: W(0, h.halfZ + 0.2)[1], halfX: h.halfX, halfZ: 0.2, yaw: h.yaw, from: y0 + H - 0.5, top: y0 + H, when: stands });
+    // One does not climb about in what is left of it.
+    solid(0, 0, h.halfX * 2 + 0.5, h.halfZ * 2 + 0.5, y0 + 0.9, lies);
 
     // --- ruined: broken walls of uneven height, the roof fallen in.
     box(ruin, 0, y0 + 0.45, 0, h.halfX * 2 + 0.5, 0.9, h.halfZ * 2 + 0.5, stone);
@@ -438,6 +450,7 @@ export class Settlement implements SceneModule {
         const hh2 = H * (0.2 + rand() * 0.5);
         const along = Math.abs(lx1 - lx0) > Math.abs(lz1 - lz0);
         box(ruin, cx, y0 + hh2 / 2, cz, along ? len : wt, hh2, along ? wt : len, plaster);
+        solid(cx, cz, along ? len : wt, along ? wt : len, y0 + hh2, lies);
       }
     };
     wall(-h.halfX, h.halfZ - wt / 2, h.halfX, h.halfZ - wt / 2);
@@ -450,16 +463,26 @@ export class Settlement implements SceneModule {
       const lx = (rand() - 0.5) * (inside ? h.halfX * 1.6 : h.halfX * 2.8);
       const lz = (rand() - 0.5) * (inside ? h.halfZ * 1.6 : h.halfZ * 2.8);
       const sz = 0.5 + rand() * 0.9;
-      box(ruin, lx, g0 + sz * 0.3, lz, sz * 1.4, sz * 0.7, sz, tint(COL.stone, 0.85 + rand() * 0.2), rand() * 3);
+      const col = tint(COL.stone, 0.85 + rand() * 0.2);
+      const turn = rand() * 3;
+      box(ruin, lx, g0 + sz * 0.3, lz, sz * 1.4, sz * 0.7, sz, col, turn);
+      solid(lx, lz, sz * 1.4, sz, g0 + sz * 0.65, lies, turn);
     }
     for (let k = 0; k < 3; k++) {
-      const [x, z] = W((rand() - 0.5) * h.halfX * 1.4, (rand() - 0.5) * h.halfZ * 1.4);
-      ruin.box(x, g0 + 0.5 + rand() * 0.6, z, 0.18, 0.18, 2.6 + rand() * 1.5, h.yaw + rand() * 3, COL.wood, 0.3 + rand() * 0.5, rand() * 0.4);
+      const [lx, lz] = [(rand() - 0.5) * h.halfX * 1.4, (rand() - 0.5) * h.halfZ * 1.4];
+      const [x, z] = W(lx, lz);
+      const y = g0 + 0.5 + rand() * 0.6;
+      const len = 2.6 + rand() * 1.5;
+      const turn = rand() * 3;
+      const pitch = 0.3 + rand() * 0.5;
+      ruin.box(x, y, z, 0.18, 0.18, len, h.yaw + turn, COL.wood, pitch, rand() * 0.4);
+      solid(lx, lz, 0.4, len * Math.cos(pitch) + 0.2, y + (len / 2) * Math.sin(pitch) + 0.15, lies, turn);
     }
     if (h.style === 1) {
       const tx = h.halfX - 1.6;
       const tz = -h.halfZ + 1.6;
       box(ruin, tx, y0 + 1.6, tz, 3.2, 3.2, 3.2, plaster);
+      solid(tx, tz, 3.2, 3.2, y0 + 3.2, lies);
     }
     for (let k = 0; k < 4; k++) {
       const t = k / 9;
@@ -502,9 +525,13 @@ export class Settlement implements SceneModule {
         const [x, z] = W(sx * (t.length / 2 - wallT / 2), 0);
         geo.box(x, y + t.height / 2, z, wallT, t.height, t.width, t.yaw, COL.stone);
       }
-      this.obstacles.push({ kind: 'box', x: t.x, z: t.z, halfX: t.length / 2, halfZ: t.width / 2, yaw: t.yaw });
+      this.obstacles.push({ kind: 'box', x: t.x, z: t.z, halfX: t.length / 2, halfZ: t.width / 2, yaw: t.yaw, top: y + t.height });
     }
-    this.obstacles.push({ kind: 'circle', x: wx, z: wz, r: R + 0.1 });
+    this.obstacles.push(
+      { kind: 'circle', x: wx, z: wz, r: R + 0.1, top: g + WELL.height + 0.1 },
+      // The timber frame, its rope and its bucket.
+      { kind: 'box', x: wx, z: wz, halfX: R + 0.1, halfZ: 0.25, yaw: 0, from: g + 0.7, top: g + 2.75 },
+    );
     // Jars set down by the well.
     const jars: Array<[number, number]> = [[3.2, -1.4], [3.6, -0.6], [-2.8, 2.6], [-3.4, 1.8], [1.6, 3.4]];
     for (const [dx, dz] of jars) this.jar(geo, wx + dx, wz + dz, 0.55, 0.2, COL.clay);
@@ -520,6 +547,7 @@ export class Settlement implements SceneModule {
       [r * 0.5, hgt],
       [r * 0.35, hgt * 0.98],
     ], 9, color);
+    this.obstacles.push({ kind: 'circle', x, z, r, top: terrainHeight(x, z) + hgt });
   }
 
   private addMarket(geo: GeoBuilder, rand: () => number): void {
@@ -536,10 +564,14 @@ export class Settlement implements SceneModule {
         const px = x + lx * c + lz * s;
         const pz = z - lx * s + lz * c;
         geo.cylinder(px, g + 1.25, pz, 0.06, 0.07, 2.5, 6, COL.wood);
-        this.obstacles.push({ kind: 'circle', x: px, z: pz, r: 0.15 });
+        this.obstacles.push({ kind: 'circle', x: px, z: pz, r: 0.08, top: g + 2.5 });
       }
       geo.box(x, g + 2.55, z, 4.1, 0.08, 3.1, yaw, rand() > 0.5 ? COL.cloth : COL.cloth2, 0.06);
       geo.box(x, g + 0.4, z - 0.6 * c, 3.2, 0.12, 0.9, yaw, COL.woodLight);
+      this.obstacles.push(
+        { kind: 'box', x, z, halfX: 2.05, halfZ: 1.55, yaw, from: g + 2.4, top: g + 2.7 },
+        { kind: 'box', x, z: z - 0.6 * c, halfX: 1.6, halfZ: 0.45, yaw, top: g + 0.46 },
+      );
       for (let k = 0; k < 4; k++) {
         const lx = -1.3 + k * 0.85;
         this.jar(geo, x + lx * c + 1.0 * s, z - lx * s + 1.0 * c, 0.4 + rand() * 0.3, 0.16 + rand() * 0.06, rand() > 0.5 ? COL.clay : COL.clay2);
@@ -563,6 +595,7 @@ export class Settlement implements SceneModule {
       }
       geo.cylinder(x, g + 0.03, z, 0.45, 0.45, 0.04, 10, COL.ash);
       this.hearths.push(new Vector3(x, g + 0.3, z));
+      this.obstacles.push({ kind: 'circle', x, z, r: 0.7, top: g + 0.25 });
     }
   }
 
@@ -597,6 +630,7 @@ export class Settlement implements SceneModule {
   update(ctx: FrameContext): void {
     const env = ctx.env;
     const ruined = env.ruin >= 0.5;
+    this.fallen = ruined;
     this.intact.visible = !ruined;
     this.ruined.visible = ruined;
     const lamp = this.lampLevel(env);

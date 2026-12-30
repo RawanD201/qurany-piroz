@@ -10,7 +10,7 @@ import { clamp01, easeInOutSine, lerp, smoothstep } from '../../core/math';
 import { createRng } from '../../core/noise';
 import { formation, placeOnRoute } from '../army/formation';
 import { TIMING } from '../event';
-import { HALT_U } from '../layout';
+import { HALT_U, terrainHeight } from '../layout';
 
 export const FLOCKS = 14;
 
@@ -139,6 +139,43 @@ function positionAt(p: FlockParams, t: number, out: V3): V3 {
 const pos0: V3 = [0, 0, 0];
 const pos1: V3 = [0, 0, 0];
 
+/** Seconds between two looks at the ground below. */
+const LIFT_STEP = 0.5;
+let liftCache: number[][] | null = null;
+
+/** How much higher every flock flies, second by second, so that it passes over the mountains and not through them. */
+function lifts(): number[][] {
+  if (liftCache) return liftCache;
+  const at: V3 = [0, 0, 0];
+  liftCache = flockParams().map((p) => {
+    const n = Math.ceil((p.leave + 17) / LIFT_STEP) + 1;
+    const need: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const t = i * LIFT_STEP;
+      need.push(0);
+      if (t < p.delay - LIFT_STEP) continue;
+      positionAt(p, t, at);
+      const r = p.spread * (1 + 0.5 * smoothstep(p.arrive - 3, p.arrive + 4, t)) * (1 + 1.6 * smoothstep(p.leave, p.leave + 14, t));
+      let top = terrainHeight(at[0], at[2]);
+      for (let k = 0; k < 8; k++) top = Math.max(top, terrainHeight(at[0] + Math.cos(k * 0.785) * r, at[2] + Math.sin(k * 0.785) * r));
+      need[i] = Math.max(0, top + r * 0.225 + 18 - at[1]);
+    }
+    // They climb in good time, and evenly.
+    const early = need.map((_, i) => Math.max(...need.slice(Math.max(0, i - 6), i + 7)));
+    return early.map((_, i) => {
+      const near = early.slice(Math.max(0, i - 6), i + 7);
+      return near.reduce((a, b) => a + b, 0) / near.length;
+    });
+  });
+  return liftCache;
+}
+
+function liftAt(f: number, t: number): number {
+  const l = lifts()[f];
+  const i = Math.min(l.length - 2, Math.max(0, Math.floor(t / LIFT_STEP)));
+  return lerp(l[i], l[i + 1], smoothstep(0, 1, t / LIFT_STEP - i));
+}
+
 /** State of flock `f` at `t` seconds into the event (t < 0: not present). */
 export function flockState(f: number, t: number, out: FlockState): FlockState {
   const p = flockParams()[f];
@@ -149,6 +186,8 @@ export function flockState(f: number, t: number, out: FlockState): FlockState {
   }
   positionAt(p, t, pos0);
   positionAt(p, t + 0.1, pos1);
+  pos0[1] += liftAt(f, t);
+  pos1[1] += liftAt(f, t + 0.1);
   out.visible = true;
   out.x = pos0[0];
   out.y = pos0[1];

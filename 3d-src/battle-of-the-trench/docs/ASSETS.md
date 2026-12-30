@@ -4,7 +4,7 @@
 
 | What | How |
 | --- | --- |
-| Terrain: plain, Mount Salʿ, lava fields, watercourse, Uhud, far hills | `world/terrainHeight.ts`, `world/Terrain.ts` (seeded simplex noise, vertex colours, procedural shading) |
+| Terrain: plain, Mount Salʿ, lava fields, watercourse, Uhud, far hills | `world/terrainHeight.ts`, `world/Terrain.ts` (measured heights and seeded simplex noise, vertex colours, procedural shading) |
 | The trench and its dig animation, marking pegs, the hard rock | `world/Trench.ts` (profile in `world/terrainHeight.ts`) |
 | Houses, the mosque, fortified towers, the strongholds and their gate | `world/Settlement.ts`, `world/geo.ts` |
 | Tents (ridge tents, pavilions, black goat-hair tents), banners, pots, fires, ash | `world/Camps.ts` |
@@ -34,6 +34,14 @@ are no asset licences to track beyond the font below.
 
 Raw sources used for verification are kept in `scripts/quran-source/` (not
 shipped in the build).
+
+## Map data
+
+| Data | Source | Licence / status |
+| --- | --- | --- |
+| Heights of the land (`world/yathrib/reliefData.ts`) | SRTM, NASA, read through opentopodata.org; smoothed where the modern city has changed the land | Public domain |
+| Mountains, al-ʿAqiq, Qanat and the places still known (`world/yathrib/geography.ts`) | © OpenStreetMap contributors | ODbL 1.0; credited in the About panel |
+| Quarters, the older valley courses, the edge of the lava | Compared between scholars' maps, none copied: see the README of `../madinah-yathrib` | Own drawing |
 
 ## npm dependencies
 

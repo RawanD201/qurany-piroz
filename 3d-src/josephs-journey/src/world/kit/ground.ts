@@ -72,6 +72,12 @@ export function roomWalls(
   return out;
 }
 
+/** The edges of a dais that has steps in front, as wide as `steps` to either side of its middle, and the sides of those that are higher than a step up to `deep`. */
+export function ledgesOf(d: { x0: number; x1: number; z0: number; z1: number }, steps: number, deep: number): Obstacle[] {
+  const middle = (d.x0 + d.x1) / 2;
+  return [wall(d.x0, d.z0, d.x0, d.z1, 0.05), wall(d.x1, d.z0, d.x1, d.z1, 0.05), wall(d.x0, d.z1, middle - steps, d.z1, 0.05), wall(middle + steps, d.z1, d.x1, d.z1, 0.05), wall(middle - steps, d.z1, middle - steps, d.z1 + deep, 0.05), wall(middle + steps, d.z1, middle + steps, d.z1 + deep, 0.05)];
+}
+
 /** True if a circle (x, z, r) overlaps an obstacle. */
 export function hitsObstacle(o: Obstacle, x: number, z: number, r: number): boolean {
   if (o.kind === 'circle') {

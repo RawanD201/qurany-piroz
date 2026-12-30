@@ -4,18 +4,31 @@
  * Metres, +y up, north = -z, east = +x. The origin is the small hill where
  * the archers were posted (Jabal al-Rumāh, also called ʿAynayn).
  *
- * The arrangement follows the general outline of the reports — Mount Uhud to
- * the north with the believers' ranks before it and the mountain at their
- * back, the archers on a small hill nearby, the Quraysh camped on the plain
- * across the valley, Medina to the south — but every distance, angle and
- * landform here is an artistic reconstruction, not a survey.
+ * The land is the one of "Madinah (Yathrib)", in true size: Mount Uhud, the lava,
+ * the bed of Qanat and the other valleys, the quarters with their houses, gardens and
+ * roads come from ./yathrib (see shared-madinah/ in 3d-src). What is placed here, on that
+ * map, is the event: the believers' ranks before the mountain, the archers on the hill,
+ * the Quraysh camped on the plain across the valley, and the ways they took. Heights and
+ * landmarks are measured; where exactly the ranks and the camp stood, and every
+ * house and garden, is reconstruction.
  */
-import { clamp, clamp01, smoothstep } from '../core/math';
-import { createRng, fbm2, ridged2, valueNoise2 } from '../core/noise';
+import { clamp, smoothstep } from '../core/math';
+import { createRng, ridged2 } from '../core/noise';
+import { apart } from '../controls/solid/throng';
+import { VALLEYS } from './yathrib/geography';
+import { bedAt, curve, gardenAt, landHeight, lavaAt, quarterAt, riseAt, wayEdge } from './yathrib/land';
+import { WAYS } from './yathrib/plan';
 
 export type XZ = [number, number];
 
 export const EYE_HEIGHT = 1.65;
+
+/** The archers' hill on the map of Madinah, whose own origin is the site of the Prophet's Mosque. */
+export const ORIGIN: XZ = [106, -3895];
+/** A point of the map in the metres of this simulation. */
+export const here = ([x, z]: readonly [number, number]): XZ => [x - ORIGIN[0], z - ORIGIN[1]];
+/** The plain before Uhud lies about 9 m lower than the site of the mosque: raised by this much, it is near 0. */
+export const RAISE = 9;
 
 // ---------------------------------------------------------------------------
 // Polylines
@@ -83,6 +96,13 @@ export function subPath(pl: Polyline, a: number, b: number, lateral = 0, step = 
   return out;
 }
 
+/** Placements are deterministic and used by several modules: compute each once. */
+const memo = new Map<string, unknown>();
+export function once<T>(key: string, make: () => T): T {
+  if (!memo.has(key)) memo.set(key, make());
+  return memo.get(key) as T;
+}
+
 // ---------------------------------------------------------------------------
 // Named places
 // ---------------------------------------------------------------------------
@@ -109,28 +129,49 @@ export const LOCATIONS = {
   /** Ranks pressed forward during the first encounter. */
   advance: { x: -252, z: -126 },
   /** Mouth and upper end of the gorge (shiʿb) of Uhud. */
-  gorgeMouth: { x: -40, z: -286 },
-  gorgeHigh: { x: -96, z: -470 },
+  gorgeMouth: { x: -30, z: -470 },
+  gorgeHigh: { x: -195, z: -770 },
   /** Resting place of the fallen (between the hill and the mountain). */
   martyrs: { x: -16, z: -86 },
   qurayshLine: { x: -380, z: -80 },
   qurayshCamp: { x: -830, z: 345 },
-  /** Al-Shawt, where about a third turned back (reports cited by Ibn Kathir). */
-  shawt: { x: 190, z: 760 },
-  medina: { x: 430, z: 2980 },
+  /** Al-Shawt, where about a third turned back (reports cited by Ibn Kathir): on the road just beyond al-Shaykhan. */
+  shawt: { x: -328, z: 1355 },
+  /** The quarter around the Prophet's Mosque. */
+  medina: { x: -106, z: 3895 },
   /** A slope of Uhud above the battlefield (overview). */
-  uhudSlope: { x: 210, z: -420 },
+  uhudSlope: { x: 230, z: -640 },
 } as const;
 
-/** From Medina to the foot of Uhud (reconstructed line). */
+/** The part of a road of the map that leads from one place on it to another. */
+function road(from: XZ, to: XZ): XZ[] {
+  for (const w of WAYS) {
+    if (!w.road) continue;
+    const line = w.line.map(here);
+    const at = (p: XZ): number => line.findIndex(([x, z]) => Math.hypot(x - p[0], z - p[1]) < 26);
+    const [i, j] = [at(from), at(to)];
+    if (i >= 0 && j >= 0 && i !== j) return i < j ? line.slice(i, j + 1) : line.slice(j, i + 1).reverse();
+  }
+  throw new Error(`no road from ${from.join(',')} to ${to.join(',')}`);
+}
+/** Where the road to Uhud leaves the one to Syria: the farewell pass (Thaniyyat al-Wadaʿ). */
+const FAREWELL = here([-560, -960]);
+/** The middle of two quarters south-west of the mosque. */
+const ZURAYQ = here([-405, 130]);
+const DINAR = here([-700, 800]);
+
+/**
+ * From Medina to the foot of Uhud: by the road of the map past the farewell pass and al-Shaykhan, then
+ * east of the hill, away from the Quraysh (this last part is a reconstructed line).
+ */
 export const MARCH_ROUTE = polyline([
-  [440, 2720],
-  [390, 2220],
-  [300, 1650],
-  [235, 1160],
-  [190, 760],
-  [198, 430],
-  [214, 170],
+  ...road([-124, 3871], FAREWELL),
+  ...road(FAREWELL, [-344, 890]).slice(1),
+  [-292, 800],
+  [-170, 660],
+  [-10, 480],
+  [120, 320],
+  [186, 170],
   [176, -40],
   [92, -138],
   [-6, -186],
@@ -150,113 +191,83 @@ export const CAVALRY_ROUTE = polyline([
   [-128, -238],
 ]);
 
-/** The road the Quraysh took away from Uhud (towards Mecca; reconstruction). */
+/** The road the Quraysh took away from Uhud: over the plain to the bed of al-ʿAqiq and south along it, towards Mecca (reconstruction). */
 export const DEPART_ROUTE = polyline([
   [-830, 345],
   [-1180, 430],
-  [-1700, 520],
-  [-2400, 610],
-  [-3300, 690],
+  [-1700, 640],
+  [-2300, 1000],
+  [-2800, 1500],
+  [-3500, 2200],
 ]);
 
-/** The road out of Medina towards Hamraʾ al-Asad (direction only; reconstruction). */
-export const HAMRA_ROAD = polyline([
-  [330, 2920],
-  [60, 3120],
-  [-380, 3420],
-  [-980, 3800],
-  [-1800, 4300],
-  [-2800, 4900],
-]);
+/** The road out of Medina to the south-west, towards Hamraʾ al-Asad and Mecca: the roads of the map through the quarters of Zurayq and Dinar. */
+export const HAMRA_ROAD = polyline(
+  ([[-128, 3907], ZURAYQ, DINAR, here([-4600, 1500])] as const).flatMap((p, i, all) => (i ? road(all[i - 1] as XZ, p as XZ).slice(i > 1 ? 1 : 0) : [])),
+);
 
-/** The gorge (shiʿb) cut into the south face of Uhud. */
+/** The gorge (shiʿb) that opens in the south face of Uhud north of the hill. */
 export const GORGE = polyline([
-  [-40, -262],
-  [-52, -330],
-  [-74, -400],
-  [-104, -480],
-  [-150, -580],
-  [-200, -700],
+  [-30, -470],
+  [-60, -545],
+  [-115, -620],
+  [-165, -690],
+  [-195, -770],
+  [-205, -860],
 ]);
 
-/** Wadi Qanat: a dry, sandy watercourse across the plain (course reconstructed). */
-export const WADI = polyline([
-  [2200, 260],
-  [1400, 175],
-  [820, 150],
-  [430, 122],
-  [170, 96],
-  [-60, 108],
-  [-270, 152],
-  [-520, 208],
-  [-760, 236],
-  [-1060, 214],
-  [-1500, 152],
-  [-2300, 86],
-  [-3400, 40],
+/** The battlefield, from the ranks before the mountain to the camp of the Quraysh. */
+export const FIELD = polyline([
+  [-20, -200],
+  [-380, -80],
+  [-830, 330],
 ]);
 
-/** Map painted onto the ground (tracks, sand, trampled earth). */
+const QANAT = VALLEYS.find((v) => v.id === 'qanat')!;
+/** Wadi Qanat: the dry, sandy bed that crosses the plain south of the hill, as on the map. */
+export const WADI = polyline(curve(QANAT.line, 45, QANAT.half).map(here));
+
+/** Map painted onto the ground (the tracks of the event and trampled earth). */
 export const GROUND_MAP = { minX: -1300, minZ: -700, size: 2300 } as const;
 
 /** Free exploration area: an ellipse from the crest of Uhud to Medina. */
-export const WALK_AREA = { cx: 0, cz: 950, rx: 1750, rz: 2750 } as const;
+export const WALK_AREA = { cx: -100, cz: 1350, rx: 1750, rz: 3050 } as const;
 export function insideWalkArea(x: number, z: number): boolean {
   const u = (x - WALK_AREA.cx) / WALK_AREA.rx;
   const v = (z - WALK_AREA.cz) / WALK_AREA.rz;
   return u * u + v * v < 1;
+}
+/** About how far a place lies beyond it (m); less than 0 within it. */
+export function outsideWalkArea(x: number, z: number): number {
+  const u = x - WALK_AREA.cx;
+  const v = z - WALK_AREA.cz;
+  const k = Math.hypot(u / WALK_AREA.rx, v / WALK_AREA.rz);
+  return k < 1e-6 ? -WALK_AREA.rx : Math.hypot(u, v) * (1 - 1 / k);
 }
 
 // ---------------------------------------------------------------------------
 // Terrain
 // ---------------------------------------------------------------------------
 
-const UHUD_WEST = -3500;
-const UHUD_EAST = 3700;
-const UHUD_PEAK = 320;
+/** How far bare rock rises above the plain at its foot: Uhud, Salʿ, ʿAyr and the mountains around (m). */
+export const rockHeight = (x: number, z: number): number => Math.max(0, riseAt(x + ORIGIN[0], z + ORIGIN[1]) - 3.5);
 
+/** Mount Uhud: how far it rises above the plain before it; 0 elsewhere. */
+export const uhudHeight = (x: number, z: number): number => (z > -150 ? 0 : rockHeight(x, z) * smoothstep(-150, -260, z));
+
+const FOOT = { from: -3000, step: 25, n: 281 };
 /** The southern foot of Mount Uhud (z as a function of x). */
 export function uhudFootZ(x: number): number {
-  const bend = 150 * (1 - Math.cos(clamp(x / 1700, -1.9, 1.9)));
-  return -300 - bend + 26 * Math.sin(x / 210 + 0.6) + 14 * Math.sin(x / 87 + 2.1);
-}
-
-/** Height of the floor of the gorge at fraction t (0 mouth .. 1 top). */
-function gorgeFloor(t: number): number {
-  return 3 + 150 * Math.pow(t, 1.35);
-}
-
-/** Mount Uhud: a long granite massif with a steep, gullied southern face. */
-export function uhudHeight(x: number, z: number): number {
-  const foot = uhudFootZ(x);
-  const d = foot - z; // metres north of the foot (inside the massif)
-  if (d < -70) return 0;
-  const ex = smoothstep(UHUD_WEST, UHUD_WEST + 1400, x) * (1 - smoothstep(UHUD_EAST - 1400, UHUD_EAST, x));
-  if (ex <= 0) return 0;
-  const depth = 1750 + 280 * Math.sin(x / 900 + 0.4);
-  const u = d / depth;
-  const south = smoothstep(0.0, 0.3, u);
-  const north = 1 - smoothstep(0.6, 1.02, u);
-  const prof = Math.pow(south, 1.2) * north;
-  const peaks = 0.5 + 0.65 * fbm2(x / 950 + 3.1, z / 950 - 1.7, 3, 21);
-  const crags = ridged2(x / 260, z / 260, 5, 22);
-  const spurs = ridged2(x / 110 + 0.4 * Math.sin(z / 190), z / 430, 4, 23);
-  let h = UHUD_PEAK * ex * prof * peaks;
-  h += 80 * ex * prof * (crags - 0.42);
-  // Spurs and gullies on the lower south face.
-  h += 30 * ex * smoothstep(0.0, 0.1, u) * (1 - smoothstep(0.28, 0.6, u)) * (spurs - 0.38);
-  // Talus apron at the foot.
-  h += 9 * ex * smoothstep(-70, 70, d);
-  // The gorge.
-  const g = closestOnPolyline(GORGE, x, z);
-  if (g.d < 160) {
-    const t = clamp(g.u / GORGE.length, 0, 1);
-    const w = 26 + 34 * t;
-    const valley = gorgeFloor(t) + 16 * (g.d / w) * (g.d / w);
-    const k = 1 - smoothstep(w * 1.6, w * 3.4, g.d);
-    if (valley < h) h = h + (valley - h) * k;
-  }
-  return Math.max(0, h);
+  const foot = once('foot', () =>
+    Array.from({ length: FOOT.n }, (_, i) => {
+      let z = -170;
+      while (z > -2400 && uhudHeight(FOOT.from + i * FOOT.step, z) < 3) z -= 15;
+      return z;
+    }),
+  );
+  const u = clamp((x - FOOT.from) / FOOT.step, 0, FOOT.n - 1.001);
+  const i = Math.floor(u);
+  return foot[i] + (foot[i + 1] - foot[i]) * (u - i);
 }
 
 /** The archers' hill. */
@@ -276,73 +287,26 @@ export function hillHeight(x: number, z: number): number {
   return HILL.height * (Math.min(core, 0.85 + core * 0.15) + skirt) + rough;
 }
 
+/** Metres to the bed of the nearest valley, less than 0 within it. */
+export const bedEdge = (x: number, z: number): number => bedAt(x + ORIGIN[0], z + ORIGIN[1]);
+/** Metres to the nearest trodden way of the map, less than 0 on it. */
+export const wayAt = (x: number, z: number): number => wayEdge(x + ORIGIN[0], z + ORIGIN[1]);
+/** 0..1 how much of the ground is a garden or a field. */
+export const groveMask = (x: number, z: number): number => gardenAt(x + ORIGIN[0], z + ORIGIN[1]);
+/** Metres to the nearest quarter of Medina, less than 0 within it. */
+export const quarterEdge = (x: number, z: number): number => quarterAt(x + ORIGIN[0], z + ORIGIN[1]).edge;
+
 /** Depth of the wadi bed below the plain at (x, z), and the distance to its axis. */
 export function wadiDepth(x: number, z: number): { depth: number; d: number } {
   const { d } = closestOnPolyline(WADI, x, z);
-  const w = 15 + 8 * valueNoise2(x / 300, z / 300, 41);
-  const depth = 2.3 * (1 - smoothstep(w * 0.7, w * 1.6, d));
-  return { depth, d };
+  return { depth: d > QANAT.half + 30 ? 0 : QANAT.deep * (1 - smoothstep(-2.5, 8, bedEdge(x, z))), d };
 }
 
-/** Lava fields (ḥarrāt) east and west of the plain: rough, dark basalt. */
-export function harraMask(x: number, z: number): number {
-  const east = smoothstep(1250, 1550, x + 220 * Math.sin(z / 640 + 1.2) + 120 * fbm2(x / 400, z / 400, 2, 51)) * smoothstep(-260, 100, z);
-  const west = smoothstep(1700, 2050, -x + 200 * Math.sin(z / 560) + 120 * fbm2(x / 380, z / 380, 2, 52)) * smoothstep(500, 900, z);
-  return clamp01(Math.max(east, west));
-}
+/** Lava fields (ḥarrāt): rough, dark basalt. */
+export const harraMask = (x: number, z: number): number => lavaAt(x + ORIGIN[0], z + ORIGIN[1]);
 
-/** Low granite outcrops on the plain (centre, radius, height). */
-export const OUTCROPS: ReadonlyArray<[number, number, number, number]> = [
-  [560, 430, 70, 16],
-  [-1280, -110, 90, 24],
-  [960, -120, 60, 14],
-  [-620, 980, 80, 12],
-  [-1050, 1650, 120, 18],
-  [880, 1900, 90, 10],
-];
-
-function outcropHeight(x: number, z: number): number {
-  let h = 0;
-  for (const [cx, cz, r, hh] of OUTCROPS) {
-    const d = Math.hypot(x - cx, z - cz);
-    if (d > r * 1.6) continue;
-    const k = Math.max(0, 1 - (d / (r * (0.85 + 0.3 * valueNoise2(x / 40, z / 40, 61)))) ** 2);
-    h = Math.max(h, hh * k * (0.7 + 0.6 * ridged2(x / 30, z / 30, 3, 62)));
-  }
-  return h;
-}
-
-/** Distant ranges on the horizon. */
-function horizonHeight(x: number, z: number): number {
-  const r = Math.hypot(x - 0, z - 1300);
-  if (r < 4200) return 0;
-  const k = smoothstep(4200, 6400, r);
-  return k * (120 + 260 * ridged2(x / 950, z / 950, 4, 71));
-}
-
-/** Flattening around the oasis of Medina. */
-function medinaFlat(x: number, z: number): number {
-  return 1 - smoothstep(700, 1200, Math.hypot(x - LOCATIONS.medina.x, z - LOCATIONS.medina.z));
-}
-
-/** Terrain height (m) at (x, z). */
-export function terrainHeight(x: number, z: number): number {
-  // The plain: gentle undulation, rising slightly towards the mountain (alluvial fans).
-  const foot = uhudFootZ(x);
-  const toFoot = z - foot; // metres south of the foot
-  let h = 2.6 * fbm2(x / 320, z / 320, 3, 11) + 1.2 * fbm2(x / 90, z / 90, 2, 12);
-  h += 9 * (1 - smoothstep(0, 520, toFoot)) * smoothstep(-3600, -2400, x) * (1 - smoothstep(2600, 3800, x));
-  const wd = wadiDepth(x, z);
-  h -= wd.depth;
-  const flat = medinaFlat(x, z);
-  h += (1 - flat) * outcropHeight(x, z);
-  const harra = harraMask(x, z) * (1 - flat * 0.8);
-  if (harra > 0) h += harra * (3.5 + 5 * fbm2(x / 55, z / 55, 3, 81) + 2.5 * ridged2(x / 14, z / 14, 2, 82));
-  h += hillHeight(x, z);
-  h += uhudHeight(x, z);
-  h += horizonHeight(x, z);
-  return h;
-}
+/** Terrain height (m) at (x, z): the measured land of Medina, with the archers' hill as it is modelled here. */
+export const terrainHeight = (x: number, z: number): number => landHeight(x + ORIGIN[0], z + ORIGIN[1], false) + RAISE + hillHeight(x, z);
 
 /** Which kind of ground is at (x, z) — for picking and footstep sounds. */
 export type GroundKind =
@@ -363,14 +327,15 @@ export type GroundKind =
 export function groundKind(x: number, z: number, memorial = false): GroundKind {
   if (memorial && Math.hypot(x - LOCATIONS.martyrs.x, z - LOCATIONS.martyrs.z) < 26) return 'martyrs';
   const u = uhudHeight(x, z);
-  if (u > 6) {
+  if (u > 0.5 && u < 30) {
     const g = closestOnPolyline(GORGE, x, z);
-    return g.d < 55 && g.u < GORGE.length * 0.85 ? 'gorge' : 'mountUhud';
+    if (g.d < 60) return 'gorge';
   }
+  if (u > 5) return 'mountUhud';
   if (hillHeight(x, z) > 1.2) return 'archersHill';
-  if (Math.hypot(x - LOCATIONS.medina.x, z - LOCATIONS.medina.z) < 900) return 'medina';
   if (Math.hypot(x - LOCATIONS.qurayshCamp.x, z - LOCATIONS.qurayshCamp.z) < 150) return 'qurayshCamp';
   if (Math.hypot(x - LOCATIONS.shawt.x, z - LOCATIONS.shawt.z) < 70) return 'shawt';
+  if (z > 900 && (quarterEdge(x, z) < 0 || groveMask(x, z) > 0.3 || Math.hypot(x - LOCATIONS.medina.x, z - LOCATIONS.medina.z) < 500)) return 'medina';
   if (wadiDepth(x, z).depth > 0.8) return 'wadi';
   if (closestOnPolyline(MARCH_ROUTE, x, z).d < 7) return 'route';
   if (closestOnPolyline(HAMRA_ROAD, x, z).d < 9) return 'hamraRoad';
@@ -447,27 +412,27 @@ export function hillSlots(n: number): XZ[] {
   return out;
 }
 
-/** Places on the lower slopes either side of the gorge (where many gathered, 3:153). */
+/** Places in the gorge and on its lower western slope (where many gathered, 3:153). */
 export function gorgeSlots(n: number): XZ[] {
   const rng = createRng(707);
   const out: XZ[] = [];
   let tries = 0;
   while (out.length < n && tries++ < n * 120) {
-    const u = (0.12 + rng() * 0.45) * GORGE.length;
+    const u = (0.16 + rng() * 0.45) * GORGE.length;
     const p = pointOnPolyline(GORGE, u);
-    const lat = (rng() - 0.5) * 2 * (18 + 40 * (u / GORGE.length));
+    const lat = (rng() * 1.6 - 1.25) * (26 + 60 * (u / GORGE.length));
     const x = p.x - p.tz * lat;
     const z = p.z + p.tx * lat;
-    // Avoid the steepest ground.
+    // Avoid the steepest ground, and what is not on the mountain yet.
     const h0 = terrainHeight(x - 2, z);
     const h1 = terrainHeight(x + 2, z);
     const h2 = terrainHeight(x, z - 2);
     const h3 = terrainHeight(x, z + 2);
-    if (Math.hypot(h1 - h0, h3 - h2) / 4 > 0.75) continue;
+    if (Math.hypot(h1 - h0, h3 - h2) / 4 > 0.6 || uhudHeight(x, z) < 1) continue;
     if (out.some(([ox, oz]) => Math.hypot(ox - x, oz - z) < 1.6)) continue;
     out.push([x, z]);
   }
-  while (out.length < n) out.push([LOCATIONS.gorgeMouth.x + (rng() - 0.5) * 30, LOCATIONS.gorgeMouth.z - rng() * 40]);
+  while (out.length < n) out.push([GORGE.pts[1][0] + (rng() - 0.5) * 30, GORGE.pts[1][1] - rng() * 40]);
   return out;
 }
 
@@ -495,13 +460,6 @@ export function columnSlot(index: number, abreast = 3, rowGap = 2.1, colGap = 1.
 // Scenery placements
 // ---------------------------------------------------------------------------
 
-/** Placements are deterministic and used by several modules: compute each once. */
-const memo = new Map<string, unknown>();
-function once<T>(key: string, make: () => T): T {
-  if (!memo.has(key)) memo.set(key, make());
-  return memo.get(key) as T;
-}
-
 export interface Placement {
   x: number;
   z: number;
@@ -509,11 +467,11 @@ export interface Placement {
   scale: number;
 }
 
-/** Keep scenery off the tracks, the ranks and the steep mountain. */
+/** Keep scenery off the tracks, the ranks, the houses and gardens, and the steep mountain. */
 function clearForScenery(x: number, z: number): boolean {
   if (uhudHeight(x, z) > 40) return false;
-  if (closestOnPolyline(MARCH_ROUTE, x, z).d < 6) return false;
-  if (closestOnPolyline(HAMRA_ROAD, x, z).d < 6) return false;
+  if (wayAt(x, z) < 3 || closestOnPolyline(MARCH_ROUTE, x, z).d < 6) return false;
+  if (z > 1000 && (groveMask(x, z) > 0.02 || quarterEdge(x, z) < 12)) return false;
   const b = LOCATIONS.believers;
   if (Math.hypot(x - b.x, z - b.z) < 110) return false;
   if (Math.hypot(x - LOCATIONS.qurayshLine.x, z - LOCATIONS.qurayshLine.z) < 200) return false;
@@ -537,16 +495,17 @@ export function acaciaPlacements(scale: number): Placement[] {
       let z: number;
       if (nearWadi) {
         const p = pointOnPolyline(WADI, rng() * WADI.length);
-        const lat = (rng() - 0.5) * 70;
+        const lat = (rng() < 0.5 ? -1 : 1) * (QANAT.half + rng() * 26);
         x = p.x - p.tz * lat;
         z = p.z + p.tx * lat;
+        if (Math.abs(x) > 2200) continue;
       } else {
         x = -1700 + rng() * 3400;
-        z = -450 + rng() * 2600;
+        z = -450 + rng() * 3200;
       }
       if (!clearForScenery(x, z) || harraMask(x, z) > 0.4 || hillHeight(x, z) > 0.5) continue;
-      if (Math.hypot(x - LOCATIONS.medina.x, z - LOCATIONS.medina.z) < 700) continue;
-      out.push({ x, z, rot: rng() * Math.PI * 2, scale: 0.75 + rng() * 0.6 });
+      const p = { x, z, rot: rng() * Math.PI * 2, scale: 0.75 + rng() * 0.6 };
+      out.push(besideCamp(p, 0.6));
     }
     return out;
   });
@@ -565,7 +524,8 @@ export function shrubPlacements(scale: number): Placement[] {
       const x = -150 + Math.cos(a) * r * 1.3;
       const z = 300 + Math.sin(a) * r;
       if (!clearForScenery(x, z) || uhudHeight(x, z) > 12) continue;
-      out.push({ x, z, rot: rng() * Math.PI * 2, scale: 0.5 + rng() * 0.8 });
+      const p = { x, z, rot: rng() * Math.PI * 2, scale: 0.5 + rng() * 0.8 };
+      out.push(besideCamp(p, 1.1 * p.scale));
     }
     return out;
   });
@@ -583,8 +543,8 @@ export function boulderPlacements(scale: number): Array<Placement & { basalt: bo
       let x: number;
       let z: number;
       if (k < 0.55) {
-        x = -1400 + rng() * 2600;
-        z = uhudFootZ(x) + (rng() - 0.25) * 200;
+        x = -900 + rng() * 2000;
+        z = uhudFootZ(x) + (rng() - 0.6) * 200;
       } else if (k < 0.7) {
         x = HILL.x + (rng() - 0.5) * HILL.halfLen * 2.2;
         z = HILL.z + (rng() - 0.5) * HILL.halfWidth * 2.4;
@@ -596,66 +556,8 @@ export function boulderPlacements(scale: number): Array<Placement & { basalt: bo
       if (!clearForScenery(x, z)) continue;
       if (Math.hypot(x - HILL.x, z - HILL.z) < 30 && rng() < 0.7) continue; // keep the crest open
       const basalt = harraMask(x, z) > 0.5;
-      out.push({ x, z, rot: rng() * Math.PI * 2, scale: (basalt ? 0.6 : 0.8) + rng() * (basalt ? 1.0 : 2.2), basalt });
-    }
-    return out;
-  });
-}
-
-/** Date palms in the oasis of Medina. */
-export function palmPlacements(scale: number): Placement[] {
-  return once(`palm:${scale}`, (): Placement[] => {
-    const rng = createRng(1501);
-    const out: Placement[] = [];
-    const target = Math.round(900 * scale);
-    const m = LOCATIONS.medina;
-    let tries = 0;
-    while (out.length < target && tries++ < target * 20) {
-      const a = rng() * Math.PI * 2;
-      const r = 140 + Math.sqrt(rng()) * 760;
-      const x = m.x + Math.cos(a) * r * 1.25;
-      const z = m.z + Math.sin(a) * r * 0.9;
-      // Groves come in clusters.
-      if (valueNoise2(x / 160, z / 160, 1502) < 0.42) continue;
-      if (closestOnPolyline(MARCH_ROUTE, x, z).d < 10 || closestOnPolyline(HAMRA_ROAD, x, z).d < 10) continue;
-      out.push({ x, z, rot: rng() * Math.PI * 2, scale: 0.8 + rng() * 0.45 });
-    }
-    return out;
-  });
-}
-
-/** Houses of Medina (reconstruction: low mud-brick houses and a few tower-houses). */
-export interface HousePlacement {
-  x: number;
-  z: number;
-  w: number;
-  d: number;
-  h: number;
-  rot: number;
-  tower: boolean;
-}
-
-export function medinaHouses(): HousePlacement[] {
-  return once(`houses`, (): HousePlacement[] => {
-    const rng = createRng(1601);
-    const out: HousePlacement[] = [];
-    const m = LOCATIONS.medina;
-    let tries = 0;
-    while (out.length < 170 && tries++ < 6000) {
-      // Several hamlets rather than one walled town.
-      const cluster = Math.floor(rng() * 6);
-      const ca = (cluster / 6) * Math.PI * 2 + 0.4;
-      const cr = cluster === 0 ? 0 : 330 + rng() * 140;
-      const cx = m.x + Math.cos(ca) * cr;
-      const cz = m.z + Math.sin(ca) * cr * 0.8;
-      const x = cx + (rng() - 0.5) * 130;
-      const z = cz + (rng() - 0.5) * 110;
-      if (closestOnPolyline(MARCH_ROUTE, x, z).d < 12 || closestOnPolyline(HAMRA_ROAD, x, z).d < 12) continue;
-      const tower = rng() < 0.08;
-      const w = tower ? 7 : 6 + rng() * 9;
-      const d = tower ? 7 : 5 + rng() * 8;
-      if (out.some((o) => Math.abs(o.x - x) < (o.w + w) / 2 + 3 && Math.abs(o.z - z) < (o.d + d) / 2 + 3)) continue;
-      out.push({ x, z, w, d, h: tower ? 9 + rng() * 3 : 2.8 + rng() * 1.2, rot: (rng() - 0.5) * 0.5, tower });
+      const p = { x, z, rot: rng() * Math.PI * 2, scale: (basalt ? 0.6 : 0.8) + rng() * (basalt ? 1.0 : 2.2) };
+      out.push({ ...besideCamp(p, 1.4 * p.scale), basalt });
     }
     return out;
   });
@@ -701,6 +603,46 @@ export function campAnimals(n: number, seed: number): Placement[] {
   });
 }
 
+interface Taken {
+  x: number;
+  z: number;
+  r: number;
+}
+
+/** Tents and camels of the camp, with the room they take up (as many camels as there ever are). */
+function campTaken(): Taken[] {
+  return once('taken', (): Taken[] => [...campTents().map((t) => ({ x: t.x, z: t.z, r: 3.9 * t.scale })), ...campAnimals(48, 1711).map((a) => ({ x: a.x, z: a.z, r: 2.2 }))]);
+}
+
+/** The same with its fires and horses. */
+function campAll(): Taken[] {
+  return once('all of the camp', (): Taken[] => [...campTaken(), ...campFires().map(([x, z]) => ({ x, z, r: 1 })), ...campHorses(18).map((h) => ({ x: h.x, z: h.z, r: 1.8 }))]);
+}
+
+/** Horses tethered at the camp, beside the tents, the camels and the fires. */
+export function campHorses(n: number): Placement[] {
+  return once(`horses:${n}`, (): Placement[] => {
+    const taken = [...campTaken(), ...campFires().map(([x, z]) => ({ x, z, r: 1 }))].map((t) => ({ ...t, rot: 0, scale: 1 }));
+    const horses = campAnimals(n, 1712).map((p) => ({ ...p, x: p.x + 30, z: p.z - 40, r: 1.8 }));
+    return apart([...taken, ...horses], 1.8, () => false).slice(taken.length);
+  });
+}
+
+/** Whatever would grow or lie in a tent, or where an animal is tethered, stands beside it. `r`: its half-width. */
+function besideCamp(p: Placement, r: number): Placement {
+  const c = LOCATIONS.qurayshCamp;
+  if (Math.hypot(p.x - c.x, p.z - c.z) > 260) return p;
+  let { x, z } = p;
+  for (let tries = 0; tries < 30; tries++) {
+    const t = campAll().find((o) => Math.hypot(o.x - x, o.z - z) < o.r + r);
+    if (!t) break;
+    const l = Math.hypot(x - t.x, z - t.z) || 1;
+    x = t.x + ((x - t.x) / l) * (t.r + r + 0.3);
+    z = t.z + ((z - t.z) / l) * (t.r + r + 0.3);
+  }
+  return { ...p, x, z };
+}
+
 /** Simple, unmarked stones where the fallen were buried (number and arrangement not represented). */
 export function memorialStones(): Placement[] {
   return once(`stones`, (): Placement[] => {
@@ -730,6 +672,10 @@ export function campFires(): XZ[] {
       const r = 30 + rng() * 80;
       out.push([c.x + Math.cos(a) * r * 1.2, c.z + Math.sin(a) * r * 0.8]);
     }
-    return out;
+    // Not in a tent, nor under an animal.
+    const taken = campTaken();
+    return apart([...taken, ...out.map(([x, z]) => ({ x, z, r: 1 }))], 1, () => false)
+      .slice(taken.length)
+      .map(({ x, z }): XZ => [x, z]);
   });
 }

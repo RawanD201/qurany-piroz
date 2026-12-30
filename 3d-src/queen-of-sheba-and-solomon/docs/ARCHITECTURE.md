@@ -91,7 +91,8 @@ shots (static / path / orbit / follow), timed events (time of day, Queen,
 light figure, hoopoe, letter, throne actions, groups, glass gleam, sound, verse
 and passage cards), narration timings, references, an "explore" spawn and the
 end state used by the timeline's "Explore this moment". `Director` plays them;
-`CameraRig` blends shots and cuts across places.
+`CameraRig` blends from one chapter to the next, round what stands between, and
+cuts across places and where no open way leads there.
 
 ## Testing
 

@@ -53,6 +53,8 @@ export class Makkah implements SceneModule {
   readonly object = new Group();
   readonly interactables: Interactable[] = [];
   readonly obstacles: Obstacle[] = [];
+  /** The same, piece by piece as it is drawn. */
+  readonly solids: Obstacle[];
   readonly lampField: LampField;
   readonly buildings: readonly Building[];
   private readonly proxyMat = new MeshBasicMaterial({ visible: false });
@@ -90,8 +92,9 @@ export class Makkah implements SceneModule {
     this.obstacles.push({ kind: 'box', x: sx, z: sz, halfX: (KAABA_STEPS.to - KAABA.halfX) / 2, halfZ: KAABA_STEPS.half + 0.1, yaw: KAABA.yaw });
     this.obstacles.push({ kind: 'circle', x: ZAMZAM.x, z: ZAMZAM.z, r: ZAMZAM.radius + 0.3 });
     for (const s of hijrSegments()) {
-      this.obstacles.push({ kind: 'box', x: s.x, z: s.z, halfX: s.half, halfZ: HIJR.thickness / 2 + 0.05, yaw: s.yaw });
+      this.obstacles.push({ kind: 'box', x: s.x, z: s.z, halfX: s.half, halfZ: HIJR.thickness / 2 + 0.05, yaw: s.yaw, from: -0.3, top: HIJR.height + 0.05 });
     }
+    this.solids = [this.kaaba, this.sanctuary, this.town].flatMap((part) => part.solids.splice(0));
 
     // ---------------------------------------------------------- inspectable places
     const proxy = (geo: BoxGeometry | CylinderGeometry, x: number, y: number, z: number, yaw = 0) => {

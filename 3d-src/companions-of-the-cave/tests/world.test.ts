@@ -123,7 +123,7 @@ describe('the cave', () => {
 
 describe('walking', { timeout: 120000 }, () => {
   const grid = buildHeightGrid(gridSpecFor(QUALITY_PROFILES.low));
-  const col = new Collision(grid, () => 100, QUALITY_PROFILES.low.vegetationScale);
+  const col = new Collision(grid, () => 100);
 
   it('lets a visitor walk from the terrace through the mouth into the chamber', () => {
     let x: number = LOCATIONS.terrace.x;

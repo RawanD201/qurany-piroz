@@ -16,8 +16,9 @@
  * Fewer figures are drawn than historical reports give (performance); the
  * ratio follows the reports (about one to three: Sahih Muslim 1763).
  *
- * Positions are a pure function of the environment and the clock, so guided
- * playback, free exploration and chapter jumps agree.
+ * Where everyone belongs is a pure function of the environment and the clock, so
+ * guided playback, free exploration and chapter jumps agree. How they get there is
+ * up to the crowd (controls/solid/crowd.ts): round tents, wells and one another.
  */
 import {
   BoxGeometry,
@@ -42,10 +43,15 @@ import { BASIN, COLUMNS, FAR_CAMP, FIRES, LINES, MECCA_ROAD, MEDINA_ROAD, NEAR_C
 import { terrainHeight } from './terrainHeight';
 import { buildBannerCloth, buildBannerPole, buildHelmet, buildPerson, buildRider, buildShield, buildSpear } from './figures';
 import { GAIT_VERTEX, MOUNT_KINDS } from './animals/builder';
+import type { Shape } from '../controls/solid/bodies';
+import { Crowd, member, spread, type Member, type Place } from '../controls/solid/crowd';
+import type { Solids } from '../controls/solid/solids';
 
 export interface ArmiesOptions {
   quality: QualityProfile;
   uniforms: SharedUniforms;
+  /** What stands in everyone's way. */
+  solids?: Solids;
 }
 
 /** Full figure counts (scaled by quality.crowdDensity). */
@@ -59,9 +65,17 @@ const ROUT_LENGTH = 520;
 const BELIEVER_ROBES = [0xd9cfbb, 0xc6b79d, 0xa69277, 0x8c7458, 0xe3dac7, 0x6f5b46, 0xbfae8f, 0x96826a];
 const QURAYSH_ROBES = [0x7b3c2b, 0x5b4737, 0x8d6b3f, 0x403b47, 0x6c3030, 0x9b7c56, 0x4c4b46, 0x302b29, 0x6e5a41, 0x585450];
 
+/** The room each takes up; a person's is wide enough for the sleeves and a shield. */
+const PERSON: Shape = [[0, 0.34]];
+const LYING: Shape = [[0.2, 0.3], [0.6, 0.3], [1, 0.3], [1.4, 0.27], [1.66, 0.2]];
+const HORSE: Shape = [[-0.64, 0.36], [0, 0.38], [0.6, 0.34], [1.2, 0.25]];
+const CAMEL: Shape = [[-0.6, 0.42], [0, 0.44], [0.6, 0.38], [1.2, 0.26], [1.8, 0.24]];
+/** Between two horses, or two camels, one behind the other (m). */
+const FILE = 3.4;
+
 type XZ = [number, number];
 
-interface Fig {
+interface Fig extends Member {
   side: 0 | 1;
   k: number;
   /** Column slot (pair/triple index and lateral offset). */
@@ -87,18 +101,13 @@ interface Fig {
   helmet: boolean;
   banner: number;
   // animated state
-  x: number;
-  z: number;
   y: number;
-  yaw: number;
-  walk: number;
   step: number;
-  fade: number;
   lie: number;
   sit: number;
 }
 
-interface Mount {
+interface Mount extends Member {
   side: 0 | 1;
   kind: 'camel' | 'horse';
   j: number;
@@ -111,11 +120,6 @@ interface Mount {
   rider: boolean;
   flee: number;
   phase: number;
-  x: number;
-  z: number;
-  yaw: number;
-  walk: number;
-  fade: number;
   couch: number;
   riding: number;
 }
@@ -136,12 +140,6 @@ function nearTent(x: number, z: number, pad: number): boolean {
     if (Math.abs(x - t.x) < t.halfX + pad && Math.abs(z - t.z) < t.halfZ + pad + 1) return true;
   }
   return false;
-}
-
-/** Shortest-arc angular difference. */
-function angleDelta(a: number, b: number): number {
-  const d = b - a;
-  return Math.atan2(Math.sin(d), Math.cos(d));
 }
 
 export class Armies implements SceneModule {
@@ -178,6 +176,7 @@ export class Armies implements SceneModule {
   private visibleQ = 0;
   private lastTime = 0;
   private forceSnap = true;
+  private readonly crowd: Crowd;
   /** Column slot spacing (m) on each side, so that a column is equally long at every quality level. */
   private readonly slotGap: [number, number];
   private readonly colLen: [number, number];
@@ -249,7 +248,7 @@ export class Armies implements SceneModule {
           if (Math.abs(gather[0] - BASIN.center[0]) < BASIN.halfX + 1 && Math.abs(gather[1] - BASIN.center[1]) < BASIN.halfZ + 1) gather[1] += 6;
         } else gather = camp;
         const helmet = side === 1 && rand() < 0.3;
-        this.figs.push({
+        this.figs.push(Object.assign(member(PERSON, 2.05, 9, 3), {
           side,
           k,
           slot: side === 0 ? Math.floor(k / 2) : Math.floor(k / 3),
@@ -270,18 +269,20 @@ export class Armies implements SceneModule {
           shield: rand() < (side === 0 ? 0.35 : 0.55),
           helmet,
           banner: -1,
-          x: camp[0],
-          z: camp[1],
           y: 0,
-          yaw: 0,
-          walk: 0,
           step: rand() * 6,
-          fade: 0,
           lie: 0,
           sit: 0,
-        });
+        }));
       }
     }
+    // Whoever comes first goes on furthest into the camp, so that nobody has to cross all of it.
+    const end: XZ = [0, 0];
+    MECCA_ROAD.at(MECCA_ROAD.length, end);
+    const beyond = (a: { camp: XZ }) => Math.hypot(a.camp[0] - end[0], a.camp[1] - end[1]);
+    const meccans = this.figs.slice(nB);
+    const homes = meccans.map(({ camp, campYaw, night, nightPose, nightYaw, gather }) => ({ camp, campYaw, night, nightPose, nightYaw, gather }));
+    homes.sort((a, b) => beyond(b) - beyond(a)).forEach((home, i) => Object.assign(meccans[i], home));
     // Banners: one plain banner with the believers, three with the Meccan force (no emblems).
     const holders = [Math.floor(perRowB / 2), nB + Math.floor(perRowQ * 0.2), nB + Math.floor(perRowQ * 0.5), nB + Math.floor(perRowQ * 0.8)];
     holders.forEach((fi, b) => {
@@ -303,7 +304,7 @@ export class Armies implements SceneModule {
     const widthB = perRowB * near.spacing;
     const widthQ = perRowQ * far.spacing;
     for (let j = 0; j < 2; j++) {
-      this.mounts.push(this.mount(0, 'horse', j, 3 + j, 2.2, [NEAR_CAMP.center[0] + 40 + j * 4, NEAR_CAMP.center[1] + 26], [near.center[0] + (j === 0 ? -1 : 1) * (widthB / 2 + 5), near.center[1] - 1.5], true, rand));
+      this.mounts.push(this.mount(0, 'horse', j, 3 + (j * FILE) / this.slotGap[0], 2.2, [NEAR_CAMP.center[0] + 40 + j * 4, NEAR_CAMP.center[1] + 26], [near.center[0] + (j === 0 ? -1 : 1) * (widthB / 2 + 5), near.center[1] - 1.5], true, rand));
     }
     for (let j = 0; j < nCamelB; j++) {
       this.mounts.push(this.mount(0, 'camel', j, 6 + j * Math.floor(nB / 2 / nCamelB), j % 2 ? 2.4 : -2.4, [NEAR_CAMP.center[0] - 64 + (j % 4) * 4.5, NEAR_CAMP.center[1] - 6 + Math.floor(j / 4) * 5], null, false, rand));
@@ -312,14 +313,40 @@ export class Armies implements SceneModule {
       const sideSign = j % 2 === 0 ? -1 : 1;
       const i = Math.floor(j / 2);
       const rank: XZ = [far.center[0] + sideSign * (widthQ / 2 + 4 + (i % 4) * 2.8), far.center[1] + Math.floor(i / 4) * 3.2];
-      const campSpot: XZ = [FAR_CAMP.center[0] + 120 + (j % 6) * 2.2, FAR_CAMP.center[1] - 30 + Math.floor(j / 6) * 4.5];
-      this.mounts.push(this.mount(1, 'horse', j, Math.floor(j / 3), ((j % 3) - 1) * 1.6, campSpot, rank, true, rand));
+      const campSpot: XZ = [FAR_CAMP.center[0] + 120 + (j % 6) * FILE, FAR_CAMP.center[1] - 30 + Math.floor(j / 6) * 4.5];
+      // On the road the horsemen ride ahead of those on foot, four abreast.
+      this.mounts.push(this.mount(1, 'horse', j, -(3 + Math.floor(j / 4) * FILE) / this.slotGap[1], ((j % 4) - 1.5) * 1.6, campSpot, rank, true, rand));
     }
     for (let j = 0; j < nCamelQ; j++) {
       const campSpot: XZ = [FAR_CAMP.center[0] - 140 + (j % 6) * 4.8, FAR_CAMP.center[1] - 20 + Math.floor(j / 6) * 5.2];
       const every = Math.max(1, Math.floor((Math.ceil(nQ / 3) - 12) / nCamelQ));
       this.mounts.push(this.mount(1, 'camel', j, 12 + j * every, j % 2 ? 3.4 : -3.4, campSpot, null, false, rand));
     }
+    const camels = this.mounts.slice(-nCamelQ);
+    const stalls = camels.map(({ camp, campYaw }) => ({ camp, campYaw }));
+    stalls.sort((a, b) => beyond(b) - beyond(a)).forEach((stall, i) => Object.assign(camels[i], stall));
+
+    // Nobody lies, sits or stands in a tent, in the baggage or on somebody else: each place is
+    // moved a little where it has to be.
+    const solids = opts.solids ?? null;
+    const { figs, mounts } = this;
+    const lies = (f: Fig) => f.nightPose === 1;
+    const resting = figs.map((f): Place => ({ at: f.night, yaw: f.nightPose === 2 ? f.nightYaw : f.campYaw, askew: lies(f) ? -Math.PI / 2 : 0, shape: lies(f) ? LYING : PERSON }));
+    const animals = (all: readonly Mount[]) => all.map((m): Place => ({ at: m.camp, yaw: m.campYaw, askew: 0, shape: m.kind === 'horse' ? HORSE : CAMEL }));
+    const spare = figs.map((f) => (f.camp === f.night ? null : f.camp));
+    const standing = (all: readonly Fig[], at: (f: Fig) => XZ) => all.map((f): Place => ({ at: at(f), yaw: f.campYaw, askew: 0, shape: PERSON }));
+    spread([...resting, ...animals(mounts)], solids);
+    figs.forEach((f, i) => {
+      const goesHome = f.gather === f.camp;
+      f.camp = spare[i] ?? [f.night[0], f.night[1]];
+      if (goesHome) f.gather = f.camp;
+    });
+    spread([...standing(figs, (f) => f.camp), ...animals(mounts)], solids);
+    const believers = figs.filter((f) => f.side === 0);
+    for (const f of believers) f.gather = [f.gather[0], f.gather[1]];
+    spread([...standing(believers, (f) => f.gather), ...animals(mounts.filter((m) => m.side === 0))], solids);
+    this.crowd = new Crowd(solids, terrainHeight);
+    this.crowd.add([...figs, ...mounts]);
 
     // ---- Materials ------------------------------------------------------------------
     const fadeVertex = (shader: WebGLProgramParametersWithUniforms) => {
@@ -499,7 +526,7 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
   }
 
   private mount(side: 0 | 1, kind: 'camel' | 'horse', j: number, slot: number, lateral: number, camp: XZ, rank: XZ | null, rider: boolean, rand: () => number): Mount {
-    return {
+    return Object.assign(member(kind === 'horse' ? HORSE : CAMEL, rider ? 2.95 : 2.4, 14, 2), {
       side,
       kind,
       j,
@@ -511,19 +538,24 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
       rider,
       flee: 1.3 + rand() * 0.4,
       phase: rand() * 100,
-      x: camp[0],
-      z: camp[1],
-      yaw: 0,
-      walk: 0,
-      fade: 0,
       couch: 0,
       riding: 0,
-    };
+    });
   }
 
   /** Place everyone directly in the current state on the next update (after a jump in the story). */
   snap(): void {
     this.forceSnap = true;
+  }
+
+  /** How deep a body of radius `r` would reach into somebody there; 0 where it touches no one. */
+  against(x: number, z: number, r: number): number {
+    return this.crowd.depth(x, z, r);
+  }
+
+  /** Whether a ball in the air would touch somebody. */
+  touches(x: number, y: number, z: number, r: number): boolean {
+    return this.crowd.touches(x, y, z, r);
   }
 
   /** Visible believers' centre (for markers and the camera). */
@@ -557,7 +589,11 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
       out[1] -= Math.sin(yaw) * lateral;
       return on * smoothstep(0, 30, d);
     }
-    road.at(len, out);
+    // Beyond the end of the road, on in file and each to their own place.
+    const yaw = road.at(len, out);
+    const on2 = Math.min(d - len, 40);
+    out[0] += Math.sin(yaw) * on2 + Math.cos(yaw) * lateral;
+    out[1] += Math.cos(yaw) * on2 - Math.sin(yaw) * lateral;
     const u = smoothstep(0, 1, (d - len) / 40);
     out[0] = lerp(out[0], dest[0], u);
     out[1] = lerp(out[1], dest[1], u);
@@ -618,7 +654,8 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
     vis = this.column(env, 1, f.slot, f.lateral, f.camp, out);
     look[0] = out[0] + Math.sin(f.campYaw) * 4;
     look[1] = out[1] + Math.cos(f.campYaw) * 4;
-    const nightK = smoothstep(0, 1, env.fires) * smoothstep(4, -4, env.sunElevation) * (1 - ranks) * smoothstep(0.9, 1, env.qCamp);
+    // All the way to their places, also where the fires burn a little lower.
+    const nightK = smoothstep(0, 0.85, smoothstep(0, 1, env.fires)) * smoothstep(4, -4, env.sunElevation) * (1 - ranks) * smoothstep(0.9, 1, env.qCamp);
     if (nightK > 0.001) {
       out[0] = lerp(out[0], f.night[0], nightK);
       out[1] = lerp(out[1], f.night[1], nightK);
@@ -675,21 +712,38 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
     const env = ctx.env;
     const dt = ctx.dt;
     const t = ctx.time;
-    const snap = this.forceSnap || dt <= 0 || Math.abs(t - this.lastTime) > 1;
+    const snap = this.forceSnap || Math.abs(t - this.lastTime) > 1;
     this.forceSnap = false;
     this.lastTime = t;
     let bx = 0, bz = 0, bn = 0, qx = 0, qz = 0, qn = 0;
     const weapons = 1 - smoothstep(0.95, 1, env.gather);
     const tilt = smoothstep(0, 1, env.advance) * (1 - smoothstep(0, 0.4, env.rout));
 
+    // Where everyone belongs now, and how they are there.
+    for (const f of this.figs) {
+      const vis = this.figTarget(f, env, t, this.pose);
+      this.crowd.send(f, this.tgt[0], this.tgt[1], Math.atan2(this.look[0] - this.tgt[0], this.look[1] - this.tgt[1]), vis, dt, snap);
+      // One lies or sits down once one is there, and gets up before one goes.
+      const there = snap || this.crowd.arrived(f) ? 1 : 0;
+      f.lie += (this.pose.lie * there - f.lie) * (snap ? 1 : Math.min(1, dt * 1.2));
+      f.sit += (this.pose.sit * there - f.sit) * (snap ? 1 : Math.min(1, dt * 1.2));
+      f.fixed = f.lie > 0.5;
+      f.shape = f.fixed ? LYING : PERSON;
+      f.askew = f.fixed ? -Math.PI / 2 : 0;
+      f.tall = f.fixed ? 0.6 : 2.05;
+    }
+    for (const m of this.mounts) this.lead(m, env, t, dt, snap);
+    // The visitor, or a camera near the ground, stands in everyone's way like anybody else.
+    const { visitor } = this.crowd;
+    const eye = ctx.camera.position;
+    visitor.x = eye.x;
+    visitor.z = eye.z;
+    visitor.here = eye.y < terrainHeight(eye.x, eye.z) + 3.2;
+    if (snap) this.crowd.settle();
+    else this.crowd.update(dt);
+
     for (let i = 0; i < this.figs.length; i++) {
       const f = this.figs[i];
-      const vis = this.figTarget(f, env, t, this.pose);
-      this.moveTo(f, this.tgt[0], this.tgt[1], this.look[0], this.look[1], dt, snap, 9);
-      const fk = snap ? 1 : Math.min(1, dt * 2);
-      f.fade += (vis - f.fade) * fk;
-      f.lie += (this.pose.lie - f.lie) * (snap ? 1 : Math.min(1, dt * 1.2));
-      f.sit += (this.pose.sit - f.sit) * (snap ? 1 : Math.min(1, dt * 1.2));
       f.step += dt * (5 + 4 * Math.min(1, f.walk)) * Math.min(1, f.walk * 1.6);
       const y = terrainHeight(f.x, f.z);
       f.y = y;
@@ -749,51 +803,7 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
     let ci = 0;
     let hi = 0;
     let ri = 0;
-    const ranks = smoothstep(0, 1, env.ranks);
     for (const m of this.mounts) {
-      const out = this.tgt;
-      let vis = this.column(env, m.side, m.slot, m.lateral, m.camp, out);
-      let lookX = out[0] + Math.sin(m.campYaw) * 4;
-      let lookZ = out[1] + Math.cos(m.campYaw) * 4;
-      const arrived = (m.side === 0 ? env.march : env.qMarch) > 0.999 || vis >= 1;
-      const couch = m.kind === 'camel' ? smoothstep(0.9, 1, m.side === 0 ? env.camp : env.qCamp) * (arrived ? 1 : 0) : 0;
-      let riding = m.rider ? (m.side === 1 ? 0.6 : 0) : 0;
-      if (m.kind === 'horse' && m.rank && ranks > 0.001) {
-        const L = m.side === 0 ? LINES.near : LINES.far;
-        let rz = m.rank[1] + (L.advanceTo - L.center[1]) * smoothstep(0, 1, env.advance) * (m.side === 0 ? 0.6 : 1);
-        rz += (m.side === 0 ? 1 : -1) * env.clash * 3;
-        let rx = m.rank[0];
-        if (env.clash > 0.01) {
-          rx += worldNoise.noise(t * 0.4 + m.phase, 3.3) * env.clash * 2.5;
-          rz += worldNoise.noise(5.1, t * 0.45 + m.phase) * env.clash * 2.5;
-        }
-        out[0] = lerp(out[0], rx, ranks);
-        out[1] = lerp(out[1], rz, ranks);
-        lookX = lerp(lookX, rx, ranks);
-        lookZ = lerp(lookZ, rz + (m.side === 0 ? 10 : -10), ranks);
-        vis = Math.max(vis, ranks);
-        riding = Math.max(riding, ranks);
-      }
-      if (m.side === 1 && m.kind === 'horse' && env.rout > 0.001) {
-        const d = env.rout * ROUT_LENGTH * m.flee;
-        ROUT_ROUTE.at(d, this.xz);
-        const k = smoothstep(0, 25, d);
-        out[0] = lerp(out[0], out[0] + this.xz[0] - ROUT_ROUTE.points[0][0], k);
-        out[1] = lerp(out[1], out[1] + this.xz[1] - ROUT_ROUTE.points[0][1], k);
-        lookZ = out[1] + 10;
-        lookX = out[0];
-        vis *= 1 - smoothstep(ROUT_FADE, ROUT_FADE + 60, d);
-      }
-      if (m.side === 0 && m.kind === 'horse') {
-        const g = smoothstep(0, 1, env.gather);
-        out[0] = lerp(out[0], m.camp[0], g);
-        out[1] = lerp(out[1], m.camp[1], g);
-        riding *= 1 - g;
-      }
-      this.moveMount(m, out[0], out[1], lookX, lookZ, dt, snap);
-      m.fade += (vis - m.fade) * (snap ? 1 : Math.min(1, dt * 2));
-      m.couch += (couch - m.couch) * (snap ? 1 : Math.min(1, dt * 0.8));
-      m.riding += (riding - m.riding) * (snap ? 1 : Math.min(1, dt * 1.5));
       const y = terrainHeight(m.x, m.z) - m.couch * 1.2;
       tmpQ.setFromAxisAngle(UP, m.yaw);
       tmpM.compose(tmpV.set(m.x, y, m.z), tmpQ, tmpS.set(1, 1, 1));
@@ -839,49 +849,53 @@ transformed.y -= bdK * bdK * 0.12 * (1.0 - min(1.0, length(uWind)));`,
     if (qn) this.centroidQ.set(qx / qn, terrainHeight(qx / qn, qz / qn), qz / qn);
   }
 
-  /** Moves toward the target at up to `maxSpeed` m/s (snapping after jumps), facing the way it walks or the look point. */
-  private moveTo(f: Fig, tx: number, tz: number, lx: number, lz: number, dt: number, snap: boolean, maxSpeed: number): void {
-    const dx = tx - f.x;
-    const dz = tz - f.z;
-    const dist = Math.hypot(dx, dz);
-    if (snap || dist > 40 || f.fade < 0.02) {
-      f.x = tx;
-      f.z = tz;
-      f.walk = 0;
-    } else {
-      const maxStep = maxSpeed * dt;
-      const k = dist > maxStep ? maxStep / dist : 1;
-      f.x += dx * k;
-      f.z += dz * k;
-      const speed = dt > 0 ? (dist * k) / dt : 0;
-      f.walk += (speed - f.walk) * Math.min(1, dt * 4);
+  /** Tells a mount where it belongs now, and whether it lies there or carries its rider. */
+  private lead(m: Mount, env: Readonly<EnvState>, t: number, dt: number, snap: boolean): void {
+    const ranks = smoothstep(0, 1, env.ranks);
+    const out = this.tgt;
+    let vis = this.column(env, m.side, m.slot, m.lateral, m.camp, out);
+    let lookX = out[0] + Math.sin(m.campYaw) * 4;
+    let lookZ = out[1] + Math.cos(m.campYaw) * 4;
+    const arrived = (m.side === 0 ? env.march : env.qMarch) > 0.999 || vis >= 1;
+    const couch = m.kind === 'camel' ? smoothstep(0.9, 1, m.side === 0 ? env.camp : env.qCamp) * (arrived ? 1 : 0) : 0;
+    let riding = m.rider ? (m.side === 1 ? 0.6 : 0) : 0;
+    if (m.kind === 'horse' && m.rank && ranks > 0.001) {
+      const L = m.side === 0 ? LINES.near : LINES.far;
+      let rz = m.rank[1] + (L.advanceTo - L.center[1]) * smoothstep(0, 1, env.advance) * (m.side === 0 ? 0.6 : 1);
+      rz += (m.side === 0 ? 1 : -1) * env.clash * 3;
+      let rx = m.rank[0];
+      if (env.clash > 0.01) {
+        rx += worldNoise.noise(t * 0.4 + m.phase, 3.3) * env.clash * 2.5;
+        rz += worldNoise.noise(5.1, t * 0.45 + m.phase) * env.clash * 2.5;
+      }
+      out[0] = lerp(out[0], rx, ranks);
+      out[1] = lerp(out[1], rz, ranks);
+      lookX = lerp(lookX, rx, ranks);
+      lookZ = lerp(lookZ, rz + (m.side === 0 ? 10 : -10), ranks);
+      vis = Math.max(vis, ranks);
+      riding = Math.max(riding, ranks);
     }
-    const moving = f.walk > 0.6 && dist > 0.15;
-    const face = moving ? Math.atan2(dx, dz) : Math.atan2(lx - f.x, lz - f.z);
-    const dy = angleDelta(f.yaw, face);
-    f.yaw += snap ? dy : dy * Math.min(1, dt * 3);
-  }
-
-  private moveMount(m: Mount, tx: number, tz: number, lx: number, lz: number, dt: number, snap: boolean): void {
-    const dx = tx - m.x;
-    const dz = tz - m.z;
-    const dist = Math.hypot(dx, dz);
-    if (snap || dist > 40 || m.fade < 0.02) {
-      m.x = tx;
-      m.z = tz;
-      m.walk = 0;
-    } else {
-      const maxStep = 14 * dt;
-      const k = dist > maxStep ? maxStep / dist : 1;
-      m.x += dx * k;
-      m.z += dz * k;
-      const speed = dt > 0 ? (dist * k) / dt : 0;
-      m.walk += (speed - m.walk) * Math.min(1, dt * 4);
+    if (m.side === 1 && m.kind === 'horse' && env.rout > 0.001) {
+      const d = env.rout * ROUT_LENGTH * m.flee;
+      ROUT_ROUTE.at(d, this.xz);
+      const k = smoothstep(0, 25, d);
+      out[0] = lerp(out[0], out[0] + this.xz[0] - ROUT_ROUTE.points[0][0], k);
+      out[1] = lerp(out[1], out[1] + this.xz[1] - ROUT_ROUTE.points[0][1], k);
+      lookZ = out[1] + 10;
+      lookX = out[0];
+      vis *= 1 - smoothstep(ROUT_FADE, ROUT_FADE + 60, d);
     }
-    const moving = m.walk > 0.6 && dist > 0.15;
-    const face = moving ? Math.atan2(dx, dz) : Math.atan2(lx - m.x, lz - m.z);
-    const dy = angleDelta(m.yaw, face);
-    m.yaw += snap ? dy : dy * Math.min(1, dt * 2);
+    if (m.side === 0 && m.kind === 'horse') {
+      const g = smoothstep(0, 1, env.gather);
+      out[0] = lerp(out[0], m.camp[0], g);
+      out[1] = lerp(out[1], m.camp[1], g);
+      riding *= 1 - g;
+    }
+    this.crowd.send(m, out[0], out[1], Math.atan2(lookX - out[0], lookZ - out[1]), vis, dt, snap);
+    const down = snap || this.crowd.arrived(m) ? couch : 0;
+    m.couch += (down - m.couch) * (snap ? 1 : Math.min(1, dt * 0.8));
+    m.riding += (riding - m.riding) * (snap ? 1 : Math.min(1, dt * 1.5));
+    m.fixed = m.couch > 0.5;
   }
 
   /** World position of the symbolic light while the believers travel (between the leading pairs). */

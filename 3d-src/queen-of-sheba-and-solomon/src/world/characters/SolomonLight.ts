@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { damp } from '../../core/math';
+import { PERSON, type Body, type Embodied } from '../../controls/solid/bodies';
 import type { FrameContext, SolomonState, WorldSystem } from '../../core/types';
 import { PLACES } from '../layout';
 
@@ -17,6 +18,8 @@ function merged(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   geo.computeBoundingSphere();
   return geo;
 }
+
+const NONE: readonly Body[] = [];
 
 /** A dignified robed outline, standing (no face, no features). */
 function standingShape(): THREE.BufferGeometry {
@@ -73,8 +76,9 @@ function seatedShape(): THREE.BufferGeometry {
  * represented by a calm, featureless figure of light — an artistic convention
  * of this experience, not a claim that he emitted light.
  */
-export class SolomonLight implements WorldSystem {
+export class SolomonLight implements WorldSystem, Embodied {
   readonly object = new THREE.Group();
+  private readonly body: Body[] = [{ x: 0, z: 0, r: PERSON.r + 0.15, y0: 0, y1: 0 }];
   readonly pickables: THREE.Object3D[] = [];
   state: SolomonState = 'hidden';
   private readonly standing: THREE.Group;
@@ -228,6 +232,17 @@ export class SolomonLight implements WorldSystem {
       this.object.rotation.y = Math.PI / 2;
     }
     this.halo.position.set(0, this.seated.visible ? 1.15 : 1.15, -0.25);
+  }
+
+  get bodies(): readonly Body[] {
+    if (!this.object.visible) return NONE;
+    const [b] = this.body;
+    const p = this.object.position;
+    b.x = p.x;
+    b.z = p.z;
+    b.y0 = p.y;
+    b.y1 = p.y + PERSON.h + 0.12;
+    return this.body;
   }
 
   focus(out: THREE.Vector3): THREE.Vector3 {

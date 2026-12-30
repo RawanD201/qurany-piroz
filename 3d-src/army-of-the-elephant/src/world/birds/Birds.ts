@@ -122,6 +122,10 @@ void birdXform(inout vec3 p, inout vec3 n) {
   vec3 off = aOffset * FA.w;
   vec3 o = vec3(off.x * cos(ang) - off.z * sin(ang), off.y * 0.45 + sin(uTime * 0.9 + seed * 17.0) * 1.2, off.x * sin(ang) + off.z * cos(ang));
   vec3 center = FA.xyz + o;
+  // Round the camera, never through it.
+  vec3 away = center - cameraPosition;
+  float close = length(away);
+  center += away / max(close, 0.01) * max(0.0, 5.0 - close);
   vec3 vel = FB.xyz + w * vec3(-o.z, 0.0, o.x);
   float spd = length(vel);
   vec3 f = spd > 0.01 ? vel / spd : vec3(0.0, 0.0, -1.0);

@@ -1,16 +1,19 @@
 /**
  * The oasis as a map, drawn from the same data as the scene: shaded land, lava, valley
- * beds, palm gardens, ways and houses, the numbers of the places, and the visitor.
+ * beds, palm gardens, ways and houses, the numbers of the places, and the visitor; after
+ * the Prophet's arrival also the trench, the new market and the graves of al-Baqi'.
  * North is at the top. Drag to move, wheel or two fingers to zoom, click to choose.
  */
+import { era } from '../core/era';
 import { clamp, clamp01, smoothstep } from '../core/math';
 import { num } from '../i18n';
 import { palmsOf } from '../world/Vegetation';
 import { curve } from '../world/cover';
-import { BAQI, DRYING_FLOOR, LAVA, VALLEYS, WORLD, type XZ } from '../world/map/geography';
+import { BAQI, DRYING_FLOOR, LAVA, MOSQUE_GROUND, NEW_MARKET, NEW_MARKET_HALF, TRENCH, VALLEYS, WORLD, type XZ } from '../world/map/geography';
 import { oasis } from '../world/map/plan';
 import type { NamedPlace, PlaceId, PlaceKind } from '../world/places';
 import { baseLevel, terrainHeight } from '../world/terrainHeight';
+import { gravesOf } from '../world/town/things';
 
 export type MapChoice = { id: PlaceId } | { x: number; z: number };
 
@@ -36,6 +39,9 @@ interface Drawing {
   beds: ReadonlyArray<{ path: Path2D; wide: number }>;
   roads: Path2D;
   lanes: Path2D;
+  /** After the Prophet's arrival: the trench, and the graves of al-Baqi'. */
+  trench: Path2D | null;
+  graves: Path2D | null;
 }
 
 let drawn: Drawing | null = null;
@@ -54,7 +60,10 @@ function drawing(): Drawing {
   for (const l of LAVA) lava.addPath(pathOf(curve(l.edge, 45, 26, true), true));
   const [roads, lanes] = [new Path2D(), new Path2D()];
   for (const l of oasis().lanes) (l.road ? roads : lanes).addPath(pathOf(l.line));
-  return (drawn = { land: land(), lava, beds: VALLEYS.map((v) => ({ path: pathOf(curve(v.line, 45, v.half)), wide: v.half * 2 })), roads, lanes });
+  const [trench, graves] = era() === 'after' ? [new Path2D(), new Path2D()] : [null, null];
+  if (trench) for (const l of TRENCH) trench.addPath(pathOf(curve(l, 14, 5)));
+  if (graves) for (const { x, z } of gravesOf()) graves.rect(x - 1.1, z - 0.5, 2.2, 1);
+  return (drawn = { trench, graves, land: land(), lava, beds: VALLEYS.map((v) => ({ path: pathOf(curve(v.line, 45, v.half)), wide: v.half * 2 })), roads, lanes });
 }
 
 /** Land seen from above with light from the north-west. */
@@ -346,20 +355,35 @@ export class MapView {
     g.beginPath();
     g.ellipse(BAQI.x, BAQI.z, BAQI.rx, BAQI.rz, 0, 0, Math.PI * 2);
     g.fill();
+    if (D.graves && s > 0.45) {
+      g.fillStyle = '#7d6a4a';
+      g.fill(D.graves);
+    }
+    if (D.trench) {
+      g.strokeStyle = '#d8b98a';
+      g.lineWidth = Math.max(13, 4.6 / s);
+      g.stroke(D.trench);
+      g.strokeStyle = '#4f3a24';
+      g.lineWidth = Math.max(6, 2.2 / s);
+      g.stroke(D.trench);
+      g.fillStyle = 'rgba(244, 226, 184, 0.9)';
+      g.fillRect(NEW_MARKET.x - NEW_MARKET_HALF[0] * 0.8, NEW_MARKET.z - NEW_MARKET_HALF[1] * 0.8, NEW_MARKET_HALF[0] * 1.6, NEW_MARKET_HALF[1] * 1.6);
+    }
     for (const [path, wide, least] of [[D.roads, 4, 1.5], [D.lanes, 2.6, 0.8]] as const) {
       if (path === D.lanes && s < 0.16) continue;
       g.strokeStyle = 'rgba(250, 238, 208, 0.95)';
       g.lineWidth = Math.max(wide, least / s);
       g.stroke(path);
     }
+    const site = era() === 'before' ? DRYING_FLOOR : MOSQUE_GROUND;
     g.save();
-    g.translate(DRYING_FLOOR.x, DRYING_FLOOR.z);
-    g.rotate(-DRYING_FLOOR.yaw);
+    g.translate(site.x, site.z);
+    g.rotate(-site.yaw);
     g.fillStyle = '#f2dfae';
     g.strokeStyle = '#8a6a1c';
     g.lineWidth = Math.max(1, 1 / s);
     g.beginPath();
-    g.rect(-DRYING_FLOOR.half[0], -DRYING_FLOOR.half[1], DRYING_FLOOR.half[0] * 2, DRYING_FLOOR.half[1] * 2);
+    g.rect(-site.half[0], -site.half[1], site.half[0] * 2, site.half[1] * 2);
     g.fill();
     g.stroke();
     g.restore();

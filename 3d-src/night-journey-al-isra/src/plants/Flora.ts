@@ -20,6 +20,8 @@ import {
   Vector3,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
+import { layers } from '../controls/solid/outline';
+import type { Obstacle } from '../controls/solid/solids';
 import type { SurfaceUniforms } from '../gfx/uniforms';
 import { buildAcacia, buildCypress, buildOlive, buildOliveSpeck, buildPalm, buildPalmSpeck, buildRock, buildShrub, buildTuft } from './geometry';
 import { createLeafTexture } from './leafTexture';
@@ -160,6 +162,8 @@ function rockShader(u: SurfaceUniforms) {
 
 export class Flora {
   readonly object = new Group();
+  /** Trunks, crowns and stones; grass gives way. */
+  readonly solids: Obstacle[] = [];
   private readonly patches: Patch[] = [];
   private readonly geometries: BufferGeometry[] = [];
   private readonly materials: Material[] = [];
@@ -228,6 +232,7 @@ export class Flora {
       const look = looks[kind];
       const near = look.near();
       const far = low || !look.far ? null : look.far();
+      const bodies = near.map((g) => (kind === 'tuft' ? [] : layers(g)));
       const speck = low ? null : (look.speck?.() ?? null);
       this.geometries.push(...near, ...(far ?? []), ...(speck ?? []));
       const mat = look.mat();
@@ -254,6 +259,11 @@ export class Flora {
           const v = vary(p.x, p.z, 2);
           scl.set(p.scale, p.scale * (kind === 'palm' ? 0.7 + vary(p.x, p.z, 3) * 0.5 : 0.86 + vary(p.x, p.z, 3) * 0.24), p.scale * (kind === 'rock' ? 0.75 + v * 0.5 : 1));
           mesh.setMatrixAt(i, m4.compose(pos, quat, scl));
+          const [c, s] = [Math.cos(p.rot), Math.sin(p.rot)];
+          for (const b of bodies[variant]) {
+            const [lx, lz] = [b.x * scl.x, b.z * scl.z];
+            this.solids.push({ kind: 'circle', x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: b.r * Math.max(scl.x, scl.z), from: pos.y + b.from * scl.y, top: pos.y + b.top * scl.y });
+          }
           mesh.setColorAt(i, tint.setRGB(0.8 + v * 0.36, 0.84 + v * 0.24, 0.78 + (1 - v) * 0.24));
         });
         mesh.computeBoundingSphere();

@@ -259,7 +259,10 @@ export class Vegetation implements SceneModule {
     const palmGeos = [buildPalm(1), buildPalm(2)];
     this.geometries.push(...palmGeos);
     palmGeos.forEach((g, k) => this.addInstances(g, this.plantMat, palms.filter((_, i) => i % 2 === k), upright(-0.1), q.shadows));
-    for (const p of palms) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.3 * p.s + 0.05 });
+    for (const p of palms) {
+      const g = terrainHeight(p.x, p.z);
+      this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.3 * p.s + 0.05, top: g + 8.4 * p.s }, { kind: 'circle', x: p.x, z: p.z, r: 3.6 * p.s, from: g + 3.9 * p.s, top: g + 9.3 * p.s });
+    }
 
     // ---- Acacias and shrubs -----------------------------------------------------------
     const acacias: Placement[] = [];
@@ -277,7 +280,15 @@ export class Vegetation implements SceneModule {
     const acaciaGeos = [buildAcacia(11), buildAcacia(12)];
     this.geometries.push(...acaciaGeos);
     acaciaGeos.forEach((g, k) => this.addInstances(g, this.stiffMat, acacias.filter((_, i) => i % 2 === k), upright(-0.05), q.shadows));
-    for (const p of acacias) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.25 * p.s });
+    // The boughs spread low: one walks round a young tree, and under a tall one.
+    for (const p of acacias) {
+      const g = terrainHeight(p.x, p.z) - 0.05;
+      this.obstacles.push(
+        { kind: 'circle', x: p.x, z: p.z, r: 0.25 * p.s + 0.03, top: g + 2 * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 1.05 * p.s, from: g + 1.55 * p.s, top: g + 3 * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 3.4 * p.s, from: g + 2.25 * p.s, top: g + 3.9 * p.s },
+      );
+    }
 
     const shrubs: Placement[] = [];
     for (let i = 0; i < 9000 && shrubs.length < Math.round(700 * density) + 40; i++) {
@@ -289,6 +300,8 @@ export class Vegetation implements SceneModule {
       if (!this.clear(x, z, 1.4)) continue;
       shrubs.push({ x, z, s: 0.55 + rand() * 0.8, yaw: rand() * 6.28 });
     }
+    // What is lower than the knee is stepped over; the others one walks round.
+    for (const p of shrubs) if (p.s > 0.7) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.55 * p.s, top: terrainHeight(p.x, p.z) + 0.52 * p.s });
     // Sparse shrubs and a few acacias on the coastal plain around the caravan's route.
     const plainShrubs: Placement[] = [];
     const plainTrees: Placement[] = [];
@@ -299,6 +312,16 @@ export class Vegetation implements SceneModule {
       const z = -1700 + rand() * 2500;
       if (nearRoute(x, z, 5)) continue;
       (rand() < 0.07 ? plainTrees : plainShrubs).push({ x, z, s: 0.6 + rand() * 0.9, yaw: rand() * 6.28 });
+    }
+    // None stands in the caravan's way: a loaded camel, and the driver beside it.
+    const way = sampleRoute(CARAVAN_ROUTE, 6);
+    for (const p of [...plainShrubs, ...plainTrees]) {
+      let [near, nx, nz] = [Infinity, 0, 0];
+      for (const [x, z] of way) if (Math.hypot(p.x - x, p.z - z) < near) [near, nx, nz] = [Math.hypot(p.x - x, p.z - z), x, z];
+      const room = plainTrees.includes(p) ? 6 : 4;
+      if (near >= room) continue;
+      p.x = nx + ((p.x - nx) / Math.max(near, 1e-3)) * (room + 0.5);
+      p.z = nz + ((p.z - nz) / Math.max(near, 1e-3)) * (room + 0.5);
     }
     const shrubGeo = buildShrub(21);
     this.geometries.push(shrubGeo);
@@ -338,7 +361,7 @@ export class Vegetation implements SceneModule {
       (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) + p.s * 0.15, p.z), new Quaternion().setFromAxisAngle(new Vector3(0.3, 1, 0.2).normalize(), p.yaw), new Vector3(p.s, p.s, p.s)),
       q.shadows,
     );
-    for (const p of stones) if (p.s > 0.6) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: p.s * 0.85 });
+    for (const p of stones) if (p.s > 0.5) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: p.s * 1.08, top: terrainHeight(p.x, p.z) + p.s * 0.72 });
   }
 
   /** True if (x, z) is free for a plant or stone of radius r. */

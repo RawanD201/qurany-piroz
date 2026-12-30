@@ -2,7 +2,8 @@
  * First-person exploration on foot, with the controls of the Haram explorer (./haram).
  *
  * Walking on the ground as dug so far (WalkWorld.groundHeight); collisions
- * slide along walls, tents and boulders (WalkWorld.blocked). Slopes steeper
+ * slide along walls, tents and boulders (WalkWorld.blocked) and stop at
+ * figures and animals. Slopes steeper
  * than ~45° stop the walker in BOTH directions — so the steep walls of the
  * trench cannot be climbed or jumped down; the ramps on its Madinah side lead
  * down to the floor. The edge of the area stops the walker too.
@@ -23,6 +24,8 @@ export interface PlayerControllerOptions {
   renderer: WebGLRenderer;
   scene: Scene;
   walk: WalkWorld;
+  /** How deep a body of radius `r` there would reach into a figure or an animal; 0 where it touches none. */
+  crowd?: (x: number, z: number, r: number) => number;
   getSettings: () => Readonly<Settings>;
   language: string;
   direction: 'ltr' | 'rtl';
@@ -53,6 +56,7 @@ export class PlayerController {
   private readonly camera: PerspectiveCamera;
   private readonly canvas: HTMLCanvasElement;
   private readonly walk: WalkWorld;
+  private readonly crowd: (x: number, z: number, r: number) => number;
   private readonly getSettings: () => Readonly<Settings>;
   private readonly walker = new Walker();
   private readonly head: StoryLook;
@@ -65,12 +69,14 @@ export class PlayerController {
   private yaw = 0;
   private pitch = 0;
   private blockedTimer = 0;
+  private readonly out = { x: 0, z: 0 };
   private readonly euler = new Euler(0, 0, 0, 'YXZ');
 
   constructor(opts: PlayerControllerOptions) {
     this.camera = opts.camera;
     this.canvas = opts.canvas;
     this.walk = opts.walk;
+    this.crowd = opts.crowd ?? (() => 0);
     this.getSettings = opts.getSettings;
     this.head = new StoryLook(opts.camera);
     this.controls = new HaramControls({
@@ -170,12 +176,12 @@ export class PlayerController {
   }
 
   private inBounds(x: number, z: number): boolean {
-    return Math.hypot(x, z) < this.walk.boundsRadius;
+    return this.walk.within(x, z);
   }
 
   /** Whether nothing stands here and one could walk away again (not on the wall of the trench). */
   private isOpen(x: number, z: number): boolean {
-    return !this.walk.blocked(x, z, RADIUS) && !tooSteep(this.walk, x, z);
+    return !this.walk.blocked(x, z, RADIUS) && this.crowd(x, z, RADIUS) === 0 && !tooSteep(this.walk, x, z);
   }
 
   /** Current feet position (x, ground, z). */
@@ -217,11 +223,24 @@ export class PlayerController {
     const mz = walker.vz * dt;
     const steps = Math.ceil(Math.hypot(mx, mz) / MAX_SUBSTEP);
     for (let i = 0; i < steps; i++) this.move(mx / steps, mz / steps);
+    this.makeWay(dt);
     walker.settle(dt, this.x - x, this.z - z);
     this.feet = this.walk.groundHeight(this.x, this.z);
 
     this.blockedTimer = Math.max(0, this.blockedTimer - dt);
     this.applyCamera(dt);
+  }
+
+  /** Where a tent rises or falls on the very spot, one is led out of it. */
+  private makeWay(dt: number): void {
+    if (!this.walk.blocked(this.x, this.z, RADIUS)) return;
+    const { out } = this;
+    out.x = this.x;
+    out.z = this.z;
+    if (!this.walk.free(out, RADIUS + 0.02)) return;
+    const k = Math.min(1, (6 * dt) / Math.max(1e-6, Math.hypot(out.x - this.x, out.z - this.z)));
+    this.x += (out.x - this.x) * k;
+    this.z += (out.z - this.z) * k;
   }
 
   /** One substep: try the full move, then slide along each axis. */
@@ -238,6 +257,9 @@ export class PlayerController {
       return false;
     }
     if (w.blocked(nx, nz, RADIUS)) return false;
+    // Not into anybody; but out of the way of somebody who has come close, always.
+    const deep = this.crowd(nx, nz, RADIUS);
+    if (deep > 0 && deep >= this.crowd(this.x, this.z, RADIUS)) return false;
     const ground = w.groundHeight(nx, nz);
     // Too steep to climb or to step down (see walkWorld.canStep).
     if (!canStep(w, this.x, this.z, this.feet, nx, nz)) {

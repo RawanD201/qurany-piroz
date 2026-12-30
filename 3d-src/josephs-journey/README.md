@@ -91,7 +91,8 @@ src/app/                      # App orchestrator, camera director
 src/core/                     # types, math, noise, env tracks, settings, quality, uniforms
 src/content/                  # chapters (shots), objects, verified Quran data
 src/i18n/                     # locale registry; English, Kurdish and Arabic UI and narrative text
-src/narrative/                # timeline, blocking (figures), camera paths
+src/narrative/                # timeline, blocking (figures), their ways around things, camera paths
+src/controls/solid/           # what stands in the way of visitor, camera and figures
 src/world/stages/             # the ten places: pure layouts + renderers
 src/world/kit/                # terrain, surfaces, architecture, props, plants, water, effects, dream lights, birds
 src/world/creatures/          # faceless figures (rig, poses), camels, cows, sheep
@@ -100,7 +101,7 @@ src/audio/                    # procedural sound
 src/controls/                 # first-person controls, joystick
 src/interaction/              # picking and markers
 src/ui/, src/styles/          # interface (textContent-only DOM), CSS
-tests/                        # content, staging, depiction and locale tests
+tests/                        # content, staging, depiction, collision and locale tests
 docs/                         # architecture, content policy, deployment, assets, implementation report
 ```
 

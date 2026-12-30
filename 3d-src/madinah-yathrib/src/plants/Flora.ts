@@ -24,6 +24,7 @@ import type { SurfaceUniforms } from '../gfx/uniforms';
 import { buildAcacia, buildCypress, buildOlive, buildOliveSpeck, buildPalm, buildPalmMid, buildPalmSpeck, buildRock, buildShrub, buildTuft } from './geometry';
 import { createLeafTexture } from './leafTexture';
 import { castAsSheet } from '../gfx/shadowOffset';
+import type { Obstacle } from '../core/types';
 import { BUMP_GLSL } from '../gfx/glsl';
 
 export interface PlantUniforms extends SurfaceUniforms {
@@ -188,6 +189,45 @@ function rockShader(u: SurfaceUniforms) {
   };
 }
 
+/** Repeatable small variations from where a plant stands. */
+function vary(x: number, z: number, k: number): number {
+  const s = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+/** How tall a plant has grown for its width. */
+const tallness = (kind: PlantKind, p: { x: number; z: number }): number => (kind === 'palm' ? 0.7 + vary(p.x, p.z, 3) * 0.5 : 0.86 + vary(p.x, p.z, 3) * 0.24);
+
+/** Half the width of a shrub that has not grown larger or smaller than usual, to the tips of its twigs. */
+export const SHRUB_WIDE = 1.46;
+
+/** What one runs into where a plant or a stone stands: the trunk, and the crown above it. `g`: the ground there. */
+export function plantSolids(kind: PlantKind, p: Plant, g: number): Obstacle[] {
+  const { x, z, scale: s } = p;
+  const up = s * tallness(kind, p);
+  switch (kind) {
+    case 'palm': {
+      // The trunk leans, so that the crown stands a little to one side of its foot.
+      const lean = 1.1 * s;
+      return [
+        { kind: 'circle', x, z, r: 0.35 * s + 0.1, top: g + 9 * up },
+        { kind: 'circle', x: x + Math.cos(p.rot) * lean, z: z - Math.sin(p.rot) * lean, r: 3.5 * s, from: g + 9 * up - 3.3 * s, top: g + 9 * up + 2.2 * s },
+      ];
+    }
+    case 'acacia':
+      return [
+        { kind: 'circle', x, z, r: 0.3 * s + 0.1, top: g + 2.4 * up },
+        { kind: 'circle', x, z, r: 2.3 * s, from: g + 1.95 * up, top: g + 3.5 * up },
+      ];
+    case 'shrub':
+      return [{ kind: 'circle', x, z, r: SHRUB_WIDE * s, top: g + 1.34 * up }];
+    case 'rock':
+      return [{ kind: 'circle', x, z, r: 0.78 * s, top: g + 0.4 * s }];
+    default:
+      return [];
+  }
+}
+
 export class Flora {
   readonly object = new Group();
   private readonly patches: Patch[] = [];
@@ -249,11 +289,6 @@ export class Flora {
     const pos = new Vector3();
     const scl = new Vector3();
     const tint = new Color();
-    // Repeatable small variations from where a plant stands.
-    const vary = (x: number, z: number, k: number): number => {
-      const s = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453;
-      return s - Math.floor(s);
-    };
     for (const kind of Object.keys(looks) as PlantKind[]) {
       const list = o.plants[kind];
       if (!list?.length) continue;
@@ -286,7 +321,7 @@ export class Flora {
           // Sunk a little, so that nothing floats over sloping ground.
           pos.set(p.x, o.ground(p.x, p.z) - look.sink * (kind === 'rock' ? p.scale : 1), p.z);
           const v = vary(p.x, p.z, 2);
-          scl.set(p.scale, p.scale * (kind === 'palm' ? 0.7 + vary(p.x, p.z, 3) * 0.5 : 0.86 + vary(p.x, p.z, 3) * 0.24), p.scale * (kind === 'rock' ? 0.75 + v * 0.5 : 1));
+          scl.set(p.scale, p.scale * tallness(kind, p), p.scale * (kind === 'rock' ? 0.75 + v * 0.5 : 1));
           mesh.setMatrixAt(i, m4.compose(pos, quat, scl));
           mesh.setColorAt(i, tint.setRGB(0.8 + v * 0.36, 0.84 + v * 0.24, 0.78 + (1 - v) * 0.24).multiplyScalar(p.tone ?? 1));
         });

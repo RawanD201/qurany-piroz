@@ -23,7 +23,7 @@ import { ReunionStage } from './stages/reunion/ReunionStage';
 
 type Factory = (c: StageContext) => BaseStage;
 
-const FACTORIES: Record<StageId, Factory> = {
+export const FACTORIES: Record<StageId, Factory> = {
   homeland: (c) => new HomelandStage(c),
   well: (c) => new WellStage(c),
   road: (c) => new RoadStage(c),

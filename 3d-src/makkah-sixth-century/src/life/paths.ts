@@ -6,6 +6,7 @@
 import { SANCTUARY_RADIUS } from '../world/layout';
 import { MAKKAH_MAP, makkahLane, makkahMountains } from '../world/makkahGround';
 import { terrainSlope } from '../world/terrainHeight';
+import type { XZ } from './detour';
 
 const CELL = 3;
 const NX = Math.ceil((MAKKAH_MAP.x1 - MAKKAH_MAP.x0) / CELL);
@@ -13,7 +14,7 @@ const NZ = Math.ceil((MAKKAH_MAP.z1 - MAKKAH_MAP.z0) / CELL);
 /** The sanctuary itself is left empty of people. */
 const KEEP_OFF = SANCTUARY_RADIUS + 9;
 
-export type XZ = readonly [number, number];
+export type { XZ } from './detour';
 
 export class Paths {
   /** 0 built over or too steep, 1 room for a person, 2 room for a loaded camel. */

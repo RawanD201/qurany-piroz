@@ -28,8 +28,8 @@ independently:
 | [`companions-of-the-cave/`](companions-of-the-cave/README.md) | The Companions of the Cave — a Quranic 3D experience (Al-Kahf 18:9–26) | `/companions-of-the-cave/` |
 | [`jonah-in-the-darkness/`](jonah-in-the-darkness/README.md) | Jonah in the Darkness — Yunus, the great fish and the supplication (Al-Anbiya' 21:87–88, As-Saffat 37:139–148) | `/jonah-in-the-darkness/` |
 | [`josephs-journey/`](josephs-journey/README.md) | Joseph’s Journey — from the well to the reunion (Surah Yusuf 12:4–101) | `/josephs-journey/` |
-| [`makkah-sixth-century/`](makkah-sixth-century/README.md) | Makkah (6th century) — a free walk through the town of about 600 CE, by day and by night | `/makkah-sixth-century/` |
-| [`madinah-yathrib/`](madinah-yathrib/README.md) | Madinah (Yathrib) — a free walk through the oasis of about 622 CE, by day and by night | `/madinah-yathrib/` |
+| [`makkah-sixth-century/`](makkah-sixth-century/README.md) | Makkah (6th century) — a free walk through the town of about 600 CE, with the idols or after they were gone, by day and by night | `/makkah-sixth-century/` |
+| [`madinah-yathrib/`](madinah-yathrib/README.md) | Madinah (Yathrib) — a free walk through the oasis of about 622 or 630 CE, by day and by night | `/madinah-yathrib/` |
 
 Every simulation is available in English, Central Kurdish (کوردی, with the Hevi
 translation of the verses) and Arabic (العربية, with al-Tafsir al-Muyassar; the stories
@@ -47,3 +47,12 @@ Walking, looking and zooming are the same in all of them, as in the Haram explor
 the website. The master copy of that code is in
 [`shared-controls/`](shared-controls/README.md); every simulation has its own copy of it in
 `src/controls/haram/`.
+
+Nothing passes through anything: neither the visitor, nor the camera of a story, nor the
+people and animals go through walls, houses, trees, rocks or each other. The master copy of
+that code is in `shared-controls/solid/`; each story has its own copy in
+`src/controls/solid/` (Makkah and Madinah have `src/world/solids.ts`), and its `tests/solid.test.ts` plays the whole story and walks the
+world on foot to find whatever would.
+
+The simulations set in Madinah (the Trench, Uhud and *Madinah (Yathrib)* itself) stand on one
+map, in its true size: see [`shared-madinah/`](shared-madinah/README.md).

@@ -19,12 +19,14 @@ import {
   type Material,
 } from 'three';
 import { box, mud, paint, pole } from '../build/kit';
+import { idolsStand } from '../core/era';
 import type { FrameContext, QualityProfile } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { SimplexNoise2D } from '../core/noise';
 import { clamp, damp, smoothstep } from '../core/math';
 import { BUMP_GLSL } from '../gfx/glsl';
 import { NIGHT_LIGHT_GLSL, nightUniforms } from '../gfx/nightLight';
+import { RoomIdols } from './Idols';
 import { KaabaRoom } from './KaabaRoom';
 import { kaabaSurface, type KaabaLight } from './kaabaLight';
 import { KAABA, KAABA_DOOR, KAABA_ROOM, KAABA_STEPS, insideKaaba, kaabaToWorld, worldToKaaba } from './layout';
@@ -225,6 +227,7 @@ export class Kaaba {
   private readonly materials: Material[] = [];
   private readonly light: KaabaLight = { uDoorOpen: { value: 0 }, uPaint: { value: drawPaintings() } };
   private readonly room: KaabaRoom;
+  private readonly idols: RoomIdols;
   private readonly leaf = new Group();
   private wanted = false;
 
@@ -239,6 +242,9 @@ export class Kaaba {
     this.room = new KaabaRoom({ quality, uniforms, light: this.light });
     this.room.object.rotation.y = KAABA.yaw;
     this.object.add(this.room.object);
+    // They are seen with the room, and only before the Prophet's mission.
+    this.idols = new RoomIdols({ quality, uniforms, light: this.light });
+    this.room.object.add(this.idols.object);
     this.door(opts);
     this.open = 0;
 
@@ -409,6 +415,7 @@ export class Kaaba {
     const at = ctx.reducedMotion ? to : damp(this.light.uDoorOpen.value, to, this.wanted ? 2.3 : 2.8, ctx.dt);
     this.open = Math.abs(at - to) < 0.002 ? to : at;
     if (!this.room.object.visible) this.room.object.visible = insideKaaba(ctx.camera.position);
+    this.idols.object.visible = idolsStand();
   }
 
   /** Whether the door is open, or is being opened. */
@@ -460,6 +467,7 @@ export class Kaaba {
     });
     for (const m of this.materials) m.dispose();
     this.room.dispose();
+    this.idols.dispose();
     this.light.uPaint.value?.dispose();
   }
 }

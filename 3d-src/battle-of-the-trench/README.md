@@ -54,6 +54,9 @@ link with `VITE_MAIN_SITE_URL`. Hosting, caching and security headers:
   / previous / next / "Explore here".
 - **Stage timeline** — a strip at the top of the screen to revisit any stage
   (also keys 1–7 and the Stages panel).
+- **The real land of Madinah** — true size, measured heights, the quarters,
+  gardens, valleys and lava of *Madinah (Yathrib)*, with the trench on the line
+  al-Waqidi gives (`src/world/yathrib/`, a copy made by `../shared-madinah/`).
 - **Free exploration** — walk the bank, go down a ramp into the trench, visit
   the believers' camp at Mount Salʿ, the confederate camps, the lava fields,
   the town, the mosque, the fortified towers and the strongholds. The controls
@@ -105,6 +108,10 @@ Walking, looking and zooming are the Haram explorer’s own (`/haram/`), the sam
 simulation: `src/controls/haram/` is a copy of `../shared-controls/haram/`, whose README lists the
 keys and gestures and says how to change them everywhere at once.
 
+Nothing goes through anything (`src/controls/solid/`, a copy of `../shared-controls/solid/` with
+`crowd.ts` added): the visitor, every camera and everyone who walks keep out of houses, walls,
+tents, fires, palms, stones and one another.
+
 ## Project layout
 
 ```
@@ -118,12 +125,13 @@ src/core/                     # types, math, noise, env tracks, settings, qualit
 src/content/                  # stages, objects/reflection/places, sources, verified Quran data
 src/i18n/                     # locale registry, English UI and narrative text
 src/narrative/                # timeline
+src/world/yathrib/            # the map of Madinah, made by ../shared-madinah: do not change it here
 src/world/                    # terrain, trench, settlement, camps, people, animals, vegetation, effects, layout
 src/env/                      # sky, light, fog, wind
 src/audio/                    # procedural sound
 src/controls/                 # first-person controls, joystick
 src/interaction/              # picking and markers
 src/ui/, src/styles/          # interface (textContent-only DOM), CSS
-tests/                        # content and world tests
+tests/                        # content and world tests; `solid` and `shapes`: nothing goes through anything
 docs/                         # architecture, content policy, sources, deployment, assets, implementation report
 ```

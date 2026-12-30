@@ -31,7 +31,49 @@ export const TENTS: readonly TentDef[] = [
   { x: 24, z: -26, w: 6, d: 4.4, h: 2.1, yaw: -0.4 },
 ];
 
+/** The roof of a tent: its poles along the ridge, its height at (u across, v from -1 at the back to 1 in front), and at the front edge. */
+export function tentRoof(t: TentDef): { front: number; poles: readonly number[]; height(u: number, v: number): number } {
+  const front = t.main ? t.h * 0.78 : t.h * 0.5;
+  const back = t.h * 0.45;
+  const poles = [-t.w / 3, 0, t.w / 3];
+  return {
+    front,
+    poles,
+    height: (u, v) => {
+      // The ridge at v = 0 is raised on the poles, and sags between them.
+      const k = Math.abs(v);
+      const h = t.h + ((v > 0 ? front : back) - t.h) * Math.pow(k, 0.85);
+      let sag = 1e9;
+      for (const p of poles) sag = Math.min(sag, Math.abs(u - p));
+      return h - Math.min(0.32, sag * sag * 0.06) * (1 - k * 0.5);
+    },
+  };
+}
+
+/** What a tent's cloth takes up: a small one all of its inside, Jacob's its roof and its three closed sides. */
+export function tentSolids(t: TentDef, base: number): Obstacle[] {
+  const at = (lx: number, lz: number, halfX: number, halfZ: number, from: number, top: number): Obstacle => {
+    const [c, s] = [Math.cos(t.yaw), Math.sin(t.yaw)];
+    return { kind: 'box', x: t.x + lx * c + lz * s, z: t.z - lx * s + lz * c, halfX, halfZ, yaw: t.yaw, from: base + from, top: base + top };
+  };
+  const { height } = tentRoof(t);
+  const strips = 24;
+  const out: Obstacle[] = [];
+  for (let i = 0; i < strips; i++) {
+    const [v0, v1] = [(i / strips) * 2 - 1, ((i + 1) / strips) * 2 - 1];
+    const hs = [v0, v1].flatMap((v) => [0, 1, 2, 3, 4].map((k) => height((k / 8) * t.w, v)));
+    out.push(at(0, ((v0 + v1) / 2) * (t.d / 2), t.w / 2, t.d / 2 / strips, t.main ? Math.min(...hs) - 0.04 : 0, Math.max(...hs) + 0.04));
+  }
+  if (t.main) {
+    out.push(at(0, -t.d / 2, t.w / 2, 0.04, 0, t.h * 0.5));
+    for (const side of [-1, 1]) out.push(at((side * t.w) / 2, -0.325 * (t.d / 2), 0.04, 0.675 * (t.d / 2), 0, t.h));
+  }
+  return out;
+}
+
 export const FOLD = { x: 21, z: 13, r: 6.5, gapAngle: Math.PI } as const;
+/** Where the sheep graze by day: east of the way to the fold's opening. */
+export const PASTURE = { x: 26.5, z: 29.5, rx: 8, rz: 6 } as const;
 export const HEARTH = { x: 4, z: 9 } as const;
 export const RISE = { x: -27, z: 9, r: 11, h: 2.4 } as const;
 

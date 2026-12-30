@@ -1,11 +1,14 @@
 import * as THREE from 'three';
 import { clamp01, easeInCubic, easeInOutCubic, easeOutCubic, smooth01 } from '../core/math';
+import type { Path } from '../controls/solid/guard';
 import type { ICameraRig } from '../core/modules';
 import type { CameraShot, Ease, ShotPoint } from '../core/types';
 
 export interface CameraRigOptions {
   groundHeight: (x: number, z: number) => number;
   getFocus: (subject: 'crowd' | 'pursuers', out: THREE.Vector3) => THREE.Vector3;
+  /** An open way through the air from one view to the next; null where there is none, and the view cuts. */
+  way?: (from: THREE.Vector3, to: THREE.Vector3) => Path | null;
 }
 
 const DEFAULT_FOV = 55;
@@ -61,6 +64,9 @@ export class CameraRig implements ICameraRig {
   private followInit = false;
   private fov = DEFAULT_FOV;
   private captured = false;
+  /** The glide from the view before, and where it ends. */
+  private glide: Path | null = null;
+  private readonly glideTo = new THREE.Vector3();
 
   constructor(private readonly opts: CameraRigOptions) {}
 
@@ -175,6 +181,15 @@ export class CameraRig implements ICameraRig {
       this.fromQuat.copy(camera.quaternion);
       this.fromFov = camera.fov;
       this.captured = true;
+      this.glide = null;
+      if (this.blendIn > 0 && this.opts.way) {
+        // Led around whatever stands between the two; and where the shot will be by then.
+        this.evaluate(this.time + this.blendIn, 0);
+        this.followInit = false;
+        this.glideTo.copy(this.pos);
+        if (this.fromPos.distanceTo(this.pos) <= MAX_GLIDE) this.glide = this.opts.way(this.fromPos, this.glideTo);
+        if (!this.glide) this.blendIn = 0;
+      }
     }
     this.time += dt;
     this.evaluate(this.time, dt);
@@ -185,7 +200,10 @@ export class CameraRig implements ICameraRig {
     // From one place to another far away the view cuts: a glide would run through the hills.
     if (this.blendIn > 0 && this.fromPos.distanceTo(this.pos) > MAX_GLIDE) this.blendIn = 0;
     const b = this.blendIn > 0 ? smooth01(this.time / this.blendIn) : 1;
-    camera.position.copy(this.fromPos).lerp(this.pos, b);
+    if (this.glide && b < 1) {
+      const p = this.glide(b);
+      camera.position.set(p.x, p.y, p.z).addScaledVector(this.pos.sub(this.glideTo), b);
+    } else camera.position.copy(this.fromPos).lerp(this.pos, b);
     camera.quaternion.copy(this.fromQuat).slerp(this.lookObj.quaternion, b);
     const fov = this.fromFov + (this.fov - this.fromFov) * b;
     if (Math.abs(camera.fov - fov) > 0.01) {

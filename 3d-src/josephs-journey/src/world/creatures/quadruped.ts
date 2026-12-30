@@ -21,6 +21,7 @@ import {
   Vector3,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
+import { BEAST_SHAPES, type Shape } from '../../controls/solid/bodies';
 import { surfaceNets } from './surfaceNets';
 import type { SharedUniforms } from '../../core/uniforms';
 
@@ -224,6 +225,15 @@ function sheep(): Species {
 
 export type SpeciesId = 'camel' | 'camelLoaded' | 'fatCow' | 'leanCow' | 'sheep';
 
+/** How much room they take up: circles along the back, neck and head (see controls/solid/bodies). */
+const SHAPES: Record<SpeciesId, Shape> = {
+  camel: BEAST_SHAPES[0],
+  camelLoaded: BEAST_SHAPES[5],
+  fatCow: [[-0.6, 0.42], [0, 0.44], [0.6, 0.4], [1.2, 0.26]],
+  leanCow: [[-0.65, 0.3], [0, 0.3], [0.6, 0.28], [1.2, 0.24]],
+  sheep: BEAST_SHAPES[1],
+};
+
 const SPECIES: Record<SpeciesId, () => Species> = {
   camel: () => camel(false),
   camelLoaded: () => camel(true),
@@ -394,8 +404,16 @@ export class Herd {
   private readonly glow: InstancedBufferAttribute;
   private readonly mat: MeshStandardMaterial;
   readonly count: number;
+  readonly shape: Shape;
+  /** How high they reach, for a scale of 1. */
+  readonly tall: number;
+  /** Where each one stands: x, y, z, yaw, scale, fade. */
+  readonly at: Float32Array;
 
   constructor(o: HerdOptions) {
+    this.shape = SHAPES[o.species];
+    this.tall = { camel: 2.4, camelLoaded: 2.4, fatCow: 1.6, leanCow: 1.6, sheep: 1.1 }[o.species];
+    this.at = new Float32Array(o.count * 6);
     const base = animalGeometry(o.species, o.cell);
     // Instanced attributes live on a lightweight clone sharing the vertex buffers.
     const g = new BufferGeometry();
@@ -465,6 +483,7 @@ if (jjD > vFade) discard;`,
     tmpQ.setFromAxisAngle(UP, yaw);
     tmpM.compose(tmpP.set(x, y, z), tmpQ, tmpS.set(scale, scale, scale));
     this.mesh.setMatrixAt(i, tmpM);
+    this.at.set([x, y, z, yaw, scale, fade], i * 6);
     this.gait.setXYZ(i, phase, amount, i * 0.37);
     this.fade.setX(i, fade);
     this.graze.setX(i, graze);

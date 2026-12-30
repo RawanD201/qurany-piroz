@@ -7,6 +7,7 @@
 import type { CameraKey, ShotDef } from '../core/types';
 import { clamp01, easeInOutSine, lerp } from '../core/math';
 import { createFigureState, evaluateMember, type StageLayout } from './blocking';
+import type { Ways } from './ways';
 
 export const DEFAULT_FOV = 50;
 /** Head height above a standing figure's feet (scaled by the figure's scale). */
@@ -28,11 +29,12 @@ function catmullRom(p0: number, p1: number, p2: number, p3: number, t: number): 
 const fig = createFigureState();
 
 /** Head position of actor `id` (member 0) at shot time u. */
-export function actorHead(layout: StageLayout, shot: ShotDef, id: string, u: number, out: [number, number, number]): [number, number, number] {
+export function actorHead(layout: StageLayout, shot: ShotDef, id: string, u: number, out: [number, number, number], ways?: Ways): [number, number, number] {
   const keys = shot.actors[id];
   const def = layout.cast[id];
   if (!keys || !def) throw new Error(`Camera refers to actor "${id}" not in the shot on stage ${layout.id}`);
   evaluateMember({ layout, duration: shot.duration }, id, def, keys, 0, u, fig);
+  ways?.lead(ways.first(id), u * shot.duration, fig);
   out[0] = fig.x;
   out[1] = fig.y + HEAD * fig.scale;
   out[2] = fig.z;
@@ -41,9 +43,9 @@ export function actorHead(layout: StageLayout, shot: ShotDef, id: string, u: num
 
 const tmpA: [number, number, number] = [0, 0, 0];
 
-function keyPos(layout: StageLayout, shot: ShotDef, k: CameraKey, u: number, out: [number, number, number]): [number, number, number] {
+function keyPos(layout: StageLayout, shot: ShotDef, k: CameraKey, u: number, out: [number, number, number], ways?: Ways): [number, number, number] {
   if (k.rel) {
-    actorHead(layout, shot, k.rel, u, tmpA);
+    actorHead(layout, shot, k.rel, u, tmpA, ways);
     out[0] = tmpA[0] + k.pos[0];
     out[1] = tmpA[1] - HEAD + k.pos[1];
     out[2] = tmpA[2] + k.pos[2];
@@ -55,8 +57,8 @@ function keyPos(layout: StageLayout, shot: ShotDef, k: CameraKey, u: number, out
   return out;
 }
 
-function keyLook(layout: StageLayout, shot: ShotDef, k: CameraKey, u: number, out: [number, number, number]): [number, number, number] {
-  if (typeof k.look === 'string') return actorHead(layout, shot, k.look, u, out);
+function keyLook(layout: StageLayout, shot: ShotDef, k: CameraKey, u: number, out: [number, number, number], ways?: Ways): [number, number, number] {
+  if (typeof k.look === 'string') return actorHead(layout, shot, k.look, u, out, ways);
   out[0] = k.look[0];
   out[1] = k.look[1];
   out[2] = k.look[2];
@@ -67,7 +69,7 @@ const P: Array<[number, number, number]> = [];
 const L: Array<[number, number, number]> = [];
 
 /** Samples the shot's camera at normalised time u into `out`. */
-export function sampleCamera(layout: StageLayout, shot: ShotDef, u: number, out: CameraSample): CameraSample {
+export function sampleCamera(layout: StageLayout, shot: ShotDef, u: number, out: CameraSample, ways?: Ways): CameraSample {
   const keys = shot.camera;
   const n = keys.length;
   while (P.length < n) {
@@ -78,8 +80,8 @@ export function sampleCamera(layout: StageLayout, shot: ShotDef, u: number, out:
   // so a tracking shot stays locked on its subject.
   for (let i = 0; i < n; i++) {
     const k = keys[i];
-    keyPos(layout, shot, k, u, P[i]);
-    keyLook(layout, shot, k, u, L[i]);
+    keyPos(layout, shot, k, u, P[i], ways);
+    keyLook(layout, shot, k, u, L[i], ways);
     const dx = L[i][0] - P[i][0];
     const dy = L[i][1] - P[i][1];
     const dz = L[i][2] - P[i][2];

@@ -15,7 +15,8 @@
  *     stream of riders, camel riders and people on foot at a natural pace,
  *   - horsemen riding along the far side of the trench (env.probe),
  *   - lookouts on the strongholds (env.strongholds, gone when they open).
- * Positions are pure functions of the environment and the clock.
+ * Where each belongs is a pure function of the environment and the clock; the
+ * Crowd takes them there, round tents, walls and one another.
  */
 import {
   BoxGeometry,
@@ -35,6 +36,9 @@ import {
 import type { EnvState, FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32, smoothstep } from '../core/math';
+import type { Shape } from '../controls/solid/bodies';
+import { Crowd, member, type Member } from '../controls/solid/crowd';
+import type { Solids } from '../controls/solid/solids';
 import {
   BELIEVERS_CAMP,
   GHATAFAN_ROUTE,
@@ -42,11 +46,14 @@ import {
   LEAVE_ROUTE,
   PROBE_LINE,
   QURAYSH_ROUTE,
+  SETTLEMENT,
+  STRONGHOLDS,
   TRENCH,
+  alongTrench,
   trenchSlope,
   trenchZ,
 } from './layout';
-import { groundHeight, terrainHeight } from './terrainHeight';
+import { groundHeight } from './terrainHeight';
 import { buildBasket, buildCamel, buildHorse, buildPerson, buildRider, buildTool } from './animals';
 import type { PathXZ } from './path';
 
@@ -60,7 +67,16 @@ export interface PeopleOptions {
   /** Fire positions on the believers' side and in the confederate camps. */
   ownFires: readonly Vector3[];
   enemyFires: readonly Vector3[];
+  /** What stands in the way. */
+  solids?: Solids;
 }
+
+/** The room somebody takes up, on foot, on a horse and on a camel: circles along the body. */
+const PERSON: Shape = [[0, 0.34]];
+const HORSE: Shape = [[-0.72, 0.36], [0, 0.38], [0.65, 0.36], [1.3, 0.26]];
+const CAMEL: Shape = [[-0.75, 0.42], [0, 0.46], [0.75, 0.4], [1.4, 0.28]];
+/** How near to the door of a fortified house one goes in (m). */
+const AT_DOOR = 1.6;
 
 const OWN_ROBES = [0xd5c9b2, 0xb7a68a, 0x8f7b62, 0x6d5c4a, 0xa89a80, 0xc4b496, 0x7f6b55];
 const ENEMY_ROBES = [0x5a3a30, 0x3b3434, 0x6b2c22, 0x2f3340, 0x7a6450, 0x4a4036, 0x5c4a3c];
@@ -100,11 +116,18 @@ class Pool {
   }
 }
 
-interface Walker {
+interface Walker extends Member {
   seed: number;
   color: Color;
   scale: number;
+  /** Phase of the steps. */
+  step: number;
+  /** 0..1 sitting on the ground, or crouching in the storm. */
+  sit: number;
 }
+
+/** Paces of the columns: on a horse, on a camel, on foot (m/s). */
+const PACES = [2.6, 1.9, 1.4] as const;
 
 const UP = new Vector3(0, 1, 0);
 const tmpM = new Matrix4();
@@ -133,10 +156,16 @@ export class People implements SceneModule {
   private readonly proxy: InstancedMesh;
   private proxyN = 0;
   private readonly opts: PeopleOptions;
-  private readonly town: Array<Walker & { home: [number, number]; fort: number; th: number }> = [];
-  private readonly diggers: Array<Walker & { x: number; d: number; carrier: boolean }> = [];
-  private readonly guards: Array<Walker & { x: number; fire: number }> = [];
-  private readonly campers: Array<Walker & { x: number; z: number }> = [];
+  private readonly crowd: Crowd;
+  /** The trench as dug so far. */
+  private dig = 0;
+  private forceSnap = true;
+  private lastTime = 0;
+  private readonly spot = { x: 0, z: 0 };
+  private readonly town: Array<Walker & { home: [number, number]; fort: number; th: number; inside: boolean }> = [];
+  private readonly diggers: Array<Walker & { row: number; d: number; carrier: boolean }> = [];
+  private readonly guards: Array<Walker & { row: number }> = [];
+  private readonly campers: Array<Walker & { home: [number, number] }> = [];
   private readonly leavers: Walker[] = [];
   private readonly enemies: Array<Walker & { fire: number; ang: number; th: number }> = [];
   private readonly marchers: Array<Walker & { kind: 0 | 1 | 2; ghatafan: boolean; phase: number; lane: number }> = [];
@@ -195,15 +224,21 @@ if (btD > vFade) discard;`,
       for (let i = 0; i < p.capacity; i++) p.mesh.setColorAt(i, white);
     }
 
-    const walker = (robes: readonly number[]): Walker => ({
-      seed: rand(),
-      color: new Color().setHex(robes[Math.floor(rand() * robes.length)]).multiplyScalar(0.88 + rand() * 0.2),
-      scale: 0.93 + rand() * 0.12,
-    });
+    const walker = (robes: readonly number[], shape = PERSON, tall = 2.05, pace = 3, turn = 3.5): Walker => {
+      const seed = rand();
+      const color = new Color().setHex(robes[Math.floor(rand() * robes.length)]).multiplyScalar(0.88 + rand() * 0.2);
+      return Object.assign(member(shape, tall, pace, turn), { seed, color, scale: 0.93 + rand() * 0.12, step: seed * 30, sit: 0 });
+    };
 
     // Townspeople.
-    for (let i = 0; i < Math.round(46 * dens); i++) {
-      const h = HOUSES[Math.floor(rand() * HOUSES.length)];
+    // Around the mosque, and a few beside the strongholds.
+    const homes = [[SETTLEMENT.center, 240], [STRONGHOLDS.center, 330]].map(([at, r]) => {
+      const [cx, cz] = at as readonly [number, number];
+      return HOUSES.filter((h) => Math.hypot(h.x - cx, h.z - cz) < (r as number));
+    });
+    for (let i = 0; i < Math.round(60 * dens); i++) {
+      const around = homes[i % 5 === 4 ? 1 : 0];
+      const h = around[Math.floor(rand() * around.length)];
       const a = rand() * Math.PI * 2;
       const r = Math.max(h.halfX, h.halfZ) + 2.5 + rand() * 6;
       let fort = 0;
@@ -215,43 +250,47 @@ if (btD > vFade) discard;`,
           fort = k;
         }
       });
-      this.town.push({ ...walker(OWN_ROBES), home: [h.x + Math.cos(a) * r, h.z + Math.sin(a) * r], fort, th: rand() });
+      this.town.push(Object.assign(walker(OWN_ROBES, PERSON, 2.05, 3.4), { home: [h.x + Math.cos(a) * r, h.z + Math.sin(a) * r] as [number, number], fort, th: rand(), inside: false }));
     }
     // Diggers along the trench: two in the pit for every carrier on the rim.
-    const nd = Math.round(150 * dens);
+    const nd = Math.round(190 * dens);
     for (let i = 0; i < nd; i++) {
-      const x = TRENCH.x0 + 35 + ((i + rand() * 0.8) / nd) * (TRENCH.x1 - TRENCH.x0 - 70);
+      const x = alongTrench((i + rand() * 0.8) / nd, 35);
       const carrier = i % 3 === 2;
-      this.diggers.push({ ...walker(OWN_ROBES), x, d: carrier ? 0 : (rand() * 2 - 1) * 1.6, carrier });
+      this.diggers.push(Object.assign(walker(OWN_ROBES), { row: x, d: carrier ? 0 : (rand() * 2 - 1) * 1.6, carrier }));
     }
     // Guards along the bank.
-    const ng = Math.round(44 * dens);
+    const ng = Math.round(56 * dens);
     for (let i = 0; i < ng; i++) {
-      const x = TRENCH.x0 + 30 + ((i + 0.5 + (rand() - 0.5) * 0.4) / ng) * (TRENCH.x1 - TRENCH.x0 - 60);
-      this.guards.push({ ...walker(OWN_ROBES), x, fire: -1 });
+      const x = alongTrench((i + 0.5 + (rand() - 0.5) * 0.4) / ng, 30);
+      this.guards.push(Object.assign(walker(OWN_ROBES), { row: x }));
     }
     // The camp.
     for (let i = 0; i < Math.round(38 * dens); i++) {
       const x = BELIEVERS_CAMP.center[0] + (rand() * 2 - 1) * BELIEVERS_CAMP.halfX * 0.95;
       const z = BELIEVERS_CAMP.center[1] + (rand() * 2 - 1) * BELIEVERS_CAMP.halfZ * 0.8;
-      this.campers.push({ ...walker(OWN_ROBES), x, z });
+      this.campers.push(Object.assign(walker(OWN_ROBES), { home: [x, z] as [number, number] }));
     }
     // The small group of 33:13.
-    for (let i = 0; i < 7; i++) this.leavers.push(walker(OWN_ROBES));
+    for (let i = 0; i < 7; i++) this.leavers.push(walker(OWN_ROBES, PERSON, 2.05, 4.5));
     // Confederates in the camps (around the fires).
     const ne = Math.round(110 * dens);
     for (let i = 0; i < ne; i++) {
-      this.enemies.push({ ...walker(ENEMY_ROBES), fire: i % Math.max(1, opts.enemyFires.length), ang: rand() * Math.PI * 2, th: rand() * 0.8 });
+      this.enemies.push(Object.assign(walker(ENEMY_ROBES), { fire: i % Math.max(1, opts.enemyFires.length), ang: rand() * Math.PI * 2, th: rand() * 0.8 }));
     }
     // Marching columns: 0 = rider on a horse, 1 = rider on a camel, 2 = on foot.
     const nm = Math.round(120 * dens);
     for (let i = 0; i < nm; i++) {
       const r = rand();
       const kind: 0 | 1 | 2 = r < 0.3 ? 0 : r < 0.55 ? 1 : 2;
-      this.marchers.push({ ...walker(ENEMY_ROBES), kind, ghatafan: i % 2 === 1, phase: rand(), lane: (rand() * 2 - 1) * 4 });
+      const [shape, tall] = kind === 0 ? [HORSE, 2.6] : kind === 1 ? [CAMEL, 3.3] : [PERSON, 2.05];
+      this.marchers.push(Object.assign(walker(ENEMY_ROBES, shape, tall, PACES[kind] * 1.8, kind === 2 ? 3.5 : 2), { kind, ghatafan: i % 2 === 1, phase: rand(), lane: (rand() * 2 - 1) * 4 }));
     }
     // Horsemen probing the trench.
-    for (let i = 0; i < 8; i++) this.probers.push(walker(ENEMY_ROBES));
+    for (let i = 0; i < 8; i++) this.probers.push(walker(ENEMY_ROBES, HORSE, 2.6, 8, 2));
+
+    this.crowd = new Crowd(opts.solids ?? null, (x, z) => groundHeight(x, z, this.dig));
+    this.crowd.add([...this.town, ...this.diggers, ...this.guards, ...this.campers, ...this.leavers, ...this.enemies, ...this.marchers, ...this.probers]);
 
     // Proxy for picking groups (the clans and the group turning back).
     const pg = new BoxGeometry(0.9, 2.2, 0.9);
@@ -287,9 +326,19 @@ if (btD > vFade) discard;`,
     );
   }
 
-  /** Re-place everyone at once after a jump in the story (positions are pure functions; nothing to reset). */
+  /** Places everyone where they belong on the next update (after a jump in the story). */
   snap(): void {
-    // Nothing is integrated over time.
+    this.forceSnap = true;
+  }
+
+  /** How deep a body of radius `r` would reach into somebody there; 0 where it touches no one. */
+  against(x: number, z: number, r: number): number {
+    return this.crowd.depth(x, z, r);
+  }
+
+  /** Whether a ball in the air would touch somebody. */
+  touches(x: number, y: number, z: number, r: number): boolean {
+    return this.crowd.touches(x, y, z, r);
   }
 
   private place(pool: Pool, x: number, y: number, z: number, yaw: number, scale: number, fade: number, color: Color | undefined, pitch = 0, bob = 0): void {
@@ -306,19 +355,39 @@ if (btD > vFade) discard;`,
   }
 
   update(ctx: FrameContext): void {
-    const env = ctx.env;
-    const t = ctx.time;
-    for (const p of [this.stand, this.bent, this.baskets, this.tools, this.horses, this.camels, this.horseRiders, this.camelRiders]) p.begin();
-    this.proxyN = 0;
+    const { env, dt, time: t } = ctx;
+    const snap = this.forceSnap || Math.abs(t - this.lastTime) > 1;
+    this.forceSnap = false;
+    this.lastTime = t;
+    this.dig = env.dig;
     const night = smoothstep(3, -7, env.sunElevation);
 
-    this.updateTown(env, t, night);
-    this.updateDiggers(env, t);
-    this.updateGuardsAndCamp(env, t, night);
-    this.updateLeavers(env);
-    this.updateEnemies(env, t, night);
-    this.updateColumns(env, t);
-    this.updateProbe(env, t);
+    // Where everyone belongs now.
+    this.aimTown(env, t, night, dt, snap);
+    this.aimDiggers(env, t, dt, snap);
+    this.aimGuardsAndCamp(env, t, night, dt, snap);
+    this.aimLeavers(env, dt, snap);
+    this.aimEnemies(env, t, night, dt, snap);
+    this.aimColumns(env, t, dt, snap);
+    this.aimProbe(env, t, dt, snap);
+    // The visitor, or a camera near the ground, stands in everyone's way like anybody else.
+    const { visitor } = this.crowd;
+    const eye = ctx.camera.position;
+    visitor.x = eye.x;
+    visitor.z = eye.z;
+    visitor.here = eye.y < groundHeight(eye.x, eye.z, env.dig) + 3.2;
+    if (snap) this.crowd.settle();
+    else this.crowd.update(dt);
+    for (const m of this.crowd.members as Walker[]) m.step += dt * (4 + 3 * Math.min(1, m.walk)) * Math.min(1, m.walk * 1.6);
+
+    for (const p of [this.stand, this.bent, this.baskets, this.tools, this.horses, this.camels, this.horseRiders, this.camelRiders]) p.begin();
+    this.proxyN = 0;
+    for (const group of [this.town, this.guards, this.campers, this.enemies]) for (const p of group) this.drawPerson(p);
+    this.drawDiggers(t);
+    this.drawLeavers();
+    this.clansVisible = false;
+    this.drawColumns();
+    this.drawProbe();
     this.updateLookouts(env, t);
 
     for (const p of [this.stand, this.bent, this.baskets, this.tools, this.horses, this.camels, this.horseRiders, this.camelRiders]) p.end();
@@ -327,229 +396,244 @@ if (btD > vFade) discard;`,
     this.proxy.computeBoundingSphere();
   }
 
-  private updateTown(env: Readonly<EnvState>, t: number, night: number): void {
+  /** Sends somebody to a place, or beside it where something stands there. */
+  private send(m: Walker, x: number, z: number, face: number, vis: number, dt: number, snap: boolean): void {
+    const { spot } = this;
+    spot.x = x;
+    spot.z = z;
+    const { solids } = this.opts;
+    if (solids && vis > 0.02) for (let i = 0; i < 4 && solids.free(spot, m.shape[0][1] + 0.06); i++);
+    this.crowd.send(m, spot.x, spot.z, face, vis, dt, snap);
+  }
+
+  /** One sits down once one is there, and gets up before one goes. */
+  private settle(m: Walker, sit: number, dt: number, snap: boolean): void {
+    const aim = snap || this.crowd.arrived(m) ? sit : 0;
+    m.sit += (aim - m.sit) * (snap ? 1 : Math.min(1, dt * 2.5));
+  }
+
+  private drawPerson(p: Walker): number {
+    const y = groundHeight(p.x, p.z, this.dig);
+    if (p.here) this.place(this.stand, p.x, y - 0.55 * p.sit, p.z, p.yaw, p.scale * (1 - 0.25 * p.sit), p.fade, p.color, 0, this.bob(p, 0.05));
+    return y;
+  }
+
+  private bob(p: Walker, high: number): number {
+    return Math.abs(Math.sin(p.step)) * high * Math.min(1, p.walk);
+  }
+
+  private aimTown(env: Readonly<EnvState>, t: number, night: number, dt: number, snap: boolean): void {
     const doors = this.opts.fortDoors;
     for (const p of this.town) {
-      if (env.life < p.th * 0.9 + 0.05) continue;
       const ph = p.seed * 100 + t * 0.05;
-      let x = p.home[0] + Math.sin(ph) * 3;
-      let z = p.home[1] + Math.cos(ph * 0.8) * 3;
-      let fade = 1 - night * (p.seed < 0.85 ? 1 : 0.2);
-      // Going to shelter in the fortified houses: walk to the door, then go in.
-      const go = smoothstep(p.th * 0.5, p.th * 0.5 + 0.35, env.shelter);
-      if (go > 0 && doors.length) {
-        const d = doors[p.fort];
-        x += (d.x - x) * go;
-        z += (d.z - z) * go;
-        fade *= 1 - smoothstep(0.85, 1, go);
-      }
-      const dx = Math.cos(ph) * 3;
-      const dz = -Math.sin(ph * 0.8) * 3 * 0.8;
-      const yaw = go > 0.02 && go < 0.98 ? Math.atan2(doors[p.fort].x - x, doors[p.fort].z - z) : Math.atan2(dx, dz);
-      const bob = Math.abs(Math.sin(t * 7 + p.seed * 20)) * 0.04;
-      this.place(this.stand, x, terrainHeight(x, z), z, yaw, p.scale, fade, p.color, 0, bob);
+      const x = p.home[0] + Math.sin(ph) * 3;
+      const z = p.home[1] + Math.cos(ph * 0.8) * 3;
+      let vis = env.life < p.th * 0.9 + 0.05 ? 0 : 1 - night * (p.seed < 0.85 ? 1 : 0.2);
+      // Going to shelter in the fortified houses: walk to the door, then go in; and out again afterwards.
+      const go = doors.length > 0 && smoothstep(p.th * 0.5, p.th * 0.5 + 0.35, env.shelter) > 0.5;
+      const d = doors[p.fort];
+      if (!go) p.inside = false;
+      else if (snap || !p.here || Math.hypot(p.x - d.x, p.z - d.z) < AT_DOOR) p.inside = true;
+      if (p.inside) vis = 0;
+      if (go) this.send(p, d.x, d.z, Math.atan2(d.x - p.x, d.z - p.z), vis, dt, snap);
+      else this.send(p, x, z, Math.atan2(Math.cos(ph) * 3, -Math.sin(ph * 0.8) * 2.4), vis, dt, snap);
     }
   }
 
-  private updateDiggers(env: Readonly<EnvState>, t: number): void {
-    const vis = env.diggers;
-    if (vis < 0.02) return;
+  private aimDiggers(env: Readonly<EnvState>, t: number, dt: number, snap: boolean): void {
     for (const p of this.diggers) {
-      const s = trenchSlope(p.x);
+      const s = trenchSlope(p.row);
       const k = 1 / Math.sqrt(1 + s * s);
-      const along = Math.sin(t * 0.15 + p.seed * 30) * 1.5;
-      const x0 = p.x + along;
+      const x0 = p.row + Math.sin(t * 0.15 + p.seed * 30) * 1.5;
+      // Facing away from the trench, to the south.
+      const south = Math.atan2(-s * k, k);
+      let d = p.d;
+      let yaw: number;
       if (p.carrier) {
         // Carriers walk from the rim up onto the bank and back with the earth.
         const cyc = (t * 0.11 + p.seed) % 1;
-        const u = cyc < 0.5 ? cyc * 2 : 2 - cyc * 2;
-        const d = TRENCH.rim + 0.6 + u * 4.2;
-        const x = x0 - s * k * d;
-        const z = trenchZ(x0) + k * d;
-        const y = groundHeight(x, z, env.dig);
-        const yaw = Math.atan2(-s * k, k) + (cyc < 0.5 ? 0 : Math.PI);
-        const bob = Math.abs(Math.sin(t * 7.5 + p.seed * 9)) * 0.05;
-        this.place(this.stand, x, y, z, yaw, p.scale, vis, p.color, 0, bob);
+        d = TRENCH.rim + 0.6 + (cyc < 0.5 ? cyc * 2 : 2 - cyc * 2) * 4.2;
+        yaw = south + (cyc < 0.5 ? 0 : Math.PI);
+      } else {
+        // In the pit, facing its north or its south wall.
+        yaw = south + (p.seed < 0.5 ? Math.PI : 0) + (p.seed - 0.5) * 0.6;
+      }
+      this.send(p, x0 - s * k * d, trenchZ(x0) + k * d, yaw, env.diggers, dt, snap);
+    }
+  }
+
+  private drawDiggers(t: number): void {
+    for (const p of this.diggers) {
+      if (!p.here) continue;
+      const { x, z, yaw, fade } = p;
+      if (p.carrier) {
+        const y = this.drawPerson(p) + this.bob(p, 0.05);
         // The basket on the shoulder.
         tmpQ.setFromAxisAngle(UP, yaw);
-        tmpM.compose(tmpV.set(x + Math.cos(yaw) * 0.18, y + bob + 1.5 * p.scale, z - Math.sin(yaw) * 0.18), tmpQ, tmpS.set(0.9, 0.9, 0.9));
-        this.baskets.push(tmpM, vis);
+        tmpM.compose(tmpV.set(x + Math.cos(yaw) * 0.18, y + 1.5 * p.scale, z - Math.sin(yaw) * 0.18), tmpQ, tmpS.set(0.9, 0.9, 0.9));
+        this.baskets.push(tmpM, fade);
         continue;
       }
-      // In the pit: bent over, swinging a tool.
-      const x = x0 - s * k * p.d;
-      const z = trenchZ(x0) + k * p.d;
-      const y = groundHeight(x, z, env.dig);
-      // Facing the north or the south wall of the pit.
-      const yawSouth = Math.atan2(-s * k, k);
-      const yaw = yawSouth + (p.seed < 0.5 ? Math.PI : 0) + (p.seed - 0.5) * 0.6;
+      // Bent over, swinging a tool.
+      const y = groundHeight(x, z, this.dig);
       const swing = Math.sin(t * (3.2 + p.seed) + p.seed * 50);
-      const pitch = 0.08 + swing * 0.12;
-      this.place(this.bent, x, y, z, yaw, p.scale, vis, p.color, pitch);
+      this.place(this.bent, x, y, z, yaw, p.scale, fade, p.color, 0.08 + swing * 0.12);
       // The tool, held in front and moving with the swing.
       tmpQ.setFromAxisAngle(UP, yaw).multiply(tmpQ2.setFromAxisAngle(AX, 1.0 + swing * 0.55));
       tmpM2.compose(tmpV.set(x + Math.sin(yaw) * 0.55, y + 0.85, z + Math.cos(yaw) * 0.55), tmpQ, tmpS.setScalar(1));
-      this.tools.push(tmpM2, vis);
+      this.tools.push(tmpM2, fade);
       // A basket waiting beside every other digger.
       if (p.seed < 0.5) {
         tmpM.compose(tmpV.set(x - Math.cos(yaw) * 0.7, y, z + Math.sin(yaw) * 0.7), tmpQ.setFromAxisAngle(UP, p.seed * 10), tmpS.setScalar(1));
-        this.baskets.push(tmpM, vis);
+        this.baskets.push(tmpM, fade);
       }
     }
   }
 
-  private updateGuardsAndCamp(env: Readonly<EnvState>, t: number, night: number): void {
-    if (env.guards > 0.02) {
-      for (const p of this.guards) {
-        const s = trenchSlope(p.x);
-        const k = 1 / Math.sqrt(1 + s * s);
-        // On the bank crest by day; some sit by a fire behind it at night.
-        const sit = night > 0.5 && p.seed < 0.45;
-        const d = sit ? TRENCH.bankOut + 3 + p.seed * 2 : TRENCH.bankIn + 2.2 + p.seed * 1.5;
-        const x = p.x + Math.sin(t * 0.05 + p.seed * 20) * 1.2 - s * k * d;
-        const z = trenchZ(p.x) + k * d;
-        const y = groundHeight(x, z, env.dig);
-        // Facing north across the trench, turning a little now and then.
-        const yaw = Math.PI + Math.atan2(-s * k, k) + Math.sin(t * 0.21 + p.seed * 11) * 0.5;
-        this.place(this.stand, x, y - (sit ? 0.55 : 0), z, yaw, p.scale * (sit ? 0.75 : 1), env.guards, p.color);
-      }
+  private aimGuardsAndCamp(env: Readonly<EnvState>, t: number, night: number, dt: number, snap: boolean): void {
+    for (const p of this.guards) {
+      const s = trenchSlope(p.row);
+      const k = 1 / Math.sqrt(1 + s * s);
+      // On the bank crest by day; some sit by a fire behind it at night.
+      const sit = night > 0.5 && p.seed < 0.45;
+      const d = sit ? TRENCH.bankOut + 3 + p.seed * 2 : TRENCH.bankIn + 2.2 + p.seed * 1.5;
+      // Whoever sits does not move about.
+      const x = p.row + Math.sin((sit ? 0 : t * 0.05) + p.seed * 20) * 1.2 - s * k * d;
+      // Facing north across the trench, turning a little now and then.
+      const yaw = Math.PI + Math.atan2(-s * k, k) + Math.sin(t * 0.21 + p.seed * 11) * (sit ? 0.1 : 0.5);
+      this.send(p, x, trenchZ(p.row) + k * d, yaw, env.guards, dt, snap);
+      this.settle(p, sit ? 1 : 0, dt, snap);
     }
-    if (env.camp > 0.05) {
-      const n = Math.round(this.campers.length * env.camp);
-      for (let i = 0; i < n; i++) {
-        const p = this.campers[i];
-        const x = p.x + Math.sin(t * 0.04 + p.seed * 40) * 2.5;
-        const z = p.z + Math.cos(t * 0.035 + p.seed * 25) * 1.5;
-        if (z < trenchZ(x) + TRENCH.bankOut + 2) continue;
-        const yaw = Math.atan2(Math.cos(t * 0.04 + p.seed * 40), -Math.sin(t * 0.035 + p.seed * 25));
-        const sit = night > 0.5 && p.seed < 0.6;
-        this.place(this.stand, x, terrainHeight(x, z) - (sit ? 0.55 : 0), z, yaw, p.scale * (sit ? 0.75 : 1), 1, p.color);
-      }
-    }
+    const n = env.camp > 0.05 ? Math.round(this.campers.length * env.camp) : 0;
+    this.campers.forEach((p, i) => {
+      const sit = night > 0.5 && p.seed < 0.6;
+      const w = sit ? 0 : t;
+      const x = p.home[0] + Math.sin(w * 0.04 + p.seed * 40) * 2.5;
+      const z = Math.max(p.home[1] + Math.cos(w * 0.035 + p.seed * 25) * 1.5, trenchZ(x) + TRENCH.bankOut + 2);
+      const yaw = Math.atan2(Math.cos(w * 0.04 + p.seed * 40), -Math.sin(w * 0.035 + p.seed * 25));
+      this.send(p, x, z, yaw, i < n ? 1 : 0, dt, snap);
+      this.settle(p, sit ? 1 : 0, dt, snap);
+    });
   }
 
-  private updateLeavers(env: Readonly<EnvState>): void {
-    this.leaveVisible = false;
+  private aimLeavers(env: Readonly<EnvState>, dt: number, snap: boolean): void {
     const k = env.leave;
-    if (k <= 0.005 || k >= 0.995) return;
     const L = LEAVE_ROUTE.length;
+    const vis = k <= 0.005 || k >= 0.995 ? 0 : smoothstep(0, 0.04, k) * (1 - smoothstep(0.9, 0.99, k));
+    this.leavers.forEach((p, i) => {
+      // They set off from a small group, two and two.
+      const d = k * L - Math.floor(i / 2) * 2.4 - (i % 2) * 0.6;
+      const yaw = LEAVE_ROUTE.at(Math.max(0, d), this.xz);
+      const back = Math.min(0, d) * 0.5;
+      const side = (i % 2 === 0 ? 1 : -1) * 0.6;
+      this.send(p, this.xz[0] + Math.sin(yaw) * back + Math.cos(yaw) * side, this.xz[1] + Math.cos(yaw) * back - Math.sin(yaw) * side, yaw, vis, dt, snap);
+    });
+  }
+
+  private drawLeavers(): void {
     let cx = 0;
     let cz = 0;
     let cn = 0;
-    this.leavers.forEach((p, i) => {
-      const d = Math.max(0, k * L - Math.floor(i / 2) * 2.4 - (i % 2) * 0.6);
-      const yaw = LEAVE_ROUTE.at(d, this.xz);
-      const side = (i % 2 === 0 ? 1 : -1) * 0.6;
-      const x = this.xz[0] + Math.cos(yaw) * side;
-      const z = this.xz[1] - Math.sin(yaw) * side;
-      const fade = smoothstep(0, 0.04, k) * (1 - smoothstep(0.9, 0.99, k));
-      const y = terrainHeight(x, z);
-      const bob = Math.abs(Math.sin(k * 900 + i)) * 0.05;
-      this.place(this.stand, x, y, z, yaw, p.scale, fade, p.color, 0, bob);
-      this.proxyAt(x, y, z);
-      cx += x;
-      cz += z;
+    for (const p of this.leavers) {
+      if (!p.here) continue;
+      this.proxyAt(p.x, this.drawPerson(p), p.z);
+      cx += p.x;
+      cz += p.z;
       cn++;
-    });
-    if (cn) {
-      this.leaveAnchor.set(cx / cn, terrainHeight(cx / cn, cz / cn) + 3.4, cz / cn);
-      this.leaveVisible = true;
     }
+    this.leaveVisible = cn > 0;
+    if (cn) this.leaveAnchor.set(cx / cn, groundHeight(cx / cn, cz / cn, this.dig) + 3.4, cz / cn);
   }
 
-  private updateEnemies(env: Readonly<EnvState>, t: number, night: number): void {
+  private aimEnemies(env: Readonly<EnvState>, t: number, night: number, dt: number, snap: boolean): void {
     const fires = this.opts.enemyFires;
-    if (env.camps < 0.05 || !fires.length) return;
+    if (!fires.length) return;
     for (const p of this.enemies) {
-      if (env.camps < p.th + 0.1) continue;
+      const here = env.camps >= 0.05 && env.camps >= p.th + 0.1;
       // They leave the camp with the columns.
       const leave = smoothstep(p.th * 0.9, p.th * 0.9 + 0.1, env.withdraw);
-      if (leave >= 1) continue;
       const f = fires[p.fire];
       // Around the fires; in the storm they crowd closer and turn their backs to the wind.
-      const r = 3 + (p.seed * 4) * (1 - env.wind * 0.5);
-      const a = p.ang + Math.sin(t * 0.03 + p.seed * 9) * 0.3;
+      const r = 3 + p.seed * 4 * (1 - env.wind * 0.5);
+      const sit = night > 0.5 && env.wind < 0.4 && p.seed < 0.6;
+      const a = p.ang + Math.sin((sit ? 0 : t * 0.03) + p.seed * 9) * 0.3;
       const x = f.x + Math.cos(a) * r;
       const z = f.z + Math.sin(a) * r;
-      const faceFire = Math.atan2(f.x - x, f.z - z);
-      const yaw = env.wind > 0.3 ? -Math.PI / 2 + (p.seed - 0.5) * 0.6 : faceFire;
-      const sit = night > 0.5 && env.wind < 0.4 && p.seed < 0.6;
-      const crouch = env.wind > 0.5 ? 0.25 : 0;
-      this.place(this.stand, x, terrainHeight(x, z) - (sit ? 0.55 : crouch), z, yaw, p.scale * (sit ? 0.75 : 1), 1 - leave, p.color);
+      const yaw = env.wind > 0.3 ? -Math.PI / 2 + (p.seed - 0.5) * 0.6 : Math.atan2(f.x - x, f.z - z);
+      this.send(p, x, z, yaw, here ? 1 - leave : 0, dt, snap);
+      this.settle(p, sit ? 1 : env.wind > 0.5 ? 0.45 : 0, dt, snap);
     }
   }
 
-  private updateColumns(env: Readonly<EnvState>, t: number): void {
-    this.clansVisible = false;
+  private aimColumns(env: Readonly<EnvState>, t: number, dt: number, snap: boolean): void {
     const arriving = env.approach > 0.005 && env.approach < 0.995;
     const leaving = env.withdraw > 0.005 && env.withdraw < 0.995;
-    if (!arriving && !leaving) return;
     // The stream is busiest in the middle of each phase.
     const phase = arriving ? env.approach : env.withdraw;
-    const density = Math.sin(Math.PI * phase);
+    const density = arriving || leaving ? Math.sin(Math.PI * phase) : 0;
     const Ls = 520;
+    for (const p of this.marchers) {
+      const route: PathXZ = p.ghatafan ? GHATAFAN_ROUTE : QURAYSH_ROUTE;
+      const L = route.length;
+      const s = (((p.phase + (t * PACES[p.kind]) / Ls) % 1) + 1) % 1;
+      let yaw = route.at(leaving ? L - s * Ls : L - Ls + s * Ls, this.xz);
+      if (leaving) yaw += Math.PI;
+      // Fade in at the far end (in the haze) and out as they reach the camp.
+      const vis = p.seed > density * 1.1 ? 0 : smoothstep(0, 0.08, s) * (1 - smoothstep(0.9, 1, s));
+      this.send(p, this.xz[0] + Math.cos(yaw) * p.lane, this.xz[1] - Math.sin(yaw) * p.lane, yaw, vis, dt, snap);
+    }
+  }
+
+  private drawColumns(): void {
     let cx = 0;
     let cz = 0;
     let cn = 0;
     this.marchers.forEach((p, i) => {
-      if (p.seed > density * 1.1) return;
-      const route: PathXZ = p.ghatafan ? GHATAFAN_ROUTE : QURAYSH_ROUTE;
-      const L = route.length;
-      const speed = p.kind === 2 ? 1.4 : p.kind === 0 ? 2.6 : 1.9;
-      const s = (((p.phase + (t * speed) / Ls) % 1) + 1) % 1;
-      const dist = arriving ? L - Ls + s * Ls : L - s * Ls;
-      let yaw = route.at(dist, this.xz);
-      if (!arriving) yaw += Math.PI;
-      const x = this.xz[0] + Math.cos(yaw) * p.lane;
-      const z = this.xz[1] - Math.sin(yaw) * p.lane;
-      // Fade in at the far end (in the haze) and out as they reach the camp.
-      const fade = smoothstep(0, 0.08, s) * (1 - smoothstep(0.9, 1, s));
-      const y = terrainHeight(x, z);
-      const gait = t * (p.kind === 2 ? 7 : 5.5) + p.seed * 30;
-      const bob = Math.abs(Math.sin(gait)) * (p.kind === 2 ? 0.05 : 0.08);
-      if (p.kind === 2) {
-        this.place(this.stand, x, y, z, yaw, p.scale, fade, p.color, 0, bob);
-      } else {
-        const animal = p.kind === 0 ? this.horses : this.camels;
-        const rider = p.kind === 0 ? this.horseRiders : this.camelRiders;
-        const coat = p.kind === 0 ? undefined : CAMEL_TINT;
-        this.place(animal, x, y, z, yaw, 1, fade, coat ?? HORSE_TINTS[i % HORSE_TINTS.length], 0, bob * 0.5);
-        this.place(rider, x, y, z, yaw, 1, fade, p.color, 0, bob);
-      }
-      if (i % 3 === 0) this.proxyAt(x, y, z);
-      if (fade > 0.5 && i % 4 === 0) {
-        cx += x;
-        cz += z;
+      if (!p.here) return;
+      const y = p.kind === 2 ? this.drawPerson(p) : this.drawRider(p, p.kind, p.kind === 0 ? HORSE_TINTS[i % HORSE_TINTS.length] : CAMEL_TINT);
+      if (i % 3 === 0) this.proxyAt(p.x, y, p.z);
+      if (p.fade > 0.5 && i % 4 === 0) {
+        cx += p.x;
+        cz += p.z;
         cn++;
       }
     });
     if (cn) {
-      this.clansAnchor.set(cx / cn, terrainHeight(cx / cn, cz / cn) + 5, cz / cn);
+      this.clansAnchor.set(cx / cn, groundHeight(cx / cn, cz / cn, this.dig) + 5, cz / cn);
       this.clansVisible = true;
     }
   }
 
-  private updateProbe(env: Readonly<EnvState>, t: number): void {
-    if (env.probe < 0.02) return;
+  private drawRider(p: Walker, kind: 0 | 1, coat: Color): number {
+    const y = groundHeight(p.x, p.z, this.dig);
+    const bob = this.bob(p, 0.08);
+    this.place(kind === 0 ? this.horses : this.camels, p.x, y, p.z, p.yaw, 1, p.fade, coat, 0, bob * 0.5);
+    this.place(kind === 0 ? this.horseRiders : this.camelRiders, p.x, y, p.z, p.yaw, 1, p.fade, p.color, 0, bob);
+    return y;
+  }
+
+  private aimProbe(env: Readonly<EnvState>, t: number, dt: number, snap: boolean): void {
     const span = PROBE_LINE.x1 - PROBE_LINE.x0;
     this.probers.forEach((p, i) => {
       // Back and forth along the far side, in two small groups.
-      const u = 0.5 + 0.5 * Math.sin(t * 0.012 * (i < 4 ? 1 : -1.1) + (i < 4 ? 0 : 2.1) + (i % 4) * 0.004);
+      const w = t * 0.012 * (i < 4 ? 1 : -1.1) + (i < 4 ? 0 : 2.1);
+      const u = 0.5 + 0.5 * Math.sin(w + (i % 4) * 0.004);
       const x0 = PROBE_LINE.x0 + u * span + (i % 4) * 3.5;
       const s = trenchSlope(x0);
       const k = 1 / Math.sqrt(1 + s * s);
       const d = PROBE_LINE.offset - (i % 2) * 3;
-      const x = x0 - s * k * d;
-      const z = trenchZ(x0) + k * d;
-      const dir = Math.cos(t * 0.012 * (i < 4 ? 1 : -1.1) + (i < 4 ? 0 : 2.1));
-      const yaw = Math.atan2(1, s) + (dir * (i < 4 ? 1 : -1) < 0 ? Math.PI : 0);
-      const y = terrainHeight(x, z);
-      const bob = Math.abs(Math.sin(t * 5.5 + i)) * 0.07;
-      this.place(this.horses, x, y, z, yaw, 1, env.probe, HORSE_TINTS[i % HORSE_TINTS.length], 0, bob * 0.5);
-      this.place(this.horseRiders, x, y, z, yaw, 1, env.probe, p.color, 0, bob);
-      this.proxyAt(x, y, z);
+      const yaw = Math.atan2(1, s) + (Math.cos(w) * (i < 4 ? 1 : -1) < 0 ? Math.PI : 0);
+      this.send(p, x0 - s * k * d, trenchZ(x0) + k * d, yaw, env.probe, dt, snap);
+    });
+  }
+
+  private drawProbe(): void {
+    this.probers.forEach((p, i) => {
+      if (!p.here) return;
+      const y = this.drawRider(p, 0, HORSE_TINTS[i % HORSE_TINTS.length]);
+      this.proxyAt(p.x, y, p.z);
       if (i === 0) {
-        this.clansAnchor.set(x, y + 4.5, z);
+        this.clansAnchor.set(p.x, y + 4.5, p.z);
         this.clansVisible = true;
       }
     });

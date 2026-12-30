@@ -6,8 +6,8 @@
  * House were kept. The horns of the ram hung on the wall facing the door, and rings that
  * those in fear held on to. Shapes, paintings and lamps are an ARTISTIC RECONSTRUCTION.
  *
- * Deliberately left out: the idol that stood over the pit, the other idols, and the
- * pictures of prophets and angels.
+ * The idol that stood over the pit and the others are in Idols.ts, for the time before the
+ * Prophet's mission. The pictures of prophets and angels are left out in both times.
  *
  * Built in the Kaaba's own axes (see layout.ts); the group is turned as a whole.
  */
@@ -33,7 +33,7 @@ import type { Obstacle, QualityProfile } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32 } from '../core/math';
 import { LAMPS, PILLARS, PILLAR_RADIUS, kaabaSurface, type KaabaLight } from './kaabaLight';
-import { KAABA, KAABA_DOOR, KAABA_ROOM, kaabaToWorld } from './layout';
+import { KAABA, KAABA_DOOR, KAABA_ROOM, KAABA_STEPS, kaabaToWorld } from './layout';
 import { PieceCollector } from './town/pieces';
 
 const hex = (h: number): Color => new Color().setHex(h);
@@ -310,17 +310,16 @@ export class KaabaRoom {
   }
 }
 
-/** What stops a step: the walls around the door, the pillars, the pit, the stairs and the censer. */
-/** Everything one cannot walk through; the closed door too, while `shut` says so. */
+/** What stops a step: the walls around the door, the pillars, the pit, the stairs and the censer. Everything one cannot walk through; the closed door too, while `shut` says so. */
 export function kaabaObstacles(shut: () => boolean): Obstacle[] {
   const out: Obstacle[] = [];
-  const put = (x0: number, x1: number, z0: number, z1: number): void => {
+  const put = (x0: number, x1: number, z0: number, z1: number, top: number = KAABA.height): void => {
     const [x, z] = kaabaToWorld((x0 + x1) / 2, (z0 + z1) / 2);
-    out.push({ kind: 'box', x, z, halfX: (x1 - x0) / 2, halfZ: (z1 - z0) / 2, yaw: KAABA.yaw });
+    out.push({ kind: 'box', x, z, halfX: (x1 - x0) / 2, halfZ: (z1 - z0) / 2, yaw: KAABA.yaw, top });
   };
-  const round = (lx: number, lz: number, r: number): void => {
+  const round = (lx: number, lz: number, r: number, top: number = KAABA.height): void => {
     const [x, z] = kaabaToWorld(lx, lz);
-    out.push({ kind: 'circle', x, z, r });
+    out.push({ kind: 'circle', x, z, r, top });
   };
   const [ox, oz] = [KAABA.halfX + 0.25, KAABA.halfZ + 0.25];
   const [d0, d1] = [DOOR.z - DOOR.width / 2, DOOR.z + DOOR.width / 2];
@@ -331,9 +330,11 @@ export function kaabaObstacles(shut: () => boolean): Obstacle[] {
   put(X, ox, d1, Z);
   put(X, ox, d0, d1);
   out[out.length - 1].when = shut;
+  // Beside the steps, where they are higher than a stride.
+  for (const s of [-1, 1]) put(KAABA.halfX + 0.25, KAABA_STEPS.to - 0.8, DOOR.z + s * (KAABA_STEPS.half + 0.06) - 0.06, DOOR.z + s * (KAABA_STEPS.half + 0.06) + 0.06, FLOOR + 0.05);
   for (const [x, z] of PILLARS) round(x, z, PILLAR_RADIUS + 0.12);
-  put(PIT.x - PIT.half - 0.2, PIT.x + PIT.half + 0.2, PIT.z - PIT.half - 0.2, PIT.z + PIT.half + 0.2);
+  put(PIT.x - PIT.half - 0.2, PIT.x + PIT.half + 0.2, PIT.z - PIT.half - 0.2, PIT.z + PIT.half + 0.2, FLOOR + 0.5);
   put(STAIRS.x - STAIRS.half, X, -Z, STAIRS.from);
-  round(-3.35, 4.35, 0.25);
+  round(-3.35, 4.35, 0.25, FLOOR + 0.6);
   return out;
 }

@@ -31,6 +31,8 @@ export interface RigInput {
   fall: number;
   /** Extra head turn (radians, + = to the camel's left). */
   look: number;
+  /** 0..1: keeps her head straight before her (somebody stands close by). */
+  steady?: number;
   reducedMotion: boolean;
 }
 
@@ -316,7 +318,7 @@ export class CamelRig {
     const nod = (input.reducedMotion ? 0.3 : 1) * swing * 0.05 * walk;
     const gulp = drink > 0.9 ? Math.sin(time * 2.6) * 0.035 : 0;
     const idleLook = worldNoise.noise(time * 0.08, 3.3) * 0.5 * (1 - walk) * (1 - drink) * (1 - graze);
-    this.lookYaw = damp(this.lookYaw, clamp(input.look + idleLook, -1, 1) * (1 - fallHead), 2.5, dt);
+    this.lookYaw = damp(this.lookYaw, clamp(input.look + idleLook, -1, 1) * (1 - fallHead) * (1 - (input.steady ?? 0)), 2.5, dt);
     for (let k = 0; k < 5; k++) {
       let a = NECK_POSES.stand[k];
       a += (NECK_POSES.drink[k] - a) * drink;

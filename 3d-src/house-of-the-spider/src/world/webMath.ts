@@ -39,6 +39,19 @@ export function webOffset(m: WebMotionInput, x: number, y: number, out: { x: num
   return out;
 }
 
+/** Between which depths the point (x, y) of the web swings in the wind as it blows now, plucks included. Writes and returns `out`. */
+export function webReach(m: WebMotionInput, x: number, y: number, out: { lo: number; hi: number }): { lo: number; hi: number } {
+  const w = m.billow * Math.pow(Math.max(0, 1 - Math.hypot(x - HUB.x, y - HUB.y) / REACH), 1.3);
+  let shake = 0;
+  for (const p of [m.pluck0, m.pluck1]) {
+    const dt = m.time - p.w;
+    if (dt >= 0 && dt < 3 && p.z > 0) shake += p.z * Math.exp(-dt * 3.2) * Math.exp(-((x - p.x) ** 2 + (y - p.y) ** 2) / 110);
+  }
+  out.lo = w * (6.5 * 0.44 - 0.8) - shake;
+  out.hi = w * (6.5 + 0.8) + shake;
+  return out;
+}
+
 /** The input of webOffset() read from the shared uniforms. */
 export function motionFrom(sh: SharedUniforms): WebMotionInput {
   return { time: sh.uTime.value, billow: sh.uBillow.value, pluck0: sh.uPluck0.value, pluck1: sh.uPluck1.value };

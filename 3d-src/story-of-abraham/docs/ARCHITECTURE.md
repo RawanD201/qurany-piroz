@@ -42,7 +42,14 @@ engine. Everything lives in this folder. Its kit comes from `../story-of-moses`.
   happens in one chapter: people with their walks and turns (`Troupe.ts`), props
   (`src/story/props/*`), flames, puffs, lights (`LightPool.ts`) and
   `scene.sound`. Everything in it is a function of the chapter's own time, so
-  going to any second of the timeline is exact.
+  going to any second of the timeline is exact. Only how people make room for each
+  other, for things and for the visitor is played on from a few seconds before
+  (`Choreo.ts`).
+* **Solid things**: `src/controls/solid/` measures every piece that is drawn
+  (`fit.ts`), keeps what stands in a grid (`solids.ts`), knows where everybody is
+  (`present` in `bodies.ts`), moves people round each other (`crowding.ts`) and keeps
+  the camera out of all of it (`eye.ts`). `tests/solid.test.ts` plays the whole story
+  and `tests/shapes.test.ts` compares with what is really drawn.
 * A **chapter** (`src/narrative/story/*`) gives the stage, the scene, the time of
   day, the camera's shots, the times of the narration and its verses. There are
   16 in seven parts, about 16 minutes.
@@ -96,7 +103,8 @@ in `setQuality()` (rebuild if needed). Shaders may branch on `uQuality`.
 
 1. `realDt` from the clock; world `dt = paused ? 0 : min(realDt, 0.1)`.
 2. `input.consume()`.
-3. Guided: `director.update(realDt, camera)` (camera rig writes the camera).
+3. Guided: `director.update(realDt, camera)` (camera rig writes the camera), then
+   `eye.keep(realDt)` (out of whatever stands there).
    Free: `player.update(dt, input, reducedMotion)`.
 4. Shared uniforms: `uTime`, `uCameraPos`.
 5. `stages.update(ctx)`, `environment.update(ctx)`, `markers.update(ctx)`.

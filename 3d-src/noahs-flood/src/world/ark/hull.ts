@@ -13,6 +13,7 @@
  */
 import { BoxGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { solidsOf, type Slope } from '../../controls/solid/outline';
 
 /** Texture tiling: one texture tile covers this many metres (u) × (v). */
 const TILE_U = 4.0;
@@ -34,6 +35,7 @@ export function slab(
   const h = Math.abs(y1 - y0);
   const d = Math.abs(z1 - z0);
   const g = new BoxGeometry(w, h, d);
+  g.userData.yaw = 0;
   const uv = g.getAttribute('uv');
   // Face order: +x, -x, +y, -y, +z, -z (4 vertices each).
   const faceSize: Array<[number, number]> = [
@@ -87,9 +89,10 @@ function singleTimber(g: BufferGeometry, axis: 0 | 1 | 2, seed: number): void {
   }
 }
 
-/** Merge many slabs into one geometry and dispose the parts. */
+/** Merge many slabs into one geometry and dispose the parts. `userData.solids`: what each of them takes up. */
 export function mergeSlabs(parts: BufferGeometry[]): BufferGeometry {
   const merged = mergeGeometries(parts);
+  if (merged) merged.userData = { solids: parts.flatMap((p) => solidsOf(p, 'ark')) };
   for (const p of parts) p.dispose();
   if (!merged) throw new Error('mergeSlabs: incompatible geometries');
   merged.computeBoundingSphere();
@@ -127,5 +130,6 @@ export function rampSlab(x0: number, x1: number, zA: number, yA: number, zB: num
   const angle = Math.atan2(yB - yA, zB - zA);
   g.rotateX(-angle);
   g.translate(0, (yA + yB) / 2, (zA + zB) / 2);
+  g.userData.slope = { x0, x1, zA, yA, zB, yB, thick } satisfies Slope;
   return g;
 }

@@ -66,7 +66,9 @@ function stairs(out: Out, x: number, z: number, y: number, lift: number, half: n
     const h = lift - ((i + 1) * lift) / (n + 1);
     const o = ((i + 0.5) * run) / n;
     const deep = run / n + 0.06;
-    out.add('masonry', dir[1] ? box(half * 2, h + 0.7, deep, x, y - lift - 0.7, z + dir[1] * o, 0, PAVING) : box(deep, h + 0.7, half * 2, x + dir[0] * o, y - lift - 0.7, z, 0, PAVING));
+    const g = dir[1] ? box(half * 2, h + 0.7, deep, x, y - lift - 0.7, z + dir[1] * o, 0, PAVING) : box(deep, h + 0.7, half * 2, x + dir[0] * o, y - lift - 0.7, z, 0, PAVING);
+    g.userData.step = true;
+    out.add('masonry', g);
   }
 }
 

@@ -45,6 +45,16 @@ const VALID: ReadonlySet<string> = new Set<HotspotId>([
   'comparison',
 ]);
 
+/** What opens when a place is clicked. */
+const PLACES: Partial<Record<Obstacle['tag'], HotspotId>> = {
+  houses: 'houses',
+  prophet: 'prophet',
+  tent: 'camp',
+  jalutTent: 'jalutCamp',
+  well: 'gathering',
+  arkPlatform: 'ark',
+};
+
 /**
  * Semantic picking. Small objects (markers, lights, the ark) are raycast;
  * people are tested analytically; buildings and tents as boxes; the ground by
@@ -94,6 +104,8 @@ export class Picker implements IPicker {
     const o = ray.origin;
     const d = ray.direction;
     for (const ob of this.opts.getObstacles()) {
+      // Plants, rocks and the like only stand in the way of feet and cameras.
+      if (!PLACES[ob.tag]) continue;
       let t: number | null;
       if (ob.kind === 'rect') {
         const c = Math.cos(ob.rot);
@@ -115,15 +127,7 @@ export class Picker implements IPicker {
     }
     if (!bestO) return null;
     const point = o.clone().addScaledVector(d, bestT);
-    const map: Record<Obstacle['tag'], HotspotId> = {
-      houses: 'houses',
-      prophet: 'prophet',
-      tent: 'camp',
-      jalutTent: 'jalutCamp',
-      well: 'gathering',
-      arkPlatform: 'ark',
-    };
-    return { hotspot: map[bestO.tag], point, distance: bestT };
+    return { hotspot: PLACES[bestO.tag] as HotspotId, point, distance: bestT };
   }
 
   private march(origin: THREE.Vector3, dir: THREE.Vector3, maxDist: number): PickResult | null {

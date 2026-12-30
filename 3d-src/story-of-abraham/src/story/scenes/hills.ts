@@ -1,4 +1,5 @@
 /** In the blessed land: the four birds, the honoured guests, and the evening above the town of Lot's people. ARTISTIC beyond the words of the verses. */
+import { present, type Room } from '../../controls/solid/bodies';
 import type { BufferGeometry, Mesh } from 'three';
 import { box, jar, mud, paint } from '../../build/kit';
 import { clamp01, lerp, smoothstep, wrapAngle } from '../../core/math';
@@ -26,6 +27,9 @@ interface Flight {
   at: number;
   seconds: number;
 }
+
+/** Room of a bird, on the ground and on the wing. */
+const BIRD: Room = { shape: [[0, 0.14]], tall: 0.4 };
 
 class FourBirds extends Scene {
   private readonly birds: Birds;
@@ -71,8 +75,11 @@ class FourBirds extends Scene {
     const k = 1 - (1 - u) ** 2.7;
     const fall = u ** 1.25;
     out[0] = lerp(f.from[0], f.to[0], k) + Math.sin(u * 5.2 + f.at) * 3 * (1 - k);
-    out[1] = lerp(f.from[1], f.to[1], fall) + Math.sin(u * Math.PI) * 3.2;
     out[2] = lerp(f.from[2], f.to[2], k) + Math.cos(u * 4.4 + f.at) * 3 * (1 - k);
+    // Over the slopes that rise in between, not through them.
+    const low = this.stage.ground(out[0], out[2]) + 1.4 * Math.sqrt(1 - u);
+    const up = lerp(f.from[1], f.to[1], fall) + Math.sin(u * Math.PI) * 3.2 - low;
+    out[1] = low + (up + Math.hypot(up, 1.6 * (1 - u))) / 2;
     return out;
   }
 
@@ -83,6 +90,7 @@ class FourBirds extends Scene {
       const f = this.flights[i];
       const landed = f.at + f.seconds;
       if (t < 29 || t >= landed) {
+        present.add(f, s.x, s.z, 0, BIRD, 1, this.stage.floor(s.x, s.z));
         // On the ground: small steps, and now and then a look down.
         const n = Math.floor(time * 0.55 + i * 0.37);
         const hop = smoothstep(0.7, 0.95, (time * 0.55 + i * 0.37) % 1);
@@ -99,6 +107,7 @@ class FourBirds extends Scene {
         return;
       }
       this.at(f, t, p);
+      present.add(f, p[0], p[2], 0, BIRD, 1, p[1]);
       this.at(f, t + 0.05, q);
       const [dx, dy, dz] = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
       const flat = Math.hypot(dx, dz) || 1e-3;
@@ -147,7 +156,6 @@ class TheGuests extends Scene {
     const h = hearth(51);
     for (const kind of ['stone', 'wood', 'clay'] as const) this.put(kind, h[kind], this.pot.x, this.pot.z);
     this.put('wood', [box(1.1, 0.42, 0.5, 0, 0, 0, 0, hex(0x6b5238))], 23.4, 41.6, { yaw: 0.6 });
-    this.obstacles.push({ ...this.pot, r: 1.2 });
     this.flames = this.fire(4);
     const door: XZ = { x: 17.7, z: 46.2 };
     const host: XZ = { x: MAT.x + 1.75, z: MAT.z + 0.35 };

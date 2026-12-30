@@ -12,6 +12,8 @@ import { smoothstep } from '../../core/math';
 import { createRng } from '../../core/noise';
 import { worldNoise } from '../../core/simplex';
 import type { QualityLevel, QualityProfile } from '../../core/types';
+import { fit } from '../../controls/solid/fit';
+import type { Obstacle } from '../../controls/solid/solids';
 import { castAsSheet } from '../../gfx/shadowOffset';
 import type { XZ } from '../layout';
 import { type SharedUniforms, kitUniforms } from '../sharedUniforms';
@@ -34,6 +36,16 @@ export const IDOLS: readonly IdolPlace[] = [
   { x: 5.65, z: BZ + 0.05, h: 1.65, yaw: -0.08 },
   { x: 8.3, z: BZ, h: 1.95, yaw: -0.14 },
 ];
+
+/** Where one stands (z) who strikes them. */
+export const BEFORE_IDOLS = -58.2;
+
+/** Distance from a point to the line between two others, on the ground. */
+function beside(p: XZ, a: XZ, b: XZ): number {
+  const [dx, dz] = [b.x - a.x, b.z - a.z];
+  const t = Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(p.x - a.x - dx * t, p.z - a.z - dz * t);
+}
 
 const TINTS = [0x9d8f7a, 0x8a7d6b, 0xa79a86, 0x74695c, 0x978772, 0x867a6d, 0xa3937b, 0x7d7265, 0x91836f];
 
@@ -177,6 +189,8 @@ const UP = new Vector3(0, 1, 0);
 
 export class Idols {
   readonly object = new Group();
+  /** The images as they stand, and the pieces where they come to rest. */
+  readonly solids: readonly Obstacle[];
   private readonly list: Idol[] = [];
   private readonly material: Material;
   private readonly q = new Quaternion();
@@ -189,7 +203,14 @@ export class Idols {
     this.material.customProgramCacheKey = () => 'idols';
     const fine: Record<QualityLevel, number> = { low: 0.6, medium: 0.85, high: 1.2 };
     IDOLS.forEach((place, i) => this.list.push(this.make(place, i, floor, fine[quality.level], quality.shadows)));
-    for (const i of this.list.keys()) this.set(i, -1);
+    this.solids = this.list.flatMap(({ whole }, i) => {
+      this.set(i, 99);
+      return [whole, ...this.list[i].pieces.map((p) => p.mesh)].flatMap((m) => {
+        m.updateMatrix();
+        return fit(m.geometry, m.matrix, { layer: 0.3 }).map((o): Obstacle => ({ ...o, when: () => m.visible }));
+      });
+    });
+    this.reset();
   }
 
   private mesh(g: BufferGeometry, shadows: boolean): Mesh {
@@ -229,6 +250,13 @@ export class Idols {
         const out = foot ? 0.04 : 0.45 + rng() * 1.5 + mid.y * 0.55;
         const flat = Math.min(size.x, size.y, size.z);
         const to = new Vector3(from.x + Math.sin(a) * out * 0.75, 0, from.z + (foot ? 0 : Math.abs(Math.cos(a)) * out * 0.9 + 0.25));
+        // Beside whoever has struck it, not on him, and not where he stands next.
+        const wide = 0.36 + Math.hypot(size.x, size.z) / 2;
+        const aside = Math.sign(to.x - place.x) || 1;
+        for (let k = 0; k < 30 && !foot && (beside({ x: place.x, z: BEFORE_IDOLS }, from, to) < wide || IDOLS.some((p) => Math.hypot(p.x - to.x, BEFORE_IDOLS - to.z) < wide)); k++) {
+          to.x += aside * 0.12;
+          to.z -= 0.05;
+        }
         const onBench = to.z < BENCH.z1 - 0.05 && Math.abs(to.x) < BENCH.x1;
         to.y = foot ? from.y : (onBench ? base : floor) + flat * 0.42;
         const height = Math.max(0.05, from.y - to.y);

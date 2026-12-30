@@ -1,10 +1,11 @@
 /** At the sea (26:60-68, 20:77-78, 10:90-92) and at the meeting of the two seas (18:60-82). ARTISTIC beyond the words of the verses. */
 import { CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from 'three';
 import { box, mud, blockRings, paint } from '../../build/kit';
+import { moves } from '../../controls/solid/things';
 import { createRng } from '../../core/noise';
 import { FaceLight } from '../../gfx/faceLight';
 import { HouseBuilder } from '../../world/city/HouseBuilder';
-import { CARGO, cargoBoat, reedSkiff, waterline } from '../../world/city/boats';
+import { CARGO, boatRoom, cargoBoat, reedSkiff, waterline } from '../../world/city/boats';
 import { PieceCollector } from '../../world/city/pieces';
 import type { Building } from '../../world/city/plan';
 import { LOCATIONS, type XZ, corridorCenterX, southCoastS, toZ } from '../../world/layout';
@@ -171,7 +172,6 @@ class TwoSeas extends Scene {
       const g = this.add(crag(kit, [a, b, c], LANDS.madyan.look, true));
       g.position.set(R.x + x, stage.ground(R.x + x, R.z + z) + b * 0.42, R.z + z);
       g.rotation.y = yaw;
-      this.obstacles.push({ x: R.x + x, z: R.z + z, r: a });
     }
     // The fish that made its way into the sea.
     const fish = fishShape();
@@ -182,16 +182,19 @@ class TwoSeas extends Scene {
     const boat = (sailing: boolean): Group => {
       const b = cargoBoat(sailing, detail);
       const g = new Group();
-      g.add(kit.solid('wood', [b.wood]), kit.solid('cloth', [b.cloth]));
+      const [wood, cloth] = [kit.solid('wood', [b.wood]), kit.solid('cloth', [b.cloth])];
+      wood.userData.room = boatRoom(sailing);
+      cloth.userData.room = null;
+      g.add(wood, cloth);
       return g;
     };
-    this.ship = this.add(boat(false));
+    this.ship = this.add(moves(boat(false)));
     this.line = this.add(new Mesh(waterline(CARGO), mirror));
     this.line.position.set(S.x, 0.1, S.z);
     this.line.renderOrder = 11;
     this.ship.add(kit.solid('clay', [box(0.7, 0.5, 0.05, CARGO.beam / 2 - 0.2, 0.05, 1.6, Math.PI / 2 - 0.05, hex(0x080605)), box(0.5, 0.2, 0.06, CARGO.beam / 2 - 0.14, 0.5, 2.3, Math.PI / 2 - 0.05, hex(0x080605))]));
     for (let i = 0; i < 4; i++) {
-      const g = this.add(boat(true));
+      const g = this.add(moves(boat(true)));
       g.position.set(S.x - 120 - i * 26, 0, S.z - 100 - (i % 2) * 20);
       this.fleet.push(g);
     }
@@ -252,11 +255,11 @@ class TwoSeas extends Scene {
     put(H.x, H.z + 3, 8.4, 7, 3.4, 2, false);
     const out = new PieceCollector();
     new HouseBuilder(out, (x, z) => stage.ground(x, z), kit.quality.level, houses);
-    for (const { kind, geometry } of out.build()) this.add(kit.solid(kind, [geometry]));
-    for (const b of houses) this.obstacles.push({ x: b.x, z: b.z, r: Math.min(b.w, b.d) * 0.6 });
+    this.obstacles.push(...out.solids);
+    for (const { kind, geometry } of out.build()) this.add(kit.mesh(geometry, kit.surface(kind)));
     // The wall about to fall.
     const wall = mud({ w: 9.4, d: 0.75, rings: blockRings(0, 3.1, 0.06, 0.12), radius: 0.12, wobble: 0.05, step: 0.7 }, 0, 0, 0, 0, hex(0xb59a72));
-    this.wall = this.put('adobe', [wall], W.x, W.z, { y: stage.ground(W.x, W.z) - 0.25 });
+    this.wall = moves(this.put('adobe', [wall], W.x, W.z, { y: stage.ground(W.x, W.z) - 0.25 }));
     this.glow = this.own(new FaceLight(kit.uniforms, 2, 0, [1, 0.86, 0.55]));
     this.add(this.glow.mesh);
   }

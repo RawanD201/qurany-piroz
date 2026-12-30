@@ -18,6 +18,7 @@ import {
   DoubleSide,
   Group,
   InstancedMesh,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -33,10 +34,19 @@ import { clamp01, damp, lerp, smoothstep } from '../core/math';
 import { OBJECT_AVAILABILITY } from '../content/objects';
 import { LAMP_SPACING, LAMP_Z0 } from '../gfx/arkLight';
 import { ARK, CUBIT } from './layout';
+import { outline } from '../controls/solid/outline';
+import { Solids } from '../controls/solid/solids';
 import { mergeSlabs, rampSlab, rectMinusHole, slab, type Rect } from './ark/hull';
 import { buildHold, type HoldBuild } from './ark/hold';
 import { createWoodMaterial, createWoodTexture } from './ark/wood';
 import { buildSite, createBarkMaterial, type SiteBuild } from './ark/site';
+
+/** Something of the ark that stands in the way for as long as it is shown. */
+export interface ArkPart {
+  mesh: Object3D;
+  /** In ark-local space. */
+  solids: Solids;
+}
 
 export interface ArkOptions {
   quality: QualityProfile;
@@ -87,10 +97,12 @@ export class Ark implements SceneModule {
   readonly site = new Group();
   /** Walkable surfaces in ark-local space. `enabled` is updated every frame. */
   readonly surfaces: WalkSurface[] = [];
-  /** Obstacles in ark-local space for walkers on/in the ark. */
-  readonly obstacles: Obstacle[] = [];
-  /** Ark-local obstacles that stop walkers on the ground (the hull from outside). */
-  readonly exterior: Obstacle[] = [];
+  /** Every part of it as it is drawn, for whoever walks on it, in it or beside it, and for the camera. */
+  readonly parts: ArkPart[] = [];
+  /** The ground under the ark: nobody walks there once its frames rise. */
+  readonly footprint = new Solids([{ kind: 'box', space: 'ark', x: 0, z: 0, halfX: HB + 0.2, halfZ: HL + 0.2, yaw: 0, yMin: -3, yMax: 0.9 }]);
+  /** The leaf of its side door, as it stands now (ark-local). */
+  readonly door = { kind: 'box' as const, x: 0, z: 0, halfX: 0.15, halfZ: (ARK.door.z1 - ARK.door.z0) / 2, yaw: 0, yMin: ARK.door.sill, yMax: ARK.door.sill + ARK.door.height };
   /** World-space obstacles for the construction-site props. */
   readonly siteObstacles: Obstacle[] = [];
   readonly interactables: Interactable[] = [];
@@ -161,7 +173,23 @@ export class Ark implements SceneModule {
       m.castShadow = cast && shadows;
       m.receiveShadow = receive;
       parent.add(m);
+      const solids = geo.userData.solids as Obstacle[] | undefined;
+      if (solids?.length) this.parts.push({ mesh: m, solids: new Solids(solids) });
       return m;
+    };
+    /** The same for a shape that stands in many places. */
+    const each = (mesh: InstancedMesh): void => {
+      const o = outline(mesh.geometry, 'ark')!;
+      const m4 = new Matrix4();
+      const list = Array.from({ length: mesh.count }, (_, i): Obstacle => {
+        mesh.getMatrixAt(i, m4);
+        const e = m4.elements;
+        const wide = Math.hypot(e[0], e[2]);
+        const high = e[5];
+        const at = { space: 'ark' as const, x: e[12] + o.x * e[0] + o.z * e[8], z: e[14] + o.x * e[2] + o.z * e[10], yMin: e[13] + o.yMin * high, yMax: e[13] + o.yMax * high };
+        return o.kind === 'circle' ? { kind: 'circle', ...at, r: o.r * wide } : { kind: 'box', ...at, halfX: o.halfX * wide, halfZ: o.halfZ * wide, yaw: o.yaw + Math.atan2(e[8], e[10]) };
+      });
+      this.parts.push({ mesh, solids: new Solids(list) });
     };
 
     // -------------------------------------------------------------- keel timbers
@@ -174,12 +202,17 @@ export class Ark implements SceneModule {
     // ------------------------------------------------------------ frames (posts)
     {
       const spacing = 5 * CUBIT;
-      const posts: Array<[number, number]> = [];
+      const d = ARK.door;
+      /** Where it stands, and from where to where it reaches. */
+      const posts: Array<[x: number, z: number, y0: number, y1: number]> = [];
       for (let z = -HL + 1; z <= HL - 1; z += spacing) {
-        posts.push([-IX + 0.15, z], [IX - 0.15, z]);
+        posts.push([IX - 0.15, z, 0, ARK.wallTop]);
+        // Under and over the door, not across it.
+        if (z > d.z0 - 0.3 && z < d.z1 + 0.3) posts.push([-IX + 0.15, z, 0, d.sill - 0.35], [-IX + 0.15, z, d.sill + d.height, ARK.wallTop]);
+        else posts.push([-IX + 0.15, z, 0, ARK.wallTop]);
       }
       for (let x = -HB + 2; x <= HB - 2; x += spacing) {
-        posts.push([x, -IZ + 0.15], [x, IZ - 0.15]);
+        posts.push([x, -IZ + 0.15, 0, ARK.wallTop], [x, IZ - 0.15, 0, ARK.wallTop]);
       }
       // Reveal from the bow end toward the stern.
       posts.sort((a, b) => b[1] - a[1]);
@@ -187,11 +220,13 @@ export class Ark implements SceneModule {
       this.geometries.push(geo);
       this.frames = new InstancedMesh(geo, this.timberMat, posts.length);
       const o = new Object3D();
-      posts.forEach(([x, z], i) => {
-        o.position.set(x, 0, z);
+      posts.forEach(([x, z, y0, y1], i) => {
+        o.position.set(x, y0, z);
+        o.scale.y = (y1 - y0) / ARK.wallTop;
         o.updateMatrix();
         this.frames.setMatrixAt(i, o.matrix);
       });
+      each(this.frames);
       this.frames.instanceMatrix.needsUpdate = true;
       this.frames.castShadow = shadows;
       this.frames.receiveShadow = true;
@@ -271,10 +306,6 @@ export class Ark implements SceneModule {
             const x0 = side < 0 ? -IX : IX - roomDepth;
             const x1 = side < 0 ? -IX + roomDepth : IX;
             parts.push(slab(x0, fy, z - 0.08, x1, fy + STOREY_ROOM_H, z + 0.08, false));
-            this.obstacles.push({
-              kind: 'box', space: 'ark', x: (x0 + x1) / 2, z, halfX: (x1 - x0) / 2, halfZ: 0.2,
-              yaw: 0, yMin: fy - 0.2, yMax: fy + STOREY_ROOM_H,
-            });
             // A low trough at the back of each room.
             const tx = side < 0 ? -IX + 0.5 : IX - 0.5;
             parts.push(slab(tx - 0.35, fy, z + 0.8, tx + 0.35, fy + 0.55, z + roomPitch - 0.8));
@@ -285,20 +316,23 @@ export class Ark implements SceneModule {
         for (let z = -IZ + 6; z < IZ - 3; z += 20 * CUBIT) {
           for (const x of [-4.6, 4.6]) {
             parts.push(slab(x - 0.22, fy, z - 0.22, x + 0.22, storeyTop, z + 0.22));
-            this.obstacles.push({ kind: 'circle', space: 'ark', x, z, r: 0.42, yMin: fy - 0.2, yMax: storeyTop });
           }
         }
         // Beams and joists under the floor above.
         const beamY = storeyTop - 0.34;
-        for (let z = -IZ + 6; z < IZ - 3; z += 20 * CUBIT) parts.push(slab(-IX, beamY, z - 0.17, IX, storeyTop, z + 0.17, false));
+        // Beams and joists end at the opening for the ramp or the stair.
+        const open = storey === 0 ? lowHole : storey === 1 ? midHole : { x0: ARK.hatch.x0, x1: ARK.hatch.x1, z0: ARK.hatch.zBottom, z1: ARK.hatch.zTop };
+        const across = (y: number, z: number, half: number): void => {
+          if (z > open.z0 - 0.3 && z < open.z1 + 0.3) {
+            parts.push(slab(-IX, y, z - half, open.x0 - 0.1, storeyTop, z + half, false));
+            parts.push(slab(open.x1 + 0.1, y, z - half, IX, storeyTop, z + half, false));
+          } else parts.push(slab(-IX, y, z - half, IX, storeyTop, z + half, false));
+        };
+        for (let z = -IZ + 6; z < IZ - 3; z += 20 * CUBIT) across(beamY, z, 0.17);
         for (const x of [-4.6, 4.6]) parts.push(slab(x - 0.16, beamY - 0.2, -IZ, x + 0.16, storeyTop, IZ));
         for (let z = -IZ + 6 + 5 * CUBIT; z < IZ - 1; z += 5 * CUBIT) {
           if (Math.abs(((z + IZ - 6) / (20 * CUBIT)) % 1) < 0.05) continue;
-          const open = storey === 0 ? lowHole : storey === 1 ? midHole : { x0: ARK.hatch.x0, x1: ARK.hatch.x1, z0: ARK.hatch.zBottom, z1: ARK.hatch.zTop };
-          if (z > open.z0 - 0.3 && z < open.z1 + 0.3) {
-            parts.push(slab(-IX, beamY + 0.12, z - 0.08, open.x0 - 0.1, storeyTop, z + 0.08, false));
-            parts.push(slab(open.x1 + 0.1, beamY + 0.12, z - 0.08, IX, storeyTop, z + 0.08, false));
-          } else parts.push(slab(-IX, beamY + 0.12, z - 0.08, IX, storeyTop, z + 0.08, false));
+          across(beamY + 0.12, z, 0.08);
         }
         add(mergeSlabs(parts), this.timberMat, g, false, true);
         g.visible = false;
@@ -319,7 +353,10 @@ export class Ark implements SceneModule {
         const t0 = i / steps;
         const z0 = h.zBottom + (h.zTop - h.zBottom) * t0;
         const y0 = F2 + (ARK.roofY - F2) * t0;
-        rp.push(slab(h.x0, y0, z0, h.x1, y0 + (ARK.roofY - F2) / steps, z0 + (h.zTop - h.zBottom) / steps, false));
+        const tread = slab(h.x0, y0, z0, h.x1, y0 + (ARK.roofY - F2) / steps, z0 + (h.zTop - h.zBottom) / steps, false);
+        // One walks up the slope below them.
+        tread.userData.solid = false;
+        rp.push(tread);
       }
       // Hand rails along the ramps.
       const railRuns: Array<[number, number, number, number, number, number]> = [
@@ -335,6 +372,7 @@ export class Ark implements SceneModule {
 
       this.hold = buildHold(u, q.level);
       this.hold.storeys.forEach((g, i) => this.interiorParts[i].add(g));
+      this.hold.things.forEach(each);
     }
 
     // ------------------------------------------------- roof and the window gap
@@ -374,6 +412,7 @@ export class Ark implements SceneModule {
         windowPosts.setMatrixAt(i, o.matrix);
       });
       windowPosts.instanceMatrix.needsUpdate = true;
+      each(windowPosts);
       this.roof.add(windowPosts);
       // Lamplight in the gap, seen only from outside (the planes face outward).
       const gh = ARK.windowTop - ARK.wallTop;
@@ -385,6 +424,7 @@ export class Ark implements SceneModule {
         new PlaneGeometry(HB * 2 - 1, gh).rotateY(Math.PI).translate(0, gy, -HL + 0.42),
       ];
       const gap = mergeSlabs(sides);
+      gap.userData = {};
       const at = gap.getAttribute('position');
       const tint = new Float32Array(at.count * 3);
       for (let i = 0; i < at.count; i++) {
@@ -505,9 +545,6 @@ export class Ark implements SceneModule {
       const ramp = slope('ramp', r.xOuter, r.xInner, r.zLow, 0, r.zHigh, ARK.door.sill, false);
       this.rampSurfaces.push(this.doorSurface, landing, ramp);
       S.push(this.doorSurface, landing, ramp);
-
-      // The hull blocks walkers on the ground.
-      this.exterior.push({ kind: 'box', space: 'ark', x: 0, z: 0, halfX: HB + 0.3, halfZ: HL + 0.3, yaw: 0, yMin: -3, yMax: ARK.roofY + 1 });
     }
 
     // ------------------------------------------------------------ interactables
@@ -605,15 +642,10 @@ export class Ark implements SceneModule {
     this.doorOpen = ctx.jumped ? (ramp ? 1 : 0) : damp(this.doorOpen, ramp ? 1 : 0, 1.5, ctx.dt);
     this.doorPivot.rotation.y = -this.doorOpen * 1.6;
     this.doorPivot.visible = b > 0.93;
+    const { yaw } = Object.assign(this.door, { yaw: this.doorPivot.rotation.y });
+    this.door.x = this.doorPivot.position.x + Math.sin(yaw) * this.door.halfZ;
+    this.door.z = this.doorPivot.position.z + Math.cos(yaw) * this.door.halfZ;
     this.rampGroup.visible = ramp;
-
-    // The hull only blocks walkers on the ground once its walls stand.
-    const hull = this.exterior[0];
-    if (hull) {
-      const solid = b > 0.3;
-      hull.yMin = solid ? -3 : -1e6;
-      hull.yMax = solid ? ARK.roofY + 1 : -1e6;
-    }
 
     const built = b > 0.97;
     for (const s of this.surfaces) s.enabled = built;

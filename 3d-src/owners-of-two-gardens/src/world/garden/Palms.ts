@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Solid } from '../../controls/solid/solids';
 import { createRng } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
@@ -163,6 +164,8 @@ function trunkGeometry(sides: number, bunches: number): THREE.BufferGeometry {
 export class Palms {
   readonly object = new THREE.Group();
   readonly placements: Placement[];
+  /** Trunks, which lean a little, and crowns. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -251,6 +254,7 @@ export class Palms {
       pos.set(p.x, sampleGrid(opts.grid, p.x, p.z) - 0.15, p.z);
       sc.set(p.scale, p.scale * (0.92 + p.r * 0.18), p.scale);
       m.compose(pos, qq, sc);
+      this.addSolid(p, pos.y, sc.y);
       frondMesh.setMatrixAt(i, m);
       trunkMesh.setMatrixAt(i, m);
       frondMesh.setColorAt(i, tint.setRGB(0.95 + p.r * 0.12, 1, 0.9 + p.r * 0.1));
@@ -261,6 +265,17 @@ export class Palms {
       im.computeBoundingSphere();
     }
     this.object.add(frondMesh, trunkMesh);
+  }
+
+  private addSolid(p: Placement, base: number, tall: number): void {
+    const c = Math.cos(p.rot);
+    const s = Math.sin(p.rot);
+    for (let i = 0; i < 4; i++) {
+      const lean = 0.7 * ((i + 0.5) / 4) ** 2 * p.scale;
+      this.solids.push({ kind: 'rect', x: p.x + lean * c, z: p.z - lean * s, hw: (0.34 + i * 0.03) * p.scale, hd: 0.34 * p.scale, rot: p.rot, y0: base + (i / 4) * H * tall, y1: base + ((i + 1) / 4) * H * tall });
+    }
+    // Withered fronds hang lower, but not farther out.
+    this.solids.push({ kind: 'circle', x: p.x + 0.7 * p.scale * c, z: p.z - 0.7 * p.scale * s, r: 4.9 * p.scale, y0: base + (H - 4.4) * tall, y1: base + (H + 2.4) * tall });
   }
 
   dispose(): void {

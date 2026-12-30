@@ -1,13 +1,17 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Obstacle } from '../../controls/Collision';
 
 /**
  * Collects simple shapes (boxes, cylinders, quads) for one material and merges
  * them into a single non-indexed geometry. UVs are computed from positions in
  * metres (`tile` metres per texture repeat), so masonry and floor textures keep
  * one scale across walls of any size. Every part carries a vertex colour tint.
+ * What is built is also remembered as a solid thing (`solids`, local to the place),
+ * so that nobody and no camera passes through anything that is drawn.
  */
 export class Batch {
+  readonly solids: Obstacle[] = [];
   private readonly parts: THREE.BufferGeometry[] = [];
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
@@ -19,6 +23,8 @@ export class Batch {
     readonly name: string,
     /** Metres per texture repeat for planar UVs (0 keeps the shape's own UVs). */
     private readonly tile = 4,
+    /** False for what lies flat on something else: water, panes, painted friezes. */
+    private readonly solid = true,
   ) {}
 
   get count(): number {
@@ -33,12 +39,22 @@ export class Batch {
   /** Box centred at (x, y, z), size (w, h, d), rotated by `rotY` about its centre. */
   box(x: number, y: number, z: number, w: number, h: number, d: number, rotY = 0, tint: THREE.ColorRepresentation = 0xffffff): void {
     if (w <= 0 || h <= 0 || d <= 0) return;
+    if (this.solid) this.solids.push({ kind: 'rect', x, z, hw: w / 2, hd: d / 2, rot: rotY, y0: y - h / 2, y1: y + h / 2 });
     const g = new THREE.BoxGeometry(w, h, d);
     this.add(g, x, y, z, rotY, tint);
   }
 
+  /** Four boxes around an opening: the outer corners, and the width of the sides. */
+  frame(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, side: number, tint: THREE.ColorRepresentation = 0xffffff): void {
+    this.boxMinMax(x0, y0, z0, x1, y1, z0 + side, tint);
+    this.boxMinMax(x0, y0, z1 - side, x1, y1, z1, tint);
+    this.boxMinMax(x0, y0, z0 + side, x0 + side, y1, z1 - side, tint);
+    this.boxMinMax(x1 - side, y0, z0 + side, x1, y1, z1 - side, tint);
+  }
+
   /** Vertical cylinder (or prism) standing on y0. */
   cylinder(x: number, y0: number, z: number, rTop: number, rBottom: number, h: number, segments = 12, tint: THREE.ColorRepresentation = 0xffffff, rotY = 0): void {
+    if (this.solid) this.solids.push({ kind: 'circle', x, z, r: Math.max(rTop, rBottom), y0, y1: y0 + h });
     const g = new THREE.CylinderGeometry(rTop, rBottom, h, segments, 1, false);
     this.add(g, x, y0 + h / 2, z, rotY, tint);
   }
@@ -47,18 +63,22 @@ export class Batch {
   cylinderX(x: number, y: number, z: number, r: number, length: number, segments = 10, tint: THREE.ColorRepresentation = 0xffffff, rotY = 0): void {
     const g = new THREE.CylinderGeometry(r, r, length, segments);
     g.rotateZ(Math.PI / 2);
-    this.add(g, x, y, z, rotY, tint);
+    this.geometry(g, x, y, z, rotY, tint);
   }
 
   sphere(x: number, y: number, z: number, r: number, tint: THREE.ColorRepresentation = 0xffffff, sx = 1, sy = 1, sz = 1): void {
     const g = new THREE.SphereGeometry(r, 12, 8);
     g.scale(sx, sy, sz);
-    this.add(g, x, y, z, 0, tint);
+    this.geometry(g, x, y, z, 0, tint);
   }
 
   /** Any geometry, transformed by position / rotation / scale. */
   geometry(g: THREE.BufferGeometry, x: number, y: number, z: number, rotY = 0, tint: THREE.ColorRepresentation = 0xffffff, scale = 1, rotX = 0, rotZ = 0): void {
     this.add(g, x, y, z, rotY, tint, scale, rotX, rotZ);
+    const last = this.parts[this.parts.length - 1];
+    last.computeBoundingBox();
+    const { min, max } = last.boundingBox as THREE.Box3;
+    if (this.solid) this.solids.push({ kind: 'rect', x: (min.x + max.x) / 2, z: (min.z + max.z) / 2, hw: (max.x - min.x) / 2, hd: (max.z - min.z) / 2, rot: 0, y0: min.y, y1: max.y });
   }
 
   /**

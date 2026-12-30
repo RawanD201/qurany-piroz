@@ -18,12 +18,13 @@ import { CHAPTERS, KINGS_DREAM_CHAPTER } from '../content/chapters';
 import { format, resolveLanguage, strings, setLocale } from '../i18n';
 import { Timeline } from '../narrative/Timeline';
 import { createFigureState, evaluateBlocking } from '../narrative/blocking';
-import { CameraDirector, keepClear } from './CameraDirector';
+import { CameraDirector } from './CameraDirector';
+import { dreamView } from './dreamView';
+import type { Path } from '../controls/solid/guard';
 import { Atmosphere } from '../env/Atmosphere';
 import { StageManager } from '../world/StageManager';
 import type { BaseStage } from '../world/stages/BaseStage';
 import { LAYOUTS } from '../world/stages/layouts';
-import { SYMBOLS } from '../world/stages/dream/layout';
 import { AudioEngine } from '../audio/AudioEngine';
 import { PlayerController } from '../controls/PlayerController';
 import { Interactions } from '../interaction/Interactions';
@@ -99,7 +100,7 @@ export class App {
   /** The dream explorer: open, and the symbol it highlights. */
   private dreamOpen = false;
   private dreamSymbol: DreamSymbolId | null = null;
-  private readonly dreamCam = { pos: new Vector3(), look: new Vector3(), ready: false };
+  private readonly dreamCam: { look: Vector3; ready: boolean; symbol: DreamSymbolId | null; path: Path | null; t: number } = { look: new Vector3(), ready: false, symbol: null, path: null, t: 1 };
   private debugView: { pos: [number, number, number]; look: [number, number, number] } | null = null;
 
   private readonly env: EnvState = createEnv();
@@ -281,7 +282,7 @@ export class App {
       this.interactions?.setStage(stage.interactables, stage.layout.ground);
       this.player?.setWalk(stage.walk);
     }
-    this.figureCount = evaluateBlocking({ layout: LAYOUTS[stageId], duration: shot.duration }, shot.actors, u, this.figures);
+    this.figureCount = evaluateBlocking({ layout: LAYOUTS[stageId], duration: shot.duration, ways: stage.waysOf(shot) }, shot.actors, u, this.figures);
     this.ctx.figures = this.figureCount === this.figures.length ? this.figures : this.figures.slice(0, this.figureCount);
     stage.figures.tear = this.env.tornShirt;
     this.ctx.highlight = this.dreamOpen ? this.dreamSymbol : null;
@@ -308,7 +309,6 @@ export class App {
     this.handleChapterEnd(dt);
     // Camera first (figures may be followed), then the world.
     const { shot, u, stage: stageId } = this.currentShot();
-    const layout = LAYOUTS[stageId];
     if (this.mode === 'free' && this.player && !this.dreamOpen) {
       this.player.update(this.fillCtx(dt));
     } else if (this.debugView) {
@@ -319,7 +319,7 @@ export class App {
     } else if (this.mode === 'intro') {
       this.placeAttractCamera(this.time);
     } else {
-      const lead = () => this.director.update(layout, shot, u, this.time, dt, this.reducedMotion);
+      const lead = () => this.director.update(stages.get(stageId), shot, u, this.time, dt, this.reducedMotion);
       if (this.player && this.mode === 'guided') this.player.followStory(Math.min(frameMs / 1000, 0.1), !this.timeline.playing, lead);
       else lead();
     }
@@ -593,35 +593,35 @@ export class App {
     if (open && !wasOpen) this.dreamCam.ready = false;
     if (!open && wasOpen) {
       this.lastShotKey = '';
-      if (this.mode === 'guided') this.director.blendFromCurrent(this.reducedMotion ? 0.3 : 1.2);
+      // Back to the story: gliding where it is in the same meadow, else a cut.
+      if (this.mode === 'guided' && this.timeline.shot.stage === 'dream') this.director.blendFromCurrent(this.reducedMotion ? 0.3 : 1.2);
+      else this.director.cancelBlend();
     }
   }
 
-  /** Frames the selected dream symbol (or all four) while the explorer is open. */
+  /** Shows the selected dream symbol (or all four) while the explorer is open. */
   private placeDreamCamera(dt: number): void {
-    const id = this.dreamSymbol;
     const tp = this.tmpV;
     const tl = this.tmpL;
-    if (id) {
-      const g = SYMBOLS[id];
-      const ears = id === 'green-ears' || id === 'dry-ears';
-      tl.set(g.center[0], ears ? 0.7 : 1.0, g.center[1]);
-      tp.set(g.center[0] + (ears ? 3.2 : 7), ears ? 1.6 : 3.4, g.center[1] + (ears ? 5.5 : 11));
-    } else {
-      tl.set(-8, 0.8, -3);
-      tp.set(-2, 6.5, 19);
-    }
-    keepClear(LAYOUTS.dream, tp);
+    dreamView(this.dreamSymbol, tp, tl);
     const c = this.dreamCam;
-    if (!c.ready) {
-      c.pos.copy(tp);
-      c.look.copy(tl);
+    const guard = this.stages!.get('dream').guard;
+    if (!c.ready || c.symbol !== this.dreamSymbol) {
+      // From one group to the next on a way that touches nothing; where there is none, at once.
+      c.path = c.ready ? guard.route({ x: this.camera.position.x, y: this.camera.position.y, z: this.camera.position.z }, { x: tp.x, y: tp.y, z: tp.z }) : null;
+      c.t = c.path ? 0 : 1;
+      c.symbol = this.dreamSymbol;
+      if (!c.path) {
+        guard.reset();
+        c.look.copy(tl);
+      }
       c.ready = true;
     }
     const k = this.reducedMotion ? 20 : 2.4;
-    c.pos.set(damp(c.pos.x, tp.x, k, dt), damp(c.pos.y, tp.y, k, dt), damp(c.pos.z, tp.z, k, dt));
+    c.t = damp(c.t, 1, k, dt);
     c.look.set(damp(c.look.x, tl.x, k, dt), damp(c.look.y, tl.y, k, dt), damp(c.look.z, tl.z, k, dt));
-    this.camera.position.copy(c.pos);
+    this.camera.position.copy(c.path ? c.path(c.t) : tp);
+    guard.keep(this.camera.position, dt);
     this.camera.up.set(0, 1, 0);
     this.camera.lookAt(c.look);
     if (Math.abs(this.camera.fov - 46) > 0.01) {

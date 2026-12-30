@@ -8,7 +8,7 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { CAMP_U, HALT_U } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { elephantGeometry, elephantMaterial } from './elephantModel';
-import { type Formation, type Placed, UNIT_D, UNIT_W, formation, placeOnRoute } from './formation';
+import { type Flight, type Formation, type Placed, type Soldier, UNIT_D, UNIT_W, blockSoldiers, flights, formation, placeOnRoute } from './formation';
 import { MAX_UNITS, createSoldierUniforms, soldierGeometry, soldierMaterials, standardGeometry, type SoldierUniforms } from './soldiers';
 
 /** An oriented box around a formation block (for picking and collision). rot = heading. */
@@ -59,6 +59,11 @@ export class Army {
   private readonly materials: THREE.Material[] = [];
   private _state: ArmyFormation = 'hidden';
   private _headU = HALT_U;
+  /** Every man of every block, and how he flees. */
+  readonly men: Soldier[][];
+  readonly runs: Flight[][];
+  /** Someone who walks about: the army does not march into them, but waits. */
+  visitor: { x: number; z: number } | null = null;
   private march: { from: number; to: number; t: number; dur: number } | null = null;
   private speed = 0;
   private kneelTarget = 0;
@@ -94,19 +99,20 @@ export class Army {
     // Soldiers.
     const geo = soldierGeometry(q.level === 'low' ? 4 : q.level === 'medium' ? 5 : 6);
     const data = new Float32Array(F.total * 4);
+    const run = new Float32Array(F.total * 4);
+    this.men = F.units.map((u) => blockSoldiers(u, rng));
+    this.runs = F.units.map((u, i) => flights(u, this.men[i]));
     let k = 0;
-    for (const u of F.units) {
-      for (let r = 0; r < u.rows; r++) {
-        for (let f = 0; f < u.files; f++) {
-          data[k * 4] = u.id;
-          data[k * 4 + 1] = (f - (u.files - 1) / 2) * (UNIT_W / u.files);
-          data[k * 4 + 2] = (r - (u.rows - 1) / 2) * (UNIT_D / u.rows);
-          data[k * 4 + 3] = rng();
-          k++;
-        }
-      }
-    }
+    F.units.forEach((u, i) => {
+      this.men[i].forEach((s, j) => {
+        const f = this.runs[i][j];
+        data.set([u.id, s.side, s.back, s.seed], k * 4);
+        run.set([f.start, f.seconds, f.lane, f.fall], k * 4);
+        k++;
+      });
+    });
     geo.setAttribute('aSoldier', new THREE.InstancedBufferAttribute(data, 4));
+    geo.setAttribute('aFlight', new THREE.InstancedBufferAttribute(run, 4));
     const sm = soldierMaterials(opts.shared, this.su, 'Soldiers');
     this.materials.push(sm.material, sm.depth);
     this.soldiers = new THREE.InstancedMesh(geo, sm.material, F.total);
@@ -122,14 +128,17 @@ export class Army {
     // One plain standard per block, at its front right.
     const sg = standardGeometry();
     const sd = new Float32Array(F.units.length * 4);
+    const sr = new Float32Array(F.units.length * 4);
     F.units.forEach((u, i) => {
       sd[i * 4] = u.id;
       sd[i * 4 + 1] = -UNIT_W / 2 - 0.9;
       sd[i * 4 + 2] = -UNIT_D / 2 + 0.6;
-      // A seed that never flees (see GLSL_SOLDIER): the standard falls where it stood.
       sd[i * 4 + 3] = 0.05 + (i % 7) * 0.003;
+      // It is not carried off: the standard falls where it stood.
+      sr[i * 4 + 3] = 1.2 + (i % 7) * 0.12;
     });
     sg.setAttribute('aSoldier', new THREE.InstancedBufferAttribute(sd, 4));
+    sg.setAttribute('aFlight', new THREE.InstancedBufferAttribute(sr, 4));
     const stm = soldierMaterials(opts.shared, this.su, 'Standards');
     this.materials.push(stm.material, stm.depth);
     this.standards = new THREE.InstancedMesh(sg, stm.material, F.units.length);
@@ -220,6 +229,24 @@ export class Army {
     }
     const visible = f !== 'hidden';
     this.object.visible = visible;
+    // A camera that follows the army looks for it before the next update.
+    this.locate();
+  }
+
+  /** The lead elephant and the middle of the army, where they are now. */
+  private locate(): void {
+    const F = this.formation;
+    let cx = 0;
+    let cz = 0;
+    for (const u of F.units) {
+      const p = placeOnRoute(this._headU, u.back, u.side, this.placed);
+      cx += p.x / F.units.length;
+      cz += p.z / F.units.length;
+    }
+    this.center.set(cx, this.ground(cx, cz) + 2, cz);
+    const lead = F.elephants[0];
+    const p = placeOnRoute(this._headU, lead.back, lead.side, this.placed);
+    this.head.set(p.x, this.ground(p.x, p.z) + 2.4 - this.kneel * 1.2, p.z);
   }
 
   /** The lead elephant kneels (a traditional report — see the "elephant" panel). */
@@ -261,6 +288,19 @@ export class Army {
     return out.copy(subject === 'elephant' ? this.head : this.center);
   }
 
+  /** Whether the visitor stands right in front of a block or an elephant (`ahead`: metres along the way). */
+  private metBy(ahead: number): boolean {
+    const v = this.visitor;
+    if (!v) return false;
+    const near = (p: { x: number; z: number }, rot: number, hw: number, hd: number, forward: number): boolean => {
+      const [c, s] = [Math.cos(rot), Math.sin(rot)];
+      const [dx, dz] = [v.x - p.x, v.z - p.z];
+      const [lx, lz] = [dx * c - dz * s, dx * s + dz * c + forward + ahead / 2];
+      return Math.abs(lx) < hw + 0.45 && Math.abs(lz) < hd + 0.45 + Math.abs(ahead) / 2;
+    };
+    return this.boxes.some((b) => near(b, b.rot, b.hw, b.hd, 0)) || this.spots.some((e) => near(e, e.heading, 1.2, 2.85, 0.75));
+  }
+
   private ground(x: number, z: number): number {
     return sampleGrid(this.opts.grid, x, z);
   }
@@ -275,7 +315,9 @@ export class Army {
     let speed = 0;
     if (this.march) {
       const M = this.march;
-      if (M.t < M.dur) {
+      if (M.t < M.dur && this.metBy(M.to < M.from ? 1.6 : -1.6)) {
+        speed = 0;
+      } else if (M.t < M.dur) {
         const prevU = this._headU;
         M.t = Math.min(M.dur, M.t + dt);
         this._headU = M.from + (M.to - M.from) * easeInOutSine(M.t / M.dur);
@@ -292,8 +334,6 @@ export class Army {
     const F = this.formation;
     const A = this.su.uUnitA.value;
     const B = this.su.uUnitB.value;
-    let cx = 0;
-    let cz = 0;
     let standing = 0;
     F.units.forEach((u, i) => {
       const p = placeOnRoute(this._headU, u.back, u.side, this.placed);
@@ -312,14 +352,10 @@ export class Army {
       box.standing = since < 0;
       box.y1 = y + (fallen ? 0.7 : 2.7);
       if (box.standing) standing++;
-      cx += p.x;
-      cz += p.z;
     });
     for (let i = F.units.length; i < MAX_UNITS; i++) A[i].set(0, -10000, 0, 0);
     this.su.uSettled.value = this.settled;
-    cx /= F.units.length;
-    cz /= F.units.length;
-    this.center.set(cx, this.ground(cx, cz) + 2, cz);
+    this.locate();
     this.marching = clamp01(walkSpeed / MARCH_SPEED) * (standing / F.units.length);
 
     // Elephants and riders.
@@ -341,7 +377,6 @@ export class Army {
       spot.y = y;
       spot.z = p.z;
       spot.heading = p.heading;
-      if (el.lead) this.head.set(p.x, y + 2.4 - kn * 1.2, p.z);
 
       // Rider: seated on the neck; once the stones reach the head of the army, slides down and lies beside the elephant.
       const since = leadSince < 0 ? -1 : leadSince - (0.8 + i * 0.37);

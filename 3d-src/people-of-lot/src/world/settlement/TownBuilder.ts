@@ -8,6 +8,7 @@
 import { CircleGeometry, Color, type BufferGeometry } from 'three';
 import { awning, basket, blockRings, box, heap, houseRings, jar, logs, mud, paint, pole, rot, sack } from '../../build/kit';
 import type { SurfaceKind } from '../../build/surfaces';
+import type { Obstacle } from '../../controls/obstacles';
 import { clamp } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { QualityLevel } from '../../core/types';
@@ -42,11 +43,22 @@ interface Face {
   sign: number;
 }
 
+/** What a piece takes up along the axes of the house it belongs to: least x, y, z, then greatest. */
+type Extent = [number, number, number, number, number, number];
+/** What stands out from a wall by less than this needs no place of its own in the list of solid things (m). */
+const FLUSH = 0.12;
+
 export class TownBuilder {
   readonly out = new UnitBuilder();
   /** Rooftops where hearth smoke rises in the daytime. */
   readonly smoke: Array<[number, number, number]> = [];
+  /** Whatever of all this is solid, piece by piece as it is built. */
+  readonly solids: Obstacle[] = [];
   private rng = createRng(1);
+  /** The axes of what is being built, the walls it has so far, and the pieces that count as one. */
+  private axes = { x: 0, z: 0, yaw: 0 };
+  private walls: Extent[] = [];
+  private joined: Extent | null = null;
   private readonly step: number;
 
   constructor(
@@ -69,6 +81,52 @@ export class TownBuilder {
 
   private add(kind: SurfaceKind, g: BufferGeometry, tier: Tier = 'main', glow = 0): void {
     this.out.add(kind, g, tier, glow);
+    // Openings are only painted on.
+    if (kind === 'dark') return;
+    const e = this.extent(g);
+    if (!this.joined) this.solid(e, kind);
+    else for (let i = 0; i < 6; i++) this.joined[i] = (i < 3 ? Math.min : Math.max)(this.joined[i], e[i]);
+  }
+
+  /** What is built meanwhile takes up one place together: a row of beams, a ladder, a stack of logs. */
+  private together(kind: SurfaceKind, build: () => void): void {
+    this.joined = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    build();
+    const e = this.joined;
+    this.joined = null;
+    if (e[3] > e[0]) this.solid(e, kind);
+  }
+
+  private extent(g: BufferGeometry): Extent {
+    const { x, z, yaw } = this.axes;
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    const p = g.getAttribute('position');
+    const e: Extent = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < p.count; i++) {
+      const dx = p.getX(i) - x;
+      const dz = p.getZ(i) - z;
+      const at = [dx * c - dz * s, p.getY(i), dx * s + dz * c];
+      for (let k = 0; k < 3; k++) {
+        if (at[k] < e[k]) e[k] = at[k];
+        if (at[k] > e[k + 3]) e[k + 3] = at[k];
+      }
+    }
+    return e;
+  }
+
+  private solid(e: Extent, kind: SurfaceKind): void {
+    if (this.walls.some((w) => [0, 1, 2].every((k) => e[k] > w[k] - FLUSH && e[k + 3] < w[k + 3] + FLUSH))) return;
+    const [w, h, d] = [e[3] - e[0], e[4] - e[1], e[5] - e[2]];
+    if ((kind === 'adobe' || kind === 'masonry') && h > 1.8) this.walls.push(e);
+    const { yaw } = this.axes;
+    const [ox, oz] = rot((e[0] + e[3]) / 2, (e[2] + e[5]) / 2, yaw);
+    const at = { x: this.axes.x + ox, z: this.axes.z + oz, y0: e[1], y1: e[4] };
+    // Cloth stretched overhead: people walk under it with their heads against it.
+    const tag = kind === 'cloth' && e[1] > this.ground(at.x, at.z) + 1.2 ? 'cloth' : 'part';
+    const wide = Math.max(w, d);
+    if (wide < 0.95 && Math.abs(w - d) < wide * 0.2) this.solids.push({ kind: 'circle', tag, ...at, r: wide / 2 });
+    else this.solids.push({ kind: 'rect', tag, ...at, hw: w / 2, hd: d / 2, rot: yaw });
   }
 
   private ground(x: number, z: number): number {
@@ -88,8 +146,11 @@ export class TownBuilder {
     return [f.x + ox, f.z + oz];
   }
 
-  private unitFor(x: number, y: number, z: number, tumble: number, axis: number): void {
+  /** Begins a piece of the township that keeps together, built along the axes that `yaw` gives. */
+  private unitFor(x: number, y: number, z: number, tumble: number, axis: number, yaw: number): void {
     this.out.unit({ pivot: [x, y, z], axisAngle: axis, tumble });
+    this.axes = { x, z, yaw };
+    this.walls = [];
   }
 
   // ------------------------------------------------------------------ houses
@@ -97,7 +158,7 @@ export class TownBuilder {
   private building(b: Building): void {
     this.rng = createRng(Math.floor(b.seed * 1e9) + b.id * 7919);
     const { rng } = this;
-    this.unitFor(b.x, b.baseY, b.z, 1.0 + rng() * 2.1, rng() * Math.PI * 2);
+    this.unitFor(b.x, b.baseY, b.z, 1.0 + rng() * 2.1, rng() * Math.PI * 2, b.rot);
     const tint = this.pick(MUD).clone().multiplyScalar(0.92 + rng() * 0.14);
     if (b.kind === 'house') {
       this.house(b, tint);
@@ -153,7 +214,9 @@ export class TownBuilder {
       const along = (rng() - 0.5) * (side.len - 2.4);
       const [x, z] = this.at(side, along, 0.5);
       const y = this.ground(x, z);
-      for (const g of logs(x, y, z, side.yaw, 2 + Math.floor(rng() * 3), 1.4, WOOD_LIGHT, rng)) this.add('wood', g, 'fine');
+      this.together('wood', () => {
+        for (const g of logs(x, y, z, side.yaw, 2 + Math.floor(rng() * 3), 1.4, WOOD_LIGHT, rng)) this.add('wood', g, 'fine');
+      });
     }
   }
 
@@ -236,16 +299,18 @@ export class TownBuilder {
   private beams(f: Face, y: number, keep: number): void {
     const { rng } = this;
     if (rng() > keep + 0.35) return;
-    const n = Math.floor(f.len / 0.85);
-    for (let i = 0; i < n; i++) {
-      const a = -f.len / 2 + 0.5 + i * 0.85 + (rng() - 0.5) * 0.15;
-      if (a > f.len / 2 - 0.3) break;
-      const [ax, az] = this.at(f, a, -0.35);
-      const [bx, bz] = this.at(f, a + (rng() - 0.5) * 0.08, 0.16 + rng() * 0.26);
-      const by = y - 0.24 + (rng() - 0.5) * 0.05;
-      const r = 0.062 + rng() * 0.03;
-      this.add('wood', pole([ax, by, az], [bx, by - 0.02, bz], r, r * 0.92, WOOD, this.level === 'high' ? 6 : 5), this.level === 'low' ? 'fine' : 'main');
-    }
+    this.together('wood', () => {
+      const n = Math.floor(f.len / 0.85);
+      for (let i = 0; i < n; i++) {
+        const a = -f.len / 2 + 0.5 + i * 0.85 + (rng() - 0.5) * 0.15;
+        if (a > f.len / 2 - 0.3) break;
+        const [ax, az] = this.at(f, a, -0.35);
+        const [bx, bz] = this.at(f, a + (rng() - 0.5) * 0.08, 0.16 + rng() * 0.26);
+        const by = y - 0.24 + (rng() - 0.5) * 0.05;
+        const r = 0.062 + rng() * 0.03;
+        this.add('wood', pole([ax, by, az], [bx, by - 0.02, bz], r, r * 0.92, WOOD, this.level === 'high' ? 6 : 5), this.level === 'low' ? 'fine' : 'main');
+      }
+    });
   }
 
   private roofThings(b: Building, r: Block, roof: number): void {
@@ -286,17 +351,19 @@ export class TownBuilder {
     const foot = this.at(f, along, 0.95);
     const gy = this.ground(foot[0], foot[1]);
     const rise = roof + 1.1 - gy;
-    for (const s of [-0.24, 0.24]) {
-      const a = this.at(f, along + s, 0.95);
-      const b = this.at(f, along + s * 0.85, -0.12);
-      this.add('wood', pole([a[0], gy - 0.05, a[1]], [b[0], gy + rise, b[1]], 0.045, 0.035, WOOD_LIGHT, 6), 'fine');
-    }
-    for (let k = 1; k < rise / 0.34; k++) {
-      const t = (k * 0.34) / rise;
-      const a = this.at(f, along - 0.28, 0.95 - 1.07 * t);
-      const b = this.at(f, along + 0.28, 0.95 - 1.07 * t);
-      this.add('wood', pole([a[0], gy + rise * t, a[1]], [b[0], gy + rise * t, b[1]], 0.026, 0.026, WOOD_LIGHT, 5), 'fine');
-    }
+    this.together('wood', () => {
+      for (const s of [-0.24, 0.24]) {
+        const a = this.at(f, along + s, 0.95);
+        const b = this.at(f, along + s * 0.85, -0.12);
+        this.add('wood', pole([a[0], gy - 0.05, a[1]], [b[0], gy + rise, b[1]], 0.045, 0.035, WOOD_LIGHT, 6), 'fine');
+      }
+      for (let k = 1; k < rise / 0.34; k++) {
+        const t = (k * 0.34) / rise;
+        const a = this.at(f, along - 0.28, 0.95 - 1.07 * t);
+        const b = this.at(f, along + 0.28, 0.95 - 1.07 * t);
+        this.add('wood', pole([a[0], gy + rise * t, a[1]], [b[0], gy + rise * t, b[1]], 0.026, 0.026, WOOD_LIGHT, 5), 'fine');
+      }
+    });
   }
 
   /** A strip of shade in front of the door, on two poles. */
@@ -390,7 +457,9 @@ export class TownBuilder {
           this.add('clay', jar(i, jx, jy - 0.03, jz, 0.55 + rng() * 0.4, rng() * 6, this.pick(CLAY), 10), 'fine');
         }
         const [lx, ly, lz] = inside(free[0] - toward[0] * 0.02, free[1] + toward[1] * 1.3);
-        for (const g of logs(lx, ly, lz, b.rot + Math.PI / 2, 2, 0.9, WOOD_LIGHT, rng)) this.add('wood', g, 'fine');
+        this.together('wood', () => {
+          for (const g of logs(lx, ly, lz, b.rot + Math.PI / 2, 2, 0.9, WOOD_LIGHT, rng)) this.add('wood', g, 'fine');
+        });
       }
     }
   }
@@ -448,18 +517,20 @@ export class TownBuilder {
       const [x, z] = this.at(f, -half + (i * 2 * half) / (n - 1), depth);
       this.add('wood', pole([x, this.ground(x, z) - 0.2, z], [x, y - 0.05, z], 0.08, 0.065, WOOD, 7));
     }
-    const a = this.at(f, -half - 0.3, depth);
-    const b = this.at(f, half + 0.3, depth);
-    this.add('wood', pole([a[0], y, a[1]], [b[0], y, b[1]], 0.085, 0.075, WOOD, 7));
-    const m = Math.floor((half * 2) / 0.6);
-    for (let i = 0; i <= m; i++) {
-      const s = -half + (i * 2 * half) / m;
-      const p = this.at(f, s, -0.1);
-      const q = this.at(f, s + (rng() - 0.5) * 0.1, depth + 0.3 + rng() * 0.2);
-      this.add('wood', pole([p[0], y + 0.16, p[1]], [q[0], y + 0.11, q[1]], 0.045, 0.04, WOOD_LIGHT, 5), 'fine');
-    }
-    const c = this.at(f, 0, depth / 2);
-    this.add('cloth', mud({ w: half * 2 + 0.3, d: depth + 0.35, radius: 0.08, wobble: 0.06, ragged: 0.05, step: 0.9, rings: [[0, 0], [0.02, 0.09], [0.1, 0.13]] }, c[0], y + 0.18, c[1], f.yaw, STRAW.clone().multiplyScalar(0.72)));
+    this.together('wood', () => {
+      const a = this.at(f, -half - 0.3, depth);
+      const b = this.at(f, half + 0.3, depth);
+      this.add('wood', pole([a[0], y, a[1]], [b[0], y, b[1]], 0.085, 0.075, WOOD, 7));
+      const m = Math.floor((half * 2) / 0.6);
+      for (let i = 0; i <= m; i++) {
+        const s = -half + (i * 2 * half) / m;
+        const p = this.at(f, s, -0.1);
+        const q = this.at(f, s + (rng() - 0.5) * 0.1, depth + 0.3 + rng() * 0.2);
+        this.add('wood', pole([p[0], y + 0.16, p[1]], [q[0], y + 0.11, q[1]], 0.045, 0.04, WOOD_LIGHT, 5), 'fine');
+      }
+      const c = this.at(f, 0, depth / 2);
+      this.add('cloth', mud({ w: half * 2 + 0.3, d: depth + 0.35, radius: 0.08, wobble: 0.06, ragged: 0.05, step: 0.9, rings: [[0, 0], [0.02, 0.09], [0.1, 0.13]] }, c[0], y + 0.18, c[1], f.yaw, STRAW.clone().multiplyScalar(0.72)));
+    });
   }
 
   // ------------------------------------------------------------------ the enclosure
@@ -472,7 +543,7 @@ export class TownBuilder {
     const fine = this.level !== 'low';
     for (const s of segments) {
       const y = this.ground(s.x, s.z) - 0.2;
-      this.unitFor(s.x, y, s.z, 1.2 + rng() * 1.2, -s.rot + (rng() < 0.5 ? 0 : Math.PI));
+      this.unitFor(s.x, y, s.z, 1.2 + rng() * 1.2, -s.rot + (rng() < 0.5 ? 0 : Math.PI), s.rot);
       // Mud brick on a footing of field stones, each stretch with a face of its own.
       const h = s.height + 1.6;
       const tone = tint.clone().multiplyScalar(0.93 + rng() * 0.14);
@@ -486,7 +557,7 @@ export class TownBuilder {
     }
     towers.forEach((t, i) => {
       const y = this.ground(t.x, t.z) - 0.2;
-      this.unitFor(t.x, y, t.z, 1.4 + rng(), rng() * 6.28);
+      this.unitFor(t.x, y, t.z, 1.4 + rng(), rng() * 6.28, t.rot);
       this.add('adobe', mud({ w: t.size, d: t.depth, step: this.step, radius: 0.3, wobble: 0.05, rings: houseRings(0, t.height + 1.6, 0.75, 0.34) }, t.x, y - 1.6, t.z, t.rot, tint));
       this.add('masonry', mud({ w: t.size + 0.3, d: t.depth + 0.3, step: this.step, radius: 0.3, wobble: 0.05, ragged: 0.1, rings: blockRings(0, 2.75, 0.05, 0.1) }, t.x, y - 1.6, t.z, t.rot, STONE));
       const top = y + t.height;
@@ -495,10 +566,12 @@ export class TownBuilder {
         const yaw = t.rot + (side * Math.PI) / 2;
         // Rounded merlons along the parapet.
         const n = fine ? Math.max(2, Math.round((along - 0.9) / 1.05)) : 0;
-        for (let k = 0; k < n; k++) {
-          const [mx, mz] = rot(-along / 2 + 0.75 + (k * (along - 1.5)) / (n - 1), through / 2 - 0.5, yaw);
-          this.add('adobe', mud({ w: 0.62, d: 0.34, radius: 0.12, wobble: 0.02, step: 9, rings: blockRings(0, 0.62, 0.04, 0.16) }, t.x + mx, top + 0.66, t.z + mz, yaw, tint));
-        }
+        this.together('adobe', () => {
+          for (let k = 0; k < n; k++) {
+            const [mx, mz] = rot(-along / 2 + 0.75 + (k * (along - 1.5)) / (n - 1), through / 2 - 0.5, yaw);
+            this.add('adobe', mud({ w: 0.62, d: 0.34, radius: 0.12, wobble: 0.02, step: 9, rings: blockRings(0, 0.62, 0.04, 0.16) }, t.x + mx, top + 0.66, t.z + mz, yaw, tint));
+          }
+        });
         const [ox, oz] = rot(0, through / 2, yaw);
         const f: Face = { x: t.x + ox, z: t.z + oz, yaw, len: along, sign: 1 };
         if (t.gate) this.window(f, 0, -0.26, y + 4.3, side % 2);
@@ -516,7 +589,7 @@ export class TownBuilder {
     const near = segments.reduce((a, b) => (Math.hypot(b.x - x, b.z - z) < Math.hypot(a.x - x, a.z - z) ? b : a));
     const y = this.ground(x, z);
     const yaw = near.rot;
-    this.unitFor(x, y, z, 1.5, yaw);
+    this.unitFor(x, y, z, 1.5, yaw, yaw);
     const h = 2.5;
     for (const s of [-1, 1]) {
       for (const d of [-0.95, 0, 0.95]) {
@@ -576,7 +649,7 @@ export class TownBuilder {
     const { rng } = this;
     const { x: wx, z: wz } = LOCATIONS.well;
     const y = this.ground(wx, wz);
-    this.unitFor(wx, y, wz, 1.8, 0.7);
+    this.unitFor(wx, y, wz, 1.8, 0.7, 0);
     const n = 14;
     for (let course = 0; course < 3; course++) {
       for (let i = 0; i < n; i++) {
@@ -614,7 +687,7 @@ export class TownBuilder {
     const { rng } = this;
     STALLS.forEach((st, i) => {
       const gy = this.ground(st.x, st.z);
-      this.unitFor(st.x, gy, st.z, 1.6 + rng(), rng() * 6.28);
+      this.unitFor(st.x, gy, st.z, 1.6 + rng(), rng() * 6.28, st.yaw);
       const f: Face = { x: st.x, z: st.z, yaw: st.yaw, len: 3.5, sign: 1 };
       // Four crooked poles and a cloth of undyed wool or goat hair.
       const tops: Array<[number, number, number]> = [];
@@ -656,7 +729,8 @@ export class TownBuilder {
         }
       }
       for (let k = 0; k < 4; k++) {
-        const [x, z] = this.at(f, -1.2 + k * 0.72 + (rng() - 0.5) * 0.15, -0.85 + (rng() - 0.5) * 0.2);
+        // Far enough back to leave room for the keeper.
+        const [x, z] = this.at(f, -1.2 + k * 0.72 + (rng() - 0.5) * 0.15, -1.22 + (rng() - 0.5) * 0.16);
         const y = this.ground(x, z);
         if (rng() < 0.5) this.add('clay', jar(0, x, y - 0.03, z, 0.7 + rng() * 0.35, rng() * 6, this.pick(CLAY)), 'fine');
         else this.add('cloth', sack(x, y - 0.02, z, 1 + rng() * 0.25, this.pick(UNDYED_CLOTH)), 'fine');
@@ -674,7 +748,7 @@ export class TownBuilder {
       [LOCATIONS.eastGate.x - 11, LOCATIONS.eastGate.z - 6.8, -0.1],
     ]) {
       const y = this.ground(x, z);
-      this.unitFor(x, y, z, 1.5, yaw);
+      this.unitFor(x, y, z, 1.5, yaw, yaw);
       const put = (lx: number, lz: number, sx: number, sz: number, h: number, up: number): void => {
         const [ox, oz] = rot(lx, lz, yaw);
         this.add('stone', mud({ w: sx, d: sz, radius: 0.05, wobble: 0.02, step: 1.2, rings: blockRings(0, h, 0.02, 0.05) }, x + ox, y + up, z + oz, yaw, STONE));

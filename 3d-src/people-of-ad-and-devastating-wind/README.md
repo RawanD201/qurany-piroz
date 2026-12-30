@@ -56,7 +56,9 @@ relocatable build. "Return to the website" links to `/`; set
   between **Before**, **The storm** and **Aftermath**. "The storm" runs the
   whole sequence live while you walk: watch the cloud approach from the dunes,
   the walls or a high place, stand in the streets as it arrives, and pause or
-  resume it at any time. Walking into the wind is slower.
+  resume it at any time. Walking into the wind is slower. Nothing solid lets
+  the visitor, the people, the herd or any camera through, also not while the
+  settlement falls (`src/controls/solid/`).
 * **The settlement (reconstruction)** — a walled town with four gateways,
   341 deterministic buildings (225 tower houses, 4 palaces, 33 courtyard houses, 79 low houses) with
   procedural windows, a paved plaza with market stalls, a hall of fifty
@@ -125,9 +127,10 @@ people-of-ad-and-devastating-wind/
 │   │   ├── textures.ts        procedural plaster, ground detail, ground map
 │   │   ├── environment/       sky, time of day + storm light, terrain, vegetation
 │   │   ├── settlement/        merged settlement mesh with per-unit collapse, rubble, water
-│   │   ├── characters/        silhouettes, townspeople, herd
+│   │   ├── characters/        silhouettes, townspeople, herd, how they go round each other
 │   │   └── effects/           storm particles, dust wall, loose objects, dust veil, bursts
 │   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   │   └── solid/             what is solid and how high, who stands where, the camera's guard
 │   ├── interaction/           picking (incl. the cloud and the wind), hotspot markers
 │   ├── narrative/             chapters, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape

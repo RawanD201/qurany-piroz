@@ -336,6 +336,18 @@ export function courtFloor(lx: number, lz: number): number | null {
   return null;
 }
 
+/** How high grass, flower beds, kerbs and the paved way lie on the floor of the courtyard. */
+export function courtCover(lx: number, lz: number): number {
+  const x = Math.abs(lx);
+  if (x <= 4 && lz >= -1) return 0.04;
+  if (x >= 8 && x <= 30 && lz >= 2 && lz <= 6) return 0.2;
+  for (const [z0, z1] of [[8, 44], [52, 88]]) {
+    if (x < 6 || x > 44 || lz < z0 || lz > z1) continue;
+    return x < 6.3 || x > 43.7 || lz < z0 + 0.3 || lz > z1 - 0.3 ? 0.3 : 0.16;
+  }
+  return 0;
+}
+
 let courtTreeCache: GardenTree[] | null = null;
 
 /** Cypress rows along the axis, olive groves in the quarters, palms and shrubs (artistic). */
@@ -484,12 +496,14 @@ export const HOOPOE_ARRIVE_PATH: P3[] = [p(cx(36), 26, 150), p(cx(14), 18, 90), 
 /** Into the Queen's hall through the doorway, over the throne room, up to a high ledge. */
 export const HOOPOE_DELIVER_PATH: P3[] = [
   p(sx(-14), 22, 90),
-  p(sx(-6), 18, 60),
+  p(sx(-6), 18.5, 60),
+  // Over the lintels of the gateway.
+  p(sx(-2.5), 16.5, 36),
   p(sx(0), 9.5, 14),
   p(sx(0), 8.5, -10),
   p(sx(0), 8, -33),
   p(sx(-4), 12, -31),
-  p(sx(-8), 15.5, -25),
+  p(sx(-7.4), 16.9, -25.4),
   PLACES.shebaHoopoeLedge,
 ];
 /** Where the letter is let fall: above the floor before the dais (27:28 "throw it down unto them"). */
@@ -531,6 +545,13 @@ export function alongPath(path: Array<[number, number]>, u: number): { x: number
   }
   const [x, z] = path[path.length - 1];
   return { x, z, dx: 0, dz: 1 };
+}
+
+/** Like alongPath, but straight on before the start of the path and past its end. */
+export function beyondPath(path: Array<[number, number]>, u: number): { x: number; z: number; dx: number; dz: number } {
+  const p = alongPath(path, u);
+  const over = u < 0 ? u : Math.max(0, u - pathLength(path));
+  return { ...p, x: p.x + p.dx * over, z: p.z + p.dz * over };
 }
 
 export function pathLength(path: Array<[number, number]>): number {

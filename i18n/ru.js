@@ -21,7 +21,7 @@ QPI18n.register('ru', {
   "index.makkah": "Мекка (VI век)",
   "index.makkahNote": "Город около 600 года в 3D, днём и ночью",
   "index.madinah": "Медина (Ясриб)",
-  "index.madinahNote": "Оазис около 622 года в 3D, днём и ночью",
+  "index.madinahNote": "Оазис около 622 и 630 годов в 3D, днём и ночью",
   "index.explore3d": "Исследовать в 3D",
   "index.explore3dNote": "Харам и коранические повествования в 3D — прямо в браузере",
   "index.explore3dShort": "3D",

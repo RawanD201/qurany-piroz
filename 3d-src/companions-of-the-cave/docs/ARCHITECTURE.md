@@ -87,14 +87,17 @@ lights, exposure), blends to the averaged look, and writes shared uniforms.
 Faceless figures (`characters/figures.ts`): the travelling group or the one
 sent to the city (`Companions.ts`, hidden once inside the cave), and the
 people of the city (`Crowd.ts`, walking the streets or gathered at the
-terrace). `overlays/BuildingOutline.ts` shows only a faint symbolic outline
+terrace). They walk round each other (`traffic.ts`). `overlays/BuildingOutline.ts` shows only a faint symbolic outline
 while 18:21 is narrated.
 
 ## Interaction
 
-* `controls/Collision.ts` — the cave floor and walls come from the same
+* `controls/Collision.ts` — the cave's floor, walls and roof come from the same
   distance field; a **respectful distance** around the sleepers; the dog;
-  steep cliffs; city buildings and tree trunks standing in the current year.
+  steep cliffs; and the `solids` that the city and the vegetation list, as they
+  are in the current year (`controls/solid/solids.ts`).
+* `controls/solid/guard.ts` — keeps the story's camera out of all this and
+  leads its blends round it, or cuts where there is no open way.
 * `controls/PlayerController.ts` — first-person walker that chooses the cave
   floor or the hill above it from its feet height.
 * `interaction/Picker.ts` — semantic picking: raycast of small objects, then a

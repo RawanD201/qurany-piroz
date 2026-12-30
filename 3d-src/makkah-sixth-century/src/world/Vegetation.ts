@@ -8,13 +8,12 @@ import type { FrameContext, Obstacle, QualityProfile, SceneModule } from '../cor
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
-import { Flora, type Plant, type PlantKind } from '../plants/Flora';
+import { Flora, plantSolids, type Plant, type PlantKind } from '../plants/Flora';
 import { SANCTUARY_RADIUS } from './layout';
 import { MAKKAH_MAP, makkahLane, makkahOutside } from './makkahGround';
 import { TREE_ROWS } from './makkahMap';
 import { occupied } from './occupied';
 import { baseLevel, terrainHeight, terrainSlope } from './terrainHeight';
-import { walkable } from './walkArea';
 
 const grove = new SimplexNoise2D(6061);
 const TAU = Math.PI * 2;
@@ -98,12 +97,9 @@ export class Vegetation implements SceneModule {
     });
     this.object.add(this.flora.object);
 
-    const trunk: Partial<Record<PlantKind, number>> = { palm: 0.35, acacia: 0.3, rock: 0.75 };
-    for (const [kind, r] of Object.entries(trunk) as Array<[PlantKind, number]>) {
-      for (const p of plants[kind]) {
-        if (kind === 'rock' && p.scale < 0.55) continue;
-        if (walkable(p.x, p.z, 5)) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: r * p.scale + 0.1 });
-      }
+    for (const kind of ['palm', 'acacia', 'shrub', 'rock'] as const) {
+      // Small stones are stepped over.
+      for (const p of plants[kind]) if (kind !== 'rock' || p.scale > 0.45) this.obstacles.push(...plantSolids(kind, p, terrainHeight(p.x, p.z)));
     }
   }
 

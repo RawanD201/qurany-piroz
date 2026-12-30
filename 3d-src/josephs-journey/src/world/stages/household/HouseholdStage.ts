@@ -10,6 +10,7 @@ import type { FrameContext, StageLighting } from '../../../core/types';
 import { clamp01, mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
+import { moving } from '../standing';
 import { COUCHES, GARDEN_TREES, HOUSE, HOUSEHOLD_LAYOUT, PORTICO_COLUMNS, householdGround } from './layout';
 import { buildHorizon, buildTerrain, mixHex } from '../../kit/terrain';
 import { createSurfaceMaterial } from '../../kit/surface';
@@ -103,7 +104,8 @@ export class HouseholdStage extends BaseStage {
     flatRoof(walls, hall.x0, H.x1, hall.z0, hall.z1, hall.h, PLASTER);
     flatRoof(walls, -10.5, 10.5, H.northFront, H.porticoZ - 0.3, H.porticoH, PLASTER, 0);
     // Dado bands inside the hall and the portico.
-    walls.box(hall.x0 + 0.33, 1.0, (hall.z0 + hall.z1) / 2, 0.04, 0.12, hall.z1 - hall.z0 - 0.6, 0, 0x2f5a78);
+    // On either side of the door.
+    for (const [z0, z1] of [[hall.z0 + 0.3, hall.doorZ - hall.doorW / 2], [hall.doorZ + hall.doorW / 2, hall.z1 - 0.3]]) walls.box(hall.x0 + 0.33, 1.0, (z0 + z1) / 2, 0.04, 0.12, z1 - z0, 0, 0x2f5a78);
     walls.box((hall.x0 + H.x1) / 2, 1.0, hall.z0 + 0.33, H.x1 - hall.x0 - 0.6, 0.12, 0.04, 0, 0x2f5a78);
     walls.box((hall.x0 + H.x1) / 2, 1.0, hall.z1 - 0.33, H.x1 - hall.x0 - 0.6, 0.12, 0.04, 0, 0x2f5a78);
     walls.box(0, 3.6, H.northFront + 0.33, 20, 0.16, 0.04, 0, 0x9a3a2a);
@@ -132,10 +134,11 @@ export class HouseholdStage extends BaseStage {
     // Doors of the east wing: inner, middle (the two of env.doors) and the exit door.
     const doorSpecs: Array<[number, number]> = [[H.doorX - 0.9, H.innerWalls[0]], [H.doorX - 0.9, H.innerWalls[1]], [H.doorX - 0.95, H.northFront]];
     for (const [x, z] of doorSpecs) {
-      const d = doorLeaf(z === H.northFront ? 1.9 : 1.8, 2.4, woodMat, 0);
+      const d = moving(doorLeaf(z === H.northFront ? 1.9 : 1.8, 2.4, woodMat, 0));
       d.position.set(x, 0, z);
       this.object.add(d);
       this.doors.push(d);
+      this.standing.leaves.push({ group: d, width: z === H.northFront ? 1.9 : 1.8, height: 2.4 });
     }
 
     // Wood: pergola, couches' frames, tables, lamp stands. Cloth: couches, cushions, hangings, rugs.

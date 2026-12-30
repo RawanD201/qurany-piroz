@@ -7,7 +7,7 @@
  * (12:70-76).
  */
 import { Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
-import type { FrameContext, StageLighting } from '../../../core/types';
+import type { EnvState, FrameContext, StageLighting } from '../../../core/types';
 import { clamp01, mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
@@ -108,7 +108,7 @@ export class MarketStage extends BaseStage {
     for (const x of [-14, -10, -6, 6, 10, 14]) papyrusColumn(st, x, 0, W.colonnadeZ, 4.2, 0.32, 0xd9c8a4, 0x9a3a2a);
     const S = W.seat;
     st.box(S.x, S.h / 2, S.z, S.w, S.h, S.d, 0, 0xc2ad86);
-    steps(st, S.x, 0, S.z + S.d / 2 + 0.9, 2.6, 3, S.h / 3, 0.3, 0, 0xb9a47e);
+    steps(st, S.x, 0, S.z + S.d / 2, 2.6, 3, S.h / 4, 0.3, Math.PI, 0xb9a47e);
     st.box(0, 0.02, -2, 20, 0.04, 22, 0, 0xb9a47e);
     this.mesh(st.build()!, stone, { cast: true, receive: true });
 
@@ -144,8 +144,10 @@ export class MarketStage extends BaseStage {
     this.camels = new Herd({ species: 'camelLoaded', count: CAMELS, cell: q.creatureCell, uniforms: U, shadows: q.shadows });
     this.owned.push(this.camels);
     this.object.add(this.camels.mesh);
+    this.standing.herds.push(this.camels);
     const bags = MARKET_LAYOUT.marks.bags;
-    this.bagsPos.set(bags.x, g(bags.x, bags.z), bags.z);
+    // The first bag, beside whoever stands there.
+    this.bagsPos.set(bags.x + 0.6, g(bags.x, bags.z), bags.z);
     const bagB = new GeoBuilder();
     for (let i = 0; i < 6; i++) saddlebags(bagB, bags.x - i * 1.4 + 0.6, g(bags.x - i * 1.4, bags.z + i * 0.6), bags.z + i * 0.6, bags.yaw, [0x7a3e2a, 0x6a4a2e, 0x5a4632][i % 3]);
     this.mesh(bagB.build()!, clothMat, { cast: true });
@@ -195,16 +197,7 @@ export class MarketStage extends BaseStage {
   protected updateStage(ctx: FrameContext): void {
     const env = ctx.env;
     const t = ctx.time;
-    const g = marketGround;
-    // Camels kneel-less resting in a line on the camel ground, ready to depart.
-    const vis = env.marketCamels;
-    for (let i = 0; i < CAMELS; i++) {
-      pointOnPath(DEPART, 0.06 + i * 0.045, this.tmp);
-      const x = this.tmp[0] + 2.4;
-      const z = this.tmp[1] + 1.2;
-      this.camels.set(i, x, g(x, z), z, this.tmp[2] + Math.PI * 0.5 + Math.sin(i * 1.7) * 0.25, 1, t + i, 0, vis, 0.2 + 0.2 * Math.sin(t * 0.3 + i));
-    }
-    this.camels.mesh.visible = vis > 0.02;
+    this.placeHerds(env, t);
     this.camels.commit();
     this.measureGrain.visible = env.measure > 0.5;
     // The cup: hidden in the bag (0.5), then lifted out and shown (1).
@@ -215,5 +208,18 @@ export class MarketStage extends BaseStage {
     this.cup.rotation.y = t * 0.4;
     this.cupGlow.mesh.position.set(this.cup.position.x, this.cup.position.y + 0.15, this.cup.position.z);
     this.cupGlow.level = clamp01(shown) * 0.35;
+  }
+
+  protected override placeHerds(env: Readonly<EnvState>, t: number): void {
+    const g = marketGround;
+    // Camels kneel-less resting in a line on the camel ground, ready to depart.
+    const vis = env.marketCamels;
+    for (let i = 0; i < CAMELS; i++) {
+      pointOnPath(DEPART, 0.06 + i * 0.045, this.tmp);
+      const x = this.tmp[0] + 2.4;
+      const z = this.tmp[1] + 1.2;
+      this.camels.set(i, x, g(x, z), z, this.tmp[2] + Math.PI * 0.5 + Math.sin(i * 1.7) * 0.25, 1, t + i, 0, vis, 0.2 + 0.2 * Math.sin(t * 0.3 + i));
+    }
+    this.camels.mesh.visible = vis > 0.02;
   }
 }

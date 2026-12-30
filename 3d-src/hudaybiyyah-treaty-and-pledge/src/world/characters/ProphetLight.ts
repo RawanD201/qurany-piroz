@@ -183,6 +183,12 @@ export class ProphetLight {
     return out.copy(this.pos);
   }
 
+  /** Whether a body of radius `r` there would come too close to the place that the light marks; on the way it travels with everyone. */
+  marks(x: number, z: number, r: number): boolean {
+    if (this._state === 'hidden' || this._state === 'caravan' || this._state === 'departing' || this._state === 'nextYear') return false;
+    return Math.hypot(x - this.target.x, z - this.target.z) < 0.5 + r;
+  }
+
   /** Pixel scale for mote sizes (viewport height / (2 tan(fov/2))). */
   setViewportScale(scale: number): void {
     this.moteUniforms.uScale.value = scale;

@@ -109,18 +109,25 @@ in `setQuality()` (rebuild if needed). Shaders may branch on `uQuality`.
 
 1. `realDt` from the clock; world `dt = paused ? 0 : min(realDt, 0.1)`.
 2. `input.consume()`.
-3. Guided: `director.update(realDt, camera)` (camera rig writes the camera).
+3. Guided: `director.update(realDt, camera)` (camera rig writes the camera), then
+   `eye.keep(realDt)` (out of whatever stands there).
    Free: `player.update(dt, input, reducedMotion)`.
 4. Shared uniforms: `uTime`, `uCameraPos`, `uCorridorFactor`.
 5. `water.update(ctx)` (advances `SeaController`), `environment.update(ctx)`,
-   `effects.update(ctx)`, `crowd.update(ctx)`, `pursuers.update(ctx)`,
-   `markers.update(ctx)`.
+   `effects.update(ctx)`, the people of the city, `crowd.update(ctx)`,
+   `pursuers.update(ctx)` (each makes room for those before it), `markers.update(ctx)`.
 6. `audio.update(params, realDt)`.
 7. `post.render(scene, camera, frame)`: HDR target, ambient occlusion, bloom,
    sun shafts, grading. Low quality renders directly instead.
 
 The timeline seeks by restarting a chapter and running the world forward in
 coarse steps without drawing (`App.seek`).
+
+**Solid things**: `src/controls/solid/` measures every piece that is drawn (`fit.ts`),
+keeps what stands in a grid (`solids.ts`), knows where everybody is (`present` in
+`bodies.ts`), moves people round each other (`crowding.ts`) and keeps the camera out of
+all of it (`eye.ts`). `tests/solid.test.ts` plays the whole story and
+`tests/shapes.test.ts` compares with what is really drawn.
 
 ## DOM structure and layering
 
@@ -206,13 +213,13 @@ new Effects({ shared, quality, getSeaState })
 new Crowd({ shared, quality })
 new Pursuers({ shared, quality, getSeaState })
 new InputManager({ element /* #viewport */, overlay /* #touch-controls */ })
-new Collision(getSeaState)
+new Collision(getSeaState, solid)
 new PlayerController(camera, collision)
 new Picker({ getSeaState, getObjects /* () => Object3D[] with userData.hotspot */, getSunDir /* () => Vector3 */ })
 new HotspotMarkers({ shared, defs /* HOTSPOTS */, getSeaState })
 new AudioManager()
 new UI(options: UIOptions)
-new CameraRig({ groundHeight, getFocus })
+new CameraRig({ groundHeight, getFocus, way })
 new Director({ chapters, world /* WorldControl */, rig })
 ```
 

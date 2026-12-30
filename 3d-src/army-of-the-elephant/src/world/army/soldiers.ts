@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SharedUniforms } from '../sharedUniforms';
+import { FLEE_SPEED, LANE_SECONDS } from './formation';
 
 /** Maximum number of formation blocks (uniform array size). */
 export const MAX_UNITS = 32;
@@ -98,7 +99,9 @@ export function standardGeometry(): THREE.BufferGeometry {
 
 /**
  * GPU placement and animation of formation members. Each instance carries
- * aSoldier = (unit index, side offset, back offset, seed). Each unit has
+ * aSoldier = (unit index, side offset, back offset, seed) and, for the moment
+ * its unit is struck, aFlight = (start, seconds, step into the lane, fall), as
+ * planned in formation.ts so that nobody runs through anybody. Each unit has
  * uUnitA = (x, groundY, z, heading) and uUnitB = (ground slope x, ground slope z,
  * march speed m/s, seconds since the stones reached the unit or -1).
  *
@@ -114,6 +117,7 @@ uniform float uTime;
 uniform float uWind;
 uniform float uSettledV;
 attribute vec4 aSoldier;
+attribute vec4 aFlight;
 attribute float aPart;
 varying float vFall;
 void soldierXform(inout vec3 p, inout vec3 n) {
@@ -130,7 +134,6 @@ void soldierXform(inout vec3 p, inout vec3 n) {
   vec2 fwd = vec2(-sin(h), -cos(h));
   vec2 left = vec2(fwd.y, -fwd.x);
   vec2 slot = left * aSoldier.y - fwd * aSoldier.z;
-  slot += (vec2(fract(seed * 91.7), fract(seed * 53.3)) - 0.5) * 0.4;
   float heading = h + (fract(seed * 7.13) - 0.5) * 0.15;
   float speed = B.z;
   float walk = clamp(speed / 1.3, 0.0, 1.2);
@@ -138,19 +141,18 @@ void soldierXform(inout vec3 p, inout vec3 n) {
   float tilt = 0.0;
   float dir = fract(seed * 2.71) < 0.5 ? 1.0 : -1.0;
   if (since >= 0.0) {
-    float r1 = fract(seed * 13.7);
-    float fleeDur = r1 < 0.55 ? 1.0 + fract(seed * 29.1) * 3.5 : 0.0;
-    float t0 = 0.2 + fract(seed * 3.7) * 2.0;
+    float t0 = aFlight.x;
+    float fleeDur = aFlight.y;
     float run = clamp(since - t0, 0.0, fleeDur);
     float turn = smoothstep(0.0, 0.7, since - t0) * step(0.001, fleeDur);
     heading += turn * 3.0 * dir;
-    slot -= fwd * run * 2.6;
-    slot += left * run * (fract(seed * 41.3) - 0.5) * 1.4;
-    float fallStart = t0 + fleeDur + fract(seed * 17.3) * 1.2;
+    // Out of the file into the lane beside it, and back along that.
+    slot += left * aFlight.z * smoothstep(0.0, ${LANE_SECONDS}, run) - fwd * run * ${FLEE_SPEED};
+    float fallStart = aFlight.w;
     tilt = smoothstep(fallStart, fallStart + 0.75, since);
-    float running = step(t0, since) * step(since, t0 + fleeDur);
+    float running = step(t0, since) * step(since, t0 + fleeDur) * step(0.001, fleeDur);
     walk = max(walk * (1.0 - step(t0, since)), running * 1.5) * (1.0 - tilt);
-    speed = max(speed, running * 2.6);
+    speed = max(speed, running * ${FLEE_SPEED});
   }
   vFall = tilt;
   if (aPart > 1.5) {

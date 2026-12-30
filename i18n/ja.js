@@ -21,7 +21,7 @@ QPI18n.register('ja', {
   "index.makkah": "マッカ（6世紀）",
   "index.makkahNote": "西暦600年ごろの町を3Dで、昼も夜も",
   "index.madinah": "マディーナ（ヤスリブ）",
-  "index.madinahNote": "西暦622年ごろのオアシスを3Dで、昼も夜も",
+  "index.madinahNote": "西暦622年ごろと630年ごろのオアシスを3Dで、昼も夜も",
   "index.explore3d": "3Dで探索",
   "index.explore3dNote": "ハラームとクルアーンの物語を3Dで、Webブラウザから",
   "index.explore3dShort": "3D",

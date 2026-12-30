@@ -7,6 +7,7 @@ import type { ClockMode } from '../sky/Clock';
 import type { SkyState } from '../sky/SkyState';
 import type { Travel } from '../controls/PlayerController';
 import type { Door, NamedPlace, PlaceId, PlaceKind } from '../world/places';
+import { ERAS, era, idolsStand, type Era } from '../core/era';
 import { DEG } from '../core/math';
 import { LANGUAGES, chooseLanguage, format, num, strings, resolveLanguage } from '../i18n';
 import { hourOf, moonTimes, sunTimes } from '../sky/astronomy';
@@ -36,6 +37,7 @@ export interface UIHandlers {
   settingsChanged(s: Settings, changed: ReadonlyArray<keyof Settings>): void;
   inspect(): void;
   toggleSound(): void;
+  chooseEra(e: Era): void;
 }
 
 export interface UIOptions {
@@ -59,7 +61,7 @@ interface ClockView {
   readonly ms: number;
 }
 
-const GROUPS: ReadonlyArray<PlaceKind | 'beyond'> = ['sacred', 'mountain', 'pass', 'valley', 'house', 'market', 'beyond'];
+const GROUPS: ReadonlyArray<PlaceKind | 'beyond'> = ['sacred', 'mountain', 'pass', 'valley', 'house', 'market', 'idol', 'beyond'];
 const MODES: readonly ClockMode[] = ['now', 'day', 'night'];
 
 const two = (n: number): string => String(n).padStart(2, '0');
@@ -107,6 +109,7 @@ export class UI {
   private me: { x: number; z: number; yaw: number } | null = null;
   private sky: SkyState | null = null;
   private skyLive: (() => void) | null = null;
+  private introLive: () => void = () => undefined;
   private dayKey = 0;
   private toastTimer = 0;
   private panelWasOpen = false;
@@ -188,18 +191,31 @@ export class UI {
     setText(this.loadingMsg!, message);
   }
 
+  /** The time shown has changed, and with it what is said and which places there are. */
+  eraChanged(): void {
+    for (const b of this.layer.querySelectorAll('.mk-era-btn')) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.era === era()));
+    if (this.mode === 'intro') this.introLive();
+  }
+
   private showIntro(): void {
     const t = strings().ui.intro;
     const big = (name: string, title: string, hint: string, way: Travel, cls: string): HTMLElement =>
       h('button', { class: `mk-btn mk-btn-big ${cls}`, type: 'button', on: { click: () => this.handlers.start(way) } }, [icon(name, 26), h('span', {}, [title, h('span', { class: 'mk-btn-hint' }, [hint])])]);
     const link = (label: string, fn: () => void): HTMLElement => h('button', { class: 'mk-text-btn', type: 'button', on: { click: fn } }, [label]);
+    const [lead, note] = [h('p', { class: 'mk-lead' }), h('p', { class: 'mk-note' })];
+    this.introLive = () => {
+      setText(lead, strings().ui.intro.lead);
+      setText(note, strings().ui.intro.depiction);
+    };
+    this.introLive();
     clear(this.screen);
     this.screen.appendChild(
       h('div', { class: 'mk-intro' }, [
         h('h1', { class: 'mk-title' }, [strings().ui.app.title]),
-        h('p', { class: 'mk-lead' }, [t.lead]),
+        this.eraPicker(),
+        lead,
         h('div', { class: 'mk-intro-actions' }, [big('walk', t.walk, t.walkHint, 'walk', 'mk-btn-primary'), big('bird', t.fly, t.flyHint, 'fly', 'mk-btn-secondary')]),
-        h('p', { class: 'mk-note' }, [t.depiction]),
+        note,
         h('div', { class: 'mk-intro-links' }, [link(t.map, () => this.openMap()), link(t.places, () => this.openPlaces()), link(t.settings, () => this.openSettings()), link(t.controls, () => this.openHelp()), link(t.about, () => this.openAbout())]),
         this.languagePicker(),
         this.exitLink(t.exit),
@@ -346,7 +362,8 @@ export class UI {
   openPlaces(): void {
     const t = strings().ui.panels;
     const none = h('p', { class: 'mk-note', hidden: true }, [t.nothing]);
-    const groups = GROUPS.map((g) => {
+    // The idols are there only before the Prophet's mission.
+    const groups = GROUPS.filter((g) => g !== 'idol' || idolsStand()).map((g) => {
       const own = this.places.filter((p) => (reachable(p) ? p.kind === g : g === 'beyond')).sort((a, b) => a.n - b.n);
       const items = own.map((p) => ({
         text: `${this.placeName(p.id)} ${strings().places[p.id][1]}`.toLowerCase(),
@@ -387,7 +404,7 @@ export class UI {
     const far = !reachable(p);
     const act = (label: string, name: string, way: Travel, cls: string): HTMLElement =>
       h('button', { class: `mk-btn ${cls}`, type: 'button', on: { click: () => (this.closePanels(), this.handlers.goTo(id, way)) } }, [icon(name, 18), h('span', {}, [label])]);
-    const made = p.inside ? t.byReport : far ? t.beyond : p.kind === 'house' || p.kind === 'market' ? t.byMap : p.kind === 'sacred' ? null : t.byLand;
+    const made = p.inside ? t.byReport : far ? t.beyond : p.kind === 'house' || p.kind === 'market' ? t.byMap : p.kind === 'sacred' ? null : p.kind === 'idol' ? t.byHistory : t.byLand;
     this.push('place', this.dialog(name, [
       p.n ? h('p', { class: 'mk-note mk-on-map' }, [h('span', { class: `mk-place-n mk-kind-${p.kind}` }, [num(p.n)]), format(t.onMap, { n: p.n })]) : null,
       h('p', { class: 'mk-place-note' }, [note]),
@@ -519,6 +536,7 @@ export class UI {
     const part = (title: string, items: HTMLElement[]): HTMLElement => h('section', {}, [h('h3', {}, [title]), ...items]);
     this.push('settings', this.dialog(t.title, [
       part(t.language, [this.languagePicker(), h('p', { class: 'mk-field-note' }, [t.languageNote])]),
+      part(strings().ui.era.title, [this.eraPicker(), h('p', { class: 'mk-field-note' }, [strings().ui.era.note])]),
       part(t.view, [check('names', t.names), check('people', t.people), select('textScale', t.textSize, [['1', t.textNormal], ['1.15', t.textLarge], ['1.3', t.textLarger]], Number)]),
       part(t.sound, [check('soundEnabled', t.soundOn), range('volume', t.volume, 0, 1, 0.05)]),
       part(t.comfort, [
@@ -535,7 +553,7 @@ export class UI {
     const t = strings().ui.about;
     const part = (title: string, text: string): HTMLElement => h('section', {}, [h('h3', {}, [title]), h('p', {}, [text])]);
     this.push('about', this.dialog(t.title, [
-      part(t.purposeTitle, t.purpose), part(t.mapTitle, t.map), part(t.landTitle, t.land), part(t.skyTitle, t.sky), part(t.kaabaTitle, t.kaaba), part(t.peopleTitle, t.people), part(t.textsTitle, t.texts), part(t.assetsTitle, t.assets),
+      part(t.purposeTitle, t.purpose), part(t.mapTitle, t.map), part(t.landTitle, t.land), part(t.skyTitle, t.sky), part(t.kaabaTitle, t.kaaba), part(t.idolsTitle, t.idols), part(t.peopleTitle, t.people), part(t.textsTitle, t.texts), part(t.assetsTitle, t.assets),
     ], 'mk-dialog-about'));
   }
 
@@ -549,6 +567,7 @@ export class UI {
         item('map', t.hud.map, () => this.openMap()),
         item('list', t.hud.places, () => this.openPlaces()),
         item('sun', t.hud.skyOpen, () => this.openSky()),
+        item('hourglass', idolsStand() ? t.era.toAfter : t.era.toBefore, () => (this.remove('menu', true), this.handlers.chooseEra(idolsStand() ? 'after' : 'before'))),
         item('gear', t.hud.settings, () => this.openSettings()),
         item('help', t.help.title, () => this.openHelp()),
         item('info', t.about.title, () => this.openAbout()),
@@ -575,6 +594,19 @@ export class UI {
   // ---------------------------------------------------------------------------
   // Internals
   // ---------------------------------------------------------------------------
+
+  /** Two buttons: before the Prophet's mission, with the idols, and after they were removed. */
+  private eraPicker(): HTMLElement {
+    const t = strings().ui.era;
+    const texts: Record<Era, readonly [string, string]> = { before: [t.before, t.beforeHint], after: [t.after, t.afterHint] };
+    return h('div', { class: 'mk-era', role: 'group', aria: { label: t.title } }, ERAS.map((e) => {
+      const b = h('button', { class: 'mk-btn mk-era-btn', type: 'button', aria: { pressed: String(e === era()) }, on: { click: () => (e === era() ? undefined : this.handlers.chooseEra(e)) } }, [
+        h('span', {}, [texts[e][0], h('span', { class: 'mk-btn-hint' }, [texts[e][1]])]),
+      ]);
+      b.dataset.era = e;
+      return b;
+    }));
+  }
 
   /** Buttons for choosing the language; choosing reloads the page in that language. */
   private languagePicker(): HTMLElement {

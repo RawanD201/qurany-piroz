@@ -10,6 +10,7 @@ import type { FrameContext, StageLighting } from '../../../core/types';
 import { clamp01, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
+import { moving } from '../standing';
 import { PRISON, PRISON_LAYOUT, prisonGround } from './layout';
 import { buildHorizon, buildTerrain, mixHex } from '../../kit/terrain';
 import { createSurfaceMaterial } from '../../kit/surface';
@@ -93,7 +94,8 @@ export class PrisonStage extends BaseStage {
     this.mesh(walls.build()!, stone, { cast: true });
 
     // The door.
-    this.door = doorLeaf(P.doorW, P.doorH, woodMat, 0);
+    this.door = moving(doorLeaf(P.doorW, P.doorH, woodMat, 0));
+    this.standing.leaves.push({ group: this.door, width: P.doorW, height: P.doorH });
     this.door.position.set(-P.doorW / 2, 0, P.z1 - P.wall / 2 + 0.05);
     this.object.add(this.door);
 
@@ -137,7 +139,7 @@ export class PrisonStage extends BaseStage {
     wb.lathe(0, -0.25, 0, [[0.001, 0], [0.32, 0], [0.36, 0.22], [0.33, 0.24], [0.001, 0.2]], 16, 0x9a7a5a);
     wb.cylinder(0.42, -0.2, 0, 0.025, 0.02, 0.22, 6, 0x7a2a4a, 0, 0, 0.9);
     wb.lathe(0.62, -0.42, 0, [[0.001, 0], [0.04, 0], [0.012, 0.03], [0.012, 0.08], [0.05, 0.1], [0.07, 0.16]], 12, 0xd9c08a);
-    this.wine = new Group();
+    this.wine = moving(new Group());
     this.wine.add(new Mesh(wb.build()!, this.dreamMat));
     this.wine.position.set(A.x + 0.3, 2.7, A.z + 0.2);
     this.object.add(this.wine);
@@ -148,7 +150,7 @@ export class PrisonStage extends BaseStage {
     const bb = new GeoBuilder();
     basket(bb, 0, 0, 0, 0.32);
     for (let i = 0; i < 6; i++) loaf(bb, Math.cos(i * 1.05) * 0.16, 0.16 + (i % 2) * 0.04, Math.sin(i * 1.05) * 0.16, 1.1);
-    this.bread = new Group();
+    this.bread = moving(new Group());
     this.bread.add(new Mesh(bb.build()!, this.dreamMat2));
     this.breadPos.set(B.x, 2.35, B.z);
     this.bread.position.copy(this.breadPos);

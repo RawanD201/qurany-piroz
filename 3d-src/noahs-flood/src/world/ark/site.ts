@@ -26,6 +26,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Obstacle } from '../../core/types';
 import { mulberry32 } from '../../core/math';
 import { ARK_SITE } from '../layout';
+import { solidsOf } from '../../controls/solid/outline';
 import { slab } from './hull';
 
 export interface SiteBuild {
@@ -41,20 +42,11 @@ export interface SiteBuild {
 const COS = Math.cos(ARK_SITE.yaw);
 const SIN = Math.sin(ARK_SITE.yaw);
 
-function toWorldBox(x: number, z: number, halfX: number, halfZ: number, height: number, localYaw = 0): Obstacle {
-  const wx = ARK_SITE.center[0] + x * COS + z * SIN;
-  const wz = ARK_SITE.center[1] - x * SIN + z * COS;
-  return {
-    kind: 'box',
-    space: 'world',
-    x: wx,
-    z: wz,
-    halfX,
-    halfZ,
-    yaw: ARK_SITE.yaw + localYaw,
-    yMin: ARK_SITE.groundY - 1,
-    yMax: ARK_SITE.groundY + height,
-  };
+/** What a prop takes up, from the ark's frame on the terrace to the world. */
+function inWorld(o: Obstacle): Obstacle {
+  const at = { ...o, space: 'world' as const, x: ARK_SITE.center[0] + o.x * COS + o.z * SIN, z: ARK_SITE.center[1] - o.x * SIN + o.z * COS, yMin: ARK_SITE.groundY + o.yMin, yMax: ARK_SITE.groundY + o.yMax };
+  if (at.kind === 'box') at.yaw += ARK_SITE.yaw;
+  return at;
 }
 
 function logPile(x: number, z: number, length: number, rand: () => number): BufferGeometry {
@@ -72,6 +64,7 @@ function logPile(x: number, z: number, length: number, rand: () => number): Buff
   });
   const m = mergeGeometries(parts)!;
   parts.forEach((p) => p.dispose());
+  m.userData = { yaw: 0 };
   return m;
 }
 
@@ -89,6 +82,7 @@ function plankStack(x: number, z: number, length: number, rand: () => number): B
   }
   const m = mergeGeometries(parts)!;
   parts.forEach((p) => p.dispose());
+  m.userData = { yaw: 0 };
   return m;
 }
 
@@ -100,6 +94,7 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
   const rand = mulberry32(611);
   const geos: BufferGeometry[] = [];
   const obstacles: Obstacle[] = [];
+  const stands = (...list: BufferGeometry[]): void => void obstacles.push(...list.flatMap((g) => solidsOf(g)).map(inWorld));
   const proxyMat = new MeshBasicMaterial();
   const proxyGeo = new BoxGeometry(1, 1, 1);
   const timberTargets: Object3D[] = [];
@@ -117,6 +112,7 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
   // --- Log piles (bark material)
   const logs: Array<[number, number, number]> = [[22, -32, 12], [26, 20, 11], [4, -84, 13], [-20, -58, 10]];
   const logGeos = logs.map(([x, z, len]) => logPile(x, z, len, rand));
+  stands(...logGeos);
   const logGeo = mergeGeometries(logGeos)!;
   logGeos.forEach((g) => g.dispose());
   geos.push(logGeo);
@@ -125,7 +121,6 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
   logMesh.receiveShadow = true;
   group.add(logMesh);
   for (const [x, z, len] of logs) {
-    obstacles.push(toWorldBox(x, z, 1.6, len / 2, 2.4));
     addProxy(timberTargets, x, 1.3, z, 3.4, 2.8, len);
   }
 
@@ -133,7 +128,6 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
   const stacks: Array<[number, number, number]> = [[17, 44, 9], [-19, -40, 8], [30, -6, 7]];
   const woodParts: BufferGeometry[] = stacks.map(([x, z, len]) => plankStack(x, z, len, rand));
   for (const [x, z, len] of stacks) {
-    obstacles.push(toWorldBox(x, z, 1.4, len / 2, 1.3));
     addProxy(plankTargets, x, 0.7, z, 2.8, 1.4, len);
   }
 
@@ -145,7 +139,6 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
     woodParts.push(slab(bx + dx - 0.08, 0, bz + dz - 0.08, bx + dx + 0.08, 0.85, bz + dz + 0.08));
   }
   woodParts.push(slab(bx - 0.3, 1.0, bz - 0.1, bx + 0.25, 1.18, bz + 0.12)); // mallet head
-  obstacles.push(toWorldBox(bx, bz, 1.7, 0.7, 1.1));
 
   // Crate of nails, open at the top.
   const cx = 13;
@@ -155,7 +148,6 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
   woodParts.push(slab(cx - 0.6, 0, cz + 0.39, cx + 0.6, 0.7, cz + 0.45));
   woodParts.push(slab(cx - 0.6, 0, cz - 0.45, cx - 0.54, 0.7, cz + 0.45));
   woodParts.push(slab(cx + 0.54, 0, cz - 0.45, cx + 0.6, 0.7, cz + 0.45));
-  obstacles.push(toWorldBox(cx, cz, 0.7, 0.5, 0.8));
   addProxy(plankTargets, cx, 0.5, cz, 1.6, 1.2, 1.2);
 
   // Sawhorses holding a log.
@@ -165,8 +157,8 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
     woodParts.push(slab(25.7, 0, sz - 0.06, 25.85, 0.95, sz + 0.06));
     woodParts.push(slab(27.15, 0, sz - 0.06, 27.3, 0.95, sz + 0.06));
   }
-  obstacles.push(toWorldBox(26.5, -6, 1.2, 3, 1.4));
 
+  stands(...woodParts);
   const woodGeo = mergeGeometries(woodParts)!;
   woodParts.forEach((g) => g.dispose());
   geos.push(woodGeo);
@@ -180,6 +172,7 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
   sawLog.rotateX(Math.PI / 2);
   sawLog.translate(26.5, 1.35, -6);
   geos.push(sawLog);
+  stands(sawLog);
   group.add(new Mesh(sawLog, barkMat));
 
   // Nails in the crate (dark metal pins).
@@ -212,6 +205,7 @@ export function buildSite(woodMat: Material, barkMat: Material, darkMat: Materia
       rope.scale.setScalar(1 - k * 0.12);
       group.add(rope);
     }
+    obstacles.push(inWorld({ kind: 'circle', space: 'world', x, z, r: 0.67, yMin: 0, yMax: 0.55 }));
   }
 
   // Wood chips scattered around the hull footprint.

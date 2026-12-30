@@ -8,7 +8,7 @@
 import { Group, Mesh, type BufferAttribute, type BufferGeometry, type Material } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createSurface, type SurfaceKind } from '../../build/surfaces';
-import type { FrameContext, QualityLevel, QualityProfile } from '../../core/types';
+import type { FrameContext, Obstacle, QualityLevel, QualityProfile } from '../../core/types';
 import type { SharedUniforms } from '../../core/uniforms';
 import { connectFogTo } from '../../gfx/fog';
 import { NIGHT_LIGHT_GLSL, nightUniforms, type LampSpot } from '../../gfx/nightLight';
@@ -73,12 +73,20 @@ interface Square {
   small: Mesh[];
   /** When it was last near. */
   seen: number;
+  /** What stands about its houses has been told of. */
+  told: boolean;
+  /** Where there was room for it, in the order in which that was asked. */
+  room: boolean[];
 }
 
 export class Town {
   readonly object = new Group();
   /** Where lamplight falls on the ground. */
   readonly spots: LampSpot[] = [];
+  /** Told what stands about the houses of a square, once that is built. */
+  onBuilt: ((solids: readonly Obstacle[]) => void) | null = null;
+  /** Whether there is room for such a thing: not on a lane, nor where somebody stands. */
+  room: (x: number, z: number, r: number) => boolean = () => true;
   private readonly squares: Square[] = [];
   private readonly materials = new Map<SurfaceKind, Material>();
   private readonly lamps: Lamps;
@@ -98,7 +106,7 @@ export class Town {
       const key = `${i},${j}`;
       let s = map.get(key);
       if (!s) {
-        s = { x: (i + 0.5) * TILE, z: (j + 0.5) * TILE, r: TILE * 0.75, buildings: [], things: [], coarse: [], far: true, fine: null, small: [], seen: 0 };
+        s = { x: (i + 0.5) * TILE, z: (j + 0.5) * TILE, r: TILE * 0.75, buildings: [], things: [], coarse: [], far: true, fine: null, small: [], seen: 0, told: false, room: [] };
         map.set(key, s);
         this.squares.push(s);
       }
@@ -133,10 +141,17 @@ export class Town {
   private pieces(s: Square, level: QualityLevel, glows: Glow[] | null): Batch[] {
     const { o } = this;
     const out = new PieceCollector(1e6, level === 'low');
-    const builder = new HouseBuilder(out, o.ground, o.style);
+    // Built a second time, a square looks as it did before: what was found then still holds.
+    const { room } = s;
+    let asked = 0;
+    const builder = new HouseBuilder(out, o.ground, o.style, level === 'low' ? undefined : (x, z, r) => (s.told ? room[asked++] : (room[room.length] = this.room(x, z, r))));
     for (const b of s.buildings) builder.building(b, level);
     for (const t of s.things) t.make(out, level);
     glows?.push(...builder.glows);
+    if (level !== 'low' && !s.told) {
+      s.told = true;
+      this.onBuilt?.(builder.solids);
+    }
     return out.build();
   }
 

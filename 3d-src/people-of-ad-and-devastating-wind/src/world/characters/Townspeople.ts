@@ -17,16 +17,24 @@ import {
   pointOnPolyline,
   toWorld,
 } from '../layout';
+import { PERSON_SHAPE } from '../../controls/solid/bodies';
+import { cleared, detour } from '../../controls/solid/detour';
 import { doorWorld } from '../settlement/Settlement';
 import type { SharedUniforms } from '../sharedUniforms';
 import { ROBE_COLORS, figureGeometry, figureMaterial } from './figures';
+import { StreetNet } from './streetNet';
+import type { Mover, Traffic } from './traffic';
 
-interface Person {
+interface Person extends Mover {
   visible: boolean;
-  x: number;
-  z: number;
-  heading: number;
   path: XZ[];
+  /** Somewhere to go whose way is still to be found, or the nearest door. */
+  goal: XZ | 'home' | null;
+  /** Metres kept beside the middle of the way. */
+  side: number;
+  /** Seconds without getting nearer to the next point, and how near they have been. */
+  stuck: number;
+  least: number;
   seg: number;
   speed: number;
   loop: boolean;
@@ -51,6 +59,9 @@ function subPath(pl: Polyline, a: number, b: number, lateral = 0): XZ[] {
 
 /** Heading (yaw, radians) that faces from (x, z) towards (tx, tz). Forward is -z at yaw 0. */
 const headingTo = (x: number, z: number, tx: number, tz: number) => Math.atan2(-(tx - x), -(tz - z));
+/** Height of a person (m), and the room they like beside a wall. */
+const TALL = 1.8;
+const ROOM = 0.42;
 /** Facing into the wind: towards the west-south-west, where the cloud comes from. */
 const FACE_UPWIND = Math.atan2(WIND_DIR[0], WIND_DIR[1]);
 
@@ -67,6 +78,9 @@ export class Townspeople {
   private readonly walkAttr: THREE.InstancedBufferAttribute;
   private readonly people: Person[] = [];
   private readonly rng = createRng(1717);
+  private readonly net: StreetNet;
+  /** Ways that may still be looked for in this moment. */
+  private plans = 0;
   private _formation: TownsFormation = 'hidden';
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
@@ -78,8 +92,13 @@ export class Townspeople {
   /** 0..1 a crowd is gathered (for footsteps). */
   crowdLevel = 0;
 
-  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; ground: (x: number, z: number) => number }) {
+  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; ground: (x: number, z: number) => number; traffic: Traffic }) {
     this.object.name = 'Townspeople';
+    const { traffic } = opts;
+    this.net = new StreetNet(traffic.solid);
+    traffic.join(() => {
+      for (const p of this.people) if (p.visible) this.enter(p);
+    });
     const n = opts.quality.townspeopleCount;
     const geo = figureGeometry();
     this.walkAttr = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2);
@@ -94,7 +113,8 @@ export class Townspeople {
     for (let i = 0; i < n; i++) {
       this.mesh.setColorAt(i, ROBE_COLORS[i % ROBE_COLORS.length]);
       this.mesh.setMatrixAt(i, this.zero);
-      this.people.push({ visible: false, x: 0, z: 0, heading: 0, path: [], seg: 0, speed: 1.2, loop: false, phase: this.rng() * 10, walking: 0, life: Infinity, face: null, wait: 0 });
+      const size = 0.92 + (i % 5) * 0.035;
+      this.people.push({ visible: false, x: 0, z: 0, heading: 0, shape: PERSON_SHAPE, size, body: -1, dodge: 0, dodging: 0, goal: null, side: ((i * 7) % 11) * 0.26 - 1.3, stuck: 0, least: Infinity, path: [], seg: 0, speed: 1.2, loop: false, phase: this.rng() * 10, walking: 0, life: Infinity, face: null, wait: 0 });
     }
     this.object.add(this.mesh);
     this.pickables.push(this.mesh);
@@ -108,13 +128,22 @@ export class Townspeople {
     return this.people.some((p) => p.visible);
   }
 
+  private enter(p: Person): void {
+    this.opts.traffic.enter(p, this.opts.ground(p.x, p.z) + TALL * p.size);
+  }
+
   setFormation(f: TownsFormation, instant = false): void {
     this._formation = f;
     const P = this.people;
     for (const p of P) {
       p.life = Infinity;
       p.wait = 0;
+      p.goal = null;
+      p.stuck = 0;
+      p.least = Infinity;
     }
+    // Everyone who is given a place finds it free of those who have one already.
+    this.opts.traffic.empty();
     switch (f) {
       case 'hidden':
         for (const p of P) p.visible = false;
@@ -132,28 +161,40 @@ export class Townspeople {
         this.placeSheltering();
         break;
     }
+    this.opts.traffic.refresh();
   }
 
   private stand(p: Person, x: number, z: number, face: number | null = null): void {
-    p.x = x;
-    p.z = z;
+    this.opts.traffic.place(p, x, z, face ?? p.heading);
     p.path = [];
     p.seg = 0;
     p.walking = 0;
     p.face = face;
-    if (face !== null) p.heading = face;
+    this.enter(p);
+  }
+
+  /** Sets out on a way led round what stands in it. */
+  private setOut(p: Person, way: XZ[]): void {
+    const { traffic } = this.opts;
+    p.path = cleared(way, traffic.solid, ROOM, { cell: 0.5, pad: 7 }) ?? [];
+    p.seg = 0;
+    p.face = null;
+    if (p.path.length < 2) {
+      this.stand(p, way[0][0], way[0][1], p.heading);
+      return;
+    }
+    traffic.place(p, p.path[0][0], p.path[0][1], headingTo(...p.path[0], ...p.path[1]));
+    this.enter(p);
   }
 
   private walkAlong(p: Person, s: Polyline, lenMin: number, lenMax: number): void {
     const rng = this.rng;
     const a = rng() * s.length;
     const b = Math.min(s.length, Math.max(0, a + (rng() < 0.5 ? -1 : 1) * (lenMin + rng() * (lenMax - lenMin))));
-    p.path = subPath(s, a, b, (rng() - 0.5) * (s.width - 1.6));
-    p.seg = 0;
+    const way = subPath(s, a, b, (rng() - 0.5) * (s.width - 1.6));
     p.loop = true;
     p.speed = 0.9 + rng() * 0.5;
-    [p.x, p.z] = p.path[0];
-    p.face = null;
+    this.setOut(p, way);
   }
 
   private placeDaily(count: number): void {
@@ -203,12 +244,10 @@ export class Townspeople {
         const fromWest = rng() < 0.5;
         const u0 = fromWest ? 40 + rng() * 80 : AVENUE_EW.length - 40 - rng() * 80;
         const u1 = fromWest ? AVENUE_EW.cum[3] - 4 : AVENUE_EW.cum[4] + 4;
-        p.path = subPath(AVENUE_EW, u0, u1, (rng() - 0.5) * 6);
-        p.seg = 0;
+        const way = subPath(AVENUE_EW, u0, u1, (rng() - 0.5) * 6);
         p.loop = false;
         p.speed = 1 + rng() * 0.3;
-        [p.x, p.z] = p.path[0];
-        p.face = null;
+        this.setOut(p, way);
         return;
       }
       // Gathered in the plaza, facing the hall.
@@ -244,13 +283,15 @@ export class Townspeople {
       }
       const face = FACE_UPWIND + (rng() - 0.5) * 0.6;
       if (!instant && p.visible && rng() < 0.6) {
-        // Walk there from where they are.
-        p.path = [[p.x, p.z], [x, z]];
+        // Walk there from where they are, through the streets.
+        p.goal = [x, z];
+        p.path = [];
         p.seg = 0;
         p.loop = false;
         p.speed = 1.2 + rng() * 0.5;
         p.wait = rng() * 3;
         p.face = face;
+        this.enter(p);
       } else {
         this.stand(p, x, z, face);
       }
@@ -259,28 +300,62 @@ export class Townspeople {
 
   private placeSheltering(): void {
     const rng = this.rng;
-    const bs = buildings();
     for (const p of this.people) {
       if (!p.visible) continue;
-      // Hurry to the nearest doorway, then go in.
-      let best = bs[0];
-      let bd = Infinity;
-      for (const b of bs) {
-        const d = Math.hypot(b.x - p.x, b.z - p.z);
-        if (d < bd) {
-          bd = d;
-          best = b;
-        }
-      }
-      const d = doorWorld(best);
-      p.path = [[p.x, p.z], [d.x + d.nx * 0.6, d.z + d.nz * 0.6]];
+      // Hurry through the streets to the nearest doorway, then go in.
+      p.goal = 'home';
+      p.path = [];
       p.seg = 0;
       p.loop = false;
       p.speed = 2.4 + rng() * 1.2;
       p.wait = rng() * 1.5;
       p.face = null;
-      p.life = Math.min(14, 2 + Math.hypot(d.x - p.x, d.z - p.z) / p.speed + rng() * 1.5);
+      p.life = 14 - rng() * 1.5;
     }
+  }
+
+  /** Finds the way to where somebody wants to go. */
+  private plan(p: Person): void {
+    this.plans--;
+    const { solid } = this.opts.traffic;
+    const from: XZ = [p.x, p.z];
+    let way: XZ[] | null;
+    if (p.goal === 'home') way = this.net.home(from, p.side);
+    else {
+      const [x, z] = p.goal as XZ;
+      // A free place near the one meant.
+      let to: XZ = [x, z];
+      for (let r = 0.5; r < 12 && solid(to[0], to[1], ROOM); r += 0.5) {
+        for (let k = 0; k < 12 && solid(to[0], to[1], ROOM); k++) to = [x + Math.cos(k * 0.5236) * r, z + Math.sin(k * 0.5236) * r];
+      }
+      way = this.net.way(from, to, p.side);
+    }
+    p.goal = null;
+    p.path = way ?? [];
+    p.seg = 0;
+    p.stuck = 0;
+    p.least = Infinity;
+  }
+
+  /** Someone does not get on: round whoever stands there, or back, or they stay where they are. */
+  private round(p: Person): void {
+    this.plans--;
+    p.stuck = 0;
+    p.least = Infinity;
+    const { solid, bodies } = this.opts.traffic;
+    const taken = (x: number, z: number, r: number): boolean => solid(x, z, r) || bodies.depth(x, z, r, p) > 0;
+    for (let i = p.seg + 1; i < Math.min(p.path.length, p.seg + 4); i++) {
+      const way = detour([p.x, p.z], p.path[i], taken, 0.33, { cell: 0.4, pad: 5 });
+      if (!way) continue;
+      p.path.splice(p.seg, i - p.seg + 1, [p.x, p.z], ...way);
+      return;
+    }
+    if (p.loop) {
+      p.path = p.path.slice(0, p.seg + 1).reverse();
+      p.path.unshift([p.x, p.z]);
+      p.seg = 0;
+      if (p.path.length < 3) p.wait = 2;
+    } else if (this._formation !== 'sheltering') p.path = [];
   }
 
   /** Centre of the visible people (for camera framing). */
@@ -291,6 +366,8 @@ export class Townspeople {
   update(ctx: FrameContext): void {
     const dt = ctx.dt;
     const P = this.people;
+    const { traffic } = this.opts;
+    this.plans = 2;
     let fx = 0;
     let fz = 0;
     let fn = 0;
@@ -308,30 +385,37 @@ export class Townspeople {
       }
       let walkTarget = 0;
       if (p.wait > 0) p.wait -= dt;
+      else if (p.goal && this.plans > 0 && dt > 0) this.plan(p);
       else if (p.path.length > 1 && p.seg < p.path.length - 1) {
         const [tx, tz] = p.path[p.seg + 1];
-        const dx = tx - p.x;
-        const dz = tz - p.z;
-        const d = Math.hypot(dx, dz);
-        const step = p.speed * dt;
-        if (d <= step + 1e-4) {
-          p.x = tx;
-          p.z = tz;
+        const last = p.seg === p.path.length - 2;
+        const d = Math.hypot(tx - p.x, tz - p.z);
+        const step = Math.min(d, p.speed * dt);
+        const fromX = p.x;
+        const fromZ = p.z;
+        if (d > 1e-3 && dt > 0 && traffic.step(p, tx, tz, step, dt)) {
+          p.heading += wrapAngle(Math.atan2(fromX - p.x, fromZ - p.z) - p.heading) * damp(6, dt);
+          walkTarget = 1;
+        }
+        // Corners need not be touched exactly, nor a place somebody else has taken.
+        const left = Math.hypot(tx - p.x, tz - p.z);
+        if (left < (last ? 0.05 : 0.45) || (last && !p.loop && left < 1.4 && p.stuck > 0.4)) {
           p.seg++;
-          if (p.seg >= p.path.length - 1 && p.loop) {
+          p.stuck = 0;
+          p.least = Infinity;
+          if (last && p.loop) {
             p.path.reverse();
             p.seg = 0;
-          } else if (p.seg >= p.path.length - 1 && this._formation === 'sheltering') {
-            p.visible = false;
-          }
-        } else {
-          p.x += (dx / d) * step;
-          p.z += (dz / d) * step;
-        }
-        p.heading += wrapAngle(Math.atan2(-dx, -dz) - p.heading) * damp(6, dt);
-        walkTarget = d > 0.05 ? 1 : 0;
-      } else if (p.face !== null) {
-        p.heading += wrapAngle(p.face - p.heading) * damp(3, dt);
+          } else if (last && this._formation === 'sheltering') p.visible = false;
+        } else if (left < p.least - 0.15) {
+          p.least = left;
+          p.stuck = 0;
+        } else p.stuck += dt;
+        if (p.stuck > 2 && this.plans > 0) this.round(p);
+      } else {
+        if (p.face !== null) p.heading += wrapAngle(p.face - p.heading) * damp(3, dt);
+        // Somebody wants to pass.
+        if (dt > 0 && traffic.makeRoom(p, 0.9 * dt)) walkTarget = 0.6;
       }
       p.walking += (walkTarget - p.walking) * damp(5, dt);
       p.phase += dt * (2.2 + p.speed * 3.2) * p.walking;
@@ -339,8 +423,7 @@ export class Townspeople {
       const y = this.opts.ground(p.x, p.z);
       this.q.setFromAxisAngle(this.up, p.heading);
       this.v.set(p.x, y - 0.03, p.z);
-      const sc = 0.92 + (i % 5) * 0.035;
-      this.s.set(sc, sc, sc);
+      this.s.setScalar(p.size);
       this.m.compose(this.v, this.q, this.s);
       this.mesh.setMatrixAt(i, this.m);
       this.walkAttr.setXY(i, p.phase, p.walking);

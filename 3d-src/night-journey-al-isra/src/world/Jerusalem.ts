@@ -35,6 +35,8 @@ export class Jerusalem implements SceneModule {
   readonly object = new Group();
   readonly interactables: Interactable[] = [];
   readonly obstacles: Obstacle[] = [];
+  /** The same, piece by piece as it is drawn. */
+  readonly solids: Obstacle[];
   readonly lampField: LampField;
   private readonly proxyMat = new MeshBasicMaterial({ visible: false });
   private readonly town: Town;
@@ -60,6 +62,7 @@ export class Jerusalem implements SceneModule {
       },
     });
     this.object.add(this.town.object);
+    this.solids = this.town.solids;
     const [fx, fz] = W(-380, 0);
     this.lampField = { x: fx, z: fz, half: 640, spots: this.town.spots };
     for (const b of buildings) this.obstacles.push({ kind: 'box', x: b.x, z: b.z, halfX: b.w / 2, halfZ: b.d / 2, yaw: b.rot });

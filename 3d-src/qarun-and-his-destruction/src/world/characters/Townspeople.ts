@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { type Stride, type Throng, type Walls, stride } from '../../controls/solid/throng';
 import { damp, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { CrowdGroup, FrameContext, HotspotId, QualityProfile, TownsFormation } from '../../core/types';
@@ -16,6 +17,7 @@ import {
   SQUARE_RADIUS,
   type XZ,
   buildings,
+  closestOnPolyline,
   fields,
   pointOnPolyline,
   toWorld,
@@ -42,7 +44,15 @@ interface Person {
   face: number | null;
   /** Seconds to wait before starting to move. */
   wait: number;
+  /** Size of the figure (1 = the model). */
+  scale: number;
+  /** The room this person takes up among the others, and how they are getting on. */
+  body: number;
+  stride: Stride;
 }
+
+/** Room left free on either side of the procession's way (m). */
+const PROCESSION_HALF = 3.1;
 
 /** Sub-path of a polyline between arc lengths a and b (either direction), offset sideways by `lateral`. */
 function subPath(pl: Polyline, a: number, b: number, lateral = 0): XZ[] {
@@ -102,7 +112,7 @@ export class Townspeople {
   /** Ground height including the sunken hollow when the aftermath is shown. */
   ruin = 0;
 
-  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid }) {
+  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid; throng: Throng; walls: Walls }) {
     this.object.name = 'Townspeople';
     const n = opts.quality.townspeopleCount;
     const geo = figureGeometry();
@@ -119,7 +129,8 @@ export class Townspeople {
     for (let i = 0; i < n; i++) {
       this.mesh.setColorAt(i, ROBE_COLORS[i % ROBE_COLORS.length]);
       this.mesh.setMatrixAt(i, this.zero);
-      this.people.push({ visible: false, group: 'town', x: 0, z: 0, heading: 0, path: [], seg: 0, speed: 1.2, loop: false, phase: this.rng() * 10, walking: 0, face: null, wait: 0 });
+      const scale = 0.92 + (i % 5) * 0.035;
+      this.people.push({ visible: false, group: 'town', x: 0, z: 0, heading: 0, path: [], seg: 0, speed: 1.2, loop: false, phase: this.rng() * 10, walking: 0, face: null, wait: 0, scale, body: opts.throng.add(undefined, scale), stride: stride() });
     }
 
     // Soft rings on the ground under the two groups of 28:79–80 (warm: desire for this world; pale: knowledge).
@@ -201,6 +212,20 @@ export class Townspeople {
       case 'rim':
         this.placeRim();
         break;
+    }
+    this.settle();
+  }
+
+  /** Finds everybody a place of their own, as near as there is one to where they were put. */
+  private settle(): void {
+    const { throng, walls } = this.opts;
+    for (const p of this.people) throng.take(p.body);
+    const besideTheWay: Walls = (x, z, r) => walls(x, z, r) || closestOnPolyline(PROCESSION_ROUTE, x, z).d < PROCESSION_HALF + r - 0.3;
+    for (const p of this.people) {
+      if (!p.visible) continue;
+      [p.x, p.z] = throng.place(p.x, p.z, 0.32 * p.scale, p.body, this._formation === 'lining' ? besideTheWay : walls);
+      throng.put(p.body, p.x, p.z);
+      Object.assign(p.stride, stride());
     }
   }
 
@@ -348,8 +373,8 @@ export class Townspeople {
       }
       const face = headingTo(x, z, c.x + (rng() - 0.5) * 30, c.z + (rng() - 0.5) * 20);
       if (i % 6 === 5) {
-        // Still walking up the main street towards the place.
-        p.path = [...subPath(MAIN_STREET, MAIN_STREET.length - 70 - rng() * 40, MAIN_STREET.length - 26, (rng() - 0.5) * 3), [x, z]];
+        // Still walking up the main street towards the place, on its north side: the story goes up along the other.
+        p.path = [...subPath(MAIN_STREET, MAIN_STREET.length - 70 - rng() * 40, MAIN_STREET.length - 26, -0.7 - rng() * 1.7), [x, z]];
         p.seg = 0;
         p.speed = 0.85 + rng() * 0.2;
         p.wait = rng() * 6;
@@ -371,6 +396,34 @@ export class Townspeople {
     return this.ruin > 0 ? g + ruinHeight(x, z, this.ruin) : g;
   }
 
+  /** One step along the path, round whoever and whatever stands in the way. Returns the distance covered, or -1 at its end. */
+  private follow(p: Person, dt: number): number {
+    const { path } = p;
+    for (; p.seg < path.length - 1; p.seg++) {
+      const [tx, tz] = path[p.seg + 1];
+      const d = Math.hypot(tx - p.x, tz - p.z);
+      if (p.seg < path.length - 2) {
+        // On to the next point, also when stepping aside has led past this one or somebody stands there.
+        const [nx, nz] = path[p.seg + 2];
+        if (d < 0.25 || (d < 2 && (p.stride.stuck > 0.4 || (nx - tx) * (p.x - tx) + (nz - tz) * (p.z - tz) > 0))) continue;
+      } else if (d < 0.02 || (d < 1.5 && p.stride.stuck > 1)) continue;
+      const { x, z } = p;
+      const went = this.opts.throng.walk(p.body, p, tx, tz, p.speed * dt, dt, p.stride, this.opts.walls);
+      if (went > 0) p.heading += wrapAngle(Math.atan2(x - p.x, z - p.z) - p.heading) * damp(6, dt);
+      // Where there is no getting on at all, they turn back.
+      if (p.loop && p.stride.stuck > 3) break;
+      return went;
+    }
+    p.stride.stuck = 0;
+    this.opts.throng.heads(p.body, NaN);
+    if (p.loop) {
+      path.reverse();
+      p.seg = Math.max(0, path.length - 2 - p.seg);
+      return 0;
+    }
+    return -1;
+  }
+
   update(ctx: FrameContext): void {
     const dt = ctx.dt;
     const P = this.people;
@@ -388,25 +441,7 @@ export class Townspeople {
       let walkTarget = 0;
       if (p.wait > 0) p.wait -= dt;
       else if (p.path.length > 1 && p.seg < p.path.length - 1) {
-        const [tx, tz] = p.path[p.seg + 1];
-        const dx = tx - p.x;
-        const dz = tz - p.z;
-        const d = Math.hypot(dx, dz);
-        const step = p.speed * dt;
-        if (d <= step + 1e-4) {
-          p.x = tx;
-          p.z = tz;
-          p.seg++;
-          if (p.seg >= p.path.length - 1 && p.loop) {
-            p.path.reverse();
-            p.seg = 0;
-          }
-        } else {
-          p.x += (dx / d) * step;
-          p.z += (dz / d) * step;
-        }
-        p.heading += wrapAngle(Math.atan2(-dx, -dz) - p.heading) * damp(6, dt);
-        walkTarget = d > 0.05 ? 1 : 0;
+        if (dt > 0) walkTarget = this.follow(p, dt) > 0 ? 1 : 0;
       } else if (p.face !== null) {
         p.heading += wrapAngle(p.face - p.heading) * damp(3, dt);
       }
@@ -415,8 +450,7 @@ export class Townspeople {
       const y = this.ground(p.x, p.z);
       this.q.setFromAxisAngle(this.up, p.heading);
       this.v.set(p.x, y - 0.03, p.z);
-      const sc = 0.92 + (i % 5) * 0.035;
-      this.s.set(sc, sc, sc);
+      this.s.setScalar(p.scale);
       this.m.compose(this.v, this.q, this.s);
       this.mesh.setMatrixAt(i, this.m);
       this.walkAttr.setXY(i, p.phase, p.walking);

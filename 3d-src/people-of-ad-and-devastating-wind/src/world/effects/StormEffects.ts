@@ -36,7 +36,7 @@ export class StormEffects {
   readonly screen = new ScreenDust();
   private readonly layers: StormLayer[];
   private readonly wall: DustWall;
-  private readonly loose: LooseObjects;
+  readonly loose: LooseObjects;
   private readonly bursts: Particles;
   private readonly lit = new THREE.Color();
   private readonly shade = new THREE.Color();

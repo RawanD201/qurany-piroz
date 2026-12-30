@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import type { FrameContext, IEnvironment, QualityProfile } from '../../core/types';
+import { Solids } from '../../controls/solid/solids';
 import { Sky } from '../../gfx/Sky';
 import type { SharedUniforms } from '../sharedUniforms';
 import { City } from '../city/City';
+import { cityFloor } from '../city/plan';
 import { Camp } from './Camp';
 import { Terrain, growthAt } from './Terrain';
 import { TimeOfDay } from './TimeOfDay';
@@ -29,6 +31,8 @@ export class Environment implements IEnvironment {
   camp!: Camp;
   city!: City;
   plants!: Vegetation;
+  /** What stands in Egypt and by its sea: houses, tents, trees, stones. */
+  solids!: Solids;
   /** The small lights of fires, shared by everything. */
   lights!: LightPool;
   /** The land shown in place of Egypt and its sea. */
@@ -61,7 +65,8 @@ export class Environment implements IEnvironment {
     this.camp = new Camp(shared, quality, ground, this.lights);
     this.city = new City(shared, quality, ground);
     this.plants = new Vegetation(shared, quality, ground, growthAt);
-    if (this.cast) this.city.populate(this.cast.people, this.cast.materials);
+    this.solids = new Solids((x, z) => cityFloor(ground(x, z), x, z), [...this.camp.solids, ...this.city.solids, ...this.plants.solids]);
+    if (this.cast) this.city.populate(this.cast.people, this.cast.materials, this.solids);
     this.object.add(this.lights.object, this.camp.object, this.city.object, this.plants.object);
   }
 
@@ -75,7 +80,7 @@ export class Environment implements IEnvironment {
   /** Gives the city its people, once their models exist. */
   populate(people: readonly Model[], materials: FigureMaterials): void {
     this.cast = { people, materials };
-    this.city.populate(people, materials);
+    this.city.populate(people, materials, this.solids);
   }
 
   /** One of the signs: how red the river runs (0..1). */
@@ -158,6 +163,11 @@ export class Environment implements IEnvironment {
     this.camp.update(ctx.time, night, ctx.camera.position);
     this.city.update(ctx, night);
     this.plants.update(ctx);
+  }
+
+  /** The people of the city; after those whose places the story gives. */
+  updateFolk(ctx: FrameContext): void {
+    if (!this.stage) this.city.updateFolk(ctx);
   }
 
   setQuality(q: QualityProfile): void {

@@ -4,7 +4,7 @@
  * describes the township being overturned (11:82, 15:74) and calls what
  * remains a sign (29:35, 51:37); it does not describe the ruins.
  */
-import { createRng } from '../core/noise';
+import { createRng, fbm2 } from '../core/noise';
 import { ruinHeight } from './destruction';
 import { WALL_THICKNESS, buildings, enclosure, terrainHeight, toWorld, townDistance } from './layout';
 
@@ -137,4 +137,50 @@ export function ruinBlocks(): readonly RuinBlock[] {
   }
   blockCache = out;
   return out;
+}
+
+/** The shape of a block before it is turned: rings of `around` points each, uneven sides and a rough top that was its underside. */
+export function turnedBlock(b: RuinBlock, around: number): { pos: number[]; deep: number[]; rings: number } {
+  const pos: number[] = [];
+  const deep: number[] = [];
+  const seed = b.x * 0.37 + b.z * 0.61;
+  const outline = Array.from({ length: around }, (_, i) => {
+    const a = (i / around) * Math.PI * 2;
+    // Broken along a few straight joints rather than round.
+    let r = 1.25;
+    for (let k = 0; k < 6; k++) {
+      const dir = seed + k * 1.05 + Math.sin(seed * 3 + k * 2.3) * 0.35;
+      const c = Math.cos(a - dir);
+      if (c > 0.05) r = Math.min(r, (0.72 + 0.26 * Math.sin(seed * 5 + k * 1.7)) / c);
+    }
+    return r * b.r;
+  });
+  const rows: Array<[grow: number, y: number]> = [[0.9, -0.5], [1, -0.3], [1.03, 0], [1, 0.3], [0.94, 0.47], [0.72, 0.52], [0.42, 0.5], [0.12, 0.54]];
+  for (const [grow, y] of rows) {
+    outline.forEach((r, i) => {
+      const a = (i / around) * Math.PI * 2;
+      const n = fbm2(Math.cos(a) * r * 0.32 + seed, Math.sin(a) * r * 0.32 + y * 5, 3, 1190) - 0.5;
+      const k = r * grow + n * (grow > 0.9 ? 3.2 : 0.6);
+      pos.push(Math.cos(a) * k, (y + (grow < 0.98 && y > 0 ? n * 0.55 : n * 0.12)) * b.thick, Math.sin(a) * k);
+      deep.push((y + 0.5) * b.thick * 1.6 + 0.6);
+    });
+  }
+  return { pos, deep, rings: rows.length };
+}
+
+/** How far a block reaches to each side, and its lowest and highest point, before it is turned. */
+export function blockOutline(b: RuinBlock): { rim: number[]; low: number; high: number } {
+  const n = 52;
+  const { pos } = turnedBlock(b, n);
+  const rim = new Array<number>(n).fill(0);
+  let [low, high] = [Infinity, -Infinity];
+  for (let i = 0; i < pos.length; i += 3) {
+    const k = (i / 3) % n;
+    rim[k] = Math.max(rim[k], Math.hypot(pos[i], pos[i + 2]));
+    low = Math.min(low, pos[i + 1]);
+    high = Math.max(high, pos[i + 1]);
+  }
+  // Drawn with fewer points, a hollow in its side is bridged by a straight edge.
+  const wide = rim.map((_, k) => Math.max(...[-2, -1, 0, 1, 2].map((d) => rim[(k + d + n) % n])));
+  return { rim: wide, low, high };
 }

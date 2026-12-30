@@ -1,5 +1,7 @@
 import * as THREE from 'three';
+import type { Solid } from '../../controls/solid/solids';
 import { WALL_TILE_METRES } from '../textures';
+import { turnedSolid } from '../turnedSolid';
 
 /**
  * Accumulates boxes and small geometries (in a local frame placed in the
@@ -79,13 +81,14 @@ export class MeshBuilder {
     }
   }
 
-  /** A box rotated in world space (Euler YXZ: yaw, then tilt about local x, then roll about local z), all six faces. */
-  orientedBox(cx: number, cy: number, cz: number, w: number, h: number, d: number, yaw: number, tilt: number, roll: number, color: THREE.Color): void {
+  /** A box rotated in world space (Euler YXZ: yaw, then tilt about local x, then roll about local z), all six faces. Returns it as an obstacle. */
+  orientedBox(cx: number, cy: number, cz: number, w: number, h: number, d: number, yaw: number, tilt: number, roll: number, color: THREE.Color): Solid {
     const g = new THREE.BoxGeometry(w, h, d);
     const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(tilt, yaw, roll, 'YXZ'));
     m.setPosition(cx, cy, cz);
     this.geometry(g, m, color);
     g.dispose();
+    return turnedSolid('slab', m, [w / 2, h / 2, d / 2]);
   }
 
   /** Appends an arbitrary geometry transformed by `matrix`, flat-coloured (optionally per-vertex shaded by `shade`). */

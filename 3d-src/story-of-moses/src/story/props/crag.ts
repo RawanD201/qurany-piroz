@@ -1,6 +1,7 @@
 /** A piece of the mountain itself: broken rock with the beds of the land it was taken from (7:171). */
 import { BufferAttribute, BufferGeometry, Color, IcosahedronGeometry, type Mesh, MeshStandardMaterial } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { fit, posts } from '../../controls/solid/fit';
 import { worldNoise } from '../../core/simplex';
 import { GROUND_GLSL } from '../../gfx/ground';
 import type { LandLook } from '../../world/land/LandGround';
@@ -62,6 +63,7 @@ export function crag(kit: Kit, r: readonly [number, number, number], look: LandL
   });
   const mesh = kit.mesh(g, mat);
   mesh.name = 'Crag';
+  mesh.userData.room = boulder ? fit(g, null, { most: 12 }) : posts(g, 9);
   mesh.frustumCulled = false;
   return mesh;
 }

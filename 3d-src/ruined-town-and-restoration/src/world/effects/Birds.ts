@@ -35,7 +35,13 @@ export class Birds implements WorldSystem {
   private readonly s = new THREE.Vector3();
   life = 0;
 
-  constructor(opts: { shared: SharedUniforms; groundAt: (x: number, z: number) => number; scale: number }) {
+  constructor(opts: {
+    shared: SharedUniforms;
+    groundAt: (x: number, z: number) => number;
+    scale: number;
+    /** Whether something of this radius would touch a wall or a tree there. */
+    blockedAt?: (x: number, y: number, z: number, r: number) => boolean;
+  }) {
     this.object.name = 'Birds';
     // A bird: body and two wings (wing tips carry aWing = ±1).
     const pos = [0, 0, 0.35, 0, 0, -0.3, -1, 0, -0.05, 0, 0, 0.35, 1, 0, -0.05, 0, 0, -0.3];
@@ -93,7 +99,20 @@ export class Birds implements WorldSystem {
     this.mesh.frustumCulled = false;
     this.mesh.name = 'Birds';
     this.object.add(this.mesh);
-    this.baseY = this.birds.map((b) => opts.groundAt(b.cx, b.cz));
+    this.baseY = this.birds.map((b) => {
+      // Where the hill or a tree is in the way of its circle, it flies higher.
+      let base = opts.groundAt(b.cx, b.cz);
+      const meets = (): boolean => {
+        for (let a = 0; a < Math.PI * 2; a += 1 / b.r) {
+          const x = b.cx + Math.cos(a) * b.r;
+          const z = b.cz + Math.sin(a) * b.r * 0.8;
+          for (let y = base + b.h - 2; y <= base + b.h + 2; y++) if (y < opts.groundAt(x, z) + 2 || opts.blockedAt?.(x, y, z, 1)) return true;
+        }
+        return false;
+      };
+      for (let up = 0; up < 60 && meets(); up++) base++;
+      return base;
+    });
   }
 
   private readonly baseY: number[];

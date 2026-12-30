@@ -434,6 +434,36 @@ export interface Placement {
   rot: number;
 }
 
+/** Half the width of the army with its standards, and how far along the route it camps, marches, halts and flees. */
+const ARMY_HALF = 51;
+const ARMY_FROM = HALT_U - 10;
+const ARMY_TO = CAMP_U + 230;
+
+/**
+ * Whatever would stand in the army's way, or in a tent, stands beside it instead. This only moves
+ * what has been chosen already, so that everything else stays where it was. `r` is its half-width.
+ */
+function outOfTheWay(p: Placement, r: number): Placement {
+  let { x, z } = p;
+  for (let tries = 0; tries < 60; tries++) {
+    const hit = closestOnPolyline(ROUTE, x, z);
+    if (hit.u > ARMY_FROM && hit.u < ARMY_TO && hit.d < ARMY_HALF + r) {
+      // Straight out from the road; those that stood further off end up further off.
+      const side = (x - hit.x) * -hit.tz + (z - hit.z) * hit.tx < 0 ? -1 : 1;
+      const d = ARMY_HALF + r + 0.5 + (hit.d / ARMY_HALF) * 16;
+      x = hit.x - hit.tz * side * d;
+      z = hit.z + hit.tx * side * d;
+      continue;
+    }
+    const t = tents().find((o) => Math.hypot(o.x - x, o.z - z) < o.size * 0.9 + r);
+    if (!t) break;
+    const l = Math.hypot(x - t.x, z - t.z) || 1;
+    x = t.x + ((x - t.x) / l) * (t.size * 0.9 + r + 0.4);
+    z = t.z + ((z - t.z) / l) * (t.size * 0.9 + r + 0.4);
+  }
+  return { ...p, x, z };
+}
+
 const nearHouse = (x: number, z: number, m: number) => houses().some((h) => Math.hypot(h.x - x, h.z - z) < Math.hypot(h.w, h.d + h.yard) / 2 + m);
 
 /** Acacia trees, sparse, on the valley floors (never on the open ground around the House). */
@@ -450,7 +480,8 @@ export function treePlacements(scale: number): Placement[] {
     if (hit.d < 30 && hit.u > 60) continue; // the army's road
     if (nearHouse(x, z, 3)) continue;
     if (tents().some((t) => Math.hypot(t.x - x, t.z - z) < t.size + 4)) continue;
-    out.push({ x, z, scale: 0.7 + rng() * 0.6, rot: rng() * Math.PI * 2 });
+    const p = { x, z, scale: 0.7 + rng() * 0.6, rot: rng() * Math.PI * 2 };
+    out.push(outOfTheWay(p, 4.4 * p.scale));
   }
   return out;
 }
@@ -468,7 +499,8 @@ export function shrubPlacements(scale: number): Placement[] {
     if (o < 0.55) continue;
     if (closestOnPolyline(ROUTE, x, z).d < 14) continue;
     if (nearHouse(x, z, 1.5)) continue;
-    out.push({ x, z, scale: 0.45 + rng() * 0.8, rot: rng() * Math.PI * 2 });
+    const p = { x, z, scale: 0.45 + rng() * 0.8, rot: rng() * Math.PI * 2 };
+    out.push(outOfTheWay(p, 1.1 * p.scale));
   }
   return out;
 }
@@ -487,7 +519,8 @@ export function rockPlacements(scale: number): Placement[] {
     if (closestOnPolyline(ROUTE, x, z).d < 20) continue;
     if (Math.hypot(x - SHELF.x, z - SHELF.z) < SHELF.r) continue;
     if (nearHouse(x, z, 2)) continue;
-    out.push({ x, z, scale: 0.6 + rng() * rng() * 5, rot: rng() * Math.PI * 2 });
+    const p = { x, z, scale: 0.6 + rng() * rng() * 5, rot: rng() * Math.PI * 2 };
+    out.push(outOfTheWay(p, 1.8 * p.scale));
   }
   return out;
 }

@@ -11,14 +11,24 @@ import {
   shebaTrees,
   surfaceAt,
   sx,
+  terrainHeight,
   towerHouses,
   walkHeight,
+  type GardenTree,
 } from '../world/layout';
+import { NOBODY, type People } from './solid/bodies';
+import type { Air } from './solid/guard';
 
 /** Radius of the walker (m). */
 export const PLAYER_RADIUS = 0.35;
 /** Highest step the walker can climb or descend at once (stairs are ramps of small steps). */
 export const MAX_STEP = 0.65;
+/** What reaches no higher than this above the feet is stepped over: a kerb, the edge of a stair. */
+const STEP_OVER = 0.45;
+/** What hangs higher than this above the feet is walked under. */
+const HEAD_ROOM = 1.95;
+
+const TREE_HEIGHT: Record<GardenTree['kind'], number> = { palm: 10.2, fruit: 4, cypress: 9.6, olive: 3.3, shrub: 1.1 };
 
 /** What an obstacle belongs to (also used for picking). */
 export type ObstacleTag = HotspotId | 'tree' | 'wall';
@@ -26,36 +36,72 @@ export type ObstacleTag = HotspotId | 'tree' | 'wall';
 /**
  * An obstacle in world coordinates: an oriented box (rect) or a vertical
  * cylinder (circle), with a height range. `when` makes it conditional (the
- * Queen's throne stands in one place or the other).
+ * Queen's throne stands in one place or the other). Those without a tag come
+ * from what is drawn (walls, crowns of trees) and are not picked.
  */
-export type Obstacle =
-  | { kind: 'rect'; tag: ObstacleTag; x: number; z: number; hw: number; hd: number; rot: number; y0: number; y1: number; when?: () => boolean }
-  | { kind: 'circle'; tag: ObstacleTag; x: number; z: number; r: number; y0: number; y1: number; when?: () => boolean };
+export type Obstacle = ({ kind: 'rect'; x: number; z: number; hw: number; hd: number; rot: number } | { kind: 'circle'; x: number; z: number; r: number }) & {
+  tag?: ObstacleTag;
+  y0: number;
+  y1: number;
+  when?: () => boolean;
+};
+
+/** One that says what it belongs to. */
+export type NamedObstacle = Obstacle & { tag: ObstacleTag };
 
 const CELL = 8;
 
+/** Square of the distance from (x, z) to the outline of an obstacle on the ground; 0 within it. */
+function apart(o: Obstacle, x: number, z: number): number {
+  const dx = x - o.x;
+  const dz = z - o.z;
+  if (o.kind === 'circle') return Math.max(0, Math.hypot(dx, dz) - o.r) ** 2;
+  const c = Math.cos(o.rot);
+  const s = Math.sin(o.rot);
+  const qx = Math.max(Math.abs(dx * c - dz * s) - o.hw, 0);
+  const qz = Math.max(Math.abs(dx * s + dz * c) - o.hd, 0);
+  return qx * qx + qz * qz;
+}
+
 class SpatialHash {
-  private readonly cells = new Map<number, number[]>();
-  constructor(readonly items: Obstacle[]) {
-    items.forEach((o, i) => {
-      const ext = o.kind === 'circle' ? o.r : Math.hypot(o.hw, o.hd);
-      for (let gx = Math.floor((o.x - ext) / CELL); gx <= Math.floor((o.x + ext) / CELL); gx++) {
-        for (let gz = Math.floor((o.z - ext) / CELL); gz <= Math.floor((o.z + ext) / CELL); gz++) {
+  private readonly cells = new Map<number, Obstacle[]>();
+
+  add(items: readonly Obstacle[]): void {
+    for (const o of items) {
+      const ex = o.kind === 'circle' ? o.r : Math.abs(Math.cos(o.rot)) * o.hw + Math.abs(Math.sin(o.rot)) * o.hd;
+      const ez = o.kind === 'circle' ? o.r : Math.abs(Math.sin(o.rot)) * o.hw + Math.abs(Math.cos(o.rot)) * o.hd;
+      for (let gx = Math.floor((o.x - ex) / CELL); gx <= Math.floor((o.x + ex) / CELL); gx++) {
+        for (let gz = Math.floor((o.z - ez) / CELL); gz <= Math.floor((o.z + ez) / CELL); gz++) {
           const k = SpatialHash.key(gx, gz);
-          let list = this.cells.get(k);
-          if (!list) this.cells.set(k, (list = []));
-          list.push(i);
+          const list = this.cells.get(k);
+          if (list) list.push(o);
+          else this.cells.set(k, [o]);
         }
       }
-    });
+    }
   }
 
   static key(gx: number, gz: number): number {
     return (gx + 4096) * 8192 + (gz + 4096);
   }
 
-  query(x: number, z: number): number[] | undefined {
-    return this.cells.get(SpatialHash.key(Math.floor(x / CELL), Math.floor(z / CELL)));
+  /**
+   * Whether anything between the heights y0 and y1 is closer to (x, z) than r. With
+   * `ball`, r is the radius of a ball at that height rather than of an upright post.
+   */
+  touches(x: number, z: number, r: number, y0: number, y1: number, ball: boolean): boolean {
+    for (let gx = Math.floor((x - r) / CELL); gx <= Math.floor((x + r) / CELL); gx++) {
+      for (let gz = Math.floor((z - r) / CELL); gz <= Math.floor((z + r) / CELL); gz++) {
+        const list = this.cells.get(SpatialHash.key(gx, gz));
+        if (!list) continue;
+        for (const o of list) {
+          const up = Math.max(o.y0 - y1, y0 - o.y1, 0);
+          if (up > 0 && (!ball || up >= r)) continue;
+          if (apart(o, x, z) + up * up < r * r && (!o.when || o.when())) return true;
+        }
+      }
+    }
+    return false;
   }
 }
 
@@ -72,7 +118,7 @@ export function insideObstacle(o: Obstacle, x: number, z: number, margin: number
 }
 
 /** Axis-aligned box from local min/max in a place (helper for the builders below). */
-function box(tag: ObstacleTag, wx: (l: number) => number, x0: number, x1: number, z0: number, z1: number, y0: number, y1: number): Obstacle {
+function box(tag: ObstacleTag, wx: (l: number) => number, x0: number, x1: number, z0: number, z1: number, y0: number, y1: number): NamedObstacle {
   return { kind: 'rect', tag, x: wx((x0 + x1) / 2), z: (z0 + z1) / 2, hw: Math.abs(x1 - x0) / 2, hd: Math.abs(z1 - z0) / 2, rot: 0, y0, y1 };
 }
 
@@ -82,8 +128,8 @@ export interface ThroneFlags {
 }
 
 /** Every obstacle of both places (world coordinates). */
-export function buildObstacles(flags: ThroneFlags): Obstacle[] {
-  const out: Obstacle[] = [];
+export function buildObstacles(flags: ThroneFlags): NamedObstacle[] {
+  const out: NamedObstacle[] = [];
   const S = SHEBA;
   const top = S.podium.top;
 
@@ -125,9 +171,10 @@ export function buildObstacles(flags: ThroneFlags): Obstacle[] {
   for (const th of towerHouses()) {
     out.push({ kind: 'rect', tag: 'towerHouses', x: sx(th.x), z: th.z, hw: th.w / 2, hd: th.d / 2, rot: th.rot, y0: -5, y1: th.h });
   }
+  const treeTop = (x: number, tree: GardenTree): number => terrainHeight(x, tree.z) + TREE_HEIGHT[tree.kind] * tree.scale;
   for (const tree of shebaTrees()) {
     if (tree.kind === 'shrub') continue;
-    out.push({ kind: 'circle', tag: 'tree', x: sx(tree.x), z: tree.z, r: tree.kind === 'palm' ? 0.35 : 0.45, y0: -5, y1: 12 });
+    out.push({ kind: 'circle', tag: 'tree', x: sx(tree.x), z: tree.z, r: tree.kind === 'palm' ? 0.35 : 0.45, y0: -5, y1: treeTop(sx(tree.x), tree) });
   }
 
   // --- Solomon's court.
@@ -183,7 +230,7 @@ export function buildObstacles(flags: ThroneFlags): Obstacle[] {
   for (const c of glassHallColumns()) out.push({ kind: 'circle', tag: 'glassHall', x: cx(c[0]), z: c[1], r: 0.6, y0: 0, y1: g.height });
   for (const tree of courtTrees()) {
     if (tree.kind === 'shrub') continue;
-    out.push({ kind: 'circle', tag: 'tree', x: cx(tree.x), z: tree.z, r: tree.kind === 'olive' ? 0.5 : 0.4, y0: -50, y1: 14 });
+    out.push({ kind: 'circle', tag: 'tree', x: cx(tree.x), z: tree.z, r: tree.kind === 'olive' ? 0.5 : 0.4, y0: -50, y1: treeTop(cx(tree.x), tree) });
   }
   return out;
 }
@@ -210,45 +257,65 @@ export function glassHallColumns(): Array<[number, number]> {
 }
 
 /**
- * Walker collision for both places: obstacles in a spatial hash, the walk
- * radius around each place, and a step-height rule (podium edges, the dais and
- * terrace edges block; stairs, built as ramps, do not).
+ * Collision for both places: obstacles in a spatial hash, the walk radius
+ * around each place, and a step-height rule (podium edges, the dais and
+ * terrace edges block; stairs, built as ramps, do not). People and animals
+ * (`people`) stop the visitor too. The story's camera asks here as well.
  */
-export class Collision implements ICollision {
-  readonly obstacles: Obstacle[];
-  private readonly hash: SpatialHash;
+export class Collision implements ICollision, Air {
+  /** What can be picked: the named buildings, furniture and trees. */
+  readonly obstacles: NamedObstacle[];
+  private readonly hash = new SpatialHash();
 
   constructor(
     flags: ThroneFlags,
     private readonly terrain: (x: number, z: number) => number,
+    /** Everything else that is drawn and solid. */
+    drawn: readonly Obstacle[] = [],
+    private readonly people: People = NOBODY,
   ) {
     this.obstacles = buildObstacles(flags);
-    this.hash = new SpatialHash(this.obstacles);
+    this.hash.add(this.obstacles);
+    this.hash.add(drawn);
   }
 
   groundHeight(x: number, z: number): number {
     return walkHeight(x, z, this.terrain);
   }
 
-  private blocked(x: number, z: number): boolean {
+  /** Whether somebody of radius `r` standing at (x, z) would touch something higher than `over`; people do not count. */
+  blocked(x: number, z: number, r = PLAYER_RADIUS, over = STEP_OVER): boolean {
     const loc = locationAt(x);
     if (Math.hypot(x - originX(loc), z) > WALK_RADIUS[loc]) return true;
-    const list = this.hash.query(x, z);
-    if (!list) return false;
-    for (const i of list) {
-      const o = this.obstacles[i];
-      if (o.when && !o.when()) continue;
-      if (insideObstacle(o, x, z, PLAYER_RADIUS)) return true;
-    }
-    return false;
+    const feet = this.groundHeight(x, z);
+    return this.hash.touches(x, z, r, feet + over, feet + HEAD_ROOM, false);
+  }
+
+  /** Whether a ball of radius `r` in the air would touch something, people included. */
+  blockedAt(x: number, y: number, z: number, r: number): boolean {
+    return this.hash.touches(x, z, r, y, y, true) || this.people.depth(x, z, r, y) > 0;
   }
 
   isWalkable(x: number, z: number): boolean {
     return !this.blocked(x, z);
   }
 
+  /** Whether there is room to stand, also from people. */
+  isFree(x: number, z: number, r = PLAYER_RADIUS, over = STEP_OVER): boolean {
+    return !this.blocked(x, z, r, over) && this.depth(x, z, r) === 0;
+  }
+
+  /** How deep somebody standing at (x, z) reaches into somebody else. */
+  private depth(x: number, z: number, r: number): number {
+    const feet = this.groundHeight(x, z);
+    return this.people.depth(x, z, r, feet, feet + HEAD_ROOM);
+  }
+
   private canStep(x0: number, z0: number, x1: number, z1: number): boolean {
     if (this.blocked(x1, z1)) return false;
+    // One can always step out of somebody's way, but not further into them.
+    const deep = this.depth(x1, z1, PLAYER_RADIUS);
+    if (deep > 0 && deep >= this.depth(x0, z0, PLAYER_RADIUS)) return false;
     return Math.abs(this.groundHeight(x1, z1) - this.groundHeight(x0, z0)) <= MAX_STEP;
   }
 
@@ -277,7 +344,7 @@ export class Collision implements ICollision {
   }
 
   nearestWalkable(x: number, z: number, out: { x: number; z: number }): { x: number; z: number } {
-    if (!this.blocked(x, z)) {
+    if (this.isFree(x, z)) {
       out.x = x;
       out.z = z;
       return out;
@@ -288,7 +355,7 @@ export class Collision implements ICollision {
         const a = (k / n) * Math.PI * 2;
         const qx = x + Math.cos(a) * r;
         const qz = z + Math.sin(a) * r;
-        if (!this.blocked(qx, qz)) {
+        if (this.isFree(qx, qz)) {
           out.x = qx;
           out.z = qz;
           return out;

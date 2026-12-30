@@ -1,18 +1,24 @@
 /**
  * Guided-mode camera: follows each chapter's camera keys (in world space or
- * relative to the symbolic light in its heading frame), blends smoothly from
- * wherever the camera currently is, never dips into the ground or the Kaaba,
- * and keeps the horizon level. Between far-apart places it cuts, through a short
- * darkening. Motion is slow; reduced motion removes the gentle drift.
+ * relative to the symbolic light in its heading frame), comes to it from
+ * wherever the camera currently is on a way that touches nothing, never dips
+ * into the ground or anything that stands on it, and keeps the horizon level.
+ * Between far-apart places it cuts, through a short darkening. Motion is slow;
+ * reduced motion removes the gentle drift.
  */
 import { MathUtils, Quaternion, Vector3, type PerspectiveCamera } from 'three';
 import type { CameraKey, LightPose } from '../core/types';
-import { clamp01, easeInOutSine, lerp, smoothstep } from '../core/math';
+import { clamp, clamp01, easeInOutSine, lerp, smoothstep } from '../core/math';
 import { worldNoise } from '../core/noise';
 import { terrainHeight } from '../world/terrainHeight';
-import { KAABA, worldToKaaba } from '../world/layout';
+import { CameraGuard, type Air, type Path } from '../controls/solid/guard';
 
 const DEFAULT_FOV = 55;
+/** Room around the camera, more than its near plane reaches, and its height above the ground (m). */
+const ROOM = 0.5;
+const LOW = 1.4;
+/** From farther away than this it does not fly to the next place, it cuts (m). */
+const GLIDE = 90;
 
 /** Cubic from b to c whose pace fits the time between the keys (ta < tb < tc < td), so that it does not overshoot. */
 function glide(a: number, b: number, c: number, d: number, ta: number, tb: number, tc: number, td: number, s: number): number {
@@ -25,6 +31,19 @@ function glide(a: number, b: number, c: number, d: number, ta: number, tb: numbe
 }
 
 const TAU = Math.PI * 2;
+
+/** A small near plane on the ground, closer than anything can come, and a larger one high in the air (depth precision). */
+export function nearPlane(height: number): number {
+  return height < 2.6 ? 0.15 : clamp(height * 0.012, 0.25, 4);
+}
+
+/** Where the start screen looks from, circling above the houses of Makkah. */
+export function attractPlace(time: number, reducedMotion: boolean, out: Vector3): Vector3 {
+  const a = 2.2 + time * (reducedMotion ? 0.003 : 0.01);
+  const x = Math.cos(a) * 190;
+  const z = Math.sin(a) * 190;
+  return out.set(x, Math.max(terrainHeight(x, z) + 26, 58), z);
+}
 
 export class CameraDirector {
   private keys: readonly CameraKey[] = [];
@@ -45,12 +64,25 @@ export class CameraDirector {
   private blendFov = DEFAULT_FOV;
   private blendElapsed = 0;
   private blendDuration = 0;
+  private blendPath: Path | null = null;
+  private readonly blendEnd = new Vector3();
+  /** The shot it was in: a new one begins with a cut. */
+  private shot = 0;
+  private readonly guard: CameraGuard;
   /** Smoothed light frame (the path's heading changes gently). */
   private readonly lightPos = new Vector3();
   private lightYaw = 0;
   private lightInit = false;
 
-  constructor(private readonly camera: PerspectiveCamera) {}
+  constructor(private readonly camera: PerspectiveCamera, air: Air) {
+    this.guard = new CameraGuard(air, { room: ROOM, low: LOW });
+  }
+
+  /** Whether the camera can glide from one point to another without touching anything. */
+  open(from: Vector3, to: Vector3): boolean {
+    const d = from.distanceTo(to);
+    return d < 0.3 || (d < GLIDE && this.guard.route(from, to) !== null);
+  }
 
   setKeys(keys: readonly CameraKey[], seconds: number): void {
     this.keys = [...keys].sort((a, b) => a.t - b.t);
@@ -71,11 +103,13 @@ export class CameraDirector {
     this.blendFov = this.camera.fov;
     this.blendElapsed = 0;
     this.blendDuration = seconds;
+    if (seconds <= 0) this.guard.reset();
   }
 
   /** Go straight to the path (behind a fade). */
   cut(): void {
     this.blendDuration = 0;
+    this.guard.reset();
   }
 
   /** Snap the smoothed light frame (after a jump). */
@@ -175,9 +209,18 @@ export class CameraDirector {
       this.tmpLook.x += worldNoise.noise(time * 0.05, 1.3) * amp * 1.5;
       this.tmpLook.y += worldNoise.noise(time * 0.06, 5.9) * amp * 0.8;
     }
-    this.keepClear(this.tmpPos);
-
     const cam = this.camera;
+    if (first !== this.shot) {
+      this.guard.reset();
+      // A glide that is under way ends with the shot it led into.
+      if (this.blendElapsed > 0) this.blendDuration = 0;
+    }
+    this.shot = first;
+    if (this.blendDuration > 0 && this.blendElapsed === 0) {
+      this.blendEnd.copy(this.tmpPos);
+      this.blendPath = this.open(this.blendPos, this.tmpPos) ? this.guard.route(this.blendPos, this.tmpPos) : null;
+      if (!this.blendPath) this.cut();
+    }
     cam.position.copy(this.tmpPos);
     cam.up.set(0, 1, 0);
     cam.lookAt(this.tmpLook);
@@ -186,25 +229,19 @@ export class CameraDirector {
       this.blendElapsed += dt;
       const t = easeInOutSine(this.blendElapsed / this.blendDuration);
       this.targetQuat.copy(cam.quaternion);
-      cam.position.lerpVectors(this.blendPos, this.tmpPos, t);
+      // The way found, moved along with where it leads.
+      const p = this.blendPath!(t);
+      cam.position.set(p.x, p.y, p.z).addScaledVector(this.tmpLook.subVectors(this.tmpPos, this.blendEnd), t);
       cam.quaternion.slerpQuaternions(this.blendQuat, this.targetQuat, t);
       fov = lerp(this.blendFov, fov, t);
       if (this.blendElapsed >= this.blendDuration) this.blendDuration = 0;
     }
 
+    this.guard.keep(cam.position, dt);
+
     if (Math.abs(cam.fov - fov) > 0.01) {
       cam.fov = MathUtils.clamp(fov, 20, 80);
       cam.updateProjectionMatrix();
-    }
-  }
-
-  /** Keep the camera above the ground and outside the Kaaba. */
-  private keepClear(p: Vector3): void {
-    const floor = terrainHeight(p.x, p.z) + 1.4;
-    if (p.y < floor) p.y = floor;
-    if (p.y < KAABA.height + 1.5) {
-      const [lx, lz] = worldToKaaba(p.x, p.z);
-      if (Math.abs(lx) < KAABA.halfX + 1.2 && Math.abs(lz) < KAABA.halfZ + 1.2) p.y = KAABA.height + 1.5;
     }
   }
 }

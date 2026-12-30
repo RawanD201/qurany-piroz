@@ -118,8 +118,16 @@ visualised.
 
 ## 7. What is reconstruction
 
-The line, length, width (≈9 m) and depth (≈4.4 m) of the trench, its spoil
-bank and ramps, the marking pegs; the town plan, houses, mosque, towers and
-strongholds; all tents, banners, animals, fires and camp layouts; clothing;
-the routes of the columns; numbers of people shown; weather, timing and light;
-the compressed distances (Uhud and Salʿ are much nearer than in reality).
+The land is the real one in its true size: measured heights, mountains and beds
+where they are, quarters and lava where scholars' maps have them (right to a few
+hundred metres; see the README of `../madinah-yathrib`). The trench follows the
+line al-Waqidi gives: from the land of Banu Salima past Dhubab to Ratij.
+
+Reconstruction are: the exact line, length, width (≈9 m) and depth (≈4.4 m) of
+the trench, its spoil bank and ramps, the marking pegs; the houses, lanes,
+gardens and towers within each quarter, the mosque's details and the
+strongholds; all tents, banners, animals, fires and camp layouts, and the places
+of the confederates' camps, which stand closer to the trench than the reports
+say (Quraysh near Ruma, about 2 km farther out; Ghatafan beside Uhud, whose foot
+is about 3 km from the trench); clothing; the routes of the columns; numbers of
+people shown; weather, timing and light.

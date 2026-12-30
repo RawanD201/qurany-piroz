@@ -13,8 +13,8 @@ import { LOCATIONS } from '../world/layout';
  * (3:152), the reversal and the climbing (3:153), the cry about the Prophet
  * (3:144), the slumber and security (3:154), forgiveness (3:155), the slain
  * (3:169), the response the next day (3:172–174) and the closing reflections.
- * Everything visual — places, paths, timings, numbers of figures — is
- * artistic reconstruction.
+ * The land and the roads are those of the map of Medina; everything else that is
+ * seen — where the groups stood, their paths, timings and numbers — is reconstruction.
  */
 
 const NONE: WorldSnapshot = {
@@ -34,6 +34,7 @@ const snap = (s: Partial<WorldSnapshot>): WorldSnapshot => ({ ...NONE, ...s });
 const B = LOCATIONS.believers;
 const M = LOCATIONS.martyrs;
 const C = LOCATIONS.qurayshCamp;
+const S = LOCATIONS.shawt;
 
 export const CHAPTERS: readonly ChapterDefinition[] = [
   {
@@ -66,12 +67,12 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     initial: snap({ timeOfDay: 'night', believers: 'march', archers: 'march', withdrawers: 'march', light: 'march', quraysh: 'camp', cavalry: 'camp' }),
     shots: [
       { kind: 'follow', duration: 22, subject: 'believers', offset: [-34, 16, 26], lookOffset: [0, 1, -10], fov: 52 },
-      { kind: 'static', duration: 26, position: [252, { ground: 18 }, 846], target: [192, 2, 742], fov: 44 },
+      { kind: 'static', duration: 26, position: [S.x + 62, { ground: 18 }, S.z + 86], target: [S.x + 2, 2, S.z - 18], fov: 44 },
       {
         kind: 'path',
         duration: 16,
-        points: [[250, { ground: 30 }, 840], [150, { ground: 110 }, 960]],
-        targets: [[190, 2, 700], [170, 2, 560]],
+        points: [[S.x + 60, { ground: 30 }, S.z + 80], [S.x - 40, { ground: 110 }, S.z + 200]],
+        targets: [[S.x, 2, S.z - 60], [S.x - 20, 2, S.z - 200]],
         fov: 48,
       },
     ],
@@ -85,7 +86,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     narrationTimes: [1.5, 11, 21, 31, 41, 51],
     refs: ['3:159', '3:166-167', '3:122'],
     sources: ['bukhari-itisam', 'ibn-ishaq', 'ibn-kathir-121', 'bukhari-4050', 'bukhari-4051'],
-    exploreSpawn: { x: 195, z: 740, yawDeg: 10 },
+    exploreSpawn: { x: S.x + 5, z: S.z - 20, yawDeg: 8 },
   },
   {
     id: 'positions',
@@ -172,8 +173,8 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     initial: snap({ timeOfDay: 'dusty', believers: 'advance', archers: 'descend', quraysh: 'fallBack', cavalry: 'wing', light: 'command', dust: 0.3 }),
     shots: [
       { kind: 'follow', duration: 18, subject: 'cavalry', offset: [38, 22, 34], lookOffset: [0, 1, 0], fov: 50 },
-      { kind: 'static', duration: 24, position: [70, { ground: 85 }, -540], target: [-120, 0, -150], fov: 48 },
-      { kind: 'static', duration: 24, position: [-150, { ground: 36 }, -480], target: [-40, 0, -250], fov: 50 },
+      { kind: 'static', duration: 24, position: [40, { ground: 60 }, -430], target: [-140, 0, -150], fov: 48 },
+      { kind: 'static', duration: 24, position: [-95, { ground: 10 }, -335], target: [-170, 2, -225], fov: 50 },
     ],
     events: [
       { at: 2, type: 'cavalry', formation: 'sweep' },
@@ -194,19 +195,19 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     narrationTimes: [1.5, 12, 23, 34, 44, 55],
     refs: ['3:153', '3:144'],
     sources: ['ibn-kathir-152', 'ibn-kathir-121', 'bukhari-4043', 'bukhari-4065', 'ibn-kathir-144', 'muslim-1791'],
-    exploreSpawn: { x: -70, z: -380, yawDeg: 160 },
+    exploreSpawn: { x: -105, z: -560, yawDeg: 165 },
   },
   {
     id: 'grief-and-security',
     duration: 64,
     initial: snap({ timeOfDay: 'lateAfternoon', believers: 'gorge', quraysh: 'regroup', cavalry: 'field', light: 'gorge', dust: 0.5 }),
     shots: [
-      { kind: 'static', duration: 24, position: [-10, { ground: 24 }, -332], target: [-88, 40, -440], fov: 50 },
-      { kind: 'static', duration: 24, position: [-70, { ground: 34 }, -430], target: [-620, 0, 200], fov: 40 },
+      { kind: 'static', duration: 24, position: [-35, { ground: 10 }, -480], target: [-150, 18, -620], fov: 50 },
+      { kind: 'static', duration: 24, position: [-150, { ground: 16 }, -640], target: [-620, 0, 200], fov: 40 },
       {
         kind: 'path',
         duration: 18,
-        points: [[-70, { ground: 34 }, -430], [-20, { ground: 120 }, -620]],
+        points: [[-150, { ground: 16 }, -640], [-60, { ground: 90 }, -820]],
         targets: [[-300, 0, 0], [-400, 0, 200]],
         fov: 44,
       },
@@ -224,7 +225,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     narrationTimes: [1.5, 12, 23, 33, 43, 54],
     refs: ['3:153-155', '3:139-142'],
     sources: ['bukhari-4068', 'bukhari-4077', 'ibn-kathir-172'],
-    exploreSpawn: { x: -70, z: -380, yawDeg: 160 },
+    exploreSpawn: { x: -105, z: -560, yawDeg: 165 },
   },
   {
     id: 'the-fallen',
@@ -256,7 +257,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     initial: snap({ timeOfDay: 'morning', believers: 'hamra', light: 'hamra', memorial: 'shown' }),
     shots: [
       { kind: 'follow', duration: 34, subject: 'believers', offset: [30, 12, 22], lookOffset: [-6, 1, 4], fov: 50 },
-      { kind: 'static', duration: 30, position: [640, { ground: 70 }, 3080], target: [-700, 0, 3560], fov: 44 },
+      { kind: 'static', duration: 30, position: [80, { ground: 45 }, 3800], target: [-420, 0, 4040], fov: 44 },
     ],
     events: [
       { at: 22, type: 'keyVerse', ref: '3:172' },
@@ -266,7 +267,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     narrationTimes: [1.5, 11, 21, 33, 44, 53],
     refs: ['3:172-175'],
     sources: ['bukhari-4077', 'ibn-kathir-172', 'ibn-ishaq', 'bukhari-4563'],
-    exploreSpawn: { x: 260, z: 2860, yawDeg: 60 },
+    exploreSpawn: { x: -128, z: 3907, yawDeg: 114 },
   },
   {
     id: 'reflection',

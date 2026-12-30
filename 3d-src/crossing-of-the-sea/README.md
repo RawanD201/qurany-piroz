@@ -22,7 +22,7 @@ npm run dev        # http://localhost:5180/crossing-of-the-sea/
 | `npm run preview` | Serve the production build (http://localhost:4180/crossing-of-the-sea/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): sea math, terrain, collision, director, settings, content |
+| `npm test` | Unit tests (Vitest): sea math, terrain, collision, director, settings, content; `solid` and `shapes`: nothing goes through anything |
 | `npm run validate:content` | Content integrity only (verse references, classifications, Quran data) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-download the Arabic text and translation from Tanzil (writes `src/content/quran/data/`) |
@@ -61,6 +61,9 @@ build time to change it. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
   water, replay the opening, calm the sea, and jump between six viewpoints
   (camp, shore, hill overlook, inside the passage, far shore, far-shore hill).
   Collision keeps you out of deep water and away from the water walls.
+* **Nothing passes through anything** — neither the visitor, nor the camera, nor people
+  and animals go through walls, tents, trees, stones or each other
+  (`src/controls/solid/`). What is solid is measured from what is drawn.
 * **The sea** — a 3 km crossing in a sea that runs to the horizon. Its depth
   follows published figures for the Gulf of Suez, the traditional identification
   (about 40 m on average, about 70 m at most; compressed from the real 19–32 km
@@ -104,7 +107,7 @@ crossing-of-the-sea/
 │   │   ├── water/             sea controller, ocean surface, water walls
 │   │   ├── effects/           GPU particles: spray, droplets, mist, surge, rain, swarm, embers
 │   │   └── characters/        silhouettes, routes, travelling community, pursuers
-│   ├── controls/              input (keyboard/mouse/touch), collision, first-person player
+│   ├── controls/              input (keyboard/mouse/touch), collision, what is solid, first-person player
 │   ├── interaction/           semantic picking, hotspot markers
 │   ├── narrative/             chapters, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape

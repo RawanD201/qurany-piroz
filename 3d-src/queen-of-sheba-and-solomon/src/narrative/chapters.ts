@@ -80,7 +80,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
         fov: 50,
       },
       { kind: 'static', duration: 13, position: S(25.6, { ground: 2.0 }, -30.5), target: S(40, 6.5, -12), fov: 50 },
-      { kind: 'follow', duration: 18, subject: 'hoopoe', offset: [-2.2, 0.9, 4.2], lookOffset: [0, -0.2, -3], fov: 55 },
+      { kind: 'follow', duration: 18, subject: 'hoopoe', offset: [-1.6, 0.9, 4.2], lookOffset: [0, -0.2, -3], fov: 55 },
       { kind: 'static', duration: 16, position: S(-4.6, { ground: 1.8 }, -30.8), target: S(0, 3.9, -38.2), fov: 50 },
       {
         kind: 'path',
@@ -125,7 +125,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
         targets: [S(0, 5.6, -40), S(0, 5.2, -42)],
         fov: 48,
       },
-      { kind: 'orbit', duration: 16, center: S(0, { ground: 1 }, -24), radius: 9, height: 4.5, fromDeg: 205, toDeg: 160, fov: 52 },
+      { kind: 'orbit', duration: 16, center: S(0, { ground: 1 }, -24), radius: 7.8, height: 4.5, fromDeg: 205, toDeg: 160, fov: 57 },
       { kind: 'static', duration: 18, position: S(-4.6, { ground: 1.7 }, -33.2), target: S(0, 5.6, -42.4), fov: 46 },
       {
         kind: 'path',
@@ -190,7 +190,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       { kind: 'orbit', duration: 12, center: C(2, { ground: 1.5 }, -72), radius: 15, height: 4, fromDeg: 300, toDeg: 325, fov: 50 },
       { kind: 'static', duration: 14, position: S(0, { ground: 2.3 }, -27.5), target: S(0, 5.2, -43), fov: 46 },
       { kind: 'static', duration: 16, position: C(-1.5, { ground: 2.0 }, -54.5), target: C(10, 2.2, -66), fov: 46 },
-      { kind: 'orbit', duration: 28, center: C(10, { ground: 1.4 }, -66), radius: 7.5, height: 2.6, fromDeg: 300, toDeg: 215, fov: 48 },
+      { kind: 'orbit', duration: 28, center: C(10, { ground: 1.4 }, -66), radius: 7.1, height: 2.6, fromDeg: 300, toDeg: 215, fov: 50 },
     ],
     events: [
       { at: 3, type: 'keyVerse', ref: '27:38' },
@@ -223,7 +223,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       { kind: 'follow', duration: 14, subject: 'queen', offset: [4.5, 1.2, -6], lookOffset: [0, -0.1, 1.5], fov: 50 },
       { kind: 'static', duration: 16, position: C(-5, { ground: 2.2 }, -57), target: C(0, 2.0, -27), fov: 48 },
       { kind: 'static', duration: 16, position: C(-3, { ground: 1.7 }, -56), target: C(8.5, 1.9, -64.5), fov: 46 },
-      { kind: 'orbit', duration: 22, center: C(8, { ground: 1.3 }, -64), radius: 8, height: 2.4, fromDeg: 255, toDeg: 315, fov: 48 },
+      { kind: 'orbit', duration: 22, center: C(8, { ground: 1.3 }, -64), radius: 8.4, height: 2.4, fromDeg: 255, toDeg: 315, fov: 47 },
     ],
     events: [
       { at: 30, type: 'queen', state: 'enterHall' },
@@ -246,7 +246,7 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       {
         kind: 'path',
         duration: 16,
-        points: [C(-127, { ground: 9 }, 66), C(-121, { ground: 7 }, 60)],
+        points: [C(-126.2, { ground: 9 }, 66.4), C(-121, { ground: 7 }, 60)],
         targets: [C(-76, 1.5, 38), C(-78, 1.2, 38)],
         fov: 50,
       },

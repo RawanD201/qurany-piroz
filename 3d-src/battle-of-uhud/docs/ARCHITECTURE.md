@@ -27,13 +27,15 @@ follows the sibling `people-of-lot` project; nothing is shared at run time.
 
 ## Coordinates and layout (`src/world/layout.ts`)
 
-Metres, `+y` up, north `-z`, east `+x`; the origin is the archers' hill. All
-of it is reconstruction in outline:
+Metres, `+y` up, north `-z`, east `+x`; the origin is the archers' hill, which
+lies at `ORIGIN` on the map of "Madinah (Yathrib)" (`here()` turns a place of
+that map into one of this world). `world/yathrib/` holds that map; it is made by
+`node ../shared-madinah/share.mjs` and never edited here:
 
-* `terrainHeight(x, z)` — the plain (gentle swells rising towards the
-  mountain), `uhudHeight` (a 7 km granite ridge with a steep, gullied south face
-  and the gorge `GORGE` carved into it), `hillHeight` (the low archers' hill),
-  `wadiDepth` (Wadi Qanāh as a shallow sandy bed), lava fields (`harraMask`),
+* `terrainHeight(x, z)` — the shared `landHeight` (without its own small hill of
+  the archers) with the finer rocks of Uhud, `hillHeight` (the low archers' hill,
+  modelled), `wadiDepth` (the bed of Qanāh), lava fields (`harraMask`), the
+  gorge `GORGE` as the measured land has it,
   outcrops, the flattened oasis of Medina and distant ranges.
 * Places (`LOCATIONS`): the believers' ranks with the mountain behind them,
   the place behind the ranks (the light, 3:153), the advance, the gorge, the
@@ -46,9 +48,10 @@ of it is reconstruction in outline:
 
 ## Terrain grid (`world/heightGrid.ts`)
 
-A rectilinear grid: uniform spacing (3.2–5 m) over ±620 m, then geometric
-growth to ±7.2 km. The terrain mesh is built from it and collision samples it
-with the same triangle split, so the walker and the silhouettes stand exactly
+Squares of 32 × 32 cells, from 4 m cells where the story happens to 128 m cells
+at the edge (16 × 20 km in all); a finer square's edge is laid onto its coarser
+neighbour, so there is no step (tested). The terrain mesh is built from it, one
+piece for each square, and collision samples it with the same triangle split, so the walker and the silhouettes stand exactly
 on what is drawn.
 
 ## The forces (`world/characters/`)
@@ -105,7 +108,7 @@ audio cues, key verses), narration timings, verse references and sources.
 | Area | Files |
 | --- | --- |
 | Contracts & helpers | `src/core/*` |
-| World data | `world/layout.ts`, `heightGrid.ts`, `textures.ts`, `geo.ts`, `sharedUniforms.ts` |
+| World data | `world/layout.ts`, `world/town.ts` (houses, walls, palms: drawn and solid alike), `world/yathrib/*`, `heightGrid.ts`, `textures.ts`, `geo.ts`, `sharedUniforms.ts` |
 | Environment | `world/environment/*` |
 | Forces & light | `world/characters/*` |
 | Camp, Medina, memorial | `world/settlement/Settlements.ts` |
@@ -122,8 +125,11 @@ audio cues, key verses), narration timings, verse references and sources.
 
 The walk area is an ellipse from the crest of Uhud to Medina. Ground steeper
 than `MAX_SLOPE` (1.05) blocks like a wall, so the granite faces are not
-climbable while the gorge, the talus and the hill are. Tents, camels, houses
-and large boulders block movement (axis-separated sliding).
+climbable while the gorge, the talus and the hill are. Everything solid that is
+drawn blocks movement (axis-separated sliding), and people and horses stop
+whoever walks into them. `controls/solid/guard.ts` leads the story camera round
+the same things, or lets it cut where there is no way; `throng.ts` leads people
+and horses round them and round each other.
 
 ## Testing
 

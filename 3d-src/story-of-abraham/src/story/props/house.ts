@@ -5,6 +5,8 @@
 import { BoxGeometry, type BufferGeometry, Color, Group, type Mesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { paint } from '../../build/kit';
+import type { Obstacle } from '../../controls/solid/solids';
+import { moves } from '../../controls/solid/things';
 import { createRng } from '../../core/noise';
 import { worldNoise } from '../../core/simplex';
 import type { Kit } from '../Kit';
@@ -39,6 +41,8 @@ export class House {
   /** Index at which each stone begins, in the order of laying. */
   private readonly starts: number[] = [];
   private readonly perCourse: number;
+  /** The four walls, as high as they stand. */
+  private readonly room: Obstacle[];
 
   constructor(kit: Kit) {
     this.object.name = 'House';
@@ -84,7 +88,16 @@ export class House {
     const slab = new BoxGeometry(w - 0.3, 0.3, d - 0.3);
     slab.translate(0, HOUSE_HEIGHT - 0.12, 0);
     this.top = kit.mesh(paint(slab, new Color().setHex(0x8d8373)), kit.surface('adobe'));
+    const half = wall / 2 + 0.04;
+    this.room = [-1, 1].flatMap((s): Obstacle[] => [
+      { kind: 'box', x: 0, z: s * (d / 2 - wall / 2), halfX: w / 2 + 0.04, halfZ: half, yaw: 0, from: 0, top: HOUSE_HEIGHT },
+      { kind: 'box', x: s * (w / 2 - wall / 2), z: 0, halfX: half, halfZ: d / 2 + 0.04, yaw: 0, from: 0, top: HOUSE_HEIGHT },
+    ]);
+    this.walls.userData.room = this.room;
+    this.top.userData.room = [{ kind: 'box', x: 0, z: 0, halfX: w / 2, halfZ: d / 2, yaw: 0, from: 0, top: HOUSE_HEIGHT + 0.05 }] satisfies Obstacle[];
     this.object.add(this.walls, this.top);
+    // They grow while the scene is played.
+    moves(this.object);
     this.object.rotation.y = HOUSE_YAW;
   }
 
@@ -93,6 +106,7 @@ export class House {
     const n = Math.max(0, Math.min(this.starts.length - 1, Math.floor(courses * this.perCourse)));
     this.walls.geometry.setDrawRange(0, this.starts[n]);
     this.walls.visible = n > 0;
+    for (const o of this.room) o.top = Math.ceil(n / this.perCourse) * HOUSE.course;
     this.top.visible = n === this.starts.length - 1;
   }
 }

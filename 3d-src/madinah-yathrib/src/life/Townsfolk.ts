@@ -7,35 +7,32 @@
  * fewer in the heat of noon, and hardly anyone walks at night.
  *
  * The oasis is large: whoever stands somewhere always stands there, but only those near
- * the visitor are drawn, and walkers far behind set out again nearby.
+ * the visitor are drawn, and walkers far behind set out again nearby. Nobody walks through a
+ * wall, a tree, one another or the visitor (traffic.ts).
  * ARTISTIC RECONSTRUCTION.
  */
 import { Color, CylinderGeometry, DynamicDrawUsage, Group, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
-import { TAU, damp, mulberry32, smoothstep, wrapAngle } from '../core/math';
-import type { FrameContext, QualityProfile } from '../core/types';
+import { era } from '../core/era';
+import { TAU, damp, mulberry32, smoothstep } from '../core/math';
+import type { FrameContext, Obstacle, QualityProfile } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
-import { Company, type Walker, animalModel, createWalker, personModels, personStride, stride } from '../figures/Company';
+import { Company, type Walker, animalModel, createWalker, personModels, stride } from '../figures/Company';
 import { camelWithPack, donkeyWithPack } from '../figures/loads';
 import { Footprints } from '../figures/Footprints';
 import { PERSON, UNDYED } from '../figures/people';
 import { laneEdge } from '../world/cover';
-import { LEAVES, MARKETS, ROADS, SETTLEMENTS } from '../world/map/geography';
+import { DRYING_FLOOR, LEAVES, MOSQUE_GROUND, NEW_MARKET, ROADS, SETTLEMENTS, markets } from '../world/map/geography';
 import type { Plan } from '../world/map/plan';
+import { Solids } from '../world/solids';
 import { FRAME, type Things, type WellSite } from '../world/town/things';
-import { Track, Ways, type XZ, rounded } from './paths';
+import { BEAST_SHAPES, PERSON_SHAPE, type Shape } from './bodies';
+import { beside, cleared, type XZ } from './detour';
+import { Track, Ways } from './paths';
+import { type CaravanMember, type Goer, type Grazer, Traffic, type Train, goer } from './traffic';
 
-interface Person {
-  w: Walker;
+interface Person extends Goer {
   model: number;
   tint: Color;
-  way: XZ[];
-  at: number;
-  back: boolean;
-  /** Keeps a little to one side of the way. */
-  side: number;
-  speed: number;
-  /** Seconds to stand still. */
-  wait: number;
   /** Abroad when the town is at least this lively. */
   rank: number;
 }
@@ -46,25 +43,22 @@ interface Stander {
   model: number;
   tint: Color;
   rank: number;
+  body: number;
 }
 
-interface Beast {
-  w: Walker;
+interface Beast extends Grazer {
   model: number;
   tint: Color;
-  home: XZ;
-  range: number;
-  goal: [number, number];
-  wait: number;
-  /** A camel that draws water. */
+  /** A camel that draws water: at which well, how far it walks, and the moment of its round. */
   well?: WellSite;
+  draw: number;
+  clock: number;
 }
 
-interface Caravan {
-  track: Track;
-  /** How far its head has come. */
-  s: number;
-  walkers: Array<{ w: Walker; model: number; tint: Color; behind: number; person: boolean }>;
+interface Caravan extends Train {
+  walkers: Array<CaravanMember & { model: number; tint: Color; person: boolean }>;
+  /** Those of them who are to be seen now. */
+  here: Caravan['walkers'];
 }
 
 const KINDS = ['camel', 'sheep', 'goat', 'donkey', 'horse'] as const;
@@ -85,6 +79,9 @@ const FAR = 270;
 /** How far a camel walks from a well to bring up its water, and how deep that is. */
 const DRAW = 11;
 const START = 3.1;
+/** How far caravans keep to the right of the middle of the road, and the room they need. */
+const LANE = 0.95;
+const CAMEL_ROOM = 1;
 
 /** How lively the oasis is, by the hour: 0 asleep .. 1 the busiest of the morning. */
 export function bustle(hour: number): number {
@@ -103,14 +100,21 @@ export function drawing(time: number, seed: number): { out: number; back: boolea
   return { out: 0, back: true, still: true };
 }
 
+/** The drying floor, or the ground of the mosque after it, and `more` metres around. */
+function siteOf(more: number): Obstacle {
+  const { x, z, half, yaw } = era() === 'before' ? DRYING_FLOOR : MOSQUE_GROUND;
+  return { kind: 'box', x, z, halfX: half[0] + more, halfZ: half[1] + more, yaw };
+}
+
 export interface TownsfolkOptions {
   uniforms: SharedUniforms;
   quality: QualityProfile;
   plan: Plan;
   things: Things;
   ground: (x: number, z: number) => number;
-  /** Whether something stands there. */
-  busy: (x: number, z: number, r: number) => boolean;
+  /** What stands there for good, and the stones and shrubs strewn around the visitor. */
+  solids: Solids;
+  loose?: Solids;
 }
 
 export class Townsfolk {
@@ -119,6 +123,9 @@ export class Townsfolk {
   readonly standers: Stander[] = [];
   readonly beasts: Beast[] = [];
   readonly caravans: Caravan[] = [];
+  /** The room taken up by those who stay where they are. */
+  readonly places: Solids;
+  readonly traffic: Traffic;
   private readonly ways: Ways;
   private readonly prints: Footprints;
   private readonly crowd: Company;
@@ -132,6 +139,9 @@ export class Townsfolk {
   private look = 0;
   private hereStand: Stander[] = [];
   private hereBeasts: Beast[] = [];
+  /** The ways of the caravans. */
+  private readonly tracks: Solids;
+  private readonly yards: Solids;
 
   constructor(private readonly o: TownsfolkOptions) {
     this.object.name = 'townsfolk';
@@ -139,7 +149,15 @@ export class Townsfolk {
     const { rng } = this;
     const { level } = quality;
     this.ways = new Ways(o.plan.lanes);
-    this.prints = new Footprints(level === 'low' ? 500 : 2600, { uTime: uniforms.uTime, uSunDir: uniforms.uKeyDir }, ground, (x, z) => (o.busy(x, z, 0) ? 0.35 : 0.8));
+    const { solids, loose } = o;
+    // Courtyards belong to those who live there.
+    const yards = (this.yards = new Solids(ground, o.plan.buildings.filter((b) => b.kind === 'compound').map((b) => ({ kind: 'box', x: b.x, z: b.z, halfX: b.w / 2, halfZ: b.d / 2, yaw: b.rot }))));
+    // Nobody stands about or walks over the ground of the mosque, which is not drawn.
+    if (era() === 'after') yards.add([siteOf(1)]);
+    const standing = (this.places = new Solids(ground));
+    this.tracks = new Solids(ground);
+    this.traffic = new Traffic((x, z, r) => solids.keepOff(x, z, r) || standing.hit(x, z, r) || yards.hit(x, z, r), (x, z, r) => loose?.hit(x, z, r) ?? false, rng);
+    this.prints = new Footprints(level === 'low' ? 500 : 2600, { uTime: uniforms.uTime, uSunDir: uniforms.uKeyDir }, ground, (x, z) => (solids.hit(x, z, 0) ? 0.35 : 0.8));
     this.crowd = new Company({
       uniforms,
       models: personModels(level === 'high' ? 1 : level === 'medium' ? 1.35 : 1.8),
@@ -168,15 +186,14 @@ export class Townsfolk {
     this.ropes.name = 'well-ropes';
     this.object.add(this.prints.mesh, this.crowd.object, this.herd.object, this.ropes);
 
+    this.addCaravans();
     this.addStanders();
     for (let i = 0; i < quality.people * 0.5; i++) {
       const w = createWalker(rng(), 0.93 + rng() * 0.12);
       Object.assign(w, { x: 1e5, z: 1e5 });
-      const p: Person = { w, model: this.anyone(), tint: this.cloth(), way: [], at: 0, back: false, side: (rng() - 0.5) * 1.1, speed: 0.95 + rng() * 0.45, wait: 0, rank: rng() };
-      this.people.push(p);
+      this.people.push({ ...goer(w, 0.95 + rng() * 0.45), model: this.anyone(), tint: this.cloth(), rank: rng() });
     }
     this.addBeasts();
-    this.addCaravans();
   }
 
   private cloth(): Color {
@@ -192,19 +209,28 @@ export class Townsfolk {
   private stand(x: number, z: number, yaw: number, model: number, rank = this.rng()): void {
     const w = createWalker(this.rng(), 0.93 + this.rng() * 0.12);
     Object.assign(w, { x, z, yaw });
-    this.standers.push({ w, model, tint: this.cloth(), rank });
+    this.standers.push({ w, model, tint: this.cloth(), rank, body: -1 });
+    this.places.add([{ kind: 'circle', x, z, r: PERSON_SHAPE[0][1] }]);
+  }
+
+  /** Whether something may be set down there: where nobody stands and no caravan passes. */
+  readonly leaves = (x: number, z: number, r: number): boolean => !this.places.hit(x, z, r) && !this.tracks.hit(x, z, r + 0.4);
+
+  /** Whether there is room to stand, off the way of the caravans. */
+  private room(x: number, z: number, r: number): boolean {
+    return !this.o.solids.keepOff(x, z, r) && !this.yards.hit(x, z, r) && !this.places.hit(x, z, r) && !this.tracks.hit(x, z, r + 0.75);
   }
 
   private addStanders(): void {
     const { rng } = this;
-    const { plan, things, busy } = this.o;
+    const { plan, things } = this.o;
     const facing = (ax: number, az: number, bx: number, bz: number): number => Math.atan2(bx - ax, bz - az);
     // A seller behind each stall and buyers in front.
     for (const s of things.stalls) {
       const put = (lx: number, lz: number, yaw: number, model: number, rank: number): void => {
         const [c, q] = [Math.cos(s.yaw), Math.sin(s.yaw)];
         const [x, z] = [s.x + lx * c + lz * q, s.z - lx * q + lz * c];
-        if (!busy(x, z, 0.3)) this.stand(x, z, yaw, model, rank);
+        if (this.room(x, z, 0.34)) this.stand(x, z, yaw, model, rank);
       };
       put((rng() - 0.5) * 1.4, -s.d / 2 - 0.5, s.yaw + (rng() - 0.5) * 0.4, rng() < 0.6 ? PERSON.man : PERSON.elder, rng() * 0.45);
       const n = Math.floor(rng() * 3);
@@ -217,7 +243,7 @@ export class Townsfolk {
         const a = w.drawn ? w.yaw + 2.2 : rng() * TAU;
         const r = w.r + 0.95 + rng() * 0.5;
         const [x, z] = [w.x + Math.sin(a) * r, w.z + Math.cos(a) * r];
-        if (!busy(x, z, 0.25)) this.stand(x, z, facing(x, z, w.x, w.z) + (rng() - 0.5) * 0.5, w.drawn ? PERSON.man : rng() < 0.55 ? PERSON.jar : PERSON.woman, rng() * 0.8);
+        if (this.room(x, z, 0.32)) this.stand(x, z, facing(x, z, w.x, w.z) + (rng() - 0.5) * 0.5, w.drawn ? PERSON.man : rng() < 0.55 ? PERSON.jar : PERSON.woman, rng() * 0.8);
       }
     }
     // Two or three talking, in every quarter.
@@ -226,7 +252,7 @@ export class Townsfolk {
         const a = rng() * TAU;
         const d = Math.sqrt(rng()) * s.r * 0.85;
         const [cx, cz] = [s.x + Math.cos(a) * d, s.z + Math.sin(a) * d];
-        if (laneEdge(cx, cz) > 3.5 || busy(cx, cz, 1.2)) continue;
+        if (laneEdge(cx, cz) > 3.5 || !this.room(cx, cz, 1.15)) continue;
         const size = 2 + Math.floor(rng() * 2.4);
         const turn = rng() * TAU;
         const rank = rng();
@@ -236,6 +262,8 @@ export class Townsfolk {
           const [x, z] = [cx + Math.cos(b) * 0.74, cz + Math.sin(b) * 0.74];
           this.stand(x, z, facing(x, z, cx, cz) + (rng() - 0.5) * 0.3, women ? PERSON.woman : rng() < 0.7 ? PERSON.man : PERSON.elder, rank);
         }
+        // Nobody walks through the middle of a talk.
+        this.places.add([{ kind: 'circle', x: cx, z: cz, r: 0.75 }]);
         g++;
       }
     }
@@ -246,7 +274,7 @@ export class Townsfolk {
         const [lx, lz] = [(rng() - 0.5) * (g.w - 12), (rng() - 0.5) * (g.d - 12)];
         const [c, q] = [Math.cos(g.yaw), Math.sin(g.yaw)];
         const [x, z] = [g.x + lx * c + lz * q, g.z - lx * q + lz * c];
-        if (!busy(x, z, 0.4)) this.stand(x, z, rng() * TAU, rng() < 0.3 ? PERSON.bearer : rng() < 0.75 ? PERSON.man : PERSON.woman, rng() * 0.9);
+        if (this.room(x, z, 0.42)) this.stand(x, z, rng() * TAU, rng() < 0.3 ? PERSON.bearer : rng() < 0.75 ? PERSON.man : PERSON.woman, rng() * 0.9);
       }
     }
   }
@@ -254,19 +282,6 @@ export class Townsfolk {
   /** People and animals that stand about: where a market is at its liveliest. */
   standing(): Array<{ x: number; z: number }> {
     return [...this.standers, ...this.beasts].map((p) => p.w);
-  }
-
-  /** Puts someone on a way, `along` of it already behind them. */
-  private setOut(p: Person, way: XZ[], along: number): void {
-    const { rng } = this;
-    p.way = way;
-    p.back = rng() < 0.5;
-    p.wait = 0;
-    p.at = Math.min(way.length - 2, along);
-    const [a, b] = p.back ? [way[p.at + 1], way[p.at]] : [way[p.at], way[p.at + 1]];
-    const t = rng();
-    Object.assign(p.w, { x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]), gait: 1, stride: personStride(p.speed) });
-    if (!p.back) p.at++;
   }
 
   /** Those on the way far out of sight set out again near the visitor, never close before their eyes. */
@@ -282,15 +297,14 @@ export class Townsfolk {
       for (let t = 0; t < (jump ? 14 : 4); t++) {
         const found = this.ways.near(eye.x, eye.z, FAR * 0.86, rng);
         if (!found) break;
-        const { way } = found.stretch;
+        const { way, half } = found.stretch;
         const [x, z] = way[Math.min(way.length - 1, found.from)];
         const [dx, dz] = [x - eye.x, z - eye.z];
         const d = Math.hypot(dx, dz);
         // Closer together near the visitor.
         if (d < 10 || rng() > 75 / d || (!jump && d < 110 && dx * ahead.x + dz * ahead.z > 0.3 * d)) continue;
-        if (this.crowded(x, z, p)) continue;
-        this.setOut(p, way, found.from);
-        p.side = (rng() - 0.5) * (found.stretch.half * 1.3);
+        if (this.crowded(x, z, p) || this.passing(x, z)) continue;
+        if (!this.traffic.setOut(p, way, found.from, 0.34 + rng() * (half - 0.85), rng() < 0.5)) continue;
         p.w.fade = jump ? p.w.fade : 0;
         break;
       }
@@ -298,9 +312,17 @@ export class Townsfolk {
     this.turn = (this.turn + 7) % this.people.length;
   }
 
+  /** Whether a caravan is going by there, also one that has not been in sight until now. */
+  private passing(x: number, z: number): boolean {
+    return this.caravans.some((c) => c.walkers.some((m) => {
+      const at = this.traffic.place(c, m, c.s);
+      return Math.hypot(at.x - x, at.z - z) < 2.6;
+    }));
+  }
+
   /** Whether enough people are on their way here already: a handful among the houses, one or two in open country. */
   private crowded(x: number, z: number, but: Person): boolean {
-    const home = SETTLEMENTS.some((q) => Math.hypot(q.x - x, q.z - z) < q.r + 20) || MARKETS.some((q) => Math.hypot(q.x - x, q.z - z) < 60);
+    const home = SETTLEMENTS.some((q) => Math.hypot(q.x - x, q.z - z) < q.r + 20) || markets().some((q) => Math.hypot(q.x - x, q.z - z) < 60);
     const [reach, most] = home ? [24, 5] : [50, 2];
     let n = 0;
     for (const q of this.people) if (q !== but && q.way.length && Math.hypot(q.w.x - x, q.w.z - z) < reach && ++n >= most) return true;
@@ -315,12 +337,12 @@ export class Townsfolk {
 
   private addBeasts(): void {
     const { rng } = this;
-    const { busy, things } = this.o;
+    const { things } = this.o;
     const add = (kind: Kind, x: number, z: number, range: number, yaw = rng() * TAU): Beast => {
       const model = KINDS.indexOf(kind);
       const w = createWalker(rng(), 0.9 + rng() * 0.16);
       Object.assign(w, { x, z, yaw, stride: STRIDE[model] });
-      const b: Beast = { w, model, tint: new Color().setHex(COATS[model][Math.floor(rng() * rng() * COATS[model].length)]), home: [x, z], range, goal: [x, z], wait: rng() * 14 };
+      const b: Beast = { w, shape: BEAST_SHAPES[model], body: -1, draw: 0, clock: rng() * 40, model, tint: new Color().setHex(COATS[model][Math.floor(rng() * rng() * COATS[model].length)]), home: [x, z], range, goal: [x, z], wait: rng() * 14 };
       this.beasts.push(b);
       return b;
     };
@@ -330,17 +352,27 @@ export class Townsfolk {
         const a = rng() * TAU;
         const r = Math.sqrt(rng()) * spread;
         const [x, z] = [cx + Math.cos(a) * r, cz + Math.sin(a) * r];
-        if (busy(x, z, gap) || laneEdge(x, z) < 0.5 || !this.roomy(x, z)) continue;
-        if (this.beasts.some((b) => Math.abs(b.w.x - x) < gap * 1.7 && Math.abs(b.w.z - z) < gap * 1.7)) continue;
+        if (!this.room(x, z, gap) || laneEdge(x, z) < 0.5 || !this.roomy(x, z)) continue;
+        if (this.beasts.some((b) => Math.abs(b.w.x - x) < gap * 2 && Math.abs(b.w.z - z) < gap * 2)) continue;
         const b = add(kind, x, z, range, turn + (rng() - 0.5) * 1.6);
-        if (kind === 'donkey' && rng() < 0.5) b.model = PACKED.donkey;
+        if (kind === 'donkey' && rng() < 0.5) [b.model, b.shape] = [PACKED.donkey, BEAST_SHAPES[PACKED.donkey]];
         i++;
+        // Those that stay in their place are walked around.
+        if (range === 0) this.places.add(roomOf(b.w, b.shape));
       }
     };
     for (const w of things.wells) {
       if (!w.drawn) continue;
+      // As far down its slope as nothing stands in the way.
+      const at = (d: number): [number, number] => [w.x + Math.sin(w.yaw) * d, w.z + Math.cos(w.yaw) * d];
+      let far = 0;
+      while (far < DRAW && this.traffic.fits(w, ...at(START + w.r + far + 0.25), w.yaw, BEAST_SHAPES[0], 1.06)) far += 0.25;
+      if (far < 3) continue;
       const b = add('camel', w.x, w.z, 0, w.yaw);
-      b.well = w;
+      Object.assign(b, { well: w, draw: far });
+      // Nobody stands in its way either.
+      const [x, z] = at(START + w.r + far / 2);
+      this.places.add([{ kind: 'box', x, z, halfX: 0.6, halfZ: far / 2 + 1.8, yaw: w.yaw }]);
     }
     for (const s of SETTLEMENTS) {
       const a = rng() * TAU;
@@ -351,8 +383,8 @@ export class Townsfolk {
       if (rng() < 0.6) near(...at(4.6, 1), 24, 2 + Math.floor(rng() * 3), 'camel', 1.6, 0);
       if (rng() < 0.16) near(...at(5.4, 0.8), 22, 2, 'horse', 1.6, 2);
     }
-    for (const m of MARKETS) {
-      near(m.x, m.z, 34, 4, 'camel', 1.6, 0);
+    for (const m of markets()) {
+      near(m.x, m.z, m.id === NEW_MARKET.id ? 46 : 34, m.id === NEW_MARKET.id ? 8 : 4, 'camel', 1.6, 0);
       near(m.x, m.z, 30, 3, 'donkey', 1.1, 0);
     }
   }
@@ -374,20 +406,31 @@ export class Townsfolk {
       return same(ROADS[i][0], from) ? [...line] : [...line].reverse();
     };
     const stops = [LEAVES.syria, home('yathrib'), home('malik'), home('quba'), home('asaba'), LEAVES.makkah];
-    const way = rounded(stops.slice(1).flatMap((to, i) => road(stops[i], to).slice(i ? 1 : 0)), 1);
+    const way = stops.slice(1).flatMap((to, i) => road(stops[i], to).slice(i ? 1 : 0));
+    // Around the floor where the dates dry, not across it; and each on their own side of the road.
+    const kept = new Solids(this.o.ground, [siteOf(1.2)]);
+    const blocked = (x: number, z: number, r: number): boolean => this.o.solids.hit(x, z, r) || kept.hit(x, z, r) || this.tracks.hit(x, z, r - 0.15);
+    const tracks = [way, [...way].reverse()].map((w) => {
+      const line = cleared(beside(w, LANE), blocked, CAMEL_ROOM, { cell: 0.7, pad: 12 }) ?? cleared(beside(w, LANE), blocked, 0.8, { cell: 0.55, pad: 24 });
+      if (!line) throw new Error('No way through the oasis for a caravan');
+      this.tracks.add(line.slice(1).map(([x, z], i) => stretch(line[i], [x, z], 0.65)));
+      return new Track(line);
+    });
     const length = quality.level === 'low' ? 4 : 6;
     for (const [k, start] of [0.42, 0.18, 0.63, 0.3].entries()) {
-      const track = new Track(k % 2 ? [...way].reverse() : way);
+      const track = tracks[k % 2];
       const walkers: Caravan['walkers'] = [];
-      walkers.push({ w: createWalker(rng()), model: PERSON.man, tint: this.cloth(), behind: 0, person: true });
+      const person = (behind: number, model: number): void => void walkers.push({ w: createWalker(rng()), model, tint: this.cloth(), behind, person: true, shape: PERSON_SHAPE, body: -1 });
+      person(0, PERSON.man);
       for (let i = 0; i < length; i++) {
         const w = createWalker(rng(), 0.95 + rng() * 0.12);
         w.stride = STRIDE[0];
-        walkers.push({ w, model: i % 4 === 3 ? 0 : PACKED.camel, tint: new Color().setHex(COATS[0][Math.floor(rng() * 4)]), behind: 3.4 + i * 5.4, person: false });
+        const model = i % 4 === 3 ? 0 : PACKED.camel;
+        walkers.push({ w, model, tint: new Color().setHex(COATS[0][Math.floor(rng() * 4)]), behind: 3.4 + i * 5.4, person: false, shape: BEAST_SHAPES[model], body: -1 });
       }
-      walkers.push({ w: createWalker(rng()), model: PERSON.bearer, tint: this.cloth(), behind: 3.4 + length * 5.4 - 1.2, person: true });
+      person(3.4 + length * 5.4 - 1.2, PERSON.bearer);
       for (const m of walkers) m.w.gait = 1;
-      this.caravans.push({ track, s: track.length * start, walkers });
+      this.caravans.push({ track, s: track.length * start, walkers, here: [], halted: 0 });
     }
   }
 
@@ -416,14 +459,34 @@ export class Townsfolk {
       this.around(eye);
     }
     this.gather(eye, camera.getWorldDirection(this.ahead));
+    const { traffic } = this;
+    traffic.begin(eye.x, eye.z, eye.y - 1.7 - this.o.ground(eye.x, eye.z));
+    for (const p of this.people) {
+      p.body = -1;
+      if (p.w.fade > 0.1) traffic.enter(p, PERSON_SHAPE);
+    }
+    for (const p of this.hereStand) if (p.w.fade > 0.1) traffic.enter(p, PERSON_SHAPE);
+    for (const b of this.hereBeasts) traffic.enter(b, b.shape);
+    for (const c of this.caravans) {
+      for (const m of c.walkers) m.body = -1;
+      for (const m of c.here) if (m.w.fade > 0.1) traffic.enter(m, m.shape, c);
+    }
+
     this.crowd.begin(camera, time);
     const fade = 1 - Math.exp(-2 * Math.max(dt, 0.001));
     for (const p of this.people) {
       const { w } = p;
       if (!p.way.length) continue;
-      w.fade += ((p.rank < this.lively ? 1 : 0) - w.fade) * fade;
-      if (w.fade < 0.02 && p.rank >= this.lively) continue;
-      stride(w, this.walk(p, dt), dt);
+      const out = p.rank < this.lively && !p.lost;
+      // Nobody appears where somebody else is just passing.
+      if (out && w.fade <= 0.1 && traffic.bodies.depth(w.x, w.z, 0.3, p) > 0) continue;
+      w.fade += ((out ? 1 : 0) - w.fade) * fade;
+      if (w.fade < 0.02 && !out) {
+        if (p.lost) Object.assign(p, { way: [], line: [], lost: false });
+        continue;
+      }
+      if (p.body < 0) traffic.enter(p, PERSON_SHAPE);
+      stride(w, traffic.step(p, dt), dt);
       if (Math.abs(w.x - eye.x) + Math.abs(w.z - eye.z) < 520) this.crowd.add(p.model, w, p.tint);
     }
     for (const p of this.hereStand) {
@@ -434,66 +497,13 @@ export class Townsfolk {
       this.crowd.add(p.model, w, p.tint);
     }
     this.herd.begin(camera, time);
-    const at = { x: 0, z: 0, yaw: 0 };
-    for (const c of this.caravans) {
-      c.s += dt * 1.05;
-      const tail = c.walkers[c.walkers.length - 1].behind;
-      if (c.s > c.track.length + tail) c.s = 0;
-      c.track.point(Math.max(0, Math.min(c.track.length, c.s - tail / 2)), at);
-      const here = Math.hypot(at.x - eye.x, at.z - eye.z) < 560;
-      for (const m of c.walkers) {
-        const s = c.s - m.behind;
-        const { w } = m;
-        if (!here) {
-          w.x = 1e6;
-          continue;
-        }
-        c.track.point(Math.max(0, Math.min(c.track.length, s)), at);
-        w.fade = smoothstep(0, 9, s) * (1 - smoothstep(c.track.length - 9, c.track.length, s));
-        w.yaw += wrapAngle(at.yaw - w.yaw) * (1 - Math.exp(-2.4 * dt)) || 0;
-        const moved = Math.hypot(at.x - w.x, at.z - w.z);
-        w.x = at.x;
-        w.z = at.z;
-        if (moved > 5) w.yaw = at.yaw;
-        stride(w, moved > 5 ? 0 : moved, dt);
-        if (w.fade <= 0.01) continue;
-        if (m.person) this.crowd.add(m.model, w, m.tint);
-        else this.herd.add(m.model, w, m.tint);
-      }
-    }
-    const { rng } = this;
+    for (const c of this.caravans) this.wander(c, eye, dt);
     const awake = sky.day > 0.3;
     let ropes = 0;
     for (const b of this.hereBeasts) {
       const { w } = b;
-      let moved = 0;
-      if (b.well) {
-        ropes = this.draw(b, b.well, time, awake, dt, ropes);
-        this.herd.add(b.model, w, b.tint);
-        continue;
-      }
-      if (b.range > 0 && awake) {
-        if (b.wait > 0) {
-          b.wait -= dt;
-          if (b.wait <= 0) {
-            for (let t = 0; t < 4; t++) {
-              const a = rng() * TAU;
-              b.goal = [b.home[0] + Math.cos(a) * b.range * rng(), b.home[1] + Math.sin(a) * b.range * rng()];
-              if (!this.o.busy(b.goal[0], b.goal[1], 0.7)) break;
-            }
-          }
-        } else {
-          const [dx, dz] = [b.goal[0] - w.x, b.goal[1] - w.z];
-          const d = Math.hypot(dx, dz);
-          const turn = wrapAngle(Math.atan2(dx, dz) - w.yaw);
-          w.yaw += turn * (1 - Math.exp(-1.8 * dt));
-          moved = Math.min(d, 0.5 * dt * Math.max(0, Math.cos(turn)));
-          w.x += Math.sin(w.yaw) * moved;
-          w.z += Math.cos(w.yaw) * moved;
-          if (d < 0.35 || (Math.abs(turn) > 1.2 && d < 0.8)) b.wait = 5 + rng() * 16;
-        }
-      }
-      stride(w, moved, dt);
+      if (b.well) ropes = this.draw(b, b.well, awake, dt, ropes);
+      else stride(w, b.range > 0 && awake ? traffic.graze(b, dt) : 0, dt);
       this.herd.add(b.model, w, b.tint);
     }
     this.ropes.count = ropes;
@@ -502,6 +512,47 @@ export class Townsfolk {
     this.herd.end();
     this.prints.hazed.value = 1 - sky.day;
     this.prints.update();
+  }
+
+  /** A caravan goes on, unless someone is in its way: then all of it waits. */
+  private wander(c: Caravan, eye: Vector3, dt: number): void {
+    const { traffic } = this;
+    const tail = c.walkers[c.walkers.length - 1].behind;
+    const middle = { x: 0, z: 0, yaw: 0 };
+    c.track.point(Math.max(0, Math.min(c.track.length, c.s - tail / 2)), middle);
+    const near = Math.hypot(middle.x - eye.x, middle.z - eye.z) < 560;
+    if (!near) {
+      for (const m of c.here) m.w.x = 1e6;
+      c.here = [];
+    }
+    let s = c.s + dt * 1.05;
+    let who: object | null = null;
+    if (c.here.length && !traffic.clearFor(c, s, c.here, (other) => (who = other))) {
+      s = c.s;
+      c.halted += dt;
+      // Whoever stands about on the road makes way.
+      const other = this.people.find((p) => p === who);
+      if (other) {
+        other.wait = 0;
+        if (c.halted > 7) other.lost = true;
+      }
+    } else c.halted = 0;
+    c.s = s > c.track.length + tail ? 0 : s;
+    if (!near) return;
+    c.here = c.walkers;
+    for (const m of c.walkers) {
+      const { w } = m;
+      const along = c.s - m.behind;
+      const at = traffic.place(c, m, c.s);
+      const moved = Math.hypot(at.x - w.x, at.z - w.z);
+      Object.assign(w, at);
+      w.fade = smoothstep(0, 9, along) * (1 - smoothstep(c.track.length - 9, c.track.length, along));
+      stride(w, moved > 5 ? 0 : moved, dt);
+      if (w.fade <= 0.01) continue;
+      if (m.body >= 0) traffic.bodies.move(m.body, w.x, w.z, w.yaw, m.shape, w.scale);
+      if (m.person) this.crowd.add(m.model, w, m.tint);
+      else this.herd.add(m.model, w, m.tint);
+    }
   }
 
   private readonly m4 = new Matrix4();
@@ -522,12 +573,21 @@ export class Townsfolk {
    * The camel at a well walks down its slope and the full skin comes up; then it is backed
    * toward the well and the skin goes down again.
    */
-  private draw(b: Beast, w: WellSite, time: number, awake: boolean, dt: number, n: number): number {
+  private draw(b: Beast, w: WellSite, awake: boolean, dt: number, n: number): number {
     const c = b.w;
-    const { out, still } = awake ? drawing(time, c.seed) : { out: 0.4, still: true };
     const [sx, sz] = [Math.sin(w.yaw), Math.cos(w.yaw)];
-    const d = START + w.r + out * DRAW;
-    const [x, z] = [w.x + sx * d, w.z + sz * d];
+    const at = (clock: number): { x: number; z: number; out: number; still: boolean } => {
+      const { out, still } = awake ? drawing(clock, 0) : { out: 0.4, still: true };
+      const d = START + w.r + out * b.draw;
+      return { x: w.x + sx * d, z: w.z + sz * d, out, still };
+    };
+    let next = at(b.clock + dt);
+    const { bodies } = this.traffic;
+    const deep = bodies.depthOf(b, next.x, next.z, w.yaw, b.shape, c.scale);
+    // It waits while the visitor stands on its slope.
+    if (deep > 0 && deep >= bodies.depthOf(b, c.x, c.z, w.yaw, b.shape, c.scale) && Math.hypot(c.x - next.x, c.z - next.z) < 1) next = { ...at(b.clock), still: true };
+    else b.clock += dt;
+    const { x, z, out, still } = next;
     const moved = Math.min(0.4, Math.hypot(x - c.x, z - c.z));
     Object.assign(c, { x, z, yaw: w.yaw, gait: still ? 0 : 1 });
     stride(c, still ? 0 : moved, dt);
@@ -542,35 +602,6 @@ export class Townsfolk {
     return n;
   }
 
-  /** One step along the way; returns the distance covered. */
-  private walk(p: Person, dt: number): number {
-    const { w } = p;
-    if (p.wait > 0) {
-      p.wait -= dt;
-      return 0;
-    }
-    const [gx, gz] = p.way[p.at];
-    const [px, pz] = p.way[Math.max(0, Math.min(p.way.length - 1, p.at + (p.back ? 1 : -1)))];
-    const l = Math.hypot(gx - px, gz - pz) || 1;
-    // Keeping to one's own side of the lane.
-    const [ox, oz] = [(-(gz - pz) / l) * p.side, ((gx - px) / l) * p.side];
-    const [dx, dz] = [gx + ox - w.x, gz + oz - w.z];
-    const d = Math.hypot(dx, dz);
-    const turn = wrapAngle(Math.atan2(dx, dz) - w.yaw);
-    w.yaw += turn * (1 - Math.exp(-4.5 * dt));
-    const moved = Math.min(d, p.speed * dt * Math.max(0.15, Math.cos(turn)));
-    w.x += (dx / (d || 1)) * moved;
-    w.z += (dz / (d || 1)) * moved;
-    if (d < 0.8) {
-      const next = p.at + (p.back ? -1 : 1);
-      if (next < 0 || next >= p.way.length) {
-        p.back = !p.back;
-        p.wait = 4 + this.rng() * 18;
-      } else p.at = next;
-    }
-    return moved;
-  }
-
   dispose(): void {
     this.crowd.dispose();
     this.herd.dispose();
@@ -580,4 +611,15 @@ export class Townsfolk {
     this.ropes.dispose();
     this.object.clear();
   }
+}
+
+/** The room an animal takes up where it stands. */
+function roomOf(w: Walker, shape: Shape): Obstacle[] {
+  return shape.map(([ahead, r]) => ({ kind: 'circle', x: w.x + Math.sin(w.yaw) * ahead * w.scale, z: w.z + Math.cos(w.yaw) * ahead * w.scale, r: r * w.scale }));
+}
+
+/** A piece of a way as something that takes up room, `half` to either side. */
+function stretch(a: XZ, b: XZ, half: number): Obstacle {
+  const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  return { kind: 'box', x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, halfX: Math.hypot(dx, dz) / 2, halfZ: half, yaw: Math.atan2(-dz, dx) };
 }

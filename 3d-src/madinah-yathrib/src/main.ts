@@ -1,5 +1,5 @@
 /**
- * Entry point for Madinah (Yathrib) about 622 CE.
+ * Entry point for Madinah (Yathrib), before the Prophet came and after it.
  */
 import '@fontsource/vazirmatn/arabic-400.css';
 import '@fontsource/vazirmatn/arabic-700.css';

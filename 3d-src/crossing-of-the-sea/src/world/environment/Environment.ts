@@ -1,8 +1,13 @@
 import * as THREE from 'three';
 import type { FrameContext, IEnvironment, QualityProfile } from '../../core/types';
+import { present } from '../../controls/solid/bodies';
+import type { Air } from '../../controls/solid/guard';
+import { Solids } from '../../controls/solid/solids';
 import { Sky } from '../../gfx/Sky';
 import type { SharedUniforms } from '../sharedUniforms';
 import { City } from '../city/City';
+import { cityFloor } from '../city/plan';
+import { terrainHeight } from '../layout';
 import { Camp } from './Camp';
 import { Terrain, growthAt } from './Terrain';
 import { TimeOfDay } from './TimeOfDay';
@@ -27,6 +32,8 @@ export class Environment implements IEnvironment {
   camp!: Camp;
   city!: City;
   plants!: Vegetation;
+  /** What stands on the land: houses, tents, trees, stones. */
+  solids!: Solids;
   private quality: QualityProfile;
   private shadowsEnabled: boolean;
   private readonly focus = new THREE.Vector3();
@@ -54,7 +61,8 @@ export class Environment implements IEnvironment {
     this.camp = new Camp(shared, quality, ground);
     this.city = new City(shared, quality, ground);
     this.plants = new Vegetation(shared, quality, ground, growthAt);
-    if (this.cast) this.city.populate(this.cast.people, this.cast.materials);
+    this.solids = new Solids((x, z) => cityFloor(ground(x, z), x, z), [...this.camp.solids, ...this.city.solids, ...this.plants.solids]);
+    if (this.cast) this.city.populate(this.cast.people, this.cast.materials, this.solids);
     this.object.add(this.camp.object, this.city.object, this.plants.object);
   }
 
@@ -67,7 +75,7 @@ export class Environment implements IEnvironment {
   /** Gives the city its people, once their models exist. */
   populate(people: readonly Model[], materials: FigureMaterials): void {
     this.cast = { people, materials };
-    this.city.populate(people, materials);
+    this.city.populate(people, materials, this.solids);
   }
 
   /** One of the signs: how red the river runs (0..1). */
@@ -135,6 +143,17 @@ export class Environment implements IEnvironment {
     this.city.update(ctx, night);
     this.plants.update(ctx);
   }
+
+  /** The people of the city. */
+  updateFolk(ctx: FrameContext): void {
+    this.city.updateFolk(ctx);
+  }
+
+  /** What the camera keeps out of, people too, and the ground or paving under it. */
+  readonly air: Air = {
+    blockedAt: (x, y, z, r) => this.solids.hitAt(x, y, z, r) || present.hitAt(x, y, z, r),
+    groundHeight: (x, z) => cityFloor(terrainHeight(x, z), x, z),
+  };
 
   setQuality(q: QualityProfile): void {
     const changed = q.level !== this.quality.level;

@@ -3,12 +3,16 @@
  * quarter, its houses, courtyards and tower-houses along them, and the walled palm
  * gardens around. The quarters lie where the maps have them; how the lanes run and where
  * each single house stands is invented, always in the same way.
+ *
+ * For the time after the Prophet's arrival the same oasis is laid out first and then
+ * changed (`later`): what stood before stays where it was.
  */
+import { era } from '../../core/era';
 import { TAU, mulberry32 } from '../../core/math';
-import { FIELD_MARK, bedAt, curve, laneEdge, lavaIn, till, tread } from '../cover';
+import { FIELD_MARK, bedAt, curve, dig, laneEdge, lavaIn, till, tread, treadPlace } from '../cover';
 import { terrainHeight, terrainSlope } from '../terrainHeight';
 import { type Building, type Side, makeBuilding, makeTower, toWorld } from '../town/building';
-import { BAQI, BRIDGE, DRYING_FLOOR, HILLS, KAB_FORT, MARKETS, ROADS, SAQIFA, SETTLEMENTS, WELLS, type Settlement, type XZ } from './geography';
+import { BAQI, BRIDGE, DRYING_FLOOR, HILLS, KAB_FORT, MARKETS, MOSQUE_GROUND, NEW_MARKET, NEW_MARKET_HALF, ROADS, SAQIFA, SETTLEMENTS, TRENCH, WELLS, type Settlement, type XZ } from './geography';
 
 /** A walled garden of date palms, as nearly every family had one. */
 export interface Garden {
@@ -48,6 +52,8 @@ export interface Plan {
   towers: Map<string, Building[]>;
   gardens: Garden[];
   fields: Field[];
+  /** Houses of which only broken walls are left. */
+  ruins: Building[];
 }
 
 interface Rect {
@@ -107,8 +113,22 @@ function* rim(r: Rect, step: number): Generator<XZ> {
   }
 }
 
+/** Metres from a point to the trench, as it is drawn on the map. */
+function toTrench(x: number, z: number): number {
+  let far = Infinity;
+  for (const line of TRENCH) {
+    for (let i = 0; i < line.length - 1; i++) {
+      const [[ax, az], [bx, bz]] = [line[i], line[i + 1]];
+      const [dx, dz] = [bx - ax, bz - az];
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+      far = Math.min(far, Math.hypot(x - ax - dx * t, z - az - dz * t));
+    }
+  }
+  return far;
+}
+
 function build(): Plan {
-  const rng = mulberry32(622);
+  let rng = mulberry32(622);
   const lanes: Lane[] = [];
   const buildings: Building[] = [];
   const towers = new Map<string, Building[]>();
@@ -209,7 +229,6 @@ function build(): Plan {
     const gate = (Math.abs(lx) / w > Math.abs(lz) / d ? (lx > 0 ? 1 : 3) : lz > 0 ? 2 : 0) as Side;
     gardens.push({ x, z, w, d, yaw, gate, well, seed });
     taken.add({ x, z, hw: w / 2, hd: d / 2, yaw });
-    till(x, z, w, d, yaw);
   };
   /** Whether no lane or valley runs through the middle of it. */
   const whole = (r: Rect): boolean => {
@@ -315,13 +334,75 @@ function build(): Plan {
         const crop = rng() < 0.5 ? 'clover' : 'barley';
         fields.push({ x: fx, z: fz, w, d, yaw, crop });
         taken.add(r);
-        till(fx, fz, w, d, yaw, FIELD_MARK[crop]);
         laid++;
       }
       if (laid) left--;
     }
   }
-  return { lanes, buildings, towers, gardens, fields };
+
+  // --------------------------------------------------------------- after the Hijrah
+  /** What the years after the Prophet's arrival changed. Everything else stays as it was. */
+  const later = (): Building[] => {
+    rng = mulberry32(630);
+    // The market was laid out on open ground, and the trench dug, where there had been a few fields.
+    const market: Rect = { x: NEW_MARKET.x, z: NEW_MARKET.z, hw: NEW_MARKET_HALF[0], hd: NEW_MARKET_HALF[1], yaw: 0 };
+    const goes = (r: Rect): boolean => overlap(r, market, 3) || toTrench(r.x, r.z) < Math.hypot(r.hw, r.hd) + 13;
+    for (const list of [gardens, fields] as Array<Array<Garden | Field>>) for (let i = list.length - 1; i >= 0; i--) if (goes({ x: list[i].x, z: list[i].z, hw: list[i].w / 2, hd: list[i].d / 2, yaw: list[i].yaw })) list.splice(i, 1);
+    taken.add(market);
+    // Ways to the market: from the road past the shelter of Banu Sa'ida, and on toward the north.
+    lane([[-272, -318], [-345, -330], [-400, -326], [NEW_MARKET.x, NEW_MARKET.z]], 1.9, false, 2);
+    lane([[NEW_MARKET.x, NEW_MARKET.z], [-431, -372], [-398, -430], [-389, -494]], 1.6, false, 2);
+    // A way around the ground of the mosque, where the roads used to meet upon it.
+    const { x, z, half, yaw } = MOSQUE_GROUND;
+    const round: XZ[] = [];
+    for (let i = 0; i <= 28; i++) {
+      const a = (i / 28) * TAU;
+      const [c, s] = [Math.cos(a), Math.sin(a)];
+      // A rectangle whose corners have been rounded by many feet.
+      const k = Math.min(half[0] + 7, 1 / Math.max(Math.abs(c) / (half[0] + 3), Math.abs(s) / (half[1] + 3)));
+      round.push(toWorld({ x, z, rot: yaw }, c * k, s * k));
+    }
+    const upon = ([px, pz]: XZ): boolean => {
+      const [c, s] = [Math.cos(yaw), Math.sin(yaw)];
+      return Math.abs((px - x) * c - (pz - z) * s) < half[0] + 2 && Math.abs((px - x) * s + (pz - z) * c) < half[1] + 2;
+    };
+    for (const l of lanes) {
+      while (l.line.length > 2 && upon(l.line[0])) l.line.shift();
+      while (l.line.length > 2 && upon(l.line[l.line.length - 1])) l.line.pop();
+    }
+    lanes.push({ line: round, half: 1.5, road: false });
+    tread(round, 1.5);
+    treadPlace(x, z, half[0], half[1], yaw);
+
+    // The emigrants from Makkah built around the mosque, and more people came to live near it.
+    const centre: Settlement = { ...malik, r: 190 };
+    const along: Array<{ x: number; z: number; dx: number; dz: number; half: number; order: number }> = [];
+    for (const l of lanes) {
+      for (let i = 0; i < l.line.length - 1; i++) {
+        const [[ax, az], [bx, bz]] = [l.line[i], l.line[i + 1]];
+        const len = Math.hypot(bx - ax, bz - az) || 1;
+        for (let t = 0; t < len; t += 4) {
+          const [px, pz] = [ax + ((bx - ax) * t) / len, az + ((bz - az) * t) / len];
+          const far = Math.hypot(px, pz);
+          if (far < centre.r) for (const side of [1, -1]) along.push({ x: px, z: pz, dx: (-(bz - az) / len) * side, dz: ((bx - ax) / len) * side, half: l.half, order: far * (0.4 + rng() * 1.2) });
+        }
+      }
+    }
+    along.sort((a, b) => a.order - b.order);
+    let left = 46;
+    for (let row = 0; row < 3 && left > 0; row++) for (const p of along) if (left > 0 && placeHouse(centre, p.x, p.z, p.dx, p.dz, p.half + row * 10)) left--;
+
+    // Banu al-Nadir tore down some of their houses before they left, and took the timber along (al-Waqidi).
+    const ruins: Building[] = [];
+    for (let i = buildings.length - 1; i >= 0; i--) if (buildings[i].quarter === 'nadir' && buildings[i].kind !== 'tower' && rng() < 0.42) ruins.push(...buildings.splice(i, 1));
+    for (const line of TRENCH) dig(curve(line, 14, 5));
+    return ruins;
+  };
+  const ruins = era() === 'after' ? later() : [];
+
+  for (const g of gardens) till(g.x, g.z, g.w, g.d, g.yaw);
+  for (const f of fields) till(f.x, f.z, f.w, f.d, f.yaw, FIELD_MARK[f.crop]);
+  return { lanes, buildings, towers, gardens, fields, ruins };
 }
 
 let made: Plan | null = null;

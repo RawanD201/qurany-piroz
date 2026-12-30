@@ -82,7 +82,8 @@ export const bankZ = (x: number): number => riverZ(x) - RIVER_HALF_WIDTH;
 /** Height people stand on in and around the city. */
 export function cityFloor(ground: number, x: number, z: number): number {
   if (within(QUAY, x, z)) return Math.max(ground, QUAY_Y);
-  if (within(PRECINCT, x, z)) return FLOOR_Y;
+  // As far as the paving reaches; from its edge one steps down onto the ramp.
+  if (within(PRECINCT, x, z, 3)) return FLOOR_Y;
   if (Math.abs(x - AXIS_X) < AVENUE_HALF - 1 && z >= PRECINCT.z1 && z < QUAY.z0) {
     // The ramp up to the gate, then the paving.
     return Math.max(AVENUE_Y, FLOOR_Y - ((z - PRECINCT.z1) / 17) * 1.75);

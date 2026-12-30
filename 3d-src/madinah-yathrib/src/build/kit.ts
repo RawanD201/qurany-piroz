@@ -7,6 +7,7 @@ import {
   BufferGeometry,
   CylinderGeometry,
   Float32BufferAttribute,
+  IcosahedronGeometry,
   LatheGeometry,
   SphereGeometry,
   SplineCurve,
@@ -55,6 +56,24 @@ export function box(w: number, h: number, d: number, x: number, y: number, z: nu
   const g = new BoxGeometry(w, h, d);
   g.rotateY(yaw);
   g.translate(x, y + h / 2, z);
+  return paint(g, color);
+}
+
+/** A loose stone as it is picked up: angular, no two alike. */
+export function cobble(size: number, x: number, y: number, z: number, seed: number, color: Color): BufferGeometry {
+  const g = new IcosahedronGeometry(0.5, 0);
+  const pos = g.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    const [a, b, c] = [pos.getX(i), pos.getY(i), pos.getZ(i)];
+    const s = Math.sin(a * 91.7 + b * 47.3 + c * 71.9 + seed * 13.1) * 43758.5453;
+    const k = 0.82 + (s - Math.floor(s)) * 0.42;
+    pos.setXYZ(i, a * k, b * k * 0.78, c * k * 0.9);
+  }
+  g.setIndex(Array.from({ length: pos.count }, (_, i) => i));
+  g.rotateY(seed * 2.4);
+  g.scale(size, size, size);
+  g.translate(x, y + size * 0.36, z);
+  g.computeVertexNormals();
   return paint(g, color);
 }
 

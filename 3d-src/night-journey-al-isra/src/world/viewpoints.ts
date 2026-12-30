@@ -36,7 +36,7 @@ export function viewpoint(p: NamedPlace, walk: WalkWorld): SpawnPoint | null {
         const t = j / 12;
         const [px, pz] = [x + (p.x - x) * t, z + (p.z - z) * t];
         if (terrainHeight(px, pz) > g + 1.7 + (eyeAt - g - 1.7) * t) inWay += p.kind === 'mountain' && t > 0.6 ? 0.2 : 2;
-        else if (t < 0.7 && walk.blocked(px, pz, 0.3)) inWay += 1;
+        else if (t < 0.7 && walk.hides(px, pz, 0.3)) inWay += 1;
       }
       // Nor should a wall or a slope fill one side of the picture.
       for (const turn of [-0.55, -0.3, 0.3, 0.55]) {
@@ -45,7 +45,7 @@ export function viewpoint(p: NamedPlace, walk: WalkWorld): SpawnPoint | null {
         for (const d of [2.5, 5, 8, 12]) {
           if (d > r * 0.8) break;
           const [px, pz] = [x + ux * d, z + uz * d];
-          if (terrainHeight(px, pz) > g + 1.2 + d * 0.12 || walk.blocked(px, pz, 0.2)) {
+          if (terrainHeight(px, pz) > g + 1.2 + d * 0.12 || walk.hides(px, pz, 0.2)) {
             inWay += 1.5 / (1 + d * 0.15);
             break;
           }

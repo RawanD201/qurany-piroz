@@ -77,7 +77,7 @@ export class CourtStage extends BaseStage {
     st.box(0, 0.02, (C.z0 + C.z1) / 2, C.x1 - C.x0, 0.04, C.z1 - C.z0, 0, FLOOR);
     const D = C.dais;
     st.box(0, D.h / 2, (D.z0 + D.z1) / 2, D.x1 - D.x0, D.h, D.z1 - D.z0, 0, tint(FLOOR, 0.95));
-    steps(st, 0, 0, D.z1 + 1.2, D.x1 - D.x0 - 3, 3, D.h / 4, 0.4, 0, tint(FLOOR, 0.92).getHex());
+    steps(st, 0, 0, D.z1, D.x1 - D.x0 - 3, 3, D.h / 4, 0.4, Math.PI, tint(FLOOR, 0.92).getHex());
     // A floor runner of darker stone down the aisle.
     st.box(0, 0.045, 0, 3.2, 0.02, 26, 0, 0x8a7a62);
     for (const x of C.columnsX) for (const z of C.columnsZ) papyrusColumn(st, x, 0, z, C.h - 0.25, 0.62, 0xd9c8a4, 0x2f5a78);

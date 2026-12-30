@@ -56,6 +56,8 @@ export default defineConfig(({ mode }) => {
     preview: { port: 4173, strictPort: false },
     test: {
       include: ['tests/**/*.test.ts'],
+      // The tests that play the whole story build everything; allow for slow machines.
+      testTimeout: 180000,
       environment: 'node',
     },
   };

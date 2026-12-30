@@ -230,6 +230,11 @@ export interface Building {
   seed: number;
 }
 
+/** Width of a building's doorway. */
+function doorWidth(b: Pick<Building, 'kind'>): number {
+  return b.kind === 'hall' ? 2.6 : b.kind === 'court' ? 1.6 : 1.15;
+}
+
 /** Converts a building-local point to world xz. */
 export function toWorld(b: Pick<Building, 'x' | 'z' | 'rot'>, lx: number, lz: number): XZ {
   const c = Math.cos(b.rot);
@@ -481,7 +486,7 @@ function buildingLines(b: Building): WallLine[] {
   const hd = b.d / 2;
   const corners: XZ[] = [toWorld(b, -hw, -hd), toWorld(b, hw, -hd), toWorld(b, hw, hd), toWorld(b, -hw, hd)];
   const lines: WallLine[] = [];
-  const doorW = b.kind === 'hall' ? 2.6 : b.kind === 'court' ? 1.6 : 1.15;
+  const doorW = doorWidth(b);
   for (let side = 0; side < 4; side++) {
     // Side 0: corner0->corner1 (-z), 1: corner1->corner2 (+x), 2: corner2->corner3 (+z), 3: corner3->corner0 (-x).
     const [ax, az] = corners[side];
@@ -680,6 +685,17 @@ export interface Stone {
   tilt: number;
 }
 
+/** Whether (x, z) lies in a doorway or right before it. */
+function inDoorway(x: number, z: number): boolean {
+  return buildings().some((b) => {
+    if (Math.abs(x - b.x) + Math.abs(z - b.z) > b.w + b.d) return false;
+    const [lx, lz] = toLocal(b, x, z);
+    const alongX = b.doorSide === 0 || b.doorSide === 2;
+    const out = [-lz - b.d / 2, lx - b.w / 2, lz - b.d / 2, -lx - b.w / 2][b.doorSide];
+    return Math.abs((alongX ? lx : lz) - b.doorOffset) < doorWidth(b) / 2 + 0.3 && Math.abs(out) < 1.5;
+  });
+}
+
 /** Fallen stones: heaped where walls lost height, scattered in the streets. Count scales with quality. */
 export function rubbleStones(scale: number): Stone[] {
   const rng = createRng(4404);
@@ -699,7 +715,10 @@ export function rubbleStones(scale: number): Stone[] {
       const x = p.x + lx * c + lz * s;
       const z = p.z - lx * s + lz * c;
       const heap = Math.max(0, 1 - out2 / 3) * (0.3 + rng() * 0.6) * Math.min(1, lost / 3);
-      out.push({ x, z, y: heap, s: 0.16 + Math.pow(rng(), 2) * (p.tag === 'townWall' ? 0.55 : 0.34), rot: rng() * 6.28, tilt: rng() * 6.28 });
+      const size = 0.16 + Math.pow(rng(), 2) * (p.tag === 'townWall' ? 0.55 : 0.34);
+      // Only small stones lie in a doorway, so that every house can still be entered.
+      const door = inDoorway(x, z);
+      out.push({ x, z, y: door ? 0 : heap, s: door ? Math.min(size, 0.2) : size, rot: rng() * 6.28, tilt: rng() * 6.28 });
     }
   }
   // Scattered along the streets.

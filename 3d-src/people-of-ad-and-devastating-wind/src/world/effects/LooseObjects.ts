@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Solid } from '../../controls/solid/solids';
 import { createRng } from '../../core/noise';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { GATE_ANGLES, WALL, WALL_RADIUS, buildings, stallPlacements, windAlong } from '../layout';
@@ -133,6 +134,8 @@ gl_Position = projectionMatrix * mvPosition;
 
 export class LooseObjects {
   readonly object = new THREE.Group();
+  /** Posts, jars, baskets, crates and stretched cloths, each until the wind takes it. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -146,7 +149,14 @@ export class LooseObjects {
     const release = (x: number, z: number, min: number, max: number) => timeAtFront(windAlong(x, z)) + min + rng() * (max - min);
     const put = (kind: Kind, x: number, y: number, z: number, rot: number, s: THREE.Vector3, min: number, max: number) => {
       q.setFromAxisAngle(up, rot);
-      lists[kind].push({ matrix: new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q.clone(), s), release: release(x, z, min, max), seed: rng() });
+      const item = { matrix: new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q.clone(), s), release: release(x, z, min, max), seed: rng() };
+      lists[kind].push(item);
+      if (kind === 'banner') return;
+      const when = (): boolean => shared.uStormT.value < item.release;
+      // A basket is low, but nobody treads in it.
+      if (kind === 'jar' || kind === 'basket') this.solids.push({ kind: 'circle', x, z, r: 0.34 * s.x, y0: y, y1: y + 0.82 * s.y, when });
+      else if (kind === 'crate') this.solids.push({ kind: 'rect', x, z, hw: 0.55, hd: 0.35, rot, y0: y, y1: y + 0.6, when });
+      else this.solids.push({ kind: 'rect', x, z, hw: 1.7 * s.x, hd: 1.4 * s.z, rot, y0: y - 0.2, y1: y + 0.2, when });
     };
 
     // Stall canopies in the plaza, on four posts each (posts are static).
@@ -165,6 +175,7 @@ export class LooseObjects {
         const wx = st.x + (px * c + pz * s) * st.scale;
         const wz = st.z + (-px * s + pz * c) * st.scale;
         posts.push(new THREE.Matrix4().compose(new THREE.Vector3(wx, gy + 1.2 * st.scale, wz), new THREE.Quaternion(), new THREE.Vector3(1, st.scale, 1)));
+        this.solids.push({ kind: 'circle', x: wx, z: wz, r: 0.07, y0: gy, y1: gy + 2.4 * st.scale });
       }
       // Wares under the canopy.
       for (let i = 0; i < 3; i++) {
@@ -181,7 +192,10 @@ export class LooseObjects {
       if (rng() < 0.18) {
         put('cloth', d.x + d.nx * 1.1, gy + 2.6, d.z + d.nz * 1.1, rot, new THREE.Vector3(0.95, 1, 0.75), 0.5, 20);
         for (const sgn of [-1, 1]) {
-          posts.push(new THREE.Matrix4().compose(new THREE.Vector3(d.x + d.nx * 1.9 - d.nz * sgn * 1.3, gy + 1.3, d.z + d.nz * 1.9 + d.nx * sgn * 1.3), new THREE.Quaternion(), new THREE.Vector3(1, 1.08, 1)));
+          const wx = d.x + d.nx * 1.9 - d.nz * sgn * 1.3;
+          const wz = d.z + d.nz * 1.9 + d.nx * sgn * 1.3;
+          posts.push(new THREE.Matrix4().compose(new THREE.Vector3(wx, gy + 1.3, wz), new THREE.Quaternion(), new THREE.Vector3(1, 1.08, 1)));
+          this.solids.push({ kind: 'circle', x: wx, z: wz, r: 0.07, y0: gy, y1: gy + 2.6 });
         }
       }
       if (rng() < 0.5) {

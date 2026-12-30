@@ -53,6 +53,7 @@ export function box(w: number, h: number, d: number, x: number, y: number, z: nu
   const g = new BoxGeometry(w, h, d);
   g.rotateY(yaw);
   g.translate(x, y + h / 2, z);
+  g.userData.yaw = yaw;
   return paint(g, color);
 }
 
@@ -65,6 +66,7 @@ export function pole(a: [number, number, number], b: [number, number, number], r
   g.rotateX(Math.acos(Math.max(-1, Math.min(1, dy / len))));
   g.rotateY(Math.atan2(dx, dz));
   g.translate(a[0], a[1], a[2]);
+  g.userData.yaw = Math.atan2(dx, dz);
   return paint(g, color);
 }
 
@@ -170,6 +172,7 @@ export function mud(s: MudSolid, x: number, y: number, z: number, yaw: number, c
     nor.setXYZ(a, v[0] / l, v[1] / l, v[2] / l);
     nor.setXYZ(b, v[0] / l, v[1] / l, v[2] / l);
   }
+  g.userData.yaw = yaw;
   return paint(g, color, true);
 }
 
@@ -260,6 +263,7 @@ export function jar(kind: number, x: number, y: number, z: number, size: number,
   }
   const out = parts.length > 1 ? (mergeGeometries(parts) ?? parts[0]) : parts[0];
   if (parts.length > 1) for (const p of parts) p.dispose();
+  out.userData = {};
   out.scale(size, size, size);
   out.rotateY(turn);
   out.translate(x, y, z);

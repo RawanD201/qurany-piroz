@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES, setLocale, strings } from '../src/i18n';
 import { oasis } from '../src/world/map/plan';
-import { PLACE_IDS, namedPlaces } from '../src/world/places';
+import { setEra } from '../src/core/era';
+import { PLACE_IDS, namedPlaces, placeIds } from '../src/world/places';
 import { thingsOf } from '../src/world/town/things';
 
 function flat(v: unknown, at = '', out: Record<string, string> = {}): Record<string, string> {
@@ -15,9 +16,12 @@ const read = (lang: string): Record<string, string> => {
   return flat({ ui: strings().ui, places: strings().places });
 };
 const all = Object.fromEntries(LANGUAGES.map((l) => [l.code, read(l.code)]));
+setEra('after');
+const later = Object.fromEntries(LANGUAGES.map((l) => [l.code, read(l.code)]));
+setEra('before');
 const marks = (s: string): string[] => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
 
-describe('texts', () => {
+describe.each([['before the Prophet came', all], ['after he came', later]])('texts %s', (_time, all) => {
   it('cover the same keys in every language', () => {
     for (const lang of Object.keys(all)) expect(Object.keys(all[lang]).sort(), lang).toEqual(Object.keys(all.en).sort());
   });
@@ -55,12 +59,28 @@ describe('texts', () => {
   });
 });
 
+describe('the texts of the later time', () => {
+  it('say that the mosque is not drawn', () => {
+    expect(later.en['ui.intro.depiction']).toMatch(/Mosque is not drawn/);
+    expect(later.en['ui.about.building']).toMatch(/No mosque is drawn/);
+    expect(later.ckb['ui.intro.depiction']).toContain('نەکێشراوە');
+    expect(later.ar['ui.intro.depiction']).toContain('ولا يُصوَّر المسجد النبوي');
+  });
+  it('speak of 630 and not of 622', () => {
+    const own = Object.keys(later.en).filter((k) => later.en[k] !== all.en[k]);
+    expect(own.length).toBeGreaterThan(25);
+    for (const k of own) for (const lang of Object.keys(later)) expect(/622|٦٢٢/.test(later[lang][k]), `${lang} ${k}`).toBe(false);
+    // Whatever names the year of the first time is said anew.
+    for (const [k, v] of Object.entries(later.en)) if (!k.startsWith('ui.era.')) expect(v.includes('622'), k).toBe(false);
+  });
+});
+
 describe('places', () => {
   it('are numbered once each, in the order of the list, and have a name and a note', () => {
     const plan = oasis();
     const places = namedPlaces(plan, thingsOf(plan));
-    expect(places.map((p) => p.id)).toEqual([...PLACE_IDS]);
-    expect(places.map((p) => p.n)).toEqual(PLACE_IDS.map((_, i) => i + 1));
+    expect(places.map((p) => p.id)).toEqual([...placeIds()]);
+    expect(places.map((p) => p.n)).toEqual(placeIds().map((_, i) => i + 1));
     setLocale('ckb');
     for (const p of places) expect(strings().places[p.id]?.length, p.id).toBe(2);
   });

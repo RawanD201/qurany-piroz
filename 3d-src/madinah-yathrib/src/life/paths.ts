@@ -1,7 +1,8 @@
 /** Ways through the oasis, as lines one walks along: the roads between the quarters and the lanes within them. */
 import type { Lane } from '../world/map/plan';
+import type { XZ } from './detour';
 
-export type XZ = readonly [number, number];
+export type { XZ } from './detour';
 
 /** A stretch of a way. */
 export interface Stretch {
@@ -55,21 +56,6 @@ export class Ways {
     }
     return null;
   }
-}
-
-/** Rounds the corners of a way. */
-export function rounded(p: readonly XZ[], times = 2): XZ[] {
-  let from = p;
-  for (let t = 0; t < times; t++) {
-    const out: XZ[] = [from[0]];
-    for (let i = 0; i < from.length - 1; i++) {
-      const [[ax, az], [bx, bz]] = [from[i], from[i + 1]];
-      out.push([ax * 0.75 + bx * 0.25, az * 0.75 + bz * 0.25], [ax * 0.25 + bx * 0.75, az * 0.25 + bz * 0.75]);
-    }
-    out.push(from[from.length - 1]);
-    from = out;
-  }
-  return [...from];
 }
 
 /** A way measured along its length. */

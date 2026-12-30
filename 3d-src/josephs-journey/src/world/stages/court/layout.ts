@@ -8,7 +8,7 @@
  */
 import type { Mark, Obstacle } from '../../../core/types';
 import type { StageLayout } from '../../../narrative/blocking';
-import { roomWalls } from '../../kit/ground';
+import { ledgesOf, roomWalls } from '../../kit/ground';
 
 export const COURT = {
   x0: -11, x1: 11, z0: -21, z1: 16,
@@ -34,8 +34,9 @@ export function courtGround(x: number, z: number): number {
 }
 
 const marks: Record<string, Mark> = {
-  throne: { x: 0, z: COURT.throne.z, yaw: 0 },
-  beside: { x: 2.6, z: -16.6, yaw: -2.12 },
+  throne: { x: 0, z: COURT.throne.z, yaw: 0, seat: true },
+  // Clear of the canopy's post at (2.4, -16.4).
+  beside: { x: 1.8, z: -16.9, yaw: -2.12 },
   before: { x: 0, z: -11.6, yaw: Math.PI },
   speaker: { x: -0.2, z: -10.2, yaw: Math.PI },
   notablesL: { x: -2.9, z: -6.5, yaw: Math.PI / 2 },
@@ -73,6 +74,7 @@ export const COURT_LAYOUT: StageLayout = {
     guards: { kind: 'guard', count: 2, spread: 4.2 },
   },
   ground: courtGround,
+  ledges: ledgesOf(COURT.dais, COURT.dais.x1 - 1.5, 0.8),
   obstacles,
   bounds: { center: [0, -2], radius: 22 },
   solids: obstacles,

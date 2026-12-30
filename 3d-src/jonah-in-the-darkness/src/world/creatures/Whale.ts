@@ -4,6 +4,7 @@ import { clamp } from '../../core/math';
 import { valueNoise2 } from '../../core/noise';
 import type { FrameContext, QualityProfile, StoryState, WorldSystem } from '../../core/types';
 import { CAVITY, WHALE_LENGTH, WHALE_NOSE } from '../story';
+import { FIN, FLUKES, axisY, bodyRadius, widthRatio, zOf } from './fishShape';
 
 /**
  * The great fish. The Quran calls it al-hut (37:142; 68:48) and does not
@@ -14,47 +15,6 @@ import { CAVITY, WHALE_LENGTH, WHALE_NOSE } from '../story';
  * Every vertex carries aS (0 at the nose .. ~1.1 at the fluke tips), which the
  * vertex shader uses to bend the body in a slow, vertical swimming stroke.
  */
-
-/** Height radius of the body along s (0 = nose, 1 = tail stock). */
-const PROFILE: Array<[number, number]> = [
-  [0, 0.25],
-  [0.015, 0.95],
-  [0.05, 1.55],
-  [0.11, 2.05],
-  [0.2, 2.42],
-  [0.3, 2.6],
-  [0.42, 2.62],
-  [0.55, 2.38],
-  [0.68, 1.88],
-  [0.8, 1.22],
-  [0.9, 0.72],
-  [0.97, 0.48],
-  [1, 0.4],
-];
-
-export function bodyRadius(s: number): number {
-  const c = clamp(s, 0, 1);
-  for (let i = 1; i < PROFILE.length; i++) {
-    const [s1, r1] = PROFILE[i];
-    const [s0, r0] = PROFILE[i - 1];
-    if (c <= s1) {
-      const u = (c - s0) / (s1 - s0);
-      const e = u * u * (3 - 2 * u);
-      return r0 + (r1 - r0) * e;
-    }
-  }
-  return PROFILE[PROFILE.length - 1][1];
-}
-
-/** Width / height ratio: the tail stock is flattened sideways. */
-const widthRatio = (s: number): number => 0.9 - 0.36 * smooth(0.6, 1, s);
-/** Rise of the body axis towards the tail. */
-const axisY = (s: number): number => 0.25 * smooth(0.7, 1, s) - 0.15 * (1 - smooth(0, 0.25, s));
-function smooth(a: number, b: number, x: number): number {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-const zOf = (s: number): number => WHALE_NOSE - s * WHALE_LENGTH;
 
 function bodyGeometry(rings: number, segs: number): THREE.BufferGeometry {
   const pos: number[] = [];
@@ -133,46 +93,15 @@ function creatureGeometry(q: QualityProfile): THREE.BufferGeometry {
   const body = bodyGeometry(rings, segs);
 
   // Flukes: two broad lobes with a central notch.
-  const fluke = finGeometry(
-    [
-      [0, 0.6],
-      [1.4, 0.2],
-      [3.2, -0.6],
-      [5.2, -1.6],
-      [5.7, -2.3],
-      [4.6, -2.6],
-      [2.6, -2.5],
-      [0.9, -2.9],
-      [0, -2.3],
-      [-0.9, -2.9],
-      [-2.6, -2.5],
-      [-4.6, -2.6],
-      [-5.7, -2.3],
-      [-5.2, -1.6],
-      [-3.2, -0.6],
-      [-1.4, 0.2],
-    ],
-    0.28,
-  );
+  const fluke = finGeometry(FLUKES, 0.28);
   // After rotateX(+90°), shape y maps to -z; shift so the lobes trail behind the tail stock.
   fluke.translate(0, axisY(1) + 0.05, zOf(1) + 0.7);
   const flukes = withS(fluke);
 
   // Pectoral fins: long, narrow, swept back and angled down.
-  const finOutline: Array<[number, number]> = [
-    [0, 0.5],
-    [1.2, 0.3],
-    [2.6, -0.3],
-    [3.8, -1.2],
-    [4.2, -1.8],
-    [3.6, -1.9],
-    [2.2, -1.4],
-    [0.8, -0.9],
-    [0, -0.6],
-  ];
   const fins: THREE.BufferGeometry[] = [];
   for (const side of [1, -1]) {
-    const f = finGeometry(finOutline.map(([x, y]) => [x * side, y]), 0.16);
+    const f = finGeometry(FIN.map(([x, y]) => [x * side, y]), 0.16);
     f.rotateZ(-0.55 * side);
     f.translate(side * 1.95, -1.25, zOf(0.29));
     fins.push(withS(f, false, 0.29));
@@ -206,7 +135,7 @@ function cavityGeometry(q: QualityProfile): THREE.BufferGeometry {
   return withS(g);
 }
 
-/** GLSL: the swimming stroke, shared by the skin and the space inside. */
+/** GLSL: the swimming stroke, shared by the skin and the space inside (its twin is fishShape.strokeY). */
 const GLSL_STROKE = /* glsl */ `
 attribute float aS;
 uniform float uPhase;

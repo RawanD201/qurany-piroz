@@ -31,7 +31,6 @@ import { Timeline } from '../narrative/Timeline';
 import { CameraDirector } from './CameraDirector';
 import { CamelPoseSolver } from '../world/camelPose';
 import { MASSIF_SHAPES, terrainHeight } from '../world/terrainHeight';
-import { SQUARE } from '../world/layout';
 import { Terrain } from '../world/Terrain';
 import { Rocks } from '../world/Rocks';
 import { Settlement } from '../world/Settlement';
@@ -40,6 +39,9 @@ import { Camel } from '../world/Camel';
 import { People } from '../world/People';
 import { Effects } from '../world/Effects';
 import { createWalkWorld } from '../world/walkWorld';
+import type { Air } from '../controls/solid/guard';
+import { Solids } from '../controls/solid/solids';
+import { orbitCamera } from './orbit';
 import { Atmosphere } from '../env/Atmosphere';
 import { AudioEngine } from '../audio/AudioEngine';
 import { PlayerController, type BlockReason } from '../controls/PlayerController';
@@ -95,6 +97,9 @@ export class App {
   private readonly timeline = new Timeline(CHAPTERS);
   private readonly director = new CameraDirector(this.camera, MASSIF_SHAPES.filter((s) => s.def.tier === 'near'));
   private readonly camelSolver = new CamelPoseSolver();
+  /** What the camera must not go through, and the visitor's body, into which the she-camel does not walk. */
+  private air: Air | null = null;
+  private readonly body = { x: 0, z: 0, r: 0.4 };
   private player: PlayerController | null = null;
   private interactions: Interactions | null = null;
   private readonly audio = new AudioEngine();
@@ -246,7 +251,8 @@ export class App {
     this.scene.add(camel.object);
 
     await step(0.7, s.people);
-    const people = new People({ quality: q, uniforms: u });
+    const solids = new Solids(terrainHeight, [...settlement.obstacles, ...vegetation.obstacles, ...rocks.obstacles], rocks);
+    const people = new People({ quality: q, uniforms: u, solids });
     const effects = new Effects({ quality: q, uniforms: u, hearths: settlement.hearths });
     this.scene.add(people.object, effects.object);
     camel.onFootfall = (_leg, pos) => {
@@ -261,7 +267,12 @@ export class App {
     this.m = { terrain, rocks, settlement, vegetation, camel, people, effects, atmosphere };
 
     await step(0.84, s.audio);
-    const walk: WalkWorld = createWalkWorld(rocks, [...settlement.obstacles, ...vegetation.obstacles], () => this.camelSolver.pose);
+    const walk: WalkWorld = createWalkWorld(rocks, solids);
+    this.air = {
+      blockedAt: (x, y, z, r) => walk.blockedAt(x, y, z, r) || people.touches(x, y, z, r),
+      groundHeight: walk.groundHeight,
+    };
+    this.director.watch(this.air);
     const player = new PlayerController({
       camera: this.camera,
       canvas: renderer.domElement,
@@ -269,6 +280,7 @@ export class App {
       renderer,
       scene: this.scene,
       walk,
+      crowd: (x, z, r) => people.against(x, z, r),
       getSettings: () => this.settings,
       language: resolveLanguage(),
       direction: document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr',
@@ -335,7 +347,10 @@ export class App {
     this.handleChapterEnd(dt);
     this.syncEnv();
     const env = this.env;
-    const camel = this.camelSolver.update(env, dt);
+    const { x, z } = this.camera.position;
+    this.body.x = x;
+    this.body.z = z;
+    const camel = this.camelSolver.update(env, dt, this.mode === 'free' ? this.body : null);
 
     // Camera
     if (this.mode === 'free' && this.player) {
@@ -355,6 +370,7 @@ export class App {
       this.viewer.indoors = false;
     }
     this.shakeCamera(env);
+    this.seeClose();
 
     // Shared uniforms written by the app
     const U = this.uniforms;
@@ -371,6 +387,15 @@ export class App {
     renderer.toneMappingExposure = m.atmosphere.exposure;
     this.picture?.render(this.scene, this.camera, this.dynRes?.exhausted ? 'low' : this.quality.level);
     this.dynRes?.update(frameMs);
+  }
+
+  /** Beside a wall or a figure the picture begins nearer to the eye, so that one never sees into it. */
+  private seeClose(): void {
+    const { x, y, z } = this.camera.position;
+    const near = this.air?.blockedAt(x, y, z, 0.8) ? 0.12 : 0.3;
+    if (this.camera.near === near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   /** Copies the timeline's environment and applies the viewer's choice for the attack chapter. */
@@ -534,6 +559,13 @@ export class App {
     this.director.setKeys(gentle ? ch.cameraGentle! : ch.camera);
   }
 
+  /** The same after the viewer's choice, while the chapter is on: over to the other path, if it is another one. */
+  private changeChapterCamera(): void {
+    const { path } = this.director;
+    this.applyChapterCamera();
+    if (this.director.path !== path) this.glide(this.reducedMotion ? 1 : 2);
+  }
+
   /** Enter guided mode, playing chapter `index` from its start. */
   private setGuided(index: number): void {
     this.mode = 'guided';
@@ -541,10 +573,17 @@ export class App {
     this.timeline.goTo(index, 'smooth', 0);
     this.timeline.playing = true;
     this.prepareChapter();
-    this.director.blendFromCurrent(this.reducedMotion ? 1.2 : 2.5);
+    this.glide(this.reducedMotion ? 1.2 : 2.5);
     this.ui.setMode('guided');
     this.ui.setChapter(this.timeline.index);
     this.refreshControls();
+  }
+
+  /** Glides from the current view into the chapter's, or fades over where something stands between. */
+  private glide(seconds: number): void {
+    if (this.director.blendFromCurrent(seconds, this.camelSolver.pose, this.timeline.progress)) return;
+    if (this.transitioning) this.director.cut();
+    else this.fadeTransition(() => this.director.cut());
   }
 
   /** Before guided playback of a chapter: the viewing choice for the attack chapter. */
@@ -581,7 +620,7 @@ export class App {
       saveSettings(this.settings);
       this.ui.setSettings(this.settings);
     }
-    this.applyChapterCamera();
+    this.changeChapterCamera();
     if (this.mode === 'guided') this.timeline.playing = true;
     this.resumeAfterPanel = false;
     if (choice === 'hidden') this.toast(strings().ui.app.toasts.sensitiveHidden, true);
@@ -617,7 +656,7 @@ export class App {
         tl.goTo(index, 'smooth');
         tl.playing = true;
         this.prepareChapter();
-        this.director.blendFromCurrent(this.reducedMotion ? 1 : 2);
+        this.glide(this.reducedMotion ? 1 : 2);
         this.ui.setChapter(index);
       } else {
         this.fadeTransition(() => {
@@ -625,6 +664,7 @@ export class App {
           tl.playing = true;
           this.snapWorld();
           this.prepareChapter();
+          this.director.cut();
           this.ui.setChapter(index);
         });
       }
@@ -772,7 +812,7 @@ export class App {
     if (changed.includes('sensitive')) {
       const s = this.settings.sensitive;
       this.viewing = s === 'ask' ? this.viewing : s;
-      if (this.timeline.chapter.sensitive && this.mode === 'guided') this.applyChapterCamera();
+      if (this.timeline.chapter.sensitive && this.mode === 'guided') this.changeChapterCamera();
     }
     if (changed.includes('quality')) {
       const level = this.settings.quality === 'auto' ? detectAutoQuality(null) : this.settings.quality;
@@ -900,17 +940,9 @@ export class App {
   // ---------------------------------------------------------------------------
 
   private placeAttractCamera(time: number): void {
-    const speed = this.reducedMotion ? 0.004 : 0.012;
-    const a = 0.9 + time * speed;
-    const cx = SQUARE.center[0] + 10;
-    const cz = SQUARE.center[1] - 30;
-    const r = 210;
-    const x = cx + Math.cos(a) * r;
-    const z = cz + Math.sin(a) * r;
-    const y = Math.max(terrainHeight(x, z) + 30, 48);
-    this.camera.position.set(x, y, z);
+    orbitCamera(time, this.reducedMotion, this.camera.position, this.tmpV);
     this.camera.up.set(0, 1, 0);
-    this.camera.lookAt(cx - 20, 14, cz - 40);
+    this.camera.lookAt(this.tmpV);
     if (this.camera.fov !== 55) {
       this.camera.fov = 55;
       this.camera.updateProjectionMatrix();
@@ -1070,7 +1102,7 @@ export class App {
         this.timeline.playing = true;
         this.snapWorld();
         this.director.setKeys(CHAPTERS[i].cameraGentle && this.viewing === 'hidden' ? CHAPTERS[i].cameraGentle! : CHAPTERS[i].camera);
-        this.director.blendFromCurrent(0);
+        this.director.cut();
         for (let k = 0; k < frames; k++) this.frame(this.lastNow + 16.7);
         this.timeline.playing = false;
         return { chapter: i, time: this.timeline.time, camera: this.camera.position.toArray().map((v) => +v.toFixed(2)) };

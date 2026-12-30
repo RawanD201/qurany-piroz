@@ -3,6 +3,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { CameraGuard } from '../controls/solid/guard';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -71,6 +72,13 @@ const nextFrame = () =>
     window.setTimeout(finish, 60);
   });
 
+/**
+ * How close the picture begins (m). Near the ground one may stand right beside a wall, so it
+ * must begin closer than that; from high up a larger distance keeps far things steady.
+ */
+const NEAR_LOW = 0.15;
+const NEAR_HIGH = 0.3;
+
 /** Where free exploration starts: on the open ground south of the House, facing it. */
 const FREE_START = { x: 6, z: 52, yawDeg: 6.6 };
 
@@ -81,7 +89,7 @@ const FREE_AFTER: WorldSnapshot = { timeOfDay: 'golden', world: 'aftermath', arm
 export class App {
   private renderer!: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(68, 1, 0.3, 14000);
+  private readonly camera = new THREE.PerspectiveCamera(68, 1, NEAR_LOW, 14000);
   private readonly head = new StoryLook(this.camera);
   private shared!: SharedUniforms;
   private settings: Settings = loadSettings();
@@ -200,7 +208,9 @@ export class App {
     this.ui.setLoading(0.6, t('loading.people'));
     await nextFrame();
     this.army = new Army({ shared: this.shared, quality: this.quality, grid });
-    this.makkans = new Makkans({ shared: this.shared, quality: this.quality, grid });
+    this.collision = new Collision(grid, this.army, { vegetationScale: this.quality.vegetationScale, fires: this.camp.fires });
+    this.makkans = new Makkans({ shared: this.shared, quality: this.quality, grid, walls: (x, z, r) => this.collision.solidAt(x, z, r) });
+    this.collision.crowd = this.makkans;
     this.scene.add(this.army.object, this.makkans.object);
 
     this.ui.setLoading(0.78, t('loading.effects'));
@@ -218,7 +228,6 @@ export class App {
     });
     this.scene.add(this.birds.object, this.effects.object, this.markers.object);
 
-    this.collision = new Collision(grid, this.army);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -241,7 +250,7 @@ export class App {
       groundHeight: (x, z) => this.groundAt(x, z),
       isAftermath: isAfter,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out), guard: new CameraGuard(this.collision, { room: 0.6 }) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -717,6 +726,17 @@ export class App {
     if (import.meta.env.DEV && this.debugCam) {
       this.camera.position.set(...this.debugCam.pos);
       this.camera.lookAt(...this.debugCam.target);
+    }
+
+    // Nobody walks into the visitor, nor into a camera of the story that stands on the ground.
+    const eye = this.camera.position;
+    const above = eye.y - this.groundAt(eye.x, eye.z);
+    this.makkans.avoid(above < 2.8 ? eye : null, this.mode === 'free' ? 0.35 : 0.7);
+    this.army.visitor = this.mode === 'free' ? eye : null;
+    const near = above < 6 ? NEAR_LOW : NEAR_HIGH;
+    if (this.camera.near !== near) {
+      this.camera.near = near;
+      this.camera.updateProjectionMatrix();
     }
 
     // The event: birds, stones, the army's fall.

@@ -3,8 +3,8 @@
  *
  * Walking on the ground, steps and the floors of carved dwellings
  * (WalkWorld.groundHeight); collisions slide along rock, walls and obstacles
- * (WalkWorld.blocked); slopes steeper than ~45° and the edge of the area stop
- * the walker.
+ * (WalkWorld.blocked) and stop at figures and animals; slopes steeper than ~45°
+ * and the edge of the area stop the walker.
  */
 import { Euler, Vector3, type PerspectiveCamera, type Scene, type WebGLRenderer } from 'three';
 import type { FrameContext, SpawnPoint, ViewerState, WalkWorld } from '../core/types';
@@ -21,6 +21,8 @@ export interface PlayerControllerOptions {
   renderer: WebGLRenderer;
   scene: Scene;
   walk: WalkWorld;
+  /** How deep a body of radius `r` there would reach into a figure or an animal; 0 where it touches none. */
+  crowd?: (x: number, z: number, r: number) => number;
   getSettings: () => Readonly<Settings>;
   language: string;
   direction: 'ltr' | 'rtl';
@@ -53,6 +55,7 @@ export class PlayerController {
   private readonly camera: PerspectiveCamera;
   private readonly canvas: HTMLCanvasElement;
   private readonly walk: WalkWorld;
+  private readonly crowd: (x: number, z: number, r: number) => number;
   private readonly getSettings: () => Readonly<Settings>;
   private readonly walker = new Walker();
   private readonly head: StoryLook;
@@ -65,12 +68,17 @@ export class PlayerController {
   private yaw = 0;
   private pitch = 0;
   private blockedTimer = 0;
+  private readonly out = { x: 0, z: 0 };
+  private led = false;
+  /** Seconds until it is seen again whether one can still get away from here. */
+  private lookout = 0;
   private readonly euler = new Euler(0, 0, 0, 'YXZ');
 
   constructor(opts: PlayerControllerOptions) {
     this.camera = opts.camera;
     this.canvas = opts.canvas;
     this.walk = opts.walk;
+    this.crowd = opts.crowd ?? (() => 0);
     this.getSettings = opts.getSettings;
     this.head = new StoryLook(opts.camera);
     this.controls = new HaramControls({
@@ -163,6 +171,7 @@ export class PlayerController {
     this.x = x;
     this.z = z;
     this.feet = this.feetSmooth = this.walk.groundHeight(x, z);
+    this.led = false;
     this.walker.stop();
     this.head.release();
     this.applyCamera(0);
@@ -174,7 +183,7 @@ export class PlayerController {
 
   /** Whether nothing stands here. */
   private isOpen(x: number, z: number): boolean {
-    return !this.walk.blocked(x, z, RADIUS);
+    return !this.walk.blocked(x, z, RADIUS) && this.crowd(x, z, RADIUS) === 0;
   }
 
   // ---------------------------------------------------------------------------
@@ -211,12 +220,37 @@ export class PlayerController {
     const mz = walker.vz * dt;
     const steps = Math.ceil(Math.hypot(mx, mz) / MAX_SUBSTEP);
     for (let i = 0; i < steps; i++) this.move(mx / steps, mz / steps);
+    this.makeWay(dt);
     walker.settle(dt, this.x - x, this.z - z);
     this.feet = this.walk.groundHeight(this.x, this.z);
 
     this.blockedTimer = Math.max(0, this.blockedTimer - dt);
     this.viewer.indoors = this.walk.indoors(this.x, this.z);
     this.applyCamera(dt);
+  }
+
+  /**
+   * Where rubble comes to lie, or the she-camel appears, on the very spot, one is led out of it;
+   * so is whoever stands where it has shut them in.
+   */
+  private makeWay(dt: number): void {
+    const { out, walk } = this;
+    this.lookout -= dt;
+    if (!this.led) {
+      const caught = walk.blocked(this.x, this.z, RADIUS) || this.crowd(this.x, this.z, RADIUS) >= 0.12;
+      if (!caught && this.lookout > 0) return;
+      this.lookout = 0.5;
+      if (!caught && walk.wayOut(this.x, this.z, RADIUS)) return;
+      out.x = this.x;
+      out.z = this.z;
+      this.led = walk.free(out, RADIUS + 0.02, (x, z) => this.crowd(x, z, RADIUS) === 0 && walk.wayOut(x, z, RADIUS));
+      if (!this.led) return;
+    }
+    const far = Math.hypot(out.x - this.x, out.z - this.z);
+    const k = Math.min(1, (6 * dt) / Math.max(1e-6, far));
+    this.x += (out.x - this.x) * k;
+    this.z += (out.z - this.z) * k;
+    this.led = k < 1;
   }
 
   /** One substep: try the full move, then slide along each axis. */
@@ -233,6 +267,9 @@ export class PlayerController {
       return false;
     }
     if (w.blocked(nx, nz, RADIUS)) return false;
+    // Not into anybody; but out of the way of somebody who has come close, always.
+    const deep = this.crowd(nx, nz, RADIUS);
+    if (deep > 0 && deep >= this.crowd(this.x, this.z, RADIUS)) return false;
     const ground = w.groundHeight(nx, nz);
     // Too steep to climb (steps up to STEP_UP are fine).
     if (ground - this.feet > Math.max(STEP_UP, Math.hypot(nx - this.x, nz - this.z) * 1.05)) return false;

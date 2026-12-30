@@ -16,12 +16,14 @@ import { Fly } from './characters/Fly';
 import { Spider } from './characters/Spider';
 import { Spiderlings } from './characters/Spiderlings';
 import { Backdrop } from './environment/Backdrop';
-import { Garden } from './environment/Garden';
+import { Garden, LEAF_TEARS_SECONDS } from './environment/Garden';
 import { Rain } from './effects/Rain';
-import { HUB, LOCATIONS, RETREAT, RETREAT_MOUTH, TEARS } from './layout';
+import { HUB, LOCATIONS, POST_FACE_X, RETREAT, RETREAT_MOUTH, TEARS } from './layout';
 import { EggSac, SilkParcel } from './props/Silk';
 import type { SharedUniforms } from './sharedUniforms';
+import type { Solid } from './solids';
 import { OrbWeb } from './web/OrbWeb';
+import { WebSolid } from './web/webSolid';
 
 /** Seconds she takes to wrap a fly, and the male. */
 export const WRAP_PREY_SECONDS = 11;
@@ -30,6 +32,8 @@ export const WRAP_MALE_SECONDS = 9;
 export const MOTHER_FADE_SECONDS = 15;
 
 const HEAD_DOWN = -Math.PI / 2;
+/** How near her middle comes to the post when she ties a thread to it: as far as her body reaches. */
+const AT_POST = POST_FACE_X + 1.2;
 
 interface Tween {
   value: number;
@@ -64,6 +68,8 @@ export class WebStory {
   readonly backdrop: Backdrop;
   readonly rain: Rain;
   readonly objects: THREE.Object3D[];
+  /** The web as something no camera passes through. */
+  readonly webSolid: WebSolid;
   /** Sound cues the story asks for (the App plays them). */
   onCue: ((cue: AudioCue) => void) | null = null;
 
@@ -88,6 +94,7 @@ export class WebStory {
     const { shared, quality } = opts;
     const shadows = quality.shadows;
     this.web = new OrbWeb({ shared, quality });
+    this.webSolid = new WebSolid(shared, this.web);
     this.female = new Spider({ male: false, shared, hotspot: 'female', shadows });
     this.male = new Spider({ male: true, shared, hotspot: 'male', shadows });
     this.fly = new Fly(shared, shadows);
@@ -100,6 +107,9 @@ export class WebStory {
       count: 90 * quality.particleScale,
       sac: new THREE.Vector3(sac.x, sac.y, sac.z),
       motherPoint: (seed, out) => (this.female.visible && this.female.fade < 0.97 ? this.female.bodyPoint(seed, out) : null),
+      offMother: (p) => {
+        if (this.female.visible) this.female.pushOut(p);
+      },
       shadows,
     });
     this.garden = new Garden({ shared, quality });
@@ -131,7 +141,7 @@ export class WebStory {
     };
     this.fly.onStruggle = (x, y, s) => this.pluck(x, y, s);
     this.garden.onLeafThroughWeb = () => {
-      this.tweenTo(this.damage, Math.max(this.damage.to, 0.55), 0.6);
+      this.tweenTo(this.damage, Math.max(this.damage.to, 0.55), LEAF_TEARS_SECONDS);
       this.pluck(TEARS[0].x, TEARS[0].y, 1.6);
       this.cue('snap');
     };
@@ -286,7 +296,7 @@ export class WebStory {
         f.fast = true;
         const p = this.tmp;
         const h = this.web.builderAt(this.build.value, p);
-        f.place(p.x, p.y, p.z, h);
+        f.place(Math.max(AT_POST, p.x), p.y, p.z, h);
         f.fast = true;
         break;
       }
@@ -483,7 +493,7 @@ export class WebStory {
       case 'building': {
         const p = this.tmp;
         const h = this.web.builderAt(this.build.value, p);
-        f.steer(p.x, p.y, p.z, h);
+        f.steer(Math.max(AT_POST, p.x), p.y, p.z, h);
         f.fast = this.build.value < this.build.to;
         if (this.build.value >= 1 && this.build.to >= 1) {
           // The web is done: she settles at the hub.
@@ -567,6 +577,20 @@ export class WebStory {
       case 'young':
         return this.young.getFocus(out);
     }
+  }
+
+  /** The plants, the fence, the house and the trees. */
+  get solids(): Solid[] {
+    return [...this.garden.solids, ...this.backdrop.solids];
+  }
+
+  /** Whether a ball of radius `r` there touches one of those who live on the web, or the falling leaf. */
+  touches(x: number, y: number, z: number, r: number): boolean {
+    if (this.female.touches(x, y, z, r) || this.male.touches(x, y, z, r) || this.garden.leafTouches(x, y, z, r)) return true;
+    for (const [o, size] of [[this.fly.object, 0.75], [this.preyParcel.object, 0.62], [this.maleParcel.object, 0.68], [this.eggSac.object, 1.3]] as const) {
+      if (o.visible && Math.hypot(x - o.position.x, y - o.position.y, z - o.position.z) < size + r) return true;
+    }
+    return false;
   }
 
   /** Everything that can be clicked, tagged with userData.hotspot. */

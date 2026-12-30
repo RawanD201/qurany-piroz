@@ -27,15 +27,27 @@ browser.
 
 ## 2. Coordinates and layout
 
-Metres, `+Y` up, north = `-Z`, east = `+X`, origin = the middle of the trench
-line, north of Mount Salʿ. Everything placed in the story is in
-`src/world/layout.ts`: the trench line `trenchZ(x)` from the western to the
-eastern lava field, its three ramps (also its inspectable sections), the hard
-rock, Mount Salʿ, Uhud and ʿAyr, the lava-field edges, the dry watercourse,
-the settlement (houses generated deterministically), the mosque, six
-fortified towers, the strongholds, tracks, palm groves, the three camps, the
-confederates' routes, the horsemen's line along the trench and the route of
-the group of 33:13. Distances are compressed so the area can be walked.
+Metres, `+Y` up, north = `-Z`, east = `+X`, true size.
+
+The land is that of the simulation *Madinah (Yathrib)* (`../madinah-yathrib`):
+`src/world/yathrib/` holds a copy of its map — heights measured from space, the
+beds of the valleys, the lava, the quarters with their houses, towers, gardens
+and ways, and the line of the trench. The files there are made by
+`../shared-madinah/share.mjs`; change the map in `madinah-yathrib` and run that
+script, never the copies. `ORIGIN` in `src/world/layout.ts` says where this
+simulation's origin (the middle of the trench, north of Mount Salʿ) lies on the
+map, whose own origin is the site of the Prophet's Mosque: 1000 m to the east
+and 1500 m to the south of here.
+
+`src/world/layout.ts` takes from the map what the story needs — the smooth line
+`trenchZ(x)` of the trench in its two parts (it breaks off at the bed of
+Buthan), Mount Salʿ, Dhubab and Uhud, houses, towers, gardens, paths — and adds
+what belongs to the story alone: three ramps (also the inspectable sections),
+the hard rock, the strongholds beside the quarter of Banu Qurayza, the three
+camps, the confederates' routes, the horsemen's line along the trench and the
+route of the group of 33:13. `beyondPlay(x, z)` says how far a point lies
+outside the land one can walk: the trench and the camps, the way to the town,
+and the way on to the strongholds.
 
 `world/terrainHeight.ts` is the single ground function:
 `groundHeight(x, z, dig) = baseHeight(x, z) + trenchOffset(x, z, dig)`.
@@ -45,9 +57,13 @@ so different work sections finish at different times.
 
 ## 3. The trench and the terrain
 
-- `world/Terrain.ts`: a square grid warped to be finest near the origin
-  (cells ≈ 2–4 m at the middle of the trench, ≈ 11 m at the edge), clipped to
-  a disc, plus a ring out to the horizon. The trench corridor is cut out.
+- `world/Terrain.ts`: a quadtree of squares with 32 × 32 cells each, from 4 m
+  a cell at the trench to 128 m at the horizon, with skirts that hide the seams.
+  The trench corridor is cut out. Ways, gardens and beds are too narrow for the
+  coarse cells: the shader draws them from one picture of the map (`coverPixels`
+  in `yathrib/land.ts`). Heights are reckoned once per point of a 2 m grid and
+  kept (`baseHeight`), because the walking code, the figures and the camera ask
+  for them all the time.
 - `world/Trench.ts`: one strip mesh of cross-sections along the trench, wide
   enough to cover the cut. Each vertex stores its full-depth offset, its
   section pace and end taper; the vertex shader digs it to `uDig` with the
@@ -81,7 +97,8 @@ so different work sections finish at different times.
 1. `Timeline.update(dt)` → `EnvState` (monotone-cubic tracks; smooth blend on
    forward stage changes, fade-to-black + snap otherwise).
 2. Camera: `PlayerController` (free), `CameraDirector` (guided, kept above the
-   ground as dug), or the intro orbit.
+   ground as dug and out of everything solid; a blend takes an open way, or the
+   fade), or the intro orbit.
 3. Shared uniforms (`uTime`, `uDig`, `uCamps`, `uCollapse`, `uWithdraw`,
    `uDust`); the atmosphere writes sun/sky/fog/wind/storm/daylight/night.
 4. Modules: atmosphere, terrain, trench, settlement, camps, vegetation,
@@ -106,15 +123,19 @@ so different work sections finish at different times.
 
 ## 7. Walking
 
-Positions are tested against a grid of circle/box obstacles (houses, yard
-walls, the mosque's walls and columns, towers, the strongholds' walls, palms,
-acacias, boulders), standing tents (while pitched, not blown down or struck)
-and the strongholds' gate while it is shut. Movement slides along obstacles
+Positions are tested against one grid of circles and boxes with heights
+(`controls/solid/solids.ts`): houses, yard walls and shades, the mosque's walls,
+columns and roofs, towers, the strongholds' walls and gate, palms, acacias,
+large shrubs and stones, and whatever stands in the camps at that moment
+(tents while pitched, their heaps once blown down, fires, banners, tethered
+animals). The camera asks the same grid, and so do the figures: the `Crowd`
+(`controls/solid/crowd.ts`) takes people, columns and horsemen round all of it,
+round the visitor and round one another. Movement slides along obstacles
 axis by axis. The floor is `groundHeight(x, z, env.dig)`. A step may rise or
 fall by at most max(0.6 m, 1.05 × its length) — so the trench walls are
 barriers both ways; the three ramps on the Madinah side lead down to the
-floor, the floor connects to them, and the trench is open at both ends where
-it meets the lava fields (all tested). The play radius is 1060 m. The Places
+floor, the floor connects to them, and the trench shallows out at the ends of
+its two parts (all tested). `beyondPlay` bounds the land one can walk. The Places
 panel moves the walker straight to a place.
 
 ## 8. Sound
@@ -146,3 +167,6 @@ cloth flapping near tents; it dies away as the clans leave.
   above the ground; layout checks (houses clear of the trench, the camp
   between Salʿ and the trench, Quraysh west and Ghatafan east, camps off the
   lava fields, finite ground).
+- `tests/solid.test.ts` — plays the whole story: neither the camera nor anyone
+  who moves goes through a thing or a figure. `tests/shapes.test.ts` — what is
+  really drawn is also in the list of obstacles.

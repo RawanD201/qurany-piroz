@@ -7,7 +7,7 @@ import type { Heavens } from '../../core/types';
 import type { Flames } from '../../gfx/flames';
 import { seenAt } from '../../gfx/stars/stars';
 import type { XZ } from '../../world/layout';
-import { IDOLS } from '../../world/town/Idols';
+import { BEFORE_IDOLS, IDOLS } from '../../world/town/Idols';
 import { BENCH_LIFT, FIRE, HOME, KING, RISE } from '../../world/town/plan';
 import { type Kit, type ModelName, hex } from '../Kit';
 import { flicker } from '../LightPool';
@@ -150,7 +150,6 @@ abstract class CourtScene extends Scene {
     for (const b of BOWLS) {
       this.put('wood', [0, 1, 2].map((i) => pole([Math.sin(i * 2.09) * 0.34, 0, Math.cos(i * 2.09) * 0.34], [Math.sin(i * 2.09 + 0.5) * 0.12, 1.12, Math.cos(i * 2.09 + 0.5) * 0.12], 0.032, 0.026, hex(0x5e4630))), b.x, b.z);
       this.put('clay', [jar(2, 0, 0, 0, 0.42, 0, hex(0x7d5a40), 20)], b.x, b.z, { y: y + 1.02 });
-      this.obstacles.push({ ...b, r: 0.6 });
     }
     this.flames = this.fire(12);
     this.bowlY = y + 1.3;
@@ -225,6 +224,8 @@ class TheBreaking extends CourtScene {
     super(kit, stage);
     const rng = createRng(3793);
     const he: XZ = { x: 0.6, z: -11 };
+    // His ways are found among the pieces.
+    for (const [n] of BLOWS) stage.idols?.set(n, 99);
     const roles: Role[] = [];
     // They leave him, turning their backs (37:90).
     for (const [i, r] of ring({ x: -0.6, z: -9.6 }, 2, 6.4, { n: 15, seed: 788, face: he, accept: (x, z) => !(x > 0.2 && Math.abs(z + 10.4) < 3.4), models: ['man', 'woman', 'torch', 'elder', 'man', 'woman', 'man'], apart: 1.2 }).entries()) {
@@ -235,7 +236,7 @@ class TheBreaking extends CourtScene {
     }
     const walks: Walk[] = [
       { at: 23.4, points: [he, { x: 0.8, z: -26 }, { x: 0.7, z: -38 }], speed: 2.1 },
-      { at: 32.2, points: [{ x: 0.7, z: -47 }, { x: -2, z: -53.4 }, { x: IDOLS[1].x, z: -58.2 }], speed: 3.6 },
+      { at: 32.2, points: [{ x: 0.7, z: -47 }, { x: -2, z: -53.4 }, { x: IDOLS[1].x, z: BEFORE_IDOLS }], speed: 3.6 },
     ];
     const turns: Array<NonNullable<Role['turns']>[number]> = [];
     BLOWS.forEach(([n, at], i) => {
@@ -243,11 +244,11 @@ class TheBreaking extends CourtScene {
         const from = IDOLS[BLOWS[i - 1][0]];
         const to = IDOLS[n];
         const far = Math.abs(to.x - from.x) > 4;
-        walks.push({ at: BLOWS[i - 1][1] + 0.75, points: far ? [{ x: from.x, z: -58.2 }, { x: from.x + 1, z: -57.2 }, { x: to.x - 1, z: -57.2 }, { x: to.x, z: -58.2 }] : [{ x: from.x, z: -58.2 }, { x: (from.x + to.x) / 2, z: -57.7 }, { x: to.x, z: -58.2 }], speed: far ? 3.4 : 2.9 });
+        walks.push({ at: BLOWS[i - 1][1] + 0.75, points: far ? [{ x: from.x, z: BEFORE_IDOLS }, { x: from.x + 1, z: -57.2 }, { x: to.x - 1, z: -57.2 }, { x: to.x, z: BEFORE_IDOLS }] : [{ x: from.x, z: BEFORE_IDOLS }, { x: (from.x + to.x) / 2, z: -57.7 }, { x: to.x, z: BEFORE_IDOLS }], speed: far ? 3.4 : 2.9 });
       }
       turns.push({ at: at - 0.75, model: 'ibrahimRaised', face: { x: IDOLS[n].x, z: -60 } }, { at: at - 0.18, model: 'ibrahimStriking', face: { x: IDOLS[n].x, z: -60 } }, { at: at + 0.7, model: 'ibrahim', face: { x: IDOLS[n].x, z: -60 } });
     });
-    walks.push({ at: 56.2, points: [{ x: IDOLS[6].x, z: -58.2 }, { x: 7, z: -50 }, { x: 1.6, z: -36 }, { x: 1.2, z: -18 }], speed: 1.5 });
+    walks.push({ at: 56.2, points: [{ x: IDOLS[6].x, z: BEFORE_IDOLS }, { x: 7, z: -50 }, { x: 1.6, z: -36 }, { x: 1.2, z: -18 }], speed: 1.5 });
     roles.push({ model: 'ibrahim', ...he, face: facing(72), walks, turns });
     this.people(roles, 3788);
   }
@@ -277,6 +278,8 @@ class TheQuestion extends CourtScene {
   constructor(kit: Kit, stage: Stage) {
     super(kit, stage);
     const rng = createRng(2159);
+    // The pieces lie there when they come.
+    for (const [n] of BLOWS) stage.idols?.set(n, 99);
     const he: XZ = { x: 0.9, z: -51.2 };
     const roles: Role[] = [];
     // They come hurrying (37:94).
@@ -327,7 +330,6 @@ class TheFire extends Scene {
     this.pyre = new Pyre(kit);
     this.pyre.object.position.set(FIRE.x, this.y, FIRE.z);
     this.add(this.pyre.object);
-    this.obstacles.push({ ...FIRE, r: PYRE_R + 0.8 });
     const n = kit.quality.level === 'high' ? 92 : kit.quality.level === 'medium' ? 64 : 36;
     for (let i = 0; i < n; i++) {
       const a = i * 2.399963;
@@ -415,7 +417,7 @@ class TheKing extends Scene {
     this.flames = this.fire(4);
     const he: XZ = { x: KING.x0 + 13.4, z: MID + 0.2 };
     const roles: Role[] = [
-      { model: 'enthroned', x: THRONE.x - 0.02, z: THRONE.z, face: Math.PI / 2, lift: 0.48, tint: 0xc4b496 },
+      { model: 'enthroned', x: THRONE.x - 0.02, z: THRONE.z, face: Math.PI / 2, lift: 0.48, tint: 0xc4b496, fixed: true },
       { model: 'ibrahim', x: KING.x1 + 1, z: MID + 0.4, face: THRONE, walks: [{ at: -0.5, points: [{ x: KING.x1 + 1, z: MID + 0.4 }, he], speed: 1.35 }], turns: [{ at: 31, model: 'ibrahimPointing', face: facing(66) }, { at: 44.6, model: 'ibrahim', face: THRONE }] },
     ];
     for (const s of [-1, 1]) {
@@ -461,7 +463,14 @@ class TheLeaving extends Scene {
     });
     // On the way out over the plain.
     const way = [{ x: 10, z: 187 }, { x: 34, z: 292 }, { x: 60, z: 420 }];
-    for (const r of column(way, { n: 11, seed: 605, models: ['man', 'packed camel', 'woman', 'elder', 'packed donkey', 'woman', 'man', 'sheep', 'goat', 'sheep', 'packed camel'], speed: 1.33, width: 4.2, spread: 12, at: 23.9 })) roles.push({ ...r, seen: [23.9, 999] });
+    for (const r of column(way, { n: 11, seed: 605, models: ['man', 'packed camel', 'woman', 'elder', 'packed donkey', 'woman', 'man', 'sheep', 'goat', 'sheep', 'packed camel'], speed: 1.33, width: 4.2, spread: 12, at: 23.9 })) {
+      // Whoever follows later comes from farther back, rather than waiting among the others.
+      const [walk] = r.walks ?? [];
+      const [a, b] = walk.points;
+      const back = ((walk.at - 23.9) * walk.speed) / Math.hypot(b.x - a.x, b.z - a.z);
+      const from = { x: a.x - (b.x - a.x) * back, z: a.z - (b.z - a.z) * back };
+      roles.push({ ...r, ...from, walks: [{ ...walk, at: 23.9, points: [from, ...walk.points] }], seen: [23.9, 999] });
+    }
     this.people(roles, 6041);
   }
 

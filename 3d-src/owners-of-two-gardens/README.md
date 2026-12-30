@@ -65,7 +65,9 @@ at build time to change it. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
   lock or drag-to-look; touch joystick + drag-to-look on phones and tablets)
   under the vine arbor, between the trellised rows, along the palms, the
   channels, the tillage, the river and the bridge, to the spring and the hill
-  overlook. A **Gardens slider** moves the whole estate between flourishing and
+  overlook. Nothing solid lets the visitor or any camera through: walls,
+  trellises (also where they have fallen), trunks, posts, rocks and people
+  (`src/controls/solid/`). A **Gardens slider** moves the whole estate between flourishing and
   ruined (the ruined river bed becomes walkable); eight viewpoints.
 * **The gardens** — two walled vineyards (~130 × 205 m) with trellised rows
   and an overhead arbor along each avenue, ringed with date palms bearing
@@ -127,6 +129,7 @@ owners-of-two-gardens/
 │   │   ├── characters/        faceless articulated figures, the two men, the labourers
 │   │   └── effects/           falling leaves, birds
 │   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   │   └── solid/             what is solid and how high, who stands where, the camera's guard
 │   ├── interaction/           picking, hotspot markers
 │   ├── narrative/             stages, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape

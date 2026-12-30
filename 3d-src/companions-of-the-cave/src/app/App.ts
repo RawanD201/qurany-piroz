@@ -6,13 +6,15 @@ import { Collision, RESPECT_DISTANCE, distanceToSleepers, inCaveFootprint } from
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { Bodies } from '../controls/solid/bodies';
+import { CameraGuard } from '../controls/solid/guard';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, damp, degToRad, lerp, smoothstep } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
 import type { FollowSubject, FrameContext, HotspotId, QualityLevel, QualityProfile, Settings, TimelineEvent, TimelineSpeed, ViewpointId, WorldControl, WorldSnapshot } from '../core/types';
 import { HotspotMarkers } from '../interaction/HotspotMarkers';
 import { Picker } from '../interaction/Picker';
-import { CameraRig } from '../narrative/CameraRig';
+import { CAMERA_ROOM, CameraRig } from '../narrative/CameraRig';
 import { CHAPTERS, COMPARE_INSIDE, COMPARE_OUTSIDE } from '../narrative/chapters';
 import { Director } from '../narrative/Director';
 import { FREE_START, HOTSPOTS, VIEWPOINTS, VIEWPOINT_IDS } from '../narrative/hotspots';
@@ -91,6 +93,10 @@ export class App {
   private markers!: HotspotMarkers;
   private input!: InputManager;
   private collision!: Collision;
+  /** Where the people of the story are at this moment. */
+  private readonly bodies = new Bodies();
+  /** Keeps the story's camera out of everything. */
+  private guard!: CameraGuard;
   private player!: PlayerController;
   private picker!: Picker;
   private rig!: CameraRig;
@@ -191,7 +197,10 @@ export class App {
     this.env.setShadowsEnabled(this.settings.shadows);
     this.scene.add(this.env.object);
     const grid = this.env.grid;
-    this.collision = new Collision(grid, () => this.shared.uYear.value, this.quality.vegetationScale);
+    this.collision = new Collision(grid, () => this.shared.uYear.value);
+    this.collision.add(this.env.vegetation.solids);
+    this.collision.bodies = this.bodies;
+    this.guard = new CameraGuard(this.collision, CAMERA_ROOM);
 
     this.ui.setLoading(0.42, t('loading.cave'));
     await nextFrame();
@@ -203,13 +212,14 @@ export class App {
     this.ui.setLoading(0.62, t('loading.city'));
     await nextFrame();
     this.city = new City({ shared: this.shared, grid, quality: this.quality });
+    this.collision.add(this.city.solids);
     this.scene.add(this.city.object);
 
     this.ui.setLoading(0.78, t('loading.people'));
     await nextFrame();
     const terrain = (x: number, z: number) => sampleGrid(grid, x, z);
-    this.companions = new Companions(this.shared, (x, z, inside) => (inside ? (this.collision.caveFloor(x, z) ?? terrain(x, z)) : terrain(x, z)));
-    this.crowd = new Crowd(this.shared, this.quality.peopleCount, terrain);
+    this.companions = new Companions(this.shared, (x, z) => this.collision.caveFloor(x, z) ?? terrain(x, z));
+    this.crowd = new Crowd(this.shared, this.quality.peopleCount, terrain, (x, z, r) => !this.collision.fits(x, z, r));
     this.outline = new BuildingOutline(terrain);
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, ground: (x, z, inside) => (inside ? (this.collision.caveFloor(x, z) ?? terrain(x, z)) : terrain(x, z)) });
     this.scene.add(this.companions.object, this.crowd.object, this.outline.object, this.markers.object);
@@ -234,7 +244,7 @@ export class App {
       terrain,
       sunDir: () => this.shared.uSunDir.value,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z, y) => this.worldGround(x, z, y), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z, y) => this.worldGround(x, z, y), getFocus: (s, out) => this.world.getFocus(s, out), guard: this.guard });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -288,11 +298,7 @@ export class App {
 
   /** Ground under (x, z): the cave floor for points inside the hill, else the terrain. */
   private worldGround(x: number, z: number, y?: number): number {
-    const t0 = sampleGrid(this.env.grid, x, z);
-    const f = this.collision.caveFloor(x, z);
-    if (f === null) return t0;
-    if (y === undefined) return f;
-    return y < t0 - 0.3 ? f : t0;
+    return y === undefined ? (this.collision.caveFloor(x, z) ?? sampleGrid(this.env.grid, x, z)) : this.collision.floorUnder(x, y, z);
   }
 
   /** 0..1 how deep inside the cave a point is (0 outside). */
@@ -319,6 +325,8 @@ export class App {
       this.crowd.setState(s.crowd);
       this.guidedCompare = s.compare;
       this.outline.setVisible(s.outline);
+      this.showYear();
+      this.enterBodies();
       this.ui?.showKeyVerse(null);
       this.ui?.showOverlay(null);
       this.ui?.setReadout(false);
@@ -366,6 +374,17 @@ export class App {
     },
     groundHeight: (x, z, y) => this.worldGround(x, z, y),
   };
+
+  /** Plants and houses are what they are in this year. */
+  private showYear(): void {
+    this.shared.uYear.value = clamp(this.timeCtl.view().year, -2, 400);
+  }
+
+  private enterBodies(): void {
+    this.bodies.begin();
+    this.companions.enter(this.bodies, this.dog.current === 'walking');
+    this.crowd.enter(this.bodies);
+  }
 
   // ======================================================================== modes
 
@@ -748,6 +767,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.guard.keep(this.camera.position, realDt * speed);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -781,7 +801,7 @@ export class App {
     const tv = this.timeCtl.view();
     const sh = this.shared;
     sh.uTime.value = this.time;
-    sh.uYear.value = clamp(tv.year, -2, 400);
+    this.showYear();
     sh.uCameraPos.value.copy(this.camera.position);
 
     // Shadows: sharp around the camera near the cave, wider over the valley.
@@ -808,6 +828,7 @@ export class App {
     }
     this.dog.update(ctx);
     this.crowd.update(ctx);
+    this.enterBodies();
     this.outline.update(ctx);
     this.markers.update(ctx);
     sh.uSoftLight.value = 1;

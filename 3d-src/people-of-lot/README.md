@@ -25,7 +25,7 @@ npm run dev        # http://localhost:5190/people-of-lot/
 | `npm run preview` | Serve the production build (http://localhost:4190/people-of-lot/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, layout, height grid, destruction timeline, collision, director, settings |
+| `npm test` | Unit tests (Vitest): content, layout, height grid, destruction timeline, collision, director, settings; nothing passes through anything (`solid`, `shapes`) |
 | `npm run validate:content` | Content integrity only (references, verbatim quotations, classifications, Quran data) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-extract the cited verses from the Tanzil files (writes `src/content/quran/data/`) |
@@ -110,7 +110,8 @@ people-of-lot/
 │   │   ├── settlement/        merged buildings with GPU overturning, ruins, props
 │   │   ├── characters/        silhouettes, townspeople, household, the messengers' light
 │   │   └── effects/           GPU particles, stones, cloud, shockwave
-│   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker;
+│   │                          solid/ keeps people, animals and the story's camera out of things and one another
 │   ├── interaction/           picking, hotspot markers
 │   ├── narrative/             chapters, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape

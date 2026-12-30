@@ -3,6 +3,8 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { CameraGuard } from '../controls/solid/guard';
+import { Throng } from '../controls/solid/throng';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -54,6 +56,9 @@ export interface AppOptions {
   websiteUrl: string;
 }
 
+/** Room kept around the story's camera, more than its near plane reaches (m). */
+const CAMERA_ROOM = 0.5;
+
 type Mode = 'loading' | 'intro' | 'guided' | 'free' | 'complete' | 'error';
 
 /** Yields to the browser so loading progress can paint; falls back to a timer in background tabs. */
@@ -89,6 +94,8 @@ export class App {
   private ui!: UI;
   private env!: Environment;
   private settlement!: Settlement;
+  /** The room everybody takes up who is about. */
+  private readonly throng = new Throng();
   private towns!: Townspeople;
   private procession!: Procession;
   private effects!: Effects;
@@ -218,8 +225,12 @@ export class App {
 
     this.ui.setLoading(0.62, t('loading.people'));
     await nextFrame();
-    this.towns = new Townspeople({ shared: this.shared, quality: this.quality, grid });
-    this.procession = new Procession({ shared: this.shared, grid, envMap: this.envMap });
+    const isAfter = () => this.destruction.isAftermath;
+    const { throng } = this;
+    this.collision = new Collision(grid, isAfter, [...this.settlement.solids, ...this.env.vegetation.solids], throng, () => this.destruction.state.ruin);
+    this.collision.visitor = throng.add([[0, 0.3]]);
+    this.towns = new Townspeople({ shared: this.shared, quality: this.quality, grid, throng, walls: this.collision.hit });
+    this.procession = new Procession({ shared: this.shared, grid, envMap: this.envMap, throng });
     this.scene.add(this.towns.object, this.procession.object);
 
     this.ui.setLoading(0.78, t('loading.effects'));
@@ -227,7 +238,6 @@ export class App {
     this.effects = new Effects({ shared: this.shared, quality: this.quality, grid });
     this.effects.setCollapseSources(this.settlement.collapseSources);
     this.effects.smokeSources = this.settlement.smokeSources;
-    const isAfter = () => this.destruction.isAftermath;
     this.markers = new HotspotMarkers({
       shared: this.shared,
       defs: HOTSPOTS,
@@ -237,7 +247,6 @@ export class App {
     });
     this.scene.add(this.effects.object, this.markers.object);
 
-    this.collision = new Collision(grid, isAfter);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -259,7 +268,7 @@ export class App {
       groundHeight: (x, z) => this.groundAt(x, z),
       isAftermath: isAfter,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out), guard: new CameraGuard(this.collision, { room: CAMERA_ROOM, low: 0.8 }) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -335,9 +344,9 @@ export class App {
     applySnapshot: (s: WorldSnapshot) => {
       this.env.timeOfDay.set(s.timeOfDay, 0);
       this.setSettlement(s.settlement);
+      this.procession.setState(s.procession);
       this.towns.setFormation(s.townspeople, true);
       this.towns.setPerspectives(s.perspectives);
-      this.procession.setState(s.procession);
       this.effects.reset();
       this.ui?.showKeyVerse(null);
     },
@@ -744,6 +753,12 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    // Those who walk about go round the visitor, and the procession waits for them.
+    const visitor = this.mode === 'free' ? this.player.position : null;
+    if (visitor) this.throng.put(this.collision.visitor, visitor.x, visitor.z);
+    else this.throng.take(this.collision.visitor);
+    this.updateNearPlane();
+
     // Destruction state -> shared uniforms.
     this.destruction.update(dt);
     const ds = this.destruction.state;
@@ -778,7 +793,7 @@ export class App {
     this.settlement.update(ctx, ds, daylight);
     this.towns.ruin = ds.ruin;
     this.towns.update(ctx);
-    this.procession.update(ctx, daylight);
+    this.procession.update(ctx, daylight, visitor);
     const scale = this.viewportH / (2 * Math.tan((this.camera.fov * Math.PI) / 360));
     this.effects.setViewportScale(scale);
     this.effects.update(ctx, ds, { daylight, wind: this.env.timeOfDay.wind, intact: !this.isAftermath });
@@ -798,6 +813,15 @@ export class App {
       if (this.adaptive.update(realDt)) this.applyPixelRatio();
     }
     if (render) this.picture?.render(this.scene, this.camera, this.adaptive.exhausted ? 'low' : this.quality.level);
+  }
+
+  /** The near plane comes closer beside a wall or a person, or one would look into them. */
+  private updateNearPlane(): void {
+    const { x, y, z } = this.camera.position;
+    const near = this.collision.blockedAt(x, y, z, 0.7) ? 0.1 : 0.3;
+    if (near === this.camera.near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   /** Small tremor of the camera while the ground gives way, strongest near the dwelling (off with reduced motion). */

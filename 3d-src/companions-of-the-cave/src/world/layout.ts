@@ -156,6 +156,14 @@ export function routePoint(u: number): { x: number; z: number; dirX: number; dir
   return { x, z, dirX: -0.07, dirZ: 1, inside: z > -0.5 };
 }
 
+/** The place on the route so many metres further on (or back) than `u`: a step in `u` is shorter on its last stretch, into the cave. A little beyond its end (1) one is deep in the passage. */
+export function alongRoute(u: number, metres: number): number {
+  const L = MOUNTAIN_PATH.length;
+  const rest = Math.hypot(1.4, 19.5);
+  const m = Math.max(0, Math.min(L + rest + 5, (u <= 0.94 ? (u / 0.94) * L : L + ((u - 0.94) / 0.06) * rest) + metres));
+  return m <= L ? (m / L) * 0.94 : 0.94 + ((m - L) / rest) * 0.06;
+}
+
 // ---------------------------------------------------------------------------
 // Terrain
 // ---------------------------------------------------------------------------

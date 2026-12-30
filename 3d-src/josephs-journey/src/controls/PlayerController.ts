@@ -2,7 +2,8 @@
  * First-person exploration on foot, with the controls of the Haram explorer (./haram).
  *
  * Walking on the stage's ground, steps and daises (WalkWorld.groundHeight);
- * collisions slide along walls, objects and figures (WalkWorld.blocked); slopes
+ * collisions slide along walls and objects (WalkWorld.blocked) and along people
+ * and animals (WalkWorld.crowd), out of whose way one can always step; slopes
  * steeper than ~45° and the edge of the stage stop the walker. The walk world
  * changes with the stage (setWalk).
  * (Adapted from the Thamud project.)
@@ -95,7 +96,7 @@ export class PlayerController {
       walker: this.walker,
       ground: {
         groundHeight: (x, z) => this.walk.groundHeight(x, z),
-        isFree: (x, z) => this.inBounds(x, z) && !this.walk.blocked(x, z, RADIUS + CLEARANCE),
+        isFree: (x, z) => this.inBounds(x, z) && !this.walk.blocked(x, z, RADIUS + CLEARANCE) && this.walk.crowd(x, z, RADIUS + CLEARANCE) <= 0,
       },
       position: () => ({ x: this.x, z: this.z }),
       place: ({ x, z }) => this.stand(x, z),
@@ -180,7 +181,7 @@ export class PlayerController {
 
   /** Whether nothing stands here. */
   private isOpen(x: number, z: number): boolean {
-    return !this.walk.blocked(x, z, RADIUS);
+    return !this.walk.blocked(x, z, RADIUS) && this.walk.crowd(x, z, RADIUS) <= 0;
   }
 
   // ---------------------------------------------------------------------------
@@ -238,6 +239,9 @@ export class PlayerController {
       return false;
     }
     if (w.blocked(nx, nz, RADIUS)) return false;
+    // Not into anybody, but always out of them.
+    const deep = w.crowd(nx, nz, RADIUS);
+    if (deep > 0 && deep >= w.crowd(this.x, this.z, RADIUS)) return false;
     const ground = w.groundHeight(nx, nz);
     // Too steep to climb (steps up to STEP_UP are fine).
     if (ground - this.feet > Math.max(STEP_UP, Math.hypot(nx - this.x, nz - this.z) * 1.05)) return false;

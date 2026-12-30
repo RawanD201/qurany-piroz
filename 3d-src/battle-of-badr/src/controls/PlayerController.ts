@@ -2,7 +2,8 @@
  * First-person exploration on foot, with the controls of the Haram explorer (./haram).
  *
  * Walking on the ground (WalkWorld.groundHeight); collisions slide along
- * tents, wells, plants and stones (WalkWorld.blocked); slopes steeper than
+ * tents, wells, plants and stones (WalkWorld.blocked) and stop at figures and
+ * animals; slopes steeper than
  * ~45° and the edge of the area stop the walker.
  */
 import { Euler, Vector3, type PerspectiveCamera, type Scene, type WebGLRenderer } from 'three';
@@ -20,6 +21,8 @@ export interface PlayerControllerOptions {
   renderer: WebGLRenderer;
   scene: Scene;
   walk: WalkWorld;
+  /** How deep a body of radius `r` there would reach into a figure or an animal; 0 where it touches none. */
+  crowd?: (x: number, z: number, r: number) => number;
   getSettings: () => Readonly<Settings>;
   language: string;
   direction: 'ltr' | 'rtl';
@@ -52,6 +55,7 @@ export class PlayerController {
   private readonly camera: PerspectiveCamera;
   private readonly canvas: HTMLCanvasElement;
   private readonly walk: WalkWorld;
+  private readonly crowd: (x: number, z: number, r: number) => number;
   private readonly getSettings: () => Readonly<Settings>;
   private readonly walker = new Walker();
   private readonly head: StoryLook;
@@ -70,6 +74,7 @@ export class PlayerController {
     this.camera = opts.camera;
     this.canvas = opts.canvas;
     this.walk = opts.walk;
+    this.crowd = opts.crowd ?? (() => 0);
     this.getSettings = opts.getSettings;
     this.head = new StoryLook(opts.camera);
     this.controls = new HaramControls({
@@ -173,7 +178,7 @@ export class PlayerController {
 
   /** Whether nothing stands here. */
   private isOpen(x: number, z: number): boolean {
-    return !this.walk.blocked(x, z, RADIUS);
+    return !this.walk.blocked(x, z, RADIUS) && this.crowd(x, z, RADIUS) === 0;
   }
 
   // ---------------------------------------------------------------------------
@@ -232,6 +237,9 @@ export class PlayerController {
       return false;
     }
     if (w.blocked(nx, nz, RADIUS)) return false;
+    // Not into anybody; but out of the way of somebody who has come close, always.
+    const deep = this.crowd(nx, nz, RADIUS);
+    if (deep > 0 && deep >= this.crowd(this.x, this.z, RADIUS)) return false;
     const ground = w.groundHeight(nx, nz);
     // Too steep to climb (steps up to STEP_UP are fine).
     if (ground - this.feet > Math.max(STEP_UP, Math.hypot(nx - this.x, nz - this.z) * 1.05)) return false;

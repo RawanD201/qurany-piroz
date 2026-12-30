@@ -1,6 +1,7 @@
 /** Houses drawn as a few merged meshes, with lamplight in some of their openings at night. */
 import * as THREE from 'three';
 import { type SurfaceKind, createSurface } from '../../build/surfaces';
+import type { Obstacle } from '../../controls/solid/solids';
 import type { QualityProfile } from '../../core/types';
 import { castAsSheet } from '../../gfx/shadowOffset';
 import type { XZ } from '../layout';
@@ -26,6 +27,8 @@ export interface TownOptions {
 export class Town {
   readonly object = new THREE.Group();
   readonly smoke: ReadonlyArray<[number, number, number]>;
+  /** Everything built, for whoever moves among it. */
+  readonly solids: readonly Obstacle[];
   private readonly fine: THREE.Mesh[] = [];
   private readonly materials: THREE.Material[] = [];
   private readonly glow = { value: 0 };
@@ -36,6 +39,7 @@ export class Town {
     const builder = new HouseBuilder(out, o.ground, o.distant ? 'low' : o.quality.level, o.houses);
     this.smoke = builder.smoke;
     o.more?.(out);
+    this.solids = out.solids;
     const mats = new Map<SurfaceKind, THREE.Material>();
     const base = o.ground(o.at.x, o.at.z);
     for (const { kind, tier, geometry } of out.build()) {

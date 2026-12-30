@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { clamp01, damp, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile, TownsFormation } from '../../core/types';
+import { type Stride, type Throng, type Walls, stride as unhindered } from '../../controls/solid/throng';
 import { Company, type Model, type Walker, createWalker, personStride, stride } from '../../figures/Company';
 import type { Footprints } from '../../figures/Footprints';
 import type { FigureMaterials } from '../../figures/material';
@@ -47,10 +48,18 @@ interface Person {
   face: number | null;
   /** Seconds to wait before starting to move. */
   wait: number;
+  /** Their place among everybody (see Throng), and how they get past others. */
+  body: number;
+  way: Stride;
+  /** Their place before Lot's door. */
+  slot: XZ;
 }
 
 const MAIN_DOOR_U = MAIN_STREET.cum[8];
 const SQUARE_U = (MAIN_STREET.cum[4] + MAIN_STREET.cum[5]) / 2;
+
+/** How tall each figure is, with what it carries above its head (m). */
+const TALL: Partial<Record<number, number>> = { [PERSON.torch]: 2.05, [PERSON.jar]: 2.17 };
 
 /** Sub-path of a polyline between arc lengths a and b (either direction). */
 function subPath(pl: Polyline, a: number, b: number, lateral = 0): XZ[] {
@@ -94,6 +103,9 @@ export class Townspeople {
       models: readonly Model[];
       materials: FigureMaterials;
       prints: Footprints;
+      /** Everybody who is about, and what is solid for people. */
+      throng: Throng;
+      walls: Walls;
     },
   ) {
     this.object.name = 'Townspeople';
@@ -117,11 +129,13 @@ export class Townspeople {
         model: PERSON.man,
         tint: new THREE.Color().setHex(UNDYED[Math.floor(rng() * UNDYED.length)]).multiplyScalar(0.8 + rng() * 0.25),
         path: [], seg: 0, speed: 1.2, loop: false, wobble: 0, torch: false, life: Infinity, face: null, wait: 0,
+        body: opts.throng.add(), way: unhindered(), slot: [0, 0],
       });
     }
     for (const m of this.company.meshes) m.userData.hotspot = 'townspeople';
     this.flames = new Flames(opts.shared, Math.ceil(n / 2));
     this.slots = this.doorSlots(n);
+    this.people.forEach((p, i) => (p.slot = this.slots[i % this.slots.length]));
     this.object.add(this.company.object, this.flames.mesh);
     this.pickables.push(...this.company.meshes);
   }
@@ -139,7 +153,7 @@ export class Townspeople {
     while (out.length < n && tries++ < n * 90) {
       const x = 118 + rng() * 60;
       const z = -4 + rng() * 17;
-      if (Math.hypot(x - door.x, z - door.z) < 3.2 || !isOpen(x, z, 0.5)) continue;
+      if (Math.hypot(x - door.x, z - door.z) < 3.2 || !isOpen(x, z, 0.5) || this.opts.walls(x, z, 0.4)) continue;
       if (z > 11 && streetClearance(x, z).clearance > 5.5) continue;
       if (out.some(([ox, oz]) => Math.hypot(ox - x, oz - z) < 0.95)) continue;
       out.push([x, z]);
@@ -172,11 +186,9 @@ export class Townspeople {
         break;
       case 'atDoor':
         P.forEach((p, i) => {
-          const slot = this.slots[i % this.slots.length];
-          if (prev === 'approach' && !instant && p.visible) {
-            p.path = [...p.path.slice(p.seg), slot];
-            p.seg = 0;
-          } else {
+          const { slot } = p;
+          // Those who are on their way go on to the end of it.
+          if (prev !== 'approach' || instant || !p.visible) {
             this.men(p, i);
             this.stand(p, slot[0], slot[1]);
           }
@@ -201,6 +213,23 @@ export class Townspeople {
           p.life = 9 + rng() * 14;
         });
         break;
+    }
+    this.settle(f === 'scatter' || (f === 'atDoor' && prev === 'approach' && !instant));
+  }
+
+  /** Gives everybody a place of their own, as near as there is one to where they were put; `there`: they stay where they are. */
+  private settle(there: boolean): void {
+    const { throng, walls } = this.opts;
+    for (const p of this.people) {
+      throng.resize(p.body, p.w.scale, TALL[p.model]);
+      if (!there || !p.visible) throng.take(p.body);
+      Object.assign(p.way, unhindered());
+    }
+    if (there) return;
+    for (const p of this.people) {
+      if (!p.visible) continue;
+      [p.w.x, p.w.z] = throng.place(p.w.x, p.w.z, 0.32 * p.w.scale, p.body, walls);
+      throng.put(p.body, p.w.x, p.w.z);
     }
   }
 
@@ -247,7 +276,7 @@ export class Townspeople {
       const at = (along: number, out: number): XZ => [s.x + Math.cos(s.yaw) * along + Math.sin(s.yaw) * out, s.z - Math.sin(s.yaw) * along + Math.cos(s.yaw) * out];
       queue.push((p) => {
         p.model = i % 3 === 1 ? PERSON.elder : PERSON.man;
-        this.stand(p, ...at((rng() - 0.5) * 1.2, -0.5), s.yaw + (rng() - 0.5) * 0.3);
+        this.stand(p, ...at((rng() - 0.5) * 1.2, -0.38), s.yaw + (rng() - 0.5) * 0.3);
       });
       for (let k = 0; k < 1 + (i % 2); k++) {
         queue.push((p) => {
@@ -374,7 +403,6 @@ export class Townspeople {
     this.people.forEach((p, i) => {
       p.visible = true;
       this.men(p, i);
-      const slot = this.slots[i % this.slots.length];
       const lat = (rng() - 0.5) * 4;
       let path: XZ[];
       const kind = rng();
@@ -392,10 +420,58 @@ export class Townspeople {
         const joins = closestOnPolyline(MAIN_STREET, s.pts[0][0], s.pts[0][1]).u;
         path = [...subPath(s, u, 0, lat * 0.25), ...subPath(MAIN_STREET, joins, MAIN_DOOR_U - 6, lat)];
       }
-      path.push(slot);
       this.walk(p, path, 1.5 + rng() * 0.7, false);
       p.wait = instant ? 0 : rng() * 6;
     });
+    // Whoever comes first goes on to the door, so that nobody has to push through those who stand there already.
+    const free = [...this.slots];
+    const door = LOCATIONS.lotsDoor.x;
+    const arrival = (p: Person): number => p.wait + p.path.reduce((l, [x, z], i, all) => (i ? l + Math.hypot(x - all[i - 1][0], z - all[i - 1][1]) : 0), 0) / p.speed;
+    for (const { p } of this.people.map((q) => ({ p: q, at: arrival(q) })).sort((a, b) => a.at - b.at)) {
+      const from = Math.sign(p.path[0][0] - door);
+      let best = 0;
+      let least = Infinity;
+      free.forEach(([x], k) => {
+        // Not beyond the door, where the others come from.
+        const cost = k + Math.max(0, (door - x) * from - 2) * 6;
+        if (cost < least) [least, best] = [cost, k];
+      });
+      p.slot = free.length > 1 ? free.splice(best, 1)[0] : free[0];
+      p.path.push(p.slot);
+    }
+  }
+
+  /** One step along the path, round whoever and whatever stands in the way. */
+  private follow(p: Person, dt: number, time: number): void {
+    const { path, way, w } = p;
+    const { throng, walls } = this.opts;
+    for (; p.seg < path.length - 1; p.seg++) {
+      let [tx, tz] = path[p.seg + 1];
+      const d = Math.hypot(tx - w.x, tz - w.z);
+      if (p.seg < path.length - 2) {
+        // On to the next point, also when stepping aside has led past this one or somebody stands there.
+        const [nx, nz] = path[p.seg + 2];
+        if (d < 0.25 || (d < 3 && (way.stuck > 0.4 || (nx - tx) * (w.x - tx) + (nz - tz) * (w.z - tz) > 0))) continue;
+      } else if (d < 0.02 || (d < 1.5 && way.stuck > 1)) continue;
+      if (p.wobble > 0) {
+        // Stumbling, as if unable to see the way (54:37) — artistic.
+        const off = Math.atan2(tx - w.x, tz - w.z) + Math.sin(time * 1.7 + w.seed * 30) * 0.6 * p.wobble;
+        [tx, tz] = [w.x + Math.sin(off) * 2, w.z + Math.cos(off) * 2];
+      }
+      const { x, z } = w;
+      const went = throng.walk(p.body, w, tx, tz, p.speed * dt, dt, way, walls);
+      if (went > 0) w.yaw += wrapAngle(Math.atan2(w.x - x, w.z - z) - w.yaw) * damp(6, dt);
+      // Where there is no getting on at all, they turn back.
+      if (p.loop && way.stuck > 3) break;
+      return;
+    }
+    way.stuck = 0;
+    throng.heads(p.body, NaN);
+    if (p.loop) {
+      // From where they are, back along the way they came.
+      p.path.reverse();
+      p.seg = Math.max(0, p.path.length - 1 - p.seg - 1);
+    }
   }
 
   /** Centre of the visible crowd (for camera framing). */
@@ -416,37 +492,16 @@ export class Townspeople {
       const w = p.w;
       if (p.visible && p.life !== Infinity) {
         p.life -= dt;
-        if (p.life <= 0) p.visible = false;
+        if (p.life <= 0) {
+          p.visible = false;
+          this.opts.throng.take(p.body);
+        }
       }
       if (!p.visible) continue;
       const [wasX, wasZ] = [w.x, w.z];
       if (p.wait > 0) p.wait -= dt;
       else if (p.path.length > 1 && p.seg < p.path.length - 1) {
-        const [tx, tz] = p.path[p.seg + 1];
-        const dx = tx - w.x;
-        const dz = tz - w.z;
-        const d = Math.hypot(dx, dz);
-        const step = p.speed * dt;
-        if (d <= step + 1e-4) {
-          w.x = tx;
-          w.z = tz;
-          p.seg++;
-          if (p.seg >= p.path.length - 1 && p.loop) {
-            p.path.reverse();
-            p.seg = 0;
-          }
-        } else {
-          w.x += (dx / d) * step;
-          w.z += (dz / d) * step;
-        }
-        let want = Math.atan2(dx, dz);
-        if (p.wobble > 0) {
-          // Stumbling, as if unable to see the way (54:37) — artistic.
-          want += Math.sin(ctx.time * 1.7 + w.seed * 30) * 0.6 * p.wobble;
-          w.x += Math.sin(ctx.time * 1.3 + w.seed * 10) * 0.35 * p.wobble * dt;
-          w.z += Math.cos(ctx.time * 1.1 + w.seed * 20) * 0.35 * p.wobble * dt;
-        }
-        w.yaw += wrapAngle(want - w.yaw) * damp(6, dt);
+        if (dt > 0) this.follow(p, dt, ctx.time);
       } else if (p.face !== null) {
         w.yaw += wrapAngle(p.face - w.yaw) * damp(3, dt);
       }

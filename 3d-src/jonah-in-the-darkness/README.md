@@ -27,7 +27,7 @@ npm run dev        # http://localhost:5355/jonah-in-the-darkness/
 | `npm run preview` | Serve the production build (http://localhost:4355/jonah-in-the-darkness/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, story end states, waves, layout, director, settings |
+| `npm test` | Unit tests (Vitest): content, story end states, waves, layout, that nothing passes through anything, director, settings |
 | `npm run validate:content` | Content integrity only (references, verbatim quotations, classifications, Quran data, the supplication) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-extract the cited verses from the Tanzil files (writes `src/content/quran/data/`) |

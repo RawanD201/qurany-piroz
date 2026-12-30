@@ -4,6 +4,7 @@ import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
+import { Collision } from '../controls/Collision';
 import { OrbitController } from '../controls/OrbitController';
 import { Disposer } from '../core/events';
 import { clamp, clamp01 } from '../core/math';
@@ -112,6 +113,8 @@ export class App {
   private readonly hub = new THREE.Vector3(HUB.x, HUB.y, 0);
   private readonly webFocus = new THREE.Vector3(12, 66, 0);
   private readonly noInput = { moveX: 0, moveY: 0, run: false, lookYaw: 0, lookPitch: 0, zoom: 0 };
+  /** Which way the view drifts behind the intro screen: back again where there is no way on. */
+  private drift = 1;
   /** Dev only: when set, the camera is placed here instead of following the player. */
   debugCam: { pos: [number, number, number]; target: [number, number, number] } | null = null;
 
@@ -197,14 +200,15 @@ export class App {
     });
     this.input.setLookSettings(this.settings.lookSensitivity, this.settings.reverseDrag);
     this.ui.setTouchActive(this.input.touchActive);
-    this.orbit = new OrbitController(this.camera, groundHeight);
+    const air = new Collision(this.story.solids, this.story.webSolid, this.story);
+    this.orbit = new OrbitController(this.camera, air);
     this.orbit.speedMultiplier = this.settings.walkSpeed;
     this.input.controls.enableGoingTo({ renderer: this.renderer, scene: this.scene, go: (point) => this.orbit.goTo(point) });
     this.picker = new Picker({
       getObjects: () => [...this.markers.pickables, ...this.story.pickables],
       classifyWeb: (x, y) => this.story.web.classify(x, y),
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => groundHeight(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => groundHeight(x, z), getFocus: (s, out) => this.world.getFocus(s, out), air, onCut: () => this.ui.flashCut() });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -658,7 +662,8 @@ export class App {
       this.orbit.update(realDt, snap, this.settings.reducedMotion);
     } else if (this.mode === 'intro' && !this.settings.reducedMotion) {
       // A slow drift around the web behind the intro screen.
-      this.orbit.update(realDt, { ...this.noInput, lookYaw: realDt * 0.04 }, true);
+      this.orbit.update(realDt, { ...this.noInput, lookYaw: realDt * 0.04 * this.drift }, true);
+      if (this.orbit.stopped) this.drift = -this.drift;
     }
     if (import.meta.env.DEV && this.debugCam) {
       this.camera.position.set(...this.debugCam.pos);

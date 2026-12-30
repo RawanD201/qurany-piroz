@@ -1,6 +1,9 @@
 /** A land: its ground, boulders and plants, the houses that stand on it, and where one can walk. */
 import { Group, type Vector3 } from 'three';
 import type { ICollision } from '../core/modules';
+import { present, visitor } from '../controls/solid/bodies';
+import { Solids } from '../controls/solid/solids';
+import { VISITOR, slide } from '../controls/solid/walk';
 import { createRng } from '../core/noise';
 import { worldNoise } from '../core/simplex';
 import type { QualityProfile, StageId, SurfaceKind } from '../core/types';
@@ -13,7 +16,8 @@ import { Idols } from '../world/town/Idols';
 import { Town } from '../world/town/Town';
 import { buildCourt, buildKingsHall } from '../world/town/civic';
 import { COURT, KING, TOWN_R, courtFloor, houses, townFloor, townHouses, within } from '../world/town/plan';
-import type { Obstacle, Stage } from './Scene';
+import type { Stage } from './Scene';
+import type { Things } from '../controls/solid/things';
 
 type Height = (x: number, z: number) => number;
 
@@ -114,8 +118,10 @@ function planting(id: StageId, k: number, ground: Height, free: (x: number, z: n
 
 export class LandStage implements Stage, ICollision {
   readonly object = new Group();
-  /** Things of the scene that nobody walks through. */
-  obstacles: readonly Obstacle[] = [];
+  /** Houses and halls, trees, bushes and stones of the land. */
+  readonly solids: Solids;
+  /** What the scene has set down on it. */
+  things: Things | null = null;
   readonly town: Town | null = null;
   /** The images in their court; only in the town. */
   readonly idols: Idols | null = null;
@@ -145,6 +151,7 @@ export class LandStage implements Stage, ICollision {
     }
     if (this.town) this.object.add(this.town.object);
     this.flora = this.grow(quality);
+    this.solids = new Solids((x, z) => this.floor(x, z), [...this.flora.solids, ...(this.town?.solids ?? []), ...(this.idols?.solids ?? [])]);
     this.object.add(this.land.mesh);
   }
 
@@ -198,40 +205,28 @@ export class LandStage implements Stage, ICollision {
 
   isWalkable(x: number, z: number): boolean {
     if (Math.hypot(x, z) > 1500 || this.slope(x, z) > 0.95) return false;
-    if (this.obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r)) return false;
-    return !this.town?.blocked(x, z) && !this.walledIn(x, z);
+    return !this.solids.hit(x, z, VISITOR) && !this.things?.hit(x, z, VISITOR) && !this.edge(x, z);
   }
 
-  /** The walls and edges of the court and of the king's hall. */
-  private walledIn(x: number, z: number): boolean {
+  /** The edges of the court's floor and of the king's hall. */
+  private edge(x: number, z: number): boolean {
     if (this.id !== 'town') return false;
     const f = this.floor(x, z);
     for (const [dx, dz] of [[0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]]) if (Math.abs(this.floor(x + dx, z + dz) - f) > 0.62) return true;
-    const court = Math.max(COURT.x0 - x, x - COURT.x1, COURT.z0 - z, z - COURT.z1);
-    return court > -1.2 && court < 0.4 && !(z > COURT.z1 - 2 && Math.abs(x) < 2.6);
+    return false;
   }
 
   move(x: number, z: number, dx: number, dz: number, out: XZ): XZ {
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.75));
-    const [sx, sz] = [dx / steps, dz / steps];
-    let [cx, cz] = [x, z];
-    for (let i = 0; i < steps; i++) {
-      if (this.isWalkable(cx + sx, cz + sz)) [cx, cz] = [cx + sx, cz + sz];
-      else if (Math.abs(sx) > 1e-6 && this.isWalkable(cx + sx, cz)) cx += sx;
-      else if (Math.abs(sz) > 1e-6 && this.isWalkable(cx, cz + sz)) cz += sz;
-      else break;
-    }
-    out.x = cx;
-    out.z = cz;
-    return out;
+    return slide(x, z, dx, dz, (px, pz) => this.isWalkable(px, pz), out);
   }
 
   nearestWalkable(x: number, z: number, out: XZ): XZ {
-    for (let r = 0; r < 400; r += r < 40 ? 2 : 8) {
+    for (let r = 0; r < 400; r += r < 6 ? 0.5 : r < 40 ? 2 : 8) {
       const n = r ? Math.max(12, Math.round(r * 0.6)) : 1;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
-        if (!this.isWalkable(x + Math.cos(a) * r, z + Math.sin(a) * r)) continue;
+        // Not into the middle of a group either.
+        if (!this.isWalkable(x + Math.cos(a) * r, z + Math.sin(a) * r) || present.depth(x + Math.cos(a) * r, z + Math.sin(a) * r, VISITOR, visitor) > 0) continue;
         out.x = x + Math.cos(a) * r;
         out.z = z + Math.sin(a) * r;
         return out;

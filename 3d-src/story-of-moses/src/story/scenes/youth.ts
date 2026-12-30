@@ -1,6 +1,7 @@
 /** The child in the river, in Pharaoh's house, and the flight (28:4-21, 20:38-40). ARTISTIC beyond the words of the verses. */
 import { type BufferGeometry, Group, MeshBasicMaterial } from 'three';
 import { box, paint, pole } from '../../build/kit';
+import { moves } from '../../controls/solid/things';
 import { createRng } from '../../core/noise';
 import { FaceLight } from '../../gfx/faceLight';
 import { AXIS_X, QUAY, QUAY_Y, bankZ } from '../../world/city/plan';
@@ -58,7 +59,7 @@ abstract class ChestScene extends Scene {
   constructor(kit: Kit, stage: Stage) {
     super(kit, stage);
     this.chest = this.own(new LitChest(kit));
-    this.add(this.chest.object);
+    this.add(moves(this.chest.object));
     this.glow = this.own(new FaceLight(kit.uniforms, 3, 0));
     this.add(this.glow.mesh);
   }

@@ -26,27 +26,27 @@ export const OBJECTS: Readonly<Record<ObjectId, ObjectDef>> = {
   madinah: {
     sections: [R('summary', 'yathrib', ['33:13']), R('reconstruction', 'town'), R('reconstruction', 'depiction')],
     refs: ['33:13', '33:27'],
-    visit: { x: 95, z: 455, yaw: Math.PI },
+    visit: { x: 760, z: 1215, yaw: -2.45 },
   },
   mosque: {
     sections: [R('reconstruction', 'shape'), R('reconstruction', 'depiction')],
     refs: ['33:21'],
-    visit: { x: 52, z: 515, yaw: Math.PI },
+    visit: { x: 1000, z: 1476, yaw: Math.PI },
   },
   'fortified-houses': {
     sections: [R('history', 'shelter', [], ['ibn-ishaq']), R('reconstruction', 'towers')],
     refs: ['33:13'],
-    visit: { x: -150, z: 492, yaw: 0 },
+    visit: { x: 890, z: 1466, yaw: -Math.PI / 2 },
   },
   'palm-groves': {
     sections: [R('interpretation', 'defence', [], ['samhudi']), R('reconstruction', 'extent')],
     refs: ['33:27'],
-    visit: { x: 300, z: 470, yaw: Math.PI },
+    visit: { x: 1000, z: 1290, yaw: 0 },
   },
   'lava-fields': {
     sections: [R('interpretation', 'harra', [], ['samhudi']), R('reconstruction', 'shape')],
     refs: ['33:9'],
-    visit: { x: -640, z: -40, yaw: Math.PI / 2 },
+    visit: { x: 1255, z: -130, yaw: -Math.PI / 2 },
   },
   'mount-sal': {
     sections: [R('history', 'camp', [], ['ibn-ishaq']), R('reconstruction', 'hill')],
@@ -68,7 +68,7 @@ export const OBJECTS: Readonly<Record<ObjectId, ObjectDef>> = {
       R('summary', 'notInQuran', ['33:9']),
       R('history', 'digging', [], ['bukhari-4099', 'bukhari-4100']),
       R('history', 'idea', [], ['waqidi', 'ibn-sad']),
-      R('reconstruction', 'size'),
+      R('reconstruction', 'size', [], ['waqidi']),
     ],
     refs: ['33:9', '33:21'],
     visit: { x: -120, z: -20, yaw: Math.PI / 2 },
@@ -76,7 +76,7 @@ export const OBJECTS: Readonly<Record<ObjectId, ObjectDef>> = {
   'trench-rock': {
     sections: [R('history', 'rock', [], ['bukhari-4101']), R('reconstruction', 'place')],
     refs: ['33:21'],
-    visit: { x: -282, z: -30, yaw: 0 },
+    visit: { x: -282, z: -4, yaw: 0 },
   },
   'trench-earth': {
     sections: [R('history', 'carrying', [], ['bukhari-4106', 'bukhari-2837']), R('history', 'hunger', [], ['bukhari-4100']), R('quran', 'example', ['33:21'])],
@@ -128,7 +128,7 @@ export const OBJECTS: Readonly<Record<ObjectId, ObjectDef>> = {
   strongholds: {
     sections: [R('quran', 'brought', ['33:26']), R('history', 'who', ['33:26'], ['ibn-ishaq', 'ibn-kathir', 'bukhari-4122']), R('reconstruction', 'shown')],
     refs: ['33:26', '33:27'],
-    visit: { x: 480, z: 728, yaw: -Math.PI / 2 },
+    visit: { x: 3855, z: 3423, yaw: -Math.PI / 2 },
   },
   uhud: {
     sections: [R('history', 'mountain', [], ['ibn-ishaq']), R('reconstruction', 'distance')],

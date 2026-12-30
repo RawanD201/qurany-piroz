@@ -1,88 +1,74 @@
 /**
  * The walking model shared by the player and the tests: the floor height
  * (terrain, steps, dwelling floors) and collision against rock, structures,
- * plants and the she-camel. Static obstacles are bucketed in a coarse grid.
+ * plants and the she-camel. The figures ask the same list of solid things
+ * (Solids); where they are themselves, the player learns from them
+ * (People.against), and so does the camera (blockedAt).
  */
+import { touches } from '../controls/solid/bodies';
+import { Solids, type Land } from '../controls/solid/solids';
 import type { CamelPose, Obstacle, WalkWorld } from '../core/types';
+import { SHE_CAMEL } from './camelPose';
 import { terrainHeight } from './terrainHeight';
 import { WORLD } from './layout';
 
-export interface RockCollider {
-  blocked(x: number, z: number, r: number): boolean;
+export interface RockCollider extends Land {
   floorAt(x: number, z: number): number | null;
   indoors(x: number, z: number): boolean;
 }
 
-const CELL = 20;
+/** Steps in which a way out is looked for (m), and how many of them one has to get away. */
+const GRID = 0.25;
+const AWAY = 24;
+const SIDES: ReadonlyArray<readonly [number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-export class ObstacleGrid {
-  private readonly cells = new Map<number, Obstacle[]>();
-
-  constructor(list: readonly Obstacle[]) {
-    for (const o of list) {
-      // Inflated so a query circle (r ≤ 1 m) near a cell border still finds it.
-      const ext = (o.kind === 'circle' ? o.r : Math.hypot(o.halfX, o.halfZ)) + 1;
-      const x0 = Math.floor((o.x - ext) / CELL);
-      const x1 = Math.floor((o.x + ext) / CELL);
-      const z0 = Math.floor((o.z - ext) / CELL);
-      const z1 = Math.floor((o.z + ext) / CELL);
-      for (let i = x0; i <= x1; i++) {
-        for (let j = z0; j <= z1; j++) {
-          const k = this.key(i, j);
-          let arr = this.cells.get(k);
-          if (!arr) this.cells.set(k, (arr = []));
-          arr.push(o);
-        }
-      }
-    }
-  }
-
-  private key(i: number, j: number): number {
-    return (i + 1000) * 4000 + (j + 1000);
-  }
-
-  /** True if a circle of radius r at (x, z) overlaps any obstacle. */
-  hits(x: number, z: number, r: number): boolean {
-    const arr = this.cells.get(this.key(Math.floor(x / CELL), Math.floor(z / CELL)));
-    if (!arr) return false;
-    for (const o of arr) {
-      if (o.kind === 'circle') {
-        const rr = o.r + r;
-        if ((x - o.x) ** 2 + (z - o.z) ** 2 < rr * rr) return true;
-      } else {
-        const dx = x - o.x;
-        const dz = z - o.z;
-        const c = Math.cos(o.yaw);
-        const s = Math.sin(o.yaw);
-        const lx = dx * c - dz * s;
-        const lz = dx * s + dz * c;
-        if (Math.abs(lx) < o.halfX + r && Math.abs(lz) < o.halfZ + r) return true;
-      }
-    }
-    return false;
-  }
-}
-
-export function createWalkWorld(rocks: RockCollider, obstacles: readonly Obstacle[], camel: () => Readonly<CamelPose>): WalkWorld {
-  const grid = new ObstacleGrid(obstacles);
+/** `camel`: where she stands, for whoever does not ask the figures (People.against), of whom she is one. */
+export function createWalkWorld(rocks: RockCollider, obstacles: readonly Obstacle[] | Solids, camel?: () => Readonly<CamelPose>): WalkWorld {
+  const solids = obstacles instanceof Solids ? obstacles : new Solids(terrainHeight, obstacles, rocks);
   return {
     groundHeight(x, z) {
       const f = rocks.floorAt(x, z);
       return f ?? terrainHeight(x, z);
     },
     blocked(x, z, r) {
-      if (rocks.blocked(x, z, r)) return true;
-      if (grid.hits(x, z, r)) return true;
-      // The she-camel: an ellipse along her body.
-      const c = camel();
-      if (c.visible > 0.5) {
-        const dx = x - c.position.x;
-        const dz = z - c.position.z;
-        const fwd = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw);
-        const side = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw);
-        const a = 1.7 + r;
-        const b = 0.55 + r;
-        if (((fwd - 0.3) / a) ** 2 + (side / b) ** 2 < 1) return true;
+      if (solids.hit(x, z, r)) return true;
+      const c = camel?.();
+      return !!c && c.visible > 0.5 && touches((px, pz, pr) => Math.hypot(px - x, pz - z) < pr + r, c.position.x, c.position.z, c.yaw, SHE_CAMEL, 1);
+    },
+    blockedAt(x, y, z, r) {
+      return solids.hitAt(x, y, z, r);
+    },
+    free(p, r, open = () => true) {
+      const { x, z } = p;
+      for (let d = 0.2; d < 6; d += 0.2) {
+        for (let a = 0; a < 6.28; a += 0.39) {
+          if (solids.hit(x + Math.cos(a) * d, z + Math.sin(a) * d, r) || !open(x + Math.cos(a) * d, z + Math.sin(a) * d)) continue;
+          p.x = x + Math.cos(a) * d;
+          p.z = z + Math.sin(a) * d;
+          return true;
+        }
+      }
+      return false;
+    },
+    wayOut(x, z, r) {
+      // Not through a gap in which one would only just fit.
+      const free = (i: number, j: number): boolean => !solids.hit(x + i * GRID, z + j * GRID, r + 0.03);
+      // Straight away to one side, most of the time.
+      for (const [i, j] of SIDES) {
+        let n = 1;
+        while (n <= AWAY && free(i * n, j * n)) n++;
+        if (n > AWAY) return true;
+      }
+      const seen = new Set<number>();
+      const open: Array<[number, number]> = [[0, 0]];
+      for (const [i, j] of open) {
+        if (Math.hypot(i, j) > AWAY) return true;
+        for (const [a, b] of SIDES) {
+          const key = (i + a) * 1000 + j + b;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (free(i + a, j + b)) open.push([i + a, j + b]);
+        }
       }
       return false;
     },

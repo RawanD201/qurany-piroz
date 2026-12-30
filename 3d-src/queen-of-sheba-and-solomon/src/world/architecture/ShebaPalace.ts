@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Obstacle } from '../../controls/Collision';
 import { createRng } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
 import { SHEBA, SHEBA_X, towerHouses } from '../layout';
@@ -21,22 +22,24 @@ function rotPt(cx: number, cz: number, ox: number, oz: number, rot: number): [nu
  */
 export class ShebaPalace {
   readonly object = new THREE.Group();
+  /** Everything built here that one could run into (world coordinates). */
+  readonly solids: Obstacle[] = [];
 
   constructor(mat: Materials, q: QualityProfile) {
     this.object.name = 'ShebaPalace';
     this.object.position.x = SHEBA_X;
     const stone = new Batch('Sheba:stone', 4);
     const paving = new Batch('Sheba:paving', 4);
-    const floor = new Batch('Sheba:floor', 4);
+    const floor = new Batch('Sheba:floor', 4, false);
     const wood = new Batch('Sheba:wood', 2);
     const gold = new Batch('Sheba:gold', 0);
     const bronze = new Batch('Sheba:bronze', 0);
     const cloth = new Batch('Sheba:cloth', 0);
-    const dark = new Batch('Sheba:dark', 0);
+    const dark = new Batch('Sheba:dark', 0, false);
     const plaster = new Batch('Sheba:plaster', 4);
-    const ivory = new Batch('Sheba:alabaster', 0);
-    const water = new Batch('Sheba:water', 0);
-    const frieze = new Batch('Sheba:frieze', 0);
+    const ivory = new Batch('Sheba:alabaster', 0, false);
+    const water = new Batch('Sheba:water', 0, false);
+    const frieze = new Batch('Sheba:frieze', 0, false);
 
     const S = SHEBA;
     const top = S.podium.top;
@@ -115,7 +118,8 @@ export class ShebaPalace {
       if (Math.abs(x) > h.door + 1.2) stone.boxMinMax(x - 0.3, top, fz, x + 0.3, top + H, fz + 0.3, PALE);
       stone.boxMinMax(x - 0.3, top, h.z0 - w - 0.3, x + 0.3, top + H, h.z0 - w, PALE);
     }
-    stone.boxMinMax(h.x0 - w - 0.4, top + H - 0.6, h.z0 - w - 0.4, h.x1 + w + 0.4, top + H, h.z1 + w + 0.4, PALE);
+    // Only around the walls: the nave inside is open up to its raised roof.
+    stone.frame(h.x0 - w - 0.4, top + H - 0.6, h.z0 - w - 0.4, h.x1 + w + 0.4, top + H, h.z1 + w + 0.4, w + 0.4, PALE);
     for (let z = h.z0 - w; z <= h.z1 + w; z += 1.6) {
       for (const x of [h.x0 - w, h.x1 + w]) {
         stone.box(x, top + H + 0.17, z, 0.6, 0.34, 0.6, 0, PALE);
@@ -315,6 +319,7 @@ export class ShebaPalace {
     const add = (b: Batch, m: THREE.Material, cast = true) => {
       const mesh = b.mesh(m, { castShadow: cast });
       if (mesh) this.object.add(mesh);
+      for (const o of b.solids) this.solids.push({ ...o, x: o.x + SHEBA_X });
     };
     add(stone, mat.shebaStone);
     add(paving, mat.shebaPaving, false);

@@ -14,7 +14,7 @@ import {
   WebGLRenderer,
   type Material,
 } from 'three';
-import type { EnvState, FrameContext, NarrationCue, ObjectId, QualityProfile, ViewerState, WalkWorld } from '../core/types';
+import type { FrameContext, NarrationCue, ObjectId, QualityProfile, ViewerState, WalkWorld } from '../core/types';
 import { createSharedUniforms, type SharedUniforms } from '../core/uniforms';
 import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, qualityProfile } from '../core/quality';
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
@@ -23,9 +23,12 @@ import { damp, lerp } from '../core/math';
 import { CHAPTERS } from '../content/chapters';
 import { resolveLanguage, strings, setLocale } from '../i18n';
 import { Timeline } from '../narrative/Timeline';
-import { CameraDirector } from './CameraDirector';
+import { CameraDirector, NEAR } from './CameraDirector';
+import { HERO, attractPlace } from './attract';
+import { Scout } from './scout';
+import { SolidWorld } from '../world/SolidWorld';
 import { ArkPoseSolver } from '../world/arkPose';
-import { landSink, seenHeight, terrainHeight } from '../world/terrainHeight';
+import { landSink, terrainHeight } from '../world/terrainHeight';
 import { connectFog } from '../gfx/fog';
 import { PostFX, type PostFrame } from '../gfx/PostFX';
 import { createDetailTextures, disposeDetailTextures, type DetailTextures } from '../gfx/textures';
@@ -74,20 +77,6 @@ const nextFrame = (): Promise<void> =>
     setTimeout(finish, 60);
   });
 
-/**
- * The picture behind the title: the ark alone on the open flood of chapter 8,
- * as the clouds part. `turn` is the camera's bearing from the ark's bow.
- */
-const HERO = {
-  chapter: 'end',
-  moment: 0.4,
-  env: { arkPath: 0.7, waterLevel: 140, rain: 0, storm: 0.2, lightning: 0, springs: 0, waves: 0.4, haze: 0.4, sunElevation: 12, sunAzimuth: 230 } satisfies Partial<EnvState>,
-  turn: 2.7,
-  distance: 170,
-  height: 18,
-  fov: 42,
-};
-
 export interface AppOptions {
   mainSiteUrl: string;
 }
@@ -101,7 +90,7 @@ export class App {
 
   private renderer: WebGLRenderer | null = null;
   private readonly scene = new Scene();
-  private readonly camera = new PerspectiveCamera(55, 1, 0.3, 5000);
+  private readonly camera = new PerspectiveCamera(55, 1, NEAR.story, 5000);
   private readonly uniforms: SharedUniforms = createSharedUniforms();
   private quality: QualityProfile = QUALITY_PRESETS.medium;
   private dynRes: DynamicResolution | null = null;
@@ -109,7 +98,10 @@ export class App {
   private post: PostFX | null = null;
   private m: Modules | null = null;
   private readonly timeline = new Timeline(CHAPTERS);
-  private readonly director = new CameraDirector(this.camera);
+  /** Knows what stands where, so it comes once everything is built. */
+  private director!: CameraDirector;
+  private readonly scout = new Scout();
+  private solid: SolidWorld | null = null;
   private readonly arkSolver = new ArkPoseSolver();
   private player: PlayerController | null = null;
   private interactions: Interactions | null = null;
@@ -286,13 +278,14 @@ export class App {
     this.m = { terrain, vegetation, settlement, figures, ark, landmarks, atmosphere, water, bigWave, springs };
 
     await step(0.82, s.audio);
+    const solid = (this.solid = new SolidWorld({ settlement, vegetation, ark, env: () => this.timeline.env, pose: () => this.arkSolver.pose, time: () => this.time }));
+    figures.settle(solid, this.scout.low());
+    this.director = new CameraDirector(this.camera, solid);
     const walk: WalkWorld = {
       groundHeight: terrainHeight,
       waterLevel: () => this.timeline.env.waterLevel,
       arkSurfaces: ark.surfaces,
-      arkObstacles: [...ark.obstacles, ...figures.roomObstacles],
-      arkExterior: ark.exterior,
-      worldObstacles: [...settlement.obstacles, ...vegetation.obstacles, ...ark.siteObstacles],
+      solid,
       ark: () => this.arkSolver.pose,
       boundsRadius: WORLD.playRadius,
     };
@@ -411,6 +404,12 @@ export class App {
       this.viewer.sheltered = inside;
     }
 
+    const near = this.mode === 'free' ? NEAR.foot : NEAR.story;
+    if (near !== this.camera.near) {
+      this.camera.near = near;
+      this.camera.updateProjectionMatrix();
+    }
+
     // Shared uniforms written by the app
     const U = this.uniforms;
     U.uTime.value = this.time;
@@ -468,6 +467,7 @@ export class App {
     m.vegetation.update(ctx);
     m.settlement.update(ctx);
     m.ark.update(ctx);
+    this.solid?.look();
     m.figures.update(ctx);
     m.water.update(ctx);
     m.bigWave.update(ctx);
@@ -614,7 +614,7 @@ export class App {
     if (index < 0 || index >= tl.count) return;
     const adjacentForward = index === tl.index + 1;
     if (this.mode === 'guided') {
-      if (adjacentForward) {
+      if (adjacentForward && this.canGlide(index, 0)) {
         tl.goTo(index, 'smooth');
         tl.playing = true;
         this.director.setChapter(tl.chapter);
@@ -636,8 +636,19 @@ export class App {
         this.ui.setChapter(index);
       });
     } else if (this.mode === 'complete') {
-      this.setGuided(index);
+      this.returnToStory(index);
     }
+  }
+
+  /** Whether the camera can go from where it is to a moment of the story without passing through anything. */
+  private canGlide(index: number, progress: number): boolean {
+    return this.director.open(this.arkSolver.pose, this.timeline.env, this.scout.at(index, progress, this.time));
+  }
+
+  /** Back to the guided journey, gliding there where the way is open and through a fade where it is not. */
+  private returnToStory(index: number): void {
+    if (this.canGlide(index, 0)) this.setGuided(index);
+    else this.fadeTransition(() => this.setGuided(index, true));
   }
 
   /** Cut to a moment of the guided journey (behind a fade). */
@@ -657,7 +668,7 @@ export class App {
     const tl = this.timeline;
     if (this.mode !== 'guided' || this.transitioning || index < 0 || index >= tl.count) return;
     const time = Math.max(0, Math.min(1, progress)) * CHAPTERS[index].duration;
-    if (index === tl.index && Math.abs(time - tl.time) < 12) {
+    if (index === tl.index && Math.abs(time - tl.time) < 12 && this.canGlide(index, time / tl.chapter.duration)) {
       // A short step: glide there.
       tl.goTo(index, 'smooth', time, 0.8);
       this.director.blendFromCurrent(0.8);
@@ -885,7 +896,7 @@ export class App {
       },
       watchGuided: () => {
         this.resumeExperience();
-        this.setGuided(this.timeline.index);
+        this.returnToStory(this.timeline.index);
       },
       exitToSite: () => this.exitToSite(),
       settingsChanged: (s, changed) => {
@@ -928,14 +939,8 @@ export class App {
   private placeAttractCamera(time: number): void {
     const cam = this.camera;
     const ark = this.arkSolver.pose;
-    const t = this.reducedMotion ? 0 : time;
     const wide = cam.aspect > 1.1;
-    const a = ark.yaw + HERO.turn + Math.sin(t * 0.021) * 0.12;
-    const r = (wide ? 1 : 1.9) * HERO.distance + Math.sin(t * 0.034) * 12;
-    const x = ark.position.x + Math.sin(a) * r;
-    const z = ark.position.z + Math.cos(a) * r;
-    const floor = Math.max(seenHeight(x, z, this.timeline.env), this.timeline.env.waterLevel);
-    cam.position.set(x, floor + HERO.height + Math.sin(t * 0.05) * 2, z);
+    attractPlace(ark, this.timeline.env, this.reducedMotion ? 0 : time, wide, cam.position);
     cam.up.set(0, 1, 0);
     cam.lookAt(ark.position.x, ark.position.y + 9, ark.position.z);
     const up = Math.tan((HERO.fov * Math.PI) / 360);

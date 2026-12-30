@@ -2,14 +2,15 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { blockRings, heap, mud, pole } from '../../build/kit';
 import { type SurfaceKind, createSurface } from '../../build/surfaces';
+import { type Obstacle, boulder, tilted } from '../../controls/obstacles';
 import { clamp01 } from '../../core/math';
-import { createRng, fbm2 } from '../../core/noise';
+import { createRng } from '../../core/noise';
 import type { DestructionState, FrameContext, QualityProfile } from '../../core/types';
 import { buildRock } from '../../plants/geometry';
 import { GLSL_RUIN, TIMING, fallenStonePlacements } from '../destruction';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Building, LOCATIONS, toWorld, TOWN_REACH } from '../layout';
-import { type RuinBlock, aftermathGround, ruinBlocks, ruinFragments } from '../ruins';
+import { type RuinBlock, aftermathGround, ruinBlocks, ruinFragments, turnedBlock } from '../ruins';
 import type { SharedUniforms } from '../sharedUniforms';
 import { TownBuilder } from './TownBuilder';
 import { earthMaterial } from './earth';
@@ -47,32 +48,9 @@ float ruinLift(vec2 xz) { return ruinSample(xz).x * (uRuin - 1.0) - (1.0 - smoot
 
 /** One block of the turned land: uneven sides showing its layers upside down, and a rough top that was its underside. */
 function brokenBlock(b: RuinBlock, around: number): THREE.BufferGeometry {
-  const pos: number[] = [];
-  const deep: number[] = [];
-  const seed = b.x * 0.37 + b.z * 0.61;
-  const outline = Array.from({ length: around }, (_, i) => {
-    const a = (i / around) * Math.PI * 2;
-    // Broken along a few straight joints rather than round.
-    let r = 1.25;
-    for (let k = 0; k < 6; k++) {
-      const dir = seed + k * 1.05 + Math.sin(seed * 3 + k * 2.3) * 0.35;
-      const c = Math.cos(a - dir);
-      if (c > 0.05) r = Math.min(r, (0.72 + 0.26 * Math.sin(seed * 5 + k * 1.7)) / c);
-    }
-    return r * b.r;
-  });
-  const rows: Array<[grow: number, y: number]> = [[0.9, -0.5], [1, -0.3], [1.03, 0], [1, 0.3], [0.94, 0.47], [0.72, 0.52], [0.42, 0.5], [0.12, 0.54]];
-  for (const [grow, y] of rows) {
-    outline.forEach((r, i) => {
-      const a = (i / around) * Math.PI * 2;
-      const n = fbm2(Math.cos(a) * r * 0.32 + seed, Math.sin(a) * r * 0.32 + y * 5, 3, 1190) - 0.5;
-      const k = r * grow + n * (grow > 0.9 ? 3.2 : 0.6);
-      pos.push(Math.cos(a) * k, (y + (grow < 0.98 && y > 0 ? n * 0.55 : n * 0.12)) * b.thick, Math.sin(a) * k);
-      deep.push((y + 0.5) * b.thick * 1.6 + 0.6);
-    });
-  }
+  const { pos, deep, rings } = turnedBlock(b, around);
   const idx: number[] = [];
-  for (let r = 0; r < rows.length - 1; r++) {
+  for (let r = 0; r < rings - 1; r++) {
     for (let i = 0; i < around; i++) {
       const p = r * around + i;
       const q = r * around + ((i + 1) % around);
@@ -99,6 +77,9 @@ export class Settlement {
   readonly smokeSources: THREE.Vector3[];
   /** The standing township. It rides on the plate of land that is turned over (see Plate). */
   readonly standing = new THREE.Group();
+  /** What is solid of it: of the standing township, and among its ruins what `ruinObstacles` does not know of. */
+  readonly solids: readonly Obstacle[];
+  readonly solidsAfter: Obstacle[] = [];
   private readonly ruins = new THREE.Group();
   private readonly fine: Array<{ mesh: THREE.Mesh; x: number; z: number }> = [];
   private readonly fallen: THREE.InstancedMesh;
@@ -114,6 +95,7 @@ export class Settlement {
     // ------------------------------------------------------------ the standing township
     const town = new TownBuilder(grid, quality.level);
     this.smokeSources = town.smoke.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+    this.solids = town.solids;
     const units = town.out.texture();
     const uniforms = {
       uUnits: { value: units },
@@ -200,6 +182,8 @@ export class Settlement {
       const s = p.scale * 0.8;
       m4.compose(new THREE.Vector3(p.x, aftermathGround(p.x, p.z) + s * 0.12, p.z), q, new THREE.Vector3(s, s * (0.8 + rng() * 0.4), s * (0.8 + rng() * 0.4)));
       this.fallen.setMatrixAt(i, m4);
+      // The smallest are stepped over.
+      if (s > 0.28) this.solidsAfter.push(boulder('ruin', new THREE.Vector3().setFromMatrixPosition(m4), q, new THREE.Vector3().setFromMatrixScale(m4)));
       this.fallen.setColorAt(i, stoneCols[i % stoneCols.length]);
     });
     this.fallen.count = 0;
@@ -257,6 +241,7 @@ export class Settlement {
       if (roof && fine) {
         // The palm trunks that carried it stick out of the broken edge.
         const n = Math.max(2, Math.round(f.w / 0.8));
+        this.solidsAfter.push(tilted('ruin', f, new THREE.Quaternion().setFromEuler(e), { x: f.w / 2, y: 0.12, z: f.t / 2 + 0.95 }, { shift: { y: -f.h / 2 - 0.09, z: 0.45 } }));
         for (let i = 0; i < n; i++) {
           const lx = -f.w / 2 + ((i + 0.5) * f.w) / n;
           const out = 0.3 + rng() * 1.1;
@@ -268,7 +253,10 @@ export class Settlement {
         const y = aftermathGround(f.x, f.z);
         const a = rng() * 6.28;
         const l = 1.6 + rng() * 2.2;
-        wood.push(pole([f.x, y - 0.5, f.z], [f.x + Math.cos(a) * l, y + 0.4 + rng() * 1.6, f.z + Math.sin(a) * l], 0.1, 0.075, beam, 6));
+        const [foot, end] = [new THREE.Vector3(f.x, y - 0.5, f.z), new THREE.Vector3(f.x + Math.cos(a) * l, y + 0.4 + rng() * 1.6, f.z + Math.sin(a) * l)];
+        wood.push(pole(foot.toArray(), end.toArray(), 0.1, 0.075, beam, 6));
+        const along = end.clone().sub(foot);
+        this.solidsAfter.push(tilted('ruin', foot.add(end).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(THREE.Object3D.DEFAULT_UP, along.clone().normalize()), { x: 0.1, y: along.length() / 2, z: 0.1 }));
       }
     }
     const uniforms = { uRuinMap: shared.uRuinMap, uRuinBounds: shared.uRuinBounds, uRuin: shared.uRuin };

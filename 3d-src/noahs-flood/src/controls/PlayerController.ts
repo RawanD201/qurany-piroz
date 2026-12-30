@@ -2,11 +2,13 @@
  * First-person exploration on foot, with the controls of the Haram explorer (./haram).
  *
  * Walking: on the terrain (world space) or on the ark's surfaces (ark space,
- * riding the moving ark). Collision against circle/box obstacles; blocked by deep
- * water, steep slopes and the edge of the simulated area.
+ * riding the moving ark). One slides along everything that is drawn as solid and
+ * along people and animals (world/SolidWorld.ts), and can always step out of
+ * somebody's way; blocked by deep water, steep slopes and the edge of the
+ * simulated area.
  */
 import { Euler, Vector3, type PerspectiveCamera, type Scene, type WebGLRenderer } from 'three';
-import type { FrameContext, Obstacle, SpawnPoint, ViewerState, WalkSurface, WalkWorld } from '../core/types';
+import type { FrameContext, SpawnPoint, ViewerState, WalkSurface, WalkWorld } from '../core/types';
 import type { Settings } from '../core/settings';
 import { clamp, damp } from '../core/math';
 import { HaramControls, StoryLook, Walker, clampPitch, wrapAngle, type ControlMode, type Point, type WalkableGround } from './haram';
@@ -39,6 +41,12 @@ const STEP_UP = 0.65;
 const STEP_DOWN = 1.25;
 const MAX_SUBSTEP = 0.2;
 const DEEP = 1.1;
+/** Ways past somebody who stands in the way: straight on, then to one side or the other (radians). */
+const PAST = [0, 0.8, -0.8, 1.45, -1.45] as const;
+
+type Space = 'world' | 'ark';
+/** Whether a step was made, and if not, whether somebody was in the way or something. */
+type Step = 'made' | 'crowd' | 'wall';
 
 function insidePolygon(poly: ReadonlyArray<readonly [number, number]>, x: number, z: number): boolean {
   // Convex polygon test (works for either winding).
@@ -77,7 +85,7 @@ export class PlayerController {
   private readonly listeners = new AbortController();
 
   // Pose
-  private space: 'world' | 'ark' = 'world';
+  private space: Space = 'world';
   private x = 0;
   private z = 0;
   private feet = 0;
@@ -167,13 +175,8 @@ export class PlayerController {
     if (sp.space === 'ark') {
       const s = this.findSurface(sp.x, sp.z, Infinity, true);
       if (s) {
-        this.space = 'ark';
-        this.x = sp.x;
-        this.z = sp.z;
-        this.surface = s;
-        this.feet = this.feetSmooth = s.heightAt(sp.x, sp.z);
+        this.placeOnArk(s, sp.x, sp.z);
         this.yaw = wrapAngle(sp.yaw + ark.yaw);
-        this.lastArkYaw = ark.yaw;
         this.spawned = true;
         this.applyCamera(0);
         return;
@@ -187,20 +190,9 @@ export class PlayerController {
   }
 
   private placeWorld(x: number, z: number, yaw: number): void {
-    // If something stands exactly here, search outward for a clear spot.
-    if (this.blockedByObstacles(x, z, this.walk.groundHeight(x, z), 'world')) {
-      search: for (let r = 1.5; r <= 30; r += 1.5) {
-        for (let a = 0; a < 12; a++) {
-          const ang = (a / 12) * Math.PI * 2;
-          const px = x + Math.cos(ang) * r;
-          const pz = z + Math.sin(ang) * r;
-          if (!this.blockedByObstacles(px, pz, this.walk.groundHeight(px, pz), 'world')) {
-            x = px;
-            z = pz;
-            break search;
-          }
-        }
-      }
+    if (!this.isOpen('world', x, z, this.walk.groundHeight(x, z))) {
+      const spot = this.around((px, pz) => this.isOpen('world', px, pz, this.walk.groundHeight(px, pz)), x, z);
+      if (spot) [x, z] = spot;
     }
     this.space = 'world';
     this.surface = null;
@@ -212,6 +204,45 @@ export class PlayerController {
     this.applyCamera(0);
   }
 
+  /** Stands on a floor of the ark, or on the nearest free spot of it. */
+  private placeOnArk(floor: WalkSurface, x: number, z: number): void {
+    const feet = floor.heightAt(x, z);
+    if (!this.isOpen('ark', x, z, feet)) {
+      const spot = this.around((px, pz) => {
+        const s = this.findSurface(px, pz, feet, false);
+        return s !== null && this.isOpen('ark', px, pz, s.heightAt(px, pz));
+      }, x, z);
+      if (spot) {
+        [x, z] = spot;
+        floor = this.findSurface(x, z, feet, false)!;
+      }
+    }
+    this.space = 'ark';
+    this.surface = floor;
+    this.x = x;
+    this.z = z;
+    this.feet = this.feetSmooth = floor.heightAt(x, z);
+    this.lastArkYaw = this.walk.ark().yaw;
+  }
+
+  /** The nearest place around (x, z) that is `free`. */
+  private around(free: (x: number, z: number) => boolean, x: number, z: number): [number, number] | null {
+    for (let r = 0.5; r <= 30; r += r < 4 ? 0.5 : 1.5) {
+      for (let a = 0; a < 16; a++) {
+        const ang = (a / 16) * Math.PI * 2;
+        const spot: [number, number] = [x + Math.cos(ang) * r, z + Math.sin(ang) * r];
+        if (free(...spot)) return spot;
+      }
+    }
+    return null;
+  }
+
+  /** Whether nothing and nobody is where one would stand. */
+  private isOpen(space: Space, x: number, z: number, feet: number, r = RADIUS): boolean {
+    const { solid } = this.walk;
+    return !solid.hit(space, x, z, feet, r) && solid.crowdAt(space, x, z, feet, r) <= 0;
+  }
+
   /** Place the player at the given world eye position/heading (used when leaving guided mode). */
   placeAt(eye: Vector3, yaw: number, pitch: number): boolean {
     this.halt();
@@ -220,14 +251,9 @@ export class PlayerController {
     const local = this.tmp.copy(eye).applyMatrix4(ark.inverse);
     const s = this.findSurface(local.x, local.z, local.y - EYE, false);
     if (s && Math.abs(s.heightAt(local.x, local.z) - (local.y - EYE)) < 3) {
-      this.space = 'ark';
-      this.x = local.x;
-      this.z = local.z;
-      this.surface = s;
-      this.feet = this.feetSmooth = s.heightAt(local.x, local.z);
+      this.placeOnArk(s, local.x, local.z);
       this.yaw = wrapAngle(yaw);
       this.pitch = clampPitch(pitch);
-      this.lastArkYaw = ark.yaw;
       this.spawned = true;
       this.applyCamera(0);
       return true;
@@ -236,7 +262,7 @@ export class PlayerController {
     const g = this.walk.groundHeight(eye.x, eye.z);
     const deep = this.walk.waterLevel() - g > DEEP;
     const inBounds = Math.hypot(eye.x, eye.z) < this.walk.boundsRadius;
-    if (!deep && inBounds && Math.abs(eye.y - EYE - g) < 6 && !this.blockedByObstacles(eye.x, eye.z, g, 'world')) {
+    if (!deep && inBounds && Math.abs(eye.y - EYE - g) < 6 && this.isOpen('world', eye.x, eye.z, g)) {
       this.placeWorld(eye.x, eye.z, yaw);
       this.pitch = clampPitch(pitch);
       return true;
@@ -291,10 +317,6 @@ export class PlayerController {
   /** The ground and the ark's floors as one land, for finding a way. */
   private land(): WalkableGround {
     const w = this.walk;
-    const free = (x: number, z: number, feet: number, list: ReadonlyArray<Obstacle>): boolean => {
-      const p = this.pushOut(x, z, feet, list, RADIUS + CLEARANCE);
-      return p[0] === x && p[1] === z;
-    };
     return {
       groundHeight: (x, z) => {
         const p = this.onArk(x, z);
@@ -305,11 +327,9 @@ export class PlayerController {
         if (Math.hypot(x, z) > w.boundsRadius) return false;
         const p = this.onArk(x, z);
         const floor = this.floorAt(p.x, p.z);
-        if (floor) return free(p.x, p.z, floor.heightAt(p.x, p.z), w.arkObstacles);
+        if (floor) return this.isOpen('ark', p.x, p.z, floor.heightAt(p.x, p.z), RADIUS + CLEARANCE);
         const ground = w.groundHeight(x, z);
-        if (w.waterLevel() - ground > DEEP || !free(x, z, ground, w.worldObstacles)) return false;
-        p.set(x, ground + 0.5, z).applyMatrix4(w.ark().inverse);
-        return free(p.x, p.z, p.y, w.arkExterior);
+        return w.waterLevel() - ground <= DEEP && this.isOpen('world', x, z, ground, RADIUS + CLEARANCE);
       },
     };
   }
@@ -362,12 +382,7 @@ export class PlayerController {
       this.placeWorld(x, z, this.yaw);
       return;
     }
-    this.space = 'ark';
-    this.surface = floor;
-    this.x = p.x;
-    this.z = p.z;
-    this.feet = this.feetSmooth = floor.heightAt(p.x, p.z);
-    this.lastArkYaw = this.walk.ark().yaw;
+    this.placeOnArk(floor, p.x, p.z);
     this.applyCamera(0);
   }
 
@@ -423,9 +438,11 @@ export class PlayerController {
       mx /= steps;
       mz /= steps;
       for (let i = 0; i < steps; i++) this.moveWorldDelta(mx, mz);
-    } else if (this.space === 'world') {
+    } else {
       // Stay glued to the ground (terrain does not move, but keep feet exact).
-      this.feet = this.walk.groundHeight(this.x, this.z);
+      if (this.space === 'world') this.feet = this.walk.groundHeight(this.x, this.z);
+      // Something came to where one stands (the ark is being built, its door swings): out of it.
+      if (this.walk.solid.hit(this.space, this.x, this.z, this.feet, RADIUS)) this.move(0, 0);
     }
 
     const to = this.worldPosition();
@@ -437,20 +454,35 @@ export class PlayerController {
 
   /** Apply a world-space horizontal displacement, resolving surfaces and collisions. */
   private moveWorldDelta(dx: number, dz: number): void {
-    const ark = this.walk.ark();
-    if (this.space === 'ark') {
-      // World displacement → ark-local (yaw only).
-      const c = Math.cos(ark.yaw);
-      const s = Math.sin(ark.yaw);
-      const lx = dx * c - dz * s;
-      const lz = dx * s + dz * c;
-      this.moveOnArk(lx, lz);
-    } else {
-      this.moveOnGround(dx, dz);
+    for (const turn of PAST) {
+      const c = Math.cos(turn);
+      const s = Math.sin(turn);
+      const step = this.move((dx * c + dz * s) * c, (dz * c - dx * s) * c);
+      if (step === 'made' || (turn === 0 && step === 'wall')) return;
     }
   }
 
-  private moveOnGround(dx: number, dz: number): void {
+  private move(dx: number, dz: number): Step {
+    if (this.space === 'world') return this.moveOnGround(dx, dz);
+    // World displacement → ark-local (yaw only).
+    const { yaw } = this.walk.ark();
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    return this.moveOnArk(dx * c - dz * s, dx * s + dz * c);
+  }
+
+  private readonly pushed: [number, number] = [0, 0];
+
+  /** What would keep the visitor from standing there. */
+  private stopped(space: Space, x: number, z: number, feet: number): Step {
+    const { solid } = this.walk;
+    if (solid.hit(space, x, z, feet, RADIUS) && !solid.hit(this.space, this.x, this.z, this.feet, RADIUS)) return 'wall';
+    // Not into anybody, but always out of them.
+    const deep = solid.crowdAt(space, x, z, feet, RADIUS);
+    return deep > 0 && deep >= solid.crowdAt(this.space, this.x, this.z, this.feet, RADIUS) ? 'crowd' : 'made';
+  }
+
+  private moveOnGround(dx: number, dz: number): Step {
     const w = this.walk;
     let nx = this.x + dx;
     let nz = this.z + dz;
@@ -464,83 +496,84 @@ export class PlayerController {
       this.blocked('edge');
     }
 
-    // Obstacles (world) and the hull from outside (ark space).
-    const p = this.pushOut(nx, nz, this.feet, w.worldObstacles);
-    nx = p[0];
-    nz = p[1];
-    const ark = w.ark();
-    this.tmp.set(nx, this.feet + 0.5, nz).applyMatrix4(ark.inverse);
-    if (w.arkExterior.length) {
-      const q = this.pushOut(this.tmp.x, this.tmp.z, this.tmp.y, w.arkExterior);
-      if (q[0] !== this.tmp.x || q[1] !== this.tmp.z) {
-        this.tmp2.set(q[0], this.tmp.y, q[1]).applyMatrix4(ark.matrix);
-        nx = this.tmp2.x;
-        nz = this.tmp2.z;
-      }
-    }
+    const at = this.pushed;
+    [at[0], at[1]] = [nx, nz];
+    w.solid.push('world', at, this.feet, RADIUS);
+    [nx, nz] = at;
 
     // Step onto an ark surface (the ramp foot)?
+    const ark = w.ark();
     this.tmp.set(nx, this.feet, nz).applyMatrix4(ark.inverse);
     const s = this.findSurface(this.tmp.x, this.tmp.z, this.tmp.y, false);
     if (s) {
+      const { x, z } = this.tmp;
+      const feet = s.heightAt(x, z);
+      const step = this.stopped('ark', x, z, feet);
+      if (step !== 'made') return step;
       this.space = 'ark';
       this.surface = s;
-      this.x = this.tmp.x;
-      this.z = this.tmp.z;
-      this.feet = s.heightAt(this.x, this.z);
+      this.x = x;
+      this.z = z;
+      this.feet = feet;
       this.feetSmooth = this.feet;
       this.lastArkYaw = ark.yaw;
-      return;
+      return 'made';
     }
 
     const ground = w.groundHeight(nx, nz);
     const horiz = Math.hypot(nx - this.x, nz - this.z);
     // Too steep to climb?
-    if (horiz > 1e-4 && ground - this.feet > Math.max(0.12, horiz * 1.05)) return;
+    if (horiz > 1e-4 && ground - this.feet > Math.max(0.12, horiz * 1.05)) return 'wall';
     // Too deep?
     const water = w.waterLevel();
     const depthNew = water - ground;
     const depthOld = water - this.feet;
     if (depthNew > DEEP && depthNew > depthOld - 0.01) {
       this.blocked('deep-water');
-      return;
+      return 'wall';
     }
+    const step = this.stopped('world', nx, nz, ground);
+    if (step !== 'made') return step;
     this.x = nx;
     this.z = nz;
     this.feet = ground;
+    return 'made';
   }
 
-  private moveOnArk(dx: number, dz: number): void {
+  private moveOnArk(dx: number, dz: number): Step {
     const w = this.walk;
-    let nx = this.x + dx;
-    let nz = this.z + dz;
-    const p = this.pushOut(nx, nz, this.feet, w.arkObstacles);
-    nx = p[0];
-    nz = p[1];
+    const at = this.pushed;
+    [at[0], at[1]] = [this.x + dx, this.z + dz];
+    w.solid.push('ark', at, this.feet, RADIUS);
+    const [nx, nz] = at;
 
     const s = this.findSurface(nx, nz, this.feet, false);
     if (s) {
+      const feet = s.heightAt(nx, nz);
+      const step = this.stopped('ark', nx, nz, feet);
+      if (step !== 'made') return step;
       this.surface = s;
       this.x = nx;
       this.z = nz;
-      this.feet = s.heightAt(nx, nz);
-      return;
+      this.feet = feet;
+      return 'made';
     }
 
     // Stepping off the ark onto the ground (e.g. the foot of the ramp)?
     const ark = w.ark();
     this.tmp.set(nx, this.feet, nz).applyMatrix4(ark.matrix);
-    const ground = w.groundHeight(this.tmp.x, this.tmp.z);
-    if (Math.abs(ground - this.tmp.y) < 0.8 && w.waterLevel() - ground < DEEP) {
-      this.space = 'world';
-      this.surface = null;
-      this.x = this.tmp.x;
-      this.z = this.tmp.z;
-      this.feet = ground;
-      this.feetSmooth = ground;
-      return;
-    }
+    const { x, y, z } = this.tmp;
+    const ground = w.groundHeight(x, z);
     // Otherwise: an edge, a railing or a wall — stay put.
+    if (Math.abs(ground - y) >= 0.8 || w.waterLevel() - ground >= DEEP) return 'wall';
+    const step = this.stopped('world', x, z, ground);
+    if (step !== 'made') return step;
+    this.space = 'world';
+    this.surface = null;
+    this.x = x;
+    this.z = z;
+    this.feet = this.feetSmooth = ground;
+    return 'made';
   }
 
   /**
@@ -590,70 +623,12 @@ export class PlayerController {
       }
     }
     if (best) {
-      this.surface = best;
-      this.x = bx;
-      this.z = bz;
-      this.feet = best.heightAt(bx, bz);
+      this.placeOnArk(best, bx, bz);
     } else {
       // Nothing walkable on the ark: return to the ground beside it.
       this.tmp.set(this.x, this.feet, this.z).applyMatrix4(this.walk.ark().matrix);
       this.placeWorld(this.tmp.x, this.tmp.z, this.yaw);
     }
-  }
-
-  private blockedByObstacles(x: number, z: number, feet: number, space: 'world' | 'ark'): boolean {
-    const list = space === 'world' ? this.walk.worldObstacles : this.walk.arkObstacles;
-    const p = this.pushOut(x, z, feet, list);
-    return p[0] !== x || p[1] !== z;
-  }
-
-  private readonly pushResult: [number, number] = [0, 0];
-
-  /** Push a circle at (x, z) out of every overlapping obstacle. */
-  private pushOut(x: number, z: number, feet: number, list: ReadonlyArray<Obstacle>, radius = RADIUS): [number, number] {
-    for (let iter = 0; iter < 2; iter++) {
-      for (const o of list) {
-        if (feet + 1.6 < o.yMin || feet > o.yMax) continue;
-        if (o.kind === 'circle') {
-          const dx = x - o.x;
-          const dz = z - o.z;
-          const rr = o.r + radius;
-          const d2 = dx * dx + dz * dz;
-          if (d2 < rr * rr) {
-            const d = Math.sqrt(d2) || 1e-4;
-            x = o.x + (dx / d) * rr;
-            z = o.z + (dz / d) * rr;
-          }
-        } else {
-          const dx = x - o.x;
-          const dz = z - o.z;
-          // Quick reject.
-          const reach = o.halfX + o.halfZ + radius;
-          if (Math.abs(dx) > reach || Math.abs(dz) > reach) continue;
-          const c = Math.cos(o.yaw);
-          const s = Math.sin(o.yaw);
-          // World → box local (inverse of rotation.y).
-          const lx = dx * c - dz * s;
-          const lz = dx * s + dz * c;
-          const ex = o.halfX + radius;
-          const ez = o.halfZ + radius;
-          if (Math.abs(lx) < ex && Math.abs(lz) < ez) {
-            const px = ex - Math.abs(lx);
-            const pz = ez - Math.abs(lz);
-            let ox = lx;
-            let oz = lz;
-            if (px < pz) ox = Math.sign(lx || 1) * ex;
-            else oz = Math.sign(lz || 1) * ez;
-            // Box local → world.
-            x = o.x + ox * c + oz * s;
-            z = o.z - ox * s + oz * c;
-          }
-        }
-      }
-    }
-    this.pushResult[0] = x;
-    this.pushResult[1] = z;
-    return this.pushResult;
   }
 
   private blocked(reason: BlockReason): void {

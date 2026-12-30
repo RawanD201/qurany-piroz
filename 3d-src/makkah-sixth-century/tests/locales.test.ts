@@ -1,5 +1,6 @@
 /** English, Kurdish and Arabic texts: the same shape, the same markers, the right digits. */
 import { describe, expect, it } from 'vitest';
+import { ERAS, setEra } from '../src/core/era';
 import { LANGUAGES, setLocale, strings } from '../src/i18n';
 import { MAKKAH_PLACES } from '../src/world/makkahPlaces';
 import { kaabaPlaces, namedPlaces } from '../src/world/places';
@@ -14,10 +15,12 @@ const read = (lang: string): Record<string, string> => {
   setLocale(lang);
   return flat({ ui: strings().ui, places: strings().places });
 };
-const all = Object.fromEntries(LANGUAGES.map((l) => [l.code, read(l.code)]));
 const marks = (s: string): string[] => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
 
-describe('texts', () => {
+describe.each(ERAS)('texts, %s the Prophet’s mission', (time) => {
+  setEra(time);
+  const all = Object.fromEntries(LANGUAGES.map((l) => [l.code, read(l.code)]));
+  setEra('after');
   it('cover the same keys in every language', () => {
     for (const lang of Object.keys(all)) expect(Object.keys(all[lang]).sort(), lang).toEqual(Object.keys(all.en).sort());
   });

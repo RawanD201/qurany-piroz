@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Obstacle } from '../../controls/Collision';
 import { createRng } from '../../core/noise';
 import type { FrameContext, LocationId, QualityProfile, WorldSystem } from '../../core/types';
 import { type GardenTree, courtTrees, cx, shebaTrees, sx } from '../layout';
@@ -137,6 +138,15 @@ const BUILDERS: Record<Kind, (detail: number) => THREE.BufferGeometry> = {
   shrub: shrubGeometry,
 };
 
+/** The room a kind takes up, from below upwards: height from, to, radius, and how far it leans to one side (m). */
+const ROOM: Record<Kind, ReadonlyArray<readonly [from: number, to: number, r: number, ox?: number, oz?: number]>> = {
+  palm: [[0, 8.5, 0.32], [6, 8.5, 0.3, 0.42], [7.4, 10.3, 4.1, 0.5]],
+  fruit: [[0, 1.4, 0.17], [1.2, 1.9, 1.55], [1.9, 3.35, 1.8], [3.35, 4, 1.5]],
+  cypress: [[0, 1.2, 0.2], [1.1, 3, 0.9], [3, 5, 0.7], [5, 7, 0.52], [7, 9.6, 0.34]],
+  olive: [[0, 1.5, 0.42], [1.3, 3.3, 1.72], [1.35, 2.85, 1.24, 0.9, 0.4], [1.4, 3, 1.3, -0.8, -0.3]],
+  shrub: [[0, 0.9, 0.95], [0.9, 1.15, 0.6]],
+};
+
 /** Approximate height of each kind (for the sway gradient). */
 const HEIGHTS: Record<Kind, number> = { palm: 9.5, fruit: 4, cypress: 9.5, olive: 3.4, shrub: 1.2 };
 
@@ -148,6 +158,8 @@ const HEIGHTS: Record<Kind, number> = { palm: 9.5, fruit: 4, cypress: 9.5, olive
 export class Vegetation implements WorldSystem {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
+  /** Trunks, crowns and shrubs as they stand (world coordinates). */
+  readonly solids: Obstacle[] = [];
   private readonly meshes: Array<{ mesh: THREE.InstancedMesh; location: LocationId }> = [];
   private readonly material: THREE.MeshStandardMaterial;
 
@@ -195,6 +207,10 @@ export class Vegetation implements WorldSystem {
           d.scale.setScalar(t.scale);
           d.updateMatrix();
           mesh.setMatrixAt(i, d.matrix);
+          const [c, sn] = [Math.cos(d.rotation.y) * t.scale, Math.sin(d.rotation.y) * t.scale];
+          for (const [from, to, r, ox = 0, oz = 0] of ROOM[kind]) {
+            this.solids.push({ kind: 'circle', x: x + ox * c + oz * sn, z: t.z - ox * sn + oz * c, r: r * t.scale, y0: d.position.y + from * t.scale, y1: d.position.y + to * t.scale });
+          }
         });
         mesh.instanceMatrix.needsUpdate = true;
         mesh.castShadow = true;

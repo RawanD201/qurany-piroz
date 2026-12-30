@@ -2,6 +2,7 @@
  * The interface: loading and opening screens, the bar of hours, the names' panels,
  * the map, the sky, settings and help. All text is set as text, never as markup.
  */
+import { ERAS, era, type Era } from '../core/era';
 import type { Settings } from '../core/settings';
 import type { ClockMode } from '../sky/Clock';
 import type { SkyState } from '../sky/SkyState';
@@ -10,7 +11,7 @@ import type { NamedPlace, PlaceId, PlaceKind } from '../world/places';
 import { DEG } from '../core/math';
 import { LANGUAGES, chooseLanguage, format, num, strings, resolveLanguage } from '../i18n';
 import { hourOf, moonTimes, sunTimes } from '../sky/astronomy';
-import { reachable } from '../world/places';
+import { placeIds, reachable } from '../world/places';
 import { MapView, type MapChoice } from './MapView';
 import { SkyDial, moonPath } from './SkyDial';
 import { append, clear, focusable, h, icon, setText, svg } from './dom';
@@ -34,6 +35,8 @@ export interface UIHandlers {
   settingsChanged(s: Settings, changed: ReadonlyArray<keyof Settings>): void;
   inspect(): void;
   toggleSound(): void;
+  /** Shows the oasis in the other time. */
+  chooseEra(e: Era): void;
 }
 
 export interface UIOptions {
@@ -195,6 +198,7 @@ export class UI {
     this.screen.appendChild(
       h('div', { class: 'mk-intro' }, [
         h('h1', { class: 'mk-title' }, [strings().ui.app.title]),
+        this.eraPicker(),
         h('p', { class: 'mk-lead' }, [t.lead]),
         h('div', { class: 'mk-intro-actions' }, [big('walk', t.walk, t.walkHint, 'walk', 'mk-btn-primary'), big('bird', t.fly, t.flyHint, 'fly', 'mk-btn-secondary')]),
         h('p', { class: 'mk-note' }, [t.depiction]),
@@ -219,7 +223,7 @@ export class UI {
         h('div', { class: 'mk-intro-actions' }, [h('button', { class: 'mk-btn mk-btn-primary', type: 'button', on: { click: () => window.location.reload() } }, [t.reload])]),
         this.languagePicker(),
         this.exitLink(strings().ui.intro.exit),
-        h('dl', { class: 'mk-place-texts' }, Object.values(strings().places).flatMap(([name, note]) => [h('dt', {}, [name]), h('dd', {}, [note])])),
+        h('dl', { class: 'mk-place-texts' }, placeIds().map((id) => strings().places[id]).flatMap(([name, note]) => [h('dt', {}, [name]), h('dd', {}, [note])])),
       ]),
     );
   }
@@ -514,6 +518,7 @@ export class UI {
     };
     const part = (title: string, items: HTMLElement[]): HTMLElement => h('section', {}, [h('h3', {}, [title]), ...items]);
     this.push('settings', this.dialog(t.title, [
+      part(strings().ui.era.title, [this.eraPicker(), h('p', { class: 'mk-field-note' }, [strings().ui.era.note])]),
       part(t.language, [this.languagePicker(), h('p', { class: 'mk-field-note' }, [t.languageNote])]),
       part(t.view, [check('names', t.names), check('people', t.people), select('textScale', t.textSize, [['1', t.textNormal], ['1.15', t.textLarge], ['1.3', t.textLarger]], Number)]),
       part(t.sound, [check('soundEnabled', t.soundOn), range('volume', t.volume, 0, 1, 0.05)]),
@@ -545,6 +550,7 @@ export class UI {
         item('map', t.hud.map, () => this.openMap()),
         item('list', t.hud.places, () => this.openPlaces()),
         item('sun', t.hud.skyOpen, () => this.openSky()),
+        item('hourglass', era() === 'before' ? t.era.toAfter : t.era.toBefore, () => this.handlers.chooseEra(era() === 'before' ? 'after' : 'before')),
         item('gear', t.hud.settings, () => this.openSettings()),
         item('help', t.help.title, () => this.openHelp()),
         item('info', t.about.title, () => this.openAbout()),
@@ -571,6 +577,16 @@ export class UI {
   // ---------------------------------------------------------------------------
   // Internals
   // ---------------------------------------------------------------------------
+
+  /** Two buttons: the oasis before the Prophet came, and after it. Choosing loads the page again. */
+  private eraPicker(): HTMLElement {
+    const t = strings().ui.era;
+    const texts: Record<Era, readonly [string, string]> = { before: [t.before, t.beforeHint], after: [t.after, t.afterHint] };
+    return h('div', { class: 'mk-era', role: 'group', aria: { label: t.title } }, ERAS.map((e) =>
+      h('button', { class: 'mk-btn mk-era-btn', type: 'button', aria: { pressed: String(e === era()) }, on: { click: () => (e === era() ? undefined : this.handlers.chooseEra(e)) } }, [
+        h('span', {}, [texts[e][0], h('span', { class: 'mk-btn-hint' }, [texts[e][1]])]),
+      ])));
+  }
 
   /** Buttons for choosing the language; choosing reloads the page in that language. */
   private languagePicker(): HTMLElement {

@@ -50,6 +50,8 @@ function inTheWay(open: readonly CameraKey[][], x: number, z: number, reach: num
 export class Vegetation implements SceneModule {
   readonly object = new Group();
   readonly obstacles: Obstacle[] = [];
+  /** Trunks, crowns, bushes and stones as they are drawn. */
+  readonly solids: Obstacle[];
   private readonly flora: Flora;
 
   constructor(opts: VegetationOptions) {
@@ -178,6 +180,7 @@ export class Vegetation implements SceneModule {
       far: 95,
     });
     this.object.add(this.flora.object);
+    this.solids = this.flora.solids;
 
     const trunk: Partial<Record<PlantKind, number>> = { olive: 0.5, palm: 0.35, cypress: 0.35, acacia: 0.3, rock: 0.75 };
     for (const [kind, r] of Object.entries(trunk) as Array<[PlantKind, number]>) {

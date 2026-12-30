@@ -94,7 +94,7 @@ export const PEOPLE_CHAPTERS: readonly Chapter[] = [
       // One look at the stars.
       { kind: 'path', duration: 13, points: [g(4.4, 1.35, -9.4), g(3.9, 0.95, -9.7)], targets: [g(-0.6, 1.7, -11.2), g(-1.4, 3.6, -11.6)], fov: 50, ease: 'inOut' },
       { kind: 'path', duration: 10.4, points: [g(-3.2, 2.3, -16.2), g(-3.4, 2.5, -17)], targets: [g(1, 1.2, -6), g(0.4, 1.4, 10)], fov: 50 },
-      { kind: 'path', duration: 8.8, points: [g(2.6, 1.9, -27.4), g(2.5, 1.8, -41.5)], targets: [g(0.2, 2.2, -45), g(-0.2, 2.2, -59)], fov: 52, ease: 'inOut' },
+      { kind: 'path', duration: 8.8, points: [g(2.3, 1.9, -27.4), g(2.4, 1.8, -41.5)], targets: [g(0.2, 2.2, -45), g(-0.2, 2.2, -59)], fov: 52, ease: 'inOut' },
       { kind: 'path', duration: 12.6, points: [g(-10, 1.55, -53.4), g(-7.4, 1.6, -52.9)], targets: [g(-7.4, 1.6, -58.8), g(-3.8, 1.5, -59)], fov: 48 },
       { kind: 'path', duration: 11.8, points: [g(9.6, 1.7, -52.9), g(10, 1.75, -53.2)], targets: [g(3.6, 1.5, -58.8), g(6.6, 1.5, -58.9)], fov: 50 },
       { kind: 'path', duration: 11.4, points: [g(1.4, 2.4, -50), g(0.8, 1.6, -53.4)], targets: [g(0, 1.7, -59), g(0, 2.3, -59.4)], fov: 48 },
@@ -124,11 +124,11 @@ export const PEOPLE_CHAPTERS: readonly Chapter[] = [
     initial: world('town', 'the-question', 'morning'),
     shots: [
       { kind: 'path', duration: 10, points: [g(-6.4, 4.4, -56.4), g(-6, 4, -55.8)], targets: [g(1.5, 0.8, -38), g(1, 0.8, -42)], fov: 54 },
-      { kind: 'path', duration: 8, points: [g(5.6, 0.75, -56.2), g(3.4, 0.8, -56)], targets: [g(3, 0.7, -59), g(-3, 0.9, -59)], fov: 46 },
+      { kind: 'path', duration: 8, points: [g(3.7, 0.75, -56.2), g(2.1, 0.8, -56)], targets: [g(2, 0.7, -59), g(-3.4, 0.9, -59)], fov: 46 },
       { kind: 'path', duration: 12, points: [g(-1.6, 2.6, -57.2), g(-2, 2.4, -56.8)], targets: [g(1.1, 1.4, -44), g(1, 1.35, -50)], fov: 48 },
-      { kind: 'path', duration: 10, points: [g(4.4, 1.75, -47.4), g(4.1, 1.7, -47.8)], targets: [g(-0.4, 2.1, -57), g(-0.4, 2.1, -57)], fov: 50 },
+      { kind: 'path', duration: 10, points: [g(4.9, 1.75, -46.8), g(4.7, 1.7, -47.1)], targets: [g(-0.4, 2.1, -57), g(-0.4, 2.1, -57)], fov: 50 },
       { kind: 'path', duration: 12, points: [g(6.6, 3.1, -55.6), g(6.2, 3, -55.2)], targets: [g(-0.6, 0.9, -47), g(-0.6, 0.9, -46.8)], fov: 50 },
-      { kind: 'path', duration: 13, points: [g(-2.7, 1.55, -46.9), g(-2.2, 1.6, -47.4)], targets: [g(0.8, 1.6, -51.3), g(0.8, 1.7, -51.6)], fov: 46 },
+      { kind: 'path', duration: 13, points: [g(-3.3, 1.55, -47.2), g(-2.9, 1.6, -47.7)], targets: [g(0.8, 1.6, -51.3), g(0.8, 1.7, -51.6)], fov: 46 },
     ],
     events: [
       { at: 0.5, type: 'timeOfDay', name: 'forenoon', seconds: 24 },

@@ -92,7 +92,7 @@ export function pillar(stone: GeoBuilder, x: number, y: number, z: number, h: nu
   stone.box(x, y + 0.1, z, w + 0.16, 0.2, w + 0.16, 0, tint(color, 0.9));
 }
 
-/** Steps rising along local +z from (x, y, z) (yaw rotates), `n` steps of rise × run. */
+/** Steps rising along local +z up to (x, y, z) (yaw rotates), `n` steps of rise × run. */
 export function steps(b: GeoBuilder, x: number, y: number, z: number, width: number, n: number, rise: number, run: number, yaw: number, color: number): void {
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);

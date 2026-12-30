@@ -4,10 +4,10 @@
  * way, and where gardens are. A fine raster covers the land one can walk over, a coarse
  * one the country around it. The ground's shader reads the same rasters as textures.
  */
-import { ClampToEdgeWrapping, DataTexture, LinearFilter, LinearMipmapLinearFilter, RGBAFormat, UnsignedByteType } from 'three';
+import { ClampToEdgeWrapping, DataTexture, LinearFilter, LinearMipmapLinearFilter, RGBAFormat, RGFormat, UnsignedByteType } from 'three';
 import { clamp, clamp01, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
-import { LAVA, VALLEYS, WORLD, type XZ } from './map/geography';
+import { LAVA, TRENCH, VALLEYS, WORLD, type XZ } from './map/geography';
 
 const wander = new SimplexNoise2D(733);
 
@@ -49,6 +49,9 @@ class Raster {
   /** Metres to the edge of the nearest way, less than 0 on it. */
   readonly lane: Int16Array;
   readonly garden: Uint8Array;
+  /** Metres from the middle of the trench, less than 0 on its outer side; and how deep it is there, 0..255. */
+  readonly ditch: Int16Array;
+  readonly dug: Uint8Array;
 
   constructor(readonly x0: number, readonly z0: number, x1: number, z1: number, readonly cell: number) {
     this.nx = Math.round((x1 - x0) / cell);
@@ -59,6 +62,8 @@ class Raster {
     this.lava = new Int16Array(n).fill(-FAR_OFF);
     this.lane = new Int16Array(n).fill(FAR_OFF);
     this.garden = new Uint8Array(n);
+    this.ditch = new Int16Array(n).fill(FAR_OFF);
+    this.dug = new Uint8Array(n);
     for (const v of VALLEYS) this.line(this.bed, curve(v.line, 45, v.half), v.half, 70, (k) => (this.deep[k] = Math.round(v.deep * 10)));
     for (const f of LAVA) this.area(curve(f.edge, 45, 26, true));
   }
@@ -203,6 +208,87 @@ export const gardenAt = (x: number, z: number): number => (FINE.holds(x, z) ? FI
 export function tread(p: readonly XZ[], half: number): void {
   FINE.line(FINE.lane, p, half, 30);
 }
+
+/** Clears the trodden ways from a rectangle, and treads all of it instead. */
+export function treadPlace(x: number, z: number, hw: number, hd: number, yaw: number): void {
+  const { x0, z0, cell, nx, nz, lane } = FINE;
+  const [c, s] = [Math.cos(yaw), Math.sin(yaw)];
+  const r = Math.hypot(hw, hd) + 3 * cell;
+  for (let j = Math.max(0, Math.floor((z - r - z0) / cell)); j <= Math.min(nz - 1, Math.ceil((z + r - z0) / cell)); j++) {
+    for (let i = Math.max(0, Math.floor((x - r - x0) / cell)); i <= Math.min(nx - 1, Math.ceil((x + r - x0) / cell)); i++) {
+      const [dx, dz] = [x0 + (i + 0.5) * cell - x, z0 + (j + 0.5) * cell - z];
+      const out = Math.max(Math.abs(dx * c - dz * s) - hw, Math.abs(dx * s + dz * c) - hd);
+      const k = j * nx + i;
+      lane[k] = Math.min(lane[k], Math.round(out * UNIT));
+    }
+  }
+}
+
+/** How far to either side of its middle the trench and its bank are kept. */
+const DITCH_REACH = 22;
+
+/**
+ * Digs a trench along a line; its bank lies to the left of whoever follows the line, and
+ * the ground runs through where a road crosses it.
+ */
+export function dig(p: readonly XZ[]): void {
+  const { x0, z0, cell, nx, nz, ditch, dug } = FINE;
+  const at = [0];
+  for (let i = 1; i < p.length; i++) at.push(at[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+  const whole = at[at.length - 1];
+  for (let s = 0; s < p.length - 1; s++) {
+    const [[ax, az], [bx, bz]] = [p[s], p[s + 1]];
+    const [dx, dz] = [bx - ax, bz - az];
+    const l = Math.hypot(dx, dz) || 1;
+    const r = DITCH_REACH;
+    for (let j = Math.max(0, Math.floor((Math.min(az, bz) - r - z0) / cell)); j <= Math.min(nz - 1, Math.ceil((Math.max(az, bz) + r - z0) / cell)); j++) {
+      const pz = z0 + (j + 0.5) * cell - az;
+      for (let i = Math.max(0, Math.floor((Math.min(ax, bx) - r - x0) / cell)); i <= Math.min(nx - 1, Math.ceil((Math.max(ax, bx) + r - x0) / cell)); i++) {
+        const px = x0 + (i + 0.5) * cell - ax;
+        const t = clamp01((px * dx + pz * dz) / (l * l));
+        const d = Math.hypot(px - dx * t, pz - dz * t);
+        const k = j * nx + i;
+        if (d > r || Math.round(d * UNIT) >= Math.abs(ditch[k])) continue;
+        ditch[k] = Math.round((pz * dx - px * dz < 0 ? d : -d) * UNIT);
+        const along = at[s] + t * l;
+        dug[k] = Math.round(255 * smoothstep(0, 16, Math.min(along, whole - along)) * smoothstep(3, 10, laneEdge(x0 + (i + 0.5) * cell, z0 + (j + 0.5) * cell)));
+      }
+    }
+  }
+}
+
+/** Metres from the middle of the trench: positive on the side of its bank, far more than its width where there is none. */
+export const ditchAt = (x: number, z: number): number => (FINE.holds(x, z) ? FINE.read(FINE.ditch, x, z) / UNIT : 200);
+/** Metres from the middle of the trench that its picture tells apart, on either side. */
+export const DITCH_SPAN = 20;
+
+/** The ground about the trench as a picture: red the distance from its middle, green how deep it is; and where it lies. */
+export function ditchMap(): { map: DataTexture; at: readonly [number, number, number, number] } {
+  const { x0, z0, cell, nx, ditch, dug } = FINE;
+  const all = TRENCH.flat();
+  const [xs, zs] = [all.map((p) => p[0]), all.map((p) => p[1])];
+  const cellOf = (v: number, from: number): number => Math.round((v - from) / cell);
+  const [i0, i1] = [cellOf(Math.min(...xs) - 60, x0), cellOf(Math.max(...xs) + 60, x0)];
+  const [j0, j1] = [cellOf(Math.min(...zs) - 60, z0), cellOf(Math.max(...zs) + 60, z0)];
+  const [w, h] = [i1 - i0, j1 - j0];
+  const data = new Uint8Array(w * h * 2);
+  for (let j = 0, o = 0; j < h; j++) {
+    for (let i = 0; i < w; i++, o += 2) {
+      const k = (j0 + j) * nx + i0 + i;
+      data[o] = clamp(Math.round(127.5 + (ditch[k] / UNIT / DITCH_SPAN) * 127.5), 0, 255);
+      data[o + 1] = dug[k];
+    }
+  }
+  const map = new DataTexture(data, w, h, RGFormat, UnsignedByteType);
+  map.unpackAlignment = 1;
+  map.magFilter = map.minFilter = LinearFilter;
+  map.wrapS = map.wrapT = ClampToEdgeWrapping;
+  map.needsUpdate = true;
+  return { map, at: [x0 + i0 * cell, z0 + j0 * cell, 1 / (w * cell), 1 / (h * cell)] };
+}
+
+/** 0..1 how deep it is there. */
+export const dugAt = (x: number, z: number): number => (FINE.holds(x, z) ? FINE.read(FINE.dug, x, z) / 255 : 0);
 
 /** How strongly open fields of clover and of barley are marked, against 1 for a garden; the ground's shader tells them apart by it. */
 export const FIELD_MARK = { clover: 0.71, barley: 0.84 } as const;

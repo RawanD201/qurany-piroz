@@ -195,7 +195,8 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
     initial: snap({ timeOfDay: 'golden', traveller: 'sitting', donkey: 'remains', provisions: true, years: 100 }),
     shots: [
       { kind: 'static', duration: 12, position: [D.x + 4, { ground: 1.9 }, D.z + 4.6], target: [D.x, { ground: 0.15 }, D.z], fov: 46 },
-      { kind: 'static', duration: 11, position: [D.x - 4.5, { ground: 2.4 }, D.z + 5], target: [R.x - 1, { ground: 0.7 }, R.z], fov: 48 },
+      // Beside the olive tree that has grown here, not among its leaves.
+      { kind: 'static', duration: 11, position: [D.x - 6, { ground: 2.4 }, D.z + 1.8], target: [R.x - 1, { ground: 0.7 }, R.z], fov: 48 },
       { kind: 'orbit', duration: RESTORE_SECONDS + 9, center: [D.x, { ground: 0.9 }, D.z], radius: 5.5, height: 1.4, fromDeg: 290, toDeg: 350, fov: 44 },
       { kind: 'static', duration: 16, position: [D.x - 3.5, { ground: 1.8 }, D.z + 6], target: [D.x + 1.5, { ground: 0.9 }, D.z - 0.5], fov: 48 },
     ],

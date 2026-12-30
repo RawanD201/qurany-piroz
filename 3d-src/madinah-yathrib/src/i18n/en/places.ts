@@ -19,7 +19,7 @@ export const places: Readonly<Record<PlaceId, readonly [name: string, note: stri
   ashhal: ['Banu ʿAbd al-Ashhal', 'A clan of the Aws, whose chief was Saʿd ibn Muʿadh. Ibn Ishaq relates that he and nearly all his clan accepted Islam in one day, before the Hijrah.'],
   ratij: ['Ratij', 'A settlement named after its tower, beside Banu ʿAbd al-Ashhal.'],
   haritha: ['Banu Haritha', 'A clan of the Aws, in the north toward Uhud. The Prophet told them that their homes lie within the sanctuary of Madinah (Sahih al-Bukhari 1869).'],
-  shaykhayn: ['al-Shaykhan', 'Two towers on the way to Uhud. Early histories relate that the Prophet spent the night here before the battle, and that the ditch of 627 CE began here.'],
+  shaykhayn: ['al-Shaykhan', 'Two towers on the way to Uhud. Early histories relate that the Prophet spent the night here before the battle, and that the trench of 627 CE began here.'],
   zafar: ['Banu Zafar', 'A clan of the Aws, east of al-Baqiʿ. Ibn Ishaq relates that Musʿab ibn ʿUmayr taught the Quran in one of their gardens before the Hijrah.'],
   khudra: ['Banu Khudra', 'A clan of the Khazraj, to whom Abu Saʿid al-Khudri belonged.'],
   harith: ['Banu al-Harith, al-Sunh', 'A clan of the Khazraj in the upper part of the oasis. Abu Bakr lived here, in al-Sunh, when the Prophet died (Sahih al-Bukhari 1241).'],
@@ -43,10 +43,10 @@ export const places: Readonly<Record<PlaceId, readonly [name: string, note: stri
   jurf: ['al-Jurf', 'Farmland about three miles to the north, on the road to Syria.'],
   urayd: ['al-ʿUrayd', 'Farms and palms along the valley of Qanat, in the north-east.'],
 
-  fari: ['The tower of Fariʿ', 'The tower of Hassan ibn Thabit, the poet. Women and children stayed safe in it during the battle of the ditch in 627 CE (Sahih Muslim 2416).'],
+  fari: ['The tower of Fariʿ', 'The tower of Hassan ibn Thabit, the poet. Women and children stayed safe in it during the battle of the trench in 627 CE (Sahih Muslim 2416).'],
   muzahim: ['The tower of Muzahim', 'The tower of ʿAbd Allah ibn Ubayy, chief of Banu al-Hubla.'],
   dahyan: ['The tower of al-Dahyan', 'The tower of Uhayha ibn al-Julah, a chief and poet of the Aws who lived some generations before the Hijrah.'],
-  madhad: ['The tower of al-Madhad', 'The tower of Banu Haram. Early histories relate that the ditch of 627 CE reached as far as here.'],
+  madhad: ['The tower of al-Madhad', 'The tower of Banu Haram. Early histories relate that the trench of 627 CE reached as far as here.'],
   kab: ['The fort of Kaʿb ibn al-Ashraf', 'A tower on the lava south-east of the oasis. Its stone walls still stand in part, so its place is certain.'],
 
   'well-ha': ['Bayruhaʾ', 'The well in the garden that Abu Talha loved most. The Prophet used to drink its good water. When Quran 3:92 was revealed, Abu Talha gave the garden away (Sahih al-Bukhari 1461).'],
@@ -72,10 +72,14 @@ export const places: Readonly<Record<PlaceId, readonly [name: string, note: stri
   wabara: ['Harrat al-Wabara', 'The western field of black lava. The Prophet declared all that lies between the two lava fields a sanctuary (Sahih al-Bukhari 1873).'],
   waqim: ['Harrat Waqim', 'The eastern field of black lava, named after a tower of Banu ʿAbd al-Ashhal.'],
 
-  sal: ['Jabal Salʿ', 'The hill north-west of the middle of the oasis. Anas relates that no house stood between it and the mosque (Sahih al-Bukhari 1014). In 627 CE the Muslims camped before it, behind the ditch.'],
-  dhubab: ['Dhubab', 'A small dark hill beside Salʿ. Early histories relate that a tent was set up on it for the Prophet while the ditch was dug.'],
+  sal: ['Jabal Salʿ', 'The hill north-west of the middle of the oasis. Anas relates that no house stood between it and the mosque (Sahih al-Bukhari 1014). In 627 CE the Muslims camped before it, behind the trench.'],
+  dhubab: ['Dhubab', 'A small dark hill beside Salʿ. Early histories relate that a tent was set up on it for the Prophet while the trench was dug.'],
   rumah: ['The hill of the archers', 'The low hill before Uhud, once called ʿAynayn. In the battle of Uhud the Prophet placed the archers here (Sahih al-Bukhari 4043).'],
   uhud: ['Jabal Uhud', 'The long mountain north of the oasis. “This is a mountain that loves us and that we love” (Sahih al-Bukhari 4083). The battle of Uhud took place at its foot in 625 CE.'],
   jamma: ['al-Jammaʾ', 'Low mountains on the far side of the valley of al-ʿAqiq.'],
   ayr: ['Jabal ʿAyr', 'The mountain in the south. The sanctuary of Madinah reaches from ʿAyr to Thawr (Sahih Muslim 1370).'],
+
+  // Only after the Prophet's arrival.
+  'suq-madina': ['The market of Madinah', 'The Prophet gave the Muslims a market of their own on open ground without buildings. “This is your market”, he said: it was not to be made narrow, and no tax was to be taken in it, as Ibn Shabba relates. A similar, weak report is in Sunan Ibn Majah (2233). The stalls are a reconstruction.'],
+  khandaq: ['The trench', 'In 627 CE the people of Madinah dug this trench against the army that came from Makkah with its allies (Sahih al-Bukhari 4100). The Prophet dug with them and broke a hard rock in it (Sahih al-Bukhari 4101). Its exact line and width are not known. It is shown some three years old, with its sides beginning to crumble.'],
 };

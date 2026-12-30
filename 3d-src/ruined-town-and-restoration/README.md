@@ -73,7 +73,9 @@ build. “Return to the website” links to `/` by default; set
 * **Free exploration** — first-person walking 
   with the Haram explorer’s controls (see Controls) with
   three moments: *the ruins*, *after a hundred years*, *life given back*; eight
-  viewpoints; “Watch the restoration”.
+  viewpoints; “Watch the restoration”. Nothing solid lets the visitor or any
+  camera through (`src/controls/solid/`); one climbs over mounds of rubble and
+  over walls that are nearly gone.
 * **Clickable objects** — gold markers for places (the town, fallen roofs,
   streets, gate, well, large building, fields, the land), pale markers for
   moments of the account (the question, the resting place, recognition), and

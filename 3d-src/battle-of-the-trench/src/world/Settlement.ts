@@ -1,8 +1,11 @@
 /**
- * Madinah and the strongholds — all RECONSTRUCTION (no plan of the town is
- * given by the sources used here):
+ * Madinah and the strongholds. The quarters lie where the map of "Madinah
+ * (Yathrib)" has them; the houses themselves are RECONSTRUCTION (no plan of the
+ * town is given by the sources used here):
  *   - flat-roofed mud-brick houses of one or two storeys, some with walled
- *     yards and palm-frond shades, in a main cluster and smaller hamlets,
+ *     yards and palm-frond shades, in quarters apart from one another; those too
+ *     far away to be walked to are drawn more simply,
+ *   - the walls of the palm gardens, and the broken walls that Banu al-Nadir left,
  *   - the mosque: a walled courtyard of mud brick with a shaded area of palm
  *     trunks and fronds,
  *   - fortified houses (utum): stone towers, where — according to Ibn Ishaq —
@@ -25,9 +28,10 @@ import {
 } from 'three';
 import type { EnvState, FrameContext, Interactable, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
+import { createEnv } from '../core/env';
 import { mulberry32, smoothstep } from '../core/math';
-import { FORTS, HOUSES, MOSQUE, STRONGHOLDS, type HouseDef } from './layout';
-import { terrainHeight } from './terrainHeight';
+import { FORTS, GARDENS, HOUSES, MOSQUE, RUINS, SETTLEMENT, STRONGHOLDS, type Garden, type HouseDef } from './layout';
+import { reckonHeight, terrainHeight } from './terrainHeight';
 import { GeoBuilder, tint } from './geo';
 import { MUDBRICK_GLSL, STONE_GLSL, patchSurface } from './shaders';
 
@@ -41,12 +45,52 @@ const WOOD = 0x5c4330;
 const FROND = 0x9a8058;
 const DARK = 0x2a211a;
 const GLOW = 0xffb565;
+/** How far the leaves of the strongholds' gate swing open (radians). */
+const GATE_OPEN = 1.35;
 
 /** Local (lx, lz) of a rotated footprint → world. */
 function toWorld(cx: number, cz: number, yaw: number, lx: number, lz: number): [number, number] {
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);
   return [cx + lx * c + lz * s, cz - lx * s + lz * c];
+}
+
+/** What is built of one quarter. */
+type Part = Record<'mud' | 'stone' | 'wood' | 'town' | 'forts' | 'hold', GeoBuilder>;
+
+/** A house too far away to be walked to: its rooms, its roof and its yard. */
+function distantHouse(h: HouseDef, mud: GeoBuilder, glow: GeoBuilder): void {
+  const y0 = reckonHeight(h.x, h.z);
+  const H = 2.9 * h.floors + 0.8;
+  const col = tint(MUD[h.seed % MUD.length], 0.94);
+  mud.box(h.x, y0 + (h.floors === 2 ? 1.7 : H / 2) - 0.5, h.z, h.halfX * 2, (h.floors === 2 ? 3.4 : H) + 1, h.halfZ * 2, h.yaw, col);
+  if (h.floors === 2) {
+    const [ux, uz] = toWorld(h.x, h.z, h.yaw, -h.halfX * 0.25, -h.halfZ * 0.2);
+    mud.box(ux, y0 + H / 2, uz, h.halfX * 1.3, H, h.halfZ * 1.4, h.yaw, col);
+  }
+  const [gx, gz] = toWorld(h.x, h.z, h.yaw, h.halfX * 0.4, h.halfZ + 0.05);
+  if (h.seed % 2) glow.box(gx, y0 + 1.9, gz, 0.5, 0.45, 0.03, h.yaw, GLOW);
+  if (h.yard > 1.5) {
+    const [x, z] = toWorld(h.x, h.z, h.yaw, 0, h.halfZ + h.yard);
+    mud.box(x, y0 + 0.6, z, h.halfX * 2, 2.2, 0.35, h.yaw, col);
+    for (const side of [-1, 1]) {
+      const [sx, sz] = toWorld(h.x, h.z, h.yaw, side * (h.halfX - 0.2), h.halfZ + h.yard / 2);
+      mud.box(sx, y0 + 0.6, sz, 0.35, 2.2, h.yard, h.yaw, col);
+    }
+  }
+}
+
+/** The broken walls of a house that was left. */
+function ruin(r: { x: number; z: number; w: number; d: number; yaw: number }, mud: GeoBuilder, rand: () => number): void {
+  const col = tint(MUD[Math.floor(rand() * MUD.length)], 0.82);
+  for (const [lx, lz, sx, sz] of [[0, -r.d / 2, r.w, 0.5], [0, r.d / 2, r.w, 0.5], [-r.w / 2, 0, 0.5, r.d], [r.w / 2, 0, 0.5, r.d]] as const) {
+    // Each wall in two pieces, broken off at their own heights.
+    for (const half of [-0.25, 0.25]) {
+      const [x, z] = toWorld(r.x, r.z, r.yaw, lx + (sx > sz ? half * sx : 0), lz + (sz > sx ? half * sz : 0));
+      const high = 0.3 + rand() * rand() * 2.4;
+      mud.box(x, reckonHeight(x, z) + high / 2 - 0.4, z, sx > sz ? sx / 2 : sx, high + 0.8, sz > sx ? sz / 2 : sz, r.yaw, col);
+    }
+  }
 }
 
 export class Settlement implements SceneModule {
@@ -68,6 +112,8 @@ export class Settlement implements SceneModule {
   private readonly glowHold: MeshBasicMaterial;
   private readonly proxyMat = new MeshBasicMaterial({ visible: false });
   private readonly geometries: BufferGeometry[] = [];
+  /** The state of the story, for what stands there only at times. */
+  private env: Readonly<EnvState> = createEnv();
   private readonly gateLeaves: Mesh[] = [];
   private readonly gateClosedYaw: number[] = [];
 
@@ -112,21 +158,29 @@ export class Settlement implements SceneModule {
     this.glowForts = glow();
     this.glowHold = glow();
 
-    const mud = new GeoBuilder();
-    const stone = new GeoBuilder();
-    const wood = new GeoBuilder();
-    const gTown = new GeoBuilder();
-    const gForts = new GeoBuilder();
-    const gHold = new GeoBuilder();
+    // Everything is built quarter by quarter, so that what is out of sight is not drawn.
+    const parts = new Map<string, Part>();
+    const part = (id: string): Part => {
+      let p = parts.get(id);
+      if (!p) parts.set(id, (p = { mud: new GeoBuilder(), stone: new GeoBuilder(), wood: new GeoBuilder(), town: new GeoBuilder(), forts: new GeoBuilder(), hold: new GeoBuilder() }));
+      return p;
+    };
 
     // ---- Houses ---------------------------------------------------------------
-    for (const h of HOUSES) this.house(h, mud, wood, gTown, rand);
+    for (const h of HOUSES) {
+      const { mud, wood, town } = part(h.quarter);
+      if (h.near) this.house(h, mud, wood, town, rand);
+      else distantHouse(h, mud, town);
+    }
+    for (const r of RUINS) ruin(r, part('ruins').mud, rand);
+    for (const g of GARDENS) this.gardenWall(g, part(`gardens ${Math.floor(g.x / 700)} ${Math.floor(g.z / 700)}`).mud);
 
     // ---- The mosque -------------------------------------------------------------
-    this.mosque(mud, wood);
+    this.mosque(part('malik').mud, part('malik').wood);
 
     // ---- Fortified houses -------------------------------------------------------
     for (const f of FORTS) {
+      const { stone, wood, forts: gForts } = part(f.quarter);
       const y0 = terrainHeight(f.x, f.z);
       const col = tint(0xb4a38c, 0.92 + rand() * 0.12);
       // Slightly tapered tower: two stacked boxes and a parapet.
@@ -148,18 +202,22 @@ export class Settlement implements SceneModule {
         stone.box(sx, y0 + 0.2 + s * 0.22, sz, 1.6, 0.4 + s * 0.44, 0.45, f.yaw, col);
       }
       const [fdx, fdz] = toWorld(f.x, f.z, f.yaw, 0, f.size + 2.2);
-      this.fortDoors.push(new Vector3(fdx, y0, fdz));
+      if (f.near) this.fortDoors.push(new Vector3(fdx, y0, fdz));
       for (const [lx, ly, lz, ry] of [[0, 0.65, -1, 0], [-1, 0.75, 0, Math.PI / 2], [1, 0.55, 0, Math.PI / 2], [0.4, 0.82, 1, 0]] as const) {
         const [wx, wz] = toWorld(f.x, f.z, f.yaw, lx * (f.size + 0.03), lz * (f.size + 0.03));
         const yaw = f.yaw + ry;
         gForts.box(wx, y0 + f.height * ly, wz, 0.32, 0.7, 0.08, yaw, GLOW);
         wood.box(wx, y0 + f.height * ly, wz, 0.4, 0.8, 0.05, yaw, DARK);
       }
-      this.obstacles.push({ kind: 'box', x: f.x, z: f.z, halfX: f.size, halfZ: f.size, yaw: f.yaw });
+      if (!f.near) continue;
+      this.obstacles.push({ kind: 'box', x: f.x, z: f.z, halfX: f.size + 0.03, halfZ: f.size + 0.05, yaw: f.yaw, top: y0 + f.height + 0.46 });
+      const [stepX, stepZ] = toWorld(f.x, f.z, f.yaw, 0, f.size + 0.79);
+      this.obstacles.push({ kind: 'box', x: stepX, z: stepZ, halfX: 0.8, halfZ: 0.79, yaw: f.yaw, top: y0 + 1.28 });
     }
 
     // ---- The strongholds ---------------------------------------------------------
-    this.strongholds(stone, wood, gHold);
+    const hold = part('strongholds');
+    this.strongholds(hold.stone, hold.wood, hold.hold);
 
     // ---- Meshes ---------------------------------------------------------------
     const add = (b: GeoBuilder, mat: MeshStandardMaterial | MeshBasicMaterial, shadows: boolean): Mesh | null => {
@@ -172,27 +230,32 @@ export class Settlement implements SceneModule {
       this.object.add(m);
       return m;
     };
-    const mudMesh = add(mud, this.mudMat, true);
-    const stoneMesh = add(stone, this.stoneMat, true);
-    add(wood, this.woodMat, true);
-    for (const [b, m] of [[gTown, this.glowTown], [gForts, this.glowForts], [gHold, this.glowHold]] as const) {
-      const mesh = add(b, m, false);
-      if (mesh) mesh.renderOrder = 2;
+    /** The houses one can walk to. */
+    const town: Mesh[] = [];
+    for (const [id, p] of parts) {
+      const mud = add(p.mud, this.mudMat, true);
+      if (mud && !id.startsWith('gardens') && id !== 'ruins') town.push(mud);
+      add(p.stone, this.stoneMat, true);
+      add(p.wood, this.woodMat, true);
+      for (const [b, m] of [[p.town, this.glowTown], [p.forts, this.glowForts], [p.hold, this.glowHold]] as const) {
+        const mesh = add(b, m, false);
+        if (mesh) mesh.renderOrder = 2;
+      }
     }
+    this.fewHearths();
 
     // ---- Interactables ---------------------------------------------------------
-    if (mudMesh) {
-      this.interactables.push({
-        id: 'madinah',
-        targets: [mudMesh],
-        maxDistance: 600,
-        isAvailable: () => true,
-        anchor: (out) => {
-          out.set(70, terrainHeight(70, 600) + 9, 600);
-          return true;
-        },
-      });
-    }
+    const [tx, tz] = SETTLEMENT.center;
+    this.interactables.push({
+      id: 'madinah',
+      targets: town,
+      maxDistance: 900,
+      isAvailable: () => true,
+      anchor: (out) => {
+        out.set(tx, terrainHeight(tx, tz + 60) + 9, tz + 60);
+        return true;
+      },
+    });
     const box = new BoxGeometry(1, 1, 1);
     this.geometries.push(box);
     const proxy = (x: number, y: number, z: number, sx: number, sy: number, sz: number, yaw: number): Mesh => {
@@ -216,7 +279,7 @@ export class Settlement implements SceneModule {
         return true;
       },
     });
-    const fortProxies = FORTS.map((f) => proxy(f.x, terrainHeight(f.x, f.z) + f.height / 2, f.z, f.size * 2, f.height, f.size * 2, f.yaw));
+    const fortProxies = FORTS.filter((f) => f.near).map((f) => proxy(f.x, terrainHeight(f.x, f.z) + f.height / 2, f.z, f.size * 2, f.height, f.size * 2, f.yaw));
     this.interactables.push({
       id: 'fortified-houses',
       targets: fortProxies,
@@ -232,7 +295,7 @@ export class Settlement implements SceneModule {
     const sy = terrainHeight(S.center[0], S.center[1]);
     this.interactables.push({
       id: 'strongholds',
-      targets: stoneMesh ? [proxy(S.center[0], sy + 6, S.center[1], S.halfX * 2, 14, S.halfZ * 2, S.yaw)] : [],
+      targets: [proxy(S.center[0], sy + 6, S.center[1], S.halfX * 2, 14, S.halfZ * 2, S.yaw)],
       maxDistance: 700,
       isAvailable: () => true,
       anchor: (out) => {
@@ -262,6 +325,7 @@ export class Settlement implements SceneModule {
     if (h.floors === 2) {
       const [ux, uz] = toWorld(h.x, h.z, h.yaw, -h.halfX * 0.25, -h.halfZ * 0.2);
       mud.box(ux, y0 + H + 1.3, uz, h.halfX * 1.1, 2.6, h.halfZ * 1.2, h.yaw, col);
+      this.obstacles.push({ kind: 'box', x: ux, z: uz, halfX: h.halfX * 0.55, halfZ: h.halfZ * 0.6, yaw: h.yaw, from: y0 + H, top: y0 + H + 2.6 });
     }
     // Roof beams (palm trunks) protruding under the roofline.
     const n = Math.max(2, Math.round(h.halfX * 0.9));
@@ -278,15 +342,17 @@ export class Settlement implements SceneModule {
     wood.box(wx, y0 + 1.9, wz, 0.55, 0.5, 0.06, h.yaw, DARK);
     const [gx, gz] = toWorld(h.x, h.z, h.yaw, dLx + (dLx > 0 ? -1.8 : 1.8), h.halfZ + 0.07);
     glow.box(gx, y0 + 1.9, gz, 0.42, 0.38, 0.03, h.yaw, GLOW);
-    this.obstacles.push({ kind: 'box', x: h.x, z: h.z, halfX: h.halfX, halfZ: h.halfZ, yaw: h.yaw });
+    this.obstacles.push({ kind: 'box', x: h.x, z: h.z, halfX: h.halfX, halfZ: h.halfZ, yaw: h.yaw, top: y0 + H + 0.6 });
+    const [beamX, beamZ] = toWorld(h.x, h.z, h.yaw, 0, h.halfZ + 0.23);
+    this.obstacles.push({ kind: 'box', x: beamX, z: beamZ, halfX: h.halfX, halfZ: 0.23, yaw: h.yaw, from: y0 + H - 0.44, top: y0 + H - 0.26 });
     if (h.seed % 3 === 0) {
       const [hx, hz] = toWorld(h.x, h.z, h.yaw, h.halfX * 0.4, -h.halfZ * 0.3);
       this.hearths.push(new Vector3(hx, y0 + H + 0.6, hz));
     }
 
     // A walled yard on the front with a frond shade.
-    if (h.yard) {
-      const depth = 5 + (h.seed % 4);
+    if (h.yard > 1.5) {
+      const depth = h.yard;
       const yc = tint(MUD[(h.seed + 2) % MUD.length], 0.9);
       const wallH = 1.7;
       const segs: Array<[number, number, number, number]> = [
@@ -298,19 +364,60 @@ export class Settlement implements SceneModule {
       for (const [lx, lz, sx, sz] of segs) {
         const [x, z] = toWorld(h.x, h.z, h.yaw, lx, lz);
         mud.box(x, terrainHeight(x, z) + wallH / 2 - 0.3, z, sx, wallH + 0.6, sz, h.yaw, yc);
-        this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: h.yaw });
+        this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: h.yaw, top: terrainHeight(x, z) + wallH });
       }
-      if (h.seed % 2 === 0) {
+      if (h.seed % 2 === 0 && depth > 3.4 && h.halfX > 2.8) {
         // Shade of palm fronds on four posts.
         const [sx, sz] = toWorld(h.x, h.z, h.yaw, -h.halfX * 0.4, h.halfZ + 2);
         const sy = terrainHeight(sx, sz);
         for (const [px, pz] of [[-1.3, -1], [1.3, -1], [-1.3, 1], [1.3, 1]] as const) {
           const [x, z] = toWorld(sx, sz, h.yaw, px, pz);
           wood.cylinder(x, sy + 1.2, z, 0.07, 0.09, 2.4, 5, WOOD);
+          this.obstacles.push({ kind: 'circle', x, z, r: 0.1, top: sy + 2.4 });
         }
+        this.obstacles.push({ kind: 'box', x: sx, z: sz, halfX: 1.5, halfZ: 1.2, yaw: h.yaw, from: sy + 2.39, top: sy + 2.51 });
         wood.box(sx, sy + 2.45, sz, 3.0, 0.12, 2.4, h.yaw, tint(FROND, 0.9 + rand() * 0.2));
       }
     }
+  }
+
+  /** The wall around a garden, with a gap for its gate. */
+  private gardenWall(g: Garden, mud: GeoBuilder): void {
+    const high = 1.55;
+    const thick = 0.42;
+    const col = tint(MUD[Math.abs(Math.round(g.x + g.z)) % MUD.length], 0.92);
+    const ground = g.near ? terrainHeight : reckonHeight;
+    const piece = (lx: number, lz: number, sx: number, sz: number): void => {
+      const [x, z] = toWorld(g.x, g.z, g.yaw, lx, lz);
+      const y = ground(x, z);
+      mud.box(x, y + high / 2 - 0.3, z, sx, high + 0.6, sz, g.yaw, col);
+      if (g.near) this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: g.yaw, top: y + high });
+    };
+    for (let side = 0; side < 4; side++) {
+      const flat = side % 2 === 0;
+      const long = flat ? g.w : g.d;
+      const off = ((flat ? g.d : g.w) / 2) * (side === 1 || side === 2 ? 1 : -1);
+      const gap = g.gate === side ? 1.4 : 0;
+      for (const [from, to] of gap ? [[-long / 2, -gap], [gap, long / 2]] : [[-long / 2, long / 2]]) {
+        // In lengths that follow the ground.
+        const n = Math.max(1, Math.round((to - from) / (g.near ? 11 : 24)));
+        const step = (to - from) / n;
+        for (let i = 0; i < n; i++) {
+          const at = from + (i + 0.5) * step;
+          if (flat) piece(at, off, step + 0.02, thick);
+          else piece(off, at, thick, step + 0.02);
+        }
+      }
+    }
+  }
+
+  /** Smoke rises where the town is seen from near: around the mosque and beside the strongholds. */
+  private fewHearths(): void {
+    const near = (at: readonly [number, number], n: number): Vector3[] =>
+      [...this.hearths].sort((a, b) => Math.hypot(a.x - at[0], a.z - at[1]) - Math.hypot(b.x - at[0], b.z - at[1])).slice(0, n);
+    const few = [...near(SETTLEMENT.center, 36), ...near(STRONGHOLDS.center, 8)];
+    this.hearths.length = 0;
+    this.hearths.push(...few);
   }
 
   private mosque(mud: GeoBuilder, wood: GeoBuilder): void {
@@ -324,7 +431,7 @@ export class Settlement implements SceneModule {
     const gap = 1.6;
     const wall = (x: number, z: number, sx: number, sz: number) => {
       mud.box(x, y0 + H / 2 - 0.3, z, sx, H + 0.6, sz, 0, col);
-      this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: 0 });
+      this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: 0, top: y0 + H });
     };
     wall(cx, cz + hz, hx * 2, 0.6); // south (qibla) wall
     wall(cx - (hx + gap) / 2, cz - hz, hx - gap, 0.6);
@@ -342,7 +449,11 @@ export class Settlement implements SceneModule {
         this.obstacles.push({ kind: 'circle', x, z, r: 0.22 });
       }
     }
-    wood.box(cx, y0 + 3.05, cz + hz - 5.6, hx * 2 - 0.8, 0.22, 10.6, 0, tint(FROND, 0.95));
+    const roof = (x: number, z: number, y: number, sx: number, sy: number, sz: number, colour: Color) => {
+      wood.box(x, y, z, sx, sy, sz, 0, colour);
+      this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw: 0, from: y - sy / 2, top: y + sy / 2 });
+    };
+    roof(cx, cz + hz - 5.6, y0 + 3.05, hx * 2 - 0.8, 0.22, 10.6, tint(FROND, 0.95));
     // A second, smaller shade on the north side.
     for (let c = -2; c <= 2; c++) {
       const x = cx + c * 3;
@@ -350,7 +461,7 @@ export class Settlement implements SceneModule {
       wood.cylinder(x, y0 + 1.4, z, 0.16, 0.19, 2.8, 7, tint(0x6a543e, 0.95));
       this.obstacles.push({ kind: 'circle', x, z, r: 0.22 });
     }
-    wood.box(cx, y0 + 2.85, cz - hz + 2.6, 13.5, 0.18, 4.2, 0, tint(FROND, 0.85));
+    roof(cx, cz - hz + 2.6, y0 + 2.85, 13.5, 0.18, 4.2, tint(FROND, 0.85));
   }
 
   private strongholds(stone: GeoBuilder, wood: GeoBuilder, glow: GeoBuilder): void {
@@ -363,7 +474,7 @@ export class Settlement implements SceneModule {
       const [x, z] = toWorld(cx, cz, yaw, lx, lz);
       const y = terrainHeight(x, z);
       stone.box(x, y + wallH / 2 - 0.5, z, sx, wallH + 1, sz, yaw, col);
-      this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw });
+      this.obstacles.push({ kind: 'box', x, z, halfX: sx / 2, halfZ: sz / 2, yaw, top: y + wallH });
     };
     const gz = S.gateLocalZ;
     const gw = 2.2;
@@ -386,6 +497,13 @@ export class Settlement implements SceneModule {
       const [hx, hz] = toWorld(cx, cz, yaw, -S.halfX - 0.2, gz + side * gw);
       leaf.position.set(hx, terrainHeight(hx, hz) - 0.05, hz);
       leaf.rotation.y = yaw;
+      this.obstacles.push({ kind: 'box', x: px, z: pz, halfX: 0.9, halfZ: 0.5, yaw, top: terrainHeight(px, pz) + 5.4 });
+      // The leaf while it is shut, and where it stands once it is open.
+      for (const open of [false, true]) {
+        const turn = yaw - (open ? side * GATE_OPEN : 0);
+        const [lx, lz] = toWorld(hx, hz, turn, 0, -side * gw * 0.5);
+        this.obstacles.push({ kind: 'box', x: lx, z: lz, halfX: 0.12, halfZ: gw * 0.5, yaw: turn, top: leaf.position.y + 3.4, when: () => this.env.strongholdsOpen > 0.5 === open });
+      }
       this.gateClosedYaw.push(yaw);
       leaf.userData.side = side;
       this.gateLeaves.push(leaf);
@@ -420,7 +538,7 @@ export class Settlement implements SceneModule {
         glow.box(gx, ty + h * wy, gz2, 0.34, 0.7, 0.08, yaw + 0.05 + ry, GLOW);
         wood.box(gx, ty + h * wy, gz2, 0.42, 0.8, 0.05, yaw + 0.05 + ry, DARK);
       }
-      this.obstacles.push({ kind: 'box', x, z, halfX: size, halfZ: size, yaw: yaw + 0.05 });
+      this.obstacles.push({ kind: 'box', x, z, halfX: size + 0.06, halfZ: size + 0.06, yaw: yaw + 0.05, top: ty + h + 0.8 });
       // Lookout spots on the roof.
       for (const [ox, oz] of [[-0.5, -0.5], [0.5, 0.4]] as const) {
         const [rx, rz] = toWorld(x, z, yaw, ox * size, oz * size);
@@ -439,6 +557,7 @@ export class Settlement implements SceneModule {
 
   update(ctx: FrameContext): void {
     const env = ctx.env;
+    this.env = env;
     const night = smoothstep(4, -6, env.sunElevation);
     this.glowTown.opacity = night * env.life * (1 - env.shelter * 0.7) * 0.9;
     this.glowForts.opacity = night * Math.max(env.life * 0.6, env.shelter) * 0.95;
@@ -447,7 +566,7 @@ export class Settlement implements SceneModule {
     const open = smoothstep(0, 1, env.strongholdsOpen);
     this.gateLeaves.forEach((leaf, i) => {
       const side = leaf.userData.side as number;
-      leaf.rotation.y = this.gateClosedYaw[i] - side * open * 1.35;
+      leaf.rotation.y = this.gateClosedYaw[i] - side * open * GATE_OPEN;
     });
   }
 

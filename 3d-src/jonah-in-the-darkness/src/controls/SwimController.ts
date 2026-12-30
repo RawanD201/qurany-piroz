@@ -4,25 +4,30 @@ import { clampPitch, wrapAngle } from './haram';
 import { MOVEMENT } from './haram/config';
 import type { ISwimController, InputSnapshot } from '../core/modules';
 import type { P3, StoryState } from '../core/types';
-import { BOUNDS, EYE_HEIGHT, terrainHeight } from '../world/layout';
+import { strokeY } from '../world/creatures/fishShape';
+import { BOUNDS, EYE_HEIGHT } from '../world/layout';
 import { waveHeight } from '../world/ocean/waves';
-import { CAVITY, insideCavity, whaleLocalToWorld, worldToWhaleLocal } from '../world/story';
+import { CAVITY, LIGHT_HALF, WHALE_LENGTH, WHALE_NOSE, insideCavity, whaleLocalToWorld, worldToWhaleLocal } from '../world/story';
+import type { Collision } from './Collision';
 
 /** Inside the fish there is little room: a third of the usual speed. */
 const INSIDE_PACE = 0.35;
 /** Double-clicking swims towards what one sees, up to this far, and stops this far before it (metres). */
 const GOAL_RANGE = 220;
 const GOAL_GAP = 1.5;
-/** Half extents of the fish's body for collision (ellipsoid, local frame). */
-const FISH = { rx: 3.4, ry: 3.6, rz: 17.5 };
-/** Ship hull box (local frame). */
-const SHIP = { hx: 3.8, y0: -2.2, y1: 6.5, hz: 12 };
+/** Room kept around the eyes (m): more than the camera's near plane reaches. */
+const ROOM = 0.35;
+/** The longest step that is taken at once, shorter than that room. */
+const STEP = 0.15;
+/** Distance kept from the middle of the light within the fish. */
+const LIGHT_ROOM = 0.6;
 
 /**
  * First-person explorer for free mode: swims where it looks under water,
  * hovers above the sea, walks on the shore, and — inside the great fish —
  * moves within the enclosed space in the fish's own frame. As quick and as
- * responsive as the walker of the Haram explorer.
+ * responsive as the walker of the Haram explorer. Nothing solid lets it through
+ * (Collision.ts): it slides along the ship, the fish, rocks and houses.
  */
 export class SwimController implements ISwimController {
   readonly position = new THREE.Vector3(-150, 6, 260);
@@ -49,11 +54,25 @@ export class SwimController implements ISwimController {
   private readonly right = new THREE.Vector3();
   private readonly p3: P3 = { x: 0, y: 0, z: 0 };
   private readonly p3b: P3 = { x: 0, y: 0, z: 0 };
+  private onFoot = false;
+  private readonly start = new THREE.Vector3();
+  private readonly last = new THREE.Vector3();
 
-  constructor(private readonly camera: THREE.PerspectiveCamera) {}
+  constructor(
+    private readonly camera: THREE.PerspectiveCamera,
+    private readonly air: Collision,
+  ) {}
 
   get inside(): boolean {
     return this._inside;
+  }
+
+  /** Whether the visitor is where the fish is about to swim: then it waits. */
+  get aheadOfFish(): boolean {
+    const w = this.story?.whale;
+    if (!w?.visible || this._inside) return false;
+    const p = worldToWhaleLocal(this.position, w.pos, w.yaw, w.pitch, this.p3b);
+    return p.z > 4 && p.z < WHALE_NOSE + 9 && (p.x / 6.8) ** 2 + (p.y / 4.5) ** 2 < 1;
   }
 
   get moveIntensity(): number {
@@ -90,6 +109,8 @@ export class SwimController implements ISwimController {
     }
     if (jump) {
       (this._inside ? this.local : this.position).copy(this.goal);
+      if (this._inside) this.keepInside();
+      else this.constrain();
       this.halt();
       return true;
     }
@@ -148,28 +169,39 @@ export class SwimController implements ISwimController {
 
   private medium(): 'water' | 'air' | 'land' {
     const p = this.position;
-    const ground = terrainHeight(p.x, p.z);
-    if (ground > -0.3 && p.y < ground + EYE_HEIGHT + 2.5) return 'land';
+    const floor = this.air.floorAt(p.x, p.y, p.z);
+    if (floor > -0.3 && p.y < floor + EYE_HEIGHT + 2.5) return 'land';
     const sea = this.story ? waveHeight(p.x, p.z, this.waveT, this.story.sea) : 0;
     return p.y < sea ? 'water' : 'air';
   }
 
   private updateOutside(dt: number, input: InputSnapshot): void {
     if (dt <= 0) return;
+    const p = this.position;
     const m = this.medium();
     const speed = this.speedOf(input);
+    const land = (this.onFoot = m === 'land');
+    // Something may have come to where the visitor is: the ship on the swell, or the fish.
+    if (!this.air.settle(p, ROOM, land)) this.air.free(p, ROOM);
     // Forward follows the gaze (including pitch) except when walking on land.
-    this.wanted(dt, input, speed, this.position, m === 'land');
-    this.position.addScaledVector(this.vel, dt);
-
-    // On land: settle onto the ground unless rising.
-    const p = this.position;
-    const ground = terrainHeight(p.x, p.z);
-    if (m === 'land' && input.moveZ <= 0) {
-      const eye = Math.max(ground, 0) + EYE_HEIGHT;
-      p.y += (eye - p.y) * damp(6, dt);
+    this.wanted(dt, input, speed, p, land);
+    this.start.copy(p);
+    const steps = Math.max(1, Math.ceil((this.vel.length() * dt) / STEP));
+    for (let i = 0; i < steps; i++) {
+      this.last.copy(p);
+      p.addScaledVector(this.vel, dt / steps);
+      // On land: settle onto the ground unless rising.
+      if (land && input.moveZ <= 0) {
+        const eye = Math.max(this.air.floorAt(p.x, p.y, p.z), 0) + EYE_HEIGHT;
+        p.y += (eye - p.y) * damp(6, dt / steps);
+      }
+      this.keepWithin();
+      // Slide along what is in the way; stop where there is no room.
+      if (!this.air.settle(p, ROOM, land)) p.copy(this.last);
     }
-    this.constrain();
+    // No faster than one really gets on, or it would push on against a wall.
+    const went = this.start.distanceTo(p) / dt;
+    if (went < this.vel.length()) this.vel.copy(p).sub(this.start).divideScalar(dt);
     this.intensity = clamp(this.vel.length() / speed, 0, 1);
   }
 
@@ -178,25 +210,45 @@ export class SwimController implements ISwimController {
     const speed = this.speedOf(input) * INSIDE_PACE;
     this.wanted(dt, input, speed, this.local, false);
     this.local.addScaledVector(this.vel, dt);
-    // Stay within the enclosed space (scaled ellipsoid).
-    const ex = (this.local.x - CAVITY.x) / (CAVITY.rx * 0.78);
-    const ey = (this.local.y - CAVITY.y) / (CAVITY.ry * 0.7);
-    const ez = (this.local.z - CAVITY.z) / (CAVITY.rz * 0.85);
-    const r = Math.hypot(ex, ey, ez);
-    if (r > 1) {
-      this.local.set(CAVITY.x + (ex / r) * CAVITY.rx * 0.78, CAVITY.y + (ey / r) * CAVITY.ry * 0.7, CAVITY.z + (ez / r) * CAVITY.rz * 0.85);
-      this.vel.multiplyScalar(0.3);
-    }
+    if (this.keepInside()) this.vel.multiplyScalar(0.3);
     this.intensity = clamp(this.vel.length() / speed, 0, 1);
   }
 
-  /** Bounds, ground, the fish's body and the ship's hull. */
-  private constrain(): void {
+  /** Stays within the enclosed space, whose walls move with the stroke, and goes round the light. True when it had to turn aside. */
+  private keepInside(): boolean {
+    const { local: p } = this;
+    const st = this.story;
+    const l = st?.light.local;
+    let turned = false;
+    if (l) {
+      const dx = p.x - l.x;
+      const dz = p.z - l.z;
+      const d = Math.hypot(dx, dz);
+      if (d < LIGHT_ROOM && p.y < l.y + LIGHT_HALF + 0.3) {
+        turned = true;
+        const k = LIGHT_ROOM / Math.max(d, 1e-4);
+        p.x = l.x + (d < 1e-4 ? 0 : dx * k);
+        p.z = l.z + (d < 1e-4 ? -LIGHT_ROOM : dz * k);
+      }
+    }
+    // A scaled ellipsoid.
+    const lift = st ? strokeY((WHALE_NOSE - p.z) / WHALE_LENGTH, st.whale.phase, st.whale.stroke) : 0;
+    const ex = (p.x - CAVITY.x) / (CAVITY.rx * 0.78);
+    const ey = (p.y - CAVITY.y - lift) / (CAVITY.ry * 0.7);
+    const ez = (p.z - CAVITY.z) / (CAVITY.rz * 0.85);
+    const r = Math.hypot(ex, ey, ez);
+    if (r <= 1) return turned;
+    p.set(CAVITY.x + (ex / r) * CAVITY.rx * 0.78, CAVITY.y + lift + (ey / r) * CAVITY.ry * 0.7, CAVITY.z + (ez / r) * CAVITY.rz * 0.85);
+    return true;
+  }
+
+  /** Bounds, the ground and the water's surface. */
+  private keepWithin(): void {
     const p = this.position;
     p.x = clamp(p.x, BOUNDS.minX, BOUNDS.maxX);
     p.z = clamp(p.z, BOUNDS.minZ, BOUNDS.maxZ);
     p.y = clamp(p.y, BOUNDS.minY, BOUNDS.maxY);
-    const ground = terrainHeight(p.x, p.z);
+    const ground = this.air.groundHeight(p.x, p.z);
     const minY = ground >= 0 ? ground + EYE_HEIGHT * 0.9 : ground + 1.0;
     if (p.y < minY) {
       p.y = minY;
@@ -206,48 +258,15 @@ export class SwimController implements ISwimController {
     if (!st) return;
     // Keep the eye off the very surface of the water (it would cut the view in half).
     const sea = waveHeight(p.x, p.z, this.waveT, st.sea);
-    if (ground < -0.5 && Math.abs(p.y - sea) < 0.35) p.y = sea + (p.y >= sea ? 0.35 : -0.35);
-    const w = st.whale;
-    if (w.visible) {
-      this.p3.x = p.x;
-      this.p3.y = p.y;
-      this.p3.z = p.z;
-      worldToWhaleLocal(this.p3, w.pos, w.yaw, w.pitch, this.p3b);
-      const ex = this.p3b.x / FISH.rx;
-      const ey = this.p3b.y / FISH.ry;
-      const ez = this.p3b.z / FISH.rz;
-      const r = Math.hypot(ex, ey, ez);
-      if (r < 1 && r > 1e-4) {
-        this.p3b.x = (ex / r) * FISH.rx;
-        this.p3b.y = (ey / r) * FISH.ry;
-        this.p3b.z = (ez / r) * FISH.rz;
-        whaleLocalToWorld(this.p3b, w.pos, w.yaw, w.pitch, this.p3);
-        p.set(this.p3.x, this.p3.y, this.p3.z);
-        this.vel.multiplyScalar(0.2);
-      }
-    }
-    const s = st.ship;
-    if (s.visible) {
-      const dx = p.x - s.pos.x;
-      const dz = p.z - s.pos.z;
-      const c = Math.cos(s.yaw);
-      const sn = Math.sin(s.yaw);
-      const lx = dx * c - dz * sn;
-      const lz = dx * sn + dz * c;
-      const ly = p.y - s.pos.y;
-      if (Math.abs(lx) < SHIP.hx && Math.abs(lz) < SHIP.hz && ly > SHIP.y0 && ly < SHIP.y1) {
-        // Push out sideways (the nearest face in the horizontal plane).
-        const px = SHIP.hx - Math.abs(lx);
-        const pz = SHIP.hz - Math.abs(lz);
-        let nlx = lx;
-        let nlz = lz;
-        if (px < pz) nlx = Math.sign(lx || 1) * SHIP.hx;
-        else nlz = Math.sign(lz || 1) * SHIP.hz;
-        p.x = s.pos.x + nlx * c + nlz * sn;
-        p.z = s.pos.z - nlx * sn + nlz * c;
-        this.vel.multiplyScalar(0.2);
-      }
-    }
+    // Where it is shallow there is no room below it.
+    if (ground < -0.5 && Math.abs(p.y - sea) < 0.35) p.y = sea + (p.y >= sea || sea - 0.35 < minY ? 0.35 : -0.35);
+  }
+
+  /** A place with room, for someone who is set down here. */
+  private constrain(): void {
+    this.keepWithin();
+    const p = this.position;
+    if (!this.air.settle(p, ROOM, this.onFoot)) this.air.free(p, ROOM);
   }
 
   private writeCamera(): void {
@@ -271,6 +290,7 @@ export class SwimController implements ISwimController {
   teleport(x: number, y: number, z: number, yawRad: number, pitchRad = 0): void {
     this._inside = false;
     this.position.set(x, y, z);
+    this.onFoot = this.medium() === 'land';
     this.yaw = yawRad;
     this.pitch = clampPitch(pitchRad);
     this.halt();
@@ -303,6 +323,7 @@ export class SwimController implements ISwimController {
         this.euler.setFromQuaternion(this.q, 'YXZ');
         this.yaw = this.euler.y;
         this.pitch = clampPitch(this.euler.x);
+        this.keepInside();
         this.halt();
         this.writeCamera();
         return;
@@ -313,6 +334,7 @@ export class SwimController implements ISwimController {
     this.yaw = this.euler.y;
     this.pitch = clampPitch(this.euler.x);
     this.position.copy(camera.position);
+    this.onFoot = this.medium() === 'land';
     this.halt();
     this.constrain();
     this.writeCamera();

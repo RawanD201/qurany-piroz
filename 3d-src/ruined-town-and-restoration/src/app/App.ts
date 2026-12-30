@@ -6,6 +6,8 @@ import { Collision } from '../controls/Collision';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { Bodies } from '../controls/solid/bodies';
+import { CameraGuard } from '../controls/solid/guard';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, degToRad, easeInOutSine, smooth01 } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
@@ -25,7 +27,7 @@ import type {
 } from '../core/types';
 import { HotspotMarkers } from '../interaction/HotspotMarkers';
 import { Picker } from '../interaction/Picker';
-import { CameraRig } from '../narrative/CameraRig';
+import { CAMERA_ROOM, CameraRig } from '../narrative/CameraRig';
 import { CHAPTERS, RESTORATION_CHAPTER } from '../narrative/chapters';
 import { Director } from '../narrative/Director';
 import { HOTSPOTS, VIEWPOINTS, VIEWPOINT_IDS } from '../narrative/hotspots';
@@ -38,6 +40,7 @@ import { sampleGrid } from '../world/heightGrid';
 import { LOCATIONS, TOWN_RADIUS } from '../world/layout';
 import { Provisions } from '../world/props/Provisions';
 import { RuinedTown } from '../world/ruins/RuinedTown';
+import { createFooting } from '../world/ruins/footing';
 import { createSharedUniforms, type SharedUniforms } from '../world/sharedUniforms';
 import { createGroundDetailTexture, createGroundMapTexture, createStoneTextures } from '../world/textures';
 import type { WebGLSupport } from './capabilities';
@@ -104,6 +107,10 @@ export class App {
   private markers!: HotspotMarkers;
   private input!: InputManager;
   private collision!: Collision;
+  /** Where the man and his donkey are at this moment. */
+  private readonly bodies = new Bodies();
+  /** Keeps the story's camera out of everything. */
+  private guard!: CameraGuard;
   private player!: PlayerController;
   private picker!: Picker;
   private rig!: CameraRig;
@@ -220,16 +227,25 @@ export class App {
 
     this.ui.setLoading(0.8, t('loading.effects'));
     await nextFrame();
-    this.birds = new Birds({ shared: this.shared, groundAt, scale: this.quality.particleScale });
     this.markers = new HotspotMarkers({
       shared: this.shared,
       defs: HOTSPOTS,
       groundAt,
       isAvailable: (def) => this.markerAvailable(def),
     });
-    this.scene.add(this.birds.object, this.markers.object);
+    this.scene.add(this.markers.object);
 
-    this.collision = new Collision(grid, this.quality.vegetationScale);
+    this.collision = new Collision(grid, this.quality.vegetationScale, createFooting(grid, this.town.mounds, this.town.solids));
+    this.collision.add(this.town.solids);
+    this.collision.add(this.env.vegetation.solids);
+    this.collision.bodies = this.bodies;
+    this.guard = new CameraGuard(this.collision, CAMERA_ROOM);
+    // The birds choose their height by the trees as they are when all is green and grown.
+    this.life = 1;
+    this.years = 100;
+    this.showYears();
+    this.birds = new Birds({ shared: this.shared, groundAt, scale: this.quality.particleScale, blockedAt: (x, y, z, r) => this.collision.blockedAt(x, y, z, r) });
+    this.scene.add(this.birds.object);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -258,7 +274,7 @@ export class App {
       groundHeight: (x, z) => groundAt(x, z),
       isRestored: () => this.life > 0.5,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out), guard: this.guard });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -357,6 +373,8 @@ export class App {
       this.provisions.setVisible(s.provisions, true);
       this.years = s.years;
       this.setLife(s.life, 0);
+      this.showYears();
+      this.enterBodies();
       this.yearsHideTimer = 0;
       this.ui?.setYears(null);
       this.ui?.showKeyVerse(null);
@@ -432,10 +450,21 @@ export class App {
       this.life = lt.from + (lt.to - lt.from) * k;
       if (lt.t >= lt.dur) this.lifeTween = null;
     }
+    this.showYears();
+    this.birds.life = this.life;
+  }
+
+  /** The land and the growing tree as they are after so many years. */
+  private showYears(): void {
     this.shared.uLife.value = this.life;
     this.shared.uYears.value = this.years / 100;
     this.env.vegetation.setYears(this.years / 100);
-    this.birds.life = this.life;
+  }
+
+  private enterBodies(): void {
+    this.bodies.begin();
+    this.traveller.enter(this.bodies);
+    this.donkey.enter(this.bodies);
   }
 
   // ======================================================================== modes
@@ -792,6 +821,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.guard.keep(this.camera.position, realDt * speed);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -844,6 +874,7 @@ export class App {
     this.donkey.leader = this.traveller.state === 'arriving' ? { x: this.traveller.getFocus(this.tmpV).x, z: this.tmpV.z, walking: this.traveller.walking } : null;
     this.donkey.ropeTarget = this.traveller.state === 'arriving' ? this.traveller.hand : this.donkey.state === 'tethered' ? this.treeTie : null;
     this.donkey.update(ctx);
+    this.enterBodies();
     this.provisions.update(ctx);
     this.birds.update(ctx);
     this.markers.update(ctx);

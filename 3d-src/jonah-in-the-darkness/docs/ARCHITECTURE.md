@@ -114,16 +114,25 @@ Static, path, orbit and follow shots. Shots may be expressed in the fish's
 moving frame (`frame: 'whale'`) — this is how the camera starts within the
 darkness and pulls back through the body, the deep sea and the surface in one
 move (with short fades where it passes the body and the water surface).
-Large jumps between chapters cut instead of blending. Reduced motion holds
-gentle near-static framings.
+Large jumps between chapters cut instead of blending, and so do ways on which
+something solid lies: every chapter begins in black, so the cut is not seen.
+`controls/solid/guard.ts` finds the open ways and keeps the camera out of
+whatever would come too near. Reduced motion holds gentle near-static framings.
 
 ## Free exploration (`controls/SwimController.ts`)
 
 Swim where you look under water, hover above the sea, walk on land
-(ground-following); Space/Q and Z (or ▲ ▼ on touch) rise and sink. Collision
-with the terrain, bounds, the fish's body and the ship's hull. "Enter the
+(ground-following); Space/Q and Z (or ▲ ▼ on touch) rise and sink. "Enter the
 darkness" switches to the fish's local frame, constrained inside the
 enclosed space.
+
+Nothing solid lets the visitor through (`controls/Collision.ts`): they slide
+along it. Rocks, houses, the jetty, the plant and the ship record their bodies
+where they are drawn (`world/solids.ts`; the ship in its own frame, with its
+sail and ropes, its laden deck closed as a whole), the fish's body bends with
+its stroke (`creatures/fishShape.ts`), and the ground is the mesh as it is drawn
+(`Terrain.heightAt`). One goes round the light, too. The fish waits for a visitor
+who is before it.
 
 ## Sound
 
@@ -168,4 +177,6 @@ key-verse card, captions and narration never overlap.
 `npm run check` (typecheck, lint, Vitest, content validation) and
 `npm run build`. In development, `window.__app` exposes the App; `__app.step(s)`
 advances the world deterministically and `__app.debugCam` places the camera,
-for inspection.
+for inspection. `tests/solid.test.ts` plays the story and explores without a
+renderer and `tests/shapes.test.ts` compares the bodies with what is drawn, so
+that nothing passes through anything.

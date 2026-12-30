@@ -40,6 +40,58 @@ export interface Plant {
   rot: number;
 }
 
+/** How a plant's shape is spread over its height: circles one over another, before it is scaled and set down. */
+export interface Layer {
+  x: number;
+  z: number;
+  r: number;
+  from: number;
+  to: number;
+}
+
+/** The outline of some shapes together, in layers `step` metres high. */
+export function layersOf(shapes: readonly BufferGeometry[], step: number): Layer[] {
+  // Of each layer: least x and z, greatest x and z.
+  const rows = new Map<number, [number, number, number, number]>();
+  for (const g of shapes) {
+    const p = g.getAttribute('position');
+    const n = g.index ? g.index.count : p.count;
+    for (let t = 0; t + 2 < n; t += 3) {
+      const v = [0, 1, 2].map((k) => (g.index ? g.index.getX(t + k) : t + k));
+      const ys = v.map((i) => p.getY(i));
+      for (let y = Math.floor(Math.min(...ys) / step); y <= Math.floor(Math.max(...ys) / step); y++) {
+        let row = rows.get(y);
+        if (!row) rows.set(y, (row = [Infinity, Infinity, -Infinity, -Infinity]));
+        for (const i of v) {
+          row[0] = Math.min(row[0], p.getX(i));
+          row[1] = Math.min(row[1], p.getZ(i));
+          row[2] = Math.max(row[2], p.getX(i));
+          row[3] = Math.max(row[3], p.getZ(i));
+        }
+      }
+    }
+  }
+  return [...rows].map(([y, [x0, z0, x1, z1]]) => ({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: (x1 - x0 + z1 - z0) / 4, from: y * step, to: (y + 1) * step }));
+}
+
+/** How far each kind is sunk, so that nothing floats over sloping ground (metres). */
+const SINK: Record<PlantKind, number> = { palm: 0.12, tree: 0.12, shrub: 0.12, tuft: 0.12, reed: 0.12, rock: 0.28 };
+
+/** Repeatable small variations from where a plant stands. */
+const vary = (x: number, z: number, k: number): number => {
+  const s = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453;
+  return s - Math.floor(s);
+};
+
+const euler = new Euler();
+/** How a plant stands: sunk a little, leaning a little, each of its own size. */
+export function standing(kind: PlantKind, p: Plant, ground: (x: number, z: number) => number, pos: Vector3, turn: Quaternion, size: Vector3): void {
+  const tilt = (vary(p.x, p.z, 1) - 0.5) * (kind === 'rock' ? 0.7 : 0.12);
+  turn.setFromEuler(euler.set(tilt, p.rot, tilt * 0.5));
+  pos.set(p.x, ground(p.x, p.z) - SINK[kind] * (kind === 'rock' ? p.scale : 1), p.z);
+  size.set(p.scale, p.scale * (kind === 'palm' ? 1 : 0.86 + vary(p.x, p.z, 3) * 0.24), p.scale * (kind === 'rock' ? 0.75 + vary(p.x, p.z, 2) * 0.5 : 1));
+}
+
 export interface FloraOptions {
   uniforms: PlantUniforms;
   level: 'low' | 'medium' | 'high';
@@ -143,6 +195,8 @@ export class Flora {
   private readonly materials: Material[] = [];
   private readonly leaves: DataTexture;
   private readonly farAt: number;
+  /** The outlines of what is large enough to stand in the way; which of a kind's shapes a plant has does not matter. */
+  readonly layers: Partial<Record<PlantKind, Layer[]>> = {};
 
   constructor(o: FloraOptions) {
     this.object.name = 'Flora';
@@ -164,14 +218,13 @@ export class Flora {
       far: (() => BufferGeometry[]) | null;
       mat: () => MeshStandardMaterial;
       cast: boolean;
-      sink: number;
     }
     const looks: Record<PlantKind, Look> = {
-      palm: { near: () => [buildPalm(low ? 13 : 19)], far: () => [buildPalm(12)], mat: () => plant(1.1, 9, true), cast: true, sink: 0.12 },
-      tree: { near: () => (low ? [buildTree(70, 0)] : [buildTree(150, 0), buildTree(150, 1)]), far: () => [buildTree(64, 0), buildTree(64, 1)], mat: () => plant(0.4, 7, true), cast: true, sink: 0.12 },
-      shrub: { near: () => [buildShrub(low ? 18 : 34)], far: () => [buildShrub(15)], mat: () => plant(0.16, 1.3, true), cast: fine, sink: 0.12 },
-      tuft: { near: () => [buildTuft(low ? 7 : 11)], far: null, mat: () => plant(0.3, 0.8, false), cast: false, sink: 0.12 },
-      reed: { near: () => [buildReeds(low ? 9 : 18)], far: () => [buildReeds(8)], mat: () => plant(0.32, 2.2, false), cast: fine, sink: 0.12 },
+      palm: { near: () => [buildPalm(low ? 13 : 19)], far: () => [buildPalm(12)], mat: () => plant(1.1, 9, true), cast: true },
+      tree: { near: () => (low ? [buildTree(70, 0)] : [buildTree(150, 0), buildTree(150, 1)]), far: () => [buildTree(64, 0), buildTree(64, 1)], mat: () => plant(0.4, 7, true), cast: true },
+      shrub: { near: () => [buildShrub(low ? 18 : 34)], far: () => [buildShrub(15)], mat: () => plant(0.16, 1.3, true), cast: fine },
+      tuft: { near: () => [buildTuft(low ? 7 : 11)], far: null, mat: () => plant(0.3, 0.8, false), cast: false },
+      reed: { near: () => [buildReeds(low ? 9 : 18)], far: () => [buildReeds(8)], mat: () => plant(0.32, 2.2, false), cast: fine },
       rock: {
         near: () => [buildRock(low ? 1 : 3)],
         far: () => [buildRock(1)],
@@ -182,21 +235,14 @@ export class Flora {
           return m;
         },
         cast: true,
-        sink: 0.28,
       },
     };
 
     const m4 = new Matrix4();
     const quat = new Quaternion();
-    const euler = new Euler();
     const pos = new Vector3();
     const scl = new Vector3();
     const tint = new Color();
-    // Repeatable small variations from where a plant stands.
-    const vary = (x: number, z: number, k: number): number => {
-      const s = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453;
-      return s - Math.floor(s);
-    };
     for (const kind of Object.keys(looks) as PlantKind[]) {
       const list = o.plants[kind];
       if (!list?.length) continue;
@@ -204,6 +250,7 @@ export class Flora {
       const near = look.near();
       const far = low || !look.far ? null : look.far();
       this.geometries.push(...near, ...(far ?? []));
+      if (kind === 'palm' || kind === 'tree' || kind === 'shrub') this.layers[kind] = layersOf([...near, ...(far ?? [])], kind === 'shrub' ? 0.5 : 1);
       const mat = look.mat();
       const cast = o.shadows && look.cast;
       const buckets = new Map<string, Plant[]>();
@@ -217,12 +264,8 @@ export class Flora {
         const variant = Number(key.split(',')[0]);
         const mesh = new InstancedMesh(near[variant], mat, some.length);
         some.forEach((p, i) => {
-          const tilt = (vary(p.x, p.z, 1) - 0.5) * (kind === 'rock' ? 0.7 : 0.12);
-          quat.setFromEuler(euler.set(tilt, p.rot, tilt * 0.5));
-          // Sunk a little, so that nothing floats over sloping ground.
-          pos.set(p.x, o.ground(p.x, p.z) - look.sink * (kind === 'rock' ? p.scale : 1), p.z);
+          standing(kind, p, o.ground, pos, quat, scl);
           const v = vary(p.x, p.z, 2);
-          scl.set(p.scale, p.scale * (kind === 'palm' ? 1 : 0.86 + vary(p.x, p.z, 3) * 0.24), p.scale * (kind === 'rock' ? 0.75 + v * 0.5 : 1));
           mesh.setMatrixAt(i, m4.compose(pos, quat, scl));
           mesh.setColorAt(i, tint.setRGB(0.8 + v * 0.36, 0.84 + v * 0.24, 0.78 + (1 - v) * 0.24));
         });

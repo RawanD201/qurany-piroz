@@ -11,7 +11,7 @@ export const uiEn = {
 
   'loading.title': 'Preparing the scene',
   'loading.terrain': 'Shaping Mount Uhud and the plain…',
-  'loading.settlements': 'Pitching the camp and building Medina in the distance…',
+  'loading.settlements': 'Pitching the camp and building the quarters of Medina…',
   'loading.people': 'Placing the silhouettes…',
   'loading.effects': 'Preparing the sky…',
   'loading.ready': 'Ready',
@@ -165,7 +165,7 @@ export const uiEn = {
   'about.labels': 'Four kinds of statement',
   'about.reconstruction': 'What is reconstructed',
   'about.reconstructionText':
-    'The shape of the land and the distances; the positions and formations of the forces and the paths they take; the number of silhouettes (representative only); clothing, colours, tents, the standards and Medina’s houses; the times of day the sources do not give; the dust; the stones at the resting place of the fallen; and all sounds.',
+    'The land is that of the simulation “Madinah (Yathrib)”, in its true size: heights from SRTM (NASA, read through opentopodata.org), smoothed where the modern city has changed them; mountains, the bed of Qanāh and the places still known from OpenStreetMap (© OpenStreetMap contributors, ODbL); the quarters where scholars’ maps have them. Reconstructed are: the shape of the archers’ hill, which the measurements are too coarse to show, and the finer rocks; the positions and formations of the forces and the paths they take; the number of silhouettes (representative only); clothing, colours, tents, the standards and Medina’s houses, lanes and groves; the times of day the sources do not give; the dust; the stones at the resting place of the fallen; and all sounds.',
   'about.depiction': 'Depiction',
   'about.depictionText':
     'The Prophet Muhammad ﷺ is not depicted: a soft light without shape or features marks where he is reported to have been, as an artistic symbol only. No other prophet appears. Companions and opponents are faceless silhouettes; none is singled out or given words beyond what the sources report.',

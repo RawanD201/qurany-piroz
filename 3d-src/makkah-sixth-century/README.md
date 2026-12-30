@@ -4,6 +4,14 @@ Makkah about 600 CE, to walk through or fly over as one likes: the Kaaba in its
 valley, 69 numbered places, the lanes, markets, houses, tents, pens and mountains, by
 day and by night. Built with Three.js; runs in any browser with WebGL 2.
 
+It has **two times**, and the visitor changes between them on the opening screen, in the
+settings or in the menu, without loading the page again (`src/core/era.ts`, `?era=before|after`):
+
+- **Before the Prophet’s mission** (about 605 CE): with the idols inside the Kaaba and around
+  it, by Zamzam, on al-Safa and al-Marwa and in the lower part of the town.
+- **After the Prophet** (as it has been since 630 CE): the same town without any idol. This is
+  the first one shown.
+
 - **The town** follows the map "Makkah in 600 CE" by Binimad Al-Ateeqi, from the book
   *Makkah at the Time of Prophet Muhammad (PBUH)*, in its Kurdish edition translated by
   Aland Kawa Ali. Mountains, lanes, houses, tents, courtyards, trees and markets were
@@ -23,14 +31,23 @@ day and by night. Built with Three.js; runs in any browser with WebGL 2.
 - The Prophet ﷺ, his Companions and the angels are never shown. The people in the streets
   are nobody in particular and have no faces; the sanctuary is left empty of people
   (tested). House panels tell whose house stood there, never show who lived in it.
-- No idols and no weapons. Clothes, tents and awnings keep the natural colours of wool,
-  linen, hair and hide.
+- Idols stand only in the time before the Prophet’s mission, and nobody is shown worshipping
+  them. The number (360) and the names, places and gifts come from Sahih al-Bukhari (2478, 4287,
+  4288), Ibn al-Kalbi and al-Azraqi. What most of them looked like is not known: their shapes are a
+  reconstruction from the standing stones and figures of Arabia, and the texts say so.
+- The pictures that were in the Kaaba, which the reports say showed prophets and angels, are left
+  out in both times.
+- No weapons. The arrows before Hubal are the lots that Ibn al-Kalbi describes. Clothes, tents and
+  awnings keep the natural colours of wool, linen, hair and hide.
+- Nothing passes through anything solid: neither the visitor, nor the camera, nor people and
+  animals (`src/world/solids.ts`, tested in both times).
 - Reports are attributed (al-Bukhari with number, Ibn Ishaq, al-Azraqi and others).
 
 ## Languages
 
 English, Central Kurdish and Arabic: `src/i18n/<en|ckb|ar>/`. `?lang=` in the address or
-the visitor's choice decides. Tests check that all three have the same entries.
+the visitor's choice decides. Tests check that all three have the same entries. `earlier.ts` holds
+what is said instead when the idols stand.
 
 ## Run, check, build
 
@@ -54,13 +71,15 @@ built by `scripts/sync-3d-simulations.mjs makkah-sixth-century` into `/3d/`, and
 |---|---|
 | `src/world/makkahMap.ts` | Everything read from the map, in metres from the Kaaba |
 | `src/world/makkahPlaces.ts`, `places.ts` | The named places, their kinds and numbers |
+| `src/world/idolPlan.ts`, `Idols.ts` | Where the idols stand, and how they are made |
+| `src/world/solids.ts`, `walkWorld.ts` | What nobody can pass through |
 | `src/world/town/` | Houses, tents, pens, markets, wells built from the map |
 | `src/world/terrainHeight.ts`, `reliefData.ts` | The land: the map's mountains and the real heights beyond |
 | `src/sky/` | Astronomy, stars, the clock and the light of the moment |
 | `src/life/` | Townspeople, animals, caravans and birds, and the ways they take |
 | `src/figures/`, `src/plants/` | People, animals and plants |
 | `src/ui/` | Interface, map and sky dial |
-| `tests/` | The three languages, the sky and the world |
+| `tests/` | The three languages, the sky, the world and its solid things; `*.before.test.ts` run the same tests with the idols |
 
 Axes: `+x` is east, `-z` is north, one unit is a metre, and the middle of the Kaaba is the
 origin. The map draws the town at about half its true length, and the town here keeps the

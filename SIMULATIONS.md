@@ -15,11 +15,15 @@ Makkah in the 6th century, Madinah (Yathrib) and the Quranic 3D simulations, eac
 - **Makkah (6th century):** `/3d/makkah-sixth-century/` is a free walk through the town of about
   600 CE, not an account from the Quran, so it has a button of its own beside the Haram. Its id is
   in `QPPlaces`, and its words are `index.makkah` and `index.makkahNote` in `i18n.js` and `i18n/`.
+  It has two times (`?era=before` and `?era=after`): before the Prophet's mission, with the idols inside the
+  Kaaba and around it, and after him, without any idol, which is shown first.
 - **Madinah (Yathrib):** `/3d/madinah-yathrib/` is the same kind of walk through the oasis on the eve of
   the Hijrah, about 622 CE: its clans, tower-houses, palm gardens, lava fields and valleys. No map of that
   century is known, so where the clans lived is put together from scholars' maps and the old descriptions,
   and each place says how sure it is; houses, gardens and lanes are invented. The Prophet's Mosque is not
-  there yet, only the ground it was built on. `README.md` in the project names the sources. Its id is in
+  there yet, only the ground it was built on. `?era=after` shows the same oasis about 630 CE, with the
+  emigrants' houses, the new market, the cemetery of al-Baqiʿ and the trench; the mosque is not drawn
+  there either, on purpose, and the page says so. `README.md` in the project names the sources. Its id is in
   `QPPlaces` too, and its words are `index.madinah` and `index.madinahNote`.
 - **Layout:** the Haram, Makkah and Madinah are three banners at the top, and the accounts follow in three groups
   (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill
@@ -32,6 +36,11 @@ Makkah in the 6th century, Madinah (Yathrib) and the Quranic 3D simulations, eac
   The code is in `3d-src/shared-controls/` beside the projects, and each project has a copy in
   `src/controls/haram/`. A wheel or two fingers on a trackpad zoom, and dragging turns the view. If the
   Haram's controls change (`haram-src/`), change them there too; its README says how.
+- **Solid things:** the visitor, the cameras of the stories, people and animals do not go through walls, houses,
+  trees, rocks or each other. The code is in `3d-src/shared-controls/solid/`, with a copy in every
+  story's `src/controls/solid/` (Makkah and Madinah have `src/world/solids.ts`); `tests/solid.test.ts` in each plays the story through and checks it.
+- **Madinah's map:** the Battle of the Trench and the Battle of Uhud stand on the map of Madinah (Yathrib),
+  in its true size. Change it there and run `node 3d-src/shared-madinah/share.mjs`; its README says how.
 - **Rebuilding:** after changing a simulation, run
   `node scripts/sync-3d-simulations.mjs <id>` (or no id for all; `--src <path>` if the projects
   are elsewhere). Each is built with `--base /3d/<id>/`, and its "Return to the website" link

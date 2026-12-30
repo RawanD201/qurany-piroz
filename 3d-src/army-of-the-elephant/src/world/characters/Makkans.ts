@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { type Blocked, type XZ, cleared } from '../../controls/solid/detour';
+import { type Body, Throng, apart, body } from '../../controls/solid/throng';
 import { damp, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, MakkansState, QualityProfile } from '../../core/types';
@@ -11,7 +13,6 @@ import {
   SANCTUARY_RADIUS,
   SHELF,
   WEST_VALLEY,
-  type XZ,
   houses,
   pointOnPolyline,
   toWorld,
@@ -21,8 +22,10 @@ import { ROBE_COLORS, figureGeometry, figureMaterial } from './figures';
 
 interface Person {
   visible: boolean;
-  x: number;
-  z: number;
+  body: Body;
+  /** Where somebody who stands belongs; if he had to make room, he goes back there. */
+  homeX: number;
+  homeZ: number;
   heading: number;
   path: XZ[];
   seg: number;
@@ -33,6 +36,9 @@ interface Person {
   face: number | null;
   wait: number;
 }
+
+/** Room for a person beside walls and plants (m). */
+const ROOM = 0.36;
 
 /** Sub-path of a polyline between arc lengths a and b (either direction), offset sideways. */
 function subPath(pl: Polyline, a: number, b: number, lateral = 0): XZ[] {
@@ -74,8 +80,17 @@ export class Makkans {
   private readonly zero = new THREE.Matrix4().makeScale(0, 0, 0);
   private readonly up = new THREE.Vector3(0, 1, 0);
   readonly focus = new THREE.Vector3(SHELF.x, SHELF.y + 2, SHELF.z);
+  /** Everyone in it keeps clear of the walls, of the plants and of each other. */
+  readonly throng: Throng;
+  private readonly walls: Blocked;
+  private readonly ways = new Map<number, XZ[]>();
+  /** The visitor, or a camera of the story near the ground: people go round it. */
+  private readonly visitor = body([[0, 0.35]], 0);
+  private visitorHere = false;
 
-  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid }) {
+  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid; walls?: Blocked }) {
+    this.walls = opts.walls ?? (() => false);
+    this.throng = new Throng(this.walls);
     this.object.name = 'Makkans';
     const n = opts.quality.peopleCount;
     const geo = figureGeometry(opts.quality.level === 'low' ? 6 : 9);
@@ -90,7 +105,7 @@ export class Makkans {
     for (let i = 0; i < n; i++) {
       this.mesh.setColorAt(i, ROBE_COLORS[i % ROBE_COLORS.length].clone().multiplyScalar(1.15 + (i % 3) * 0.12));
       this.mesh.setMatrixAt(i, this.zero);
-      this.people.push({ visible: false, x: 0, z: 0, heading: 0, path: [], seg: 0, speed: 1.2, loop: false, phase: this.rng() * 10, walking: 0, face: null, wait: 0 });
+      this.people.push({ visible: false, body: body(), homeX: 0, homeZ: 0, heading: 0, path: [], seg: 0, speed: 1.2, loop: false, phase: this.rng() * 10, walking: 0, face: null, wait: 0 });
     }
     this.object.add(this.mesh);
     this.pickables.push(this.mesh);
@@ -131,8 +146,13 @@ export class Makkans {
         this.people.forEach((p, i) => {
           p.visible = i < Math.round(this.people.length * 0.85);
           if (!p.visible) return;
-          const lat = (rng() - 0.5) * 8;
-          const path: XZ[] = [...DESCENT.map(([x, z]): XZ => [x + lat, z + (rng() - 0.5) * 6]), ...subPath(ROUTE, DESCENT_U, 60, lat * 1.5)];
+          // Several ways side by side; at their end everyone goes a little further than the one before.
+          const lat = Math.round((rng() - 0.5) * 8 * 2) / 2;
+          for (let k = 0; k < DESCENT.length; k++) rng();
+          const path = this.wayDown(lat).slice();
+          const last = path.length - 1 - (i % 7);
+          path.length = last + 1;
+          path[last] = [path[last][0] + Math.cos(i * 2.4) * 2.5, path[last][1] + Math.sin(i * 2.4) * 2.5];
           p.path = path;
           p.seg = 0;
           p.loop = false;
@@ -141,16 +161,54 @@ export class Makkans {
           // Spread out along the way: some already in the valley.
           const startSeg = instant ? Math.floor(rng() * Math.min(path.length - 2, 40)) : Math.floor(rng() * 3);
           p.seg = startSeg;
-          [p.x, p.z] = path[startSeg];
+          [p.body.x, p.body.z] = path[startSeg];
           p.wait = instant ? 0 : rng() * 8;
         });
         break;
     }
+    this.settle();
+  }
+
+  /** The way back to the sanctuary, led around whatever stands there. */
+  private wayDown(lat: number): XZ[] {
+    let way = this.ways.get(lat);
+    if (!way) {
+      const plain: XZ[] = [...DESCENT.map(([x, z]): XZ => [x + lat, z]), ...subPath(ROUTE, DESCENT_U, 60, lat * 1.5)];
+      this.ways.set(lat, (way = cleared(plain, this.walls, ROOM + 0.1, { cell: 0.6, pad: 8 }) ?? plain));
+    }
+    return way;
+  }
+
+  /** Nobody starts out inside a wall, or inside somebody else: those who stand still come first. */
+  private settle(): void {
+    const here = this.people.filter((p) => p.visible);
+    here.sort((a, b) => Math.min(a.path.length, 1) - Math.min(b.path.length, 1));
+    const places = apart(here.map((p) => ({ x: p.body.x, z: p.body.z })), ROOM, this.walls);
+    here.forEach((p, i) => {
+      const { x, z } = places[i];
+      Object.assign(p.body, body(), { x, z });
+      p.homeX = x;
+      p.homeZ = z;
+    });
+  }
+
+  /** Whom the people go round: the visitor, or a camera near the ground; null for nobody. */
+  avoid(p: { x: number; z: number } | null, r = 0.35): void {
+    this.visitorHere = p !== null;
+    if (!p) return;
+    this.visitor.x = p.x;
+    this.visitor.z = p.z;
+    this.visitor.shape = [[0, r]];
+  }
+
+  /** How deep a body there would reach into one of them (m). */
+  depth(x: number, z: number, r: number): number {
+    return this.throng.depth(x, z, r, this.visitor);
   }
 
   private stand(p: Person, x: number, z: number, face: number | null): void {
-    p.x = x;
-    p.z = z;
+    p.body.x = x;
+    p.body.z = z;
     p.path = [];
     p.seg = 0;
     p.walking = 0;
@@ -171,11 +229,12 @@ export class Makkans {
         const maxU = Math.min(pl.length, pl === ROUTE || pl === WEST_VALLEY ? 280 : pl.length);
         const a = 10 + rng() * (maxU - 20);
         const b = Math.max(0, Math.min(maxU, a + (rng() < 0.5 ? -1 : 1) * (25 + rng() * 60)));
-        p.path = subPath(pl, a, b, (rng() - 0.5) * 5);
+        const way = subPath(pl, a, b, (rng() - 0.5) * 5);
+        p.path = (cleared(way, this.walls, ROOM + 0.1, { cell: 0.6, pad: 6 }) ?? way).slice();
         p.seg = 0;
         p.loop = true;
         p.speed = 0.9 + rng() * 0.5;
-        [p.x, p.z] = p.path[0];
+        [p.body.x, p.body.z] = p.path[0];
         p.face = null;
       } else if (r < 0.78) {
         const h = hs[Math.floor(rng() * hs.length)];
@@ -202,6 +261,53 @@ export class Makkans {
   update(ctx: FrameContext): void {
     const dt = ctx.dt;
     const P = this.people;
+    const { throng } = this;
+    throng.begin();
+    if (this.visitorHere) {
+      this.visitor.awake = true;
+      throng.add(this.visitor);
+    }
+    for (const p of P) if (p.visible) throng.add(p.body);
+    for (let i = 0; i < P.length; i++) {
+      const p = P[i];
+      if (!p.visible) continue;
+      const b = p.body;
+      const [x0, z0] = [b.x, b.z];
+      p.wait -= dt;
+      if (p.wait > 0) throng.rest(b);
+      else if (p.path.length > 1 && p.seg < p.path.length - 1) {
+        const [tx, tz] = p.path[p.seg + 1];
+        throng.walk(b, tx, tz, p.speed, dt);
+        const left = Math.hypot(tx - b.x, tz - b.z);
+        // Where others stand on the way, near enough will do.
+        if (left < 0.3 || (left < 1.5 && b.stuck > 1.2)) {
+          p.seg++;
+          if (p.seg >= p.path.length - 1) {
+            if (p.loop) {
+              p.path.reverse();
+              p.seg = 0;
+            } else {
+              p.homeX = b.x;
+              p.homeZ = b.z;
+              throng.rest(b);
+            }
+          }
+        }
+      } else if (Math.hypot(p.homeX - b.x, p.homeZ - b.z) > (b.vx || b.vz ? 0.08 : 0.5)) {
+        // He made room for somebody, and goes back to his place.
+        throng.walk(b, p.homeX, p.homeZ, 0.8, dt);
+        if (b.stuck > 5) {
+          p.homeX = b.x;
+          p.homeZ = b.z;
+        }
+      } else throng.rest(b);
+      const gone = Math.hypot(b.x - x0, b.z - z0);
+      if (dt > 0 && gone > dt * 0.1) p.heading += wrapAngle(Math.atan2(x0 - b.x, z0 - b.z) - p.heading) * damp(6, dt);
+      else if (p.face !== null) p.heading += wrapAngle(p.face - p.heading) * damp(3, dt);
+      const walkTarget = dt > 0 ? Math.min(1, gone / dt / 0.8) : 0;
+      if (dt > 0) p.walking += (walkTarget - p.walking) * damp(5, dt);
+    }
+    throng.part();
     for (let i = 0; i < P.length; i++) {
       const p = P[i];
       if (!p.visible) {
@@ -209,37 +315,11 @@ export class Makkans {
         this.walkAttr.setXY(i, p.phase, 0);
         continue;
       }
-      let walkTarget = 0;
-      if (p.wait > 0) p.wait -= dt;
-      else if (p.path.length > 1 && p.seg < p.path.length - 1) {
-        const [tx, tz] = p.path[p.seg + 1];
-        const dx = tx - p.x;
-        const dz = tz - p.z;
-        const d = Math.hypot(dx, dz);
-        const step = p.speed * dt;
-        if (d <= step + 1e-4) {
-          p.x = tx;
-          p.z = tz;
-          p.seg++;
-          if (p.seg >= p.path.length - 1 && p.loop) {
-            p.path.reverse();
-            p.seg = 0;
-          }
-        } else {
-          p.x += (dx / d) * step;
-          p.z += (dz / d) * step;
-        }
-        const want = Math.atan2(-dx, -dz);
-        p.heading += wrapAngle(want - p.heading) * damp(6, dt);
-        walkTarget = d > 0.05 ? 1 : 0;
-      } else if (p.face !== null) {
-        p.heading += wrapAngle(p.face - p.heading) * damp(3, dt);
-      }
-      p.walking += (walkTarget - p.walking) * damp(5, dt);
       p.phase += dt * (2.2 + p.speed * 3.2) * p.walking;
-      const y = sampleGrid(this.opts.grid, p.x, p.z);
+      const { x, z } = p.body;
+      const y = sampleGrid(this.opts.grid, x, z);
       this.q.setFromAxisAngle(this.up, p.heading);
-      this.v.set(p.x, y - 0.03, p.z);
+      this.v.set(x, y - 0.03, z);
       const sc = 0.92 + (i % 5) * 0.035;
       this.s.set(sc, sc, sc);
       this.m.compose(this.v, this.q, this.s);

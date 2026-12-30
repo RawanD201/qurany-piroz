@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { type Body, PERSON, type Shape, type Throng, body } from '../../controls/solid/throng';
 import { angleDelta, clamp01, damp } from '../../core/math';
 import { createRng } from '../../core/noise';
 import { type XZ, headingFor } from '../layout';
@@ -34,6 +35,10 @@ export interface Agent {
   fadeTarget: number;
   /** Fixed per-agent size variation. */
   size: number;
+  /** The room he takes up among the others. */
+  body: Body;
+  /** Has just been set down somewhere: a free place is still to be found for him. */
+  fresh: boolean;
 }
 
 export interface CrowdOptions {
@@ -53,6 +58,11 @@ export interface CrowdOptions {
   turnRate?: number;
   castShadow?: boolean;
   seed: number;
+  /** Everyone on the field, whom these go round. */
+  throng: Throng;
+  /** Room that one of them takes up, and how readily they give way. */
+  shape?: Shape;
+  yields?: number;
 }
 
 /**
@@ -71,6 +81,9 @@ export class Crowd {
   private readonly ground: (x: number, z: number) => number;
   private readonly gait: { perMetre: number; base: number };
   private readonly turnRate: number;
+  private readonly throng: Throng;
+  /** Horses turn as they go, people at once. */
+  private readonly long: boolean;
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly v = new THREE.Vector3();
@@ -91,6 +104,9 @@ export class Crowd {
     this.ground = opts.ground;
     this.gait = opts.gait ?? { perMetre: 1.55, base: 2 };
     this.turnRate = opts.turnRate ?? 4;
+    this.throng = opts.throng;
+    const shape = opts.shape ?? PERSON;
+    this.long = shape.length > 1;
     const n = Math.max(1, opts.count);
     const geo = opts.geometry;
     this.walkAttr = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2);
@@ -129,6 +145,8 @@ export class Crowd {
         fade: 0,
         fadeTarget: 0,
         size: 0.93 + this.rng() * 0.12,
+        body: body(shape, opts.yields ?? 1),
+        fresh: false,
       });
     }
     this.object.add(this.mesh);
@@ -168,6 +186,7 @@ export class Crowd {
     a.seg = 0;
     a.wait = 0;
     a.life = Infinity;
+    a.fresh = true;
     if (heading !== undefined) a.heading = heading;
   }
 
@@ -203,16 +222,40 @@ export class Crowd {
     for (const a of this.agents) this.hide(a);
   }
 
-  update(dt: number): void {
-    const rng = this.rng;
+  /** Everyone shown takes his place among the others; before anybody steps. */
+  enter(): void {
+    for (const a of this.agents) {
+      if (!a.visible) continue;
+      const b = a.body;
+      b.x = a.x;
+      b.z = a.z;
+      b.yaw = a.heading + Math.PI;
+      this.throng.add(b);
+    }
+  }
+
+  steps(dt: number): void {
+    for (const a of this.agents) if (a.visible) this.step(a, dt, this.rng);
+  }
+
+  /** Where they have ended up, once everyone has made room for the others. */
+  finish(): void {
+    for (const a of this.agents) {
+      if (!a.visible) continue;
+      a.x = a.body.x;
+      a.z = a.body.z;
+    }
+    this.locate();
+    this.write();
+  }
+
+  /** The middle of those shown, and how many of them are on the move. */
+  locate(): void {
     let cx = 0;
     let cz = 0;
     let vis = 0;
     let mov = 0;
-    for (let i = 0; i < this.agents.length; i++) {
-      const a = this.agents[i];
-      if (!a.visible) continue;
-      if (dt > 0) this.step(a, dt, rng);
+    for (const a of this.agents) {
       if (!a.visible) continue;
       vis++;
       cx += a.x;
@@ -222,7 +265,6 @@ export class Crowd {
     this.visibleCount = vis;
     this.movingShare = vis ? mov / vis : 0;
     if (vis) this.centroid.set(cx / vis, this.ground(cx / vis, cz / vis), cz / vis);
-    this.write();
   }
 
   private step(a: Agent, dt: number, rng: () => number): void {
@@ -234,58 +276,62 @@ export class Crowd {
         return;
       }
     }
-    let moving = false;
+    const { throng } = this;
+    const b = a.body;
+    const [x0, z0] = [b.x, b.z];
     if (a.wait > 0) {
       a.wait -= dt;
+      throng.rest(b);
     } else if (a.seg < a.path.length) {
-      let budget = a.speed * dt;
-      let lastDx = 0;
-      let lastDz = 0;
-      while (budget > 0 && a.seg < a.path.length) {
-        const [tx, tz] = a.path[a.seg];
-        const dx = tx - a.x;
-        const dz = tz - a.z;
-        const d = Math.hypot(dx, dz);
-        if (d < 1e-4) {
-          a.seg++;
-          continue;
-        }
-        lastDx = dx;
-        lastDz = dz;
-        if (d <= budget) {
-          a.x = tx;
-          a.z = tz;
-          a.seg++;
-          budget -= d;
-        } else {
-          a.x += (dx / d) * budget;
-          a.z += (dz / d) * budget;
-          budget = 0;
+      const [tx, tz] = a.path[a.seg];
+      const last = a.seg === a.path.length - 1;
+      throng.walk(b, tx, tz, a.speed, dt);
+      const left = Math.hypot(tx - b.x, tz - b.z);
+      // Going round somebody may lead him past a point of his way: he does not turn back for it.
+      const past = !last && left < 6 && (b.x - tx) * (a.path[a.seg + 1][0] - tx) + (b.z - tz) * (a.path[a.seg + 1][1] - tz) > 0;
+      // Where others stand in his place already, he stops beside them.
+      if (left < (last ? 0.1 : 0.4 + a.speed * 0.12) || past || (b.stuck > 1.5 && left < 4) || b.stuck > 15) {
+        a.seg++;
+        if (last) {
+          throng.rest(b);
+          a.homeX = b.x;
+          a.homeZ = b.z;
         }
       }
-      if (lastDx !== 0 || lastDz !== 0) {
-        const want = headingFor(lastDx, lastDz);
-        a.heading += angleDelta(a.heading, want) * Math.min(1, dt * this.turnRate);
-      }
-      moving = true;
-    } else if (a.wander > 0) {
+    } else if (Math.hypot(a.homeX - b.x, a.homeZ - b.z) > 0.6 && a.wander <= 0) {
+      // He made room for somebody, and goes back to his place.
+      a.path = [[a.homeX, a.homeZ]];
+      a.seg = 0;
+      a.speed = 0.8;
+      a.wait = 1 + rng() * 2;
+    } else {
+      throng.rest(b);
       // Mill about near home: occasional short walks.
-      if (rng() < dt * 0.08) {
+      if (a.wander > 0 && rng() < dt * 0.08) {
         const ang = rng() * Math.PI * 2;
         const r = a.wander * Math.sqrt(rng());
-        a.path = [[a.homeX + Math.cos(ang) * r, a.homeZ + Math.sin(ang) * r]];
+        const [x, z] = [a.homeX + Math.cos(ang) * r, a.homeZ + Math.sin(ang) * r];
+        a.path = throng.open(x, z) ? [[x, z]] : [];
         a.seg = 0;
         a.speed = 0.7 + rng() * 0.4;
         a.wait = rng() * 2;
       } else if (a.face !== null) {
-        a.heading += angleDelta(a.heading, a.face) * Math.min(1, dt * 1.5);
+        a.heading += angleDelta(a.heading, a.face) * Math.min(1, dt * (a.wander > 0 ? 1.5 : 2));
+        if (this.long) {
+          throng.turn(b, a.heading + Math.PI);
+          a.heading = angleDelta(Math.PI, b.yaw);
+        }
       }
-    } else if (a.face !== null) {
-      a.heading += angleDelta(a.heading, a.face) * Math.min(1, dt * 2);
     }
-    a.moving = moving ? a.speed : 0;
-    a.walking += ((moving ? 1 : 0) - a.walking) * damp(5, dt);
-    if (moving) a.phase += dt * (a.speed * this.gait.perMetre + this.gait.base);
+    const [dx, dz] = [b.x - x0, b.z - z0];
+    const speed = dt > 0 ? Math.hypot(dx, dz) / dt : 0;
+    const moving = speed > 0.15;
+    if (this.long) {
+      if (a.wait <= 0 && a.seg < a.path.length) a.heading = angleDelta(Math.PI, b.yaw);
+    } else if (moving) a.heading += angleDelta(a.heading, headingFor(dx, dz)) * Math.min(1, dt * this.turnRate);
+    a.moving = moving ? speed : 0;
+    a.walking += ((moving ? Math.min(1, speed / Math.min(a.speed, 0.8)) : 0) - a.walking) * damp(5, dt);
+    if (moving) a.phase += dt * (speed * this.gait.perMetre + this.gait.base);
     if (a.life !== Infinity) {
       a.life -= dt;
       if (a.life <= 0) {

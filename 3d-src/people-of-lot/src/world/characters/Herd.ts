@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { damp, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile } from '../../core/types';
+import type { Shape, Throng, Walls } from '../../controls/solid/throng';
 import { Company, type Walker, animalModel, createWalker, stride } from '../../figures/Company';
 import type { Footprints } from '../../figures/Footprints';
 import type { FigureMaterials } from '../../figures/material';
@@ -18,9 +19,18 @@ interface Beast {
   range: number;
   goal: [number, number];
   wait: number;
+  /** Its place among everybody (see Throng). */
+  body: number;
 }
 
 const KINDS = ['sheep', 'goat', 'donkey'] as const;
+/** The room each takes up from tail to muzzle, and its height. */
+const ROOM: readonly Shape[] = [
+  [[-0.3, 0.23], [0.02, 0.24], [0.32, 0.22], [0.54, 0.15]],
+  [[-0.29, 0.2], [0, 0.2], [0.3, 0.2], [0.5, 0.15]],
+  [[-0.46, 0.22], [-0.12, 0.23], [0.22, 0.23], [0.55, 0.19], [0.85, 0.14]],
+];
+const TALL = [0.95, 1.28, 1.58];
 const COATS: ReadonlyArray<readonly number[]> = [
   [0xffffff, 0xeadfcb, 0xf4ecdd, 0x7d6a58],
   [0xffffff, 0x8f7a68, 0xd8c6b0, 0x5c4c42],
@@ -33,8 +43,10 @@ export class Herd {
   private readonly company: Company;
   private readonly beasts: Beast[] = [];
   private readonly rng = createRng(6106);
+  private out = false;
 
-  constructor(opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid; materials: FigureMaterials; prints: Footprints }) {
+  /** `throng`, `walls`: everybody who is about, and what is solid for them. */
+  constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid; materials: FigureMaterials; prints: Footprints; throng: Throng; walls: Walls }) {
     this.object.name = 'Herd';
     const { quality } = opts;
     const fine = quality.level === 'high' ? 1.45 : quality.level === 'medium' ? 1.8 : 2.2;
@@ -56,7 +68,7 @@ export class Herd {
       w.yaw = yaw;
       w.stride = model === 2 ? 1.08 : 0.72;
       const coats = COATS[model];
-      this.beasts.push({ w, model, tint: new THREE.Color().setHex(coats[Math.floor(rng() * rng() * coats.length)]), home: [x, z], range, goal: [x, z], wait: rng() * 14 });
+      this.beasts.push({ w, model, tint: new THREE.Color().setHex(coats[Math.floor(rng() * rng() * coats.length)]), home: [x, z], range, goal: [x, z], wait: rng() * 14, body: opts.throng.add(ROOM[model], w.scale, TALL[model]) });
     };
     const flock = quality.level === 'low' ? 12 : 26;
     for (let i = 0; i < flock; i++) {
@@ -72,7 +84,34 @@ export class Herd {
     this.object.add(this.company.object);
   }
 
+  /** Whether they are out today. */
+  setPresent(on: boolean): void {
+    if (on === this.out) return;
+    this.out = on;
+    const { throng } = this.opts;
+    for (const { body } of this.beasts) throng.take(body);
+    if (!on) return;
+    for (const b of this.beasts) {
+      const { w } = b;
+      // Those of the flock that would stand in one another move apart.
+      for (let k = 0; k < 40 && b.range > 0 && this.meets(b, w.x, w.z, w.yaw) > 0; k++) {
+        const a = k * 2.4;
+        w.x = b.home[0] + Math.cos(a) * 0.12 * k;
+        w.z = b.home[1] + Math.sin(a) * 0.12 * k;
+      }
+      throng.put(b.body, w.x, w.z, w.yaw);
+    }
+  }
+
+  /** How deep it would reach into somebody, or 1 into a thing, if it stood there. */
+  private meets({ body, model, w }: Beast, x: number, z: number, yaw: number): number {
+    const { throng, walls } = this.opts;
+    for (const [ahead, r] of ROOM[model]) if (walls(x + Math.sin(yaw) * ahead * w.scale, z + Math.cos(yaw) * ahead * w.scale, r)) return 1;
+    return throng.depthOf(body, x, z, yaw);
+  }
+
   update(ctx: FrameContext, present: boolean): void {
+    this.setPresent(present);
     this.object.visible = present;
     if (!present) return;
     const { dt } = ctx;
@@ -92,10 +131,21 @@ export class Herd {
         const dz = b.goal[1] - w.z;
         const d = Math.hypot(dx, dz);
         const turn = wrapAngle(Math.atan2(dx, dz) - w.yaw);
-        w.yaw += turn * damp(1.8, dt);
+        const yaw = w.yaw + turn * damp(1.8, dt);
         moved = Math.min(d, 0.5 * dt * Math.max(0, Math.cos(turn)));
-        w.x += Math.sin(w.yaw) * moved;
-        w.z += Math.cos(w.yaw) * moved;
+        const x = w.x + Math.sin(yaw) * moved;
+        const z = w.z + Math.cos(yaw) * moved;
+        const there = this.meets(b, x, z, yaw);
+        if (there > 0 && there >= this.meets(b, w.x, w.z, w.yaw)) {
+          // Somebody is in its way: it stays where it is, and goes elsewhere after a while.
+          moved = 0;
+          b.wait = 0.6 + rng() * 3;
+        } else {
+          w.x = x;
+          w.z = z;
+          w.yaw = yaw;
+          this.opts.throng.put(b.body, x, z, yaw);
+        }
         if (d < 0.35 || (Math.abs(turn) > 1.2 && d < 0.8)) b.wait = 5 + rng() * 16;
       }
       stride(w, moved, dt);

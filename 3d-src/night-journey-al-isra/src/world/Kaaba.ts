@@ -8,7 +8,7 @@
  */
 import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, TorusGeometry, type Material } from 'three';
 import { box, mud, paint, pole } from '../build/kit';
-import type { QualityProfile } from '../core/types';
+import type { Obstacle, QualityProfile } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { SimplexNoise2D } from '../core/noise';
 import { smoothstep } from '../core/math';
@@ -193,6 +193,7 @@ totalEmissiveRadiance += diffuseColor.rgb * nightGlow(vAt, normalize(vFace), vAt
 
 export class Kaaba {
   readonly object = new Group();
+  readonly solids: Obstacle[];
   private readonly materials: Material[] = [];
 
   constructor(opts: { quality: QualityProfile; uniforms: SharedUniforms }) {
@@ -231,6 +232,7 @@ export class Kaaba {
     this.door(out, at, hex);
     this.steps(out, at, hex);
     const mats = new Map<string, Material>();
+    this.solids = [{ kind: 'box', x: 0, z: 0, halfX: KAABA.halfX + 0.2, halfZ: KAABA.halfZ + 0.2, yaw, from: 0, top: TOP + 0.1 }, ...out.solids];
     for (const { kind, geometry } of out.build()) {
       let m = mats.get(kind);
       if (!m) {

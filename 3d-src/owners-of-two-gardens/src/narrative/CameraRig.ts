@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { CameraGuard, Path } from '../controls/solid/guard';
 import { clamp01, easeInCubic, easeInOutCubic, easeOutCubic, smooth01 } from '../core/math';
 import type { ICameraRig } from '../core/modules';
 import type { CameraShot, Ease, FollowSubject, ShotPoint } from '../core/types';
@@ -6,9 +7,13 @@ import type { CameraShot, Ease, FollowSubject, ShotPoint } from '../core/types';
 export interface CameraRigOptions {
   groundHeight: (x: number, z: number) => number;
   getFocus: (subject: FollowSubject, out: THREE.Vector3) => THREE.Vector3;
+  /** Knows what is in the way of the camera. */
+  guard?: CameraGuard;
 }
 
 const DEFAULT_FOV = 55;
+/** Room kept around the story's camera, how low it may come, and how far it may glide in one frame (m). */
+export const CAMERA_ROOM = { room: 0.45, low: 0.8, cut: 6 };
 
 function ease(kind: Ease | undefined, t: number): number {
   switch (kind ?? 'inOut') {
@@ -36,7 +41,8 @@ interface Prepared {
 
 /**
  * Plays scripted camera shots (static, path, orbit, follow) back to back and
- * blends smoothly from wherever the camera was. With reduced motion, sweeping
+ * blends smoothly from wherever the camera was, along a way that leads through nothing;
+ * where there is none, it cuts, as between two shots. With reduced motion, sweeping
  * moves are replaced by gentle, nearly static framings.
  */
 export class CameraRig implements ICameraRig {
@@ -58,6 +64,8 @@ export class CameraRig implements ICameraRig {
   private followInit = false;
   private fov = DEFAULT_FOV;
   private captured = false;
+  /** The way of the blend, from where the camera was to where the first shot has got to by then. */
+  private way: Path | null = null;
 
   constructor(private readonly opts: CameraRigOptions) {}
 
@@ -165,6 +173,38 @@ export class CameraRig implements ICameraRig {
     if (this.pos.y < g) this.pos.y = g;
   }
 
+  /** Looks for an open way for the blend. */
+  private lead(): void {
+    const { guard } = this.opts;
+    this.way = null;
+    if (!guard || this.blendIn <= 0) return;
+    guard.reset();
+    const from = this.fromPos.clone();
+    // Where the first shot goes in the meantime.
+    const n = 12;
+    const shot = Array.from({ length: n + 1 }, (_, i) => {
+      this.evaluate(this.time + (this.blendIn * i) / n, 0);
+      return this.pos.clone();
+    });
+    this.followInit = false;
+    const end = shot[n];
+    const drift = (t: number, axis: 'x' | 'y' | 'z'): number => {
+      const i = Math.min(n - 1, Math.floor(t * n));
+      return shot[i][axis] + (shot[i + 1][axis] - shot[i][axis]) * (t * n - i) - end[axis];
+    };
+    for (const way of guard.open(from.x, from.y, from.z, 0.2) ? guard.ways(from, end) : []) {
+      const led: Path = (t) => {
+        const b = smooth01(t);
+        const p = way(b);
+        return { x: p.x + drift(t, 'x') * b, y: p.y + drift(t, 'y') * b, z: p.z + drift(t, 'z') * b };
+      };
+      if (!guard.free(led)) continue;
+      this.way = led;
+      return;
+    }
+    this.blendIn = 0;
+  }
+
   update(dt: number, camera: THREE.PerspectiveCamera): boolean {
     if (!this._active) return false;
     if (!this.captured) {
@@ -172,6 +212,7 @@ export class CameraRig implements ICameraRig {
       this.fromQuat.copy(camera.quaternion);
       this.fromFov = camera.fov;
       this.captured = true;
+      this.lead();
     }
     this.time += dt;
     this.evaluate(this.time, dt);
@@ -180,7 +221,8 @@ export class CameraRig implements ICameraRig {
     // Object3D.lookAt points +z at the target for non-cameras; flip to camera convention.
     this.lookObj.rotateY(Math.PI);
     const b = this.blendIn > 0 ? smooth01(this.time / this.blendIn) : 1;
-    camera.position.copy(this.fromPos).lerp(this.pos, b);
+    if (this.way && b < 1) camera.position.copy(this.way(clamp01(this.time / this.blendIn)));
+    else camera.position.copy(this.fromPos).lerp(this.pos, b);
     camera.quaternion.copy(this.fromQuat).slerp(this.lookObj.quaternion, b);
     const fov = this.fromFov + (this.fov - this.fromFov) * b;
     if (Math.abs(camera.fov - fov) > 0.01) {

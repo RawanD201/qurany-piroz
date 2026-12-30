@@ -1,5 +1,7 @@
 /** Which land is shown and which scene is played on it. Lands stay once they are made; scenes come and go. */
 import { Group, type PerspectiveCamera } from 'three';
+import { present } from '../controls/solid/bodies';
+import type { Air } from '../controls/solid/guard';
 import type { ICollision } from '../core/modules';
 import type { ChapterId, QualityProfile, StageId, SurfaceKind } from '../core/types';
 import type { Environment } from '../world/environment/Environment';
@@ -62,6 +64,7 @@ export class Stages implements ICollision {
       this.stageId = id;
       for (const [k, l] of this.lands) l.object.visible = k === id;
       this.o.env.setStage(this.land);
+      this.land.reset();
       const make = scene ? SCENES[scene] : undefined;
       this.sceneId = scene;
       if (make) {
@@ -69,11 +72,11 @@ export class Stages implements ICollision {
         const { object } = this.playing;
         this.kit.connect(object);
         this.object.add(object);
+        this.playing.settle(this.land.solids);
         made = true;
       }
-      this.land.obstacles = this.playing?.obstacles ?? [];
+      this.land.things = this.playing?.things ?? null;
     }
-    this.land.reset();
     this.kit.puffs.clear();
     if (moved) this.kit.prints.clear();
     this.time = 0;
@@ -118,6 +121,22 @@ export class Stages implements ICollision {
   groundHeight(x: number, z: number): number {
     return this.height(x, z);
   }
+
+  /** Whether a body of radius `r` standing there (at height `y`, if not on the ground) would touch anything built, grown or set down. */
+  hit(x: number, z: number, r: number, y?: number): boolean {
+    return this.land.solids.hit(x, z, r, y) || (this.playing?.things?.hit(x, z, r, y) ?? false);
+  }
+
+  /** The same for a ball in the air. */
+  hitAt(x: number, y: number, z: number, r: number): boolean {
+    return this.land.solids.hitAt(x, y, z, r) || (this.playing?.things?.hitAt(x, y, z, r) ?? false);
+  }
+
+  /** For the camera: what it keeps out of, people too, and the floor or ground under it. */
+  readonly air: Air = {
+    blockedAt: (x, y, z, r) => this.hitAt(x, y, z, r) || present.hitAt(x, y, z, r),
+    groundHeight: (x, z) => this.height(x, z),
+  };
 
   isWalkable(x: number, z: number): boolean {
     return this.land.isWalkable(x, z);

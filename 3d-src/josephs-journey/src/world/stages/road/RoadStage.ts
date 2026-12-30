@@ -5,7 +5,7 @@
  * "a number of silver coins" (12:20).
  */
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
-import type { FrameContext, StageLighting } from '../../../core/types';
+import type { EnvState, FrameContext, StageLighting } from '../../../core/types';
 import { mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
@@ -22,6 +22,8 @@ import { distToPolyline } from '../../kit/ground';
 import { pathLengthOf, pointOnPath } from '../../../narrative/blocking';
 
 const CAMELS = 7;
+/** From one camel to the next (m). */
+const SPACING = 5.2;
 
 export class RoadStage extends BaseStage {
   readonly lighting: StageLighting = { sky: true, daylight: 1, interiorAmbient: 0, fog: 0.6, shadowRadius: 60, shadowCenter: [0, 0, 0] };
@@ -169,6 +171,7 @@ export class RoadStage extends BaseStage {
     this.camels = new Herd({ species: 'camelLoaded', count: CAMELS, cell: q.creatureCell, uniforms: U, shadows: q.shadows });
     this.owned.push(this.camels);
     this.object.add(this.camels.mesh);
+    this.standing.herds.push(this.camels);
 
     // Inspectables.
     this.caravanProxy = this.proxy(0, 1.5, 0, [3, 3, 18]);
@@ -185,23 +188,30 @@ export class RoadStage extends BaseStage {
   protected updateStage(ctx: FrameContext): void {
     const env = ctx.env;
     const t = ctx.time;
-    const spacing = 5.2 / this.roadLen;
-    // In free exploration (env.travel ~ end) the camels rest near the market.
-    const moving = ctx.dt > 0 && env.travel > 0.005 && env.travel < 0.93;
-    for (let i = 0; i < CAMELS; i++) {
-      const f = Math.max(0, env.travel - i * spacing);
-      pointOnPath(ROAD, f, this.tmp);
-      const side = (i % 2 ? 1 : -1) * 0.8;
-      const x = this.tmp[0] + Math.cos(this.tmp[2]) * side;
-      const z = this.tmp[1] - Math.sin(this.tmp[2]) * side;
-      this.camels.set(i, x, roadGround(x, z), z, this.tmp[2], 1, t * 3.2 + i * 0.9, moving ? 0.85 : 0, 1, moving ? 0 : 0.25 + 0.2 * Math.sin(t * 0.3 + i));
-    }
+    this.placeHerds(env, t);
     this.camels.commit();
-    pointOnPath(ROAD, Math.max(0, env.travel - 3 * spacing), this.tmp);
+    pointOnPath(ROAD, Math.max(0, env.travel - (3 * SPACING) / this.roadLen), this.tmp);
     this.caravanProxy.position.set(this.tmp[0], roadGround(this.tmp[0], this.tmp[1]) + 1.5, this.tmp[1]);
     this.caravanProxy.rotation.y = this.tmp[2];
     this.caravanProxy.updateMatrixWorld();
     this.coins.visible = env.coins > 0.5;
+  }
+
+  protected override placeHerds(env: Readonly<EnvState>, t: number): void {
+    // In free exploration (env.travel ~ end) the camels rest near the market.
+    const under = env.travel > 0.005 && env.travel < 0.93;
+    const [[ax, az], [bx, bz]] = ROAD;
+    const first = Math.hypot(bx - ax, bz - az);
+    for (let i = 0; i < CAMELS; i++) {
+      const f = env.travel - (i * SPACING) / this.roadLen;
+      pointOnPath(ROAD, Math.max(0, f), this.tmp);
+      // Those who have not come to the road yet are still on their way to it.
+      const before = Math.min(0, f) * this.roadLen;
+      const side = (i % 2 ? 1 : -1) * 0.8;
+      const x = this.tmp[0] + ((bx - ax) / first) * before + Math.cos(this.tmp[2]) * side;
+      const z = this.tmp[1] + ((bz - az) / first) * before - Math.sin(this.tmp[2]) * side;
+      this.camels.set(i, x, roadGround(x, z), z, this.tmp[2], 1, t * 3.2 + i * 0.9, under ? 0.85 : 0, 1, under ? 0 : 0.25 + 0.2 * Math.sin(t * 0.3 + i));
+    }
   }
 }
 

@@ -32,6 +32,7 @@ import { createSettlementMaterials } from './settlement/materials';
 import { buildPlaza } from './settlement/plaza';
 import { terrainHeight } from './terrainHeight';
 import { castAsSheet } from '../gfx/shadowOffset';
+import { solidsOf } from '../controls/solid/outline';
 
 export interface SettlementOptions {
   quality: QualityProfile;
@@ -59,6 +60,9 @@ export class Settlement implements SceneModule {
   readonly object = new Group();
   /** World-space obstacles (buildings, walls, well, stones). */
   readonly obstacles: Obstacle[] = [];
+  /** The same, piece by piece as it is drawn: the living town, and what the flood leaves of it. */
+  readonly solids: Obstacle[] = [];
+  readonly remains: Obstacle[] = [];
   readonly interactables: Interactable[] = [];
   /** Courtyard palms, drawn together with the other plants. */
   readonly palms: PalmSpot[] = [];
@@ -68,7 +72,8 @@ export class Settlement implements SceneModule {
   /** The living town (hidden once the flood has passed). */
   private readonly intact: Mesh[] = [];
   private ruins: Mesh | null = null;
-  private postFlood = false;
+  /** Only its ruins are left. */
+  postFlood = false;
   /** Height of the highest roofs; far below the water nothing of the town can be seen. */
   private roofs = 0;
   private drowned = false;
@@ -200,6 +205,8 @@ export class Settlement implements SceneModule {
 
     const add = (list: BufferGeometry[], mat: Material, cast: boolean, name: string): Mesh | null => {
       if (list.length === 0) return null;
+      // The dark of doors, windows and the well is nothing to run into.
+      if (mat !== darkMat) for (const g of list) (name === 'ruins' ? this.remains : this.solids).push(...solidsOf(g));
       const merged = mergeGeometries(list);
       for (const p of list) p.dispose();
       if (!merged) return null;

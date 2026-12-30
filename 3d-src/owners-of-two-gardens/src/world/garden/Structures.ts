@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Solid } from '../../controls/solid/solids';
 import { createRng } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { BRIDGE, CHANNELS, GARDENS, GATE_HALF, MAIN_CHANNEL_Z, WALL_HEIGHT, WALL_THICK, terrainHeight } from '../layout';
-import { RUIN_GLSL, type SharedUniforms } from '../sharedUniforms';
+import { RUIN_GLSL, itemRuin, type SharedUniforms } from '../sharedUniforms';
 import { WALL_TILE_METRES } from '../textures';
 import { addRelief } from '../../gfx/relief';
 
@@ -72,6 +73,8 @@ export function gatePillars(): Array<{ x: number; z: number }> {
  */
 export class Structures {
   readonly object = new THREE.Group();
+  /** Caps, bridge and sluices, and the walls once they give way. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -122,6 +125,7 @@ export class Structures {
         // Sign that tips the top of the wall outwards: (axis × up) points along -az, ax.
         axis[i * 4 + 3] = b.ax * b.oz - b.az * b.ox >= 0 ? 1 : -1;
       }
+      this.addWall(b, gy, yaw, opts.shared.uRuin);
       merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
       merged.setAttribute('aPivot', new THREE.BufferAttribute(pivot, 3));
       merged.setAttribute('aAxis', new THREE.BufferAttribute(axis, 4));
@@ -135,6 +139,7 @@ export class Structures {
       const cap = new THREE.SphereGeometry(0.62, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2).toNonIndexed();
       cap.scale(1, 0.55, 1);
       cap.translate(p.x, gy + 2.5, p.z);
+      this.solids.push({ kind: 'circle', x: p.x, z: p.z, r: 0.62, y0: gy + 2.4, y1: gy + 2.86 });
       for (const g of [body, cap]) {
         const pos = g.attributes.position;
         const nor = g.attributes.normal;
@@ -214,14 +219,20 @@ export class Structures {
       woodParts.push(g.toNonIndexed());
       g.dispose();
     };
+    const post = (hw: number, hd: number, x: number, y0: number, y1: number, z: number): void => {
+      this.solids.push({ kind: 'rect', x, z, hw, hd, rot: 0, y0, y1 });
+    };
     const deck = bridgeDeckY();
     const rng = createRng(612);
     const x0 = BRIDGE.x - BRIDGE.halfLength;
     const x1 = BRIDGE.x + BRIDGE.halfLength;
     // Planks across the deck.
     for (let x = x0 + 0.15; x < x1 - 0.1; x += 0.36) add(0.32, 0.07, BRIDGE.halfWidth * 2, x, deck - 0.035, BRIDGE.z, (rng() - 0.5) * 0.03);
+    post(BRIDGE.halfLength, BRIDGE.halfWidth, BRIDGE.x, deck - 0.31, deck, BRIDGE.z);
     // Stringers, posts and rails.
     for (const s of [-1, 1]) {
+      // As solid as if there were no gaps under the rail.
+      post(BRIDGE.halfLength - 0.13, 0.08, BRIDGE.x, deck, deck + 1, BRIDGE.z + s * (BRIDGE.halfWidth - 0.05));
       add(x1 - x0 + 0.6, 0.22, 0.24, BRIDGE.x, deck - 0.2, BRIDGE.z + s * (BRIDGE.halfWidth - 0.25));
       for (let x = x0 + 0.3; x <= x1 - 0.2; x += (x1 - x0 - 0.5) / 4) add(0.12, 1.0, 0.12, x, deck + 0.45, BRIDGE.z + s * (BRIDGE.halfWidth - 0.05));
       add(x1 - x0 - 0.3, 0.08, 0.08, BRIDGE.x, deck + 0.93, BRIDGE.z + s * (BRIDGE.halfWidth - 0.05));
@@ -231,6 +242,7 @@ export class Structures {
       for (const s of [-1, 1]) {
         const by = ground(x, BRIDGE.z + s);
         add(0.2, deck - by + 0.2, 0.2, x, (deck + by) / 2 - 0.2, BRIDGE.z + s * (BRIDGE.halfWidth - 0.3));
+        post(0.1, 0.1, x, by - 0.3, deck, BRIDGE.z + s * (BRIDGE.halfWidth - 0.3));
       }
     }
     // Sluice gates where the intakes leave the river.
@@ -243,6 +255,7 @@ export class Structures {
       add(0.12, 1.05, 0.12, x, gy + 0.5, MAIN_CHANNEL_Z + 0.48);
       add(0.1, 0.12, 1.15, x, gy + 1.0, MAIN_CHANNEL_Z);
       add(0.05, 0.42, 0.82, x, gy + 0.5, MAIN_CHANNEL_Z);
+      post(0.06, 0.58, x, gy, gy + 1.06, MAIN_CHANNEL_Z);
     }
     const woodGeo = mergeGeometries(woodParts, false) as THREE.BufferGeometry;
     for (const p of woodParts) p.dispose();
@@ -256,6 +269,24 @@ export class Structures {
     this.materials.push(woodMat);
 
     this.object.add(walls, wood);
+  }
+
+  /** A stretch of wall as the ruin has it by now: cracked and leaning, or slumped outwards (wallVertex). */
+  private addWall(b: WallBlock, gy: number, rot: number, ruin: { readonly value: number }): void {
+    const falls = b.r >= 0.62 ? 1 : 0;
+    const sign = b.ax * b.oz - b.az * b.ox >= 0 ? 1 : -1;
+    const k = (): number => itemRuin(ruin.value, b.r, 0.5);
+    this.solids.push({
+      kind: 'slump', x: b.x, z: b.z, hw: b.len / 2, hd: WALL_THICK * 0.55, rot, y0: gy - 0.4, y1: gy + WALL_HEIGHT + 0.18,
+      fall: {
+        pivot: [b.x + b.ox * WALL_THICK * 0.5, gy, b.z + b.oz * WALL_THICK * 0.5],
+        axis: [b.ax, b.az],
+        angle: () => k() * (falls * (0.5 + b.r * 0.6) + 0.04) * sign,
+        sunk: () => k() * falls * 0.55,
+      },
+      reach: b.len / 2 + 2,
+      when: () => ruin.value > 0,
+    });
   }
 
   dispose(): void {

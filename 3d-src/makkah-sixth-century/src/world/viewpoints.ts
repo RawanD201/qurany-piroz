@@ -9,6 +9,7 @@ const AWAY: Record<PlaceKind, readonly number[]> = {
   house: [9, 12, 16, 21, 28, 36],
   market: [9, 14, 19, 26],
   sacred: [18, 26, 36],
+  idol: [9, 12, 15],
   valley: [2, 12, 24],
   pass: [2, 14, 28],
   mountain: [70, 110, 160, 220, 290],
@@ -19,7 +20,7 @@ const isRock = (p: NamedPlace): boolean => p.kind === 'mountain' && p.near < 20;
 
 /** `crowd`: where people and animals stand; a market is seen from where most of them are in view. */
 export function viewpoint(p: NamedPlace, walk: WalkWorld, crowd: ReadonlyArray<{ x: number; z: number }> = []): SpawnPoint | null {
-  const rings = p.id === 'kaaba' ? [30, 34, 38] : p.id === 'hijr' || p.id === 'zamzam' ? [11, 14, 18] : isRock(p) ? ROCK : AWAY[p.kind];
+  const rings = p.id === 'kaaba' ? [30, 34, 38] : p.id === 'hijr' || p.id === 'zamzam' || p.id === 'isaf' ? [11, 14, 18] : isRock(p) ? ROCK : AWAY[p.kind];
   const eyeAt = p.at;
   let best: SpawnPoint | null = null;
   let score = -Infinity;
@@ -77,11 +78,11 @@ export function viewpoint(p: NamedPlace, walk: WalkWorld, crowd: ReadonlyArray<{
   return best;
 }
 
-const ABOVE: Record<PlaceKind, [away: number, up: number]> = { house: [46, 30], market: [70, 44], sacred: [80, 50], valley: [150, 90], pass: [140, 80], mountain: [230, 95] };
+const ABOVE: Record<PlaceKind, [away: number, up: number]> = { house: [46, 30], market: [70, 44], sacred: [80, 50], idol: [34, 22], valley: [150, 90], pass: [140, 80], mountain: [230, 95] };
 
 /** Where one looks at a place from the air: on the side one comes from, unless a mountain stands there. */
 export function airView(p: NamedPlace, from: { x: number; z: number }, walk: WalkWorld): AirView {
-  const [away, up] = p.id === 'kaaba' ? [96, 58] : p.id === 'hijr' || p.id === 'zamzam' ? [34, 22] : isRock(p) ? [84, 42] : ABOVE[p.kind];
+  const [away, up] = p.id === 'kaaba' ? [96, 58] : p.id === 'hijr' || p.id === 'zamzam' || p.kind === 'idol' ? [34, 22] : isRock(p) ? [84, 42] : ABOVE[p.kind];
   const target = p.at;
   const beyond = !walk.inAir(p.x, p.z);
   const turn = Math.atan2(from.z - p.z, from.x - p.x);

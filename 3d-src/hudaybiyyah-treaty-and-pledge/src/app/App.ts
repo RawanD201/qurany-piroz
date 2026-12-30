@@ -3,6 +3,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { CameraGuard } from '../controls/solid/guard';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -32,6 +33,7 @@ import { UI } from '../ui/UI';
 import { Camp } from '../world/camp/Camp';
 import { Herd } from '../world/characters/Camels';
 import { Column } from '../world/characters/column';
+import { Crowd } from '../world/characters/crowd';
 import { Companions } from '../world/characters/Companions';
 import { Envoys } from '../world/characters/Envoys';
 import { ProphetLight } from '../world/characters/ProphetLight';
@@ -71,6 +73,13 @@ const nextFrame = () =>
   });
 
 
+/**
+ * How close the picture begins (m). Near the ground one may stand right beside a tent, so it
+ * must begin closer than that; from high up a larger distance keeps far things steady.
+ */
+const NEAR_LOW = 0.15;
+const NEAR_HIGH = 0.3;
+
 /** World states offered in free exploration. */
 const BASE_SCENE: WorldSnapshot = {
   timeOfDay: 'afternoon',
@@ -93,7 +102,7 @@ const SCENES: Readonly<Record<FreeScene, WorldSnapshot>> = {
 export class App {
   private renderer!: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(68, 1, 0.3, 16000);
+  private readonly camera = new THREE.PerspectiveCamera(68, 1, NEAR_LOW, 16000);
   private readonly head = new StoryLook(this.camera);
   private shared!: SharedUniforms;
   private settings: Settings = loadSettings();
@@ -108,6 +117,7 @@ export class App {
   private camels!: Herd;
   private hady!: Herd;
   private envoys!: Envoys;
+  private crowd!: Crowd;
   private prophet!: ProphetLight;
   private markers!: HotspotMarkers;
   private input!: InputManager;
@@ -210,18 +220,23 @@ export class App {
     this.ui.setLoading(0.62, t('loading.people'));
     await nextFrame();
     const q = this.quality;
-    this.companions = new Companions({ shared: this.shared, quality: q, grid, column: this.column });
+    this.collision = new Collision(grid, this.camp.tentList, (i) => this.camp.tentRaise(i), { vegetationScale: q.vegetationScale, things: this.camp.things, pitched: () => this.camp.pitched });
+    // Nobody walks into anything, nor through the place that the light marks.
+    const walls = (x: number, z: number, r: number): boolean => this.collision.solidAt(x, z, r) || this.prophet.marks(x, z, r);
+    this.companions = new Companions({ shared: this.shared, quality: q, grid, column: this.column, walls });
     const colLen = this.companions.columnLength;
     this.camels = new Herd({
       shared: this.shared, grid, column: this.column, count: q.camelCount, garlanded: false, name: 'Camels', hotspot: 'camels',
-      ranks: [12, colLen + 6], laterals: [-2.8, 2.8, -3.6, 3.6], riders: 0.35,
+      ranks: [12, colLen + 6], laterals: [-2.8, 2.8, -3.6, 3.6], riders: 0.35, walls,
     });
     this.hady = new Herd({
       shared: this.shared, grid, column: this.column, count: q.hadyCount, garlanded: true, name: 'Hady', hotspot: 'hady',
-      ranks: [16, 16 + q.hadyCount * 1.6], laterals: [-4.4, 4.4, -5.4, 5.4], riders: 0,
+      ranks: [16, 16 + q.hadyCount * 1.6], laterals: [-5.2, 5.2, -6.6, 6.6], riders: 0, walls,
     });
     this.envoys = new Envoys({ shared: this.shared, grid });
     this.prophet = new ProphetLight({ shared: this.shared, grid, column: this.column });
+    this.crowd = new Crowd(walls, [this.companions, this.camels, this.hady, this.envoys]);
+    this.collision.crowd = this.crowd;
     this.scene.add(this.companions.object, this.camels.object, this.hady.object, this.envoys.object, this.prophet.object);
 
     this.ui.setLoading(0.8, t('loading.sky'));
@@ -229,7 +244,6 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, groundHeight: (x, z) => sampleGrid(grid, x, z) });
     this.scene.add(this.markers.object);
 
-    this.collision = new Collision(grid, this.camp.tentList, (i) => this.camp.tentRaise(i));
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -258,7 +272,7 @@ export class App {
       getObstacles: () => this.collision.obstacles,
       groundHeight: (x, z) => this.groundAt(x, z),
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out), guard: new CameraGuard(this.collision, { room: 0.6 }) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -727,6 +741,16 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    // Nobody walks into the visitor, nor into a camera of the story that stands on the ground.
+    const eye = this.camera.position;
+    const above = eye.y - this.groundAt(eye.x, eye.z);
+    this.crowd.avoid(above < 3.2 ? eye : null, this.mode === 'free' ? 0.35 : 0.7);
+    const near = above < 6 ? NEAR_LOW : NEAR_HIGH;
+    if (this.camera.near !== near) {
+      this.camera.near = near;
+      this.camera.updateProjectionMatrix();
+    }
+
     const sh = this.shared;
     sh.uTime.value = this.time;
     sh.uCameraPos.value.copy(this.camera.position);
@@ -749,10 +773,7 @@ export class App {
     const ctx: FrameContext = { dt, time: this.time, realDt, camera: this.camera, reducedMotion: this.settings.reducedMotion };
     this.env.update(ctx);
     this.camp.update(ctx);
-    this.companions.update(ctx);
-    this.camels.update(ctx);
-    this.hady.update(ctx);
-    this.envoys.update(ctx);
+    this.crowd.update(ctx);
     this.prophet.update(ctx);
     const scale = this.viewportH / (2 * Math.tan((this.camera.fov * Math.PI) / 360));
     this.prophet.setViewportScale(scale);

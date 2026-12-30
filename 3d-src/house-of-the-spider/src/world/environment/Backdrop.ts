@@ -4,6 +4,7 @@ import { clamp01 } from '../../core/math';
 import { createRng, fbm2 } from '../../core/noise';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { HOME, groundHeight } from '../layout';
+import { ball, type Solid } from '../solids';
 import { createGroundTexture, createPlasterTexture, createTileTexture } from '../textures';
 import { perPoint, smoothNormals } from '../../gfx/whole';
 
@@ -14,6 +15,8 @@ import { perPoint, smoothNormals } from '../../gfx/whole';
 export class Backdrop implements WorldSystem {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
+  /** The house and the trees, for whoever must not pass through them. */
+  readonly solids: Solid[] = [];
   private readonly windowMat: THREE.MeshStandardMaterial;
   private readonly glow: THREE.PointLight;
   private lit = 0;
@@ -54,6 +57,7 @@ export class Backdrop implements WorldSystem {
     }
     far.computeVertexNormals();
     const farMesh = new THREE.Mesh(far, farMat);
+    nearMesh.name = farMesh.name = 'Ground';
     this.disposables.push(near, far);
     this.object.add(nearMesh, farMesh);
 
@@ -68,6 +72,7 @@ export class Backdrop implements WorldSystem {
     this.windowMat = new THREE.MeshStandardMaterial({ color: 0x1d2228, roughness: 0.25, metalness: 0.1, emissive: new THREE.Color(0xffb35c), emissiveIntensity: 0 });
     this.disposables.push(plaster, tiles, wallMat, roofMat, frameMat, this.windowMat);
     const house = new THREE.Group();
+    house.name = 'House';
     house.position.set(HOME.x, 0, HOME.z);
     const walls = new THREE.Mesh(new THREE.BoxGeometry(HOME.width, HOME.wall, HOME.depth), wallMat);
     walls.position.y = HOME.wall / 2;
@@ -88,6 +93,12 @@ export class Backdrop implements WorldSystem {
     const chimney = new THREE.Mesh(new THREE.BoxGeometry(60, 200, 60), wallMat);
     chimney.position.set(HOME.width * 0.28, HOME.wall + 190, -60);
     house.add(walls, roof, chimney);
+    this.solids.push(
+      // The door and the windows stand out a little in front.
+      { kind: 'block', at: [HOME.x, HOME.wall / 2, HOME.z], half: [HOME.width / 2, HOME.wall / 2, HOME.depth / 2 + 8] },
+      { kind: 'gable', at: [HOME.x, HOME.wall, HOME.z], hx: half, hz: HOME.depth / 2 + 40, rise: 260 },
+      { kind: 'block', at: [HOME.x + chimney.position.x, chimney.position.y, HOME.z + chimney.position.z], half: [30, 100, 30] },
+    );
     // Windows and a door on the side that faces the garden.
     const front = HOME.depth / 2 + 1;
     const windowGeo = new THREE.PlaneGeometry(110, 150);
@@ -137,13 +148,17 @@ export class Backdrop implements WorldSystem {
     const trunk = new THREE.CylinderGeometry(14, 22, 380, 6);
     trunk.translate(0, 190, 0);
     treeParts.push(trunk);
+    const crowns: Array<{ at: THREE.Vector3; r: number }> = [];
     for (let i = 0; i < 5; i++) {
       const blob = new THREE.IcosahedronGeometry(170 + rng() * 80, 3);
       // Tufts of leaves: every point pushed in or out, the faces kept together.
       const rough = perPoint(blob, rng);
       const bp = blob.getAttribute('position');
       for (let k = 0; k < bp.count; k++) bp.setXYZ(k, bp.getX(k) * (0.84 + rough(k) * 0.26), bp.getY(k) * (0.78 + rough(k) * 0.26), bp.getZ(k) * (0.84 + rough(k) * 0.26));
-      blob.translate((rng() - 0.5) * 220, 420 + rng() * 260, (rng() - 0.5) * 220);
+      const middle = new THREE.Vector3((rng() - 0.5) * 220, 420 + rng() * 260, (rng() - 0.5) * 220);
+      blob.computeBoundingSphere();
+      crowns.push({ at: middle, r: (blob.boundingSphere as THREE.Sphere).center.length() + (blob.boundingSphere as THREE.Sphere).radius });
+      blob.translate(middle.x, middle.y, middle.z);
       treeParts.push(blob);
     }
     const nonIndexed = treeParts.map((g) => {
@@ -195,9 +210,12 @@ export class Backdrop implements WorldSystem {
       s.set(k, k * (0.8 + rng() * 0.5), k);
       m4.compose(v, q, s);
       trees.setMatrixAt(n, m4);
+      this.solids.push({ kind: 'rod', a: [x, -2, z], b: [x, -2 + 380 * s.y, z], ra: 22 * k, rb: 15 * k });
+      for (const c of crowns) this.solids.push(ball(v.copy(c.at).applyMatrix4(m4).toArray(), c.r * Math.max(k, s.y)));
       trees.setColorAt(n, tint.setHSL(0.25 + rng() * 0.06, 0.35, 0.22 + rng() * 0.1));
       n++;
     }
+    trees.name = 'Trees';
     trees.castShadow = false;
     this.disposables.push(trees);
     this.object.add(trees);
@@ -216,7 +234,9 @@ export class Backdrop implements WorldSystem {
     hillGeo.computeVertexNormals();
     const hillMat = new THREE.MeshStandardMaterial({ color: 0x4f6450, roughness: 1, side: THREE.BackSide });
     this.disposables.push(hillGeo, hillMat);
-    this.object.add(new THREE.Mesh(hillGeo, hillMat));
+    const hills = new THREE.Mesh(hillGeo, hillMat);
+    hills.name = 'Hills';
+    this.object.add(hills);
   }
 
   /** Lights the windows to `to` (0..1) over `seconds`. */

@@ -2,6 +2,7 @@
 import { BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { box, jar, paint, pole, sack } from '../../build/kit';
+import type { Obstacle } from '../../controls/solid/solids';
 
 const hex = (h: number): Color => new Color().setHex(h);
 const PLANK = hex(0x8a6844);
@@ -172,6 +173,22 @@ export function cargoBoat(sailing: boolean, detail: number): { wood: BufferGeome
     wood.push(box(0.06, 0.9, 0.42, side * 1.71, -0.85, -7.52, 0, DARK));
   }
   return { wood: join(wood), cloth: join(cloth) };
+}
+
+/** What one cannot walk or look through on a cargo boat: its sides, the mast, the yard, the cabin and the cargo; the deck between them is free. */
+export function boatRoom(sailing: boolean): Obstacle[] {
+  const s = CARGO;
+  const deck = s.depth - s.draft - 0.42;
+  const out: Obstacle[] = [{ kind: 'box', x: 0, z: 0, halfX: s.beam / 2 - 0.5, halfZ: s.length * 0.36, yaw: 0, from: -s.draft, top: deck }];
+  for (let i = 0; i < 16; i++) {
+    const t = -0.94 + (i / 15) * 1.88;
+    for (const side of [-1, 1]) out.push({ kind: 'box', x: side * (width(s, t) - 0.06), z: (t * s.length) / 2, halfX: 0.12, halfZ: s.length / 32 + 0.1, yaw: 0, from: keel(s, t), top: rim(s, t) + 0.08 });
+  }
+  out.push({ kind: 'circle', x: 0, z: 1.08, r: 0.15, from: deck, top: 9.6 });
+  out.push(sailing ? { kind: 'box', x: 0, z: 1.8, halfX: 4.3, halfZ: 0.7, yaw: 0, from: 2.2, top: 9.1 } : { kind: 'box', x: 0, z: 1.31, halfX: 4.1, halfZ: 0.24, yaw: 0, from: 2.45, top: 3.16 });
+  out.push({ kind: 'box', x: 0, z: -3.4, halfX: 1.25, halfZ: 1.5, yaw: 0, from: deck, top: deck + 1.6 });
+  out.push({ kind: 'box', x: -0.05, z: 3.65, halfX: 1.3, halfZ: 0.8, yaw: 0, from: deck, top: deck + 0.8 });
+  return out;
 }
 
 export function reedSkiff(detail: number): BufferGeometry {

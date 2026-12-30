@@ -19,7 +19,7 @@ export const QUALITY_PRESETS: Readonly<Record<QualityLevel, QualityProfile>> = {
     crowdDensity: 0.55,
     dustCount: 300,
     detailOctaves: 2,
-    drawDistance: 5200,
+    drawDistance: 8000,
   },
   medium: {
     level: 'medium',
@@ -34,7 +34,7 @@ export const QUALITY_PRESETS: Readonly<Record<QualityLevel, QualityProfile>> = {
     crowdDensity: 0.8,
     dustCount: 700,
     detailOctaves: 3,
-    drawDistance: 6500,
+    drawDistance: 10000,
   },
   high: {
     level: 'high',
@@ -49,7 +49,7 @@ export const QUALITY_PRESETS: Readonly<Record<QualityLevel, QualityProfile>> = {
     crowdDensity: 1,
     dustCount: 1400,
     detailOctaves: 4,
-    drawDistance: 8000,
+    drawDistance: 12000,
   },
 };
 

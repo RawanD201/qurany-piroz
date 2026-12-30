@@ -7,6 +7,7 @@ import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { LOCATIONS, type Tent, type XZ, campfires, tentToWorld, tents } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { createFlames } from '../characters/figures';
+import type { CampThing } from '../../controls/Collision';
 import { clothTentGeometry, hairTentGeometry } from './tentGeometry';
 
 /** Seconds over which raising or striking spreads across the camp, and per tent. */
@@ -53,6 +54,8 @@ export class Camp {
   private readonly zero = new THREE.Matrix4().makeScale(0, 0, 0);
   /** 0..1 how lit the campfires are (night). */
   fireLevel = 0;
+  /** Bundles and fires, which nobody walks through while the tents stand. */
+  readonly things: CampThing[] = [];
 
   constructor(private readonly opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid; hairMap: THREE.Texture; clothMap: THREE.Texture }) {
     this.object.name = 'Camp';
@@ -107,6 +110,7 @@ export class Camp {
         this.q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * Math.PI);
         this.v.set(x, g(x, z), z);
         this.s.setScalar(0.8 + rng() * 0.5);
+        this.things.push({ x, z, r: 0.4 * this.s.x, h: 0.46 * this.s.x });
         this.m.compose(this.v, this.q, this.s);
         this.bundles.setMatrixAt(i * 2 + k, this.m);
         this.bundles.setColorAt(i * 2 + k, bundleColors[Math.floor(rng() * bundleColors.length)]);
@@ -117,6 +121,7 @@ export class Camp {
 
     // Campfires: a ring of stones each, flames and two moving point lights at night.
     this.fires = campfires(this.list.length);
+    for (const [x, z] of this.fires) this.things.push({ x, z, r: 0.8, h: 1.4 });
     const stoneGeo = new THREE.DodecahedronGeometry(0.16, 0);
     const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a4a40, roughness: 1, flatShading: true });
     stoneMat.name = 'FireStones';

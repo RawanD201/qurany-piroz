@@ -28,7 +28,7 @@ npm run dev        # http://localhost:5285/battle-of-uhud/
 | `npm run preview` | Serve the production build (http://localhost:4285/battle-of-uhud/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, sources, world, formations, director, settings |
+| `npm test` | Unit tests (Vitest): content, sources, world, formations, director, settings; `solid.test.ts` plays the whole story and `shapes.test.ts` compares with what is drawn, to see that nothing goes through anything |
 | `npm run validate:content` | Content tests only (verbatim quotations, labels, references, sources) |
 | `npm run check` | Typecheck + lint + tests + content validation |
 | `npm run quran:fetch` | Re-extract 3:121–180 from the Tanzil files (writes `src/content/quran/data/`) |
@@ -77,10 +77,11 @@ rewrites are needed. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
   Amiri Quran font, RTL) with Pickthall's translation, in six parts, each verse
   linked to Quran.com. **Sources** lists every hadith, biography and commentary
   cited, with links.
-* **World** — procedural granite massif with gullies and a gorge, the low hill,
-  the wadi, basalt lava fields, outcrops, acacias and shrubs, the Quraysh camp
-  (tents, camels, horses, fires at night), Medina's hamlets and palm groves in
-  the distance, a procedural sky with sun, moon and stars, ten times of day,
+* **World** — the measured land of Medina (shared with `../madinah-yathrib`, see
+  `../shared-madinah`): Mount Uhud with its gorge, the bed of Qanāh, basalt lava
+  fields; the low hill of the archers is modelled. Acacias and shrubs, the Quraysh camp
+  (tents, camels, horses, fires at night), the quarters of Medina with their
+  towers and palm groves about 3.9 km to the south (its mosque is not shown), a procedural sky with sun, moon and stars, ten times of day,
   restrained dust. Silhouettes keep the reported proportions (about 700
   believers, 50 archers, 300 who turned back, 3,000 Quraysh); each stands for
   4–8 people depending on the quality level.
@@ -117,6 +118,7 @@ battle-of-uhud/
 │   │   ├── settlement/        the Quraysh camp, Medina, the resting place of the fallen
 │   │   └── effects/           GPU dust particles
 │   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   │   └── solid/             the camera's and everyone's way round what `Collision.ts` lists, and round each other
 │   ├── interaction/           picking, hotspot markers
 │   ├── narrative/             chapters, hotspots/viewpoints/moments, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape
@@ -157,8 +159,9 @@ node scripts/fetch-locale-quran.mjs   # reads ~/Downloads/E_Hevi.db (or --db / H
 
 * WebGL 2 is required (three.js r186 has no WebGL 1 path); unsupported devices
   get an explanatory screen.
-* The landscape is a reconstruction, not a survey: positions, distances and the
-  shape of the land are approximate.
+* The land has its true size and heights (SRTM, taken every 160 m here),
+  so the archers' hill and all finer rocks are modelled; roads, houses and
+  groves are reconstructions.
 * Changing the quality *level* reloads the page (geometry density and the
   number of silhouettes depend on it).
 * Tested in desktop Chrome (headless, Apple M1 GPU) at 1280×800 and in a

@@ -8,7 +8,7 @@
  *   - receive the shared coat of dust after the storm.
  * Colours are authored in sRGB and converted to linear in the shader.
  */
-import type { MeshStandardMaterial, WebGLProgramParametersWithUniforms } from 'three';
+import type { IUniform, MeshStandardMaterial, WebGLProgramParametersWithUniforms } from 'three';
 import type { SharedUniforms } from '../core/uniforms';
 
 export const NOISE_GLSL = /* glsl */ `
@@ -169,6 +169,8 @@ export interface SurfaceOptions {
   vertexBody?: string;
   /** How strongly the dust of the storm coats upward faces (0..1). */
   dustAmount?: number;
+  /** Uniforms of its own. */
+  extra?: Record<string, IUniform>;
 }
 
 /** Patches a MeshStandardMaterial with procedural albedo + bump (see file header). */
@@ -184,6 +186,7 @@ export function patchSurface(mat: MeshStandardMaterial, o: SurfaceOptions): void
     shader.uniforms.uCamps = U.uCamps;
     shader.uniforms.uCollapse = U.uCollapse;
     shader.uniforms.uWithdraw = U.uWithdraw;
+    Object.assign(shader.uniforms, o.extra);
     shader.defines = { ...(shader.defines ?? {}), DETAIL_OCTAVES: o.detailOctaves };
     shader.vertexShader = shader.vertexShader
       .replace(

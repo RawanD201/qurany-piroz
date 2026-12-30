@@ -46,7 +46,7 @@ export class Environment {
     key.shadow.mapSize.set(opts.quality.shadowMapSize, opts.quality.shadowMapSize);
     key.shadow.camera.near = 10;
     key.shadow.camera.far = 2600;
-    this.object.add(this.sky.mesh, this.terrain.mesh, this.vegetation.object, key, key.target, this.timeOfDay.hemi);
+    this.object.add(this.sky.mesh, this.terrain.object, this.vegetation.object, key, key.target, this.timeOfDay.hemi);
   }
 
   get grid(): HeightGrid {
@@ -78,6 +78,7 @@ export class Environment {
   update(ctx: FrameContext): void {
     this.timeOfDay.update(ctx.realDt);
     this.sky.update(ctx.camera);
+    this.vegetation.update(ctx.camera.position);
     const key = this.timeOfDay.keyLight;
     // Snap the shadow focus to a coarse grid to avoid shimmering.
     const snap = Math.max(2, this.shadowRadius / 64);

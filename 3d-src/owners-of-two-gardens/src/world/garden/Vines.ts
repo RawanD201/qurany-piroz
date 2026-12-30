@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clamp01, smoothstep } from '../../core/math';
+import type { Solid } from '../../controls/solid/solids';
 import { createRng } from '../../core/noise';
 import type { FrameContext, QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
@@ -13,6 +14,9 @@ const ROW_POST_H = 1.95;
 const HEDGE_BOTTOM = 0.55;
 const HEDGE_TOP = 1.98;
 const HEDGE_HALF = 0.36;
+/** How far the rows and the arbor's bays lean over when they fall (radians). */
+const ROW_FALL = 1.28;
+const BAY_FALL = 1.15;
 /** Texture tile width along the rows (metres). */
 const LEAF_TILE = 2;
 
@@ -260,6 +264,8 @@ const GRAPE_COLORS = [0x3a1440, 0x4a1a3a, 0x2e1236, 0x5a2240, 0x8a8a3a, 0x6e1e2a
  */
 export class Vines {
   readonly object = new THREE.Group();
+  /** The stocks, the arbor's leafy roof, and every trellis once it gives way. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
   private readonly segments: Segment[] = [];
@@ -501,9 +507,43 @@ export class Vines {
     this.grapes.frustumCulled = false;
     this.grapes.castShadow = q.level === 'high';
 
+    for (const e of rowEnds) this.solids.push({ kind: 'circle', x: e.x, z: e.z, r: 0.08, y0: e.y, y1: e.y + ROW_POST_H });
+    for (const s of stocks) {
+      const [x, z, rot] = [s.x + s.len * 0.5, s.z, s.r * Math.PI * 2];
+      this.solids.push({ kind: 'circle', x, z, r: 0.18, y0: s.y, y1: s.y + 1.1 }, { kind: 'rect', x, z, hw: 0.78, hd: 0.1, rot, y0: s.y + 0.75, y1: s.y + 1.15 });
+    }
+    for (const c of climbers) this.solids.push({ kind: 'circle', x: c.x, z: c.z, r: 0.18, y0: c.y, y1: c.y + ARBOR_HEIGHT });
+    this.addLeaning();
+
     this.geometries.push(hedgeGeo, frameGeo, endGeo, trunkGeo, canopyGeo, bayGeo, climbGeo, grapeGeo);
     this.object.add(this.hedge, this.frames, endPosts, trunks, this.canopy, this.bayFrames, climb, this.grapes);
     this.applyRuin(0);
+  }
+
+  /** How far a trellis leans to its side by now (radians). */
+  private leaning(s: Segment, maxFall: number): number {
+    const k = itemRuin(phase(this.opts.shared.uRuin.value, VINE_PHASES.collapse), s.r, 0.55);
+    return (s.falls ? k * maxFall : k * 0.3) * s.side;
+  }
+
+  /** The trellises as solid things, wherever their collapse has brought them (applyRuin). */
+  private addLeaning(): void {
+    const ruin = this.opts.shared.uRuin;
+    const lean = (s: Segment, maxFall: number, z: number, low: number, high: number, half: number, hw = s.len / 2, when?: () => boolean): void => {
+      const sunk = (): number => itemRuin(phase(ruin.value, VINE_PHASES.collapse), s.r, 0.55) * 0.08;
+      this.solids.push({ kind: 'lean', x: hw === s.len / 2 ? s.x + hw : s.x, z: s.z + z, y0: s.y, y1: s.y + high, hw, half, foot: s.y, low, high, angle: () => this.leaning(s, maxFall), sunk, when });
+    };
+    // Until then the collision's own list has them.
+    const giving = (): boolean => ruin.value > 0;
+    for (const s of this.segments) lean(s, ROW_FALL, 0, 0, HEDGE_TOP + 0.04, HEDGE_HALF + 0.16, s.len / 2, giving);
+    // The roof of the closing frame reaches as far beyond it as any other.
+    const len = this.bays[0].len;
+    for (const bay of this.bays) {
+      for (const side of [-1, 1]) lean(bay, BAY_FALL, side * ARBOR_HALF, 0, ARBOR_HEIGHT, 0.1, 0.1, giving);
+      const b = { ...bay, len };
+      lean(b, BAY_FALL, 0, ARBOR_HEIGHT - 0.1, ARBOR_HEIGHT + 0.52, ARBOR_HALF + 0.77);
+      for (const side of [-1, 1]) lean(b, BAY_FALL, side * (ARBOR_HALF + 0.35), ARBOR_HEIGHT - 0.85, ARBOR_HEIGHT, 0.27);
+    }
   }
 
   /**
@@ -526,8 +566,8 @@ export class Vines {
       });
       for (const im of meshes) im.instanceMatrix.needsUpdate = true;
     };
-    put(this.segments, [this.hedge, this.frames], 1.28);
-    put(this.bays, [this.canopy, this.bayFrames], 1.15);
+    put(this.segments, [this.hedge, this.frames], ROW_FALL);
+    put(this.bays, [this.canopy, this.bayFrames], BAY_FALL);
     for (const im of [this.hedge, this.frames, this.canopy, this.bayFrames]) im.computeBoundingSphere();
   }
 

@@ -245,6 +245,7 @@ export function arch(out: PieceCollector, f: Frame, radius: number, y: number, d
     g.rotateZ(a);
     g.translate(Math.cos(a) * (radius + thick / 2), Math.sin(a) * (radius + thick / 2), 0);
     g.rotateY(f.yaw);
+    g.userData.yaw = f.yaw;
     g.translate(f.x, y, f.z);
     out.add('masonry', g);
   }

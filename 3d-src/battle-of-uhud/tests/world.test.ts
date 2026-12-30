@@ -6,18 +6,20 @@ import type { FrameContext, QualityProfile } from '../src/core/types';
 import { CHAPTERS } from '../src/narrative/chapters';
 import { HOTSPOTS, VIEWPOINTS } from '../src/narrative/hotspots';
 import { Forces, REPORTED } from '../src/world/characters/Forces';
-import { gridSpecFor } from '../src/world/environment/Terrain';
-import { type HeightGrid, buildHeightGrid, sampleGrid } from '../src/world/heightGrid';
+import { CELLS, type HeightGrid, buildHeightGrid, gridSpecFor, sampleGrid } from '../src/world/heightGrid';
 import {
   CAVALRY_ROUTE,
   GORGE,
   HILL,
   LOCATIONS,
   MARCH_ROUTE,
+  ORIGIN,
+  RAISE,
   WADI,
   closestOnPolyline,
   gorgeSlots,
   groundKind,
+  here,
   hillHeight,
   hillSlots,
   pointOnPolyline,
@@ -27,6 +29,9 @@ import {
   uhudHeight,
   wadiDepth,
 } from '../src/world/layout';
+import { medinaHouses } from '../src/world/town';
+import { MOSQUE_GROUND } from '../src/world/yathrib/geography';
+import { landHeight } from '../src/world/yathrib/land';
 
 const LOW: QualityProfile = QUALITY_PROFILES.low;
 let grid: HeightGrid;
@@ -59,8 +64,8 @@ describe('terrain', () => {
 
   it('Mount Uhud rises steeply to the north of the battlefield', () => {
     expect(uhudHeight(0, -100)).toBe(0);
-    expect(terrainHeight(0, uhudFootZ(0) - 900)).toBeGreaterThan(140);
-    expect(terrainHeight(800, uhudFootZ(800) - 900)).toBeGreaterThan(100);
+    expect(terrainHeight(300, uhudFootZ(300) - 600)).toBeGreaterThan(110);
+    expect(terrainHeight(900, uhudFootZ(900) - 600)).toBeGreaterThan(200);
   });
 
   it('the archers’ hill is a low hill and the wadi a shallow depression', () => {
@@ -74,19 +79,52 @@ describe('terrain', () => {
   it('the gorge is lower than the mountain on either side', () => {
     const p = pointOnPolyline(GORGE, GORGE.length * 0.4);
     const floor = terrainHeight(p.x, p.z);
-    const side1 = terrainHeight(p.x - p.tz * 90, p.z + p.tx * 90);
-    const side2 = terrainHeight(p.x + p.tz * 90, p.z - p.tx * 90);
-    expect(Math.max(side1, side2)).toBeGreaterThan(floor + 10);
+    // To the west and, across the wide bottom, to the east.
+    expect(terrainHeight(p.x - 230, p.z)).toBeGreaterThan(floor + 25);
+    expect(terrainHeight(p.x + 420, p.z - 200)).toBeGreaterThan(floor + 25);
   });
 
   it('names the ground under the pointer', () => {
     expect(groundKind(HILL.x, HILL.z)).toBe('archersHill');
-    expect(groundKind(0, uhudFootZ(0) - 900)).toBe('mountUhud');
+    expect(groundKind(300, uhudFootZ(300) - 600)).toBe('mountUhud');
     const g = pointOnPolyline(GORGE, GORGE.length * 0.3);
     expect(groundKind(g.x, g.z)).toBe('gorge');
     expect(groundKind(LOCATIONS.qurayshCamp.x, LOCATIONS.qurayshCamp.z)).toBe('qurayshCamp');
     expect(groundKind(LOCATIONS.medina.x, LOCATIONS.medina.z)).toBe('medina');
     expect(groundKind(LOCATIONS.martyrs.x, LOCATIONS.martyrs.z, true)).toBe('martyrs');
+  });
+});
+
+describe('the map of Medina', () => {
+  it('gives the land its heights and the places their distances', () => {
+    // Uhud, the hill and the town lie as they do in "Madinah (Yathrib)": the town about 3.9 km south of the hill.
+    expect(terrainHeight(900, 1800)).toBeCloseTo(landHeight(1006, -2095) + RAISE, 6);
+    expect(Math.hypot(LOCATIONS.medina.x, LOCATIONS.medina.z)).toBeGreaterThan(3800);
+    expect(LOCATIONS.medina.x + ORIGIN[0]).toBe(0);
+    expect(LOCATIONS.medina.z + ORIGIN[1]).toBe(0);
+    // Al-Shawt lies on the way, beside al-Shaykhan.
+    expect(closestOnPolyline(MARCH_ROUTE, LOCATIONS.shawt.x, LOCATIONS.shawt.z).d).toBeLessThan(4);
+    // The bed of Qanat runs between the hill and the town, and the horsemen ride through it.
+    for (const x of [-800, -300, 0, 300]) expect(closestOnPolyline(WADI, x, 130).d).toBeLessThan(110);
+  });
+
+  it('is drawn without a step where fine and coarse ground meet', () => {
+    let worst = 0;
+    for (const s of grid.squares) {
+      const size = s.cell * CELLS;
+      for (let q = 0.7; q < size; q += size / 40) {
+        worst = Math.max(worst, Math.abs(ground(s.x0 + q, s.z0 - 1e-4) - ground(s.x0 + q, s.z0 + 1e-4)), Math.abs(ground(s.x0 - 1e-4, s.z0 + q) - ground(s.x0 + 1e-4, s.z0 + q)));
+      }
+    }
+    expect(worst).toBeLessThan(0.01);
+  });
+
+  it('has the houses of the quarters, none on the ground of the mosque', () => {
+    const houses = medinaHouses();
+    expect(houses.length).toBeGreaterThan(900);
+    expect(houses.filter((h) => h.near).length).toBeGreaterThan(200);
+    const mosque = here([MOSQUE_GROUND.x, MOSQUE_GROUND.z]);
+    for (const h of houses) expect(Math.hypot(h.x - mosque[0], h.z - mosque[1])).toBeGreaterThan(20);
   });
 });
 
@@ -206,8 +244,9 @@ describe('the forces', () => {
     expect(distTo(f.cavalry.agents, { x: end[0], z: end[1] })).toBeLessThan(40);
 
     // Many withdraw up into the gorge.
+    f.setBelievers('deployed', true);
     f.setBelievers('gorge');
-    run(f, 200);
+    run(f, 420);
     const inGorge = f.believers.agents.filter((a) => a.visible && uhudHeight(a.x, a.z) > 0).length;
     expect(inGorge).toBe(f.believers.count);
 

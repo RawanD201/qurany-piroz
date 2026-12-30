@@ -1,5 +1,7 @@
 /** Which land is shown and which scene is played on it. Lands stay once they are made; scenes come and go. */
 import { Group, type PerspectiveCamera } from 'three';
+import { present } from '../controls/solid/bodies';
+import type { Air } from '../controls/solid/guard';
 import type { ICollision } from '../core/modules';
 import type { ChapterId, QualityProfile, StageId, SurfaceKind } from '../core/types';
 import type { Environment } from '../world/environment/Environment';
@@ -87,9 +89,10 @@ export class Stages implements ICollision {
         this.playing = make(this.kit, this.land ?? this.egypt);
         this.kit.connect(this.playing.object);
         this.object.add(this.playing.object);
+        this.playing.settle((this.land ?? this.o.env).solids);
         made = true;
       }
-      if (this.land) this.land.obstacles = this.playing?.obstacles ?? [];
+      if (this.land) this.land.things = this.playing?.things ?? null;
     }
     this.land?.setFall(0);
     this.kit.puffs.clear();
@@ -132,6 +135,24 @@ export class Stages implements ICollision {
   height(x: number, z: number): number {
     return this.land ? this.land.ground(x, z) : terrainHeight(x, z);
   }
+
+  /** Whether a body of radius `r` standing there (at height `y`, if not on the ground) would touch anything built, grown or set down. */
+  hit(x: number, z: number, r: number, y?: number): boolean {
+    return (this.land ?? this.o.env).solids.hit(x, z, r, y) || (this.playing?.things?.hit(x, z, r, y) ?? false);
+  }
+
+  /** The same for a ball in the air. */
+  hitAt(x: number, y: number, z: number, r: number): boolean {
+    return (this.land ?? this.o.env).solids.hitAt(x, y, z, r) || (this.playing?.things?.hitAt(x, y, z, r) ?? false);
+  }
+
+  /** And with people and animals. */
+  blockedAt(x: number, y: number, z: number, r: number): boolean {
+    return this.hitAt(x, y, z, r) || present.hitAt(x, y, z, r);
+  }
+
+  /** For the camera: the ground under it, or the paving of the city. */
+  readonly air: Air = { blockedAt: (x, y, z, r) => this.blockedAt(x, y, z, r), groundHeight: (x, z) => (this.land ? this.land.ground(x, z) : cityFloor(terrainHeight(x, z), x, z)) };
 
   private get walk(): ICollision {
     return this.land ?? this.o.egypt;

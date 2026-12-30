@@ -3,6 +3,7 @@ import { angleDelta, clamp01, damp, wrapAngle } from '../../core/math';
 import type { FrameContext, HotspotId } from '../../core/types';
 import type { XZ } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { type Stride, type Throng, type Walls, stride } from '../../controls/solid/throng';
 import { clothGeometry, clothMaterial, figureDepthMaterial, figureGeometry, figureMaterial, poleGeometry, spearGeometry } from './figures';
 
 /** Poses a figure can take (bend, crouch); 'lie' is used only for Jalut's fall. */
@@ -61,8 +62,9 @@ interface Agent {
   ghost: boolean;
   scale: number;
   dirty: boolean;
-  /** Seconds the agent has been running its current walk (for gentle starts). */
-  moving: boolean;
+  /** The room the agent takes up among everybody else, and how it gets past them. */
+  body: number;
+  stride: Stride;
 }
 
 interface Standard {
@@ -92,6 +94,10 @@ export interface CrowdOptions {
   hotspot: (i: number) => HotspotId;
   /** Uniform scale per agent (default 1). */
   scale?: (i: number) => number;
+  /** Everybody who is about, in this crowd and the others. */
+  throng: Throng;
+  /** What nobody walks through. */
+  walls: Walls;
 }
 
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -153,7 +159,8 @@ export class Crowd {
       this.agents.push({
         x: 0, z: 0, heading: 0, fade: 0, fadeTarget: 0, bend: 0, crouch: 0, bendTarget: 0, crouchTarget: 0,
         fall: 0, fallSpeed: 0, walking: 0, phase: (i * 2.399) % (Math.PI * 2), queue: [], t: 0, seg: 0, wanderDir: 1, wanderPause: 0,
-        spear: opts.spear ? opts.spear(i) : false, ghost: false, scale: opts.scale ? opts.scale(i) : 1, dirty: true, moving: false,
+        spear: opts.spear ? opts.spear(i) : false, ghost: false, scale: opts.scale ? opts.scale(i) : 1, dirty: true,
+        body: opts.throng.add(undefined, opts.scale ? opts.scale(i) : 1), stride: stride(),
       });
     }
     const spearCount = this.agents.filter((a) => a.spear).length;
@@ -217,6 +224,7 @@ export class Crowd {
     const a = this.agents[i];
     if (!a || a.scale === scale) return;
     a.scale = scale;
+    this.opts.throng.resize(a.body, scale);
     a.dirty = true;
     this.anyDirty = true;
   }
@@ -225,6 +233,10 @@ export class Crowd {
   apply(plans: Array<Plan | undefined>): void {
     plans.forEach((p, i) => {
       if (p) this.applyOne(i, p);
+    });
+    // Whoever is set down anew comes from a place where nobody else is.
+    plans.forEach((p, i) => {
+      if (p?.start && this.agents[i]) this.clear(this.agents[i]);
     });
     this.anyDirty = true;
   }
@@ -242,7 +254,31 @@ export class Crowd {
     a.t = 0;
     a.seg = 0;
     a.dirty = true;
+    Object.assign(a.stride, stride());
     if (p.instant) this.fastForward(a);
+    this.enter(a);
+    this.anyDirty = true;
+  }
+
+  /** Someone takes up room as long as they are seen. */
+  private enter(a: Agent): void {
+    const { throng } = this.opts;
+    if (a.fadeTarget > 0 || a.fade > 0.3 || a.queue[0]?.kind === 'show') throng.put(a.body, a.x, a.z);
+    else throng.take(a.body);
+  }
+
+  /** Sets everyone who stands in something, or in somebody, down beside it. */
+  settle(): void {
+    for (const a of this.agents) this.clear(a);
+  }
+
+  private clear(a: Agent): void {
+    const { throng, walls } = this.opts;
+    const r = 0.31 * a.scale;
+    if (!throng.here(a.body) || (!walls(a.x, a.z, r) && throng.depth(a.x, a.z, r, a.body) <= 0)) return;
+    [a.x, a.z] = throng.place(a.x, a.z, r + 0.02, a.body, walls);
+    throng.put(a.body, a.x, a.z);
+    a.dirty = true;
     this.anyDirty = true;
   }
 
@@ -255,6 +291,7 @@ export class Crowd {
       a.fall = 0;
       a.fallSpeed = 0;
       a.dirty = true;
+      this.opts.throng.take(a.body);
     }
     for (const s of this.standards) s.dropped = false;
     this.anyDirty = true;
@@ -340,13 +377,13 @@ export class Crowd {
 
   private step(a: Agent, i: number, dt: number): void {
     const act = a.queue[0];
-    let walkingNow = false;
+    let moved = 0;
     if (act) {
       a.t += dt;
       switch (act.kind) {
         case 'walk': {
-          walkingNow = this.walkAlong(a, act.path, act.speed, dt);
-          if (!walkingNow) this.next(a);
+          moved = this.walkAlong(a, act.path, act.speed, dt);
+          if (moved < 0) this.next(a);
           break;
         }
         case 'face': {
@@ -373,6 +410,8 @@ export class Crowd {
         case 'show':
           a.fadeTarget = 1;
           this.next(a);
+          this.enter(a);
+          if (a.fade <= 0.3) this.clear(a);
           break;
         case 'wander': {
           if (a.wanderPause > 0) {
@@ -382,9 +421,15 @@ export class Crowd {
           const n = act.points.length;
           if (n < 2) break;
           const target = act.points[a.seg % n];
-          const moved = this.walkAlong(a, [target], act.speed, dt);
-          walkingNow = moved;
-          if (!moved) {
+          // walkAlong counts the points of a path in a.seg; here there is only one.
+          const at = a.seg;
+          a.seg = 0;
+          moved = this.walkAlong(a, [target], act.speed, dt);
+          a.seg = at;
+          // Where there is no getting on, they turn back.
+          if (moved < 0 || a.stride.stuck > 3) {
+            if (moved >= 0) a.wanderDir = -a.wanderDir;
+            a.stride.stuck = 0;
             let nextSeg = a.seg + a.wanderDir;
             if (nextSeg >= n || nextSeg < 0) {
               a.wanderDir = -a.wanderDir;
@@ -407,6 +452,7 @@ export class Crowd {
         }
       }
     }
+    const walkingNow = moved > 0;
     // Smooth pose, fade, fall, walking.
     const k = damp(2.4, dt);
     const nb = a.bend + (a.bendTarget - a.bend) * k;
@@ -417,6 +463,7 @@ export class Crowd {
     if (a.fade !== a.fadeTarget) {
       a.fade += Math.sign(a.fadeTarget - a.fade) * Math.min(Math.abs(a.fadeTarget - a.fade), dt * 1.6);
       a.dirty = true;
+      if (a.fadeTarget === 0) this.enter(a);
     }
     if (a.fallSpeed > 0 && a.fall < 1) {
       a.fall = Math.min(1, a.fall + dt * a.fallSpeed);
@@ -434,29 +481,29 @@ export class Crowd {
     a.seg = 0;
   }
 
-  /** Moves the agent along `path` from waypoint a.seg. Returns false when it has arrived. */
-  private walkAlong(a: Agent, path: XZ[], speed: number, dt: number): boolean {
-    let budget = speed * dt;
-    while (a.seg < path.length) {
+  /**
+   * Moves the agent along `path` from waypoint a.seg, round whoever and whatever stands in
+   * the way. Returns the distance covered (0 while it waits), or -1 when it has arrived.
+   */
+  private walkAlong(a: Agent, path: XZ[], speed: number, dt: number): number {
+    for (; a.seg < path.length; a.seg++) {
       const [tx, tz] = path[a.seg];
-      const dx = tx - a.x;
-      const dz = tz - a.z;
-      const d = Math.hypot(dx, dz);
-      if (d < 0.02) {
-        a.seg++;
-        continue;
-      }
-      const want = Math.atan2(-dx, -dz);
-      const turn = angleDelta(a.heading, want);
+      const d = Math.hypot(tx - a.x, tz - a.z);
+      if (a.seg < path.length - 1) {
+        // On to the next point, also when stepping aside has led past this one or it is taken.
+        const [nx, nz] = path[a.seg + 1];
+        if (d < 0.25 || (d < 2 && (a.stride.stuck > 0.4 || (nx - tx) * (a.x - tx) + (nz - tz) * (a.z - tz) > 0))) continue;
+      } else if (d < 0.02 || (d < 1 && a.stride.stuck > 1)) continue;
+      const { x, z } = a;
+      const moved = this.opts.throng.walk(a.body, a, tx, tz, speed * dt, dt, a.stride, this.opts.walls);
+      if (moved === 0) return 0;
+      const turn = angleDelta(a.heading, Math.atan2(x - a.x, z - a.z));
       a.heading = wrapAngle(a.heading + turn * Math.min(1, dt * 6));
-      const stepD = Math.min(d, budget);
-      a.x += (dx / d) * stepD;
-      a.z += (dz / d) * stepD;
-      budget -= stepD;
       a.dirty = true;
-      if (budget <= 1e-6) return true;
+      return moved;
     }
-    return false;
+    this.opts.throng.heads(a.body, NaN);
+    return -1;
   }
 
   /** Mean position of visible agents matching `filter` (for camera follow shots). */
@@ -605,8 +652,8 @@ export class Crowd {
           this.q.setFromAxisAngle(UP, a.heading);
           this.q2.setFromAxisAngle(AX, -Math.PI / 2);
           this.q.multiply(this.q2);
-          const ox = Math.cos(a.heading) * 0.5;
-          const oz = -Math.sin(a.heading) * 0.5;
+          const ox = Math.cos(a.heading) * 0.42;
+          const oz = -Math.sin(a.heading) * 0.42;
           this.m.compose(this.v.set(a.x + ox + Math.sin(a.heading) * 0.9, y + 0.05, a.z + oz + Math.cos(a.heading) * 0.9), this.q, this.s.set(s, s, s));
           this.spears.setMatrixAt(i, this.m);
         } else {

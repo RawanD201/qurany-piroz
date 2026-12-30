@@ -34,7 +34,9 @@ main.ts ──▶ App ──┬─ Environment (Sky, TimeOfDay, Terrain, Vegetat
 * **Characters** are instanced meshes updated each frame: faceless
   silhouettes (standing and seated variants), camels with a pacing gait and a
   kneeling pose in the vertex shader, envoys on camels or on foot. Formations
-  change instantly at camera cuts or by walking between slots.
+  change instantly at camera cuts or by walking between slots. `crowd.ts` moves
+  them all together (`controls/solid/throng.ts`): they go round what
+  `controls/Collision.ts` lists, round each other and round the visitor.
 * **`ProphetLight`** is a round additive glow with motes and a soft point
   light — deliberately without any human outline. Its states only choose a
   place (front of the column, the camp, beneath the tree, the meeting place,

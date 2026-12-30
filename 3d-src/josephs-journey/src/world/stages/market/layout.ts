@@ -45,8 +45,8 @@ export function marketGround(x: number, z: number): number {
 
 const marks: Record<string, Mark> = {
   // On the raised seat (its top is TOWN.seat.h above the court).
-  seat: { x: 0, z: TOWN.seat.z, y: TOWN.seat.h, yaw: 0 },
-  seatStand: { x: 0, z: TOWN.seat.z + 0.9, y: TOWN.seat.h, yaw: 0 },
+  seat: { x: 0, z: TOWN.seat.z, y: TOWN.seat.h, yaw: 0, seat: true },
+  seatStand: { x: 0, z: TOWN.seat.z + 0.9, y: TOWN.seat.h, yaw: 0, seat: true },
   before: { x: 0, z: -2.4, yaw: Math.PI },
   beforeFar: { x: 0, z: 3.5, yaw: Math.PI },
   measure: { x: 4.6, z: -3.6, yaw: -Math.PI / 2 },

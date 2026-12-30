@@ -19,7 +19,7 @@ export const chaptersEn: Record<ChapterId, ChapterText> = {
     narration: [
       {
         kind: 'artistic',
-        text: 'This is a reconstruction of the land north of Medina: the long granite ridge of Uhud, a small hill before it, a dry watercourse and an open plain. The shapes and distances are approximate.',
+        text: 'The land north of Medina in its true size: the long granite ridge of Uhud, a small hill before it, the dry bed of Qanāh and an open plain. The heights are measured; the hill’s own shape is a reconstruction.',
       },
       {
         kind: 'history',
@@ -100,7 +100,7 @@ export const chaptersEn: Record<ChapterId, ChapterText> = {
       },
       {
         kind: 'artistic',
-        text: 'The formations, the hill’s shape and every distance are reconstructions. Each silhouette stands for several people, keeping the reported proportions; no exact formation is claimed.',
+        text: 'The formations, the hill’s shape and the distances between the ranks are reconstructions. Each silhouette stands for several people, keeping the reported proportions; no exact formation is claimed.',
       },
     ],
   },
@@ -281,7 +281,7 @@ export const chaptersEn: Record<ChapterId, ChapterText> = {
       },
       {
         kind: 'artistic',
-        text: 'The road and the column are reconstructed, and the direction of Ḥamrāʾ al-Asad is shown only roughly. Reports differ on how many went; the column is representative.',
+        text: 'The road and the column are reconstructed, and the direction of Ḥamrāʾ al-Asad, which lies beyond the land shown here, is given only roughly. Reports differ on how many went; the column is representative.',
       },
     ],
   },

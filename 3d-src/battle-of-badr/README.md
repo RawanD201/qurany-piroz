@@ -118,6 +118,10 @@ Walking, looking and zooming are the Haram explorer’s own (`/haram/`), the sam
 simulation: `src/controls/haram/` is a copy of `../shared-controls/haram/`, whose README lists the
 keys and gestures and says how to change them everywhere at once.
 
+Nothing goes through anything (`src/controls/solid/`, a copy of `../shared-controls/solid/` with
+`crowd.ts` added): the visitor, every camera and everyone who walks keep out of tents, wells,
+baggage, trees, stones and one another.
+
 ## Project layout
 
 ```
@@ -137,6 +141,6 @@ src/audio/                    # procedural sound
 src/controls/                 # first-person controls, joystick
 src/interaction/              # picking and markers
 src/ui/, src/styles/          # interface (textContent-only DOM), CSS
-tests/                        # content and world tests
+tests/                        # content and world tests; `solid` and `shapes`: nothing goes through anything
 docs/                         # architecture, content policy, deployment, assets, implementation report
 ```

@@ -39,11 +39,15 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { turned } from './turned';
-import type { EnvState, FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
+import type { EnvState, FrameContext, Interactable, Obstacle, QualityProfile, SceneModule } from '../core/types';
+import type { Shape } from '../controls/solid/bodies';
+import { spread, type Place } from '../controls/solid/crowd';
+import { Solids } from '../controls/solid/solids';
+import { createEnv } from '../core/env';
 import type { SharedUniforms } from '../core/uniforms';
 import { mulberry32, smoothstep } from '../core/math';
-import { BELIEVERS_CAMP, GHATAFAN_CAMP, PATHS, QURAYSH_CAMP, RAMPS, SAL, TRENCH, trenchZ } from './layout';
-import { harraMask, salRadius, terrainHeight } from './terrainHeight';
+import { BELIEVERS_CAMP, GHATAFAN_CAMP, PATHS, QURAYSH_CAMP, RAMPS, SAL, TRENCH, isDug, trenchZ } from './layout';
+import { bedEdge, harraMask, hillAt, terrainHeight } from './terrainHeight';
 import { buildCamel, buildHorse } from './animals';
 import { patchSurface } from './shaders';
 import { tint } from './geo';
@@ -54,6 +58,17 @@ export interface CampsOptions {
 }
 
 type XZ = [number, number];
+
+/** Tents by kind: width, length and height at scale 1 (m). */
+type Size = readonly [w: number, l: number, h: number];
+const OWN_SIZES: readonly Size[] = [[2.4, 3.0, 1.7], [2.2, 2.8, 1.6], [2.6, 3.2, 1.8]];
+const QURAYSH_SIZES: readonly Size[] = [[3.0, 3.8, 2.1], [3.2, 4.2, 2.2], [2.8, 3.6, 2.0]];
+const PAVILION: readonly [r: number, h: number] = [3.2, 3.4];
+const BLACK_TENT: Size = [3.6, 6.4, 1.8];
+
+/** The room a tethered horse and a camel take up, standing or lying down: circles along the body. */
+const HORSE: Shape = [[-0.75, 0.42], [0, 0.46], [0.7, 0.42], [1.3, 0.36]];
+const CAMEL: Shape = [[-0.8, 0.46], [0, 0.5], [0.8, 0.44], [1.5, 0.34]];
 
 // ---------------------------------------------------------------------------
 // Geometry helpers (every part carries a colour and a "cloth" weight)
@@ -431,9 +446,12 @@ export class Camps implements SceneModule {
   readonly enemyFires: Vector3[] = [];
   /** Fire positions on the believers' side (smoke in Effects). */
   readonly ownFires: Vector3[] = [];
-  /** Where tents stand (for collision while pitched). */
+  /** Tents, fires, banners and animals, each while it is there. */
+  readonly obstacles: Obstacle[] = [];
+  private readonly solids: Solids;
+  /** The state of the story, for what stands there only at times. */
+  private env: Readonly<EnvState> = createEnv();
   private readonly enemyTents: Item[] = [];
-  private readonly ownTents: Item[] = [];
   private readonly geometries: BufferGeometry[] = [];
   private readonly meshes: InstancedMesh[] = [];
   private readonly tentMats: Array<{ mat: MeshStandardMaterial; u: TentUniforms; side: 'own' | 'enemy' }> = [];
@@ -506,15 +524,15 @@ export class Camps implements SceneModule {
       const x = C.center[0] + (rand() * 2 - 1) * C.halfX;
       const z = C.center[1] + (rand() * 2 - 1) * C.halfZ;
       if (z < trenchZ(x) + TRENCH.bankOut + 6) continue;
-      if (salRadius(x, z) < 1.02) continue;
+      if (hillAt(x, z) > 0.1) continue;
       if (nearPath(x, z, 5)) continue;
       if (RAMPS.some((r) => Math.abs(x - r.x) < 14 && z < trenchZ(x) + 30)) continue;
       if (own.some((t) => Math.hypot(t.x - x, t.z - z) < 7)) continue;
       const s = 0.85 + rand() * 0.3;
       own.push({ x, z, yaw: Math.PI + (rand() - 0.5) * 0.6, s, th: [rand() * 0.8, 2, 2, rand()], r: 1.6 * s });
     }
-    this.ownTents.push(...own);
-    const ownTypes = [ridgeTent(0xcdbfa6, 2.4, 3.0, 1.7), ridgeTent(0xb9a888, 2.2, 2.8, 1.6), ridgeTent(0x9c8d74, 2.6, 3.2, 1.8)];
+    const ownTypes = [0xcdbfa6, 0xb9a888, 0x9c8d74].map((cloth, k) => ridgeTent(cloth, ...OWN_SIZES[k]));
+    own.forEach((t, i) => this.pitched(t, OWN_SIZES[i % 3], 'own'));
     ownTypes.forEach((g, k) => this.addTents(g, ownMat, own.filter((_, i) => i % ownTypes.length === k), q.shadows));
     // Fires in the camp and guard fires along the bank.
     const ownFires: Item[] = [];
@@ -524,9 +542,13 @@ export class Camps implements SceneModule {
     }
     const guardFires: Item[] = [];
     for (let x = TRENCH.x0 + 50; x < TRENCH.x1 - 40; x += 75 + rand() * 30) {
+      if (!isDug(x, 20)) continue;
       const z = trenchZ(x) + TRENCH.bankOut + 4;
       guardFires.push({ x, z, yaw: 0, s: 0.65, th: [rand() * 0.6, 2, 2, rand()], r: 0.5 });
     }
+    this.apart([...ownFires, ...guardFires], [[0, 0.8]]);
+    for (const f of ownFires) this.hearth(f, () => this.env.camp > 0.1);
+    for (const f of guardFires) this.hearth(f, () => this.env.guards > 0.1);
     this.addFires(ownFires, U, 'own');
     this.addFires(guardFires, U, 'guard');
     for (const f of [...ownFires, ...guardFires]) this.ownFires.push(new Vector3(f.x, terrainHeight(f.x, f.z), f.z));
@@ -539,7 +561,7 @@ export class Camps implements SceneModule {
         const r = Math.sqrt(rand()) * camp.radius;
         const x = camp.center[0] + Math.cos(a) * r;
         const z = camp.center[1] + Math.sin(a) * r * 0.8;
-        if (harraMask(x, z) > 0.05) continue;
+        if (harraMask(x, z) > 0.05 || bedEdge(x, z) < 14) continue;
         if (out.some((t) => Math.hypot(t.x - x, t.z - z) < minGap)) continue;
         const s = scale[0] + rand() * (scale[1] - scale[0]);
         // Tents nearer the camp's edge are pitched later (the columns keep arriving) and fall first.
@@ -558,11 +580,14 @@ export class Camps implements SceneModule {
     const quraysh = enemyTents(QURAYSH_CAMP, Math.round(72 * (0.55 + 0.45 * dens)), 9, [1.05, 1.5]);
     const ghatafan = enemyTents(GHATAFAN_CAMP, Math.round(58 * (0.55 + 0.45 * dens)), 10, [0.9, 1.3]);
     this.enemyTents.push(...quraysh, ...ghatafan);
-    const qTypes = [ridgeTent(0xd8c8a8, 3.0, 3.8, 2.1), ridgeTent(0xb6977a, 3.2, 4.2, 2.2), ridgeTent(0x8e6a55, 2.8, 3.6, 2.0)];
+    const qTypes = [0xd8c8a8, 0xb6977a, 0x8e6a55].map((cloth, k) => ridgeTent(cloth, ...QURAYSH_SIZES[k]));
     const pav = quraysh.splice(0, 4);
+    quraysh.forEach((t, i) => this.pitched(t, QURAYSH_SIZES[i % 3], 'enemy'));
+    for (const t of pav) this.pitched(t, [PAVILION[0] * 2, PAVILION[0] * 2, PAVILION[1]], 'enemy', true);
+    for (const t of ghatafan) this.pitched(t, [BLACK_TENT[1], BLACK_TENT[0], BLACK_TENT[2]], 'enemy');
     qTypes.forEach((g, k) => this.addTents(g, enemyMat, quraysh.filter((_, i) => i % qTypes.length === k), q.shadows));
-    this.addTents(pavilion(0xc9a985, 3.2, 3.4), enemyMat, pav, q.shadows);
-    this.addTents(blackTent(3.6, 6.4, 1.8), enemyMat, ghatafan, q.shadows);
+    this.addTents(pavilion(0xc9a985, ...PAVILION), enemyMat, pav, q.shadows);
+    this.addTents(blackTent(...BLACK_TENT), enemyMat, ghatafan, q.shadows);
     // Banners near the middle of each camp.
     const banners: Item[] = [];
     for (const [camp, n] of [[QURAYSH_CAMP, 6], [GHATAFAN_CAMP, 3]] as const) {
@@ -571,6 +596,15 @@ export class Camps implements SceneModule {
         const r = 18 + rand() * 35;
         banners.push({ x: camp.center[0] + Math.cos(a) * r, z: camp.center[1] + Math.sin(a) * r, yaw: rand() * 6.28, s: 1, th: [0.2 + rand() * 0.4, rand() * 0.6, 0.1 + rand() * 0.5, rand()], r: 0.2 });
       }
+    }
+    this.apart(banners, [[0, 0.5]]);
+    for (const b of banners) {
+      const y = terrainHeight(b.x, b.z);
+      const when = () => this.pitchedNow(b);
+      this.obstacles.push(
+        { kind: 'circle', x: b.x, z: b.z, r: 0.08, top: y + 4.7, when },
+        { kind: 'circle', x: b.x, z: b.z, r: 1.5, from: y + 3.5, top: y + 4.7, when },
+      );
     }
     this.addTents(banner(0x7a2a1e), enemyMat, banners.filter((_, i) => i % 2 === 0), false);
     this.addTents(banner(0x2d2a26), enemyMat, banners.filter((_, i) => i % 2 === 1), false);
@@ -590,6 +624,11 @@ export class Camps implements SceneModule {
         pots.push({ x: x + 0.1, z: z + 0.05, yaw: rand() * 6.28, s: 1, th: [th[0], 0.1 + rand() * 0.6, th[2], rand()], r: 0.4 });
       }
     }
+    this.apart(fires, [[0, 0.95]]);
+    fires.forEach((f, i) => {
+      [pots[i].x, pots[i].z] = [f.x + 0.1, f.z + 0.05];
+      this.hearth(f, () => this.env.camps > 0.1 && this.env.withdraw < 0.7);
+    });
     this.addFires(fires, U, 'enemy');
     for (const f of fires) this.enemyFires.push(new Vector3(f.x, terrainHeight(f.x, f.z), f.z));
     this.addTents(potGeo(), enemyMat, pots, false);
@@ -619,7 +658,7 @@ export class Camps implements SceneModule {
         const r = camp.radius * (inner + rand() * (1.25 - inner));
         const x = camp.center[0] + Math.cos(a) * r;
         const z = camp.center[1] + Math.sin(a) * r * 0.85;
-        if (harraMask(x, z) > 0.05) continue;
+        if (harraMask(x, z) > 0.05 || bedEdge(x, z) < 14) continue;
         if (this.enemyTents.some((t) => Math.hypot(t.x - x, t.z - z) < 5)) continue;
         if (out.some((t) => Math.hypot(t.x - x, t.z - z) < 3.2)) continue;
         out.push({ x, z, yaw: rand() * 6.28, s: 0.9 + rand() * 0.2, th: [Math.min(0.9, 0.2 + rand() * 0.6), 0, 0.1 + rand() * 0.8, rand()], r: 1.2 });
@@ -629,11 +668,18 @@ export class Camps implements SceneModule {
     const horses = [...lines(QURAYSH_CAMP, Math.round(36 * dens), [40, -95], 0.3), ...lines(GHATAFAN_CAMP, Math.round(24 * dens), [-60, -80], -0.4)];
     const kneel = [...scatter(QURAYSH_CAMP, Math.round(40 * dens), 0.85), ...scatter(GHATAFAN_CAMP, Math.round(48 * dens), 0.8)];
     const stand = [...scatter(QURAYSH_CAMP, Math.round(10 * dens), 1.0), ...scatter(GHATAFAN_CAMP, Math.round(12 * dens), 1.0)];
+    this.apart(horses, HORSE);
+    for (const a of horses) this.animal(a, HORSE, 2.15);
+    this.apart([...kneel, ...stand], CAMEL);
+    for (const a of kneel) this.animal(a, CAMEL, 1.6);
+    for (const a of stand) this.animal(a, CAMEL, 2.5);
     horseCoats.forEach((coat, k) => this.addAnimals(buildHorse(coat), horses.filter((_, i) => i % horseCoats.length === k), q.shadows));
     camelCoat.forEach((coat, k) => {
       this.addAnimals(buildCamel(coat, true), kneel.filter((_, i) => i % camelCoat.length === k), q.shadows);
       this.addAnimals(buildCamel(coat, false), stand.filter((_, i) => i % camelCoat.length === k), q.shadows);
     });
+
+    this.solids = new Solids(terrainHeight, this.obstacles);
 
     // ---- Remains: ash and trampled patches -------------------------------------------
     const patchGeo = new PlaneGeometry(1, 1);
@@ -688,7 +734,7 @@ export class Camps implements SceneModule {
       },
       {
         id: 'mount-sal',
-        targets: [proxy(SAL.center[0], SAL.center[1], SAL.rx * 0.8, SAL.height * 1.4)],
+        targets: [proxy(SAL.center[0], SAL.center[1], SAL.rx * 0.75, SAL.height)],
         maxDistance: 900,
         isAvailable: () => true,
         anchor: (out) => {
@@ -717,6 +763,50 @@ export class Camps implements SceneModule {
         },
       },
     );
+  }
+
+  /** Moves things that would stand in a tent, a fire or one another a little aside. */
+  private apart(list: readonly Item[], shape: Shape): void {
+    // Whatever will ever stand there counts, also what is not there yet.
+    const all = new Solids(terrainHeight, this.obstacles.map((o) => ({ ...o, when: undefined })));
+    const places = list.map((p): Place => ({ at: [p.x, p.z], yaw: p.yaw, askew: 0, shape }));
+    spread(places, all);
+    list.forEach((p, i) => ([p.x, p.z] = places[i].at));
+  }
+
+  /** Whether the shader shows a confederate tent or banner standing. */
+  private pitchedNow(t: Item): boolean {
+    const { env } = this;
+    return env.camps > t.th[0] + 0.01 && env.withdraw < t.th[2] + 0.04 && env.collapse < t.th[1] + 0.05;
+  }
+
+  /** A tent as an obstacle, standing or blown down. */
+  private pitched(t: Item, [w, l, h]: Size, side: 'own' | 'enemy', round = false): void {
+    const y = terrainHeight(t.x, t.z);
+    const [halfX, halfZ] = [(w / 2) * t.s + 0.08, (l / 2 + (round ? 0 : 0.25)) * t.s + 0.05];
+    const at = (more: number, top: number, when: () => boolean): Obstacle =>
+      round
+        ? { kind: 'circle', x: t.x, z: t.z, r: halfX + more, top: y + top, when }
+        : { kind: 'box', x: t.x, z: t.z, halfX: halfX + more, halfZ: halfZ + more, yaw: t.yaw, top: y + top, when };
+    if (side === 'own') {
+      this.obstacles.push(at(0, h * t.s + 0.2, () => this.env.camp > t.th[0] + 0.01));
+      return;
+    }
+    this.obstacles.push(
+      at(0.12, h * t.s + (round ? 0.7 : 0.25), () => this.pitchedNow(t)),
+      // Blown down it is a heap of cloth, leaning a little out on one side.
+      at(0.3 * t.s, h * t.s * 0.62, () => this.env.camps > t.th[0] + 0.01 && this.env.withdraw < t.th[2] + 0.04 && this.env.collapse >= t.th[1] + 0.05),
+    );
+  }
+
+  private hearth(f: Item, when: () => boolean): void {
+    this.obstacles.push({ kind: 'circle', x: f.x, z: f.z, r: 0.72, top: terrainHeight(f.x, f.z) + 0.6, when });
+  }
+
+  private animal(a: Item, shape: Shape, high: number): void {
+    const top = terrainHeight(a.x, a.z) + high * a.s;
+    const when = () => this.env.camps > a.th[0] && this.env.withdraw < a.th[2];
+    for (const [ahead, r] of shape) this.obstacles.push({ kind: 'circle', x: a.x + Math.sin(a.yaw) * ahead * a.s, z: a.z + Math.cos(a.yaw) * ahead * a.s, r: r * a.s, top, when });
   }
 
   private addTents(geo: BufferGeometry, mat: MeshStandardMaterial, list: readonly Item[], shadows: boolean): void {
@@ -835,22 +925,15 @@ export class Camps implements SceneModule {
     this.object.add(mesh);
   }
 
-  /** Collision with standing tents (both camps). */
+  /** Collision with whatever stands in the camps at that moment of the story. */
   blocked(x: number, z: number, r: number, env: Readonly<EnvState>): boolean {
-    if (env.camp > 0.5 && z > -30 && z < 110) {
-      for (const t of this.ownTents) if (env.camp > t.th[0] + 0.1 && (x - t.x) ** 2 + (z - t.z) ** 2 < (t.r + r) ** 2) return true;
-    }
-    if (env.camps > 0.2 && z < -380) {
-      for (const t of this.enemyTents) {
-        const up = env.camps > t.th[0] + 0.12 && env.withdraw < t.th[2] && env.collapse < t.th[1];
-        if (up && (x - t.x) ** 2 + (z - t.z) ** 2 < (t.r + r) ** 2) return true;
-      }
-    }
-    return false;
+    this.env = env;
+    return this.solids.hit(x, z, r);
   }
 
   update(ctx: FrameContext): void {
     const env = ctx.env;
+    this.env = env;
     const gust = env.wind;
     for (const { u, side } of this.tentMats) {
       if (side === 'own') {

@@ -2,6 +2,7 @@
 import { type BufferGeometry, Color, Group, type Material, Mesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { type SurfaceKind, createSurface } from '../build/surfaces';
+import { fit } from '../controls/solid/fit';
 import { connectFog } from '../gfx/fog';
 import { Puffs } from '../gfx/puffs';
 import { castAsSheet } from '../gfx/shadowOffset';
@@ -116,10 +117,14 @@ export class Kit {
 
   /** One mesh out of many pieces of the same surface. */
   solid(kind: SurfaceKind, pieces: BufferGeometry[], shadow = true): Mesh {
+    // Measured piece by piece, before they become one.
+    const room = pieces.flatMap((p) => fit(p));
     const g = pieces.length === 1 ? pieces[0] : mergeGeometries(pieces);
     if (!g) throw new Error(`could not merge ${kind}`);
     if (pieces.length > 1) for (const p of pieces) p.dispose();
-    return this.mesh(g, this.surface(kind), shadow);
+    const m = this.mesh(g, this.surface(kind), shadow);
+    m.userData.room = room;
+    return m;
   }
 
   mesh(g: BufferGeometry, material: Material, shadow = true): Mesh {

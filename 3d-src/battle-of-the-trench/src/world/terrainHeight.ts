@@ -1,10 +1,10 @@
 /**
- * The ground: one analytic height function shared by the terrain mesh, the
- * trench mesh, walking, the camera, people placement and the tests.
+ * The ground: one height function shared by the terrain mesh, the trench mesh,
+ * walking, the camera, people placement and the tests.
  *
- *   baseHeight(x, z)        — the land before the trench is dug: a gently
- *                             sloping plain, Mount Sal', the lava fields (harra),
- *                             a shallow dry watercourse, Uhud and the far hills.
+ *   baseHeight(x, z)        — the land before the trench is dug: the measured ground
+ *                             of Madinah (./yathrib/land.ts), with Mount Sal', Dhubab,
+ *                             the lava fields (harra), the beds of the valleys and Uhud.
  *   trenchOffset(x, z, dig) — what digging has removed (the pit) and piled up
  *                             (the spoil bank on the Madinah side), for a dig
  *                             progress 0..1 (env.dig).
@@ -12,104 +12,54 @@
  */
 import { clamp01, smoothstep } from '../core/math';
 import { worldNoise } from '../core/noise';
-import {
-  AYR,
-  HARRA_NORTH,
-  RAMPS,
-  SAL,
-  TRENCH,
-  UHUD,
-  WADI,
-  harraEastEdge,
-  harraWestEdge,
-  trenchSlope,
-  trenchZ,
-} from './layout';
+import { DHUBAB, ORIGIN, RAISE, RAMPS, TRENCH, TRENCH_PARTS, trenchSlope, trenchZ } from './layout';
+import { bedAt, gardenAt, landHeight, lavaAt, riseAt, wayEdge } from './yathrib/land';
 
 // ---------------------------------------------------------------------------
 // Landforms
 // ---------------------------------------------------------------------------
 
 /** 0..1 how much of the ground at (x, z) is lava field (basalt). */
-export function harraMask(x: number, z: number): number {
-  const north = smoothstep(HARRA_NORTH - 90, HARRA_NORTH + 70, z);
-  if (north <= 0) return 0;
-  const wob = worldNoise.noise(x * 0.006 + 2.1, z * 0.006 - 4.3) * 38;
-  const e = smoothstep(-20, 45, x - harraEastEdge(z) + wob);
-  const w = smoothstep(-20, 45, harraWestEdge(z) - x - wob);
-  return Math.max(e, w) * north;
+export const harraMask = (x: number, z: number): number => lavaAt(x + ORIGIN[0], z + ORIGIN[1]);
+/** Metres to the bed of the nearest valley, less than 0 within it. */
+export const bedEdge = (x: number, z: number): number => bedAt(x + ORIGIN[0], z + ORIGIN[1]);
+/** Metres to the nearest trodden way of the map, less than 0 on it. */
+export const wayAt = (x: number, z: number): number => wayEdge(x + ORIGIN[0], z + ORIGIN[1]);
+/** 0..1 how much of the ground is a garden or a field. */
+export const groveMask = (x: number, z: number): number => gardenAt(x + ORIGIN[0], z + ORIGIN[1]);
+
+/** 0..1 how much of the ground is bare mountain: Mount Sal', the rise of Dhubab, Uhud. */
+export function hillAt(x: number, z: number): number {
+  const knoll = 1 - smoothstep(0.65, 1.15, Math.hypot((x - DHUBAB.center[0]) / DHUBAB.rx, (z - DHUBAB.center[1]) / DHUBAB.rz));
+  return Math.max(knoll, smoothstep(12, 26, riseAt(x + ORIGIN[0], z + ORIGIN[1])));
 }
 
-/** 0..1 inside the footprint of Mount Sal' (normalised elliptical radius < 1). */
-export function salRadius(x: number, z: number): number {
-  const dx = (x - SAL.center[0]) / SAL.rx;
-  const dz = (z - SAL.center[1]) / SAL.rz;
-  const warp = worldNoise.noise(x * 0.012 + 7.7, z * 0.012 - 1.2) * 0.12;
-  return Math.sqrt(dx * dx + dz * dz) + warp;
-}
+/** The land before the trench is dug, reckoned anew: for ground that is looked at once. */
+export const reckonHeight = (x: number, z: number): number => landHeight(x + ORIGIN[0], z + ORIGIN[1]) + RAISE;
 
-function salHeight(x: number, z: number): number {
-  const q = salRadius(x, z);
-  if (q >= 1.35) return 0;
-  const body = q < 1 ? Math.pow(1 - q * q, 1.35) : 0;
-  const crags = 0.72 + 0.42 * worldNoise.ridged(x * 0.011 + 3.3, z * 0.011 + 8.1, 3);
-  // A scree apron spreading at the foot.
-  const apron = 2.4 * (1 - smoothstep(0.85, 1.35, q));
-  return SAL.height * body * crags + apron;
-}
-
-function ridgeMountain(x: number, z: number, m: { center: readonly [number, number]; halfLength: number; halfDepth: number; height: number }, freq: number): number {
-  // Warp the outline so the massif has spurs and bays rather than a smooth oval.
-  const wx = worldNoise.noise(x * 0.0012 + 3.7, z * 0.0012 - 8.1) * 0.22;
-  const wz = worldNoise.noise(x * 0.0012 - 6.3, z * 0.0012 + 2.9) * 0.22;
-  const u = (x - m.center[0]) / m.halfLength + wx;
-  const v = (z - m.center[1]) / m.halfDepth + wz;
-  const q = Math.pow(Math.pow(Math.abs(u), 3) + Math.pow(Math.abs(v), 2), 0.5);
-  if (q >= 1.25) return 0;
-  const body = 1 - smoothstep(0.0, 1.2, q);
-  // Sharp crests and gullies (ridged noise at two scales).
-  const crest = worldNoise.ridged(x * freq + 11.3, z * freq - 5.7, 4);
-  const gully = worldNoise.ridged(x * freq * 3.1 - 2.2, z * freq * 3.1 + 7.4, 3);
-  const peaks = 0.6 + 0.48 * crest + 0.12 * (gully - 0.5);
-  return m.height * Math.pow(body, 1.25) * peaks;
-}
-
-function wadiDepth(x: number, z: number): number {
-  let best = Infinity;
-  for (let i = 0; i < WADI.length - 1; i++) {
-    const [ax, az] = WADI[i];
-    const [bx, bz] = WADI[i + 1];
-    const abx = bx - ax;
-    const abz = bz - az;
-    const t = clamp01(((x - ax) * abx + (z - az) * abz) / (abx * abx + abz * abz));
-    const d = Math.hypot(x - (ax + abx * t), z - (az + abz * t));
-    if (d < best) best = d;
-  }
-  return 1.6 * (1 - smoothstep(6, 34, best));
+/** Heights that were asked for, in points of 2 m, kept in squares of 64 by 64. */
+const STEP = 2;
+const SIDE = 96;
+const kept: Array<Float32Array | undefined> = new Array(SIDE * SIDE);
+function point(i: number, j: number): number {
+  const a = (i >> 6) + SIDE / 2;
+  const b = (j >> 6) + SIDE / 2;
+  if (a < 0 || b < 0 || a >= SIDE || b >= SIDE) return reckonHeight(i * STEP, j * STEP);
+  const square = (kept[b * SIDE + a] ??= new Float32Array(4096).fill(NaN));
+  const k = (j & 63) * 64 + (i & 63);
+  if (Number.isNaN(square[k])) square[k] = reckonHeight(i * STEP, j * STEP);
+  return square[k];
 }
 
 /** The land before the trench is dug. */
 export function baseHeight(x: number, z: number): number {
-  // The plain rises gently toward the south (Madinah) and undulates a little.
-  let h = 3.4 * smoothstep(-1000, 1200, z);
-  h += 1.5 * worldNoise.fbm(x * 0.0018 + 3.1, z * 0.0018 - 7.3, 3);
-  h += 0.35 * worldNoise.noise(x * 0.011 - 2.2, z * 0.011 + 5.5);
-  h += salHeight(x, z);
-  const hm = harraMask(x, z);
-  if (hm > 0) {
-    // Lava field: a raised, broken basalt surface.
-    h += hm * (1.8 + 1.9 * worldNoise.ridged(x * 0.022 + 1.7, z * 0.022 - 3.9, 3) + 0.6 * worldNoise.noise(x * 0.035, z * 0.035));
-  }
-  if (z < -500) h -= wadiDepth(x, z);
-  const r2 = x * x + z * z;
-  if (r2 > 1100 * 1100) {
-    h += ridgeMountain(x, z, UHUD, 0.0026);
-    h += ridgeMountain(x, z, AYR, 0.003);
-    const r = Math.sqrt(r2);
-    // Low hills all around the far horizon.
-    h += 46 * smoothstep(1900, 3800, r) * (0.45 + 0.55 * worldNoise.ridged(x * 0.0011 + 4.4, z * 0.0011 - 9.1, 3));
-  }
-  return h;
+  const i = Math.floor(x / STEP);
+  const j = Math.floor(z / STEP);
+  const u = x / STEP - i;
+  const v = z / STEP - j;
+  const near = u === 0 ? point(i, j) : point(i, j) * (1 - u) + point(i + 1, j) * u;
+  if (v === 0) return near;
+  return near * (1 - v) + (u === 0 ? point(i, j + 1) : point(i, j + 1) * (1 - u) + point(i + 1, j + 1) * u) * v;
 }
 
 // ---------------------------------------------------------------------------
@@ -122,9 +72,11 @@ export function trenchDistance(x: number, z: number): number {
   return (z - trenchZ(x)) / Math.sqrt(1 + s * s);
 }
 
-/** 0..1 depth factor at the two ends, where the trench meets the lava fields. */
+/** 0..1 depth factor: the trench shallows out at its ends and on both sides of the bed of Buthan. */
 export function trenchEnds(x: number): number {
-  return smoothstep(TRENCH.x0, TRENCH.x0 + TRENCH.endTaper, x) * smoothstep(TRENCH.x1, TRENCH.x1 - TRENCH.endTaper, x);
+  let k = 0;
+  for (const [a, b] of TRENCH_PARTS) if (x > a && x < b) k = Math.max(k, smoothstep(a, a + TRENCH.endTaper, x) * smoothstep(b, b - TRENCH.endTaper, x));
+  return k;
 }
 
 /** 0..1 ramp weight at x (1 on a ramp cut into the south wall). */

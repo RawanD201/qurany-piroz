@@ -3,6 +3,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { CameraGuard } from '../controls/solid/guard';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -35,7 +36,7 @@ import { SymbolicLight } from '../world/characters/SymbolicLight';
 import { Effects } from '../world/effects/Effects';
 import { Environment } from '../world/environment/Environment';
 import { sampleGrid } from '../world/heightGrid';
-import { GORGE, LOCATIONS, pointOnPolyline } from '../world/layout';
+import { GORGE, LOCATIONS, outsideWalkArea, pointOnPolyline } from '../world/layout';
 import { Settlements } from '../world/settlement/Settlements';
 import { createSharedUniforms, type SharedUniforms } from '../world/sharedUniforms';
 import { createGroundDetailTexture, createGroundMapTexture } from '../world/textures';
@@ -69,6 +70,13 @@ const nextFrame = () =>
     window.setTimeout(finish, 60);
   });
 
+/**
+ * How close the picture begins (m). Near the ground one may stand right beside a wall, so it
+ * must begin closer than that; from high up a larger distance keeps far things steady.
+ */
+const NEAR_LOW = 0.15;
+const NEAR_HIGH = 0.3;
+
 /** Free exploration starts on the plain, looking towards Uhud. */
 const FREE_START = VIEWPOINTS.find((v) => v.id === 'plain') ?? { x: -200, z: -40, yawDeg: -40, pitchDeg: 0 };
 /** Moment shown in free mode for "Explore from here" after each chapter. */
@@ -90,7 +98,7 @@ const GORGE_PLACE = pointOnPolyline(GORGE, GORGE.length * 0.28);
 export class App {
   private renderer!: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(68, 1, 0.3, 16000);
+  private readonly camera = new THREE.PerspectiveCamera(68, 1, NEAR_LOW, 16000);
   private readonly head = new StoryLook(this.camera);
   private shared!: SharedUniforms;
   private settings: Settings = loadSettings();
@@ -207,7 +215,14 @@ export class App {
 
     this.ui.setLoading(0.62, t('loading.people'));
     await nextFrame();
-    this.forces = new Forces({ shared: this.shared, quality: this.quality, ground });
+    this.collision = new Collision(
+      grid,
+      this.quality,
+      () => this.settlements.campVisible,
+      () => this.settlements.memorialVisible,
+    );
+    this.forces = new Forces({ shared: this.shared, quality: this.quality, ground, walls: (x, z, r) => this.collision.solidAt(x, z, r) });
+    this.collision.crowd = this.forces;
     this.light = new SymbolicLight(this.shared, ground);
     this.light.enabled = this.settings.showSymbolicLight;
     this.scene.add(this.forces.object, this.light.object);
@@ -219,7 +234,6 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, ground, memorialShown: () => this.settlements.memorialVisible });
     this.scene.add(this.effects.object, this.markers.object);
 
-    this.collision = new Collision(grid, this.quality, () => this.settlements.campVisible);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -241,7 +255,7 @@ export class App {
       groundHeight: ground,
       memorialShown: () => this.settlements.memorialVisible,
     });
-    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out), guard: new CameraGuard(this.collision, { room: 0.6 }) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -327,6 +341,9 @@ export class App {
   private readonly world: WorldControl = {
     applySnapshot: (s: WorldSnapshot) => {
       this.env.timeOfDay.set(s.timeOfDay, 0);
+      // First what stands there: everyone takes his place beside it.
+      this.settlements.setMemorial(s.memorial === 'shown');
+      this.settlements.setCamp(s.quraysh !== 'hidden');
       const f = this.forces;
       f.setBelievers(s.believers, true);
       f.setWithdrawers(s.withdrawers);
@@ -334,8 +351,6 @@ export class App {
       f.setQuraysh(s.quraysh, true);
       f.setCavalry(s.cavalry, true);
       this.setLight(s.light, true);
-      this.settlements.setMemorial(s.memorial === 'shown');
-      this.settlements.setCamp(s.quraysh !== 'hidden');
       this.effects.reset();
       this.effects.setDust(s.dust, true);
       this.ui?.showKeyVerse(null);
@@ -760,6 +775,16 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    // Nobody walks into the visitor, nor into a camera of the story that stands on the ground.
+    const eye = this.camera.position;
+    const above = eye.y - this.groundAt(eye.x, eye.z);
+    this.forces.avoid(above < 3.2 ? eye : null, this.mode === 'free' ? 0.35 : 0.7);
+    const near = above < 6 ? NEAR_LOW : NEAR_HIGH;
+    if (this.camera.near !== near) {
+      this.camera.near = near;
+      this.camera.updateProjectionMatrix();
+    }
+
     const sh = this.shared;
     sh.uTime.value = this.time;
     sh.uDust.value = this.effects.dust;
@@ -769,7 +794,7 @@ export class App {
     // Shadows: sharp around the walker, or over the battlefield when the camera is high or far.
     const cam = this.camera.position;
     const camGround = this.groundAt(cam.x, cam.z);
-    if (cam.y - camGround < 90 && cam.distanceTo(BATTLEFIELD) < 2600) {
+    if (cam.y - camGround < 90 && outsideWalkArea(cam.x, cam.z) < 200) {
       this.camera.getWorldDirection(this.tmpV);
       this.tmpV2.set(cam.x + this.tmpV.x * 60, camGround, cam.z + this.tmpV.z * 60);
       this.env.setShadowFocus(this.tmpV2, 150);

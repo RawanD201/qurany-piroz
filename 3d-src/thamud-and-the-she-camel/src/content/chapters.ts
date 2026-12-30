@@ -98,8 +98,9 @@ export const CHAPTERS: readonly ChapterDef[] = [
     camera: [
       { t: 0, pos: [190, 75, 270], look: [0, 10, -60] },
       { t: 0.25, pos: [112, 22, 150], look: [40, 6, 40] },
-      { t: 0.5, pos: [62, 9, 46], look: [0, 4, -10] },
-      { t: 0.76, pos: [-8, 7, -40], look: [-38, 12, -126] },
+      // Over the palm crowns and past the house on the way to the rock.
+      { t: 0.5, pos: [64, 12, 44], look: [0, 4, -10] },
+      { t: 0.76, pos: [-8, 8.5, -40], look: [-38, 12, -126] },
       { t: 1, pos: [-33, 3.6, -100], look: [-37, 6, -127] },
     ],
     cues: [
@@ -268,9 +269,11 @@ export const CHAPTERS: readonly ChapterDef[] = [
       { t: 0, pos: [-6, 4.5, -10], space: 'camel', look: [0, 1.5, 3] },
       { t: 0.14, pos: [5, 2.6, -6], space: 'camel', look: [0, 1.3, 4] },
       { t: 0.32, pos: [39.5, 2.1, 21], look: [34, 0.9, 15.6] },
-      { t: 0.44, pos: [56, 6.5, 38], look: [34, 1, 18] },
+      { t: 0.44, pos: [60, 6.5, 40], look: [34, 1, 18] },
       { t: 0.56, pos: [20, 7, 42], look: [34, 9, 0] },
       { t: 0.68, pos: [62, 14, 62], look: [34, 1, 22] },
+      // Over the crowns of the palms and acacias, then down to her at the pasture.
+      { t: 0.77, pos: [113, 17.5, 59], look: [111, 0, 1] },
       { t: 0.86, pos: [150, 3.8, 57], look: [161, 1.2, 44] },
       { t: 1, pos: [148, 3.4, 52], look: [161.5, 1, 44] },
     ],

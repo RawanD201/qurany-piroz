@@ -6,7 +6,7 @@
  * the sky — a symbolic echo of "This is the interpretation of my dream of old".
  */
 import { Mesh, PlaneGeometry, Vector3 } from 'three';
-import type { FrameContext, StageLighting } from '../../../core/types';
+import type { EnvState, FrameContext, StageLighting } from '../../../core/types';
 import { clamp01, mulberry32, smoothstep } from '../../../core/math';
 
 import { worldNoise } from '../../../core/noise';
@@ -82,8 +82,8 @@ export class ReunionStage extends BaseStage {
     st.box(0, T.h / 2, (T.z0 + T.z1) / 2, T.x1 - T.x0, T.h, T.z1 - T.z0, 0, STONE);
     const D = T.dais;
     st.box(0, T.h + D.h / 2, (D.z0 + D.z1) / 2, D.x1 - D.x0, D.h, D.z1 - D.z0, 0, tint(STONE, 0.95));
-    steps(st, 0, T.h, D.z1 + 0.9, 3, 3, D.h / 3, 0.3, 0, tint(STONE, 0.93).getHex());
-    steps(st, 0, 0, T.z1 + 1.5, T.stepsW, 3, T.h / 3, 0.5, 0, tint(STONE, 0.92).getHex());
+    steps(st, 0, T.h, D.z1, 3, 3, D.h / 4, 0.3, Math.PI, tint(STONE, 0.93).getHex());
+    steps(st, 0, 0, T.z1, T.stepsW, 3, T.h / 4, 0.5, Math.PI, tint(STONE, 0.92).getHex());
     for (const [x0, x1, z] of [[T.x0, -T.stepsW / 2 - 0.2, T.z1], [T.stepsW / 2 + 0.2, T.x1, T.z1]] as const) st.box((x0 + x1) / 2, T.h + 0.45, z - 0.15, x1 - x0, 0.9, 0.3, 0, tint(STONE, 0.9));
     st.box(T.x0 + 0.15, T.h + 0.45, (T.z0 + T.z1) / 2, 0.3, 0.9, T.z1 - T.z0, 0, tint(STONE, 0.9));
     st.box(T.x1 - 0.15, T.h + 0.45, (T.z0 + T.z1) / 2, 0.3, 0.9, T.z1 - T.z0, 0, tint(STONE, 0.9));
@@ -154,6 +154,7 @@ export class ReunionStage extends BaseStage {
     this.camels = new Herd({ species: 'camelLoaded', count: 5, cell: q.creatureCell, uniforms: U, shadows: q.shadows });
     this.owned.push(this.camels);
     this.object.add(this.camels.mesh);
+    this.standing.herds.push(this.camels);
 
     // The dream's lights return in the north-western sky above the dais.
     const center = new Vector3(0, T.h + 1.6, -4);
@@ -178,12 +179,17 @@ export class ReunionStage extends BaseStage {
     this.lights[0].intensity = lamp * (1.5 + 3 * night);
     this.lights[1].intensity = lamp * (1.5 + 3 * night);
     this.dream.update(env.bodies, env.bow);
+    this.placeHerds(env, t);
+    this.camels.commit();
+  }
+
+  protected override placeHerds(_env: Readonly<EnvState>, t: number): void {
     const g = reunionGround;
     for (let i = 0; i < 5; i++) {
-      const x = 34 + i * 2.6 + Math.sin(i * 1.3) * 0.8;
-      const z = 52 + Math.cos(i * 1.7) * 1.5 + i * 1.2;
+      // Beside the approach, on which the family comes.
+      const x = 38.5 + i * 2.6 + Math.sin(i * 1.3) * 0.8;
+      const z = 48 + Math.cos(i * 1.7) * 1.5 + i * 1.2;
       this.camels.set(i, x, g(x, z), z, -2.4 + Math.sin(i) * 0.3, 1, t + i, 0, 1, 0.3 + 0.2 * Math.sin(t * 0.4 + i));
     }
-    this.camels.commit();
   }
 }

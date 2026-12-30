@@ -1373,3 +1373,26 @@
     max-height: calc(100% - 252px - var(--safe-t) - var(--safe-b));
   }
 }
+
+/* ---------------------------------------------------------------- cut between places */
+.rt-cut {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none !important;
+  z-index: 10;
+}
+
+.rt-cut.rt-cut-play {
+  animation: rt-cut 0.75s ease-out;
+}
+
+@keyframes rt-cut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

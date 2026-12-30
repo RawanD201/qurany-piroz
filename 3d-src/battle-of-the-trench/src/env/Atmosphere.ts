@@ -277,7 +277,7 @@ export class Atmosphere implements SceneModule {
     const fogCol = this.fogCol.copy(hor).multiplyScalar(0.85 + 0.15 * day);
     U.uFogColor.value.copy(fogCol);
     this.fog.color.copy(fogCol);
-    const density = 0.00022 + env.haze * 0.0009 + env.dust * 0.0034 + cover * 0.00015;
+    const density = 0.0001 + env.haze * 0.0007 + env.dust * 0.0034 + cover * 0.00015;
     this.fog.density = damp(this.fog.density, density, 3, dt);
 
     // Wind: a breeze, rising to the storm. It blows from the east (toward -X).

@@ -24,7 +24,9 @@ no runtime services, no API keys.
   and the mountain path down to the city; viewpoints; clickable points of
   interest (cave entrance, sleepers, cleft, dog, sunlight, timeline, the old
   tree, path, city, valley) and a *Places & topics* list (number, duration,
-  al-Raqīm, the coin, proposed locations, …).
+  al-Raqīm, the coin, proposed locations, …). Rock, houses, trees, bushes and
+  boulders stop the visitor and every camera, each as large as it is in the
+  year that is shown (`controls/Collision.ts`, `controls/solid/`).
 * **Timeline** — scrub or play the 309 years by *days*, *seasons* or
   *centuries*; **compare inside and outside** side by side (top/bottom in
   portrait). Days and seasons are averaged when time runs fast, so nothing

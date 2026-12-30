@@ -1,6 +1,7 @@
 /** Every place of the oasis that carries a name, with its own number on the map. */
+import { era } from '../core/era';
 import { gardenAt } from './cover';
-import { BAQI, BRIDGE, DRYING_FLOOR, HILLS, MARKETS, SAQIFA, SETTLEMENTS, WADA, WELLS, type Sure, type XZ } from './map/geography';
+import { BAQI, BRIDGE, DRYING_FLOOR, HILLS, SAQIFA, SETTLEMENTS, TRENCH, WADA, WELLS, markets, type Sure, type XZ } from './map/geography';
 import type { Plan } from './map/plan';
 import { terrainHeight } from './terrainHeight';
 import { buildingTop } from './town/building';
@@ -8,7 +9,7 @@ import { FRAME, type Things } from './town/things';
 
 export type PlaceKind = 'place' | 'clan' | 'tower' | 'well' | 'market' | 'valley' | 'lava' | 'mountain';
 
-/** All of them, in the order of their numbers. */
+/** All of them, in the order of their numbers; the last two came after the Hijrah. */
 export const PLACE_IDS = [
   'mirbad', 'abu-ayyub', 'baqi', 'saqifa', 'bridge', 'wada',
   'malik', 'adi', 'mazin', 'dinar', 'zurayq', 'saida', 'muawiya', 'ashhal', 'ratij', 'haritha', 'shaykhayn', 'zafar', 'khudra', 'harith', 'umayya', 'khatma', 'waqif', 'nadir', 'qurayza', 'qaynuqa', 'bayada', 'hubla', 'salim', 'quba', 'unayf', 'asaba', 'salima', 'haram', 'yathrib', 'zubala', 'husayka', 'jurf', 'urayd',
@@ -18,8 +19,12 @@ export const PLACE_IDS = [
   'v-buthan', 'v-ranuna', 'v-mudhaynib', 'v-mahzur', 'v-qanat', 'v-aqiq',
   'wabara', 'waqim',
   'sal', 'dhubab', 'rumah', 'uhud', 'jamma', 'ayr',
+  'suq-madina', 'khandaq',
 ] as const;
 export type PlaceId = (typeof PLACE_IDS)[number];
+const NEWER: readonly PlaceId[] = ['suq-madina', 'khandaq'];
+/** Those of the time that is shown. */
+export const placeIds = (): readonly PlaceId[] => (era() === 'after' ? PLACE_IDS : PLACE_IDS.filter((id) => !NEWER.includes(id)));
 
 export interface NamedPlace {
   id: PlaceId;
@@ -89,13 +94,15 @@ export function namedPlaces(plan: Plan, things: Things): NamedPlace[] {
     const site = things.wells.find((s) => Math.hypot(s.x - w.x, s.z - w.z) < 6);
     put(`well-${w.id}` as PlaceId, 'well', [site?.x ?? w.x, site?.z ?? w.z], w.sure, { up: site?.drawn ? FRAME + 1.2 : 2.6, at: 1, near: 9, far: 300, rank: 1.1, r: 3 });
   }
-  for (const m of MARKETS) put(m.id as PlaceId, 'market', [m.x, m.z], m.sure, { up: 5.5, near: 14, far: 620, rank: 1.5, r: 18 });
+  for (const m of markets()) put(m.id as PlaceId, 'market', [m.x, m.z], m.sure, { up: 5.5, near: 14, far: 620, rank: 1.5, r: 18 });
   for (const [id, x, z] of STRETCHES) put(id, id.startsWith('v-') ? 'valley' : 'lava', [x, z], 'known', { up: 6, near: 30, far: id.startsWith('v-') ? 1500 : 2600, rank: 1.6, r: 60 });
   for (const h of HILLS) {
     const low = h.id === 'dhubab' || h.id === 'rumah';
     put(h.id as PlaceId, 'mountain', [h.x, h.z], 'known', { up: 6, at: -Math.min(16, low ? 3 : 16), near: low ? 24 : 130, far: h.id === 'uhud' || h.far ? 14000 : low ? 1500 : 5200, rank: h.id === 'uhud' ? 4 : low ? 1.4 : 2.6, r: low ? 45 : 200 });
   }
-  return PLACE_IDS.map((id, i) => {
+  // Where the trench is named: north of Sal', between Dhubab and the road.
+  if (era() === 'after') put('khandaq', 'place', TRENCH[0][7], 'guess', { up: 5, at: 0, near: 14, far: 1500, rank: 2.4, r: 14 });
+  return placeIds().map((id, i) => {
     const p = found.get(id);
     if (!p) throw new Error(`No such place: ${id}`);
     p.n = i + 1;

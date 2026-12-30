@@ -5,6 +5,8 @@ import { registerLocales } from '../content/locales';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { present, visitor } from '../controls/solid/bodies';
+import { Eye } from '../controls/solid/eye';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, degToRad, smoothstep } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
@@ -39,6 +41,7 @@ import { Kit } from '../story/Kit';
 import { Stages } from '../story/Stages';
 import { UI } from '../ui/UI';
 import { Environment } from '../world/environment/Environment';
+import { EYE_HEIGHT } from '../world/layout';
 import { createSharedUniforms, kitUniforms, type SharedUniforms } from '../world/sharedUniforms';
 import type { WebGLSupport } from './capabilities';
 import { AdaptiveResolution, QUALITY_PROFILES, autoQuality, detectDevice, qualityProfile, type DeviceInfo } from './quality';
@@ -86,6 +89,10 @@ export class App {
   private figures!: { people: readonly Model[]; materials: FigureMaterials };
   private kit!: Kit;
   private stages!: Stages;
+  /** Keeps the camera out of walls, trees and people. */
+  private eye!: Eye;
+  /** The next chapter is set in another land: no gliding there. */
+  private away = true;
   /** Black over the picture between chapters: 0 clear .. 1 black, and frames to wait before it lifts. */
   private curtain = 0;
   private curtainHold = 0;
@@ -190,6 +197,7 @@ export class App {
     this.kit = this.makeKit();
     this.stages = new Stages({ shared: this.shared, quality: this.quality, env: this.env, kit: this.kit });
     this.scene.add(this.stages.object);
+    this.eye = new Eye(this.camera, this.stages.air);
     this.curtainEl = document.createElement('div');
     this.curtainEl.className = 'cos-curtain';
     this.curtainEl.setAttribute('aria-hidden', 'true');
@@ -210,7 +218,7 @@ export class App {
     this.input.controls.enableWalking({ renderer: this.renderer, scene: this.scene, ...this.player.walking });
     this.player.walker.speedMultiplier = this.settings.walkSpeed;
     this.picker = new Picker({ getObjects: () => this.markers.pickables });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.stages.height(x, z) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.stages.height(x, z), way: (a, b) => (this.away ? null : this.eye.way(a, b)) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -318,6 +326,7 @@ export class App {
 
   /** Shows a land and its scene. */
   private goTo(stage: StageId, scene: ChapterId | null): void {
+    this.away = stage !== this.stages.id;
     const made = this.stages.enter(stage, scene);
     this.markers.setStage(stage, (x, z) => this.stages.height(x, z));
     if (made) this.drop(3);
@@ -701,6 +710,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.eye.keep(realDt);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -729,6 +739,7 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    this.eye.focus();
     this.advance(dt, realDt);
     if (this.mode === 'free') {
       this.updateHover(realDt);
@@ -754,6 +765,10 @@ export class App {
     this.env.timeOfDay.heavens = this.stages.scene?.heavens ?? null;
     this.env.update(ctx);
     const night = 1 - Math.min(1, this.env.timeOfDay.daylight * 1.6);
+    // Whoever is drawn from here on enters himself anew.
+    present.begin();
+    visitor.here = false;
+    if (this.mode === 'free' || this.mode === 'intro') visitor.enter(this.player.position.x, this.player.position.y - EYE_HEIGHT, this.player.position.z);
     this.stages.update(dt, this.time, this.camera, night, this.unheard);
     this.prints.hazed.value = clamp01(1 - this.env.timeOfDay.daylight * 1.4 + this.env.timeOfDay.veil * 0.7);
     this.prints.update();

@@ -41,6 +41,8 @@ export const DECK_Y = 1.05;
 export const DECK_SPOT: P3 = { x: 0.7, y: DECK_Y + LIGHT_HALF, z: -3.2 };
 /** Port rail (local +x is port when the bow points along +z). */
 export const PORT_RAIL: P3 = { x: 2.9, y: DECK_Y + 1.0, z: -1.2 };
+/** Where the light stands at the rail before it leaves the ship, within the bulwark. */
+const AT_RAIL: P3 = { x: 2.6, y: DECK_Y + LIGHT_HALF, z: -1.2 };
 /** The mast step (where the sailors gather to draw lots). */
 export const MAST: P3 = { x: 0, y: DECK_Y, z: 1.4 };
 
@@ -48,7 +50,7 @@ export const MAST: P3 = { x: 0, y: DECK_Y, z: 1.4 };
 // Timings (seconds into each scene) — the chapters' events use these.
 // ---------------------------------------------------------------------------
 
-export const HARBOR_T = { walkStart: 10, board: 34, aboard: 36, depart: 37 };
+export const HARBOR_T = { walkStart: 10, board: 32.5, aboard: 37, depart: 37.8 };
 export const SEA_T = { gatherStart: 14, gathered: 22, disperse: 34, toRail: 36, atRail: 44, inWater: 49.5, under: 50 };
 export const DEEP_T = { appear: 3, mouthOpen: 23, meet: 28, mouthClosed: 30, settled: 32 };
 export const DELIVER_T = { surface: 21, fadeOut: 25.2, released: 27.5, rest: 36, gourdStart: 36, gourdEnd: 58 };
@@ -383,6 +385,26 @@ export function evaluateStory(scene: SceneId, t: number, waveT: number, st: Stor
   return st;
 }
 
+/** Where he leaves the jetty, between two of its posts. */
+const BOARDING_X = JETTY.x1 + 2.5;
+/** The way on board, in the frame of the moored ship: over the rail beside the shelter, forward along the side and round the cargo to its place. */
+const BOARDING = new CatmullRomCurve3(
+  [
+    [JETTY.z - MOORING.z, JETTY.deck + LIGHT_HALF, MOORING.x - BOARDING_X],
+    [-4.6, JETTY.deck + LIGHT_HALF + 0.3, -7.8],
+    [-2.6, 3.3, -7],
+    [-2.05, 2.5, -6.2],
+    [-2.25, DECK_SPOT.y, -5.2],
+    [-2.3, DECK_SPOT.y, -3.1],
+    [-1.4, DECK_SPOT.y, -2.45],
+    [0.3, DECK_SPOT.y, -2.45],
+    [DECK_SPOT.x, DECK_SPOT.y, DECK_SPOT.z],
+  ].map(([x, y, z]) => new Vector3(x, y, z)),
+  false,
+  'centripetal',
+);
+const boardingAt = new Vector3();
+
 function harbor(st: StoryState, t: number, waveT: number): void {
   st.townLights = 1;
   // The ship lies at the jetty, then leaves for the open sea (to the west).
@@ -402,11 +424,15 @@ function harbor(st: StoryState, t: number, waveT: number): void {
     setLight(st, 'ashore', 0.85, JETTY.x0 + 4, deckY, JETTY.z);
   } else if (t < T.board) {
     const u = easeInOutSine((t - T.walkStart) / (T.board - T.walkStart));
-    setLight(st, 'ashore', 0.85, lerp(JETTY.x0 + 4, JETTY.x1 + 1.5, u), deckY, JETTY.z + Math.sin(u * Math.PI) * 0.2);
+    setLight(st, 'ashore', 0.85, lerp(JETTY.x0 + 4, BOARDING_X, u), deckY, JETTY.z + Math.sin(u * Math.PI) * 0.2);
   } else if (t < T.aboard) {
-    const u = smoothstep(T.board, T.aboard, t);
-    shipLocalToWorld(DECK_SPOT, st.ship.pos, st.ship.yaw, st.ship.pitch, st.ship.roll, tmp);
-    setLight(st, 'aboard', 0.85, lerp(JETTY.x1 + 1.5, tmp.x, u), lerp(deckY, tmp.y, u) + Math.sin(u * Math.PI) * 0.35, lerp(JETTY.z, tmp.z, u));
+    const u = easeInOutSine((t - T.board) / (T.aboard - T.board));
+    BOARDING.getPoint(u, boardingAt);
+    boardingAt.y = Math.max(boardingAt.y, DECK_SPOT.y);
+    shipLocalToWorld(boardingAt, st.ship.pos, st.ship.yaw, st.ship.pitch, st.ship.roll, tmp);
+    // From the still jetty onto the ship on the swell.
+    const on = smoothstep(0, 0.25, u);
+    setLight(st, 'aboard', 0.85, tmp.x, lerp(boardingAt.y, tmp.y, on), tmp.z);
   } else {
     shipLocalToWorld(DECK_SPOT, st.ship.pos, st.ship.yaw, st.ship.pitch, st.ship.roll, tmp);
     setLight(st, 'aboard', 0.85, tmp.x, tmp.y, tmp.z);
@@ -425,20 +451,20 @@ function openSea(st: StoryState, t: number, waveT: number): void {
     setLight(st, 'aboard', 0.85, tmp.x, tmp.y, tmp.z);
   } else if (t < T.atRail) {
     const u = easeInOutSine((t - T.toRail) / (T.atRail - T.toRail));
-    const local = p3(lerp(DECK_SPOT.x, PORT_RAIL.x, u), lerp(DECK_SPOT.y, PORT_RAIL.y, u), lerp(DECK_SPOT.z, PORT_RAIL.z, u));
+    const local = p3(lerp(DECK_SPOT.x, AT_RAIL.x, u), lerp(DECK_SPOT.y, AT_RAIL.y, u), lerp(DECK_SPOT.z, AT_RAIL.z, u));
     shipLocalToWorld(local, sh.pos, sh.yaw, sh.pitch, sh.roll, tmp);
     setLight(st, 'aboard', 0.8, tmp.x, tmp.y, tmp.z);
   } else if (t < T.inWater) {
-    // Leaves the deck for the water (how is not described; the scene stays at a distance).
+    // Leaves the deck for the water, over the rail (how is not described; the scene stays at a distance).
     const u = (t - T.atRail) / (T.inWater - T.atRail);
     // Start exactly where the light was at the rail (the ship's pose at that moment).
     const railWorld = p3(0, 0, 0);
     const xz0 = seaShipXZ(T.atRail);
     poseShipInto(otherShip, xz0.x, xz0.z, SEA_YAW, waveT - (t - T.atRail), st.sea, 0.85);
-    shipLocalToWorld(PORT_RAIL, otherShip.pos, otherShip.yaw, otherShip.pitch, otherShip.roll, railWorld);
+    shipLocalToWorld(AT_RAIL, otherShip.pos, otherShip.yaw, otherShip.pitch, otherShip.roll, railWorld);
     const e = easeInOutSine(u);
     const surf = waveHeight(DROP.x, DROP.z, waveT, st.sea);
-    setLight(st, 'falling', 0.8, lerp(railWorld.x, DROP.x, e), lerp(railWorld.y, surf - 0.2, e * e) + Math.sin(u * Math.PI) * 0.4, lerp(railWorld.z, DROP.z, e));
+    setLight(st, 'falling', 0.8, lerp(railWorld.x, DROP.x, e), lerp(railWorld.y, surf - 0.2, e * e) + Math.sin(u * Math.PI) * 1.65, lerp(railWorld.z, DROP.z, e));
   } else {
     const dt = t - T.inWater;
     const y = -0.2 - 0.42 * dt - 0.02 * dt * dt;
@@ -564,7 +590,8 @@ function freeNight(st: StoryState, t: number, waveT: number): void {
   const dy = (Math.cos(a * 2.3) * 6 * 2.3) / W.r;
   const len = Math.hypot(1, dy);
   set3(tan, -Math.sin(a) / len, dy / len, Math.cos(a) / len);
-  setWhaleFromNose(st, nose, tan, t, 0.16);
+  // Its stroke goes on while it waits for a visitor.
+  setWhaleFromNose(st, nose, tan, waveT, 0.16);
   st.whale.innerGlow = 0.5;
   setLightInside(st, 0.6, LIGHT_INSIDE);
   st.light.warmth = 0.7;

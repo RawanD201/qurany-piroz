@@ -43,6 +43,16 @@ export const CAIRNS = {
   roadMecca: [276, 612] as [number, number],
 };
 
+/** Saddles and bags lying about a tent. */
+function baggage(t: TentDef): Array<{ x: number; z: number; yaw: number }> {
+  const rand = mulberry32(Math.round(t.x * 13 + t.z * 7));
+  return Array.from({ length: t.side === 0 ? 2 : 3 }, () => {
+    const a = rand() * Math.PI * 2;
+    const r = Math.max(t.halfX, t.halfZ) + 1.4 + rand() * 1.5;
+    return { x: t.x + Math.cos(a) * r, z: t.z + Math.sin(a) * r, yaw: rand() * 3 };
+  });
+}
+
 /**
  * A low tent: a sloping roof cloth over a ridge, a back wall, side flaps and
  * an open front with two poles. Built in world space, standing on the ground.
@@ -136,15 +146,7 @@ function tentGeometry(t: TentDef): BufferGeometry {
   // Bedding rolls and bags at the back, and saddles and baggage outside (pitched and struck with the tent).
   const [bx, , bz] = P(-W * 0.4, 0, -D * 0.6);
   g.box(bx, base + 0.18, bz, 0.9, 0.35, 0.5, t.yaw, tint(0x8a7356));
-  const rand = mulberry32(Math.round(t.x * 13 + t.z * 7));
-  const bags = t.side === 0 ? 2 : 3;
-  for (let i = 0; i < bags; i++) {
-    const a = rand() * Math.PI * 2;
-    const r = Math.max(W, D) + 1.4 + rand() * 1.5;
-    const x = t.x + Math.cos(a) * r;
-    const z = t.z + Math.sin(a) * r;
-    g.box(x, terrainHeight(x, z) + 0.2, z, 0.8, 0.4, 0.55, rand() * 3, tint([0x7a5f42, 0x6b4a32, 0x9a8160][i % 3]));
-  }
+  baggage(t).forEach(({ x, z, yaw }, i) => g.box(x, terrainHeight(x, z) + 0.2, z, 0.8, 0.4, 0.55, yaw, tint([0x7a5f42, 0x6b4a32, 0x9a8160][i % 3])));
   const geo = g.build()!;
   const n = geo.getAttribute('position').count;
   const aBase = new Float32Array(n).fill(base);
@@ -200,7 +202,10 @@ export class Camps implements SceneModule {
       mesh.receiveShadow = q.shadows;
       this.object.add(mesh);
     }
-    for (const t of TENTS) this.obstacles.push({ kind: 'box', x: t.x, z: t.z, halfX: t.halfX * 1.05, halfZ: t.halfZ, yaw: t.yaw });
+    for (const t of TENTS) {
+      this.obstacles.push({ kind: 'box', x: t.x, z: t.z, halfX: t.halfX * 1.05 + 0.05, halfZ: t.halfZ * 1.02 + 0.07, yaw: t.yaw, top: terrainHeight(t.x, t.z) + t.height + 0.05 });
+      for (const b of baggage(t)) this.obstacles.push({ kind: 'box', x: b.x, z: b.z, halfX: 0.4, halfZ: 0.28, yaw: b.yaw, top: terrainHeight(b.x, b.z) + 0.4 });
+    }
 
     // ---- Stone: wells, basin, fire pits, cairns ----------------------------------
     const stone = new GeoBuilder();
@@ -214,8 +219,9 @@ export class Camps implements SceneModule {
       const shaft = wellShaft({ x: w.x, y, z: w.z }, r - 0.34, 5, tint(0x9a8a74), 0.1);
       this.shafts.push(shaft);
       this.object.add(shaft.object);
-      this.obstacles.push({ kind: 'circle', x: w.x, z: w.z, r: r + 0.1 });
+      this.obstacles.push({ kind: 'circle', x: w.x, z: w.z, r: r + 0.1, top: y + 0.75 });
       if (w.main) {
+        this.obstacles.push({ kind: 'box', x: w.x, z: w.z, halfX: 1.46, halfZ: 0.2, yaw: 0, top: y + 2.55 });
         // Timber frame with a pulley and a leather bucket.
         const dark = tint(0x5b432f);
         wood.cylinder(w.x - 1.35, y + 1.25, w.z, 0.07, 0.09, 2.5, 6, dark);
@@ -230,7 +236,7 @@ export class Camps implements SceneModule {
     const hawd = basin({ x: BASIN.center[0], z: BASIN.center[1], halfX: BASIN.halfX, halfZ: BASIN.halfZ, yaw: BASIN.yaw }, terrainHeight, q.shadows);
     this.shafts.push(hawd);
     this.object.add(hawd.object);
-    this.obstacles.push({ kind: 'box', x: BASIN.center[0], z: BASIN.center[1], halfX: BASIN.halfX + 0.4, halfZ: BASIN.halfZ + 0.4, yaw: BASIN.yaw });
+    this.obstacles.push({ kind: 'box', x: BASIN.center[0], z: BASIN.center[1], halfX: BASIN.halfX + 0.95, halfZ: BASIN.halfZ + 0.95, yaw: BASIN.yaw, top: terrainHeight(BASIN.center[0], BASIN.center[1]) + 0.65 });
     for (const f of FIRES) {
       const y = terrainHeight(f.x, f.z);
       for (let i = 0; i < 9; i++) {
@@ -239,7 +245,7 @@ export class Camps implements SceneModule {
       }
       wood.cylinder(f.x, y + 0.1, f.z, 0.06, 0.07, 0.9, 5, tint(0x2e241c), 0.4, Math.PI / 2, 0);
       wood.cylinder(f.x, y + 0.13, f.z, 0.06, 0.07, 0.9, 5, tint(0x2e241c), 2.0, Math.PI / 2, 0);
-      this.obstacles.push({ kind: 'circle', x: f.x, z: f.z, r: 0.9 });
+      this.obstacles.push({ kind: 'circle', x: f.x, z: f.z, r: 0.92, top: y + 0.4 });
     }
     for (const [x, z] of Object.values(CAIRNS)) {
       const y = terrainHeight(x, z);
@@ -249,7 +255,7 @@ export class Camps implements SceneModule {
         stone.box(x + (rand() - 0.5) * 0.15, y + h + sz * 0.3, z + (rand() - 0.5) * 0.15, sz, sz * 0.6, sz * 0.9, rand() * 3, tint(0x8c7c68, 0.85 + rand() * 0.25));
         h += sz * 0.55;
       }
-      this.obstacles.push({ kind: 'circle', x, z, r: 0.6 });
+      this.obstacles.push({ kind: 'circle', x, z, r: 0.62, top: y + h + 0.2 });
     }
 
     const stoneMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
@@ -288,9 +294,10 @@ export class Camps implements SceneModule {
           const px = sx + dx * SHELTER.halfX;
           const pz = sz + dz * SHELTER.halfZ;
           sb.cylinder(px, y + H / 2, pz, 0.11, 0.14, H + 0.1, 7, trunk);
-          this.obstacles.push({ kind: 'circle', x: px, z: pz, r: 0.2 });
+          this.obstacles.push({ kind: 'circle', x: px, z: pz, r: 0.2, top: y + H });
         }
       }
+      this.obstacles.push({ kind: 'box', x: sx, z: sz, halfX: SHELTER.halfX + 0.55, halfZ: SHELTER.halfZ + 0.75, yaw: 0, from: y + H - 0.1, top: y + H + 0.35 });
       // Beams and a roof of palm fronds (overlapping, slightly ragged).
       sb.box(sx, y + H, sz - SHELTER.halfZ, SHELTER.halfX * 2 + 0.4, 0.14, 0.14, 0, trunk);
       sb.box(sx, y + H, sz + SHELTER.halfZ, SHELTER.halfX * 2 + 0.4, 0.14, 0.14, 0, trunk);

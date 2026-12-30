@@ -6,6 +6,8 @@ import type { FrameContext, QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { LOCATIONS, type Placement, flowerPlacements, grassPlacements, olivePlacements, rockPlacements, shrubPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import type { Solid, Swell } from '../../controls/solid/solids';
+import { turnedSolid } from '../turnedSolid';
 import { perPoint } from '../../gfx/whole';
 import { addRelief } from '../../gfx/relief';
 
@@ -77,11 +79,22 @@ function blob(c: THREE.Vector3, r: number, seed: number, detail = 1): THREE.Buff
   return g;
 }
 
+/** The solid parts of a plant's model: its wood, and its masses of leaves (centre, radius). */
+interface Build {
+  wood: Array<{ a: THREE.Vector3; b: THREE.Vector3; r: number }>;
+  leaves: Array<{ c: THREE.Vector3; r: number }>;
+}
+
+/** Leaves shrink towards this height above the ground when they are dry (m, in the model). */
+const TREE_CENTER = 2.8;
+/** How much of a full crown is there when all is dry. */
+const DRY = 0.72;
+
 /**
  * An old olive tree (original low-poly model): a short, twisted, split trunk
  * and a few rounded, sparse masses of grey-green leaves.
  */
-export function oliveGeometry(seed: number, size = 1): THREE.BufferGeometry {
+function oliveGeometry(seed: number, size: number, build: Build): THREE.BufferGeometry {
   const rng = createRng(seed);
   const parts: THREE.BufferGeometry[] = [];
   const wood = new THREE.Color(0x5c4a3a);
@@ -89,26 +102,35 @@ export function oliveGeometry(seed: number, size = 1): THREE.BufferGeometry {
   const base = new THREE.Vector3(0, 0, 0);
   const fork = new THREE.Vector3((rng() - 0.5) * 0.6, 1.5 * size, (rng() - 0.5) * 0.6);
   parts.push(finish(limb(base, fork, 0.42 * size, 0.3 * size, 7), wood, () => 0, 0));
+  build.wood.push({ a: base, b: fork, r: 0.4 * size });
   const crowns: THREE.Vector3[] = [];
   const nb = 3 + Math.floor(rng() * 2);
   for (let i = 0; i < nb; i++) {
     const a = (i / nb) * Math.PI * 2 + rng() * 0.8;
     const tip = new THREE.Vector3(fork.x + Math.cos(a) * (1.1 + rng()) * size, fork.y + (1.0 + rng() * 1.1) * size, fork.z + Math.sin(a) * (1.1 + rng()) * size);
     parts.push(finish(limb(fork, tip, 0.22 * size, 0.1 * size), wood, (y) => y * 0.02, 0));
+    build.wood.push({ a: fork, b: tip, r: 0.2 * size });
     crowns.push(tip);
   }
   for (let i = 0; i < crowns.length; i++) {
-    const c = crowns[i];
-    parts.push(finish(blob(new THREE.Vector3(c.x, c.y + 0.4 * size, c.z), (1.3 + rng() * 0.5) * size, seed * 7 + i), leaves, (y) => 0.25 + y * 0.03, 1));
+    const c = new THREE.Vector3(crowns[i].x, crowns[i].y + 0.4 * size, crowns[i].z);
+    const r = (1.3 + rng() * 0.5) * size;
+    parts.push(finish(blob(c, r, seed * 7 + i), leaves, (y) => 0.25 + y * 0.03, 1));
+    build.leaves.push({ c, r });
   }
-  parts.push(finish(blob(new THREE.Vector3(fork.x, fork.y + 1.9 * size, fork.z), 1.6 * size, seed * 11), leaves, (y) => 0.25 + y * 0.03, 1));
+  const top = new THREE.Vector3(fork.x, fork.y + 1.9 * size, fork.z);
+  parts.push(finish(blob(top, 1.6 * size, seed * 11), leaves, (y) => 0.25 + y * 0.03, 1));
+  build.leaves.push({ c: top, r: 1.6 * size });
   return merge(parts);
 }
 
+const SHRUB: Build = { wood: [], leaves: [{ c: new THREE.Vector3(0, 0.35, 0), r: 0.75 }, { c: new THREE.Vector3(0.45, 0.25, 0.2), r: 0.45 }] };
+
 function shrubGeometry(): THREE.BufferGeometry {
+  const [large, small] = SHRUB.leaves;
   const parts = [
-    finish(blob(new THREE.Vector3(0, 0.35, 0), 0.75, 77), new THREE.Color(0x7c7650), (y) => y * 0.3, 1),
-    finish(blob(new THREE.Vector3(0.45, 0.25, 0.2), 0.45, 78), new THREE.Color(0x6e6a48), (y) => y * 0.3, 1),
+    finish(blob(large.c, large.r, 77), new THREE.Color(0x7c7650), (y) => y * 0.3, 1),
+    finish(blob(small.c, small.r, 78), new THREE.Color(0x6e6a48), (y) => y * 0.3, 1),
   ];
   return merge(parts);
 }
@@ -194,6 +216,10 @@ interface PlantMaterialOptions {
  */
 export class Vegetation {
   readonly object = new THREE.Group();
+  /** Trunks, limbs, crowns, bushes and boulders: one cannot pass through them. */
+  readonly solids: Solid[] = [];
+  /** Size of the growing tree (0..1). */
+  private grown = 1;
   /** Story trees (pickable: the growing tree). */
   readonly sapling: THREE.Mesh;
   readonly oldTree: THREE.Mesh;
@@ -206,14 +232,15 @@ export class Vegetation {
     const q = opts.quality;
     const ground = (x: number, z: number) => sampleGrid(opts.grid, x, z);
 
-    const oliveGeos = [oliveGeometry(3, 1), oliveGeometry(5, 1.1), oliveGeometry(8, 0.9)];
+    const builds = Array.from({ length: 5 }, (): Build => ({ wood: [], leaves: [] }));
+    const oliveGeos = [oliveGeometry(3, 1, builds[0]), oliveGeometry(5, 1.1, builds[1]), oliveGeometry(8, 0.9, builds[2])];
     const shrubGeo = shrubGeometry();
     const grassGeo = grassGeometry();
     const flowerGeo = flowerGeometry();
     const rockGeo = rockGeometry();
     this.geometries.push(...oliveGeos, shrubGeo, grassGeo, flowerGeo, rockGeo);
 
-    const treeMat = this.plantMaterial({ name: 'Olive', rough: 0.9, sway: 0.6, center: 2.8 });
+    const treeMat = this.plantMaterial({ name: 'Olive', rough: 0.9, sway: 0.6, center: TREE_CENTER });
     const shrubMat = this.plantMaterial({ name: 'Shrub', rough: 0.95, sway: 0.4 });
     const grassMat = this.plantMaterial({ name: 'Grass', rough: 1, sway: 1, grow: true });
     const flowerMat = this.plantMaterial({ name: 'Flowers', rough: 0.8, sway: 0.8, bloom: true });
@@ -227,7 +254,7 @@ export class Vegetation {
       geo: THREE.BufferGeometry,
       mat: THREE.Material,
       list: Placement[],
-      o: { tint?: THREE.Color[]; yScale?: number; sink?: number; shadows: boolean; seed?: boolean },
+      o: { tint?: THREE.Color[]; yScale?: number; sink?: number; shadows: boolean; seed?: boolean; solid?: (m: THREE.Matrix4) => void },
     ): THREE.InstancedMesh | null => {
       if (!list.length) return null;
       addRelief(mat, { kind: mat.side === THREE.DoubleSide ? 'plant' : 'ground', level: this.opts.quality.level });
@@ -245,6 +272,7 @@ export class Vegetation {
         pos.set(p.x, ground(p.x, p.z) - (o.sink ?? 0) * p.scale, p.z);
         m.compose(pos, qn, s);
         im.setMatrixAt(i, m);
+        o.solid?.(m);
         if (o.tint) im.setColorAt(i, o.tint[Math.floor(rng() * o.tint.length)]);
         seeds[i] = rng();
       });
@@ -259,19 +287,19 @@ export class Vegetation {
     };
 
     const olives = olivePlacements(q.vegetationScale);
-    oliveGeos.forEach((g, k) => build(`Olives${k}`, g, treeMat, olives.filter((_, i) => i % 3 === k), { shadows: q.level !== 'low', sink: 0.1 }));
-    build('Shrubs', shrubGeo, shrubMat, shrubPlacements(q.vegetationScale), { shadows: false, sink: 0.1, tint: [0xffffff, 0xf0f0e0, 0xe0e4cc, 0xfff4dc].map((c) => new THREE.Color(c)) });
+    oliveGeos.forEach((g, k) => build(`Olives${k}`, g, treeMat, olives.filter((_, i) => i % 3 === k), { shadows: q.level !== 'low', sink: 0.1, solid: (m) => this.solid(builds[k], m, TREE_CENTER) }));
+    build('Shrubs', shrubGeo, shrubMat, shrubPlacements(q.vegetationScale), { shadows: false, sink: 0.1, solid: (m) => this.solid(SHRUB, m, 0), tint: [0xffffff, 0xf0f0e0, 0xe0e4cc, 0xfff4dc].map((c) => new THREE.Color(c)) });
     build('Grass', grassGeo, grassMat, grassPlacements(q.vegetationScale), { shadows: false, seed: true });
     build('Flowers', flowerGeo, flowerMat, flowerPlacements(q.vegetationScale), {
       shadows: false,
       seed: true,
       tint: [0xd8423a, 0xe8c640, 0xf2efe6, 0xb85ab8, 0xd8423a, 0xe8c640].map((c) => new THREE.Color(c)),
     });
-    build('Rocks', rockGeo, rockMat, rockPlacements(q.vegetationScale), { shadows: q.level === 'high', sink: 0.35, tint: [0xa89a86, 0x988a78, 0x8a7c6c, 0xb4a690].map((c) => new THREE.Color(c)) });
+    build('Rocks', rockGeo, rockMat, rockPlacements(q.vegetationScale), { shadows: q.level === 'high', sink: 0.35, solid: (m) => void this.solids.push(turnedSolid('lump', m, [1.22, 0.7, 0.94])), tint: [0xa89a86, 0x988a78, 0x8a7c6c, 0xb4a690].map((c) => new THREE.Color(c)) });
 
     // The old tree at the resting place (gives shade).
     const L = LOCATIONS;
-    const oldGeo = oliveGeometry(21, 1.45);
+    const oldGeo = oliveGeometry(21, 1.45, builds[3]);
     this.geometries.push(oldGeo);
     this.oldTree = new THREE.Mesh(oldGeo, treeMat);
     this.oldTree.name = 'OldTree';
@@ -281,10 +309,10 @@ export class Vegetation {
     this.oldTree.receiveShadow = true;
     this.oldTree.userData.hotspot = 'tree';
     // The sapling that grows with the years.
-    const sapGeo = oliveGeometry(34, 1.05);
+    const sapGeo = oliveGeometry(34, 1.05, builds[4]);
     this.geometries.push(sapGeo);
     const leafScale = { value: 1 };
-    const sapMat = this.plantMaterial({ name: 'Sapling', rough: 0.9, sway: 0.6, leafScale, center: 2.8 });
+    const sapMat = this.plantMaterial({ name: 'Sapling', rough: 0.9, sway: 0.6, leafScale, center: TREE_CENTER });
     this.sapling = new THREE.Mesh(sapGeo, sapMat);
     this.sapling.name = 'Sapling';
     this.saplingBase.set(L.sapling.x, ground(L.sapling.x, L.sapling.z) - 0.1, L.sapling.z);
@@ -294,6 +322,23 @@ export class Vegetation {
     this.sapling.userData.hotspot = 'tree';
     this.sapling.userData.leafScale = leafScale;
     this.object.add(this.oldTree, this.sapling);
+    this.oldTree.updateMatrix();
+    this.solid(builds[3], this.oldTree.matrix, TREE_CENTER);
+    this.sapling.updateMatrix();
+    this.solid(builds[4], this.sapling.matrix, TREE_CENTER, () => leafScale.value, { at: this.saplingBase.toArray(), by: () => this.grown });
+  }
+
+  /** Enters a plant that is drawn with this matrix among the solids; its leaves are as full as they are drawn. */
+  private solid(build: Build, m: THREE.Matrix4, center: number, leafScale = (): number => 1, size?: Swell): void {
+    const { uLife } = this.opts.shared;
+    const k = m.getMaxScaleOnAxis();
+    const swell = size ? [size] : [];
+    for (const { a, b, r } of build.wood) this.solids.push({ kind: 'rod', a: a.clone().applyMatrix4(m).toArray(), b: b.clone().applyMatrix4(m).toArray(), r: r * k, swell });
+    const at = new THREE.Vector3(0, center, 0).applyMatrix4(m).toArray();
+    const by = (): number => (DRY + (1 - DRY) * uLife.value) * leafScale();
+    for (const { c, r } of build.leaves) {
+      this.solids.push({ kind: 'lump', at: c.clone().applyMatrix4(m).toArray(), half: [r * k * 1.04, r * k * 0.73, r * k * 1.04], axes: [1, 0, 0, 0, 1, 0, 0, 0, 1], swell: [...swell, { at, by }] });
+    }
   }
 
   private plantMaterial(o: PlantMaterialOptions): THREE.MeshStandardMaterial {
@@ -331,7 +376,7 @@ export class Vegetation {
             float ph = 0.0;
           #endif
           // Foliage: sparse and shrunken when dry, full when life returns.
-          float full = mix(0.72, 1.0, uLife) * uLeafScale;
+          float full = mix(${DRY.toFixed(2)}, 1.0, uLife) * uLeafScale;
           ${o.bloom ? 'full = smoothstep(aSeed * 0.6 + 0.3, aSeed * 0.6 + 0.4, uLife);' : ''}
           ${o.grow ? 'full = mix(0.8, 1.2, uLife);' : ''}
           if (aLeaf > 0.5 || ${o.bloom || o.grow ? 'true' : 'false'}) {
@@ -368,6 +413,7 @@ export class Vegetation {
   setYears(years01: number): void {
     const g = 0.12 + 0.88 * smoothstep(0, 1, years01);
     this.sapling.scale.set(g, g, g);
+    this.grown = g;
     const ls = this.sapling.userData.leafScale as { value: number };
     ls.value = 0.75 + 0.25 * g;
     this.sapling.position.copy(this.saplingBase);

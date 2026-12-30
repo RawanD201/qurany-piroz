@@ -25,7 +25,7 @@ npm run dev        # http://localhost:5250/david-and-goliath/
 | `npm run preview` | Serve the production build (http://localhost:4250/david-and-goliath/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, terrain/river, settlement, collision, formations, director, settings |
+| `npm test` | Unit tests (Vitest): content, terrain/river, settlement, collision, formations, director, settings; nothing passes through anything (`solid`, `shapes`) |
 | `npm run validate:content` | Content integrity only (references, verbatim quotations, classifications, Quran data) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-extract the cited verses from the Tanzil files (writes `src/content/quran/data/`) |
@@ -123,7 +123,8 @@ david-and-goliath/
 │   │   ├── settlement/        houses, well, the ark's platform; the two camps
 │   │   ├── characters/        figures, instanced crowds, formations, symbolic lights, the ark
 │   │   └── effects/           GPU particles (dust, splashes, smoke), the traditional sling arc
-│   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker;
+│   │                          solid/ keeps people and the story's camera out of things and one another
 │   ├── interaction/           picking, hotspot markers
 │   ├── narrative/             chapters, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape
@@ -173,8 +174,9 @@ To add another language, copy `src/content/locales/en/`, translate the values, r
   phones (low on small screens: 640 + 760 soldiers); adaptive resolution lowers
   the pixel ratio when the frame rate drops. Changing the quality *level*
   reloads the page (geometry density and crowd sizes depend on it).
-* Crowds are scripted (action queues), not simulated; figures may overlap
-  briefly while moving. Figures cannot enter houses or tents.
+* Crowds are scripted (action queues); on their way they go round one another
+  and whatever stands there (`controls/solid/throng.ts`). Reeds, grass and
+  standards lying on the ground are walked through.
 * Tested in headless desktop Chrome (1280×800, 390×844 and 844×390 with touch
   emulation) on macOS. Not tested on physical iPhone/iPad/Android devices or in
   Safari/Firefox; see docs/IMPLEMENTATION-REPORT.md.

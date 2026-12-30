@@ -1,6 +1,7 @@
 /**
- * The oasis of Yathrib shortly before the Hijrah, in metres from the drying floor of
- * dates where the Prophet's Mosque was later built (+x east, -z north), at true scale.
+ * The oasis of Yathrib shortly before the Hijrah and, where marked, some years after it
+ * (core/era.ts), in metres from the drying floor of dates where the Prophet's Mosque was
+ * later built (+x east, -z north), at true scale.
  *
  * Mountains, the beds of al-Aqiq and Qanat and the places that are still known (Quba,
  * Sal', the mosque of the two qiblas and others) stand where they are today
@@ -9,6 +10,8 @@
  * with each other: they are right to about 150 m at best, and much of it is judgement.
  * Which maps, and how sure each place is: README.md and `sure` below.
  */
+import { era } from '../../core/era';
+
 export type XZ = readonly [number, number];
 
 /** Where the distances are measured from: the site of the Prophet's Mosque. */
@@ -103,6 +106,11 @@ export const SETTLEMENTS: readonly Settlement[] = [
 export const KAB_FORT: XZ = [2698, 3529];
 /** The drying floor of dates that belonged to two orphans of Banu al-Najjar. */
 export const DRYING_FLOOR = { x: 0, z: 0, half: [19, 16], yaw: 0.12 } as const;
+/**
+ * After the Hijrah the Prophet's Mosque stood there, with the rooms of his family beside
+ * it. Neither is drawn: their ground is left open, and nothing stands on it.
+ */
+export const MOSQUE_GROUND = { x: 0, z: 0, half: [20, 17], yaw: DRYING_FLOOR.yaw } as const;
 /** The field of boxthorn that became the cemetery. */
 export const BAQI = { x: 415, z: 5, rx: 165, rz: 105 } as const;
 /** The roofed place where Banu Sa'ida met. */
@@ -121,12 +129,41 @@ export const WELLS: ReadonlyArray<{ id: string; x: number; z: number; sure: Sure
   { id: 'bussa', x: 470, z: 290, sure: 'near', garden: true },
 ];
 
+export interface Market {
+  id: string;
+  x: number;
+  z: number;
+  stalls: number;
+  sure: Sure;
+}
+
 /** Markets before Islam, after Ibn Shabba. */
-export const MARKETS: ReadonlyArray<{ id: string; x: number; z: number; stalls: number; sure: Sure }> = [
+export const MARKETS: readonly Market[] = [
   { id: 'suq-qaynuqa', x: 425, z: 1210, stalls: 16, sure: 'guess' },
   { id: 'suq-zubala', x: -905, z: -2560, stalls: 9, sure: 'guess' },
   { id: 'suq-safasif', x: 30, z: 3370, stalls: 7, sure: 'guess' },
   { id: 'suq-muzahim', x: 235, z: 1850, stalls: 7, sure: 'guess' },
+];
+
+/**
+ * The market that the Prophet gave to the Muslims: open ground without buildings, west of
+ * the mosque and beside the shelter of Banu Sa'ida (Ibn Shabba).
+ */
+export const NEW_MARKET: Market = { id: 'suq-madina', x: -440, z: -318, stalls: 22, sure: 'near' };
+/** How far its open ground reaches from its middle. */
+export const NEW_MARKET_HALF: XZ = [40, 52];
+
+/** The markets of the time that is shown. */
+export const markets = (): readonly Market[] => (era() === 'before' ? MARKETS : [...MARKETS.map((m) => (m.id === 'suq-qaynuqa' ? { ...m, stalls: 6 } : m)), NEW_MARKET]);
+
+/**
+ * The trench of 627 CE, from east to west. It ran from Ratij past Dhubab and around Sal'
+ * to the land of Banu Salima (al-Waqidi); its line between them is judgement. It ends at
+ * the bed of Buthan and goes on beyond it toward the tower of al-Madhad.
+ */
+export const TRENCH: ReadonlyArray<readonly XZ[]> = [
+  [[352, -1238], [240, -1290], [60, -1362], [-130, -1428], [-330, -1492], [-540, -1532], [-740, -1550], [-930, -1546], [-1120, -1532], [-1320, -1520], [-1490, -1484], [-1588, -1436]],
+  [[-1722, -1452], [-1800, -1462], [-1880, -1458], [-1945, -1440]],
 ];
 
 /** Mountains and hills; those marked `far` stand beyond the land one can walk over. */

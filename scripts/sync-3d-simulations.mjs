@@ -84,5 +84,5 @@ for (const name of names) {
   await saveSource(name);
   console.log('done');
 }
-for (const shared of ['README.md', 'shared-controls', 'standalone']) await saveSource(shared);
+for (const shared of ['README.md', 'shared-controls', 'shared-madinah', 'standalone']) await saveSource(shared);
 process.exit(failed ? 1 : 0);

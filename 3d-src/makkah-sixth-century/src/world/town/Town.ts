@@ -1,7 +1,7 @@
 /** Turns building plans into meshes, one per surface and square of ground, with their lamps. */
 import { Group, Mesh, type Material } from 'three';
 import { createSurface, type SurfaceKind } from '../../build/surfaces';
-import type { FrameContext, QualityProfile } from '../../core/types';
+import type { FrameContext, Obstacle, QualityProfile } from '../../core/types';
 import type { SharedUniforms } from '../../core/uniforms';
 import { NIGHT_LIGHT_GLSL, nightUniforms, type LampSpot } from '../../gfx/nightLight';
 import { Lamps } from '../Lamps';
@@ -37,6 +37,10 @@ export interface TownOptions {
   style: TownStyle;
   buildings: readonly Building[];
   ground: (x: number, z: number) => number;
+  /** Whether there is room for a bench or a ladder there. */
+  room?: (x: number, z: number, r: number) => boolean;
+  /** Told what stands about the houses, before anything more is added. */
+  onBuilt?: (solids: readonly Obstacle[]) => void;
   /** Adds more pieces (walls, gates, churches) to the same meshes, and says where their lamps burn. */
   extra?: (out: PieceCollector) => Glow[];
   tile?: number;
@@ -59,7 +63,8 @@ export class Town {
   constructor(o: TownOptions) {
     this.reach = o.reach ?? Infinity;
     const out = new PieceCollector(o.tile);
-    const builder = new HouseBuilder(out, o.ground, o.style, o.buildings);
+    const builder = new HouseBuilder(out, o.ground, o.style, o.buildings, o.room);
+    o.onBuilt?.(builder.solids);
     const glows = [...builder.glows, ...(o.extra?.(out) ?? [])];
     const mats = new Map<SurfaceKind, Material>();
     for (const { kind, tier, geometry } of out.build()) {

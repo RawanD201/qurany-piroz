@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { clamp01, damp } from '../../core/math';
 import { createRng } from '../../core/noise';
+import { CAMEL, CAMEL_TOP, PERSON, inTheWay, type Body, type Embodied, type Visitor } from '../../controls/solid/bodies';
 import type { FrameContext, GroupId, GroupStates, WorldSystem } from '../../core/types';
-import { ENVOY_PATH, SHEBA, alongPath, cx, facingYaw, pathLength, sx } from '../layout';
+import { COURT, ENVOY_PATH, SHEBA, alongPath, beyondPath, cx, facingYaw, pathLength, sx } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { CAMEL_HIP, CAMEL_LEGS, camelParts } from './camel';
 import { COUNCIL_ROBES, COURT_ROBES, SHEBA_ROBES, chestGeometry, figureMaterial, seatedGeometry, staffGeometry, standingGeometry } from './figures';
@@ -10,6 +11,8 @@ import { COUNCIL_ROBES, COURT_ROBES, SHEBA_ROBES, chestGeometry, figureMaterial,
 interface Member {
   x: number;
   z: number;
+  /** Height of the ground under the feet. */
+  y: number;
   yaw: number;
   seated: boolean;
   color: THREE.Color;
@@ -21,7 +24,7 @@ interface Member {
   carry: boolean;
   staff: boolean;
   /** Patrol between two points (with pauses), or null. */
-  patrol: { ax: number; az: number; bx: number; bz: number; t: number; speed: number; pause: number; toB: boolean } | null;
+  patrol: { ax: number; az: number; bx: number; bz: number; t: number; speed: number; pause: number; toB: boolean; waited: number } | null;
   /** Follow a path: distance behind the leader and lateral offset. */
   follow: { behind: number; side: number } | null;
 }
@@ -41,6 +44,10 @@ interface Camel {
 /** Envoys walk this far along their route in a chapter. */
 const ENVOY_WALK = 72;
 const ENVOY_SPEED = 1.5;
+/** Those on the way walk side by side, each on a line of their own (m from its middle). */
+const LANE = { first: 1.5, apart: 0.6 };
+/** Who finds the visitor in front of them turns back after this long (s). */
+const PATIENCE = 2;
 
 /**
  * All silhouette groups: the people of Sheba, the Queen's chieftains, Solomon's
@@ -50,8 +57,10 @@ const ENVOY_SPEED = 1.5;
  * the envoys and the present (27:35–36) and Solomon's chiefs (27:38) without
  * describing them.)
  */
-export class Crowds implements WorldSystem {
+export class Crowds implements WorldSystem, Embodied {
   readonly object = new THREE.Group();
+  /** Everybody who is there now, the camels and the chests on the ground included. */
+  readonly bodies: Body[] = [];
   readonly pickables: THREE.Object3D[] = [];
   private readonly standing: THREE.InstancedMesh;
   private readonly seated: THREE.InstancedMesh;
@@ -72,6 +81,10 @@ export class Crowds implements WorldSystem {
   private readonly returnPath: Array<[number, number]>;
   /** Supplied by the App: where the Queen is along the procession route and the route. */
   attendantsLeader: () => { path: Array<[number, number]>; u: number; moving: boolean } | null = () => null;
+  /** Supplied by the App: whether there is room to stand there. */
+  room: (x: number, z: number) => boolean = () => true;
+  /** Supplied by the App: the visitor on foot. People stop before them. */
+  visitor: Visitor | null = null;
   /** Supplied by the App: walkable height. */
   private readonly ground: (x: number, z: number) => number;
   private readonly chestSpots: Array<[number, number]> = [
@@ -111,7 +124,9 @@ export class Crowds implements WorldSystem {
     this.seated.userData.hotspot = 'advisers';
     this.chests.userData.hotspot = 'gift';
     this.pickables.push(this.standing, this.seated, this.chests);
-    this.returnPath = [...ENVOY_PATH].reverse();
+    // Back the way they came, and on along the road.
+    const [endX, endZ] = COURT.road[COURT.road.length - 1];
+    this.returnPath = [...[...ENVOY_PATH].reverse(), [cx(endX), endZ]];
     this.buildCamels();
   }
 
@@ -172,6 +187,7 @@ export class Crowds implements WorldSystem {
     const mk = (x: number, z: number, yaw: number, extra: Partial<Member> = {}): Member => ({
       x,
       z,
+      y: this.ground(x, z),
       yaw,
       seated: false,
       color: robes[Math.floor(rng() * robes.length)],
@@ -202,10 +218,11 @@ export class Crowds implements WorldSystem {
         } else {
           for (let k = 0; k < 14; k++) {
             const side = k % 2 === 0 ? -1 : 1;
-            const ax = sx(side * (2 + rng() * 2));
+            rng();
+            const ax = sx(side * (LANE.first + Math.floor(k / 2) * LANE.apart));
             const az = 64 + rng() * 120;
             const bz = az + 30 + rng() * 80;
-            list.push(mk(ax, az, 0, { patrol: { ax, az, bx: ax, bz, t: rng(), speed: 0.8 + rng() * 0.4, pause: rng() * 3, toB: rng() < 0.5 } }));
+            list.push(mk(ax, az, 0, { patrol: { ax, az, bx: ax, bz, t: rng(), speed: 0.8 + rng() * 0.4, pause: rng() * 3, toB: rng() < 0.5, waited: 0 } }));
           }
           for (let k = 0; k < 8; k++) {
             const side = k % 2 === 0 ? -1 : 1;
@@ -229,7 +246,7 @@ export class Crowds implements WorldSystem {
       case 'courtiers': {
         if (state === 'courtyard') {
           for (let k = 0; k < 8; k++) {
-            list.push(mk(cx(-6.2), 6 + k * 2.2, Math.PI / 2), mk(cx(6.2), 6 + k * 2.2, -Math.PI / 2));
+            list.push(mk(cx(-5.5), 6 + k * 2.2, Math.PI / 2), mk(cx(5.5), 6 + k * 2.2, -Math.PI / 2));
           }
           list.push(mk(cx(-11), -5.5, 0), mk(cx(11), -5.5, 0), mk(cx(-16), -5.5, 0), mk(cx(16), -5.5, 0));
         } else if (state === 'hall') {
@@ -281,37 +298,109 @@ export class Crowds implements WorldSystem {
         break;
       }
     }
+    for (const m of list) if (!m.seated && !m.patrol && !m.follow) this.settle(m);
     this.groups[group] = list;
     // Settled formations: place followers now.
     if (group === 'envoys' || group === 'attendants') this.updateFollowers(0, true);
+    this.enter();
+  }
+
+  /** Moves somebody to the nearest place where they have room: not in a tree, against a column or on a kerb. */
+  private settle(m: Member): void {
+    const { x, z } = m;
+    for (let r = 0; r < 4; r += 0.15) {
+      for (let k = 0; k < (r > 0 ? 16 : 1); k++) {
+        const a = (k / 16) * Math.PI * 2;
+        const [px, pz] = [x + Math.cos(a) * r, z + Math.sin(a) * r];
+        if (!this.room(px, pz)) continue;
+        m.x = px;
+        m.z = pz;
+        m.y = this.ground(px, pz);
+        return;
+      }
+    }
+  }
+
+  /** Whether the visitor stands before any of the Queen's attendants, so that she waits too. */
+  get attendantsHeld(): boolean {
+    const lead = this.attendantsLeader();
+    if (!lead || !this.visitor) return false;
+    return (this.groups.attendants ?? []).some((m) => {
+      if (!m.follow) return false;
+      const p = beyondPath(lead.path, lead.u - m.follow.behind);
+      return inTheWay(this.visitor, m.x, m.z, p.dx, p.dz);
+    });
+  }
+
+  /** The same for the envoys and their camels. */
+  private envoysHeld(path: Array<[number, number]>): boolean {
+    const v = this.visitor;
+    if (!v) return false;
+    for (const m of this.groups.envoys ?? []) {
+      if (!m.follow) continue;
+      const p = beyondPath(path, this.envoyU - m.follow.behind);
+      if (inTheWay(v, m.x, m.z, p.dx, p.dz)) return true;
+    }
+    return this.camels.some((c) => {
+      const [dx, dz] = [Math.sin(c.yaw), Math.cos(c.yaw)];
+      return CAMEL.some(([ahead, r]) => inTheWay(v, c.x + dx * ahead, c.z + dz * ahead, dx, dz, r));
+    });
+  }
+
+  /** Enters everybody with the room they take up. */
+  private enter(): void {
+    const { bodies } = this;
+    let n = 0;
+    const post = (x: number, z: number, r: number, y0: number, h: number): void => {
+      const b = (bodies[n++] ??= { x, z, r, y0, y1: 0 });
+      b.x = x;
+      b.z = z;
+      b.r = r;
+      b.y0 = y0;
+      b.y1 = y0 + h;
+    };
+    for (const list of Object.values(this.groups)) {
+      for (const m of list ?? []) {
+        // Whoever sits has the knees in front.
+        if (m.seated) post(m.x + Math.sin(m.yaw) * 0.42, m.z + Math.cos(m.yaw) * 0.42, 0.26, m.y, 0.7);
+        post(m.x, m.z, PERSON.r, m.y, m.seated ? 1.45 : m.carry ? 2.25 : PERSON.h);
+      }
+    }
+    for (const c of this.camels) {
+      if (!c.root.visible) continue;
+      for (const [ahead, r] of CAMEL) post(c.x + Math.sin(c.yaw) * ahead, c.z + Math.cos(c.yaw) * ahead, r, c.root.position.y, CAMEL_TOP);
+    }
+    if (this.states.envoys === 'presenting') for (const [x, z] of this.chestSpots) post(x, z, 0.3, this.ground(x, z), 0.42);
+    bodies.length = n;
   }
 
   private updateFollowers(dt: number, snap: boolean): void {
     // Envoys.
     const env = this.groups.envoys ?? [];
-    if (this.envoyMoving) this.envoyU = Math.min(this.envoyLen + (this.envoyDir < 0 ? 140 : 0), this.envoyU + ENVOY_SPEED * dt);
-    const arrived = this.envoyDir > 0 && this.envoyU >= this.envoyLen - 0.01;
     const path = this.envoyDir > 0 ? ENVOY_PATH : this.returnPath;
+    const end = this.envoyDir > 0 ? this.envoyLen : pathLength(this.returnPath);
+    const arrived = this.envoyU >= end - 0.01;
+    const underway = this.envoyMoving && !arrived && !this.envoysHeld(path);
+    if (underway) this.envoyU = Math.min(end, this.envoyU + ENVOY_SPEED * dt);
     for (const m of env) {
       if (!m.follow) continue;
-      const u = Math.min(this.envoyU, this.envoyDir > 0 ? this.envoyLen : 1e9) - m.follow.behind;
-      const p = alongPath(path, u);
+      const p = beyondPath(path, this.envoyU - m.follow.behind);
       const tx = p.x - p.dz * m.follow.side;
       const tz = p.z + p.dx * m.follow.side;
-      this.moveTo(m, tx, tz, p.dx, p.dz, dt, snap, this.envoyMoving && !arrived);
+      this.moveTo(m, tx, tz, p.dx, p.dz, dt, snap, underway);
     }
     for (const c of this.camels) {
       c.root.visible = env.length > 0;
       if (!c.root.visible) continue;
       if (this.states.envoys === 'presenting') {
-        c.x = cx(c.side < 0 ? -9 : 9);
+        // On the paved way, clear of the grass and the cypresses.
+        c.x = cx(c.side < 0 ? -4.5 : 4.5);
         c.z = 26;
         c.yaw = Math.PI;
         c.walk = 0;
       } else {
-        const p = alongPath(path, Math.min(this.envoyU, this.envoyDir > 0 ? this.envoyLen : 1e9) - c.behind);
-        const moving = this.envoyMoving && !arrived;
-        c.walk += ((moving ? 1 : 0) - c.walk) * damp(4, dt || 1);
+        const p = beyondPath(path, this.envoyU - c.behind);
+        c.walk += ((underway ? 1 : 0) - c.walk) * damp(4, dt || 1);
         c.x = p.x - p.dz * c.side;
         c.z = p.z + p.dx * c.side;
         c.yaw = facingYaw(p.dx, p.dz);
@@ -332,7 +421,7 @@ export class Crowds implements WorldSystem {
     for (const m of att) {
       if (!m.follow) continue;
       if (!lead) continue;
-      const p = alongPath(lead.path, lead.u - m.follow.behind);
+      const p = beyondPath(lead.path, lead.u - m.follow.behind);
       const tx = p.x - p.dz * m.follow.side;
       const tz = p.z + p.dx * m.follow.side;
       this.moveTo(m, tx, tz, p.dx, p.dz, dt, snap, lead.moving);
@@ -353,6 +442,31 @@ export class Crowds implements WorldSystem {
     m.phase += dt * 5.2 * m.walk;
   }
 
+  /** To and fro on the way, with pauses. */
+  private patrol(m: Member, p: NonNullable<Member['patrol']>, dt: number): void {
+    const [dx, dz] = [p.bx - p.ax, p.bz - p.az];
+    const way = p.toB ? 1 : -1;
+    const held = p.pause <= 0 && inTheWay(this.visitor, m.x, m.z, dx * way, dz * way);
+    p.waited = held ? p.waited + dt : 0;
+    if (p.waited > PATIENCE) p.toB = !p.toB;
+    if (p.pause > 0) p.pause -= dt;
+    if (held || p.pause > 0) {
+      m.walk += (0 - m.walk) * damp(5, dt);
+      return;
+    }
+    p.t += (way * p.speed * dt) / Math.max(1, Math.hypot(dx, dz));
+    if (p.t >= 1 || p.t <= 0) {
+      p.t = Math.min(1, Math.max(0, p.t));
+      p.toB = !p.toB;
+      p.pause = 2 + Math.random() * 4;
+    }
+    m.x = p.ax + dx * p.t;
+    m.z = p.az + dz * p.t;
+    m.yaw = facingYaw(dx * (p.toB ? 1 : -1), dz * (p.toB ? 1 : -1));
+    m.walk += (1 - m.walk) * damp(5, dt);
+    m.phase += dt * 5.2 * p.speed;
+  }
+
   update(ctx: FrameContext): void {
     const dt = ctx.dt;
     this.updateFollowers(dt, false);
@@ -367,28 +481,9 @@ export class Crowds implements WorldSystem {
       for (const m of list) {
         // Only the place the camera is in.
         if ((m.x < 0) !== (camX < 0)) continue;
-        if (m.patrol) {
-          const p = m.patrol;
-          if (p.pause > 0) {
-            p.pause -= dt;
-            m.walk += (0 - m.walk) * damp(5, dt);
-          } else {
-            const len = Math.hypot(p.bx - p.ax, p.bz - p.az);
-            p.t += ((p.toB ? 1 : -1) * p.speed * dt) / Math.max(1, len);
-            if (p.t >= 1 || p.t <= 0) {
-              p.t = Math.min(1, Math.max(0, p.t));
-              p.toB = !p.toB;
-              p.pause = 2 + Math.random() * 4;
-            }
-            m.x = p.ax + (p.bx - p.ax) * p.t;
-            m.z = p.az + (p.bz - p.az) * p.t;
-            m.yaw = facingYaw((p.bx - p.ax) * (p.toB ? 1 : -1), (p.bz - p.az) * (p.toB ? 1 : -1));
-            m.walk += (1 - m.walk) * damp(5, dt);
-            m.phase += dt * 5.2 * p.speed;
-          }
-        }
+        if (m.patrol) this.patrol(m, m.patrol, dt);
         const bow = m.bowCycle > 0 ? m.bowCycle * (0.5 + 0.5 * Math.sin(ctx.time * 0.35 + m.phase)) : m.bow;
-        const y = this.ground(m.x, m.z);
+        const y = (m.y = this.ground(m.x, m.z));
         d.position.set(m.x, y, m.z);
         d.rotation.set(0, m.yaw, 0);
         d.updateMatrix();
@@ -448,6 +543,7 @@ export class Crowds implements WorldSystem {
     this.seatBowAttr.needsUpdate = true;
     const visibleCamels = this.camels.some((c) => c.root.visible);
     if (visibleCamels && camX < 0) for (const c of this.camels) c.root.visible = false;
+    this.enter();
   }
 
   /** The information panel for the figure nearest to (x, z) (used by picking). */

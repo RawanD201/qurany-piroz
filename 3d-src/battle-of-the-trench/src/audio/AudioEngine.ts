@@ -21,7 +21,7 @@
  */
 import type { FrameContext } from '../core/types';
 import { clamp01, smoothstep } from '../core/math';
-import { GHATAFAN_CAMP, QURAYSH_CAMP, SETTLEMENT, TRENCH, TRENCH_ROCK } from '../world/layout';
+import { GHATAFAN_CAMP, QURAYSH_CAMP, SETTLEMENT, TRENCH_ROCK, isDug } from '../world/layout';
 import { trenchDistance } from '../world/terrainHeight';
 
 export type AudioState = 'locked' | 'running' | 'suspended' | 'unavailable';
@@ -385,7 +385,7 @@ export class AudioEngine {
 
     // ---- Digging ------------------------------------------------------------------
     if (env.diggers > 0.05 && env.dig < 0.995) {
-      const inX = cam.x > TRENCH.x0 && cam.x < TRENCH.x1;
+      const inX = isDug(cam.x);
       const d = inX ? Math.abs(trenchDistance(cam.x, cam.z)) : 200;
       const near = (1 - smoothstep(6, 90, d)) * env.diggers;
       if (near > 0.03) {

@@ -64,7 +64,8 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       { at: 0, type: 'time', to: -0.115, seconds: 68, ease: 'linear' },
       { at: 0, type: 'companions', mode: 'group', u: 0.02, toU: 0.065, seconds: 18 },
       { at: 18, type: 'companions', mode: 'group', u: 0.47, toU: 0.51, seconds: 20 },
-      { at: 38, type: 'companions', mode: 'group', u: 0.918, toU: 1, seconds: 26 },
+      // Until the last of them is in the dark of the cave.
+      { at: 38, type: 'companions', mode: 'group', u: 0.918, toU: 1.007, seconds: 26 },
       { at: 64, type: 'dog', state: 'threshold' },
       { at: 64, type: 'companions', mode: 'hidden' },
       { at: 6, type: 'keyVerse', ref: '18:16' },

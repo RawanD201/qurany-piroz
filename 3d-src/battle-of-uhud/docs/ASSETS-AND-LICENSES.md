@@ -3,8 +3,7 @@
 ## Generated in code (original, no external files)
 
 All of the following are created procedurally at run time by this project:
-the terrain (Mount Uhud, the gorge, the archers' hill, the wadi, lava fields,
-outcrops, distant ranges); the ground detail texture and ground map; acacias,
+the terrain's drawing (its heights and places: see below) and the archers' hill; the ground detail texture and ground map; acacias,
 shrubs, boulders and palms; the Quraysh tents, camels and horses; Medina's
 houses; the stones at the resting place of the fallen; the faceless figures,
 spears, horses with riders and plain standards; the symbolic light; the sky,
@@ -12,6 +11,14 @@ sun, moon, stars and clouds; the dust particles and camp fires; the hotspot
 markers, the UI icons (simple SVG paths) and the favicon; and all sounds (Web
 Audio synthesis from noise and oscillators). No photographs, recordings, film
 footage, textures or 3D models from other works are used.
+
+## Data of the land (`src/world/yathrib/`, shared with `../madinah-yathrib`)
+
+| Data | Source | Terms |
+| --- | --- | --- |
+| Heights of the land (`reliefData.ts`) | SRTM, NASA, read through opentopodata.org; smoothed where the modern city has changed the land | Public domain |
+| Mountains, al-ʿAqiq, Qanāh and the places still known (`geography.ts`) | © OpenStreetMap contributors | ODbL 1.0; credited in the About panel |
+| Quarters, the older valley courses, the edge of the lava | Compared between scholars' maps, none copied: see the README of `../madinah-yathrib` | Own drawing |
 
 ## Runtime dependencies (bundled into the build)
 

@@ -7,6 +7,9 @@ import type { SharedUniforms } from '../sharedUniforms';
 
 /** Body length of a spiderling (cm): a few millimetres, enlarged a little to be seen. */
 const SIZE = 0.17;
+/** The outside of the sac on which they sit (its half sizes, cm), and how far apart they keep on it. */
+const SAC = new THREE.Vector3(0.86, 0.97, 0.78);
+const APART = 0.16;
 
 function part(geo: THREE.BufferGeometry, color: number, leg: number): THREE.BufferGeometry {
   const g = geo.index ? geo.toNonIndexed() : geo;
@@ -73,6 +76,8 @@ export interface SpiderlingsOptions {
   sac: THREE.Vector3;
   /** A point on the mother's back for spiderling `seed` (world), or null while she is not there. */
   motherPoint: (seed: number, out: THREE.Vector3) => THREE.Vector3 | null;
+  /** Moves a point out of the mother's body, if it is in it. */
+  offMother: (p: THREE.Vector3) => void;
   shadows: boolean;
 }
 
@@ -106,6 +111,7 @@ export class Spiderlings implements WorldSystem {
   private readonly s = new THREE.Vector3();
   private readonly tmp = new THREE.Vector3();
   private readonly centroid = new THREE.Vector3();
+  private readonly goal = new THREE.Vector3();
 
   constructor(private readonly opts: SpiderlingsOptions) {
     this.object.name = 'Spiderlings';
@@ -138,13 +144,43 @@ export class Spiderlings implements WorldSystem {
     for (let i = 0; i < n; i++) {
       // On the outside of the sac (its radii are about 0.8 × 0.9 × 0.7 cm), mostly on the side facing out.
       const dir = new THREE.Vector3(rng() * 2 - 1, rng() * 2 - 1, rng() * 1.4 - 0.25).normalize();
-      const home = new THREE.Vector3(sac.x + dir.x * 0.86, sac.y + dir.y * 0.97, sac.z + dir.z * 0.78);
+      const home = new THREE.Vector3(sac.x + dir.x * SAC.x, sac.y + dir.y * SAC.y, sac.z + dir.z * SAC.z);
       const da = rng() * Math.PI * 2;
       const dist = 6 + rng() * 18;
       const away = new THREE.Vector3(home.x + Math.cos(da) * dist, home.y + Math.sin(da) * dist * 0.6 - rng() * 6, home.z + rng() * 4);
       this.young.push({ pos: sac.clone(), home, away, heading: rng() * Math.PI * 2, delay: rng(), seed: rng(), shown: 0 });
     }
+    this.spread();
     this.object.visible = false;
+  }
+
+  /** Moves them apart on the sac, so that none sits in another. */
+  private spread(): void {
+    const { sac } = this.opts;
+    for (let pass = 0; pass < 12; pass++) {
+      this.young.forEach((a, i) => {
+        for (const b of this.young.slice(i + 1)) {
+          const d = this.tmp.copy(b.home).sub(a.home);
+          const near = APART - d.length();
+          if (near <= 0) continue;
+          d.setLength(near / 2);
+          b.home.add(d);
+          a.home.sub(d);
+        }
+      });
+      for (const y of this.young) {
+        const d = this.tmp.copy(y.home).sub(sac).divide(SAC);
+        y.home.copy(sac).add(d.normalize().multiply(SAC));
+      }
+    }
+  }
+
+  /** They walk on the sac and on their mother, not through them. */
+  private goRound(p: THREE.Vector3): void {
+    const { sac } = this.opts;
+    const d = this.s.copy(p).sub(sac).divide(SAC);
+    if (d.lengthSq() < 0.98 && d.lengthSq() > 1e-6) p.copy(sac).add(d.normalize().multiply(SAC));
+    this.opts.offMother(p);
   }
 
   get count(): number {
@@ -169,7 +205,10 @@ export class Spiderlings implements WorldSystem {
         if (s === 'onMother') {
           const p = this.opts.motherPoint(y.seed, this.tmp);
           y.pos.copy(p ?? y.home);
-        } else y.pos.copy(s === 'dispersing' ? y.away : y.home);
+        } else {
+          y.pos.copy(s === 'dispersing' ? y.away : y.home);
+          this.goRound(y.pos);
+        }
       }
     }
     this.write();
@@ -214,11 +253,14 @@ export class Spiderlings implements WorldSystem {
         default:
           break;
       }
-      const d = this.tmp.copy(target).sub(y.pos);
+      const goal = this.goal.copy(target);
+      if (this.mode !== 'hatching') this.goRound(goal);
+      const d = this.tmp.copy(goal).sub(y.pos);
       const len = d.length();
       if (len > 0.02 && dt > 0) {
         const step = Math.min(len, speed * dt);
         y.pos.addScaledVector(d, step / len);
+        if (this.mode !== 'hatching') this.goRound(y.pos);
         y.heading = Math.atan2(d.y, d.x) - Math.PI / 2;
         moving++;
       }

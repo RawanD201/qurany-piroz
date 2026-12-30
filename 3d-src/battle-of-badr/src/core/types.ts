@@ -141,18 +141,7 @@ export interface SceneModule {
 // Walking (consumed by controls/)
 // ---------------------------------------------------------------------------
 
-export type Obstacle =
-  | { kind: 'circle'; x: number; z: number; r: number }
-  | {
-      kind: 'box';
-      /** Centre. */
-      x: number;
-      z: number;
-      halfX: number;
-      halfZ: number;
-      /** Rotation about +Y in radians (same convention as Object3D.rotation.y). */
-      yaw: number;
-    };
+export type { Obstacle } from '../controls/solid/solids';
 
 /** Where the free-exploration player appears for a chapter. */
 export interface SpawnPoint {
@@ -172,6 +161,8 @@ export interface WalkWorld {
   groundHeight(x: number, z: number): number;
   /** True if a body of radius `r` at (x, z) would overlap a structure, plant or rock. */
   blocked(x: number, z: number, r: number): boolean;
+  /** True if a ball of radius `r` in the air there would touch any of them. */
+  blockedAt(x: number, y: number, z: number, r: number): boolean;
   /** True if (x, z) is under a roof (the shelter). */
   sheltered(x: number, z: number): boolean;
   /** Players may not walk further than this from the world origin. */

@@ -6,6 +6,8 @@ import { Collision } from '../controls/Collision';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { present, visitor } from '../controls/solid/bodies';
+import { Eye } from '../controls/solid/eye';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, damp, degToRad, smoothstep } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
@@ -101,6 +103,10 @@ export class App {
   private figures!: { people: readonly Model[]; materials: FigureMaterials };
   private kit!: Kit;
   private stages!: Stages;
+  /** Keeps the camera out of walls, trees and people. */
+  private eye!: Eye;
+  /** The next chapter is set in another land: no gliding there. */
+  private away = true;
   /** Black over the picture between chapters: 0 clear .. 1 black, and frames to wait before it lifts. */
   private curtain = 0;
   private curtainHold = 0;
@@ -220,9 +226,10 @@ export class App {
     this.prints = new Footprints(level === 'high' ? 6144 : level === 'medium' ? 3072 : 900, { uTime: this.shared.uTime, uSunDir: this.shared.uLightDir }, ground);
     this.env.populate(people, materials);
     this.figures = { people, materials };
-    const cast = { shared: this.shared, quality: this.quality, materials, prints: this.prints, ground, people, getSeaState: getSea };
+    const cast = { shared: this.shared, quality: this.quality, materials, prints: this.prints, ground, people, getSeaState: getSea, solid: (x: number, z: number, r: number, y: number) => this.stages.hit(x, z, r, y) };
     this.crowd = new Crowd(cast);
     this.pursuers = new Pursuers(cast);
+    this.crowd.t.heed(this.pursuers.t);
     this.scene.add(this.prints.mesh);
     this.scene.add(this.crowd.object, this.pursuers.object);
 
@@ -232,10 +239,11 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, getSeaState: getSea });
     this.scene.add(this.effects.object, this.markers.object);
 
-    this.collision = new Collision(getSea);
+    this.collision = new Collision(getSea, (x, z, r) => this.stages.hit(x, z, r));
     this.kit = this.makeKit();
     this.stages = new Stages({ shared: this.shared, quality: this.quality, env: this.env, kit: this.kit, egypt: this.collision });
     this.scene.add(this.stages.object);
+    this.eye = new Eye(this.camera, this.stages.air);
     this.curtainEl = document.createElement('div');
     this.curtainEl.className = 'cos-curtain';
     this.curtainEl.setAttribute('aria-hidden', 'true');
@@ -261,7 +269,7 @@ export class App {
       getObjects: () => [...this.markers.pickables, ...this.crowd.pickables, ...this.pursuers.pickables, ...this.env.pickables],
       getSunDir: () => this.shared.uSunDir.value,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.stages.height(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.stages.height(x, z), getFocus: (s, out) => this.world.getFocus(s, out), way: (a, b) => (this.away ? null : this.eye.way(a, b)) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -412,6 +420,7 @@ export class App {
 
   /** Shows a land and its scene. What belongs to the sea is put away meanwhile. */
   private goTo(stage: StageId, scene: ChapterId | null): void {
+    this.away = stage !== this.stages.id;
     const made = this.stages.enter(stage, scene);
     const sea = stage === 'egypt';
     for (const o of [this.water.object, this.effects.object, this.crowd.object, this.pursuers.object]) o.visible = sea;
@@ -856,6 +865,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.eye.keep(realDt);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -884,6 +894,7 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    this.eye.focus();
     if (Math.abs(this.camera.fov - this.pointsFov) > 0.5) this.fitPoints();
     this.advance(dt, realDt);
     const cam = this.camera.position;
@@ -931,12 +942,18 @@ export class App {
     this.env.timeOfDay.setStormOverride(this.effects.rainAmount);
     this.effects.setNight(night);
     this.crowd.setNight(night);
+    // Whoever is drawn from here on enters himself anew.
+    present.begin();
+    visitor.here = false;
+    if (this.mode === 'free' || this.mode === 'intro') visitor.enter(this.player.position.x, this.player.position.y - EYE_HEIGHT, this.player.position.z);
     this.water.update(ctx);
     this.env.update(ctx);
     this.effects.update(ctx);
+    // First those whose places the story gives; the many go round them.
+    this.stages.update(dt, this.time, this.camera, night, this.unheard);
+    this.env.updateFolk(ctx);
     this.crowd.update(ctx);
     this.pursuers.update(ctx);
-    this.stages.update(dt, this.time, this.camera, night, this.unheard);
     this.prints.hazed.value = clamp01(1 - this.env.timeOfDay.daylight * 1.4 + this.env.timeOfDay.veil * 0.7);
     this.prints.update();
     this.markers.update(ctx);

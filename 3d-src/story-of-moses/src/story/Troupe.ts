@@ -6,12 +6,14 @@
 import { type Camera, Color, Group } from 'three';
 import { smoothstep, wrapAngle } from '../core/math';
 import { createRng } from '../core/noise';
+import type { Mingler } from '../controls/solid/crowding';
 import { Company, type Walker, createWalker, personStride } from '../figures/Company';
 import { MUSA_LIGHT, isMusa } from '../figures/musa';
 import { TORCH_TIP, UNDYED } from '../figures/people';
 import { FaceLight } from '../gfx/faceLight';
 import { Flames } from '../gfx/flames';
 import type { XZ } from '../world/layout';
+import { type Choreo, type Player, shown } from './Choreo';
 import type { Kit, ModelName } from './Kit';
 
 export interface Walk {
@@ -37,9 +39,13 @@ export interface Role {
   scale?: number;
   /** Height above the ground (on a ship, a roof). */
   lift?: number;
+  /** He stays exactly there: on a seat, or with his hands on something. */
+  fixed?: true;
+  /** Those with the same word belong close together, and may touch. */
+  close?: string;
 }
 
-interface Path {
+export interface Path {
   at: number;
   end: number;
   length: number;
@@ -48,12 +54,21 @@ interface Path {
   sums: number[];
 }
 
-interface Actor {
+export interface Actor {
   role: Role;
   w: Walker;
   tint: Color;
   paths: Path[];
   smooth: number;
+  /** Where he stands until his first walk. */
+  home: XZ;
+  /** Metres an animal covers with one stride. */
+  stride: number;
+  /** Height he stands at. */
+  floor: (x: number, z: number) => number;
+  /** The places where he stands, and how he goes from one to the other among the others (Choreo.ts). */
+  rests: Mingler[];
+  player: Player | null;
 }
 
 const TAU = Math.PI * 2;
@@ -63,7 +78,7 @@ const COATS = [0xffffff, 0xe6d8c6, 0xcdb79c, 0xf2e8da];
 const BEASTS: ReadonlySet<ModelName> = new Set<ModelName>(['packed camel', 'packed donkey', 'rider', 'sheep', 'goat', 'cattle', 'cow', 'yellow cow', 'donkey', 'camel', 'horse']);
 export const isBeast = (m: ModelName): boolean => BEASTS.has(m);
 
-function makePath(w: Walk): Path {
+export function makePath(w: Walk): Path {
   const sums = [0];
   for (let i = 1; i < w.points.length; i++) sums.push(sums[i - 1] + Math.hypot(w.points[i].x - w.points[i - 1].x, w.points[i].z - w.points[i - 1].z));
   const length = sums[sums.length - 1];
@@ -92,15 +107,56 @@ function along(p: Path, d: number, out: XZ): XZ {
   return out;
 }
 
+const a: XZ = { x: 0, z: 0 };
+const b: XZ = { x: 0, z: 0 };
+const ahead: XZ = { x: 0, z: 0 };
+
+/** Where the scene has someone at a moment, if nobody is in his way. */
+export function scripted(c: Actor, t: number, out: { x: number; z: number; yaw: number; step: number; gait: number }): void {
+  const { role, w } = c;
+  let { x, z } = c.home;
+  let facing: number | XZ | undefined = role.face;
+  let gone = 0;
+  let walking = 0;
+  let heading: number | null = null;
+  let since = 1e9;
+  for (const p of c.paths) {
+    if (t < p.at) break;
+    const s = t - p.at;
+    const d = covered(p, s);
+    gone += d;
+    along(p, d, a);
+    x = a.x;
+    z = a.z;
+    // Bends are cut a little: he looks where he will be in a moment.
+    along(p, d - 0.35, b);
+    along(p, d + 0.7, ahead);
+    heading = Math.atan2(ahead.x - b.x, ahead.z - b.z);
+    const going = Math.min(1, s / EASE, (p.end - t) / EASE);
+    walking = Math.max(0, going);
+    w.stride = isBeast(role.model) ? c.stride * Math.min(1.7, 0.6 + 0.4 * p.speed) : personStride(p.speed);
+    since = t - p.end;
+  }
+  for (const turn of role.turns ?? []) if (t >= turn.at && turn.face !== undefined) facing = turn.face;
+  let yaw = heading ?? 0;
+  if (facing !== undefined && (heading === null || since > 0)) {
+    const to = typeof facing === 'number' ? facing : Math.atan2(facing.x - x, facing.z - z);
+    yaw = heading === null ? to : heading + wrapAngle(to - heading) * smoothstep(0, 1.4, since);
+  }
+  out.x = x;
+  out.z = z;
+  out.yaw = yaw;
+  out.gait = smoothstep(0, 1, walking);
+  out.step = w.seed * TAU + (gone / (w.stride * w.scale)) * TAU;
+}
+
 export class Troupe {
   readonly object = new Group();
   private readonly company: Company;
   private readonly flames: Flames;
   private readonly faces: FaceLight | null;
-  private readonly actors: Actor[] = [];
+  readonly actors: Actor[] = [];
   private readonly index = new Map<ModelName, number>();
-  private readonly a: XZ = { x: 0, z: 0 };
-  private readonly b: XZ = { x: 0, z: 0 };
 
   constructor(private readonly kit: Kit, roles: readonly Role[], private readonly ground: (x: number, z: number) => number, seed = 1) {
     const names: ModelName[] = [];
@@ -140,6 +196,11 @@ export class Troupe {
         tint: new Color().setHex(shade).multiplyScalar(role.tint === undefined && !isMusa(role.model) ? 0.84 + rng() * 0.3 : 1),
         paths: (role.walks ?? []).map(makePath).sort((p, q) => p.at - q.at),
         smooth: 0.5 + rng() * 0.3,
+        home: { x: role.x, z: role.z },
+        stride: this.company.strideOf(this.index.get(role.model)!),
+        floor: (x, z) => this.ground(x, z) + (role.lift ?? 0),
+        rests: [],
+        player: null,
       });
     }
   }
@@ -151,43 +212,12 @@ export class Troupe {
 
   /** Where someone is at a moment: written into his walker. */
   private place(c: Actor, t: number): void {
-    const { role, w } = c;
-    let { x, z } = role;
-    let facing: number | XZ | undefined = role.face;
-    let gone = 0;
-    let walking = 0;
-    let heading: number | null = null;
-    let since = 1e9;
-    for (const p of c.paths) {
-      if (t < p.at) break;
-      const s = t - p.at;
-      const d = covered(p, s);
-      gone += d;
-      along(p, d, this.a);
-      x = this.a.x;
-      z = this.a.z;
-      // Bends are cut a little: he looks where he will be in a moment.
-      along(p, d - 0.35, this.b);
-      const ahead = { x: 0, z: 0 };
-      along(p, d + 0.7, ahead);
-      heading = Math.atan2(ahead.x - this.b.x, ahead.z - this.b.z);
-      const going = Math.min(1, s / EASE, (p.end - t) / EASE);
-      walking = Math.max(0, going);
-      w.stride = isBeast(role.model) ? this.company.strideOf(this.index.get(role.model)!) * Math.min(1.7, 0.6 + 0.4 * p.speed) : personStride(p.speed);
-      since = t - p.end;
-    }
-    for (const turn of role.turns ?? []) if (t >= turn.at && turn.face !== undefined) facing = turn.face;
-    let yaw = heading ?? 0;
-    if (facing !== undefined && (heading === null || since > 0)) {
-      const to = typeof facing === 'number' ? facing : Math.atan2(facing.x - x, facing.z - z);
-      yaw = heading === null ? to : heading + wrapAngle(to - heading) * smoothstep(0, 1.4, since);
-    }
-    w.x = x;
-    w.z = z;
-    w.yaw = yaw;
-    w.gait = smoothstep(0, 1, walking);
-    w.step = w.seed * TAU + (gone / (w.stride * w.scale)) * TAU;
+    scripted(c, t, c.w);
+    if (c.player && this.choreo) shown(c.player, t, this.choreo.last, c.w);
   }
+
+  /** How everybody goes round everybody else; there once the scene is complete. */
+  choreo: Choreo | null = null;
 
   /** `night` 0..1: how much the light of the face shows on the ground around. */
   update(t: number, time: number, camera: Camera, night = 0): void {

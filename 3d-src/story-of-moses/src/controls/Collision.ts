@@ -14,6 +14,8 @@ import {
   type TentPlacement,
 } from '../world/layout';
 import { type SeaState, corridorHalfWidth, seaClose, seaOpen } from '../world/seaMath';
+import { present, visitor } from './solid/bodies';
+import { VISITOR, slide } from './solid/walk';
 
 /** Keep this far (m) from the water walls. */
 export const WALL_MARGIN = 1.4;
@@ -24,12 +26,15 @@ export const WALL_MARGIN = 1.4;
  *  - on land, or in shallow water near the shore (ground >= WADE_LIMIT);
  *  - on the passage floor only where the sea is fully parted locally, and at
  *    least WALL_MARGIN metres from the water walls;
- *  - not inside a tent.
+ *  - not inside a tent, nor in anything else that is built or grows there (`solid`).
  */
 export class Collision implements ICollision {
   private readonly tents: readonly TentPlacement[];
 
-  constructor(private readonly getSeaState: () => Readonly<SeaState>) {
+  constructor(
+    private readonly getSeaState: () => Readonly<SeaState>,
+    private readonly solid: (x: number, z: number, r: number) => boolean = () => false,
+  ) {
     this.tents = campTentLayout();
   }
 
@@ -65,46 +70,28 @@ export class Collision implements ICollision {
         if (Math.hypot(x - t.x, z - t.z) < t.radius) return false;
       }
     }
-    return true;
+    return !this.solid(x, z, VISITOR);
   }
 
   move(x: number, z: number, dx: number, dz: number, out: { x: number; z: number }): { x: number; z: number } {
-    const dist = Math.hypot(dx, dz);
-    const steps = Math.max(1, Math.ceil(dist / 0.75));
-    let cx = x;
-    let cz = z;
-    const sx = dx / steps;
-    const sz = dz / steps;
-    for (let i = 0; i < steps; i++) {
-      if (this.isWalkable(cx + sx, cz + sz)) {
-        cx += sx;
-        cz += sz;
-      } else if (Math.abs(sx) > 1e-6 && this.isWalkable(cx + sx, cz)) {
-        cx += sx;
-      } else if (Math.abs(sz) > 1e-6 && this.isWalkable(cx, cz + sz)) {
-        cz += sz;
-      } else {
-        break;
-      }
-    }
-    out.x = cx;
-    out.z = cz;
-    return out;
+    return slide(x, z, dx, dz, (px, pz) => this.isWalkable(px, pz), out);
   }
 
   nearestWalkable(x: number, z: number, out: { x: number; z: number }): { x: number; z: number } {
-    if (this.isWalkable(x, z)) {
+    // Not into the middle of a group either.
+    const free = (px: number, pz: number): boolean => this.isWalkable(px, pz) && present.depth(px, pz, VISITOR, visitor) <= 0;
+    if (free(x, z)) {
       out.x = x;
       out.z = z;
       return out;
     }
-    for (let r = 2; r <= 900; r += r < 40 ? 2 : 8) {
+    for (let r = 0.5; r <= 900; r += r < 6 ? 0.5 : r < 40 ? 2 : 8) {
       const n = Math.max(12, Math.round(r * 0.6));
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
         const px = x + Math.cos(a) * r;
         const pz = z + Math.sin(a) * r;
-        if (this.isWalkable(px, pz)) {
+        if (free(px, pz)) {
           out.x = px;
           out.z = pz;
           return out;

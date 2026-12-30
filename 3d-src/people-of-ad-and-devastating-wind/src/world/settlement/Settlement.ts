@@ -24,7 +24,9 @@ import {
 } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { GLSL_WIND } from '../storm';
-import { GLSL_FALL_PARS, type FallParams, MeshBuilder, STILL, type WindowSpec, fallProgress } from './MeshBuilder';
+import type { Fall, Solid } from '../../controls/solid/solids';
+import { Heaps } from './heaps';
+import { GLSL_FALL_PARS, type FallParams, MeshBuilder, STILL, type SolidBox, type WindowSpec, fallAxis, fallProgress } from './MeshBuilder';
 import { addRelief } from '../../gfx/relief';
 
 export interface SettlementOptions {
@@ -100,6 +102,16 @@ export function doorWorld(b: Building): { x: number; z: number; nx: number; nz: 
   return { x, z, nx: ex - x, nz: ez - z };
 }
 
+/** A noted box as something to keep out of, following it through its fall. */
+function solidOf(b: SolidBox, damage: () => number): Solid {
+  const { x, z, hw, hd, rot, y0, y1, unit } = b;
+  if (unit.maxTilt <= 0) return { kind: 'rect', x, z, hw, hd, rot, y0, y1 };
+  const { pivot, maxTilt, delay, drop } = unit;
+  const fall: Fall = { pivot, axis: fallAxis(unit.fallAngle), tilt: maxTilt, drop, at: () => fallProgress(damage(), delay) };
+  const reach = Math.hypot(Math.hypot(x - pivot[0], z - pivot[2]) + Math.hypot(hw, hd), Math.max(Math.abs(y0 - pivot[1]), Math.abs(y1 - pivot[1])));
+  return { kind: 'falling', x, z, hw, hd, rot, y0, y1, fall, reach };
+}
+
 /** Direction the wind blows towards, as an angle in the x/z plane. */
 const WIND_ANGLE = Math.atan2(WIND_DIR[1], WIND_DIR[0]);
 
@@ -114,6 +126,10 @@ export class Settlement {
   readonly object = new THREE.Group();
   readonly collapseSources: CollapseSource[] = [];
   readonly fallenPieces: FallenPiece[] = [];
+  /** What one cannot pass through besides the layout's walls: gates, lintels, and all that falls, wherever it is by now. */
+  readonly solids: Solid[];
+  /** The heaps of rubble as ground to walk over. */
+  readonly heaps: Heaps;
   /** Heaps of rubble that appear where masonry gives way. */
   private readonly rubble: Array<{ x: number; z: number; y: number; r: number; h: number; delay: number }> = [];
   private readonly mesh: THREE.Mesh;
@@ -141,6 +157,7 @@ export class Settlement {
     const geo = mb.build();
 
     const shared = opts.shared;
+    this.solids = mb.solids.map((b) => solidOf(b, () => shared.uDamage.value));
     const mat = new THREE.MeshStandardMaterial({ map: opts.wallMap, normalMap: opts.wallNormal, vertexColors: true, roughness: 0.94, metalness: 0 });
     mat.name = 'Settlement';
     mat.normalScale.set(0.8, 0.8);
@@ -300,10 +317,14 @@ export class Settlement {
     const m4 = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     const hr = createRng(32);
+    this.heaps = new Heaps(heap);
     this.rubble.forEach((r, i) => {
-      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), hr() * 6.28);
-      m4.compose(new THREE.Vector3(r.x, r.y - r.r * 0.25, r.z), q, new THREE.Vector3(r.r, r.r * r.h, r.r * (0.7 + hr() * 0.5)));
+      const turn = hr() * 6.28;
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn);
+      const size = new THREE.Vector3(r.r, r.r * r.h, r.r * (0.7 + hr() * 0.5));
+      m4.compose(new THREE.Vector3(r.x, r.y - r.r * 0.25, r.z), q, size);
       this.rubbleMesh.setMatrixAt(i, m4);
+      this.heaps.add({ x: r.x, y: r.y - r.r * 0.25, z: r.z, turn, sx: size.x, sy: size.y, sz: size.z, delay: r.delay });
     });
     this.rubbleMesh.count = this.rubble.length;
     this.rubbleMesh.instanceMatrix.needsUpdate = true;
@@ -385,6 +406,7 @@ export class Settlement {
       upper = this.collapse(px, b.baseY + splitH, pz, Math.max(r.w, r.d), delay, H - splitH + extra, b.baseY);
       mb.setUnit(upper);
       mb.box(r.lx, (splitH + H) / 2, r.lz, r.w, H - splitH, r.d, t, { windows: win });
+      mb.solid(r.lx, (splitH + H) / 2, r.lz, r.w, H - splitH, r.d);
     }
     // Lime-washed frieze below the roof line and the parapet with merlons.
     mb.setUnit(upper ?? this.parapetUnit(b, r, H, rng, exposure));
@@ -399,6 +421,7 @@ export class Settlement {
       const sz = (rng() - 0.5) * (r.d - rd) * 0.6;
       const hh = b.storeyH * 0.9;
       mb.box(r.lx + sx, H + hh / 2, r.lz + sz, rw, hh, rd, t, { windows: { storeyH: hh, base: H, firstStorey: 0 } });
+      mb.solid(r.lx + sx, H + hh / 2, r.lz + sz, rw, hh, rd);
       this.parapet(mb, { lx: r.lx + sx, lz: r.lz + sz, w: rw, d: rd }, H + hh, t, 0.7);
     }
     // Projecting beam ends below the frieze (high quality).
@@ -407,6 +430,7 @@ export class Settlement {
       for (const sd of [0, 2] as Side[]) {
         const fs = face(r, sd);
         const n = Math.floor(fs.len / 1.2);
+        mb.solid(fs.cx + fs.nx * 0.22, H - 0.95, fs.cz + fs.nz * 0.22, fs.tx ? fs.len : 0.44, 0.14, fs.tx ? 0.44 : fs.len);
         for (let i = 0; i < n; i++) {
           const off = ((i + 0.5) / n - 0.5) * fs.len;
           mb.box(fs.cx + (fs.tx ? off : 0) + fs.nx * 0.22, H - 0.95, fs.cz + (fs.tx ? 0 : off) + fs.nz * 0.22, fs.tx ? 0.14 : 0.44, 0.14, fs.tx ? 0.44 : 0.14, WOOD);
@@ -434,6 +458,11 @@ export class Settlement {
     const step = this.merlonStep;
     const mh = 0.62;
     const my = y + ph + mh / 2;
+    // As solid as if it had no gaps between the merlons.
+    mb.solid(r.lx, yy + mh / 2, r.lz - r.d / 2 + pt / 2, r.w, ph + mh, pt);
+    mb.solid(r.lx, yy + mh / 2, r.lz + r.d / 2 - pt / 2, r.w, ph + mh, pt);
+    mb.solid(r.lx - r.w / 2 + pt / 2, yy + mh / 2, r.lz, pt, ph + mh, r.d);
+    mb.solid(r.lx + r.w / 2 - pt / 2, yy + mh / 2, r.lz, pt, ph + mh, r.d);
     for (const s of [0, 1, 2, 3] as Side[]) {
       const f = face(r, s);
       const n = Math.max(2, Math.floor(f.len / step));
@@ -453,6 +482,8 @@ export class Settlement {
     const cz = f.cz + (f.tx ? 0 : offset) + f.nz * 0.04;
     mb.box(cx, height / 2, cz, f.tx ? width : 0.1, height, f.tx ? 0.1 : width, DOOR, { top: false });
     mb.box(cx + f.nx * 0.06, height + 0.12, cz + f.nz * 0.06, f.tx ? width + 0.6 : 0.24, 0.22, f.tx ? 0.24 : width + 0.6, WOOD);
+    // The sand can rise as high as a door's lintel.
+    mb.solid(cx + f.nx * 0.06, height + 0.12, cz + f.nz * 0.06, f.tx ? width + 0.6 : 0.24, 0.22, f.tx ? 0.24 : width + 0.6);
   }
 
   private addCompound(mb: MeshBuilder, b: Building, tint: THREE.Color, rng: () => number): void {
@@ -469,6 +500,7 @@ export class Settlement {
       mb.setUnit(params);
       mb.box(w.lx, (w.h - 0.8) / 2, w.lz, w.w, w.h + 0.8, w.d, tint, { grime: 0.3 });
       mb.box(w.lx, w.h + 0.06, w.lz, w.w + 0.1, 0.14, w.d + 0.1, LIME.clone().multiply(tint).lerp(LIME, 0.5));
+      if (params !== STILL) mb.solid(w.lx, (w.h - 0.8) / 2, w.lz, w.w, w.h + 1, w.d);
     }
     mb.setUnit(STILL);
     // Lintel over the doorway.
@@ -477,6 +509,7 @@ export class Settlement {
     const dx = df.cx + (df.tx ? b.doorOffset : 0) - df.nx * 0.35;
     const dz = df.cz + (df.tx ? 0 : b.doorOffset) - df.nz * 0.35;
     mb.box(dx, lh - 0.15, dz, df.tx ? 2.8 : 0.9, 0.3, df.tx ? 0.9 : 2.8, WOOD);
+    mb.solid(dx, lh - 0.15, dz, df.tx ? 2.8 : 0.9, 0.3, df.tx ? 0.9 : 2.8);
     for (const r of b.rooms) {
       const inward: Side = Math.abs(r.lz) > Math.abs(r.lx) ? (r.lz > 0 ? 0 : 2) : r.lx > 0 ? 3 : 1;
       const t = tint.clone().multiplyScalar(0.94 + rng() * 0.08);
@@ -508,6 +541,7 @@ export class Settlement {
         const delay = clamp(0.25 + rng() * 0.6, 0, 0.95);
         mb.setUnit(this.collapse(s.x + WIND_DIR[0] * s.thickness / 2, y + lowH, s.z + WIND_DIR[1] * s.thickness / 2, s.length, delay, s.height - lowH + 1, y));
         mb.box(0, (lowH + s.height) / 2, 0, s.length, s.height - lowH, s.thickness, tint, { grime: 0 });
+        mb.solid(0, (lowH + s.height) / 2, 0, s.length, s.height - lowH, s.thickness);
       }
       // Merlons along the outer edge.
       if (!breach && facing > 0.1 && rng() < 0.7) {
@@ -532,6 +566,7 @@ export class Settlement {
       if (topBreaks) {
         mb.setUnit(this.collapse(t.x + WIND_DIR[0] * t.size / 2, y + split, t.z + WIND_DIR[1] * t.size / 2, t.size, clamp(0.15 + rng() * 0.7, 0, 0.95), t.height - split + 1.6, y));
         mb.box(0, (split + t.height) / 2, 0, t.size, t.height - split, t.size, tint, { windows: { storeyH: 4.2, base: 0, firstStorey: 1 } });
+        mb.solid(0, (split + t.height) / 2, 0, t.size, t.height - split, t.size);
       }
       mb.box(0, t.height - 0.5, 0, t.size + 0.14, 0.4, t.size + 0.14, LIME.clone().multiply(tint).lerp(LIME, 0.5));
       this.parapet(mb, { lx: 0, lz: 0, w: t.size, d: t.size }, t.height, tint, 0.9);
@@ -547,10 +582,12 @@ export class Settlement {
       const span = WALL.gateHalf * 2 + 1.2;
       mb.box(0, 12.2, 0, span, 2.6, WALL.thickness + 1, tint, { bottom: true });
       mb.box(0, 13.9, 0, span + 0.3, 0.6, WALL.thickness + 1.3, LIME.clone().multiply(tint).lerp(LIME, 0.5));
+      mb.solid(0, 12.55, 0, span + 0.3, 3.3, WALL.thickness + 1.3);
       mb.setUnit(STILL);
       for (const sgn of [-1, 1]) {
         // Leaves stand open against the inner face of the gateway.
         mb.orientedBox(sgn * (WALL.gateHalf - 0.3), 4.6, -WALL.thickness / 2 - 2.1, 0.32, 9.2, 4.2, 0, 0, 0, DOOR);
+        mb.solid(sgn * (WALL.gateHalf - 0.3), 4.6, -WALL.thickness / 2 - 2.1, 0.32, 9.2, 4.2);
       }
     }
   }
@@ -564,10 +601,12 @@ export class Settlement {
     mb.frame(HALL.x, 0, HALL.z, 0, STILL);
     // Platform and steps on the plaza side.
     mb.box(0, (y0 + top) / 2, 0, HALL.hw * 2, top - y0, HALL.hd * 2, STONE_DARK, { grime: 0.2 });
+    mb.solid(0, (y0 + top) / 2, 0, HALL.hw * 2, top - y0, HALL.hd * 2);
     for (let i = 0; i < 3; i++) {
       const h = (HALL.height * (3 - i)) / 4;
       const ground = top - HALL.height;
       mb.box(0, ground + h / 2 - 0.2, HALL.hd + 0.7 + i * 0.7, HALL.hw * 1.4, h + 0.4, 0.7, STONE_DARK);
+      mb.solid(0, ground + h / 2 - 0.2, HALL.hd + 0.7 + i * 0.7, HALL.hw * 1.4, h + 0.4, 0.7);
     }
     const cyl = new THREE.CylinderGeometry(HALL_COLUMN.radius * 0.9, HALL_COLUMN.radius, 1, 14, 1, true);
     const m = new THREE.Matrix4();
@@ -587,12 +626,15 @@ export class Settlement {
       // Standing part and the plinth.
       mb.frame(c.x, top, c.z, 0, STILL);
       mb.box(0, 0.25, 0, R * 2.5, 0.5, R * 2.5, STONE_DARK);
+      mb.solid(0, 0.3, 0, R * 2.5, 0.6, R * 2.5);
       if (breakH > 0) {
+        mb.solid(0, breakH / 2, 0, R * 2, breakH, R * 2);
         m.compose(new THREE.Vector3(c.x, top + breakH / 2, c.z), q.identity(), sc.set(1, breakH, 1));
         mb.geometry(cyl, m, tint);
       }
       if (kind === 'stand') {
         mb.box(0, H + 0.35, 0, R * 2.6, 0.7, R * 2.6, tint);
+        mb.solid(0, H + 0.35, 0, R * 2.6, 0.7, R * 2.6);
         continue;
       }
       // Falling part: tips over about its downwind edge at the break and comes to rest on the platform.
@@ -605,6 +647,8 @@ export class Settlement {
       m.compose(new THREE.Vector3(c.x, top + breakH + len / 2, c.z), q.identity(), sc.set(1, len, 1));
       mb.geometry(cyl, m, tint);
       mb.box(0, H + 0.35, 0, R * 2.6, 0.7, R * 2.6, tint);
+      mb.solid(0, breakH + len / 2, 0, R * 2, len, R * 2);
+      mb.solid(0, H + 0.35, 0, R * 2.6, 0.7, R * 2.6);
       // Where it comes to rest (for collision in the aftermath).
       const restLen = len + 0.7;
       this.fallenPieces.push({
@@ -629,6 +673,7 @@ export class Settlement {
         const delay = clamp(0.04 + rng() * 0.4, 0, 0.9);
         mb.setUnit(this.unit(cx, top + H + 0.7, z, 15, delay, 0.25 + rng() * 0.5, H + 0.4, 0.8));
         mb.box(cx - HALL.x, top + H + 1.25, z - HALL.z, 15.4, 1.1, 1.5, STONE);
+        mb.solid(cx - HALL.x, top + H + 1.25, z - HALL.z, 15.4, 1.1, 1.5);
       }
     }
     mb.setUnit(STILL);
@@ -653,6 +698,9 @@ export class Settlement {
       mb.box(0, top0 + H * 0.12, 0, s * 0.78, H * 0.24, s * 0.78, tint);
       mb.box(0, top0 + H * 0.25, 0, s * 0.9, 0.5, s * 0.9, LIME);
       mb.box(0, top0 + H * 0.31, 0, s * 0.56, H * 0.12, s * 0.56, tint);
+      mb.solid(0, top0 + H * 0.12, 0, s * 0.78, H * 0.24, s * 0.78);
+      mb.solid(0, top0 + H * 0.31, 0, s * 0.9, H * 0.13, s * 0.9);
+      mb.solid(0, top0 + H * 0.37 + s * 0.4, 0, s * 0.5, s * 0.8, s * 0.5);
       const [wx, wy, wz] = mb.world(0, top0 + H * 0.37 + s * 0.4, 0);
       m.compose(new THREE.Vector3(wx, wy, wz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), mo.rot), new THREE.Vector3(s * 0.4, s * 0.8, s * 0.4));
       mb.geometry(cap, m, tint);
@@ -688,6 +736,7 @@ export class Settlement {
     const [px, pz] = this.edgePivot({ x: s.x, z: s.z, rot: s.rot }, keepBlock);
     mb.setUnit(this.collapse(px, s.baseY + split, pz, k.size, clamp(0.35 + rng() * 0.3, 0, 0.95), k.h - split + 1.8, s.baseY));
     mb.box(k.lx, (split + k.h) / 2, k.lz, k.size, k.h - split, k.size, tint, { windows: { storeyH: 4.4, base: 0, firstStorey: 1 } });
+    mb.solid(k.lx, (split + k.h) / 2, k.lz, k.size, k.h - split, k.size);
     mb.box(k.lx, k.h - 0.5, k.lz, k.size + 0.16, 0.45, k.size + 0.16, LIME.clone().multiply(tint).lerp(LIME, 0.5));
     this.parapet(mb, keepBlock, k.h, tint, 1.1);
     mb.setUnit(STILL);

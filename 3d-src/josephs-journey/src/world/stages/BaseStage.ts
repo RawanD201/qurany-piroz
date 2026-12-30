@@ -16,15 +16,19 @@ import {
   type Material,
   type Object3D,
 } from 'three';
-import type { EnvState, FigureState, FrameContext, Interactable, ObjectId, QualityProfile, Stage, StageId, StageLighting, WalkWorld } from '../../core/types';
+import type { EnvState, FrameContext, Interactable, ObjectId, QualityProfile, ShotDef, Stage, StageId, StageLighting, WalkWorld } from '../../core/types';
 export { createWalkWorld } from '../walk';
 import type { SharedUniforms } from '../../core/uniforms';
+import { EnvTimeline, createEnv } from '../../core/env';
+import { CameraGuard } from '../../controls/solid/guard';
 import type { StageLayout } from '../../narrative/blocking';
+import { planWays, type Ways } from '../../narrative/ways';
 import { isAvailable } from '../../content/objects';
 import { disposeObject3D } from '../../core/dispose';
 import { FigureLayer } from '../creatures/figure';
 import { createWalkWorld } from '../walk';
 import type { PointLightSpec } from './lights';
+import { Standing } from './standing';
 
 export interface StageContext {
   quality: QualityProfile;
@@ -36,6 +40,10 @@ export abstract class BaseStage implements Stage {
   readonly figures: FigureLayer;
   readonly interactables: Interactable[] = [];
   readonly walk: WalkWorld;
+  /** Everything that stands here, people and animals too. */
+  readonly standing: Standing;
+  /** Keeps a camera out of it. */
+  readonly guard: CameraGuard;
   abstract readonly lighting: StageLighting;
   /** True for large stages where shadows follow the camera. */
   readonly followShadows: boolean = false;
@@ -45,8 +53,7 @@ export abstract class BaseStage implements Stage {
   private readonly proxyMat = new MeshBasicMaterial({ visible: false });
   protected readonly q: QualityProfile;
   protected readonly U: SharedUniforms;
-  private figureList: readonly FigureState[] = [];
-  private figureCount = 0;
+  private readonly ways = new Map<ShotDef, Ways>();
 
   constructor(readonly id: StageId, readonly layout: StageLayout, c: StageContext) {
     this.q = c.quality;
@@ -55,17 +62,43 @@ export abstract class BaseStage implements Stage {
     this.object.visible = false;
     this.figures = new FigureLayer(c.quality.shadows);
     this.object.add(this.figures.object);
-    this.walk = createWalkWorld(layout, () => ({ list: this.figureList, count: this.figureCount }));
+    const standing = new Standing(this.object, layout);
+    this.standing = standing;
+    this.walk = createWalkWorld(layout, {
+      blocked: (x, z, r) => standing.solids.hit(x, z, r) || standing.doorAt(x, z, r),
+      crowd: (x, z, r) => standing.crowd(x, z, r),
+    });
+    this.guard = new CameraGuard(standing.air, { room: 0.35 });
   }
 
   update(ctx: FrameContext): void {
-    this.figureList = ctx.figures;
-    this.figureCount = ctx.figures.length;
+    this.standing.see(ctx.figures);
     this.figures.update(ctx.figures, ctx.figures.length, ctx.time, this.U.uNight.value, ctx.reducedMotion);
     this.updateStage(ctx);
   }
 
   protected abstract updateStage(ctx: FrameContext): void;
+
+  /** Puts the stage's animals where they are in this state of the world. */
+  protected placeHerds(_env: Readonly<EnvState>, _time: number): void {}
+
+  /** The ways of a shot's figures around what stands here, the animals and each other; found once. */
+  waysOf(shot: ShotDef): Ways {
+    let w = this.ways.get(shot);
+    if (!w) {
+      const env = createEnv();
+      const timeline = new EnvTimeline(shot.env);
+      w = planWays(this.layout, shot, {
+        solids: this.standing.solids,
+        herds: (u) => {
+          if (this.standing.herds.length) this.placeHerds(timeline.evaluate(u, env), 0);
+          return this.standing.herds;
+        },
+      });
+      this.ways.set(shot, w);
+    }
+    return w;
+  }
 
   setActive(active: boolean): void {
     this.object.visible = active;

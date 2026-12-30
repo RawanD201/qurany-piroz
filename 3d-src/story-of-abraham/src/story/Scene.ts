@@ -1,11 +1,13 @@
 /** A scene of the story: what stands and happens in one chapter, besides the land itself. */
 import { type BufferGeometry, Group, type Mesh, type Object3D, type PerspectiveCamera } from 'three';
 import type { SurfaceKind } from '../build/surfaces';
+import { Things } from '../controls/solid/things';
+import type { Obstacle, Solids } from '../controls/solid/solids';
 import { smoothstep } from '../core/math';
 import type { Heavens, SceneSound, StageId } from '../core/types';
 import { Flames } from '../gfx/flames';
-import type { XZ } from '../world/layout';
 import type { Idols } from '../world/town/Idols';
+import { type Blocked, Choreo } from './Choreo';
 import type { Kit } from './Kit';
 import { type Role, Troupe } from './Troupe';
 
@@ -18,10 +20,6 @@ export interface Stage {
   ground(x: number, z: number): number;
   /** Height people stand at: floors and platforms count as well. */
   floor(x: number, z: number): number;
-}
-
-export interface Obstacle extends XZ {
-  r: number;
 }
 
 export interface SceneFrame {
@@ -37,8 +35,11 @@ export interface SceneFrame {
 
 export abstract class Scene {
   readonly object = new Group();
-  /** Nobody can walk through these. */
+  /** Whatever nobody goes through besides what `Kit.solid` has made. */
   readonly obstacles: Obstacle[] = [];
+  /** Everything that stands in the scene; there once it is settled. */
+  things: Things | null = null;
+  private choreo: Choreo | null = null;
   readonly sound: SceneSound = {};
   /** What the scene itself moves in the sky. */
   readonly heavens: Heavens | null = null;
@@ -81,6 +82,17 @@ export abstract class Scene {
     return f;
   }
 
+  /** Runs once, when everything has been set down among what is there already (`solids`). */
+  settle(solids: Solids): void {
+    const things = new Things(this.object, (x, z) => this.stage.floor(x, z), this.obstacles);
+    this.things = things;
+    const still: Blocked = (x, z, r, y) => solids.hit(x, z, r, y) || things.solids.hit(x, z, r, y);
+    const blocked: Blocked = (x, z, r, y) => solids.hit(x, z, r, y) || things.hit(x, z, r, y);
+    if (!this.troupes.length) return;
+    this.choreo = new Choreo(this.troupes.flatMap((t) => t.actors), still, blocked);
+    for (const t of this.troupes) t.choreo = this.choreo;
+  }
+
   /** Runs once when the chapter begins or the timeline jumps. */
   restart(): void {}
 
@@ -88,8 +100,12 @@ export abstract class Scene {
 
   update(f: SceneFrame): void {
     for (const l of this.burning) l.begin();
-    if (!f.unseen) for (const t of this.troupes) t.update(f.t, f.time, f.camera, f.night);
+    if (!f.unseen) {
+      this.choreo?.go(f.t);
+      for (const t of this.troupes) t.update(f.t, f.time, f.camera, f.night);
+    }
     this.play(f);
+    this.things?.look();
     for (const l of this.burning) l.end();
   }
 

@@ -1,16 +1,22 @@
 /**
  * Locale registry. Bundled languages: English (en), Central Kurdish / Sorani
  * (ckb) and Arabic (ar). Each language has src/i18n/<lang>/ui.ts and
- * makkahPlaces.ts with the same shapes as the English files.
+ * makkahPlaces.ts with the same shapes as the English files, and earlier.ts with what is
+ * said instead about the time before the Prophet's mission (core/era.ts).
  *
  * The language is chosen by `?lang=`, then the visitor's saved choice (shared
  * by every simulation on the site), then the browser's languages, then English.
  */
+import { idolsStand } from '../core/era';
+import type { IdolId } from '../world/idolPlan';
 import type { PlaceId } from '../world/places';
+import { earlier as arEarlier } from './ar/earlier';
 import { makkahPlaces as arPlaces } from './ar/makkahPlaces';
 import { ui as arUi } from './ar/ui';
+import { earlier as ckbEarlier } from './ckb/earlier';
 import { makkahPlaces as ckbPlaces } from './ckb/makkahPlaces';
 import { ui as ckbUi } from './ckb/ui';
+import { earlier as enEarlier } from './en/earlier';
 import { makkahPlaces as enPlaces } from './en/makkahPlaces';
 import { ui as enUi } from './en/ui';
 
@@ -18,7 +24,12 @@ import { ui as enUi } from './en/ui';
 type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
 
 export type UiStrings = Widen<typeof enUi>;
-/** Name and short note of every place. */
+type Earlier = typeof enEarlier;
+export interface EarlierTexts {
+  ui: Widen<Earlier['ui']>;
+  places: Readonly<Record<keyof Earlier['places'], readonly [name: string, note: string]>>;
+}
+/** Name and short note of every place. Those of the idols are there only while they stand. */
 export type PlaceTexts = Readonly<Record<PlaceId, readonly [name: string, note: string]>>;
 
 export interface LocaleBundle {
@@ -29,11 +40,15 @@ export interface LocaleBundle {
   ui: UiStrings;
   places: PlaceTexts;
 }
+interface Bundle extends Omit<LocaleBundle, 'places'> {
+  places: Omit<PlaceTexts, IdolId>;
+  earlier: EarlierTexts;
+}
 
-const BUNDLES: Record<string, LocaleBundle> = {
-  en: { lang: 'en', dir: 'ltr', digits: 'latn', ui: enUi, places: { ...enUi.places, ...enPlaces } },
-  ckb: { lang: 'ckb', dir: 'rtl', digits: 'arab', ui: ckbUi, places: { ...ckbUi.places, ...ckbPlaces } },
-  ar: { lang: 'ar', dir: 'rtl', digits: 'arab', ui: arUi, places: { ...arUi.places, ...arPlaces } },
+const BUNDLES: Record<string, Bundle> = {
+  en: { lang: 'en', dir: 'ltr', digits: 'latn', ui: enUi, places: { ...enUi.places, ...enPlaces }, earlier: enEarlier },
+  ckb: { lang: 'ckb', dir: 'rtl', digits: 'arab', ui: ckbUi, places: { ...ckbUi.places, ...ckbPlaces }, earlier: ckbEarlier },
+  ar: { lang: 'ar', dir: 'rtl', digits: 'arab', ui: arUi, places: { ...arUi.places, ...arPlaces }, earlier: arEarlier },
 };
 
 /** Languages offered, in the order they appear in the language picker. */
@@ -48,7 +63,14 @@ export type LanguageCode = (typeof LANGUAGES)[number]['code'];
 /** Shared by every simulation on the same site, so a visitor chooses once. Stored only in this browser. */
 const LANGUAGE_KEY = 'quran-3d:language';
 
-let current: LocaleBundle = BUNDLES.en;
+/** The texts of a language as they are in the time shown. */
+function inTime({ earlier, ...b }: Bundle): LocaleBundle {
+  if (!idolsStand()) return { ...b, places: b.places as PlaceTexts };
+  const { intro, map } = earlier.ui;
+  return { ...b, ui: { ...b.ui, intro: { ...b.ui.intro, ...intro }, map: { ...b.ui.map, ...map } }, places: { ...b.places, ...earlier.places } };
+}
+
+let current: LocaleBundle = inTime(BUNDLES.en);
 
 export function strings(): LocaleBundle {
   return current;
@@ -105,8 +127,9 @@ export function chooseLanguage(code: LanguageCode): void {
   window.location.replace(url.toString());
 }
 
+/** Takes the texts of a language, for the time that is shown now. */
 export function setLocale(lang: string): void {
-  current = BUNDLES[lang] ?? BUNDLES.en;
+  current = inTime(BUNDLES[lang] ?? BUNDLES.en);
   if (typeof document !== 'undefined') {
     document.documentElement.lang = current.lang;
     document.documentElement.dir = current.dir;

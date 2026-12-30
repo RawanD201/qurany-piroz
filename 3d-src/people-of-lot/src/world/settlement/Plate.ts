@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { type Obstacle, boulder } from '../../controls/obstacles';
 import { clamp01, smoothstep } from '../../core/math';
 import { createRng, fbm2 } from '../../core/noise';
 import type { DestructionState, QualityProfile } from '../../core/types';
@@ -6,7 +7,7 @@ import { buildRock } from '../../plants/geometry';
 import { SLAM_SECONDS, TIMING, destructionAt } from '../destruction';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { randomTownPoint } from '../layout';
-import { PIT_DEPTH, ejecta, ejectaAt, PLATE_EDGE, PLATE_KEEL, PLATE_PIVOT, plateDistance, plateEdge, plateMatrix } from '../plate';
+import { type Ejecta, PIT_DEPTH, ejecta, ejectaAt, PLATE_EDGE, PLATE_KEEL, PLATE_PIVOT, plateDistance, plateEdge, plateMatrix } from '../plate';
 import type { SharedUniforms } from '../sharedUniforms';
 import { earthMaterial } from './earth';
 import { castAsSheet } from '../../gfx/shadowOffset';
@@ -61,6 +62,8 @@ export class Plate {
   readonly debris: THREE.InstancedMesh;
   /** Thrown out as it strikes; what lies around the ruins afterwards. */
   readonly thrown: THREE.InstancedMesh;
+  /** Those of them that are too large to be stepped over, as they lie in the end. */
+  readonly solidsAfter: Obstacle[] = [];
   readonly matrix = new THREE.Matrix4();
   /** Points around the broken edge, on the plate. */
   readonly edge: ReadonlyArray<readonly [number, number, number]>;
@@ -126,7 +129,13 @@ export class Plate {
     this.thrown.receiveShadow = true;
     this.thrown.frustumCulled = false;
     this.thrown.visible = false;
-    for (let i = 0; i < many; i++) this.thrown.setColorAt(i, tones[(i * 7) % tones.length]);
+    for (let i = 0; i < many; i++) {
+      this.thrown.setColorAt(i, tones[(i * 7) % tones.length]);
+      const e = ejecta()[i];
+      if (e.size < 0.35) continue;
+      this.pose(e, i, 1e3);
+      this.solidsAfter.push(boulder('ruin', this.v, this.q, this.s));
+    }
   }
 
   // ---------------------------------------------------------------- shapes
@@ -292,6 +301,15 @@ export class Plate {
     return true;
   }
 
+  /** Where a piece thrown out is `t` seconds after the strike, and how it is turned. */
+  private pose(e: Ejecta, i: number, t: number): void {
+    const f = Math.max(0, Math.min(t - e.t0, e.rest));
+    ejectaAt(e, t, this.v);
+    this.q.setFromEuler(this.e.set(f * (2.4 - e.size * 0.3) + i, i * 1.3, f * 1.7 + i * 2));
+    const s = t < e.t0 ? 0 : e.size;
+    this.s.set(s, s * (0.62 + (i % 4) * 0.1), s * 0.86);
+  }
+
   /** Pieces fly out from under it as it strikes, and lie around the ruins from then on. */
   private throwOut(d: Readonly<DestructionState>): void {
     const done = d.phase === 'done';
@@ -303,12 +321,8 @@ export class Plate {
     const t = done ? 1e3 : d.landedSince;
     const list = ejecta();
     for (let i = 0; i < this.thrown.count; i++) {
-      const e = list[i];
-      const f = Math.max(0, Math.min(t - e.t0, e.rest));
-      ejectaAt(e, t, this.v);
-      this.q.setFromEuler(this.e.set(f * (2.4 - e.size * 0.3) + i, i * 1.3, f * 1.7 + i * 2));
-      const s = t < e.t0 ? 0 : e.size;
-      this.thrown.setMatrixAt(i, this.m.compose(this.v, this.q, this.s.set(s, s * (0.62 + (i % 4) * 0.1), s * 0.86)));
+      this.pose(list[i], i, t);
+      this.thrown.setMatrixAt(i, this.m.compose(this.v, this.q, this.s));
     }
     this.thrown.instanceMatrix.needsUpdate = true;
     this.lying = done || d.landedSince > 14;

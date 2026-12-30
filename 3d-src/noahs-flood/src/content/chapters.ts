@@ -125,7 +125,9 @@ export const CHAPTERS: readonly ChapterDef[] = [
       { t: 0, pos: [95, 15, 20], look: [-150, 16, -10] },
       { t: 0.22, pos: [-62, 30, 42], look: [-150, 12, -10] },
       { t: 0.55, pos: [-112, 15, 44], look: [-150, 13, -10] },
-      { t: 0.8, pos: [-205, 21, 32], look: [-150, 12, -10] },
+      // Round the stern, outside the scaffolding.
+      { t: 0.7, pos: [-182, 20, 59], look: [-150, 12, -10] },
+      { t: 0.82, pos: [-216, 23, 38], look: [-150, 12, -10] },
       { t: 1, pos: [-212, 30, -62], look: [-150, 12, -10] },
     ],
     cues: [
@@ -162,6 +164,8 @@ export const CHAPTERS: readonly ChapterDef[] = [
     ],
     camera: [
       { t: 0, pos: [-212, 30, -62], look: [-150, 12, -10] },
+      // Over the finished roof.
+      { t: 0.13, pos: [-157, 37, -13], look: [-64, 26, 24] },
       { t: 0.25, pos: [-100, 20, 40], look: [40, 30, 40] },
       { t: 0.5, pos: [-18, 12, 58], look: [20, 7, 70] },
       { t: 0.75, pos: [2, 15, 20], look: [60, 7, 40] },
@@ -254,6 +258,7 @@ export const CHAPTERS: readonly ChapterDef[] = [
       // Up the ramp, the stair and out through the hatch onto the roof.
       { t: 0.55, pos: [0, 9.2, 29], look: [0, 11.5, 42], space: 'ark' },
       { t: 0.62, pos: [0, 10.8, 43], look: [0, 14.5, 55], space: 'ark' },
+      { t: 0.665, pos: [0, 14, 51.5], look: [0, 15, 64], space: 'ark' },
       { t: 0.7, pos: [0, 15.6, 57], look: [0, 15, 70], space: 'ark' },
       { t: 0.83, pos: [-10.2, 15.4, 42], look: [-42, 8, 64], space: 'ark' },
       { t: 1, pos: [-10.2, 15.4, 16], look: [-60, 12, 12], space: 'ark' },

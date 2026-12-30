@@ -30,7 +30,7 @@ npm run dev        # http://localhost:5290/hudaybiyyah-treaty-and-pledge/
 | `npm run preview` | Serve the production build (http://localhost:4290/hudaybiyyah-treaty-and-pledge/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, citations, layout, column, collision, director, settings |
+| `npm test` | Unit tests (Vitest): content, citations, layout, column, collision, director, settings; `solid.test.ts` plays the whole story and `shapes.test.ts` compares with what is drawn, to see that nothing goes through anything |
 | `npm run validate:content` | Content integrity only (verbatim quotations, classifications, citations, Quran data) |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-extract Surat al-Fath from the Tanzil files (writes `src/content/quran/data/`) |
@@ -108,6 +108,7 @@ hudaybiyyah-treaty-and-pledge/
 │   │   ├── camp/              tents, the pit, the meeting shade, campfires, the tree
 │   │   └── characters/        silhouettes, column logic, companions, camels, envoys, the light
 │   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   │   └── solid/             the camera's and everyone's way round what `Collision.ts` lists, and round each other
 │   ├── interaction/           picking, hotspot markers
 │   ├── narrative/             chapters, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio soundscape

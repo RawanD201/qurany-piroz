@@ -69,6 +69,8 @@ export interface ICollision {
   groundHeight(x: number, z: number): number;
   isWalkable(x: number, z: number): boolean;
   move(x: number, z: number, dx: number, dz: number, out: { x: number; z: number }): { x: number; z: number };
+  /** Whether one can walk away from there. */
+  hasWayOut(x: number, z: number): boolean;
   nearestWalkable(x: number, z: number, out: { x: number; z: number }): { x: number; z: number };
   surfaceAt(x: number, z: number): SurfaceKind;
 }
@@ -83,7 +85,7 @@ export interface IPlayerController {
   update(dt: number, input: InputSnapshot): void;
   teleport(x: number, z: number, yawRad: number, pitchRad?: number): void;
   syncFromCamera(camera: THREE.PerspectiveCamera): void;
-  ensureValidPosition(): boolean;
+  ensureValidPosition(anew?: boolean): boolean;
 }
 
 // ---------------------------------------------------------------------------

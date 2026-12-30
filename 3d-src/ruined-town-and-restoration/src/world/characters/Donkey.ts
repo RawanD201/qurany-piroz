@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { clamp01, damp, easeInOutCubic, lerp, smooth01, smoothstep } from '../../core/math';
 import { createRng } from '../../core/noise';
+import type { Bodies, Shape } from '../../controls/solid/bodies';
 import type { DonkeyState, FrameContext, WorldSystem } from '../../core/types';
 import { DONKEY_TETHER_YAW, LOCATIONS, REMAINS_SPREAD } from '../layout';
 
@@ -26,6 +27,9 @@ const BONE = new THREE.Color(0xe6dcc6);
 export const RESTORE_SECONDS = 17;
 /** Seconds the donkey's form takes to fade during the hundred years. */
 export const FADE_SECONDS = 6;
+
+/** Room it takes up, from the tail to the lowered head, with its panniers. */
+const SHAPE: Shape = [[-0.45, 0.34], [0, 0.4], [0.42, 0.34], [0.85, 0.24]];
 
 interface Leg {
   hip: THREE.Group;
@@ -389,6 +393,13 @@ export class Donkey implements WorldSystem {
       this.pieces.push({ i, standPos: mid, standQuat, scale, groundPos, groundQuat, order: r.order });
     });
     this.bones.count = this.pieces.length;
+  }
+
+  /** Enters it among those who are there, unless only its remains lie in the sand. */
+  enter(bodies: Bodies): void {
+    if (this.st === 'hidden' || this.st === 'remains') return;
+    const { x, y, z } = this.root.position;
+    bodies.add(this, x, z, this.heading, SHAPE, 1, y + 1.75);
   }
 
   get state(): DonkeyState {

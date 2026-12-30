@@ -219,6 +219,7 @@ export function tower(kit: Kit): { object: Group; kilns: XZ[]; ramp: (x: number,
       P.setXYZ(i, x + (low ? 0 : 0.12 * (rng() - 0.5)), low ? -1.2 : Math.max(-0.4, h), z + 11.7 + (low && z > 0 ? h * 0.5 : 0));
     }
     g.computeVertexNormals();
+    g.userData.layer = 0.2;
     adobe.push(paint(g, hex(0xa3875f)));
   }
   const post = (a: [number, number, number], b: [number, number, number], r = 0.09): void => void wood.push(pole(a, b, r, r * 0.85, hex(0x6d5238), 7));

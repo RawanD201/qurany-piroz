@@ -11,7 +11,7 @@ import { awning, basket, blockRings, box, houseRings, jar, logs, mud, paint, pol
 import type { SurfaceKind } from '../../build/surfaces';
 import { clamp } from '../../core/math';
 import { createRng } from '../../core/noise';
-import type { QualityLevel } from '../../core/types';
+import type { Obstacle, QualityLevel } from '../../core/types';
 import { type Block, type Building, type Side, toWorld } from './building';
 import type { PieceCollector, Tier } from './pieces';
 
@@ -78,6 +78,8 @@ interface Face {
 export class HouseBuilder {
   /** Openings with a lamp behind them. */
   readonly glows: Glow[] = [];
+  /** What stands about the houses and on their roofs, and can be run into. */
+  readonly solids: Obstacle[] = [];
   private rng = createRng(1);
   private small = createRng(1);
   private step = 1.7;
@@ -87,6 +89,8 @@ export class HouseBuilder {
     private readonly out: PieceCollector,
     private readonly ground: (x: number, z: number) => number,
     private readonly style: TownStyle,
+    /** Whether there is room for something of radius `r` there. */
+    private readonly room: (x: number, z: number, r: number) => boolean = () => true,
   ) {}
 
   // ------------------------------------------------------------------ helpers
@@ -110,6 +114,16 @@ export class HouseBuilder {
   private at(f: Face, along: number, out: number): [number, number] {
     const [ox, oz] = rot(along, out, f.yaw);
     return [f.x + ox, f.z + oz];
+  }
+
+  /** Something `w` along the face and `d` deep stands there, from the ground (or `from`) up to `top`. */
+  private solid(f: Face, along: number, out: number, w: number, d: number, top: number, from?: number): void {
+    const [x, z] = this.at(f, along, out);
+    this.solids.push({ kind: 'box', x, z, halfX: w / 2, halfZ: d / 2, yaw: f.yaw, top, ...(from === undefined ? {} : { from }) });
+  }
+
+  private round(x: number, z: number, r: number, top: number, from?: number): void {
+    this.solids.push({ kind: 'circle', x, z, r, top, ...(from === undefined ? {} : { from }) });
   }
 
   // ------------------------------------------------------------------ houses
@@ -194,7 +208,12 @@ export class HouseBuilder {
         this.add('wood', pole(a, c, 0.045, 0.035, WOOD, 5), 'fine');
       }
       // Ropes to the pegs.
-      for (const s of [-1, 1]) this.add('wood', pole(p(i * hl * 0.96, s > 0 ? eave : back, s * hw), p(i * hl * 1.05, 0.04, s * (hw + 1.5)), 0.014, 0.014, STRAW, 4), 'fine');
+      for (const s of [-1, 1]) {
+        const high = s > 0 ? eave : back;
+        const [a, c] = [p(i * hl * 0.96, high, s * hw), p(i * hl * 1.05, 0.04, s * (hw + 1.5))];
+        this.add('wood', pole(a, c, 0.014, 0.014, STRAW, 4), 'fine');
+        this.solids.push({ kind: 'box', x: (a[0] + c[0]) / 2, z: (a[2] + c[2]) / 2, halfX: Math.hypot(c[0] - a[0], c[2] - a[2]) / 2, halfZ: 0.04, yaw: Math.atan2(a[2] - c[2], c[0] - a[0]), top: a[1] });
+      }
     }
     if (rng() < this.style.lit) {
       const [x, y, z] = p(0, 1, hw * 0.4);
@@ -203,6 +222,7 @@ export class HouseBuilder {
     if (this.level === 'low') return;
     for (let i = 0; i < 3; i++) {
       const [x, y, z] = p((rng() - 0.5) * L * 0.8, 0, hw + 0.3 + rng() * 0.6);
+      this.round(x, z, 0.28, y + 0.8);
       if (rng() < 0.4) this.add('clay', basket(x, y - 0.02, z, 0.25, 0.3, STRAW), 'fine');
       else this.add('clay', jar(Math.floor(rng() * 3), x, y - 0.03, z, 0.5 + rng() * 0.4, rng() * 6, this.pick(CLAY), 8), 'fine');
     }
@@ -252,6 +272,7 @@ export class HouseBuilder {
     const [rw, rd] = [w * 0.42, d * 0.42];
     const room: Block = { lx: sx * (w / 2 - rw / 2 - 0.75), lz: sz * (d / 2 - rd / 2 - 0.75), w: rw, d: rd, h: 2.3 };
     const [ux, uz] = toWorld(b, room.lx, room.lz);
+    this.solids.push({ kind: 'box', x: ux, z: uz, halfX: rw / 2, halfZ: rd / 2, yaw: b.rot, from: b.baseY + r.h, top: b.baseY + r.h + 2.7 });
     this.add('adobe', mud({ w: rw, d: rd, step: low ? 5 : 1.6, rings: low ? [[0, 0], [0.08, 2.5], [0.4, 2.4]] : houseRings(0, 2.3, 0.3, 0.08) }, ux, b.baseY + r.h - 0.05, uz, b.rot, tint));
     this.door(this.face(b, room, (sz < 0 ? 2 : 0) as Side), 0, -0.03, b.baseY + r.h, false);
   }
@@ -282,6 +303,7 @@ export class HouseBuilder {
       const d = r.d * 0.48;
       const room: Block = { lx: r.lx + sx * (r.w / 2 - w / 2 - 0.22), lz: r.lz + sz * (r.d / 2 - d / 2 - 0.22), w, d, h: 2.35 };
       const [ux, uz] = toWorld(b, room.lx, room.lz);
+      this.solids.push({ kind: 'box', x: ux, z: uz, halfX: w / 2, halfZ: d / 2, yaw: b.rot, from: roof, top: roof + 2.8 });
       this.add('adobe', mud({ w, d, step: this.step, rings: houseRings(0, 2.4, 0.3, 0.06) }, ux, roof - 0.05, uz, b.rot, tint.clone().lerp(this.style.lime, 0.3)));
       this.door(this.face(b, room, (sz < 0 ? 2 : 0) as Side), 0, -0.03, roof, false);
     }
@@ -296,7 +318,11 @@ export class HouseBuilder {
       const along = (small() - 0.5) * (side.len - 2.4);
       const [x, z] = this.at(side, along, 0.5);
       const y = this.ground(x, z);
-      for (const g of logs(x, y, z, side.yaw, 2 + Math.floor(small() * 3), 1.4, WOOD_LIGHT, small)) this.add('wood', g, 'fine');
+      const rows = 2 + Math.floor(small() * 3);
+      if (this.room(...this.at(side, along, 0.8), 0.6)) {
+        this.solid(side, along, 0.48, 1.6, (rows + 2) * 0.17, y + rows * 0.15 + 0.1);
+        for (const g of logs(x, y, z, side.yaw, rows, 1.4, WOOD_LIGHT, small)) this.add('wood', g, 'fine');
+      }
     }
   }
 
@@ -438,6 +464,7 @@ export class HouseBuilder {
       const n = 1 + Math.floor(rng() * 3);
       for (let i = 0; i < n; i++) {
         const [jx, jz] = on(r.w / 2 - 0.85 - i * 0.55, -r.d / 2 + 0.85 + rng() * 0.3);
+        this.round(jx, jz, 0.3, roof + 0.9, roof);
         this.add('clay', jar(Math.floor(rng() * 3), jx, roof, jz, 0.5 + rng() * 0.35, rng() * 6, this.pick(CLAY), 8), 'fine');
       }
     }
@@ -446,6 +473,8 @@ export class HouseBuilder {
       const [w, d] = [2.6, 2.2];
       const [cx, cz] = [(rng() - 0.5) * (r.w - w - 1), (rng() - 0.5) * (r.d - d - 1)];
       const top: Array<[number, number, number]> = [];
+      const [ax, az] = on(cx, cz);
+      this.solids.push({ kind: 'box', x: ax, z: az, halfX: w / 2 + 0.1, halfZ: d / 2 + 0.1, yaw: b.rot, from: roof, top: roof + 2.2 });
       for (const [sx, sz, h] of [[-1, 1, 1.75], [1, 1, 1.7], [1, -1, 1.95], [-1, -1, 2.0]]) {
         const [px, pz] = on(cx + (sx * w) / 2, cz + (sz * d) / 2);
         this.add('wood', pole([px, roof - 0.1, pz], [px, roof + h + 0.08, pz], 0.045, 0.035, WOOD, 5));
@@ -462,6 +491,8 @@ export class HouseBuilder {
     const foot = this.at(f, along, 0.95);
     const gy = this.ground(foot[0], foot[1]);
     const rise = roof + 1.1 - gy;
+    if (!this.room(...this.at(f, along, 1), 0.5)) return;
+    this.solid(f, along, 0.45, 0.68, 1.15, roof + 1.15);
     for (const s of [-0.24, 0.24]) {
       const a = this.at(f, along + s, 0.95);
       const b = this.at(f, along + s * 0.85, -0.12);
@@ -486,6 +517,9 @@ export class HouseBuilder {
     const fr = this.at(f, mid + half, depth);
     const br = this.at(f, mid + half, -0.05);
     const bl = this.at(f, mid - half, -0.05);
+    if (![fl, fr, this.at(f, mid, depth)].every(([x, z]) => this.room(x, z, 0.35))) return;
+    for (const p of [fl, fr]) this.round(p[0], p[1], 0.09, y);
+    this.solid(f, mid, depth / 2, half * 2 + 0.1, depth + 0.1, y + 0.35, y - 0.4);
     for (const p of [fl, fr]) this.add('wood', pole([p[0], this.ground(p[0], p[1]) - 0.2, p[1]], [p[0], y - 0.12, p[1]], 0.07, 0.055, WOOD));
     this.add('wood', pole([fl[0], y - 0.15, fl[1]], [fr[0], y - 0.15, fr[1]], 0.055, 0.05, WOOD));
     this.add('cloth', awning([[fl[0], y - 0.05, fl[1]], [fr[0], y - 0.05, fr[1]], [br[0], y + 0.25, br[1]], [bl[0], y + 0.25, bl[1]]], 0.24, 0.22, this.pick(UNDYED_CLOTH), rng() * 50));
@@ -496,6 +530,8 @@ export class HouseBuilder {
   /** A bench of mud brick against the wall. */
   private bench(f: Face, along: number, w: number): void {
     const [x, z] = this.at(f, along, 0.22);
+    if (![-0.35, 0, 0.35].every((k) => this.room(...this.at(f, along + k * w, 0.75), 0.4))) return;
+    this.solid(f, along, 0.22, w + 0.04, 0.52, this.ground(x, z) + 0.5);
     this.add('adobe', mud({ w, d: 0.48, radius: 0.07, wobble: 0.02, step: 9, rings: blockRings(0, 0.75, 0.02, 0.05) }, x, this.ground(x, z) - 0.3, z, f.yaw, this.style.lime), 'fine');
   }
 
@@ -512,6 +548,8 @@ export class HouseBuilder {
       if (Math.abs(a) > f.len / 2 - 0.25) break;
       const [x, z] = this.at(f, a, 0.34 + rng() * 0.12);
       const y = this.ground(x, z);
+      if (!this.room(...this.at(f, a, 0.75), 0.45)) continue;
+      this.round(x, z, 0.3, y + 0.8);
       if (rng() < 0.25) this.add('clay', basket(x, y - 0.02, z, 0.27, 0.32, STRAW), 'fine');
       else this.add('clay', jar(Math.floor(rng() * 3), x, y - 0.03, z, 0.5 + rng() * 0.45, rng() * 6, this.pick(CLAY), 10), 'fine');
     }
@@ -552,15 +590,18 @@ export class HouseBuilder {
     const free = this.freeCorner(b);
     if (free) {
       const [ox, oy, oz] = inside(free[0], free[1]);
+      this.round(ox, oz, 0.6, oy + 0.95);
       this.add('adobe', mud({ w: 1.15, d: 1.15, radius: 0.5, wobble: 0.03, step: 9, rings: [[0, 0], [0.02, 0.45], [0.12, 0.8], [0.27, 0.98], [0.33, 0.98]] }, ox, oy - 0.1, oz, 0.3, hex(0x9d7f5c)));
       this.add('dark', paint(new CircleGeometry(0.24, 14).rotateX(-Math.PI / 2).translate(ox, oy + 0.892, oz), DARK), 'main', 0.3);
       if (this.level !== 'low') {
         const toward = [Math.sign(-free[0]), Math.sign(-free[1])];
         for (let i = 0; i < 3; i++) {
           const [jx, jy, jz] = inside(free[0] + toward[0] * (1.05 + i * 0.52), free[1] - toward[1] * 0.12);
+          this.round(jx, jz, 0.28, jy + 0.9);
           this.add('clay', jar(i, jx, jy - 0.03, jz, 0.55 + this.small() * 0.4, this.small() * 6, this.pick(CLAY), 10), 'fine');
         }
         const [lx, ly, lz] = inside(free[0] - toward[0] * 0.02, free[1] + toward[1] * 1.3);
+        this.solids.push({ kind: 'box', x: lx, z: lz, halfX: 0.5, halfZ: 0.34, yaw: b.rot + Math.PI / 2, top: ly + 0.45 });
         for (const g of logs(lx, ly, lz, b.rot + Math.PI / 2, 2, 0.9, WOOD_LIGHT, this.small)) this.add('wood', g, 'fine');
       }
     }
@@ -586,9 +627,11 @@ export class HouseBuilder {
     if (Math.max(...[-1, 0, 1].map((k) => this.ground(...this.at(f, along + k * (w / 2), -t / 2)))) > base + h - 1.1) return;
     for (const s of [-1, 1]) {
       const [x, z] = this.at(f, along + s * (w / 2 - 0.02), -t / 2);
+      this.solid(f, along + s * (w / 2 - 0.02), -t / 2, 0.18, t + 0.12, base + h + 0.2);
       this.add('wood', box(0.17, base + h - this.ground(x, z) + 0.2, t + 0.1, x, this.ground(x, z) - 0.2, z, f.yaw, WOOD));
     }
     const [cx, cz] = this.at(f, along, -t / 2);
+    this.solid(f, along, -t / 2, w + 0.9, t + 0.2, base + h + 0.65, base + h - 0.02);
     this.add('wood', box(w + 0.9, 0.2, t + 0.16, cx, base + h, cz, f.yaw, WOOD_LIGHT));
     this.add('adobe', mud({ w: w + 0.9, d: t + 0.04, radius: 0.1, wobble: 0.03, step: 1.2, rings: blockRings(0, 0.42, 0.03, 0.12) }, cx, base + h + 0.19, cz, f.yaw, this.style.lime));
     const y = this.ground(cx, cz);
@@ -596,6 +639,7 @@ export class HouseBuilder {
     if (this.level === 'low') return;
     for (const s of [-1, 1]) {
       const leaf = w / 2 - 0.04;
+      this.solid(f, along + s * (w / 2 + 0.12 + leaf / 2), -t - 0.1, leaf, 0.14, base + h);
       for (let i = 0; i < 4; i++) {
         const pw = leaf / 4;
         // Opened inward and folded back along the wall.
@@ -619,8 +663,10 @@ export class HouseBuilder {
     const n = Math.max(2, Math.round((half * 2) / 2.4)) + 1;
     for (let i = 0; i < n; i++) {
       const [x, z] = this.at(f, -half + (i * 2 * half) / (n - 1), depth);
+      this.round(x, z, 0.1, y);
       this.add('wood', pole([x, this.ground(x, z) - 0.2, z], [x, y - 0.05, z], 0.08, 0.065, WOOD, 7));
     }
+    this.solid(f, 0, depth / 2 + 0.1, half * 2 + 0.6, depth + 0.6, y + 0.4, y - 0.12);
     const a = this.at(f, -half - 0.3, depth);
     const b = this.at(f, half + 0.3, depth);
     this.add('wood', pole([a[0], y, a[1]], [b[0], y, b[1]], 0.085, 0.075, WOOD, 7));

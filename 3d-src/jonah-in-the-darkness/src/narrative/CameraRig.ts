@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { clamp01, easeInCubic, easeInOutCubic, easeOutCubic, smooth01 } from '../core/math';
+import { CameraGuard, type Air, type Path } from '../controls/solid/guard';
 import type { ICameraRig } from '../core/modules';
 import type { CameraShot, Ease, FollowSubject, ShotFrame, ShotPoint } from '../core/types';
 
@@ -7,9 +8,20 @@ export interface CameraRigOptions {
   getFocus: (subject: FollowSubject, out: THREE.Vector3) => THREE.Vector3;
   getFrame: (frame: ShotFrame, out: THREE.Matrix4) => THREE.Matrix4;
   clampCamera: (pos: THREE.Vector3) => THREE.Vector3;
+  /** What the camera must not get into. */
+  air?: Air;
+  /** Sets the ship and the fish where they will be in so many seconds; 0 brings them back. */
+  foresee?: (seconds: number) => void;
 }
 
 const DEFAULT_FOV = 55;
+/** Beyond this distance the rig cuts to the first shot instead of blending (m). */
+const CUT_DISTANCE = 40;
+/** The way round to the first shot may be this much longer than the straight one. */
+const LONGER = { times: 1.6, metres: 8 };
+/** Room kept around the camera, and what is left of it close to where it sets out (m). */
+const ROOM = 0.4;
+const TIGHT = 0.22;
 
 function ease(kind: Ease | undefined, t: number): number {
   switch (kind ?? 'inOut') {
@@ -37,9 +49,10 @@ interface Prepared {
 
 /**
  * Plays scripted camera shots (static, path, orbit, follow) back to back and
- * blends smoothly from wherever the camera was. Shots may be expressed in a
- * moving frame (the great fish, the ship) so the camera travels with it — or
- * stays inside it. With reduced motion, sweeping moves become gentle, nearly
+ * blends smoothly from wherever the camera was: straight, or round what is in
+ * between; where no open way leads there it cuts, behind the fade in which every
+ * chapter begins. Shots may be expressed in a moving frame (the great fish, the
+ * ship) so the camera travels with it — or stays inside it. With reduced motion, sweeping moves become gentle, nearly
  * static framings.
  */
 export class CameraRig implements ICameraRig {
@@ -63,8 +76,14 @@ export class CameraRig implements ICameraRig {
   private fov = DEFAULT_FOV;
   private captured = false;
   private lastShot: Prepared | null = null;
+  /** The way to the first shot, to where it is at `wayEnd`. */
+  private way: Path | null = null;
+  private readonly wayEnd = new THREE.Vector3();
+  private readonly guard: CameraGuard | null;
 
-  constructor(private readonly opts: CameraRigOptions) {}
+  constructor(private readonly opts: CameraRigOptions) {
+    this.guard = opts.air ? new CameraGuard(opts.air, { room: ROOM }) : null;
+  }
 
   get active(): boolean {
     return this._active;
@@ -112,8 +131,10 @@ export class CameraRig implements ICameraRig {
     const t = Math.min(time, Math.max(0, this.total - 1e-4));
     const p = this.shots.find((s) => t >= s.start && t < s.end) ?? this.shots[this.shots.length - 1];
     if (p !== this.lastShot) {
+      // A cut to the next shot: nothing is carried over from the last one.
       this.followInit = false;
       this.lastShot = p;
+      this.guard?.reset();
     }
     const shot = p.shot;
     const local = shot.duration > 0 ? clamp01((t - p.start) / shot.duration) : 1;
@@ -174,26 +195,89 @@ export class CameraRig implements ICameraRig {
     this.opts.clampCamera(this.pos);
   }
 
+  /** The first shot as it will be `seconds` from now, with the ship and the fish where they will be then. */
+  private ahead(seconds: number, dt: number): void {
+    this.opts.foresee?.(seconds);
+    this.evaluate(this.time + seconds, dt);
+  }
+
+  /** Brings everything back to this moment. */
+  private back(): void {
+    this.opts.foresee?.(0);
+    this.followInit = false;
+    this.evaluate(this.time, 0);
+  }
+
+  /** Whether one can fly along `way` while the first shot already goes on. */
+  private flies(way: Path): boolean {
+    const { guard } = this;
+    if (!guard) return true;
+    const from = this.fromPos.clone();
+    const to = new THREE.Vector3();
+    const n = 40;
+    let open = guard.open(from.x, from.y, from.z, TIGHT);
+    for (let i = 1; i <= n && open; i++) {
+      this.ahead((this.blendIn * i) / n, this.blendIn / n);
+      this.along(way, smooth01(i / n), to);
+      open = guard.clear(from, to, Math.min(to.distanceTo(this.fromPos), to.distanceTo(this.pos)) < 1.5 ? TIGHT : ROOM);
+      from.copy(to);
+    }
+    this.back();
+    return open;
+  }
+
+  /** Where the camera is with `b` of the way to the first shot done. */
+  private along(way: Path, b: number, out: THREE.Vector3): THREE.Vector3 {
+    const p = way(b);
+    return out.set(p.x + (this.pos.x - this.wayEnd.x) * b, p.y + (this.pos.y - this.wayEnd.y) * b, p.z + (this.pos.z - this.wayEnd.z) * b);
+  }
+
+  /** An open way from where the camera is to the first shot, straight if it can be; null where there is none worth flying. */
+  private wayIn(): Path | null {
+    const { fromPos, wayEnd } = this;
+    // Far apart (another place, or inside / outside the fish): never fly through the world.
+    if (fromPos.distanceTo(this.pos) > CUT_DISTANCE) return null;
+    this.ahead(this.blendIn, 0);
+    wayEnd.copy(this.pos);
+    this.back();
+    const from = fromPos.clone();
+    const straight: Path = (t) => ({ x: from.x + (wayEnd.x - from.x) * t, y: from.y + (wayEnd.y - from.y) * t, z: from.z + (wayEnd.z - from.z) * t });
+    if (this.flies(straight)) return straight;
+    const round = this.guard?.route(from, wayEnd);
+    if (!round) return null;
+    let length = 0;
+    let p = round(0);
+    for (let i = 1; i <= 40; i++) {
+      const q = round(i / 40);
+      length += Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z);
+      p = q;
+    }
+    const direct = from.distanceTo(wayEnd);
+    return length <= Math.max(direct * LONGER.times, direct + LONGER.metres) && this.flies(round) ? round : null;
+  }
+
   update(dt: number, camera: THREE.PerspectiveCamera): boolean {
     if (!this._active) return false;
-    let first = false;
     if (!this.captured) {
       this.fromPos.copy(camera.position);
       this.fromQuat.copy(camera.quaternion);
       this.fromFov = camera.fov;
       this.captured = true;
-      first = true;
+      this.evaluate(this.time, 0);
+      this.way = this.blendIn > 0 ? this.wayIn() : null;
+      if (!this.way) this.blendIn = 0;
+      this.guard?.reset();
     }
     this.time += dt;
     this.evaluate(this.time, dt);
-    // Far apart (another place, or inside / outside the fish): cut instead of flying through the world.
-    if (first && this.fromPos.distanceTo(this.pos) > 40) this.blendIn = 0;
     this.lookObj.position.copy(this.pos);
     this.lookObj.lookAt(this.target);
     // Object3D.lookAt points +z at the target for non-cameras; flip to camera convention.
     this.lookObj.rotateY(Math.PI);
     const b = this.blendIn > 0 ? smooth01(this.time / this.blendIn) : 1;
-    camera.position.copy(this.fromPos).lerp(this.pos, b);
+    if (this.way && b < 1) this.along(this.way, b, camera.position);
+    else camera.position.copy(this.pos);
+    this.guard?.keep(camera.position, dt);
     camera.quaternion.copy(this.fromQuat).slerp(this.lookObj.quaternion, b);
     const fov = this.fromFov + (this.fov - this.fromFov) * b;
     if (Math.abs(camera.fov - fov) > 0.01) {

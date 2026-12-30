@@ -77,6 +77,12 @@ Camera yaw `0` looks north; positive yaw turns left.
   instance; soft group rings), `characters/Procession.ts` (instanced figures in
   rich robes plus instanced props: standards, parasols, chests on poles, trays
   and the closed litter, moving along `PROCESSION_ROUTE`).
+* What is solid: `controls/Collision.ts` is the one list of what stands there (in
+  both states of the world); `controls/solid/throng.ts` holds the room that
+  everybody takes up. The visitor, the townspeople and `controls/solid/guard.ts`
+  (which keeps the story's camera out of things) ask both. The procession keeps
+  its order, goes round the pool in the forecourt, and waits when a visitor
+  stands in its way.
 * Effects: GPU particle ring buffer (`effects/Particles.ts`) for dust shaken
   from walls, dust jets from opening fissures, dust as each unit sinks,
   drifting dust afterwards, hearth smoke. No fire, lava or explosions.
@@ -105,7 +111,7 @@ Camera yaw `0` looks north; positive yaw turns left.
 | Settlement | `world/settlement/Settlement.ts`, `MeshBuilder.ts` |
 | Characters | `world/characters/figures.ts`, `Townspeople.ts`, `Procession.ts` |
 | Effects | `world/effects/*` |
-| Controls | `controls/InputManager.ts`, `Collision.ts`, `PlayerController.ts` |
+| Controls | `controls/InputManager.ts`, `Collision.ts`, `PlayerController.ts`, `solid/*` |
 | Interaction | `interaction/Picker.ts` (raycast of figures/props with per-instance groups, analytic boxes for buildings and the dwelling's parts, ground march), `HotspotMarkers.ts` |
 | Narrative | `narrative/chapters.ts` (6 stages), `hotspots.ts`, `Director.ts`, `CameraRig.ts` |
 | Audio | `audio/AudioManager.ts` |

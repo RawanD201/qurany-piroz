@@ -36,6 +36,8 @@ import { Armies } from '../world/Armies';
 import { Caravan } from '../world/Caravan';
 import { Effects } from '../world/Effects';
 import { createWalkWorld } from '../world/walkWorld';
+import type { Air } from '../controls/solid/guard';
+import { Solids } from '../controls/solid/solids';
 import { Atmosphere } from '../env/Atmosphere';
 import { AudioEngine } from '../audio/AudioEngine';
 import { PlayerController, type BlockReason } from '../controls/PlayerController';
@@ -89,6 +91,8 @@ export class App {
   private m: Modules | null = null;
   private readonly timeline = new Timeline(CHAPTERS);
   private readonly director = new CameraDirector(this.camera);
+  /** What the camera must not go through. */
+  private air: Air | null = null;
   private player: PlayerController | null = null;
   private interactions: Interactions | null = null;
   private readonly audio = new AudioEngine();
@@ -231,7 +235,8 @@ export class App {
     this.scene.add(vegetation.object);
 
     await step(0.56, s.armies);
-    const armies = new Armies({ quality: q, uniforms: u });
+    const solids = new Solids(terrainHeight, [...camps.obstacles, ...vegetation.obstacles]);
+    const armies = new Armies({ quality: q, uniforms: u, solids });
     this.scene.add(armies.object);
 
     await step(0.66, s.caravan);
@@ -246,7 +251,12 @@ export class App {
     this.m = { terrain, camps, vegetation, armies, caravan, effects, atmosphere };
 
     await step(0.84, s.audio);
-    const walk: WalkWorld = createWalkWorld([...camps.obstacles, ...vegetation.obstacles]);
+    const walk: WalkWorld = createWalkWorld(solids);
+    this.air = {
+      blockedAt: (x, y, z, r) => walk.blockedAt(x, y, z, r) || armies.touches(x, y, z, r) || caravan.touches(x, y, z, r),
+      groundHeight: terrainHeight,
+    };
+    this.director.watch(this.air);
     const player = new PlayerController({
       camera: this.camera,
       canvas: renderer.domElement,
@@ -254,6 +264,7 @@ export class App {
       renderer,
       scene: this.scene,
       walk,
+      crowd: (x, z, r) => armies.against(x, z, r),
       getSettings: () => this.settings,
       language: resolveLanguage(),
       direction: document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr',
@@ -338,6 +349,8 @@ export class App {
       this.viewer.sheltered = false;
     }
 
+    this.seeClose();
+
     // Shared uniforms written by the app
     const U = this.uniforms;
     U.uTime.value = this.time;
@@ -351,6 +364,15 @@ export class App {
     renderer.toneMappingExposure = m.atmosphere.exposure;
     this.picture?.render(this.scene, this.camera, this.dynRes?.exhausted ? 'low' : this.quality.level);
     this.dynRes?.update(frameMs);
+  }
+
+  /** Beside a wall or a figure the picture begins nearer to the eye, so that one never sees into it. */
+  private seeClose(): void {
+    const { x, y, z } = this.camera.position;
+    const near = this.air?.blockedAt(x, y, z, 0.8) ? 0.12 : 0.3;
+    if (this.camera.near === near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   /** Copies the timeline's environment (the viewing choice only changes the guided camera). */
@@ -501,10 +523,17 @@ export class App {
     this.timeline.goTo(index, 'smooth', 0);
     this.timeline.playing = true;
     this.prepareChapter();
-    this.director.blendFromCurrent(this.reducedMotion ? 1.2 : 2.5);
+    this.glide(this.reducedMotion ? 1.2 : 2.5);
     this.ui.setMode('guided');
     this.ui.setChapter(this.timeline.index);
     this.refreshControls();
+  }
+
+  /** Glides from the current view into the chapter's, or fades over where something stands between. */
+  private glide(seconds: number): void {
+    if (this.director.blendFromCurrent(seconds, this.timeline.progress)) return;
+    if (this.transitioning) this.director.cut();
+    else this.fadeTransition(() => this.director.cut());
   }
 
   /** Before guided playback of a chapter: the viewing choice for the encounter chapter. */
@@ -577,7 +606,7 @@ export class App {
         tl.goTo(index, 'smooth');
         tl.playing = true;
         this.prepareChapter();
-        this.director.blendFromCurrent(this.reducedMotion ? 1 : 2);
+        this.glide(this.reducedMotion ? 1 : 2);
         this.ui.setChapter(index);
       } else {
         this.fadeTransition(() => {
@@ -585,6 +614,7 @@ export class App {
           tl.playing = true;
           this.snapWorld();
           this.prepareChapter();
+          this.director.cut();
           this.ui.setChapter(index);
         });
       }

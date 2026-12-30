@@ -10,7 +10,7 @@ import type { FrameContext, StageLighting } from '../../../core/types';
 import { clamp01, mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
-import { CANAL_Z, GRANARIES, PLOTS, STORE_LAYOUT, YARD, storeGround } from './layout';
+import { CANAL_Z, GRANARIES, PLOTS, PLATFORM, STORE_LAYOUT, YARD, storeLand } from './layout';
 import { buildHorizon, buildTerrain, mixHex } from '../../kit/terrain';
 import { createSurfaceMaterial } from '../../kit/surface';
 import { GeoBuilder, tint } from '../../kit/geo';
@@ -35,7 +35,7 @@ export class StorehousesStage extends BaseStage {
     super('storehouses', STORE_LAYOUT, c);
     const q = this.q;
     const U = this.U;
-    const g = storeGround;
+    const g = storeLand;
     const inPlot = (x: number, z: number) => PLOTS.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
 
     this.object.add(
@@ -112,6 +112,7 @@ export class StorehousesStage extends BaseStage {
       geo.setAttribute('aEar', new BufferAttribute(ear, 1));
       geo.computeVertexNormals();
       const m = new Mesh(geo, grainMat);
+      m.name = 'grain';
       m.position.y = g((x0 + x1) / 2, (z0 + z1) / 2) - 0.02;
       m.receiveShadow = q.shadows;
       this.object.add(m);
@@ -136,7 +137,7 @@ export class StorehousesStage extends BaseStage {
       walls.cylinder(x, y0 + h + 0.05, z, 0.42, 0.42, 0.1, 12, 0x5a4632);
     }
     // The overseer's shaded platform and the scribes' place.
-    walls.box(-5.5, y0 + 0.2, 7.5, 6, 0.4, 3.4, 0, 0xc8b490);
+    walls.box(PLATFORM.x, y0 + PLATFORM.h / 2, PLATFORM.z, PLATFORM.w, PLATFORM.h, PLATFORM.d, 0, 0xc8b490);
     this.mesh(walls.build()!, plaster, { cast: true });
     const wood = new GeoBuilder();
     for (const [px, pz] of [[-8.3, 6], [-2.7, 6], [-8.3, 9], [-2.7, 9]] as const) wood.cylinder(px, y0 + 1.5, pz, 0.07, 0.08, 2.6, 6, 0x6b5238);

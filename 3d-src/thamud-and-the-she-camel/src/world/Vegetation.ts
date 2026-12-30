@@ -25,7 +25,7 @@ import type { FrameContext, Obstacle, QualityProfile, SceneModule } from '../cor
 import type { SharedUniforms } from '../core/uniforms';
 import { distToSegment, mulberry32 } from '../core/math';
 import { worldNoise } from '../core/noise';
-import { CAMEL_ROUTE, EXODUS_ROUTE, FIELDS, FOLD, GROVE, HOUSES, PASTURE, PATHS, SPRING, SQUARE, WELL } from './layout';
+import { CAMEL_ROUTE, CAMEL_STOPS, EXODUS_ROUTE, FIELDS, FOLD, GROVE, HOUSES, PASTURE, PATHS, SPRING, SQUARE, WELL } from './layout';
 import { MASSIF_SHAPES, terrainHeight } from './terrainHeight';
 import { fieldMask } from './Terrain';
 import { GeoBuilder, tint } from './geo';
@@ -275,7 +275,14 @@ export class Vegetation implements SceneModule {
       const list = palms.filter((_, i) => i % palmGeos.length === k);
       this.addInstances(g, this.plantMat, list, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.1, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s, p.s)), q.shadows);
     });
-    for (const p of palms) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.3 * p.s + 0.05 });
+    for (const p of palms) {
+      const g = terrainHeight(p.x, p.z);
+      this.obstacles.push(
+        { kind: 'circle', x: p.x, z: p.z, r: 0.3 * p.s + 0.05, top: g + 8 * p.s },
+        // The crown, with the dry fronds that hang from it.
+        { kind: 'circle', x: p.x, z: p.z, r: 3.8 * p.s, from: g + 4.9 * p.s, top: g + 9.7 * p.s },
+      );
+    }
 
     // ---- Acacias and shrubs on the pasture and around the valley ------------------
     const acacias: Placement[] = [];
@@ -295,7 +302,15 @@ export class Vegetation implements SceneModule {
       const list = acacias.filter((_, i) => i % 2 === k);
       this.addInstances(g, this.stiffMat, list, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.05, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s, p.s)), q.shadows);
     });
-    for (const p of acacias) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.25 * p.s });
+    // The boughs spread low: one walks round a young tree, and under a tall one.
+    for (const p of acacias) {
+      const g = terrainHeight(p.x, p.z) - 0.05;
+      this.obstacles.push(
+        { kind: 'circle', x: p.x, z: p.z, r: 0.22 * p.s + 0.03, top: g + 2 * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 1.15 * p.s, from: g + 1.5 * p.s, top: g + 3 * p.s },
+        { kind: 'circle', x: p.x, z: p.z, r: 3.6 * p.s, from: g + 2.2 * p.s, top: g + 4 * p.s },
+      );
+    }
 
     for (let i = 0; i < 4000 && this.shrubs.length < Math.round(320 * density) + 30; i++) {
       const onPasture = i % 2 === 0;
@@ -307,13 +322,17 @@ export class Vegetation implements SceneModule {
       if (fieldMask(x, z) > 0.05) continue;
       this.shrubs.push({ x, z, s: 0.6 + rand() * 0.8, yaw: rand() * 6.28 });
     }
-    // Shrubs right where she grazes (in front of her at the pasture stops).
-    for (const d of [0, 1.5, -1.6]) {
-      this.shrubs.push({ x: 162.3 + d * 0.6, z: 44.6 + d, s: 1.1, yaw: d });
+    // Shrubs right where she grazes, on either side of her way over the pasture.
+    for (const [ahead, side, yaw] of [[2.3, -1.3, 0], [4.1, -1.45, 1.5], [2.9, 1.3, -1.6]]) {
+      const at: [number, number] = [0, 0];
+      const way = CAMEL_ROUTE.at(CAMEL_STOPS.pasture + ahead, at);
+      this.shrubs.push({ x: at[0] + Math.cos(way) * side, z: at[1] - Math.sin(way) * side, s: 1.1, yaw });
     }
     const shrubGeo = buildShrub(21);
     this.geometries.push(shrubGeo);
     this.addInstances(shrubGeo, this.stiffMat, this.shrubs, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) - 0.1, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s * 0.9, p.s)), q.shadows);
+    // What is lower than the knee is stepped over; the others one walks round.
+    for (const p of this.shrubs) if (p.s > 0.7) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: 0.6 * p.s, top: terrainHeight(p.x, p.z) + 0.55 * p.s });
 
     // ---- Reeds and grass -----------------------------------------------------------
     const reeds: Placement[] = [];
@@ -342,8 +361,8 @@ export class Vegetation implements SceneModule {
     this.geometries.push(reedGeo, grassGeo);
     const tuftMatrix = (y0: number) => (p: Placement, m: Matrix4) =>
       m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) + y0, p.z), new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), p.yaw), new Vector3(p.s, p.s, p.s));
-    this.addInstances(reedGeo, this.plantMat, reeds, tuftMatrix(-0.05), false);
-    this.addInstances(grassGeo, this.plantMat, grass, tuftMatrix(-0.02), false);
+    this.addInstances(reedGeo, this.plantMat, reeds, tuftMatrix(-0.05), false, 'grass');
+    this.addInstances(grassGeo, this.plantMat, grass, tuftMatrix(-0.02), false, 'grass');
 
     // ---- Boulders at the foot of the rocks ---------------------------------------
     const stones: Placement[] = [];
@@ -373,7 +392,7 @@ export class Vegetation implements SceneModule {
     }
     this.geometries.push(stoneGeo);
     this.addInstances(stoneGeo, this.rockMat, stones, (p, m) => m.compose(new Vector3(p.x, terrainHeight(p.x, p.z) + p.s * 0.15, p.z), new Quaternion().setFromAxisAngle(new Vector3(0.3, 1, 0.2).normalize(), p.yaw), new Vector3(p.s, p.s, p.s)), q.shadows);
-    for (const p of stones) if (p.s > 0.6) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: p.s * 0.85 });
+    for (const p of stones) if (p.s > 0.5) this.obstacles.push({ kind: 'circle', x: p.x, z: p.z, r: p.s * 1.08, top: terrainHeight(p.x, p.z) + p.s * 0.95 });
   }
 
   /** True if (x, z) is free for a plant of radius r (away from structures, tracks and routes). */
@@ -414,9 +433,10 @@ export class Vegetation implements SceneModule {
     return true;
   }
 
-  private addInstances(geo: BufferGeometry, mat: MeshStandardMaterial, list: readonly Placement[], matrix: (p: Placement, m: Matrix4) => void, shadows: boolean): void {
+  private addInstances(geo: BufferGeometry, mat: MeshStandardMaterial, list: readonly Placement[], matrix: (p: Placement, m: Matrix4) => void, shadows: boolean, name = ''): void {
     if (!list.length) return;
     const mesh = new InstancedMesh(geo, mat, list.length);
+    mesh.name = name;
     const m = new Matrix4();
     list.forEach((p, i) => {
       matrix(p, m);

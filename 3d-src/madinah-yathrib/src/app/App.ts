@@ -16,16 +16,18 @@ import { createSkyState, skyAt } from '../sky/SkyState';
 import { terrainHeight } from '../world/terrainHeight';
 import { bridgeFloor } from '../world/town/things';
 import { Terrain } from '../world/Terrain';
+import { laneEdge } from '../world/cover';
 import { oasis } from '../world/map/plan';
 import { Yathrib } from '../world/Yathrib';
 import { Vegetation } from '../world/Vegetation';
-import { occupied } from '../world/occupied';
+import { Solids } from '../world/solids';
 import { airView, viewpoint } from '../world/viewpoints';
-import { createWalkWorld } from '../world/walkWorld';
+import { createWalkWorld, floorHeight } from '../world/walkWorld';
 import { namedPlaces, reachable, type NamedPlace, type PlaceId } from '../world/places';
 import { Birds } from '../life/Birds';
 import { Townsfolk } from '../life/Townsfolk';
 import { Atmosphere } from '../env/Atmosphere';
+import { chooseEra, resolveEra, setEra, takeBack, type Back, type Era } from '../core/era';
 import { createDetailTextures, type DetailTextures } from '../gfx/detailTextures';
 import { connectFog } from '../gfx/fog';
 import { PostFX } from '../gfx/PostFX';
@@ -45,7 +47,7 @@ interface Modules {
   atmosphere: Atmosphere;
 }
 
-/** Where a walk begins: beside the drying floor of dates, looking across it toward Uhud. */
+/** Where a walk begins: beside the drying floor of dates (open ground after the Prophet came), looking across it toward Uhud. */
 const START = { x: 17, z: 24, yaw: 0.72, pitch: 0.03 };
 /** Above the southern gardens, looking north over the quarters to Uhud. */
 const START_AIR: AirView = { x: -170, y: 172, z: 560, yaw: -0.26, pitch: -0.3 };
@@ -119,6 +121,7 @@ export class App {
   private readonly tmpV = new Vector3();
 
   constructor(private readonly root: HTMLElement, private readonly opts: AppOptions) {
+    setEra(resolveEra());
     setLocale(resolveLanguage());
     this.reducedMotion = resolveReducedMotion(this.settings);
     const div = (cls: string): HTMLDivElement => {
@@ -161,7 +164,9 @@ export class App {
     if (this.disposed) return;
     this.attachGlobalListeners();
     this.ui.setLoading(1, s.ready);
-    this.enterIntro();
+    const back = takeBack();
+    if (back) this.goOn(back);
+    else this.enterIntro();
     this.startLoop();
   }
 
@@ -212,19 +217,21 @@ export class App {
     this.scene.add(vegetation.object);
 
     await step(0.68, s.people);
-    const solid = [...yathrib.obstacles, ...vegetation.obstacles];
-    const busy = occupied(solid);
-    const folk = new Townsfolk({ uniforms: u, quality: q, plan, things: yathrib.things, busy, ground: (x, z) => Math.max(terrain.surface(x, z), bridgeFloor(x, z)) });
+    const solids = new Solids(floorHeight, [...yathrib.obstacles, ...vegetation.obstacles]);
+    const folk = new Townsfolk({ uniforms: u, quality: q, plan, things: yathrib.things, solids, loose: vegetation.loose, ground: (x, z) => Math.max(terrain.surface(x, z), bridgeFloor(x, z)) });
     const birds = new Birds(q.birds, u);
     folk.object.visible = this.settings.people;
     this.scene.add(folk.object, birds.mesh);
+    // Jars, benches and porches are set up once one comes near, but not on a lane nor where somebody stands.
+    yathrib.town.room = (x, z, r) => laneEdge(x, z) > 0.1 && !solids.hit(x, z, r) && folk.leaves(x, z, r);
+    yathrib.town.onBuilt = (list) => solids.add(list);
 
     await step(0.8, s.sky);
     const atmosphere = new Atmosphere({ scene: this.scene, quality: q, uniforms: u });
     this.scene.add(atmosphere.object);
     this.m = { terrain, yathrib, vegetation, folk, birds, atmosphere };
 
-    const walk = (this.walk = createWalkWorld(solid));
+    const walk = (this.walk = createWalkWorld(solids, vegetation.loose));
     const player = (this.player = new PlayerController({
       camera: this.camera,
       canvas: renderer.domElement,
@@ -238,6 +245,11 @@ export class App {
       reducedMotion: () => this.reducedMotion,
       notify: (text) => this.toast(text, true),
       texts: strings().ui.hud,
+      crowd: (x, z, r) => (this.settings.people ? folk.traffic.against(x, z, r) : 0),
+      jump: (mid) => this.fadeTransition(() => {
+        mid();
+        this.arrive(player.view.x, player.view.z);
+      }),
     }));
     player.onInspect = () => this.inspectFocused();
     player.onTap = (x, y) => this.tap(x, y);
@@ -328,8 +340,10 @@ export class App {
   /** A small near plane on the ground, a larger one high in the air (depth precision). */
   private updateNearPlane(): void {
     const cam = this.camera;
-    const h = cam.position.y - terrainHeight(cam.position.x, cam.position.z);
-    const near = clamp(h * 0.012, 0.2, 3);
+    const { x, y, z } = cam.position;
+    const h = y - terrainHeight(x, z);
+    // Closer still beside a wall, or one would look through it.
+    const near = h < 90 && this.walk?.blockedAt(x, y, z, 2.2) ? 0.1 : clamp(h * 0.012, 0.2, 3);
     if (Math.abs(near - cam.near) > 0.02) {
       cam.near = near;
       cam.updateProjectionMatrix();
@@ -389,6 +403,24 @@ export class App {
   private start(way: Travel): void {
     void this.unlockAudio();
     this.fadeTransition(() => this.enterExplore(() => (way === 'walk' ? this.player?.spawn(START) : this.player?.hover(START_AIR))));
+  }
+
+  /** The time was changed: one goes on where one was. */
+  private goOn(b: Back): void {
+    const { player } = this;
+    if (!player) return;
+    if (b.clock === 'hour') this.clock.set('hour', b.hour, true);
+    else this.clock.set(b.clock, undefined, true);
+    void this.unlockAudio();
+    this.enterExplore(() => (b.travel === 'walk' ? player.spawn(b) : player.hover(b)));
+  }
+
+  private otherEra(e: Era): void {
+    const { player, clock } = this;
+    const v = player?.view;
+    const back = this.mode === 'explore' && player && v ? { ...v, travel: player.travel, clock: clock.mode, hour: this.sky.hour } : null;
+    this.fadeEl.classList.add('is-on');
+    chooseEra(e, back);
   }
 
   private enterExplore(place: () => void): void {
@@ -628,6 +660,7 @@ export class App {
         if (this.focus) this.ui.openPlace(this.focus);
       },
       toggleSound: () => this.toggleSound(),
+      chooseEra: (e) => this.otherEra(e),
     };
   }
 

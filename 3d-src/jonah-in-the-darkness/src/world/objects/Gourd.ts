@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createRng } from '../../core/noise';
 import type { FrameContext, WorldSystem } from '../../core/types';
 import { REST, terrainHeight } from '../layout';
+import { type Body, bough } from '../solids';
 
 /**
  * "And We caused a tree of gourd to grow above him" (37:146). The Quran says
@@ -23,6 +24,8 @@ export class Gourd implements WorldSystem {
   private readonly growU = { uGrow: { value: 0 } };
   private readonly meshes: THREE.Mesh[] = [];
   readonly centre = new THREE.Vector3();
+  /** The arch of its vines and leaves; its runners along the sand are stepped over. */
+  readonly solids: Body[] = [];
 
   constructor() {
     this.object.name = 'GourdPlant';
@@ -49,6 +52,7 @@ export class Gourd implements WorldSystem {
         return new THREE.Vector3(wx, ground(wx, wz) + y, wz);
       });
       vines.push({ curve: new THREE.CatmullRomCurve3(pts), delay: i * 0.035 });
+      this.solids.push(...bough(vines[i].curve, 8, 0.42));
     }
     // Runners along the sand.
     for (let i = 0; i < 4; i++) {

@@ -37,6 +37,17 @@ export const ui = {
     exit: 'Back to the main website',
   },
 
+  era: {
+    title: 'The time shown',
+    before: 'Before the Prophet came',
+    beforeHint: 'about 622 CE',
+    after: 'After the Prophet came',
+    afterHint: 'about 630 CE, the mosque is not drawn',
+    note: 'Changing the time loads the page again. You stay where you are.',
+    toBefore: 'See it before the Prophet came',
+    toAfter: 'See it after the Prophet came',
+  },
+
   hud: {
     now: 'Now in Madinah',
     today: 'Madinah, today',

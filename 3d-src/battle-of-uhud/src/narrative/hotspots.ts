@@ -1,11 +1,13 @@
 import type { FreeSceneId, HotspotDefinition, HotspotId, ViewpointId, WorldSnapshot } from '../core/types';
-import { CAVALRY_ROUTE, GORGE, HAMRA_ROAD, HILL, LOCATIONS, MARCH_ROUTE, WADI, pointOnPolyline, uhudFootZ } from '../world/layout';
+import { CAVALRY_ROUTE, GORGE, HAMRA_ROAD, HILL, LOCATIONS, MARCH_ROUTE, WADI, closestOnPolyline, pointOnPolyline, uhudFootZ } from '../world/layout';
 
 const ROUTE_MARK = pointOnPolyline(MARCH_ROUTE, MARCH_ROUTE.length - 480);
 const CAV_MARK = CAVALRY_ROUTE.pts[4];
-const WADI_MARK = pointOnPolyline(WADI, 1760);
+const WADI_MARK = pointOnPolyline(WADI, closestOnPolyline(WADI, 330, 105).u);
 const GORGE_MARK = pointOnPolyline(GORGE, 70);
-const HAMRA_MARK = pointOnPolyline(HAMRA_ROAD, 700);
+const HAMRA_MARK = pointOnPolyline(HAMRA_ROAD, 420);
+/** On the road from Medina, where one leaves its houses behind. */
+const TOWN_MARK = pointOnPolyline(MARCH_ROUTE, 430);
 
 /**
  * Interactive places and groups. Text lives in the locale bundle
@@ -64,11 +66,11 @@ export const VIEWPOINTS: readonly Viewpoint[] = [
   vp('believers', -60, -176, LOCATIONS.qurayshLine.x, LOCATIONS.qurayshLine.z),
   vp('archersHill', 4, -4, LOCATIONS.qurayshLine.x, LOCATIONS.qurayshLine.z, -3),
   vp('gorge', GORGE_MARK.x, GORGE_MARK.z, -150, -60, -6),
-  vp('uhudSlope', 170, -380, -220, -40, -8),
+  vp('uhudSlope', LOCATIONS.uhudSlope.x, LOCATIONS.uhudSlope.z, -220, -40, -8),
   vp('qurayshCamp', -690, 250, LOCATIONS.qurayshCamp.x, LOCATIONS.qurayshCamp.z),
   vp('wadi', WADI_MARK.x, WADI_MARK.z, -500, 210),
   vp('shawt', LOCATIONS.shawt.x + 6, LOCATIONS.shawt.z - 6, 0, -300, 3),
-  vp('medina', 380, 2640, LOCATIONS.medina.x, LOCATIONS.medina.z),
+  vp('medina', TOWN_MARK.x, TOWN_MARK.z, LOCATIONS.medina.x, LOCATIONS.medina.z),
 ];
 
 export const VIEWPOINT_IDS: readonly ViewpointId[] = VIEWPOINTS.map((v) => v.id);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Obstacle } from '../../controls/solid/solids';
 import type { FrameContext, QualityProfile } from '../../core/types';
 import { Flora, type Plant, type PlantKind } from '../../plants/Flora';
 import { Grass } from '../../plants/Grass';
@@ -56,6 +57,10 @@ export class Vegetation {
       this.grass = new Grass({ uniforms, count, map: this.map, bounds: MEADOW, flowers: false, ground });
       this.object.add(this.grass.mesh);
     } else this.grass = null;
+  }
+
+  get solids(): Obstacle[] {
+    return [...this.shores.solids, ...this.valley.solids];
   }
 
   update(ctx: FrameContext): void {

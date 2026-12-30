@@ -5,18 +5,19 @@
  * (ways, lava, beds of valleys, gardens) is read from the rasters of cover.ts, so that it
  * is as sharp far away as close by.
  */
-import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, Group, LinearFilter, Mesh, MeshStandardMaterial, RedFormat, ShaderChunk, Sphere, UnsignedByteType, Vector3 } from 'three';
+import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, Group, LinearFilter, Mesh, MeshStandardMaterial, RedFormat, ShaderChunk, Sphere, UnsignedByteType, Vector3, Vector4 } from 'three';
 import type { FrameContext, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
+import { era } from '../core/era';
 import { clamp01, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
 import { GROUND_GLSL } from '../gfx/ground';
 import { NIGHT_LIGHT_GLSL, nightUniforms } from '../gfx/nightLight';
-import { COARSE, FINE, bedAt, lavaAt } from './cover';
+import { COARSE, DITCH_SPAN, FINE, bedAt, ditchAt, ditchMap, dugAt, lavaAt } from './cover';
 import { buildAxisRegions } from './gridAxis';
 import { LAND_SHADE_GLSL, heightMap } from './landShade';
 import { WORLD } from './map/geography';
-import { baseLevel, terrainHeight } from './terrainHeight';
+import { BANK, DITCH, baseLevel, terrainHeight } from './terrainHeight';
 
 const tint = new SimplexNoise2D(911);
 
@@ -97,6 +98,22 @@ const SURFACE = /* glsl */ `
   c = mix(c, mix(soilA, soilB, 0.42) * (0.84 + 0.3 * gd1.b) * (0.9 + 0.2 * gdBroad.r) * mix(1.0, 0.8, lava), trod * 0.82);
   gdBump *= 1.0 - 0.45 * trod;
   gdBump *= 1.0 + 0.5 * lava * (1.0 - trod);
+#ifdef DITCH
+  vec2 ditchUv = (wp.xz - uDitchAt.xy) * uDitchAt.zw;
+  if (max(abs(ditchUv.x - 0.5), abs(ditchUv.y - 0.5)) < 0.5) {
+    // Damp earth from below lies on the bank; the floor of the trench is dark.
+    vec2 q = texture2D(uDitch, ditchUv).rg;
+    float off = (q.r * 2.0 - 1.0) * ${DITCH_SPAN.toFixed(1)} + (gd2.b - 0.5) * 0.9 * gdMid;
+    float heap = q.g * smoothstep(${(BANK.half + 0.6).toFixed(1)}, ${(BANK.half - 1.4).toFixed(1)}, abs(off - ${BANK.mid.toFixed(1)}));
+    float cut = q.g * smoothstep(${(DITCH.top + 0.3).toFixed(1)}, ${(DITCH.top - 1.3).toFixed(1)}, abs(off));
+    c = mix(c, mix(${rock(0xc09a6b)}, ${rock(0xa07a50)}, gdPatchy.b) * (0.8 + 0.36 * gd1.b), heap * 0.75);
+    c = mix(c, mix(${rock(0x86643f)}, ${rock(0x6b4d31)}, gdPatchy.g) * (0.78 + 0.4 * gd1.b), cut * 0.85);
+#ifdef UNDER
+    // Far off the ground is too coarse to be cut into: the shade in the trench is painted.
+    c *= mix(1.0, 0.5, cut);
+#endif
+  }
+#endif
   c *= vAoGreen.x * 1.2;
   diffuseColor.rgb = c;
 }
@@ -106,16 +123,18 @@ const LONG = `#ifdef LONG_SHADOWS\nvarying float vLandShade;\n${LAND_SHADE_GLSL}
 /** How far a point of the coarse ground lies under the fine squares: 1 well within them. */
 const UNDER = `#ifdef UNDER\nuniform sampler2D uUnder;\nuniform vec4 uUnderAt;\nvarying float vUnder;\n#endif`;
 
-function groundMaterial(u: SharedUniforms, land: DataTexture | null, under: DataTexture | null, cover: readonly [DataTexture, DataTexture]): MeshStandardMaterial {
+type DitchMap = ReturnType<typeof ditchMap>;
+
+function groundMaterial(u: SharedUniforms, land: DataTexture | null, under: DataTexture | null, cover: readonly [DataTexture, DataTexture], ditch: DitchMap | null): MeshStandardMaterial {
   const mat = new MeshStandardMaterial({ roughness: 0.96, metalness: 0 });
-  mat.defines = { ...mat.defines, ...(land ? { LONG_SHADOWS: '' } : {}), ...(under ? { UNDER: '' } : {}) };
+  mat.defines = { ...mat.defines, ...(land ? { LONG_SHADOWS: '' } : {}), ...(under ? { UNDER: '' } : {}), ...(ditch ? { DITCH: '' } : {}) };
   mat.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { uNoiseTex: u.uNoiseTex, uGroundTex: u.uGroundTex, uRockTex: u.uRockTex, uKeyDir: u.uKeyDir, uLandTex: { value: land }, uCover: { value: cover[0] }, uCoverFar: { value: cover[1] }, uUnder: { value: under }, uUnderAt: { value: UNDER_AT } }, nightUniforms(u));
+    Object.assign(shader.uniforms, { uNoiseTex: u.uNoiseTex, uGroundTex: u.uGroundTex, uRockTex: u.uRockTex, uKeyDir: u.uKeyDir, uLandTex: { value: land }, uCover: { value: cover[0] }, uCoverFar: { value: cover[1] }, uUnder: { value: under }, uUnderAt: { value: UNDER_AT } }, ditch ? { uDitch: { value: ditch.map }, uDitchAt: { value: new Vector4(...ditch.at) } } : {}, nightUniforms(u));
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\nattribute vec2 aAoGreen;\nvarying vec3 vGroundPos;\nvarying vec3 vGroundNor;\nvarying vec2 vAoGreen;\n${LONG}\n${UNDER}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvGroundPos = position;\nvGroundNor = normal;\nvAoGreen = aAoGreen;\n#ifdef LONG_SHADOWS\nvLandShade = landShade(position);\n#endif\n#ifdef UNDER\nvec2 underUv = (position.xz - uUnderAt.xy) * uUnderAt.zw;\nvUnder = max(abs(underUv.x - 0.5), abs(underUv.y - 0.5)) < 0.5 ? texture2D(uUnder, underUv).r : 0.0;\ntransformed.y -= smoothstep(0.5, 0.95, vUnder) * 7.0;\n#endif`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vGroundPos;\nvarying vec3 vGroundNor;\nvarying vec2 vAoGreen;\nuniform sampler2D uCover;\nuniform sampler2D uCoverFar;\n${GROUND_GLSL}\n${NIGHT_LIGHT_GLSL}\n#ifdef LONG_SHADOWS\nvarying float vLandShade;\n#endif\n#ifdef UNDER\nvarying float vUnder;\n#endif`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vGroundPos;\nvarying vec3 vGroundNor;\nvarying vec2 vAoGreen;\nuniform sampler2D uCover;\nuniform sampler2D uCoverFar;\n#ifdef DITCH\nuniform sampler2D uDitch;\nuniform vec4 uDitchAt;\n#endif\n${GROUND_GLSL}\n${NIGHT_LIGHT_GLSL}\n#ifdef LONG_SHADOWS\nvarying float vLandShade;\n#endif\n#ifdef UNDER\nvarying float vUnder;\n#endif`)
       .replace('#include <color_fragment>', SURFACE)
       .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(normalize(normalize(vGroundNor) + gdBump), 0.0)).xyz);')
       .replace(
@@ -124,7 +143,7 @@ function groundMaterial(u: SharedUniforms, land: DataTexture | null, under: Data
       )
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * nightGlow(vGroundPos, normalize(normalize(vGroundNor) + gdBump * 0.7), 0.0);');
   };
-  mat.customProgramCacheKey = () => `ground:${land ? 1 : 0}:${under ? 1 : 0}`;
+  mat.customProgramCacheKey = () => `ground:${land ? 1 : 0}:${under ? 1 : 0}:${ditch ? 1 : 0}`;
   return mat;
 }
 
@@ -241,6 +260,19 @@ interface Fine {
   j: number;
   mesh: Mesh;
   heights: Float32Array;
+  /** Quads along its side. */
+  n: number;
+}
+
+/** Whether the trench runs through a square, which must then be finer. */
+function trenched(i: number, j: number): boolean {
+  for (let q = 0; q <= 12; q++) {
+    for (let p = 0; p <= 12; p++) {
+      const [x, z] = [X0 + (i + p / 12) * SQUARE, Z0 + (j + q / 12) * SQUARE];
+      if (Math.abs(ditchAt(x, z)) < 14 && dugAt(x, z) > 0) return true;
+    }
+  }
+  return false;
 }
 
 /** One fine square, with a strip hanging from its edges. */
@@ -322,11 +354,14 @@ export class Terrain implements SceneModule {
   private readonly near: MeshStandardMaterial;
   private readonly land: DataTexture | null;
   private readonly cover: readonly [DataTexture, DataTexture];
+  /** Where the trench runs; only after the Prophet's arrival. */
+  private readonly ditch: DitchMap | null;
   private readonly under: DataTexture;
   private readonly mask = new Uint8Array(SX * SZ);
   private readonly squares = new Map<number, Fine>();
   /** Quads along the side of a fine square, and how far away they are drawn. */
   private readonly n: number;
+  private readonly fineN: number;
   private readonly reach: number;
   private readonly shadows: boolean;
 
@@ -335,6 +370,7 @@ export class Terrain implements SceneModule {
     const q = opts.quality;
     this.shadows = q.shadows;
     this.n = Math.round(SQUARE / q.patchCell);
+    this.fineN = q.level === 'high' ? 84 : q.level === 'medium' ? 62 : 40;
     this.reach = q.level === 'high' ? 330 : q.level === 'medium' ? 250 : 180;
     this.land = q.level === 'low' ? null : heightMap();
     this.cover = [FINE.texture(), COARSE.texture()];
@@ -342,8 +378,9 @@ export class Terrain implements SceneModule {
     this.under.unpackAlignment = 1;
     this.under.magFilter = this.under.minFilter = LinearFilter;
     this.under.wrapS = this.under.wrapT = ClampToEdgeWrapping;
-    this.far = groundMaterial(opts.uniforms, this.land, this.under, this.cover);
-    this.near = groundMaterial(opts.uniforms, this.land, null, this.cover);
+    this.ditch = era() === 'after' ? ditchMap() : null;
+    this.far = groundMaterial(opts.uniforms, this.land, this.under, this.cover, this.ditch);
+    this.near = groundMaterial(opts.uniforms, this.land, null, this.cover, this.ditch);
     const cell = q.corridorCell;
     const ax = buildAxisRegions([[WORLD.x0, WORLD.x1, cell]], 1.09, -15000, 15000);
     const az = buildAxisRegions([[WORLD.z0, WORLD.z1, cell]], 1.09, -15000, 15000);
@@ -366,7 +403,7 @@ export class Terrain implements SceneModule {
     const [i, j] = [Math.floor(u), Math.floor(v)];
     const s = this.squares.get(j * SX + i);
     if (!s || i < 0 || j < 0 || i >= SX) return terrainHeight(x, z);
-    const { n } = this;
+    const { n } = s;
     const [a, b] = [(u - i) * n, (v - j) * n];
     const p = Math.min(n - 1, Math.floor(a));
     const q = Math.min(n - 1, Math.floor(b));
@@ -405,8 +442,9 @@ export class Terrain implements SceneModule {
     }
     want.sort((a, b) => a[0] - b[0]);
     for (const [, i, j] of want.slice(0, most)) {
-      const { geometry, heights } = fineSquare(i, j, this.n);
-      this.squares.set(j * SX + i, { i, j, heights, mesh: this.add(geometry, this.near, 'terrain-near', true) });
+      const n = trenched(i, j) ? this.fineN : this.n;
+      const { geometry, heights } = fineSquare(i, j, n);
+      this.squares.set(j * SX + i, { i, j, n, heights, mesh: this.add(geometry, this.near, 'terrain-near', true) });
       this.mask[j * SX + i] = 255;
       this.under.needsUpdate = true;
     }
@@ -436,6 +474,7 @@ export class Terrain implements SceneModule {
     this.near.dispose();
     this.land?.dispose();
     this.under.dispose();
+    this.ditch?.map.dispose();
     for (const t of this.cover) t.dispose();
     this.object.clear();
   }

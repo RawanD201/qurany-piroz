@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Obstacle } from '../../controls/Collision';
 import { clamp01 } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { DestructionState, FrameContext, QualityProfile } from '../../core/types';
@@ -194,6 +195,8 @@ export class Settlement {
   readonly smokeSources: THREE.Vector3[] = [];
   /** Every unit of the dwelling, for the dust it raises as it sinks. */
   readonly collapseSources: CollapseSource[] = [];
+  /** What stands about in the town besides its houses and walls: rooms on roofs, awnings, jars, benches … */
+  readonly solids: Obstacle[] = [];
   /** Warm light inside the storeroom nearest the camera. */
   readonly storeLight: THREE.PointLight;
   private readonly meshes: THREE.Mesh[] = [];
@@ -822,13 +825,19 @@ export class Settlement {
 
   // ---------------------------------------------------------------- town geometry
 
+  /** A solid part of a building: a block in its frame, from `from` to `to` metres above its foot. */
+  private part(b: Building, lx: number, lz: number, w: number, d: number, from: number, to: number): void {
+    const [x, z] = toWorld(b, lx, lz);
+    this.solids.push({ kind: 'rect', tag: 'part', x, z, hw: w / 2, hd: d / 2, rot: b.rot, y0: b.baseY + from, y1: b.baseY + to });
+  }
+
   private addBuilding(mb: MeshBuilder, b: Building): void {
     const rng = createRng(Math.floor(b.seed * 1e9) + b.id * 7919);
     const tint = TINTS[Math.floor(rng() * TINTS.length)];
     // Town units never sink; the pivot lets those near the dwelling tremble.
     mb.frame(b.x, b.baseY, b.z, b.rot, { ...STILL, pivot: [b.x, b.baseY, b.z] });
     if (b.kind === 'house') {
-      this.addRoom(mb, b.rooms[0], tint, rng, b.doorSide, b.doorOffset);
+      this.addRoom(mb, b, b.rooms[0], tint, rng, b.doorSide, b.doorOffset);
       if (rng() < 0.32 && b.rooms[0].h < 5.5) {
         // A small room on the roof.
         const r = b.rooms[0];
@@ -838,8 +847,9 @@ export class Settlement {
         const sz = rng() < 0.5 ? -1 : 1;
         const roof: Block = { lx: r.lx + sx * (r.w / 2 - rw / 2 - 0.25), lz: r.lz + sz * (r.d / 2 - rd / 2 - 0.25), w: rw, d: rd, h: 2.3 };
         mb.box(roof.lx, r.h + roof.h / 2, roof.lz, roof.w, roof.h, roof.d, tint, { grime: 0.1 });
+        this.part(b, roof.lx, roof.lz, roof.w + 0.3, roof.d + 0.3, r.h, r.h + roof.h);
         const f = face(roof, (sz < 0 ? 2 : 0) as Side);
-        this.doorAt(mb, f, 0, r.h, 0.9, 1.8);
+        this.doorAt(mb, b, f, 0, r.h, 0.9, 1.8);
       }
       if (rng() < 0.16) this.addAwning(mb, b, rng);
     } else {
@@ -853,10 +863,11 @@ export class Settlement {
       const dx = df.cx + (df.tx ? b.doorOffset : 0) - df.nx * 0.25;
       const dz = df.cz + (df.tx ? 0 : b.doorOffset) - df.nz * 0.25;
       mb.box(dx, lh - 0.12, dz, df.tx ? 2.3 : 0.7, 0.24, df.tx ? 0.7 : 2.3, WOOD);
+      this.part(b, dx, dz, df.tx ? 2.3 : 0.7, df.tx ? 0.7 : 2.3, lh - 0.24, lh + 0.1);
       for (const r of b.rooms) {
         // Rooms open onto the courtyard.
         const inward: Side = Math.abs(r.lz) > Math.abs(r.lx) ? (r.lz > 0 ? 0 : 2) : r.lx > 0 ? 3 : 1;
-        this.addRoom(mb, r, tint, rng, inward, (rng() - 0.5) * Math.max(0, (inward % 2 === 0 ? r.w : r.d) - 2.5) * 0.6);
+        this.addRoom(mb, b, r, tint, rng, inward, (rng() - 0.5) * Math.max(0, (inward % 2 === 0 ? r.w : r.d) - 2.5) * 0.6);
       }
       if (this.smokeSources.length < 16 && rng() < 0.3) {
         const r = b.rooms[0];
@@ -866,7 +877,7 @@ export class Settlement {
     }
   }
 
-  private addRoom(mb: MeshBuilder, r: Block, tint: THREE.Color, rng: () => number, doorSide: Side, doorOffset: number): void {
+  private addRoom(mb: MeshBuilder, b: Building, r: Block, tint: THREE.Color, rng: () => number, doorSide: Side, doorOffset: number): void {
     const t = tint.clone().multiplyScalar(0.94 + rng() * 0.08);
     mb.box(r.lx, (r.h - 0.7) / 2, r.lz, r.w, r.h + 0.7, r.d, t, { grime: 0.3 });
     // Parapet around the flat roof.
@@ -881,7 +892,7 @@ export class Settlement {
     }
     // Doorway.
     const f = face(r, doorSide);
-    this.doorAt(mb, f, doorOffset, 0, 1.05, Math.min(2.05, r.h - 0.6));
+    this.doorAt(mb, b, f, doorOffset, 0, 1.05, Math.min(2.05, r.h - 0.6));
     // Small windows high on the walls; some are lit at night.
     for (let s = 0 as Side; s < 4; s = (s + 1) as Side) {
       const fs = face(r, s);
@@ -905,6 +916,7 @@ export class Settlement {
       for (const s of long) {
         const fs = face(r, s);
         const n = Math.floor(fs.len / 1.1);
+        this.part(b, fs.cx + fs.nx * 0.22, fs.cz + fs.nz * 0.22, fs.tx ? fs.len : 0.44, fs.tx ? 0.44 : fs.len, r.h - 0.4, r.h - 0.24);
         for (let i = 0; i < n; i++) {
           const off = ((i + 0.5) / n - 0.5) * fs.len;
           const cx = fs.cx + (fs.tx ? off : 0) + fs.nx * 0.22;
@@ -915,11 +927,12 @@ export class Settlement {
     }
   }
 
-  private doorAt(mb: MeshBuilder, f: FaceInfo, offset: number, y0: number, width: number, height: number): void {
+  private doorAt(mb: MeshBuilder, b: Building, f: FaceInfo, offset: number, y0: number, width: number, height: number): void {
     const cx = f.cx + (f.tx ? offset : 0) + f.nx * 0.04;
     const cz = f.cz + (f.tx ? 0 : offset) + f.nz * 0.04;
     mb.box(cx, y0 + height / 2, cz, f.tx ? width : 0.1, height, f.tx ? 0.1 : width, DOOR, { top: false });
     mb.box(cx + f.nx * 0.05, y0 + height + 0.1, cz + f.nz * 0.05, f.tx ? width + 0.5 : 0.22, 0.18, f.tx ? 0.22 : width + 0.5, WOOD);
+    this.part(b, cx + f.nx * 0.05, cz + f.nz * 0.05, f.tx ? width + 0.5 : 0.24, f.tx ? 0.24 : width + 0.5, y0 + height, y0 + height + 0.2);
   }
 
   private addAwning(mb: MeshBuilder, b: Building, rng: () => number): void {
@@ -930,10 +943,12 @@ export class Settlement {
     const cx = f.cx + (f.tx ? b.doorOffset : 0) + (f.nx * depth) / 2;
     const cz = f.cz + (f.tx ? 0 : b.doorOffset) + (f.nz * depth) / 2;
     mb.box(cx, 2.55, cz, f.tx ? width : depth, 0.05, f.tx ? depth : width, cloth);
+    this.part(b, cx, cz, f.tx ? width : depth, f.tx ? depth : width, 2.5, 2.6);
     for (const s of [-1, 1]) {
       const px = f.cx + (f.tx ? b.doorOffset + s * (width / 2 - 0.1) : 0) + f.nx * (depth - 0.1);
       const pz = f.cz + (f.tx ? 0 : b.doorOffset + s * (width / 2 - 0.1)) + f.nz * (depth - 0.1);
       mb.box(px, 1.25, pz, 0.08, 2.5, 0.08, WOOD);
+      this.part(b, px, pz, 0.08, 0.08, 0, 2.5);
     }
   }
 
@@ -1036,6 +1051,14 @@ export class Settlement {
         new THREE.Vector3(s, s, s),
       );
       kinds[k].list.push(m);
+      const geo = kinds[k].geo;
+      geo.computeBoundingBox();
+      const { min, max } = geo.boundingBox as THREE.Box3;
+      const y = sampleGrid(grid, x, z);
+      // A basket is no higher than a step, but nobody walks through it.
+      const y1 = y + Math.max(0.45, max.y * s);
+      if (k >= 2 && k !== 3) this.solids.push({ kind: 'rect', tag: 'prop', x, z, hw: max.x * s, hd: max.z * s, rot, y0: y - 1, y1 });
+      else this.solids.push({ kind: 'circle', tag: 'prop', x, z, r: Math.max(max.x, -min.x) * s, y0: y - 1, y1 });
     };
     for (const b of buildings()) {
       const d = doorWorld(b);

@@ -6,13 +6,15 @@ import { Collision } from '../controls/Collision';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { Bodies } from '../controls/solid/bodies';
+import { CameraGuard } from '../controls/solid/guard';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, damp, degToRad, easeInOutSine } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
 import type { FollowSubject, FrameContext, HotspotId, QualityLevel, QualityProfile, Settings, TimelineEvent, ViewpointId, WorldControl, WorldSnapshot } from '../core/types';
 import { HotspotMarkers } from '../interaction/HotspotMarkers';
 import { Picker } from '../interaction/Picker';
-import { CameraRig } from '../narrative/CameraRig';
+import { CAMERA_ROOM, CameraRig } from '../narrative/CameraRig';
 import { CHAPTERS, COMPANION_AT, DESTRUCTION_CHAPTER, FREE_START, OWNER_AT } from '../narrative/chapters';
 import { Director } from '../narrative/Director';
 import { HOTSPOTS, VIEWPOINTS, VIEWPOINT_IDS } from '../narrative/hotspots';
@@ -95,6 +97,10 @@ export class App {
   private markers!: HotspotMarkers;
   private input!: InputManager;
   private collision!: Collision;
+  /** Where the two men are at this moment. */
+  private readonly bodies = new Bodies();
+  /** Keeps the story's camera out of everything. */
+  private guard!: CameraGuard;
   private player!: PlayerController;
   private picker!: Picker;
   private rig!: CameraRig;
@@ -228,6 +234,9 @@ export class App {
     this.collision = new Collision(grid, () => this.ruin, this.quality.palmRows);
     const ground = (x: number, z: number) => this.collision.groundHeight(x, z);
     this.characters = new Characters(ground);
+    for (const part of [this.vines, this.palms, this.crops, this.structures, this.characters]) this.collision.add(part.solids);
+    this.collision.bodies = this.bodies;
+    this.guard = new CameraGuard(this.collision, CAMERA_ROOM);
     this.scene.add(this.characters.object);
 
     this.ui.setLoading(0.8, t('loading.effects'));
@@ -257,7 +266,7 @@ export class App {
       groundHeight: ground,
       ruin: () => this.ruin,
     });
-    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out), guard: this.guard });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -336,6 +345,11 @@ export class App {
     this.shared.uRuin.value = this.ruin;
   }
 
+  private enterBodies(): void {
+    this.bodies.begin();
+    this.characters.enter(this.bodies);
+  }
+
   // ======================================================================== world facade
 
   private readonly world: WorldControl = {
@@ -345,6 +359,7 @@ export class App {
       this.characters.place('owner', s.owner);
       this.characters.place('companion', s.companion);
       this.characters.setWorkersVisible(s.workers);
+      this.enterBodies();
       this.effects.reset();
       this.ui?.showKeyVerse(null);
     },
@@ -436,11 +451,12 @@ export class App {
       this.characters.place('owner', snap.owner);
       this.characters.place('companion', snap.companion);
       this.characters.setWorkersVisible(snap.workers);
+      this.enterBodies();
     }
     this.setRuin(ruin);
     this.ui.setGardenState(ruin);
     if (announce) this.ui.toast(ruined ? t('toast.ruined') : t('toast.flourishing'));
-    if (this.player.ensureValidPosition()) this.ui.toast(t('toast.moved'));
+    if (this.player.ensureValidPosition(true)) this.ui.toast(t('toast.moved'));
   }
 
   // ======================================================================== UI actions
@@ -714,6 +730,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.guard.keep(this.camera.position, realDt * speed);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -767,6 +784,7 @@ export class App {
     this.env.update(ctx);
     this.vines.update(ctx);
     this.characters.update(ctx);
+    this.enterBodies();
     this.effects.update(ctx, { wind: this.env.timeOfDay.wind, daylight: this.env.timeOfDay.daylight, ruin: this.ruin });
     this.markers.update(ctx);
 

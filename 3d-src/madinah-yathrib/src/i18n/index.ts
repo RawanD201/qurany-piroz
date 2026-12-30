@@ -1,16 +1,21 @@
 /**
  * Locale registry. Bundled languages: English (en), Central Kurdish / Sorani
  * (ckb) and Arabic (ar). Each language has src/i18n/<lang>/ui.ts and
- * places.ts with the same shapes as the English files.
+ * places.ts with the same shapes as the English files, and later.ts with what is said
+ * instead about the oasis after the Prophet's arrival (core/era.ts).
  *
  * The language is chosen by `?lang=`, then the visitor's saved choice (shared
  * by every simulation on the site), then the browser's languages, then English.
  */
+import { era } from '../core/era';
 import type { PlaceId } from '../world/places';
+import { later as arLater } from './ar/later';
 import { places as arPlaces } from './ar/places';
 import { ui as arUi } from './ar/ui';
+import { later as ckbLater } from './ckb/later';
 import { places as ckbPlaces } from './ckb/places';
 import { ui as ckbUi } from './ckb/ui';
+import { later as enLater } from './en/later';
 import { places as enPlaces } from './en/places';
 import { ui as enUi } from './en/ui';
 
@@ -18,6 +23,11 @@ import { ui as enUi } from './en/ui';
 type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
 
 export type UiStrings = Widen<typeof enUi>;
+type Later = typeof enLater;
+export interface LaterTexts {
+  ui: Widen<Later['ui']>;
+  places: Readonly<Record<keyof Later['places'], readonly [name: string, note: string]>>;
+}
 /** Name and short note of every place. */
 export type PlaceTexts = Readonly<Record<PlaceId, readonly [name: string, note: string]>>;
 
@@ -28,12 +38,13 @@ export interface LocaleBundle {
   digits: 'latn' | 'arab';
   ui: UiStrings;
   places: PlaceTexts;
+  later: LaterTexts;
 }
 
 const BUNDLES: Record<string, LocaleBundle> = {
-  en: { lang: 'en', dir: 'ltr', digits: 'latn', ui: enUi, places: enPlaces },
-  ckb: { lang: 'ckb', dir: 'rtl', digits: 'arab', ui: ckbUi, places: ckbPlaces },
-  ar: { lang: 'ar', dir: 'rtl', digits: 'arab', ui: arUi, places: arPlaces },
+  en: { lang: 'en', dir: 'ltr', digits: 'latn', ui: enUi, places: enPlaces, later: enLater },
+  ckb: { lang: 'ckb', dir: 'rtl', digits: 'arab', ui: ckbUi, places: ckbPlaces, later: ckbLater },
+  ar: { lang: 'ar', dir: 'rtl', digits: 'arab', ui: arUi, places: arPlaces, later: arLater },
 };
 
 /** Languages offered, in the order they appear in the language picker. */
@@ -105,8 +116,28 @@ export function chooseLanguage(code: LanguageCode): void {
   window.location.replace(url.toString());
 }
 
+/** The texts of a language as they are after the Prophet's arrival. */
+function inLaterTime(b: LocaleBundle): LocaleBundle {
+  const { ui, places, later } = b;
+  const t = later.ui;
+  return {
+    ...b,
+    places: { ...places, ...later.places },
+    ui: {
+      ...ui,
+      app: { ...ui.app, documentTitle: t.documentTitle },
+      intro: { ...ui.intro, lead: t.lead, walkHint: t.walkHint, depiction: t.depiction },
+      map: { ...ui.map, canvas: t.canvas },
+      sky: { ...ui.sky, note: t.skyNote },
+      about: { ...ui.about, purpose: t.purpose, sure: t.sure, building: t.building, people: t.people, texts: t.texts },
+    },
+  };
+}
+
+/** Sets the language, and with it the texts for the time that is shown. */
 export function setLocale(lang: string): void {
-  current = BUNDLES[lang] ?? BUNDLES.en;
+  const b = BUNDLES[lang] ?? BUNDLES.en;
+  current = era() === 'after' ? inLaterTime(b) : b;
   if (typeof document !== 'undefined') {
     document.documentElement.lang = current.lang;
     document.documentElement.dir = current.dir;

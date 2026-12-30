@@ -504,6 +504,9 @@ kbd {
 .mk-lang { display: flex; flex-wrap: wrap; gap: 8px; }
 .mk-lang-btn { min-height: 40px; padding: 2px 16px; font-family: Vazirmatn, system-ui, sans-serif; }
 .mk-ui .mk-lang-btn[aria-pressed='true'] { border-color: var(--mk-accent); color: var(--mk-accent); }
+.mk-era { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-era-btn { justify-content: flex-start; min-height: 52px; padding: 6px 18px; border-radius: 14px; text-align: start; }
+.mk-ui .mk-era-btn[aria-pressed='true'] { border-color: var(--mk-accent); color: var(--mk-accent); background: rgba(239, 192, 116, 0.12); }
 .mk-exit {
   display: inline-flex;
   align-items: center;
@@ -647,6 +650,7 @@ kbd {
 .mk-kind-house { background: #6b665c; }
 .mk-kind-market { background: #2f55b8; }
 .mk-kind-sacred { background: #9a7412; }
+.mk-kind-idol { background: #a03a3a; }
 .mk-on-map { display: flex; align-items: center; gap: 10px; }
 .mk-place-note { font-size: 1.05em; }
 
@@ -764,6 +768,7 @@ button.mk-map-name:hover { color: var(--mk-accent); }
   .mk-map-name { flex-basis: 100%; }
   .mk-intro-actions { width: 100%; }
   .mk-btn-big { width: 100%; }
+  .mk-era-btn { width: 100%; }
 }
 
 @media (max-height: 480px) and (min-width: 621px) {

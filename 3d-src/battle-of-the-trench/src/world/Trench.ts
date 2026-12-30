@@ -30,11 +30,12 @@ import {
   Quaternion,
   Vector3,
 } from 'three';
-import type { FrameContext, Interactable, QualityProfile, SceneModule } from '../core/types';
+import type { EnvState, FrameContext, Interactable, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
+import { createEnv } from '../core/env';
 import { smoothstep } from '../core/math';
 import { worldNoise } from '../core/noise';
-import { RAMPS, TRENCH, TRENCH_ROCK, trenchSlope, trenchZ } from './layout';
+import { RAMPS, TRENCH, TRENCH_ROCK, isDug, trenchSlope, trenchZ } from './layout';
 import {
   baseHeight,
   digFraction,
@@ -45,7 +46,7 @@ import {
   trenchEnds,
   trenchProfile,
 } from './terrainHeight';
-import { groundAlbedoGlsl, groundColor } from './Terrain';
+import { GROUND_HEADER, groundAlbedoGlsl, groundColor, groundUniforms } from './Terrain';
 import { BASALT_GLSL, EARTH_GLSL, GROUND_GLSL, patchSurface } from './shaders';
 
 export interface TrenchOptions {
@@ -60,7 +61,7 @@ const SECTION: readonly number[] = [
   20, 23.5, 28, 33.5, 40,
 ];
 
-/** Where the trench meets the lava fields, the strip runs on a little to cover the terrain cut. */
+/** At both ends the strip runs on a little to cover the terrain cut. */
 const OVERRUN = 22;
 
 const DIG_VERTEX_HEADER = /* glsl */ `
@@ -91,9 +92,20 @@ const DIG_NORMAL = /* glsl */ `
 }
 `;
 
+/** How far the hard rock has come to light, and how far it is broken (0..1). */
+function rockState(dig: number): { exposed: number; broken: number } {
+  const x = TRENCH_ROCK[0];
+  return { exposed: smoothstep(0.35, 0.5, digFraction(x, dig) * trenchEnds(x)), broken: smoothstep(0.58, 0.66, dig) };
+}
+
 export class Trench implements SceneModule {
   readonly object = new Group();
   readonly interactables: Interactable[] = [];
+  /** The hard rock while it stands in the trench, then its rubble. */
+  readonly obstacles: Obstacle[] = [];
+  /** The two sides of the trench once it is deep: whoever works or walks beside it does not step over the edge. */
+  readonly walls: Obstacle[] = [];
+  private env: Readonly<EnvState> = createEnv();
   private readonly material: MeshStandardMaterial;
   private readonly geometries: BufferGeometry[] = [];
   private readonly pegs: InstancedMesh;
@@ -118,7 +130,8 @@ export class Trench implements SceneModule {
       uniforms: U,
       key: 'bt-trench',
       functions: GROUND_GLSL + BASALT_GLSL + EARTH_GLSL,
-      fragmentHeader: 'varying float vRock;\nvarying float vDug;\nvarying float vDepth;',
+      fragmentHeader: `${GROUND_HEADER}\nvarying float vRock;\nvarying float vDug;\nvarying float vDepth;`,
+      extra: groundUniforms(),
       albedo: `${groundAlbedoGlsl()}
   if (vDug > 0.001) {
     float he;
@@ -153,6 +166,7 @@ export class Trench implements SceneModule {
     this.pegMat = new MeshStandardMaterial({ color: new Color().setHex(0x6b5038), roughness: 0.9 });
     const pegList: Array<[number, number]> = [];
     for (let x = TRENCH.x0 + 6; x < TRENCH.x1 - 6; x += 9) {
+      if (!isDug(x, 6)) continue;
       for (const side of [-1, 1]) {
         const s = trenchSlope(x);
         const k = 1 / Math.sqrt(1 + s * s);
@@ -212,6 +226,28 @@ export class Trench implements SceneModule {
       this.object.add(o);
     }
 
+    const [rx, rz] = TRENCH_ROCK;
+    const depth = groundHeight(rx, rz, 1);
+    this.obstacles.push(
+      { kind: 'circle', x: rx, z: rz, r: 2.05, top: depth + 5, when: () => rockState(this.env.dig).exposed > 0.01 && rockState(this.env.dig).broken < 0.6 },
+      { kind: 'circle', x: rx, z: rz, r: 1.75, top: depth + 0.9, when: () => rockState(this.env.dig).broken >= 0.6 },
+    );
+
+    const middle = (TRENCH.floor + TRENCH.rim) / 2;
+    for (let x = TRENCH.x0 + 3; x < TRENCH.x1; x += 6) {
+      if (!isDug(x)) continue;
+      const s = trenchSlope(x);
+      const k = 1 / Math.sqrt(1 + s * s);
+      for (const side of [-1, 1]) {
+        // The ramps lead down on the south side.
+        if (side === 1 && rampWeight(x) > 0.02) continue;
+        this.walls.push({
+          kind: 'box', x: x - s * k * middle * side, z: trenchZ(x) + k * middle * side, halfX: 3.2, halfZ: (TRENCH.rim - TRENCH.floor) / 2, yaw: -Math.atan(s),
+          when: () => digFraction(x, this.env.dig) * trenchEnds(x) > 0.15,
+        });
+      }
+    }
+
     // ---- Pick proxies ---------------------------------------------------------------
     const proxyGeo = new BoxGeometry(1, 1, 1);
     this.geometries.push(proxyGeo);
@@ -237,6 +273,7 @@ export class Trench implements SceneModule {
       });
     }
     for (let x = TRENCH.x0 + 30; x < TRENCH.x1 - 30; x += 60) {
+      if (!isDug(x + 30)) continue;
       const z = trenchZ(x + 30);
       const p = new Mesh(proxyGeo, this.proxyMat);
       p.position.set(x + 30, baseHeight(x + 30, z) - 1.5, z);
@@ -346,9 +383,8 @@ export class Trench implements SceneModule {
     this.pegs.visible = env.dig < 0.12 && env.diggers > 0.05;
     // The rock shows in its section once the work reaches it, then breaks up.
     const [rx, rz] = TRENCH_ROCK;
-    const k = digFraction(rx, env.dig) * trenchEnds(rx);
-    const exposed = smoothstep(0.35, 0.5, k);
-    const broken = smoothstep(0.58, 0.66, env.dig);
+    this.env = env;
+    const { exposed, broken } = rockState(env.dig);
     const floor = groundHeight(rx, rz, env.dig);
     this.rock.visible = exposed > 0.01 && broken < 0.99;
     const shrink = 1 - broken * 0.85;

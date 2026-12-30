@@ -17,7 +17,7 @@
     { key: 'muhammad', title: { en: 'The life of the Prophet Muhammad', ckb: 'ژیانی پێغەمبەر موحەممەد (د.خ)', ar: 'من السيرة النبوية' } },
   ];
 
-  // Makkah about 600 CE and Madinah about 622 CE are places to walk about in, not accounts. Each has
+  // Makkah about 600 CE and Madinah about 622 and 630 CE are places to walk about in, not accounts. Each has
   // a button of its own beside the Haram at the top of the sheet (their words are in i18n.js), and
   // they are listed here for the sync script.
   window.QPPlaces = [{ id: 'makkah-sixth-century' }, { id: 'madinah-yathrib' }];

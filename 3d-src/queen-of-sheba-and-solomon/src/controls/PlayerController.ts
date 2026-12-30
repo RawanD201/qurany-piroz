@@ -3,6 +3,7 @@ import type { ICollision, IPlayerController, InputSnapshot } from '../core/modul
 import type { SurfaceKind } from '../core/types';
 import { clamp, damp } from '../core/math';
 import { EYE_HEIGHT, SHEBA_X } from '../world/layout';
+import { PLAYER_RADIUS } from './Collision';
 import { Walker, clampPitch, wrapAngle, type Point, type WalkableGround } from './haram';
 
 /** An unhurried step, for the sound of the feet. */
@@ -46,12 +47,7 @@ export class PlayerController implements IPlayerController {
     const { collision } = this;
     const ground: WalkableGround = {
       groundHeight: (x, z) => collision.groundHeight(x, z),
-      isFree: (x, z) =>
-        collision.isWalkable(x, z) &&
-        collision.isWalkable(x + CLEARANCE, z) &&
-        collision.isWalkable(x - CLEARANCE, z) &&
-        collision.isWalkable(x, z + CLEARANCE) &&
-        collision.isWalkable(x, z - CLEARANCE),
+      isFree: (x, z) => collision.isFree(x, z, PLAYER_RADIUS + CLEARANCE),
     };
     return {
       walker: this.walker,

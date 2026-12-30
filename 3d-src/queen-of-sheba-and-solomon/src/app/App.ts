@@ -3,6 +3,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { everyone } from '../controls/solid/bodies';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -263,7 +264,11 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, ground, resolve: (id, out) => this.resolveMarker(id, out) });
     this.scene.add(this.markers.object);
 
-    this.collision = new Collision({ atSheba: () => this.shebaThrone.isPresent, atCourt: () => this.courtThrone.isPresent }, terrain);
+    const drawn = [...this.sheba.solids, ...this.court.solids, ...this.vegetation.solids];
+    const people = everyone(this.crowds, this.queen, this.solomon, this.hoopoe, this.birds);
+    this.collision = new Collision({ atSheba: () => this.shebaThrone.isPresent, atCourt: () => this.courtThrone.isPresent }, terrain, drawn, people);
+    this.crowds.room = (x, z) => !this.collision.blocked(x, z, 0.4, 0.12);
+    this.birds.room = (x, z, r) => this.collision.isFree(x, z, r, 0.24);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -295,7 +300,7 @@ export class App {
       getObstacles: () => this.collision.obstacles,
       groundHeight: ground,
     });
-    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out), air: this.collision, onCut: () => this.ui.flashCut() });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -373,6 +378,7 @@ export class App {
         this.audio.cue('glass');
       }
     };
+    this.queen.attendantsHeld = () => this.crowds.attendantsHeld;
     this.crowds.attendantsLeader = () => (this.queen.processionU >= 0 ? { path: PROCESSION_PATH, u: this.queen.processionU, moving: this.queen.walking } : null);
   }
 
@@ -524,8 +530,11 @@ export class App {
     this.speak(null);
     this.ui.showKeyVerse(null);
     this.lookFreely();
+    this.tmpV.copy(this.camera.position);
     if (spawn) this.player.teleport(spawn.x, spawn.z, degToRad(spawn.yawDeg), 0);
     else this.player.syncFromCamera(this.camera);
+    // From high up or far away one is set down on the ground: a cut, not a leap.
+    if (this.camera.position.distanceTo(this.tmpV) > 1.5) this.ui.flashCut();
     this.setMode('free');
     this.location = locationAt(this.player.position.x);
     this.ui.setFreeLocation(this.location);
@@ -889,6 +898,7 @@ export class App {
       if (this.transferDoneIn < 0 && this.mode === 'free') this.ui.toast(t('free.transferDone'));
     }
 
+    this.crowds.visitor = this.queen.visitor = this.mode === 'free' || this.mode === 'intro' ? this.player.position : null;
     this.shared.uTime.value = this.time;
     this.shared.uCameraPos.value.copy(cam);
 

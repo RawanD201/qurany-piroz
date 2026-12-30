@@ -115,3 +115,85 @@ export function placeOnRoute(headU: number, back: number, side: number, out: Pla
   out.u = u;
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// The moment a block is struck: about half of its men turn and run back
+// ---------------------------------------------------------------------------
+
+/** How fast they run (m/s), and how long somebody takes to step out of his file into the lane beside it (s). */
+export const FLEE_SPEED = 2.6;
+export const LANE_SECONDS = 0.45;
+/** They stop before they reach the block behind them, metres behind the middle of their own. */
+const FLEE_TO = UNIT_D / 2 + 7;
+
+export interface Soldier {
+  /** Place in the block: metres to the left of its middle, and behind it. */
+  side: number;
+  back: number;
+  seed: number;
+}
+
+export interface Flight {
+  /** Seconds after the block is struck at which he starts to run. */
+  start: number;
+  /** For how long he runs (s); 0: he stays where he is. */
+  seconds: number;
+  /** Metres to the left into the lane between two files. */
+  lane: number;
+  /** When he falls. */
+  fall: number;
+}
+
+const fract = (v: number): number => v - Math.floor(v);
+
+/** Where everyone of a block stands, file by file; each a little out of line. */
+export function blockSoldiers(u: Pick<UnitSlot, 'files' | 'rows'>, seeds: () => number): Soldier[] {
+  const out: Soldier[] = [];
+  for (let r = 0; r < u.rows; r++) {
+    for (let f = 0; f < u.files; f++) {
+      const seed = Math.fround(seeds());
+      out.push({
+        side: (f - (u.files - 1) / 2) * (UNIT_W / u.files) + (fract(seed * 91.7) - 0.5) * 0.3,
+        back: (r - (u.rows - 1) / 2) * (UNIT_D / u.rows) + (fract(seed * 53.3) - 0.5) * 0.4,
+        seed,
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Who runs, when and how far. Every file has the lane on its left to itself, the rearmost man
+ * starts first and gets furthest, so nobody runs through anybody. `men` as from blockSoldiers.
+ */
+export function flights(u: Pick<UnitSlot, 'files' | 'rows'>, men: readonly Soldier[]): Flight[] {
+  const out: Flight[] = men.map(({ seed }) => {
+    const seconds = fract(seed * 13.7) < 0.55 ? 1 + fract(seed * 29.1) * 3.5 : 0;
+    return { start: 0.2 + fract(seed * 3.7) * 2, seconds, lane: 0, fall: 0 };
+  });
+  const pitch = UNIT_W / u.files;
+  for (let f = 0; f < u.files; f++) {
+    const middle = (f - (u.files - 1) / 2 + 0.5) * pitch;
+    // From the rear to the front.
+    const run: number[] = [];
+    for (let r = u.rows - 1; r >= 0; r--) if (out[r * u.files + f].seconds > 0) run.push(r * u.files + f);
+    const starts = run.map((i) => out[i].start).sort((a, b) => a - b);
+    let end = FLEE_TO + 1.1;
+    run.forEach((i, k) => {
+      const reach = Math.min(FLEE_SPEED * out[i].seconds, end - 1.1 - men[i].back);
+      // Too little room to run: he stays.
+      const seconds = reach < 1 ? 0 : reach / FLEE_SPEED;
+      out[i] = { start: starts[k], seconds, lane: seconds ? middle - men[i].side : 0, fall: 0 };
+      if (seconds) end = men[i].back + reach;
+    });
+  }
+  out.forEach((o, i) => (o.fall = o.start + o.seconds + fract(men[i].seed * 17.3) * 1.2));
+  return out;
+}
+
+/** Where he is, `since` seconds after his block was struck (the shader in soldiers.ts does the same). */
+export function soldierAt(m: Soldier, f: Flight, since: number): { side: number; back: number; fallen: boolean } {
+  const run = Math.min(Math.max(since - f.start, 0), f.seconds);
+  const k = Math.min(1, run / LANE_SECONDS);
+  return { side: m.side + f.lane * k * k * (3 - 2 * k), back: m.back + run * FLEE_SPEED, fallen: since > f.fall };
+}

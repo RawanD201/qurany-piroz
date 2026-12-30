@@ -39,6 +39,14 @@ export interface FacadeFrame {
   fade: number;
 }
 
+/**
+ * The angle at which the mesh was built there: it goes from 0 to 2π, and the noise of the
+ * wall is not the same a full turn on. Whoever asks where the drawn rock is uses this one.
+ */
+export function drawnAngle(theta: number): number {
+  return theta - Math.floor(theta / (Math.PI * 2)) * Math.PI * 2;
+}
+
 export class MassifShape {
   readonly def: MassifDef;
   readonly cx: number;

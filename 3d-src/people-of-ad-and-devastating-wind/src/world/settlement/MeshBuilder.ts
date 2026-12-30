@@ -44,6 +44,18 @@ export interface WindowSpec {
   firstStorey?: number;
 }
 
+/** An upright box in the world, and the unit it falls with (if it does). */
+export interface SolidBox {
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+  rot: number;
+  y0: number;
+  y1: number;
+  unit: FallParams;
+}
+
 /**
  * Accumulates boxes (in a local frame placed in the world) into one
  * non-indexed geometry with world-scaled UVs, vertex colours, per-unit fall
@@ -66,6 +78,8 @@ export class MeshBuilder {
   private uvOff = 0;
   private params: FallParams = STILL;
   private axisAngle = 0;
+  /** What was built that one cannot pass through, beyond what the layout lists. */
+  readonly solids: SolidBox[] = [];
 
   /** Sets the local frame: origin, rotation about +y, and the unit's fall parameters. */
   frame(x: number, y: number, z: number, rot: number, params: FallParams = STILL): void {
@@ -88,6 +102,12 @@ export class MeshBuilder {
   /** Local -> world for the current frame. */
   world(lx: number, ly: number, lz: number): [number, number, number] {
     return [this.ox + lx * this.c + lz * this.s, this.oy + ly, this.oz - lx * this.s + lz * this.c];
+  }
+
+  /** Notes a box of the current unit (local centre and size) as solid. */
+  solid(cx: number, cy: number, cz: number, w: number, h: number, d: number): void {
+    const [x, y, z] = this.world(cx, cy, cz);
+    this.solids.push({ x, z, hw: w / 2, hd: d / 2, rot: Math.atan2(this.s, this.c), y0: y - h / 2, y1: y + h / 2, unit: this.params });
   }
 
   private wdir(nx: number, ny: number, nz: number): [number, number, number] {

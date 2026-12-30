@@ -218,14 +218,16 @@ export const CHAPTERS: readonly ChapterDefinition[] = [
       {
         kind: 'path',
         duration: 22,
-        points: [G(T.x + 3.6, 1.4, 1.2), G(T.x + 8, 3, 0.5), G(T.x + 14, 7, -1)],
+        // Out from under the arbor before it rises.
+        points: [G(T.x + 3.6, 1.4, 1.2), G(T.x + 9, 1.7, 0.7), G(T.x + 13.5, 2.3, 0), G(T.x + 17, 7, -1)],
         targets: [G(T.x, 1, -0.8), G(T.x, 1, -0.8), G(T.x - 2, 0.8, -0.6)],
         fov: 46,
       },
       {
         kind: 'path',
         duration: 26,
-        points: [G(T.x + 14, 7, -1), G(-40, 40, -60), G(20, 70, -120)],
+        // Over the gate, between the palms.
+        points: [G(T.x + 17, 7, -1), G(-62, 17, -5), G(-40, 40, -60), G(20, 70, -120)],
         targets: [G(T.x - 2, 0.8, -0.6), G(WEST.crossX, 0, 0), G(0, 0, 0)],
         fov: 52,
       },

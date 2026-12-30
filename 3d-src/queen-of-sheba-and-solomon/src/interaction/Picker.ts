@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Obstacle } from '../controls/Collision';
+import type { NamedObstacle } from '../controls/Collision';
 import type { IPicker } from '../core/modules';
 import type { HotspotId, PickResult } from '../core/types';
 import { COURT, SHEBA, locationAt, originX, towerHouses } from '../world/layout';
@@ -8,7 +8,7 @@ export interface PickerOptions {
   /** Objects (or groups) tagged with userData.hotspot: people, the throne, the hoopoe, markers… */
   getObjects: () => THREE.Object3D[];
   /** Walls, pillars and buildings as boxes. */
-  getObstacles: () => readonly Obstacle[];
+  getObstacles: () => readonly NamedObstacle[];
   groundHeight: (x: number, z: number) => number;
 }
 
@@ -80,7 +80,7 @@ export class Picker implements IPicker {
 
   private boxes(ray: THREE.Ray, maxDist: number): PickResult | null {
     let bestT = maxDist;
-    let bestO: Obstacle | null = null;
+    let bestO: NamedObstacle | null = null;
     const o = ray.origin;
     const d = ray.direction;
     for (const ob of this.opts.getObstacles()) {

@@ -1,8 +1,11 @@
 import type { ICollision } from '../core/modules';
 import type { SurfaceKind } from '../core/types';
-import { CAVE_BOUNDS, CAVE_ORIGIN, DOG, SLEEPERS, floorLocal, wallSDF } from '../world/cave/caveShape';
+import { CAVE_BOUNDS, CAVE_ORIGIN, DOG, SLEEPERS, caveSDF, floorLocal, inCaveBounds, wallSDF } from '../world/cave/caveShape';
 import { type HeightGrid, gridSlope, sampleGrid } from '../world/heightGrid';
-import { CITY, WALK_BOUNDS, cityBuildings, groundKind, standing, treePlacements, wallSegments } from '../world/layout';
+import { WALK_BOUNDS, groundKind } from '../world/layout';
+import type { Bodies } from './solid/bodies';
+import type { Air } from './solid/guard';
+import { type Solid, Solids } from './solid/solids';
 
 /** Radius of the walker (m). */
 export const PLAYER_RADIUS = 0.32;
@@ -15,57 +18,23 @@ export const RESPECT_DISTANCE = 3.6;
 /** Steepest walkable ground (rise over run). */
 const MAX_SLOPE = 0.95;
 
-interface Rect {
-  x: number;
-  z: number;
-  hw: number;
-  hd: number;
-  rot: number;
-  born: number;
-  gone: number;
-}
+/** What is no higher than this above the feet is stepped over. */
+const STEP = 0.36;
+/** Room a standing person needs above the ground. */
+const TALL = 1.8;
+/** Room left between the visitor's eyes and the rock of the cave. */
+const HEAD_ROOM = 0.22;
+/** The field of the cave is no exact distance: so much more of it is asked for than the ball is wide. */
+const SKIN = 1.6;
+/** The cliff rises no faster than this (rise over run). */
+const STEEPEST = 10;
 
-interface Circle {
-  x: number;
-  z: number;
-  r: number;
-  born: number;
-  gone: number;
-}
-
-const CELL = 8;
-const key = (cx: number, cz: number) => (cx + 4096) * 8192 + (cz + 4096);
-
-class Hash<T extends { x: number; z: number }> {
-  private readonly cells = new Map<number, T[]>();
-  constructor(items: T[], ext: (t: T) => number) {
-    for (const t of items) {
-      const e = ext(t);
-      for (let cx = Math.floor((t.x - e) / CELL); cx <= Math.floor((t.x + e) / CELL); cx++) {
-        for (let cz = Math.floor((t.z - e) / CELL); cz <= Math.floor((t.z + e) / CELL); cz++) {
-          const k = key(cx, cz);
-          let list = this.cells.get(k);
-          if (!list) this.cells.set(k, (list = []));
-          list.push(t);
-        }
-      }
-    }
-  }
-  query(x: number, z: number): T[] | undefined {
-    return this.cells.get(key(Math.floor(x / CELL), Math.floor(z / CELL)));
-  }
-}
-
-function insideRect(o: Rect, x: number, z: number, margin: number): boolean {
-  const c = Math.cos(o.rot);
-  const s = Math.sin(o.rot);
-  const dx = x - o.x;
-  const dz = z - o.z;
-  // Buildings are rotated by -rot about y (see City): undo it.
-  const lx = dx * c + dz * s;
-  const lz = -dx * s + dz * c;
-  return Math.abs(lx) < o.hw + margin && Math.abs(lz) < o.hd + margin;
-}
+/** Points of a ball around its middle, to find out whether it touches rock. */
+const BALL: ReadonlyArray<readonly [number, number, number]> = (() => {
+  const out: Array<[number, number, number]> = [];
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) out.push([x / Math.hypot(x, y, z), y / Math.hypot(x, y, z), z / Math.hypot(x, y, z)]);
+  return out;
+})();
 
 /** True if (local x, z) lies inside the cave's open space at body height (the "footprint"). */
 export function inCaveFootprint(lx: number, lz: number): boolean {
@@ -82,24 +51,41 @@ export function distanceToSleepers(lx: number, lz: number): number {
 }
 
 /**
- * Walkability and ground height: the terrain (steep cliffs block), the cave
- * (its floor and walls come from the same distance field as the mesh), the
- * respectful distance around the sleepers, the dog on the threshold, and the
- * city's buildings and the trunks of trees standing in the current year.
+ * Walkability, ground height and, for the cameras, the open air: the terrain
+ * (steep cliffs block), the cave (its floor, walls and roof come from the same
+ * distance field as the mesh), the respectful distance around the sleepers,
+ * the dog on the threshold, and the buildings, plants and rocks that are there
+ * in the current year (`add`).
  */
-export class Collision implements ICollision {
-  private readonly buildings: Hash<Rect>;
-  private readonly trees: Hash<Circle>;
+export class Collision implements ICollision, Air {
+  private readonly solids: Solids;
+  /** The people of the story, while they are shown: no camera passes through them. */
+  bodies: Bodies | null = null;
 
   constructor(
     private readonly grid: HeightGrid,
-    private readonly year: () => number,
-    vegetationScale = 1,
+    year: () => number,
   ) {
-    const rects: Rect[] = [...cityBuildings(), ...wallSegments()].map((b) => ({ x: b.x, z: b.z, hw: b.w / 2, hd: b.d / 2, rot: b.rot, born: b.born, gone: b.gone }));
-    this.buildings = new Hash(rects, (r) => Math.hypot(r.hw, r.hd) + 1);
-    const trunks: Circle[] = treePlacements(vegetationScale).map((t) => ({ x: t.x, z: t.z, r: 0.32 * t.scale, born: t.born + 8, gone: t.died + 1 }));
-    this.trees = new Hash(trunks, (c) => c.r + 0.5);
+    this.solids = new Solids(year);
+    // The sleepers on their ledge.
+    const y = CAVE_ORIGIN.y;
+    this.solids.add([
+      {
+        kind: 'rect',
+        x: CAVE_ORIGIN.x + (SLEEPERS.x0 + SLEEPERS.x1) / 2,
+        z: CAVE_ORIGIN.z + (SLEEPERS.z0 + SLEEPERS.z1) / 2,
+        hw: (SLEEPERS.x1 - SLEEPERS.x0) / 2,
+        hd: (SLEEPERS.z1 - SLEEPERS.z0) / 2,
+        rot: 0,
+        y0: y,
+        y1: y + 1.4,
+      },
+    ]);
+  }
+
+  /** More that one cannot pass through. */
+  add(list: readonly Solid[]): void {
+    this.solids.add(list);
   }
 
   /** The cave floor (world y) under (x, z) if it is in the cave's footprint, else null. */
@@ -123,6 +109,35 @@ export class Collision implements ICollision {
     return sampleGrid(this.grid, x, z);
   }
 
+  /** Height of the ground under a point in the air: the cave's floor for a point in the hill, else the terrain. */
+  floorUnder(x: number, y: number, z: number): number {
+    const t = sampleGrid(this.grid, x, z);
+    const [lx, ly, lz] = [x - CAVE_ORIGIN.x, y - CAVE_ORIGIN.y, z - CAVE_ORIGIN.z];
+    const b = CAVE_BOUNDS;
+    if (lx < b.minX || lx > b.maxX || lz < b.minZ || lz > b.maxZ) return t;
+    // The terrain is cut away where the cave's open space is.
+    return y < t - 1 || (ly < b.maxY && wallSDF(lx, ly, lz) < 0) ? CAVE_ORIGIN.y + floorLocal(lx, lz) : t;
+  }
+
+  /** Whether a point is in the ground or in the rock around the cave. */
+  private buried(x: number, y: number, z: number): boolean {
+    if (y > sampleGrid(this.grid, x, z)) return false;
+    const [lx, ly, lz] = [x - CAVE_ORIGIN.x, y - CAVE_ORIGIN.y, z - CAVE_ORIGIN.z];
+    return !inCaveBounds(lx, ly, lz) || caveSDF(lx, ly, lz) > 0;
+  }
+
+  /** Whether a ball of radius `r` in the air would touch anything (for the cameras). */
+  blockedAt(x: number, y: number, z: number, r: number): boolean {
+    const [lx, ly, lz] = [x - CAVE_ORIGIN.x, y - CAVE_ORIGIN.y, z - CAVE_ORIGIN.z];
+    // High above the ground, or far from every wall of the cave, there is no need to look all round.
+    const wide = y - sampleGrid(this.grid, x, z) > STEEPEST * r || (inCaveBounds(lx, ly, lz) && caveSDF(lx, ly, lz) < -SKIN * r - 0.1);
+    if (!wide) {
+      if (this.buried(x, y, z)) return true;
+      for (const [dx, dy, dz] of BALL) if (this.buried(x + dx * r, y + dy * r, z + dz * r)) return true;
+    }
+    return this.solids.blockedAt(x, y, z, r) || (this.bodies?.depth(x, z, r, null, y - r) ?? 0) > 0;
+  }
+
   isWalkable(x: number, z: number, feetY?: number): boolean {
     if (x < WALK_BOUNDS.minX || x > WALK_BOUNDS.maxX || z < WALK_BOUNDS.minZ || z > WALK_BOUNDS.maxZ) return false;
     if (this.inCave(x, z, feetY)) {
@@ -131,19 +146,20 @@ export class Collision implements ICollision {
       const fl = floorLocal(lx, lz);
       if (wallSDF(lx, fl + 0.4, lz) > -PLAYER_RADIUS) return false;
       if (wallSDF(lx, fl + 1.4, lz) > -PLAYER_RADIUS * 0.8) return false;
+      if (wallSDF(lx, fl + 1.75, lz) > -HEAD_ROOM) return false;
       if (distanceToSleepers(lx, lz) < RESPECT_DISTANCE) return false;
-      if (Math.hypot(lx - DOG.x, lz - (DOG.z - 0.2)) < 0.75) return false;
-      return true;
+      // The dog, from its paws to its tail.
+      if (Math.hypot(lx - DOG.x, Math.max(0, Math.abs(lz - DOG.z + 0.08) - 0.5)) < 0.24 + PLAYER_RADIUS) return false;
+      return !this.solids.blocks(x, z, PLAYER_RADIUS, CAVE_ORIGIN.y + fl + STEP, CAVE_ORIGIN.y + fl + TALL);
     }
+    return this.fits(x, z, PLAYER_RADIUS);
+  }
+
+  /** Whether there is room on the hill or in the city for somebody of radius `r`. */
+  fits(x: number, z: number, r: number): boolean {
     if (gridSlope(this.grid, x, z) > MAX_SLOPE) return false;
-    const year = this.year();
-    if (Math.hypot(x - CITY.x, z - CITY.z) < CITY.radius + 15) {
-      const list = this.buildings.query(x, z);
-      if (list) for (const r of list) if (standing(r, year) && insideRect(r, x, z, PLAYER_RADIUS)) return false;
-    }
-    const trees = this.trees.query(x, z);
-    if (trees) for (const t of trees) if (year > t.born && year < t.gone && Math.hypot(x - t.x, z - t.z) < t.r + PLAYER_RADIUS) return false;
-    return true;
+    const feet = sampleGrid(this.grid, x, z);
+    return !this.solids.blocks(x, z, r, feet + STEP, feet + TALL);
   }
 
   move(x: number, z: number, dx: number, dz: number, feetY: number, out: { x: number; z: number }): { x: number; z: number } {

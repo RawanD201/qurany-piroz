@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Solid } from '../../controls/solid/solids';
 import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type Building, cityBuildings, wallSegments } from '../layout';
@@ -109,8 +110,56 @@ function buildingPieces(b: Building): Piece[] {
   return out;
 }
 
+/** The same building as what one cannot pass through; `y` is where its foot is. */
+function buildingSolids(b: Building, y: number): Solid[] {
+  const out: Solid[] = [];
+  const c = Math.cos(b.rot);
+  const s = Math.sin(b.rot);
+  const years = { born: b.born, gone: b.gone, base: y };
+  const add = (lx: number, lz: number, w: number, d: number, y0: number, y1: number): void => {
+    out.push({ kind: 'rect', x: b.x + lx * c - lz * s, z: b.z + lx * s + lz * c, hw: w / 2, hd: d / 2, rot: -b.rot, y0: y + y0, y1: y + y1, years });
+  };
+  if (b.kind === 'wall') {
+    add(0, 0, b.w, b.d * 1.05, 0, b.h);
+    for (const k of [-1, 1]) add(k * b.w * 0.25, 0, b.w * 0.18, b.d * 1.05, b.h, b.h + 0.7);
+    return out;
+  }
+  if (b.kind === 'tower') {
+    // The dark opening stands out a little.
+    add(0, 0, b.w + 0.16, b.d + 0.16, 0, b.h);
+    add(0, 0, b.w * 1.12, b.d * 1.12, b.h, b.h + 1.5);
+    return out;
+  }
+  const columns = b.kind === 'hall' || b.kind === 'colonnade';
+  const body = columns ? b.h * 0.85 : b.h;
+  add(0, 0, b.w + 0.12, b.d + 0.12, 0, body);
+  if (b.roof === 'flat') add(0, 0, b.w + 0.25, b.d + 0.25, body, body + 0.41);
+  else {
+    // A pitched roof, in three steps.
+    const along = b.w >= b.d;
+    const rise = Math.min(b.w, b.d) * 0.28;
+    for (let k = 0; k < 3; k++) {
+      const across = (Math.min(b.w, b.d) + 0.7) * (1 - k / 3);
+      const long = Math.max(b.w, b.d) + 0.6;
+      add(0, 0, along ? long : across, along ? across : long, body + (rise * k) / 3, body + (rise * (k + 1)) / 3);
+    }
+  }
+  if (columns) {
+    const n = Math.max(4, Math.round(b.w / 3));
+    for (let i = 0; i < n; i++) {
+      const lx = -b.w / 2 + 1 + (i * (b.w - 2)) / (n - 1);
+      const lz = b.d / 2 + 1.6;
+      out.push({ kind: 'circle', x: b.x + lx * c - lz * s, z: b.z + lx * s + lz * c, r: 0.36, y0: y, y1: y + body, years });
+    }
+    add(0, b.d / 2 + 1.4, b.w + 0.6, 3.6, body, body + 0.6);
+  }
+  return out;
+}
+
 export class City implements WorldSystem {
   readonly object = new THREE.Group();
+  /** Houses, halls, towers and walls, each while it stands. */
+  readonly solids: Solid[] = [];
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshStandardMaterial;
 
@@ -131,6 +180,7 @@ export class City implements WorldSystem {
       );
       q.setFromAxisAngle(up, -b.rot);
       m.compose(new THREE.Vector3(b.x, base - 0.3, b.z), q, one);
+      this.solids.push(...buildingSolids(b, base - 0.3));
       for (const p of buildingPieces(b)) {
         const g = p.geo.index ? p.geo.toNonIndexed() : p.geo;
         if (g !== p.geo) p.geo.dispose();

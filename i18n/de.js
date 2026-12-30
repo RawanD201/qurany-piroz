@@ -21,7 +21,7 @@ QPI18n.register('de', {
   "index.makkah": "Mekka (6. Jahrhundert)",
   "index.makkahNote": "Die Stadt um 600 n. Chr. in 3D, bei Tag und bei Nacht",
   "index.madinah": "Medina (Yathrib)",
-  "index.madinahNote": "Die Oase um 622 n. Chr. in 3D, bei Tag und bei Nacht",
+  "index.madinahNote": "Die Oase um 622 und 630 n. Chr. in 3D, bei Tag und bei Nacht",
   "index.explore3d": "In 3D erkunden",
   "index.explore3dNote": "Der Haram und die Erzählungen des Korans in 3D, direkt im Webbrowser",
   "index.explore3dShort": "3D",

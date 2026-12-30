@@ -1,5 +1,6 @@
 /** Chapters in the wilderness, and accounts whose time the Quran does not tell. ARTISTIC beyond the words of the verses. */
 import { DodecahedronGeometry, type Group, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
+import { moves } from '../../controls/solid/things';
 import { createRng } from '../../core/noise';
 import type { Flames } from '../../gfx/flames';
 import { LANDS, WILD } from '../../world/land/lands';
@@ -30,7 +31,7 @@ class TwelveSprings extends Scene {
     const places = pitches(camp, 15, 82, kit.fine ? 30 : 20, 57, (x, z) => Math.hypot(x - rock.x, z - rock.z) > 34 && Math.abs(ground(x + 3, z) - ground(x - 3, z)) < 1.4);
     const t = tents(kit, places, ground, 57);
     this.add(t.object);
-    this.obstacles.push(...t.obstacles, { ...rock, r: 5.2 });
+    this.obstacles.push(...t.obstacles);
     for (let i = 0; i < 4; i++) {
       const p = places[i * 3];
       const f = { x: p.x + Math.sin(p.yaw) * 5.2, z: p.z + Math.cos(p.yaw) * 5.2 };
@@ -232,10 +233,9 @@ class Qarun extends Scene {
   constructor(kit: Kit, stage: Stage) {
     super(kit, stage);
     const rng = createRng(2876);
-    this.house = this.add(mansion(kit));
+    this.house = this.add(moves(mansion(kit)));
     this.house.position.set(cow.x, stage.ground(cow.x, cow.z), cow.z);
     this.house.rotation.order = 'YXZ';
-    this.obstacles.push({ x: cow.x, z: cow.z - 7, r: 9 });
     // Open chests of gold in the court.
     const metal = this.own(new MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.92 }));
     const heap = kit.solid('stone', gold(170, 0.85, rng));
@@ -248,8 +248,12 @@ class Qarun extends Scene {
     const roles: Role[] = [];
     const [cx, cz] = [cow.x, cow.z];
     // Strong men who can hardly carry the keys.
-    for (let i = 0; i < 9; i++) roles.push({ model: 'bearer', x: cx - 2.4 + (i % 3) * 1.2, z: cz + 8 - Math.floor(i / 3) * 1.7, walks: [{ at: -3, points: [{ x: cx - 2.4 + (i % 3) * 1.2, z: cz + 8 - Math.floor(i / 3) * 1.7 }, { x: cx - 2.4 + (i % 3) * 1.2, z: cz + 30 - Math.floor(i / 3) * 1.7 }], speed: 0.72 }], seen: [-10, 12.7] });
-    const lookers = (seen: readonly [number, number], n: number, seed: number, z0: number): Role[] => ring({ x: cx, z: cz + z0 }, 5, 14, { n, seed, face: { x: cx, z: cz + z0 }, apart: 1.1, children: 0.12, accept: (x) => Math.abs(x - cx) > 4.6 }).map((r) => ({ ...r, seen }));
+    for (let i = 0; i < 9; i++) {
+      // Three abreast there is just room in the gate.
+      const [x, z] = [cx - 1.15 + (i % 3) * 1.15, cz + 8 - Math.floor(i / 3) * 1.7];
+      roles.push({ model: 'bearer', x, z, walks: [{ at: -3, points: [{ x, z }, { x, z: z + 22 }], speed: 0.72 }], seen: [-10, 12.7] });
+    }
+    const lookers = (seen: readonly [number, number], n: number, seed: number, z0: number): Role[] => ring({ x: cx, z: cz + z0 }, 5, 14, { n, seed, face: { x: cx, z: cz + z0 }, apart: 1.1, children: 0.12, accept: (x, z) => Math.abs(x - cx) > 4.6 && z > cz + 14 }).map((r) => ({ ...r, seen }));
     roles.push(...lookers([-10, 12.7], 34, 281, 22));
     // Those who counsel him before his gate.
     roles.push({ model: 'elder', x: cx, z: cz + 13.4, face: 0, seen: [12.3, 25.6], tint: 0xf2ead8 });
@@ -262,8 +266,18 @@ class Qarun extends Scene {
     train.push(['rider', 14, 0]);
     for (let i = 0; i < 6; i++) for (const s of [-1, 1]) train.push([i % 2 ? 'jar' : 'bearer', 19 + i * 1.9, s * 1.3]);
     for (let i = 0; i < 4; i++) for (const s of [-1, 1]) train.push(['rider', 33 + i * 4.2, s * 1.7]);
+    // Jars stand where the last of them would wait.
+    const beforeJars = { x: cx - 3.9, z: cz + 1.5 };
     for (const [model, back, side] of train) {
-      roles.push({ model, x: cx, z: cz + 6, seen: [25.2, 40.4], ...(back === 14 && { tint: 0xfff6e6, scale: 1.05 }), walks: [{ at: 7 + back / 1.05, points: road.map((p) => ({ x: p.x + side, z: p.z })), speed: 1.05 }] });
+      let points = road.map((p) => ({ x: p.x + side, z: p.z }));
+      // Whoever is not out yet when they are first seen comes from farther back in the court; the last riders wait along its sides and go out close together.
+      const behind = back - (25.2 - 7) * 1.05;
+      const s = Math.sign(side);
+      if (model === 'rider' && behind > 0) points = [back > 45 && s < 0 ? beforeJars : { x: cx + s * 6.6, z: cz + 6.4 - (back - 33) * 0.71 }, { x: cx + s * 3.7, z: cz + 6.2 }, { x: cx + s * 0.94, z: cz + 8.6 }, { x: cx + s * 0.94, z: cz + 14 }, ...points.slice(1)];
+      else if (behind > 0) points.unshift({ x: cx + side, z: cz + 6 - Math.min(7, behind) });
+      // He passes before the gate when his turn in the train has come.
+      const lead = points.slice(0, -3).reduce((sum, p, i) => sum + Math.hypot(points[i + 1].x - p.x, points[i + 1].z - p.z), 0);
+      roles.push({ model, ...points[0], face: 0, seen: [25.2, 40.4], ...(back === 14 && { tint: 0xfff6e6, scale: 1.05 }), walks: [{ at: 7 + (back + 18 - lead) / 1.05, points, speed: 1.05 }] });
     }
     roles.push(...lookers([25.2, 40.4], 46, 284, 26));
     // Afterward: the bare place, and those who had wished to be like him.

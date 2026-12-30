@@ -28,8 +28,8 @@ import { OBJECTS } from '../content/objects';
 import { format, resolveLanguage, strings, setLocale } from '../i18n';
 import { Timeline } from '../narrative/Timeline';
 import { CameraDirector } from './CameraDirector';
-import { TRENCH } from '../world/layout';
-import { baseHeight, groundHeight, trenchDistance } from '../world/terrainHeight';
+import { isDug } from '../world/layout';
+import { baseHeight, groundHeight, terrainHeight, trenchDistance } from '../world/terrainHeight';
 import { Terrain } from '../world/Terrain';
 import { Trench } from '../world/Trench';
 import { Settlement } from '../world/Settlement';
@@ -39,6 +39,8 @@ import { People } from '../world/People';
 import { Effects } from '../world/Effects';
 import { Landmarks } from '../world/Landmarks';
 import { createWalkWorld } from '../world/walkWorld';
+import type { Air } from '../controls/solid/guard';
+import { Solids } from '../controls/solid/solids';
 import { Atmosphere } from '../env/Atmosphere';
 import { AudioEngine } from '../audio/AudioEngine';
 import { PlayerController, type BlockReason } from '../controls/PlayerController';
@@ -94,6 +96,8 @@ export class App {
   private m: Modules | null = null;
   private readonly timeline = new Timeline(CHAPTERS);
   private readonly director: CameraDirector;
+  /** What the camera must not go through. */
+  private air: Air | null = null;
   private player: PlayerController | null = null;
   private interactions: Interactions | null = null;
   private readonly audio = new AudioEngine();
@@ -239,6 +243,7 @@ export class App {
     this.scene.add(vegetation.object);
 
     await step(0.68, s.people);
+    const stands = [...settlement.obstacles, ...vegetation.obstacles, ...camps.obstacles, ...trench.obstacles];
     const people = new People({
       quality: q,
       uniforms: u,
@@ -246,6 +251,7 @@ export class App {
       lookouts: settlement.strongholdRoofs,
       ownFires: camps.ownFires,
       enemyFires: camps.enemyFires,
+      solids: new Solids(terrainHeight, [...stands, ...trench.walls]),
     });
     const effects = new Effects({ quality: q, uniforms: u, hearths: settlement.hearths, ownFires: camps.ownFires, enemyFires: camps.enemyFires });
     const landmarks = new Landmarks();
@@ -258,11 +264,12 @@ export class App {
     this.m = { terrain, trench, settlement, camps, vegetation, people, effects, landmarks, atmosphere };
 
     await step(0.84, s.audio);
-    const walk: WalkWorld = createWalkWorld(
-      [...settlement.obstacles, ...vegetation.obstacles],
-      [(x, z, r, env) => camps.blocked(x, z, r, env), (x, z, r, env) => settlement.gateBlocked(x, z, r, env)],
-      () => this.env,
-    );
+    const walk: WalkWorld = createWalkWorld(new Solids(terrainHeight, stands), [], () => this.env);
+    this.air = {
+      blockedAt: (x, y, z, r) => walk.blockedAt(x, y, z, r) || people.touches(x, y, z, r),
+      groundHeight: walk.groundHeight,
+    };
+    this.director.watch(this.air);
     const player = new PlayerController({
       camera: this.camera,
       canvas: renderer.domElement,
@@ -270,6 +277,7 @@ export class App {
       renderer,
       scene: this.scene,
       walk,
+      crowd: (x, z, r) => people.against(x, z, r),
       getSettings: () => this.settings,
       language: resolveLanguage(),
       direction: document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr',
@@ -356,6 +364,8 @@ export class App {
       else lead();
     }
 
+    this.seeClose();
+
     // Shared uniforms written by the app
     const U = this.uniforms;
     U.uTime.value = this.time;
@@ -372,6 +382,15 @@ export class App {
     renderer.toneMappingExposure = m.atmosphere.exposure;
     this.picture?.render(this.scene, this.camera, this.dynRes?.exhausted ? 'low' : this.quality.level);
     this.dynRes?.update(frameMs);
+  }
+
+  /** Beside a wall or a figure the picture begins nearer to the eye, so that one never sees into it. */
+  private seeClose(): void {
+    const { x, y, z } = this.camera.position;
+    const near = this.air?.blockedAt(x, y, z, 0.8) ? 0.12 : 0.3;
+    if (this.camera.near === near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   private syncEnv(): void {
@@ -475,7 +494,7 @@ export class App {
     this.timeline.mode = 'guided';
     this.timeline.playing = false;
     this.timeline.goTo(0, 'snap');
-    this.syncEnv();
+    this.snapWorld();
     this.ui.setCaption(null);
     this.lastCueKey = '';
     this.ui.setMode('intro');
@@ -492,7 +511,7 @@ export class App {
       this.fadeTransition(() => {
         // Free exploration starts with the trench dug and the camps in place (stage 3).
         this.timeline.goTo(2, 'snap', CHAPTERS[2].duration * 0.7);
-        this.syncEnv();
+        this.snapWorld();
         this.enterFree(true);
       });
     }
@@ -510,10 +529,23 @@ export class App {
     this.timeline.goTo(index, 'smooth', 0);
     this.timeline.playing = true;
     this.director.setKeys(this.timeline.chapter.camera);
-    this.director.blendFromCurrent(this.reducedMotion ? 1.2 : 2.5);
+    this.glide(this.reducedMotion ? 1.2 : 2.5);
     this.ui.setMode('guided');
     this.ui.setChapter(this.timeline.index);
     this.refreshControls();
+  }
+
+  /** Glides from the current view into the chapter's, or fades over where something stands between. */
+  private glide(seconds: number): void {
+    if (this.director.blendFromCurrent(seconds, this.timeline.progress)) return;
+    if (this.transitioning) this.director.cut();
+    else this.fadeTransition(() => this.director.cut());
+  }
+
+  /** After a jump in the story: everyone at once where they belong. */
+  private snapWorld(): void {
+    this.syncEnv();
+    this.m?.people.snap();
   }
 
   /** Enter free exploration at the current chapter. `spawn` = use the chapter's spawn point. */
@@ -559,13 +591,13 @@ export class App {
         tl.goTo(index, 'smooth');
         tl.playing = true;
         this.director.setKeys(tl.chapter.camera);
-        this.director.blendFromCurrent(this.reducedMotion ? 1 : 2);
+        this.glide(this.reducedMotion ? 1 : 2);
         this.ui.setChapter(index);
       } else {
         this.fadeTransition(() => {
           tl.goTo(index, 'snap');
           tl.playing = true;
-          this.syncEnv();
+          this.snapWorld();
           this.director.setKeys(tl.chapter.camera);
           this.director.blendFromCurrent(0);
           this.ui.setChapter(index);
@@ -575,14 +607,14 @@ export class App {
       this.fadeTransition(() => {
         tl.goTo(index, 'snap');
         tl.playing = true;
-        this.syncEnv();
+        this.snapWorld();
         this.player?.spawn(tl.chapter.spawn);
         this.ui.setChapter(index);
       });
     } else if (this.mode === 'complete' || this.mode === 'intro') {
       this.fadeTransition(() => {
         tl.goTo(index, 'snap');
-        this.syncEnv();
+        this.snapWorld();
         this.setGuided(index);
         this.director.blendFromCurrent(0);
       });
@@ -689,7 +721,7 @@ export class App {
     }
     // Only explain steepness at the trench (hillsides need no explanation).
     const p = this.player?.position;
-    if (p && p.x > TRENCH.x0 && p.x < TRENCH.x1 && Math.abs(trenchDistance(p.x, p.z)) < 9) this.toast(t.steep);
+    if (p && isDug(p.x) && Math.abs(trenchDistance(p.x, p.z)) < 9) this.toast(t.steep);
   }
 
   private toast(msg: string, force = false): void {
@@ -764,7 +796,7 @@ export class App {
         else
           this.fadeTransition(() => {
             this.timeline.goTo(0, 'snap');
-            this.syncEnv();
+            this.snapWorld();
             this.setGuided(0);
             this.director.blendFromCurrent(0);
           });
@@ -800,7 +832,7 @@ export class App {
         this.fadeTransition(() => {
           const i = this.timeline.index;
           this.timeline.goTo(i, 'snap');
-          this.syncEnv();
+          this.snapWorld();
           this.setGuided(i);
           this.director.blendFromCurrent(0);
         });
@@ -822,7 +854,7 @@ export class App {
     this.fadeTransition(() => {
       const i = this.timeline.index;
       this.timeline.goTo(i, 'snap');
-      this.syncEnv();
+      this.snapWorld();
       this.setGuided(i);
       this.director.blendFromCurrent(0);
     });
@@ -833,7 +865,7 @@ export class App {
     this.fadeTransition(() => {
       tl.goTo(index, 'snap');
       tl.playing = true;
-      this.syncEnv();
+      this.snapWorld();
       this.player?.spawn(tl.chapter.spawn);
       this.ui.setChapter(index);
     });
@@ -853,8 +885,8 @@ export class App {
     const speed = this.reducedMotion ? 0.004 : 0.01;
     const a = 1.3 + time * speed;
     const cx = 0;
-    const cz = 120;
-    const r = 520;
+    const cz = 160;
+    const r = 560;
     const x = cx + Math.cos(a) * r;
     const z = cz + Math.sin(a) * r;
     const y = Math.max(baseHeight(x, z) + 70, 95);
@@ -1007,7 +1039,7 @@ export class App {
         this.ui.setChapter(i);
         this.timeline.goTo(i, 'snap', Math.max(0, u * CHAPTERS[i].duration - frames / 60));
         this.timeline.playing = true;
-        this.syncEnv();
+        this.snapWorld();
         this.director.setKeys(CHAPTERS[i].camera);
         this.director.blendFromCurrent(0);
         for (let k = 0; k < frames; k++) this.frame(this.lastNow + 16.7);

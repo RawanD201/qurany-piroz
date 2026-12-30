@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { present, roomOf } from '../../controls/solid/bodies';
+import { Crowding, type Free, type Goer } from '../../controls/solid/crowding';
+import type { Solids } from '../../controls/solid/solids';
 import { wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import { animalModel, Company, type Model, type Walker, createWalker, personStride, stride } from '../../figures/Company';
@@ -10,7 +13,8 @@ import { type SharedUniforms, kitUniforms } from '../sharedUniforms';
 import { type XZ, riverZ } from '../layout';
 import { AXIS_X, COURT, PRECINCT, QUARTERS, QUAY, streetsOf } from './plan';
 
-interface Stroller {
+/** Where they are is x and z (Goer); the walker `w` is what is drawn there. */
+interface Stroller extends Goer {
   w: Walker;
   model: number;
   tint: THREE.Color;
@@ -19,10 +23,13 @@ interface Stroller {
   way: 1 | -1;
   speed: number;
   side: number;
-  still: boolean;
+  /** Seconds he has not got on. */
+  held: number;
 }
 
 const DONKEY = PERSON.soldier + 1;
+/** Those whom the story leads, and the visitor: they are there already when the people of the city go on. */
+const OTHERS = [present];
 
 /** People going about their day in the streets and on the quay, and herds by the river. Faceless; nobody named is shown. */
 export class Townsfolk {
@@ -30,9 +37,15 @@ export class Townsfolk {
   readonly meshes: THREE.Object3D[];
   private readonly company: Company;
   private readonly list: Stroller[] = [];
+  private readonly crowding = new Crowding();
+  private readonly floor: (x: number, z: number) => number;
+  private readonly solids: Solids;
+  private settled = false;
 
-  constructor(opts: { shared: SharedUniforms; quality: QualityProfile; materials: FigureMaterials; people: readonly Model[]; floor: (x: number, z: number) => number }) {
+  constructor(opts: { shared: SharedUniforms; quality: QualityProfile; materials: FigureMaterials; people: readonly Model[]; floor: (x: number, z: number) => number; solids: Solids }) {
     const { quality: q } = opts;
+    this.floor = opts.floor;
+    this.solids = opts.solids;
     const fine = q.level === 'high' ? 1.5 : q.level === 'medium' ? 1.9 : 2.5;
     const models = [...opts.people, donkeyWithPack(fine), animalModel('cattle', fine, 2.6), animalModel('goat', fine, 2.8)];
     const count = q.level === 'high' ? 190 : q.level === 'medium' ? 120 : 60;
@@ -49,6 +62,10 @@ export class Townsfolk {
     this.meshes = this.company.meshes;
     for (const m of this.meshes) m.userData.hotspot = 'city';
 
+    const goer = (w: Walker, model: number): Goer => ({
+      x: w.x, z: w.z, yaw: w.yaw, y: opts.floor(w.x, w.z), room: roomOf(models[model].name), size: w.scale, weight: model < DONKEY ? 1 : 0.5,
+      vx: 0, vz: 0, active: false, from: -1e9, to: 1e9, pace: 1, round: 0, hand: 1,
+    });
     const rng = createRng(909);
     const paths: XZ[][] = [
       [{ x: QUAY.x0 + 4, z: 2893 }, { x: QUAY.x1 - 4, z: 2893 }],
@@ -83,12 +100,12 @@ export class Townsfolk {
       w.gait = 1;
       if (model !== DONKEY) w.stride = personStride(speed);
       const way = rng() < 0.5 ? 1 : -1;
-      this.list.push({ w, model, tint: model === DONKEY ? new THREE.Color(0xe6dccd) : tintOf(), path, leg: way > 0 ? leg + 1 : leg, way, speed, side: (rng() - 0.35) * 1.7, still: false });
+      this.list.push({ ...goer(w, model), w, model, tint: model === DONKEY ? new THREE.Color(0xe6dccd) : tintOf(), path, leg: way > 0 ? leg + 1 : leg, way, speed, side: (rng() - 0.35) * 1.7, held: 0 });
     }
     const stand = (x: number, z: number, yaw: number, model: number, tint: THREE.Color, scale = 1): void => {
       const w = createWalker(rng(), scale);
       [w.x, w.z, w.yaw] = [x, z, yaw];
-      this.list.push({ w, model, tint, path: null, leg: 0, way: 1, speed: 0, side: 0, still: true });
+      this.list.push({ ...goer(w, model), w, model, tint, path: null, leg: 0, way: 1, speed: 0, side: 0, held: 0 });
     };
     // Guards beside the gate and along the ramp; attendants under the colonnades.
     for (let i = 0; i < 12; i++) {
@@ -108,39 +125,87 @@ export class Townsfolk {
     }
   }
 
+  private readonly free: Free = (m, x, z) => {
+    const { shape } = m.room;
+    for (let k = 0; k < shape.length; k++) {
+      const by = shape[k][0] * m.size;
+      if (this.solids.hit(x + Math.sin(m.yaw) * by, z + Math.cos(m.yaw) * by, shape[k][1] * m.size, m.y + (shape[k][2] ?? 0) * m.size)) return false;
+    }
+    return true;
+  };
+
+  /** Everybody to a place where there is room for him. */
+  private settle(): void {
+    this.settled = true;
+    for (const s of this.list) {
+      s.active = true;
+      const { x, z } = s;
+      for (let k = 0; k < 160 && !this.free(s, s.x, s.z); k++) {
+        const r = 0.3 * (1 + (k >> 4));
+        [s.x, s.z] = [x + Math.cos(k * 0.3927) * r, z + Math.sin(k * 0.3927) * r];
+        s.y = this.floor(s.x, s.z);
+      }
+    }
+    this.crowding.part(this.list, 30, this.free, 0.4, OTHERS);
+  }
+
+  /** Goes on; `present` holds those already whom the story leads. */
   update(dt: number, time: number, camera: THREE.Camera): void {
     this.company.begin(camera, time);
+    if (!this.settled) this.settle();
+    if (dt > 0) {
+      for (const s of this.list) this.lead(s, dt);
+      this.crowding.go(this.list, dt, this.free, OTHERS);
+    }
     for (const s of this.list) {
-      if (s.path && dt > 0) this.walk(s, dt);
-      this.company.add(s.model, s.w, s.tint);
+      if (dt > 0) this.step(s, dt);
+      s.y = this.company.add(s.model, s.w, s.tint);
     }
     this.company.end();
   }
 
-  private walk(s: Stroller, dt: number): void {
-    const path = s.path!;
-    const { w } = s;
+  /** Which way he wants to go. */
+  private lead(s: Stroller, dt: number): void {
+    s.vx = s.vz = 0;
+    if (!s.path) return;
+    const { path } = s;
     const to = path[s.leg];
     const from = path[s.leg - s.way] ?? to;
     const len = Math.hypot(to.x - from.x, to.z - from.z) || 1;
     const [ux, uz] = [(to.x - from.x) / len, (to.z - from.z) / len];
     // Everyone keeps to one side of the way.
     const [tx, tz] = [to.x - uz * s.side, to.z + ux * s.side];
-    const [dx, dz] = [tx - w.x, tz - w.z];
+    const [dx, dz] = [tx - s.x, tz - s.z];
     const far = Math.hypot(dx, dz);
-    if (far < 1.2) {
+    // There, or no way through: on to the next place, or back.
+    if (far < 1.2 || s.held > 4) {
+      s.held = 0;
       const next = s.leg + s.way;
-      if (next < 0 || next >= path.length) {
+      if (next < 0 || next >= path.length || far >= 1.2) {
         s.way = s.way > 0 ? -1 : 1;
-        s.leg += s.way;
+        s.leg = Math.min(path.length - 1, Math.max(0, s.leg + s.way));
       } else s.leg = next;
       return;
     }
-    w.yaw += wrapAngle(Math.atan2(dx, dz) - w.yaw) * Math.min(1, dt * 2.4);
-    const go = s.speed * dt;
-    w.x += Math.sin(w.yaw) * go;
-    w.z += Math.cos(w.yaw) * go;
-    stride(w, go, dt);
+    s.vx = (dx / far) * s.speed;
+    s.vz = (dz / far) * s.speed;
+    s.pace = s.speed * 1.2;
+    s.held = Math.max(0, s.held + dt * (Math.hypot(s.x - s.w.x, s.z - s.w.z) < s.speed * dt * 0.3 ? 1 : -2));
+  }
+
+  /** Draws him on to where he has got to. */
+  private step(s: Stroller, dt: number): void {
+    const { w } = s;
+    const [dx, dz] = [s.x - w.x, s.z - w.z];
+    const go = Math.hypot(dx, dz);
+    if (go > 0.25 * dt) {
+      const yaw = w.yaw + wrapAngle(Math.atan2(dx, dz) - w.yaw) * Math.min(1, dt * 4);
+      if (this.crowding.turns(s, yaw, this.free)) w.yaw = yaw;
+    }
+    w.x = s.x;
+    w.z = s.z;
+    s.yaw = w.yaw;
+    if (s.path) stride(w, go, dt);
   }
 
   dispose(): void {

@@ -1,7 +1,7 @@
 /** Turns building plans into meshes, one per surface and square of ground, with their lamps. */
 import { Group, Mesh, type Material } from 'three';
 import { createSurface, type SurfaceKind } from '../../build/surfaces';
-import type { FrameContext, QualityProfile } from '../../core/types';
+import type { FrameContext, Obstacle, QualityProfile } from '../../core/types';
 import type { SharedUniforms } from '../../core/uniforms';
 import { NIGHT_LIGHT_GLSL, nightUniforms, type LampSpot } from '../../gfx/nightLight';
 import { Lamps } from '../Lamps';
@@ -50,6 +50,8 @@ export class Town {
   readonly pickables: Mesh[] = [];
   /** Where lamplight falls on the ground. */
   readonly spots: LampSpot[] = [];
+  /** Everything that is drawn here, piece by piece, as it stands in the way. */
+  readonly solids: Obstacle[];
   private readonly fine: Mesh[] = [];
   private readonly trim: Mesh[] = [];
   private readonly materials: Material[] = [];
@@ -61,6 +63,7 @@ export class Town {
     const out = new PieceCollector(o.tile);
     const builder = new HouseBuilder(out, o.ground, o.style, o.buildings);
     const glows = [...builder.glows, ...(o.extra?.(out) ?? [])];
+    this.solids = out.solids;
     const mats = new Map<SurfaceKind, Material>();
     for (const { kind, tier, geometry } of out.build()) {
       let mat = mats.get(kind);

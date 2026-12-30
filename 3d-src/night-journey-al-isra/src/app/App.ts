@@ -23,11 +23,12 @@ import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, q
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
 import { ListenerBag } from '../core/events';
 import { copyEnv, createEnv } from '../core/env';
-import { clamp, clamp01 } from '../core/math';
+import { clamp01 } from '../core/math';
 import { CAMERA_WAYS, CHAPTERS } from '../content/chapters';
 import { format, resolveLanguage, strings, setLocale } from '../i18n';
 import { Timeline } from '../narrative/Timeline';
-import { CameraDirector } from './CameraDirector';
+import { CameraDirector, attractPlace, nearPlane } from './CameraDirector';
+import { Scout } from './scout';
 import { JOURNEY, LightPoseSolver } from '../world/journeyPath';
 import { terrainHeight } from '../world/terrainHeight';
 import { Terrain } from '../world/Terrain';
@@ -100,8 +101,10 @@ export class App {
   private textures: DetailTextures | null = null;
   private m: Modules | null = null;
   private readonly timeline = new Timeline(CHAPTERS);
-  private readonly director = new CameraDirector(this.camera);
   private readonly lightSolver = new LightPoseSolver();
+  /** These know what stands where, so they come once everything is built. */
+  private director!: CameraDirector;
+  private scout!: Scout;
   private player: PlayerController | null = null;
   private interactions: Interactions | null = null;
   private readonly audio = new AudioEngine();
@@ -275,7 +278,11 @@ export class App {
     bakeLamps(makkah.lampField, jerusalem.lampField, towns.lampField, u);
 
     await step(0.84, s.audio);
-    const walk: WalkWorld = this.walk = createWalkWorld([...makkah.obstacles, ...jerusalem.obstacles, ...towns.obstacles, ...vegetation.obstacles]);
+    const places = [makkah, jerusalem, towns, vegetation];
+    // The lists of drawn pieces are long and wanted only here, so they are taken away.
+    const walk: WalkWorld = this.walk = createWalkWorld(places.flatMap((p) => p.obstacles), places.flatMap((p) => p.solids.splice(0)));
+    this.director = new CameraDirector(this.camera, walk.air);
+    this.scout = new Scout(walk.air);
     const player = new PlayerController({
       camera: this.camera,
       canvas: renderer.domElement,
@@ -451,11 +458,9 @@ export class App {
   private readonly shadowEye = new Vector3();
   private shadowAge = 0;
 
-  /** A small near plane on the ground, a larger one high in the air (depth precision). */
   private updateNearPlane(): void {
     const cam = this.camera;
-    const h = cam.position.y - terrainHeight(cam.position.x, cam.position.z);
-    const near = clamp(h * 0.012, 0.25, 4);
+    const near = nearPlane(cam.position.y - terrainHeight(cam.position.x, cam.position.z));
     if (Math.abs(near - cam.near) > 0.02) {
       cam.near = near;
       cam.updateProjectionMatrix();
@@ -688,7 +693,8 @@ export class App {
     const tl = this.timeline;
     if (index < 0 || index >= tl.count) return;
     const target = CHAPTERS[index];
-    const adjacentForward = index === tl.index + 1 && !target.cut;
+    // The next chapter is reached in one movement where the way there is short and open.
+    const adjacentForward = index === tl.index + 1 && !target.cut && this.director.open(this.camera.position, this.scout.at(index, 0));
     this.waitingAtEnd = false;
     if (this.mode === 'guided') {
       if (adjacentForward && !this.transitioning) {
@@ -747,7 +753,7 @@ export class App {
     const sameShot = index === tl.index && !chapter.camera.some((k) => k.cut && k.t > from && k.t <= to);
     if (this.waitingAtEnd) tl.playing = true;
     this.waitingAtEnd = false;
-    if (sameShot && Math.abs(time - tl.time) < 12) {
+    if (sameShot && Math.abs(time - tl.time) < 12 && this.director.open(this.camera.position, this.scout.at(index, u))) {
       // A short step: glide there.
       tl.goTo(index, 'smooth', time, 0.8);
       this.director.blendFromCurrent(0.8);
@@ -1005,13 +1011,7 @@ export class App {
   // ---------------------------------------------------------------------------
 
   private placeAttractCamera(time: number): void {
-    const speed = this.reducedMotion ? 0.003 : 0.01;
-    const a = 2.2 + time * speed;
-    const r = 190;
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    const y = Math.max(terrainHeight(x, z) + 26, 58);
-    this.camera.position.set(x, y, z);
+    attractPlace(time, this.reducedMotion, this.camera.position);
     this.camera.up.set(0, 1, 0);
     this.camera.lookAt(0, 22, 0);
     if (this.camera.fov !== 55) {

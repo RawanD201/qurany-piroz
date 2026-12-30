@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { jar, logs, paint, pole } from '../../build/kit';
 import { type SurfaceKind, createSurface } from '../../build/surfaces';
+import { fit, moved } from '../../controls/solid/fit';
+import type { Obstacle } from '../../controls/solid/solids';
 import { createRng } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
 import { Flames } from '../../gfx/flames';
@@ -18,6 +20,7 @@ const hex = (h: number): THREE.Color => new THREE.Color().setHex(h);
 export class Camp {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
+  readonly solids: Obstacle[] = [];
   private readonly materials = new Map<SurfaceKind, THREE.Material>();
   private readonly flames: Flames;
 
@@ -64,11 +67,14 @@ export class Camp {
     TENT_SHAPES.forEach((shape, k) => {
       const mine = layout.filter((_, i) => i % TENT_SHAPES.length === k);
       const lists = new Map<SurfaceKind, THREE.BufferGeometry[]>();
+      const room: Obstacle[] = [];
       buildTent(shape, 11 + k * 7, detail, (kind, g) => {
+        room.push(...fit(g));
         const l = lists.get(kind);
         if (l) l.push(g);
         else lists.set(kind, [g]);
       });
+      for (const t of mine) this.solids.push(...moved(room, m.compose(at.set(t.x, this.ground(t.x, t.z) - 0.03, t.z), turn.setFromAxisAngle(up, t.rotation), size.setScalar(t.scale))));
       for (const [kind, list] of lists) {
         const geo = mergeGeometries(list);
         for (const g of list) g.dispose();
@@ -113,6 +119,7 @@ export class Camp {
       lists.clay.push(jar(2, f.x - 1.2, y - 0.02, f.z + 0.7, 0.55, 1, hex(0x7d5a40), 16), jar(1, f.x - 1.65, y - 0.02, f.z + 0.2, 0.62, 2, hex(0xa8764e), 14));
     });
     for (const kind of ['stone', 'wood', 'clay'] as const) {
+      for (const g of lists[kind]) this.solids.push(...fit(g));
       const geo = mergeGeometries(lists[kind]);
       for (const g of lists[kind]) g.dispose();
       if (!geo) throw new Error('hearth geometry merge failed');

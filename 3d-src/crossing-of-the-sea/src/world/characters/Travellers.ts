@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { type Room, present, roomOf } from '../../controls/solid/bodies';
+import { Crowding, type Free, type Goer } from '../../controls/solid/crowding';
 import { clamp, damp, wrapAngle } from '../../core/math';
 import { createRng } from '../../core/noise';
 import type { QualityProfile } from '../../core/types';
@@ -44,9 +46,12 @@ export interface Cast {
   prints: Footprints;
   /** Height of the ground as it is drawn. */
   ground: (x: number, z: number) => number;
+  /** Whether someone that wide would touch something built, grown or set down. */
+  solid?: (x: number, z: number, r: number, y: number) => boolean;
 }
 
-interface Agent {
+/** Their places are x and z (Goer); the walker `w` is what is drawn there. */
+interface Agent extends Goer {
   kind: VariantSpec;
   w: Walker;
   tint: THREE.Color;
@@ -59,7 +64,18 @@ interface Agent {
   scatterX: number;
   scatterZ: number;
   scatterYaw: number;
-  y: number;
+  /** How far beside that place, or his place in a group that stands, there was room for him. */
+  ox: number;
+  oz: number;
+  /** The way of the column beside him, and how far to its side he may go. */
+  cx: number;
+  cz: number;
+  tx: number;
+  tz: number;
+  edge: number;
+  /** Metres he is behind his place, and which way he looks once he stands. */
+  lag: number;
+  facing: number;
   moving: number;
   covered: boolean;
   /** Seconds before setting off, and whether still on the way to a place in the formation. */
@@ -72,13 +88,18 @@ interface Agent {
   team: [Walker, Walker] | null;
 }
 
+/** A cart with its two horses, from its wheels to their heads. */
+const CART_ROOM: Room = { shape: [[0, 0.86], [0.9, 0.6], [1.65, 0.8], [2.4, 0.8], [3.1, 0.74]], tall: 2.15 };
 const HURRY = 3.4; // m/s when moving between formations (artistic)
 const TAU = Math.PI * 2;
+/** How quickly someone who had to step aside comes back to his place (m/s). */
+const RETURN = 0.7;
 /** Turns two whole numbers into evenly spread places that never line up. */
 const spread = (i: number, k: number): number => (0.5 + i * k) % 1;
 
 /**
- * A group travelling along a route: who is where. The figures themselves are
+ * A group travelling along a route: who is where. They go round whatever stands in
+ * their way and round each other (controls/solid/crowding.ts). The figures themselves are
  * drawn by the company (figures/Company.ts), which sets every foot on the ground
  * and leaves its print.
  */
@@ -95,6 +116,13 @@ export class Travellers {
   private readonly carts: Carts | null = null;
   private readonly flames: Flames;
   private night = false;
+  private readonly crowding = new Crowding();
+  /** Those who are there at this moment. */
+  private readonly here: Agent[] = [];
+  /** Everybody has just been set down: first they make room for each other. */
+  private unsettled = false;
+  /** Those whom the story leads, the visitor, and another group if there is one. */
+  private readonly others = [present];
   /** Set by owners: returns true if the agent at (x, z) is covered by water. */
   coverTest: ((x: number, z: number) => boolean) | null = null;
 
@@ -132,9 +160,32 @@ export class Travellers {
         }
         const near = kind.flock ? 1 : 0;
         const w = createWalker(rng(), kind.scale[0] + rng() * (kind.scale[1] - kind.scale[0]));
+        const cart = kind.model === 'cart';
         this.agents.push({
           kind,
           w,
+          x: 0,
+          z: 0,
+          yaw: 0,
+          y: -1000,
+          room: cart ? CART_ROOM : roomOf(models[kind.model as number].name),
+          size: w.scale,
+          weight: cart ? 0.25 : typeof kind.model === 'number' && kind.model > PERSON.soldier ? 0.5 : 1,
+          vx: 0,
+          vz: 0,
+          active: false,
+          from: -1e9,
+          to: 1e9,
+          pace: 1,
+          round: 0,
+          hand: 1,
+          cx: 0,
+          cz: 0,
+          tx: 0,
+          tz: 1,
+          edge: Infinity,
+          lag: 0,
+          facing: 0,
           tint: new THREE.Color().setHex(kind.tints[Math.floor(rng() * kind.tints.length)]).multiplyScalar(0.84 + rng() * 0.3),
           rank: clamp(rank + near * (rng() - 0.5) * 0.02, 0, 0.9999),
           lateral: clamp(lateral * (near ? 0.85 : 1) + (rng() - 0.5) * (near ? 0.24 : 0.08), -1, 1),
@@ -145,14 +196,15 @@ export class Travellers {
           scatterX: 0,
           scatterZ: 0,
           scatterYaw: rng() * TAU,
-          y: -1000,
+          ox: 0,
+          oz: 0,
           moving: 0,
           covered: false,
           wait: 0,
           joining: false,
           fresh: true,
           rolled: rng() * 3,
-          team: kind.model === 'cart' ? [createWalker(rng(), 1), createWalker(rng(), 0.98)] : null,
+          team: cart ? [1, 0.98].map((size) => ({ ...createWalker(rng(), size), of: w })) as [Walker, Walker] : null,
         });
       }
     }
@@ -207,6 +259,7 @@ export class Travellers {
     for (const a of this.agents) {
       a.covered = false;
       a.wait = 0;
+      a.ox = a.oz = 0;
       a.joining = false;
       if (spec.mode === 'hidden') {
         a.visTarget = 0;
@@ -220,13 +273,15 @@ export class Travellers {
         a.w.gait = spec.mode === 'flow' ? 1 : 0;
         a.moving = a.w.gait;
         this.place(a);
+        this.unsettled = true;
       } else if (a.vis < 0.05) {
         // Not on screen before: start in place rather than walking from elsewhere.
         a.u = this.targetU(a, spec);
         this.place(a);
+        this.unsettled = true;
       } else if (from === 'scatter' && spec.mode === 'flow') {
         // Breaking camp: one after another they leave their places and fall in.
-        a.u = clamp(this.route.project(a.w.x, a.w.z), spec.tail, spec.head);
+        a.u = clamp(this.route.project(a.x, a.z), spec.tail, spec.head);
         a.wait = a.rank * 9;
         a.joining = true;
       }
@@ -237,16 +292,26 @@ export class Travellers {
   private place(a: Agent): void {
     const { spec, tmp } = this;
     a.fresh = true;
+    a.round = 0;
     if (spec.mode === 'scatter') {
-      a.w.x = a.scatterX;
-      a.w.z = a.scatterZ;
+      a.x = a.scatterX;
+      a.z = a.scatterZ;
+      a.yaw = a.scatterYaw;
     } else if (spec.mode !== 'hidden') {
       this.route.sample(a.u, tmp);
       const lat = a.lateral * spec.width(a.u) * 0.5;
-      a.w.x = tmp.x - tmp.tz * lat;
-      a.w.z = tmp.z + tmp.tx * lat;
+      a.x = tmp.x - tmp.tz * lat;
+      a.z = tmp.z + tmp.tx * lat;
+      a.yaw = Math.atan2(tmp.tx, tmp.tz);
     }
-    a.y = this.cast.ground(a.w.x, a.w.z);
+    a.w.x = a.x;
+    a.w.z = a.z;
+    a.y = this.cast.ground(a.x, a.z);
+  }
+
+  /** This group also makes room for another one, which is drawn after it. */
+  heed(group: Travellers): void {
+    this.others.push(group.crowding.bodies);
   }
 
   /** Torches are carried by night. */
@@ -295,72 +360,152 @@ export class Travellers {
     return n;
   }
 
+  /** Whether someone can stand there: not in a thing, and not out of the column's way (at sea there is a wall of water beside it). */
+  private readonly free: Free = (m, x, z) => {
+    const a = m as Agent;
+    if (a.edge < Infinity) {
+      const off = Math.abs((z - a.cz) * a.tx - (x - a.cx) * a.tz);
+      if (off > a.edge && off > Math.abs((a.z - a.cz) * a.tx - (a.x - a.cx) * a.tz)) return false;
+    }
+    const { solid } = this.cast;
+    if (!solid) return true;
+    const { shape } = a.room;
+    const y = this.cast.ground(x, z);
+    for (let k = 0; k < shape.length; k++) {
+      const by = shape[k][0] * a.size;
+      const [px, pz] = [x + Math.sin(a.yaw) * by, z + Math.cos(a.yaw) * by];
+      // A long beast going downhill has its feet lower in front.
+      const foot = shape.length > 2 ? Math.min(y, this.cast.ground(px, pz)) - 0.05 : y;
+      if (solid(px, pz, shape[k][1] * a.size, foot + (shape[k][2] ?? 0) * a.size)) return false;
+    }
+    return true;
+  };
+
+  /** Notes the way beside him (also left in `tmp`), and returns how broad the column is there. */
+  private beside(a: Agent): number {
+    const { spec, tmp } = this;
+    this.route.sample(a.u, tmp);
+    a.cx = tmp.x;
+    a.cz = tmp.z;
+    a.tx = tmp.tx;
+    a.tz = tmp.tz;
+    const column = spec.mode === 'flow' || spec.mode === 'idle';
+    const width = column ? spec.width(a.u) : 0;
+    a.edge = column && !a.joining ? width * 0.5 + 2.5 : Infinity;
+    return width;
+  }
+
+  /** Where he is going: his place in the formation, and how he gets there. Returns which way he looks once he stands. */
+  private lead(a: Agent, dt: number): number {
+    const { spec, tmp } = this;
+    const pace = a.speedK * (a.kind.pace ?? 1);
+    a.vx = a.vz = 0;
+    a.returns = false;
+    a.edge = Infinity;
+    if (a.wait > 0) {
+      a.wait -= dt;
+      a.pace = 1;
+      return a.w.yaw;
+    }
+    let px: number;
+    let pz: number;
+    let yaw: number;
+    // Metres a second at which his place itself moves on.
+    let on = 0;
+    if (spec.mode === 'scatter') [px, pz, yaw] = [a.scatterX + a.ox, a.scatterZ + a.oz, a.scatterYaw];
+    else {
+      const before = a.u;
+      if (spec.mode === 'flow') {
+        // Whoever has been held up is waited for.
+        const wait = a.joining ? 1 : clamp(1.5 - a.lag / 3, 0, 1);
+        if (a.u < spec.tail - 5 || a.u > spec.head + 5) {
+          // Hurry into the stream.
+          const d = clamp(a.u, spec.tail, spec.head) - a.u;
+          a.u += Math.sign(d) * Math.min(Math.abs(d), HURRY * pace * dt * wait);
+        } else {
+          a.u += spec.speed * pace * dt * wait;
+          if (a.u > spec.head) {
+            // Come in again at the tail without popping.
+            a.u -= spec.head - spec.tail;
+            a.vis = 0;
+            this.place(a);
+            this.enterFree(a);
+            return a.yaw;
+          }
+        }
+      } else if (spec.mode === 'idle') {
+        const d = this.targetU(a, spec) - a.u;
+        if (Math.abs(d) > 0.05) a.u += Math.sign(d) * Math.min(Math.abs(d), HURRY * pace * dt);
+      }
+      if (dt > 0) on = (a.u - before) / dt;
+      const width = this.beside(a);
+      const lat = a.lateral * width * 0.5;
+      px = tmp.x - tmp.tz * lat + a.ox;
+      pz = tmp.z + tmp.tx * lat + a.oz;
+      yaw = Math.atan2(tmp.tx, tmp.tz);
+      if (spec.mode === 'idle' && spec.face) yaw = Math.atan2(spec.face.x - px, spec.face.z - pz) + Math.sin(a.w.seed * 40) * 0.5;
+    }
+    if (spec.mode === 'hidden') return yaw;
+    const [dx, dz] = [px - a.x, pz - a.z];
+    const far = Math.hypot(dx, dz);
+    a.lag = spec.mode === 'scatter' ? 0 : Math.max(0, dx * a.tx + dz * a.tz);
+    if (a.joining) {
+      // Walk over to the moving place in the column instead of appearing in it.
+      a.pace = 2.3 * pace;
+      if (far <= a.pace * dt * 1.5) a.joining = false;
+      else [a.vx, a.vz] = [(dx / far) * a.pace, (dz / far) * a.pace];
+      return yaw;
+    }
+    // On with his place, and back to it a little at a time where he has had to leave it.
+    const back = far > 0.03 && dt > 0 ? Math.min(on ? RETURN + a.lag * 0.4 : Math.max(RETURN, Math.min(far, HURRY)), far / dt) : 0;
+    a.vx = a.tx * on + (far > 0 ? (dx / far) * back : 0);
+    a.vz = a.tz * on + (far > 0 ? (dz / far) * back : 0);
+    a.pace = Math.max(1.1, Math.abs(on) * 1.35 + 0.4, back);
+    a.returns = !on && far < 1.5;
+    return yaw;
+  }
+
+  /** Someone who comes in at the tail steps in where there is room. */
+  private enterFree(a: Agent): void {
+    this.beside(a);
+    const { x, z } = a;
+    for (let k = 0; k < 14; k++) {
+      const by = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.8;
+      [a.x, a.z] = [x - a.tz * by, z + a.tx * by];
+      if (this.crowding.bodies.depthOf(a, a.x, a.z, a.yaw, a.room, a.size) <= 0 && this.free(a, a.x, a.z)) return;
+    }
+  }
+
   update(dt: number, time: number, camera: THREE.Camera): void {
-    const spec = this.spec;
-    const tmp = this.tmp;
     this.company.begin(camera, time);
     this.drivers?.begin(camera, time);
     this.carts?.begin();
     this.flames.begin();
+    const { here } = this;
+    here.length = 0;
     for (const a of this.agents) {
       a.vis += (a.visTarget - a.vis) * damp(a.visTarget > a.vis ? 2.5 : 4, dt);
-      if (a.vis < 0.004 && a.visTarget === 0) {
-        a.vis = 0;
-        continue;
+      if (a.vis < 0.004 && a.visTarget === 0) a.vis = 0;
+      else here.push(a);
+    }
+    if (this.unsettled && here.length) {
+      this.unsettled = false;
+      for (const a of here) {
+        a.active = true;
+        a.vx = a.vz = 0;
+        this.beside(a);
+        this.outOfThings(a);
       }
-      let px: number;
-      let pz: number;
-      let yaw: number;
-      if (a.wait > 0) {
-        a.wait -= dt;
-        this.step(a, a.w.x, a.w.z, a.w.yaw, dt);
-        this.draw(a);
-        continue;
-      }
-      const pace = a.speedK * (a.kind.pace ?? 1);
-      if (spec.mode === 'scatter') {
-        px = a.scatterX;
-        pz = a.scatterZ;
-        yaw = a.scatterYaw;
-      } else {
-        if (spec.mode === 'flow') {
-          if (a.u < spec.tail - 5 || a.u > spec.head + 5) {
-            // Hurry into the stream.
-            const d = clamp(a.u, spec.tail, spec.head) - a.u;
-            a.u += Math.sign(d) * Math.min(Math.abs(d), HURRY * pace * dt);
-          } else {
-            a.u += spec.speed * pace * dt;
-            if (a.u > spec.head) {
-              // Come in again at the tail without popping.
-              a.u -= spec.head - spec.tail;
-              a.vis = 0;
-              a.fresh = true;
-            }
-          }
-        } else if (spec.mode === 'idle') {
-          const d = this.targetU(a, spec) - a.u;
-          if (Math.abs(d) > 0.05) a.u += Math.sign(d) * Math.min(Math.abs(d), HURRY * pace * dt);
-        }
-        this.route.sample(a.u, tmp);
-        const lat = a.lateral * (spec.mode === 'hidden' ? 0 : spec.width(a.u)) * 0.5;
-        px = tmp.x - tmp.tz * lat;
-        pz = tmp.z + tmp.tx * lat;
-        yaw = Math.atan2(tmp.tx, tmp.tz);
-        if (spec.mode === 'idle' && spec.face) yaw = Math.atan2(spec.face.x - px, spec.face.z - pz) + Math.sin(a.w.seed * 40) * 0.5;
-      }
-      if (a.joining) {
-        // Walk over to the moving place in the column instead of appearing in it.
-        const [dx, dz] = [px - a.w.x, pz - a.w.z];
-        const far = Math.hypot(dx, dz);
-        const go = 2.3 * pace * dt;
-        if (far <= go * 1.5) a.joining = false;
-        else {
-          px = a.w.x + (dx / far) * go;
-          pz = a.w.z + (dz / far) * go;
-        }
-      }
-      this.step(a, px, pz, yaw, dt);
-      if (this.coverTest && !a.covered && a.vis > 0.1 && this.coverTest(px, pz)) {
+      for (const a of here) [a.ox, a.oz] = [a.w.x, a.w.z];
+      this.crowding.part(here, 40, this.free, 0.4, this.others);
+      const stands = this.spec.mode !== 'flow';
+      for (const a of here) [a.ox, a.oz] = stands ? [a.x - a.ox, a.z - a.oz] : [0, 0];
+    }
+    for (const a of here) a.facing = this.lead(a, dt);
+    this.crowding.go(here, dt, this.free, this.others);
+    for (const a of here) {
+      this.step(a, a.facing, dt);
+      if (this.coverTest && !a.covered && a.vis > 0.1 && this.coverTest(a.x, a.z)) {
         a.covered = true;
         a.visTarget = 0;
       }
@@ -372,21 +517,44 @@ export class Travellers {
     this.flames.end();
   }
 
-  /** Moves an agent to a point, turning and stepping by the ground it covers. */
-  private step(a: Agent, px: number, pz: number, yaw: number, dt: number): void {
-    const { w } = a;
-    const fresh = a.fresh || Math.hypot(px - w.x, pz - w.z) > 6;
+  /** Someone set down in a tent or among others who are there already: to the nearest place beside it. */
+  private outOfThings(a: Agent): void {
+    const fits = (x: number, z: number): boolean => this.free(a, x, z) && this.others.every((o) => o.depthOf(a, x, z, a.yaw, a.room, a.size) <= 0);
+    if (fits(a.x, a.z)) return;
+    const { x, z } = a;
+    for (let r = 0.4; r < 9; r += 0.4) {
+      for (let k = 0; k < 16; k++) {
+        const [nx, nz] = [x + Math.cos(k * 0.3927) * r, z + Math.sin(k * 0.3927) * r];
+        if (!fits(nx, nz)) continue;
+        a.x = nx;
+        a.z = nz;
+        return;
+      }
+    }
+  }
+
+  /** Draws him on to where he is now, turning and stepping by the ground he has covered. */
+  private step(a: Agent, yaw: number, dt: number): void {
+    const { w, x: px, z: pz } = a;
+    const { fresh } = a;
     a.fresh = false;
     const dx = fresh ? 0 : px - w.x;
     const dz = fresh ? 0 : pz - w.z;
     const moved = Math.hypot(dx, dz);
     const speed = dt > 0 ? moved / dt : 0;
     const walking = speed > 0.15;
-    const heading = walking ? Math.atan2(dx, dz) : yaw;
+    // A step back to his place does not turn him.
+    const turning = walking && !a.returns;
+    const heading = turning ? Math.atan2(dx, dz) : yaw;
     if (fresh) w.yaw = yaw;
-    else w.yaw += wrapAngle(heading - w.yaw) * damp(walking ? 4 : 2, dt);
+    else {
+      const to = w.yaw + wrapAngle(heading - w.yaw) * damp(turning ? 4 : 2, dt);
+      if (this.crowding.turns(a, to, this.free)) w.yaw = to;
+    }
     w.x = px;
     w.z = pz;
+    a.turned = Math.abs(w.yaw - a.yaw) > 0.004;
+    a.yaw = w.yaw;
     const { model } = a.kind;
     const base = model === 'cart' ? 1.4 : this.company.strideOf(model);
     // Longer strides at a faster pace, for people and beasts alike.
@@ -420,6 +588,7 @@ export class Travellers {
       if (w.fade < 0.4) return;
       const ahead = this.cast.ground(w.x + Math.sin(w.yaw) * 2.6, w.z + Math.cos(w.yaw) * 2.6);
       this.carts?.add(w.x, a.y, w.z, w.yaw, Math.atan2(ahead - a.y, 2.6), a.rolled);
+      present.add(w, w.x, w.z, w.yaw, CART_ROOM, 1, a.y);
       const gait = w.gait;
       w.gait = 0;
       const at = { x: w.x, z: w.z };

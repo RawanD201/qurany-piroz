@@ -27,7 +27,7 @@ npm run dev        # http://localhost:5335/queen-of-sheba-and-solomon/
 | `npm run preview` | Serve the production build (http://localhost:4335/queen-of-sheba-and-solomon/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Unit tests (Vitest): content, locales, verbatim quotations, layout, collision, picking, director, settings |
+| `npm test` | Unit tests (Vitest): content, locales, verbatim quotations, layout, collision, picking, director, settings; `solid` and `shapes` play the whole story and check that nothing passes through anything |
 | `npm run validate:content` | Content integrity only |
 | `npm run check` | All of the above except the build |
 | `npm run quran:fetch` | Re-extract the cited verses from the Tanzil files (writes `src/content/quran/data/`) |
@@ -112,7 +112,8 @@ queen-of-sheba-and-solomon/
 │   │   ├── architecture/      Sheba palace, Solomon's court, the glass floor, materials
 │   │   ├── characters/        Queen, light figure, hoopoe & letter, thrones, crowds, birds
 │   │   └── effects/           incense, lamp flames, dust motes
-│   ├── controls/              input (keyboard/mouse/touch), collision, first-person walker
+│   ├── controls/              input (keyboard/mouse/touch), first-person walker, collision
+│   │                          (walls, furniture, trees and people, with heights; the story's camera asks it too)
 │   ├── interaction/           picking, hotspot markers
 │   ├── narrative/             chapters, hotspots & viewpoints, director, camera rig
 │   ├── audio/                 procedural Web Audio

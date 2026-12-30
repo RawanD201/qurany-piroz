@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createRng } from '../../core/noise';
+import type { Fall, Solid } from '../../controls/solid/solids';
 import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { CITY_RADIUS, WIND_DIR, type Placement, palmPlacements, rockPlacements, shrubPlacements, tuftPlacements } from '../layout';
@@ -196,6 +197,8 @@ vec3 palmTransform(vec3 p) {
  */
 export class Vegetation {
   readonly object = new THREE.Group();
+  /** Trunks (also where they fall), crowns, bushes and rocks. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -223,6 +226,7 @@ export class Vegetation {
       palmAttr[i * 4 + 2] = falls ? 0.05 + rng() * 0.5 : 0.15 + rng() * 0.75;
       palmAttr[i * 4 + 3] = falls;
     });
+    palms.forEach((p, i) => this.addPalm(p, ground(p.x, p.z) - 0.2 * p.scale, palmAttr.subarray(i * 4, i * 4 + 4), () => sh.uDamage.value, () => sh.uStrip.value));
     const palmUniforms = { ...windU, uDamage: sh.uDamage, uStrip: sh.uStrip };
     const palmMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, side: THREE.DoubleSide });
     palmMat.name = 'Palm';
@@ -274,7 +278,9 @@ export class Vegetation {
     };
     const shrubGeo = shrubGeometry();
     const shrubColors = [0x7a7a4c, 0x6a6a44, 0x8a8058, 0x5e6440, 0x8c8a6c].map((c) => new THREE.Color(c));
-    this.instanced('Shrubs', shrubGeo, swayMat('Shrub', 0.95, 0.5, false), shrubPlacements(q.vegetationScale), shrubColors, ground, { sink: 0.1, shadows: false, level: q.level });
+    const shrubs = shrubPlacements(q.vegetationScale);
+    this.instanced('Shrubs', shrubGeo, swayMat('Shrub', 0.95, 0.5, false), shrubs, shrubColors, ground, { sink: 0.1, shadows: false, level: q.level });
+    this.addRound(shrubGeo, shrubs, 0.1, ground);
     const tuftGeo = tuftGeometry();
     const tuftColors = [0x4e6a26, 0x5a7a2c, 0x6a7e30, 0x8a8a3a, 0x7a6e30].map((c) => new THREE.Color(c));
     this.instanced('Crops', tuftGeo, swayMat('Crop', 0.9, 0.9, true), tuftPlacements(q.tuftCount), tuftColors, ground, { sink: 0.02, shadows: false, level: q.level });
@@ -285,8 +291,46 @@ export class Vegetation {
     rockMat.name = 'Rock';
     this.materials.push(rockMat);
     const rockColors = [0x9a8672, 0x8a7a68, 0x7c6c5c, 0xa8927a].map((c) => new THREE.Color(c));
-    this.instanced('Rocks', rockGeo, rockMat, rockPlacements(q.vegetationScale), rockColors, ground, { sink: 0.35, shadows: q.level === 'high', level: q.level });
+    const rocks = rockPlacements(q.vegetationScale);
+    this.instanced('Rocks', rockGeo, rockMat, rocks, rockColors, ground, { sink: 0.35, shadows: q.level === 'high', level: q.level });
+    this.addRound(rockGeo, rocks, 0.35, ground);
     this.geometries.push(palmGeo, shrubGeo, tuftGeo, rockGeo);
+  }
+
+  /** A palm's trunk in four pieces (it leans a little), which fall with it, and its crown until the wind has torn it off. */
+  private addPalm(p: Placement, base: number, attr: Float32Array, damage: () => number, strip: () => number): void {
+    const [delay, angle, stripped, falls] = attr;
+    const k = p.scale;
+    const c = Math.cos(p.rot);
+    const s = Math.sin(p.rot);
+    const at = (): number => (falls ? Math.min(1, Math.max(0, (damage() - delay) / 0.06)) : 0);
+    // It turns about its foot and ends lying a little above it (palmTransform).
+    const fall: Fall = { pivot: [p.x, base, p.z], axis: [Math.sin(angle), -Math.cos(angle)], tilt: 1.5, drop: -0.25 * k, at };
+    const part = PALM_H / 4;
+    for (let i = 0; i < 4; i++) {
+      const lean = 0.9 * ((i + 0.5) / 4) ** 2 * k;
+      const box = { x: p.x + lean * c, z: p.z - lean * s, hw: (0.34 + i * 0.05) * k, hd: 0.34 * k, rot: p.rot, y0: base + i * part * k, y1: base + (i + 1) * part * k };
+      this.solids.push(falls ? { kind: 'falling', ...box, fall, reach: ((i + 1) * part + 1.4) * k } : { kind: 'rect', ...box });
+    }
+    this.solids.push({
+      kind: 'circle', x: p.x + 0.9 * k * c, z: p.z - 0.9 * k * s, r: 4.9 * k, y0: base + (PALM_H - 3.4) * k, y1: base + (PALM_H + 1.3) * k,
+      when: () => strip() < stripped + 0.05 && at() < 0.4,
+    });
+  }
+
+  /** Bushes and rocks, as round as they are. */
+  private addRound(geo: THREE.BufferGeometry, list: readonly Placement[], sink: number, ground: (x: number, z: number) => number): void {
+    geo.computeBoundingBox();
+    const { min, max } = geo.boundingBox as THREE.Box3;
+    for (const p of list) {
+      const base = ground(p.x, p.z) - sink * p.scale;
+      const [cx, cz] = [((min.x + max.x) / 2) * p.scale, ((min.z + max.z) / 2) * p.scale];
+      const [c, s] = [Math.cos(p.rot), Math.sin(p.rot)];
+      this.solids.push({
+        kind: 'rock', x: p.x + cx * c + cz * s, z: p.z - cx * s + cz * c, rot: p.rot,
+        hw: ((max.x - min.x) / 2) * p.scale, hd: ((max.z - min.z) / 2) * p.scale, y0: base + min.y * p.scale, y1: base + max.y * p.scale,
+      });
+    }
   }
 
   private instanced(

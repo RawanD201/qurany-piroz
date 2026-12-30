@@ -20,6 +20,7 @@ import {
 } from 'three';
 import type { SharedUniforms } from '../../core/uniforms';
 import { mulberry32 } from '../../core/math';
+import type { Obstacle } from '../../controls/solid/solids';
 import { GeoBuilder, tint } from './geo';
 import { perPoint, smoothNormals } from '../../gfx/whole';
 
@@ -67,6 +68,43 @@ function frond(builder: GeoBuilder, len: number, droop: number, yaw: number, pit
   builder.add(g, color);
 }
 
+/** What a plant takes up, trunk and crown: a pile of discs, each as wide as whatever is at its height. */
+function layers(g: BufferGeometry): Obstacle[] {
+  const p = g.getAttribute('position');
+  const H = 0.4;
+  const wide: Array<[number, number, number, number]> = [];
+  for (let i = 0; i < p.count; i += 3) {
+    const ys = [p.getY(i), p.getY(i + 1), p.getY(i + 2)];
+    for (let k = Math.max(0, Math.floor(Math.min(...ys) / H)); k <= Math.max(...ys) / H; k++) {
+      const w = (wide[k] ??= [Infinity, -Infinity, Infinity, -Infinity]);
+      for (let j = i; j < i + 3; j++) {
+        w[0] = Math.min(w[0], p.getX(j));
+        w[1] = Math.max(w[1], p.getX(j));
+        w[2] = Math.min(w[2], p.getZ(j));
+        w[3] = Math.max(w[3], p.getZ(j));
+      }
+    }
+  }
+  const out: Array<{ kind: 'circle'; x: number; z: number; r: number; from: number; top: number }> = [];
+  wide.forEach(([x0, x1, z0, z1], k) => {
+    const o = { kind: 'circle' as const, x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.max(x1 - x0, z1 - z0) / 2, from: k * H, top: (k + 1) * H };
+    const under = out[out.length - 1];
+    if (under && under.top === o.from && Math.abs(under.r - o.r) < 0.25 * o.r && Math.hypot(under.x - o.x, under.z - o.z) < 0.3) {
+      under.top = o.top;
+      under.r = Math.max(under.r, o.r);
+    } else out.push(o);
+  });
+  return out;
+}
+
+/** The finished plant, named for what it is. Grass and reeds give way, the others are solid. */
+function named(b: GeoBuilder, name: string): BufferGeometry {
+  const g = b.build()!;
+  g.name = name;
+  g.userData.solids = name === 'tuft' || name === 'reeds' ? [] : layers(g);
+  return g;
+}
+
 function lumpy(r: number, detail: number, rand: () => number, sx: number, sy: number, sz: number): BufferGeometry {
   const g = new IcosahedronGeometry(r, detail);
   const p = g.getAttribute('position');
@@ -105,7 +143,7 @@ export function buildPalm(seed: number, height = 8): BufferGeometry {
     b.add(g, tint(i % 2 ? 0xb5672c : 0x9c4f22));
   }
   b.cylinder(x, height + 0.05, 0, 0.25, 0.2, 0.5, 7, 0x6b5a3a);
-  return b.build()!;
+  return named(b, 'palm');
 }
 
 export function buildAcacia(seed: number): BufferGeometry {
@@ -124,7 +162,7 @@ export function buildAcacia(seed: number): BufferGeometry {
     g.translate(Math.cos(a) * r, 2.85 + rand() * 0.55 - r * 0.08, Math.sin(a) * r);
     b.add(g, tint([0x5c6834, 0x67733b, 0x535f2e][i % 3], 0.85 + rand() * 0.3));
   }
-  return b.build()!;
+  return named(b, 'acacia');
 }
 
 /** Olive / terebinth: a short gnarled trunk splitting into limbs, grey-green clumped crown. */
@@ -145,7 +183,7 @@ export function buildOlive(seed: number): BufferGeometry {
     g.translate(Math.cos(a) * r, 2.3 + rand() * 1.1, Math.sin(a) * r);
     b.add(g, tint(greens[i % 4], 0.85 + rand() * 0.3));
   }
-  return b.build()!;
+  return named(b, 'olive');
 }
 
 /** Sycamore fig: a broad, dense, rounded crown on a thick trunk (Egyptian gardens). */
@@ -166,7 +204,7 @@ export function buildSycamore(seed: number): BufferGeometry {
     g.translate(Math.cos(a) * r, 3.8 + rand() * 1.6 - r * 0.15, Math.sin(a) * r);
     b.add(g, tint(greens[i % 4], 0.85 + rand() * 0.3));
   }
-  return b.build()!;
+  return named(b, 'sycamore');
 }
 
 /** Pomegranate: a small multi-stemmed tree with red fruit. */
@@ -191,7 +229,7 @@ export function buildPomegranate(seed: number): BufferGeometry {
     g.translate(Math.cos(a) * r, 1.3 + rand() * 0.8, Math.sin(a) * r);
     b.add(g, tint(0xa3282a, 0.9 + rand() * 0.2));
   }
-  return b.build()!;
+  return named(b, 'pomegranate');
 }
 
 export function buildShrub(seed: number, colors = [0x8c8c5e, 0x7a7d50, 0x9a9268, 0x84874f]): BufferGeometry {
@@ -209,7 +247,7 @@ export function buildShrub(seed: number, colors = [0x8c8c5e, 0x7a7d50, 0x9a9268,
     const a = rand() * 6.28;
     b.cylinder(Math.cos(a) * 0.25, 0.3, Math.sin(a) * 0.25, 0.006, 0.014, 0.6, 3, 0x5d4e3c, a, 0.5 + rand() * 0.4, 0.2);
   }
-  return b.build()!;
+  return named(b, 'shrub');
 }
 
 export function buildTuft(seed: number, tall: number, color: number, blades = 7): BufferGeometry {
@@ -219,7 +257,7 @@ export function buildTuft(seed: number, tall: number, color: number, blades = 7)
     const a = rand() * 6.28;
     b.cylinder(Math.cos(a) * 0.08, tall / 2, Math.sin(a) * 0.08, 0.004, 0.03, tall * (0.7 + rand() * 0.5), 3, tint(color, 0.85 + rand() * 0.3), a, (rand() - 0.5) * 0.5, (rand() - 0.5) * 0.5);
   }
-  return b.build()!;
+  return named(b, 'tuft');
 }
 
 /** Papyrus/reeds: tall stems with tufted heads. */
@@ -239,7 +277,7 @@ export function buildReeds(seed: number): BufferGeometry {
     head.translate(x + Math.sin(tilt) * h * 0.5, h, z);
     b.add(head, tint(0x7d8a45, 0.9 + rand() * 0.2));
   }
-  return b.build()!;
+  return named(b, 'reeds');
 }
 
 /**
@@ -294,6 +332,7 @@ export function buildGrain(seed: number, stalks = 9, height = 1.0): BufferGeomet
   g.setAttribute('color', new BufferAttribute(colr, 3));
   g.setAttribute('aEar', new BufferAttribute(ear, 1));
   g.computeBoundingSphere();
+  g.name = 'grain';
   return g;
 }
 
@@ -349,6 +388,7 @@ export function plantSet(geo: BufferGeometry, mat: MeshStandardMaterial, places:
     mesh.setMatrixAt(i, tmpM);
   });
   mesh.count = places.length;
+  mesh.name = geo.name;
   mesh.castShadow = shadows;
   mesh.receiveShadow = shadows;
   mesh.computeBoundingSphere();

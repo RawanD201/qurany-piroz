@@ -35,10 +35,6 @@ abstract class WithHouse extends Scene {
     this.house.object.position.set(H.x, y - 0.12, H.z);
     this.add(this.house.object);
   }
-
-  protected blocked(): void {
-    for (const lz of [-3, 0, 3]) this.obstacles.push({ ...byHouse(0, lz), r: 6.2 });
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -99,15 +95,14 @@ class TheSacrifice extends Scene {
       stone(2.1, -0.05, 1.1, [0.7, 0.42, 0.6], rng, hex(0x5d544d), 3),
       stone(-1.9, -0.06, 1.3, [0.5, 0.34, 0.62], rng, hex(0x74695f), 3),
     ], O.x, O.z - 2.6, { yaw: 0.4 });
-    this.obstacles.push({ x: O.x, z: O.z - 2.6, r: 2 });
     const h = hearth(37);
     for (const kind of ['stone', 'wood', 'clay'] as const) this.put(kind, h[kind], this.pot.x, this.pot.z);
     this.flames = this.fire(3);
     const by: XZ = { x: this.pot.x - 2.3, z: this.pot.z - 0.7 };
     const he: XZ = { x: O.x + 0.2, z: O.z };
     this.people([
-      { model: 'ibrahimPraying', ...by, face: facing(75), seen: [-10, 11.6], turns: [] },
-      { model: 'ibrahimSeated', ...by, face: this.pot, seen: [11.2, 23] },
+      { model: 'ibrahimPraying', ...by, face: facing(75), seen: [-10, 11.6], turns: [], close: 'he' },
+      { model: 'ibrahimSeated', ...by, face: this.pot, seen: [11.2, 23], close: 'he' },
       {
         model: 'ibrahim', ...he, face: facing(70), seen: [22.6, 999],
         turns: [{ at: 33.6, model: 'ibrahimKneeling', face: { x: O.x, z: O.z - 3 } }, { at: 41, model: 'ibrahim', face: facing(74) }, { at: 47.4, model: 'ibrahimPraying', face: facing(74) }],
@@ -146,7 +141,6 @@ class TheHouse extends WithHouse {
       return paintStone(g, rng());
     });
     this.put('stone', blocks, pile.x, pile.z, { yaw: HOUSE_YAW + 0.3 });
-    this.obstacles.push({ ...pile, r: 2.4 });
     const lay = byHouse(-4.3, HOUSE.d / 2 + 0.62);
     const from = byHouse(-9.2, 9.8);
     const wall = byHouse(-4.3, 0);
@@ -163,7 +157,6 @@ class TheHouse extends WithHouse {
       { model: 'ibrahimPraying', ...byHouse(-7.4, 9), face: H, seen: [36.6, 48.8] },
       { model: 'ibrahim', ...byHouse(4.4, 17), face: H, seen: [48.4, 999], walks: [{ at: 52, points: [byHouse(4.4, 17), byHouse(2.4, 13)], speed: 0.8 }] },
     ], 2127);
-    this.blocked();
   }
 
   protected play({ t, night }: SceneFrame): void {
@@ -196,7 +189,6 @@ class TheCall extends WithHouse {
   constructor(kit: Kit, stage: Stage) {
     super(kit, stage);
     this.house.raise(HOUSE.courses);
-    this.blocked();
     const low = kit.quality.level === 'low';
     const roles: Role[] = [
       { model: 'ibrahim', ...byHouse(4, 13), face: facing(190), seen: [-10, 24], turns: [{ at: 3.4, model: 'ibrahimPraying', face: facing(190) }] },
@@ -242,7 +234,6 @@ class Peace extends WithHouse {
   constructor(kit: Kit, stage: Stage) {
     super(kit, stage);
     this.house.raise(HOUSE.courses);
-    this.blocked();
     const far: XZ = { x: -58, z: 84 };
     const roles: Role[] = [
       { model: 'ibrahimKneeling', ...byHouse(0.6, 13.5), face: H, seen: [-10, 12.2] },

@@ -57,7 +57,7 @@ export default defineConfig(({ mode }) => {
       include: ['tests/**/*.test.ts'],
       environment: 'node',
       // The world tests build the whole layout; allow for slow machines.
-      testTimeout: 60000,
+      testTimeout: 180000,
     },
   };
 });

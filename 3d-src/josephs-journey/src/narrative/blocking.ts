@@ -10,9 +10,13 @@
  * `face` mark. Poses blend over the last ~1.2 s before the key that sets them.
  * Groups (count > 1) keep a loose formation around the track, each member a
  * little out of step with the others.
+ *
+ * What stands in the way is not looked at here: the ways found for a shot
+ * (narrative/ways.ts) lead everyone around it and around each other.
  */
 import type { ActorDef, ActorKey, FigureState, Mark, Obstacle, PoseId, StageId } from '../core/types';
 import { clamp01, hash2, smoothstep, wrapAngle } from '../core/math';
+import type { Ways } from './ways';
 
 export interface StageLayout {
   id: StageId;
@@ -22,14 +26,18 @@ export interface StageLayout {
   cast: Readonly<Record<string, ActorDef>>;
   ground(x: number, z: number): number;
   obstacles: readonly Obstacle[];
+  /** Water: the visitor is kept out of it, the story's figures wade through. */
+  water?: readonly Obstacle[];
+  /** Edges of daises, which nobody steps up or down. */
+  ledges?: readonly Obstacle[];
   /** Walkable disc for free exploration (stage-local). */
   bounds: { center: readonly [number, number]; radius: number };
-  /** Volumes the guided camera must stay out of (walls, columns...). */
+  /** The walls and columns of the plan, for the camera's keys (the built stage knows of everything else, see stages/standing). */
   solids?: readonly Obstacle[];
 }
 
 /** Metres covered by one full walking cycle. */
-const STRIDE = 1.45;
+export const STRIDE = 1.45;
 /** Seconds over which a pose change completes (ending at its key). */
 const POSE_SECONDS = 1.2;
 /** Seconds over which a walker turns into / out of its heading. */
@@ -135,6 +143,25 @@ function facing(layout: StageLayout, key: ActorKey, r: Resolved, x: number, z: n
   return r.yaw;
 }
 
+/** Half the length over which a path's heading is averaged, so that a group does not swing round at its corners (m). */
+const BEND = 4;
+const bendA: [number, number, number] = [0, 0, 0];
+const bendB: [number, number, number] = [0, 0, 0];
+
+/** The way a group is turned at a point of a path. */
+function pathFrame(layout: StageLayout, name: string, frac: number): number {
+  const p = layout.paths[name];
+  const w = BEND / Math.max(1e-6, cachedLength(p));
+  pointOnPath(p, frac - w, bendA);
+  pointOnPath(p, frac + w, bendB);
+  return Math.atan2(bendB[0] - bendA[0], bendB[1] - bendA[1]);
+}
+
+/** The way a group is turned at a key. */
+function frameAt(layout: StageLayout, key: ActorKey, r: Resolved): number {
+  return r.path && !key.face ? pathFrame(layout, r.path, r.frac) : facing(layout, key, r, r.x, r.z);
+}
+
 /** Formation offset (local: +x right, +z forward) for member j of n. */
 function formation(j: number, n: number, spread: number, out: [number, number]): [number, number] {
   if (n <= 1) {
@@ -160,6 +187,8 @@ export interface BlockingContext {
   layout: StageLayout;
   /** Shot duration in seconds (for walking speed and pose timing). */
   duration: number;
+  /** The shot's ways around what stands in the way. */
+  ways?: Ways;
 }
 
 /**
@@ -234,8 +263,17 @@ export function evaluateMember(
     yaw = lerpAngle(lerpAngle(yawA, heading, turnIn), yawB, turnOut);
   }
 
-  // Formation offset in the group's frame (the frame of the destination facing while standing).
-  const fy = moving ? heading : yaw;
+  // Formation offset in the group's frame: turned from the one end of the walk to the other, or along its path.
+  const onPath = moving && !!A.path && A.path === B.path;
+  let fy = 0;
+  if (n > 1) {
+    const from = frameAt(layout, kA, A);
+    const to = single ? from : frameAt(layout, kB, B);
+    if (onPath) {
+      const along = pathFrame(layout, A.path!, A.frac + (B.frac - A.frac) * e);
+      fy = lerpAngle(lerpAngle(from, along, smoothstep(0, 0.2, s)), to, smoothstep(0.8, 1, s));
+    } else fy = lerpAngle(from, to, smoothstep(0, 1, s));
+  }
   const c = Math.cos(fy);
   const sn = Math.sin(fy);
   const ox = fOff[0] * c + fOff[1] * sn;
@@ -300,6 +338,7 @@ export function createFigureState(): FigureState {
  */
 export function evaluateBlocking(ctx: BlockingContext, actors: Readonly<Record<string, readonly ActorKey[]>>, u: number, out: FigureState[]): number {
   let count = 0;
+  let who = 0;
   for (const id in actors) {
     const keys = actors[id];
     if (!keys.length) continue;
@@ -309,6 +348,7 @@ export function evaluateBlocking(ctx: BlockingContext, actors: Readonly<Record<s
     for (let j = 0; j < n; j++) {
       if (count >= out.length) out.push(createFigureState());
       evaluateMember(ctx, id, def, keys, j, u, out[count]);
+      ctx.ways?.lead(who++, u * ctx.duration, out[count]);
       if (out[count].vis > 0.002) count++;
     }
   }

@@ -88,7 +88,7 @@ export const QARUN: Chapter = {
   shots: [
     { kind: 'path', duration: 12.5, points: [g(cow.x + 9.5, 2.3, cow.z + 27), g(cow.x + 7, 2.2, cow.z + 28.5)], targets: [g(cow.x - 1, 2.2, cow.z + 12), g(cow.x - 1, 1.9, cow.z + 14)], fov: 50 },
     { kind: 'path', duration: 13, points: [g(cow.x - 5.4, 1.8, cow.z + 20.6), g(cow.x - 4.6, 1.8, cow.z + 21.4)], targets: [g(cow.x + 0.4, 1.7, cow.z + 13), g(cow.x + 0.4, 1.7, cow.z + 13)], fov: 46 },
-    { kind: 'path', duration: 15, points: [g(cow.x + 4.4, 1.9, cow.z + 38), g(cow.x + 9, 2.1, cow.z + 41)], targets: [g(cow.x, 2.1, cow.z + 24), g(cow.x + 1.6, 1.8, cow.z + 28)], fov: 46 },
+    { kind: 'path', duration: 15, points: [g(cow.x + 7.9, 1.9, cow.z + 37.4), g(cow.x + 9, 2.1, cow.z + 41)], targets: [g(cow.x, 2.1, cow.z + 24), g(cow.x + 1.6, 1.8, cow.z + 28)], fov: 46 },
     { kind: 'path', duration: 11, points: [g(cow.x + 34, 13, cow.z + 32), g(cow.x + 36, 14, cow.z + 35)], targets: [g(cow.x, 3.4, cow.z), g(cow.x, 1, cow.z)], fov: 48 },
     { kind: 'path', duration: 15, points: [g(cow.x - 12, 3, cow.z + 29), g(cow.x - 9, 6, cow.z + 34)], targets: [g(cow.x, 0.6, cow.z + 8), g(cow.x, 0.6, cow.z)], fov: 50 },
   ],

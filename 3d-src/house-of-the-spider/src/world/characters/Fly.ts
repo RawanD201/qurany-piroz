@@ -172,6 +172,11 @@ export class Fly implements WorldSystem {
       this.t += dt / FLIGHT_SECONDS;
       const u = smooth01(Math.min(1, this.t) * 0.6 + Math.min(1, this.t) * 0.4);
       this.path.getPointAt(Math.min(1, u), this.world);
+      // At the end it meets the web where the wind holds it.
+      webOffset(motionFrom(this.shared), LOCATIONS.preyCatch.x, LOCATIONS.preyCatch.y, this.off);
+      this.world.x += this.off.x * u ** 4;
+      this.world.y += this.off.y * u ** 4;
+      this.world.z += this.off.z * u ** 4;
       this.object.position.copy(this.world);
       const ahead = this.path.getPointAt(Math.min(1, u + 0.02));
       const dir = ahead.sub(this.world);

@@ -206,6 +206,8 @@ export interface Mark {
   y?: number;
   /** Facing in radians: the figure looks along (sin(yaw), 0, cos(yaw)). */
   yaw: number;
+  /** A throne, a couch or the well: whoever is here belongs into what stands here. */
+  seat?: true;
 }
 
 /** One blocking keyframe for an actor. */
@@ -334,9 +336,7 @@ export interface StageLighting {
 // Walking
 // ---------------------------------------------------------------------------
 
-export type Obstacle =
-  | { kind: 'circle'; x: number; z: number; r: number }
-  | { kind: 'box'; x: number; z: number; halfX: number; halfZ: number; yaw: number };
+export type { Obstacle } from '../controls/solid/solids';
 
 export interface SpawnPoint {
   x: number;
@@ -348,7 +348,10 @@ export interface SpawnPoint {
 
 export interface WalkWorld {
   groundHeight(x: number, z: number): number;
+  /** Whether something that stands here is in the way. */
   blocked(x: number, z: number, r: number): boolean;
+  /** How deep one would reach into a person or an animal; 0 where one touches nobody. */
+  crowd(x: number, z: number, r: number): number;
   readonly boundsRadius: number;
   /** Centre of the walkable disc (stage-local). */
   readonly boundsCenter: readonly [number, number];

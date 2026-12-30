@@ -216,6 +216,8 @@ function extras(plans: readonly TownPlan[], out: PieceCollector): Glow[] {
 export class Towns implements SceneModule {
   readonly object = new Group();
   readonly obstacles: Obstacle[] = [];
+  /** The same, piece by piece as it is drawn. */
+  readonly solids: Obstacle[];
   readonly interactables: Interactable[] = [];
   /** Lamps of Yathrib, the only one of these towns seen from close by. */
   readonly lampField: LampField;
@@ -239,6 +241,7 @@ export class Towns implements SceneModule {
       });
     });
     for (const g of this.groups) this.object.add(g.object);
+    this.solids = this.groups.flatMap((g) => g.solids.splice(0));
     for (const p of plans) {
       for (const b of p.buildings) this.obstacles.push({ kind: 'box', x: b.x, z: b.z, halfX: b.w / 2, halfZ: b.d / 2, yaw: b.rot });
       for (const f of p.forts) this.obstacles.push({ kind: 'box', x: f.x, z: f.z, halfX: f.size / 2 + 0.4, halfZ: f.size / 2 + 0.4, yaw: f.yaw });

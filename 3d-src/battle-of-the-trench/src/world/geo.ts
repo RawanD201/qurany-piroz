@@ -5,6 +5,7 @@
 import {
   BoxGeometry,
   BufferAttribute,
+  BufferGeometry,
   Color,
   CylinderGeometry,
   Euler,
@@ -12,7 +13,6 @@ import {
   PlaneGeometry,
   Quaternion,
   Vector3,
-  type BufferGeometry,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { turned } from './turned';
@@ -22,18 +22,48 @@ const tmpQ = new Quaternion();
 const tmpE = new Euler();
 const tmpS = new Vector3();
 const tmpP = new Vector3();
+const paint = new Color();
+
+type Corner = readonly [number, number, number];
+/** The six sides of a box of size 1: the way each looks and the corners of its two triangles. */
+const FACES: ReadonlyArray<readonly [number, number, number, readonly Corner[]]> = (() => {
+  const g = new BoxGeometry(1, 1, 1).toNonIndexed();
+  const p = g.getAttribute('position');
+  const n = g.getAttribute('normal');
+  const out: Array<readonly [number, number, number, readonly Corner[]]> = [];
+  for (let i = 0; i < p.count; i += 6) out.push([n.getX(i), n.getY(i), n.getZ(i), Array.from({ length: 6 }, (_, k): Corner => [p.getX(i + k), p.getY(i + k), p.getZ(i + k)])]);
+  return out;
+})();
 
 export class GeoBuilder {
   private readonly parts: BufferGeometry[] = [];
+  /** Boxes that stand upright: position, normal and colour of every corner. */
+  private pos: number[] = [];
+  private nor: number[] = [];
+  private col: number[] = [];
 
   get count(): number {
-    return this.parts.length;
+    return this.parts.length + this.pos.length / 108;
   }
 
   /** Box centred at (x, y, z) with size (sx, sy, sz), rotated by yaw (and optional pitch/roll). */
   box(x: number, y: number, z: number, sx: number, sy: number, sz: number, yaw: number, color: Color | number, pitch = 0, roll = 0): this {
-    const g = new BoxGeometry(sx, sy, sz);
-    this.place(g, x, y, z, yaw, pitch, roll, color);
+    if (pitch || roll) {
+      this.place(new BoxGeometry(sx, sy, sz), x, y, z, yaw, pitch, roll, color);
+      return this;
+    }
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    const { r, g, b } = typeof color === 'number' ? paint.setHex(color) : color;
+    for (const [nx, ny, nz, corners] of FACES) {
+      const [wx, wz] = [nx * c + nz * s, nz * c - nx * s];
+      for (const [px, py, pz] of corners) {
+        const [lx, lz] = [px * sx, pz * sz];
+        this.pos.push(x + lx * c + lz * s, y + py * sy, z - lx * s + lz * c);
+        this.nor.push(wx, ny, wz);
+        this.col.push(r, g, b);
+      }
+    }
     return this;
   }
 
@@ -89,6 +119,16 @@ export class GeoBuilder {
 
   /** Merges everything added so far (and clears the builder). Returns null if empty. */
   build(): BufferGeometry | null {
+    if (this.pos.length) {
+      const g = new BufferGeometry();
+      g.setAttribute('position', new BufferAttribute(new Float32Array(this.pos), 3));
+      g.setAttribute('normal', new BufferAttribute(new Float32Array(this.nor), 3));
+      g.setAttribute('color', new BufferAttribute(new Float32Array(this.col), 3));
+      this.parts.push(g);
+      this.pos = [];
+      this.nor = [];
+      this.col = [];
+    }
     if (!this.parts.length) return null;
     const g = mergeGeometries(this.parts);
     for (const p of this.parts) p.dispose();

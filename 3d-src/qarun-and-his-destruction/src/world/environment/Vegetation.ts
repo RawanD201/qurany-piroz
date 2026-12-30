@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createRng } from '../../core/noise';
+import type { Obstacle } from '../../controls/Collision';
 import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
-import { type Placement, palmPlacements, rockPlacements, shrubPlacements } from '../layout';
+import { type Placement, palmOutline, palmPlacements, rockPlacements, shrubPlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
 import { perPoint, smoothNormals } from '../../gfx/whole';
 import { addRelief } from '../../gfx/relief';
@@ -117,6 +118,8 @@ function rockGeometry(): THREE.BufferGeometry {
  */
 export class Vegetation {
   readonly object = new THREE.Group();
+  /** What of it is solid. */
+  readonly solids: Obstacle[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -187,9 +190,26 @@ export class Vegetation {
       im.computeBoundingSphere();
       this.object.add(im);
     };
-    build('Palms', palmGeo, palmMat, palmPlacements(q.vegetationScale), null, { shadows: true, sink: 0.2 });
-    build('Shrubs', shrubGeo, shrubMat, shrubPlacements(q.vegetationScale), shrubColors, { shadows: false, sink: 0.1 });
-    build('Rocks', rockGeo, rockMat, rockPlacements(q.vegetationScale), rockColors, { shadows: q.level === 'high', sink: 0.35 });
+    const palms = palmPlacements(q.vegetationScale);
+    const shrubs = shrubPlacements(q.vegetationScale);
+    const rocks = rockPlacements(q.vegetationScale);
+    build('Palms', palmGeo, palmMat, palms, null, { shadows: true, sink: 0.2 });
+    build('Shrubs', shrubGeo, shrubMat, shrubs, shrubColors, { shadows: false, sink: 0.1 });
+    build('Rocks', rockGeo, rockMat, rocks, rockColors, { shadows: q.level === 'high', sink: 0.35 });
+
+    for (const { x, z, scale } of palms) {
+      const g = ground(x, z) - 0.2 * scale;
+      for (const { r, from, to } of palmOutline(scale)) this.solids.push({ kind: 'circle', tag: 'plant', x, z, r, y0: g + from, y1: g + to });
+    }
+    for (const [list, geo, tag, sink] of [[shrubs, shrubGeo, 'plant', 0.1], [rocks, rockGeo, 'rock', 0.35]] as const) {
+      geo.computeBoundingBox();
+      const { min, max } = geo.boundingBox as THREE.Box3;
+      const [hw, hd] = [Math.max(max.x, -min.x), Math.max(max.z, -min.z)];
+      for (const { x, z, scale, rot } of list) {
+        const g = ground(x, z) - sink * scale;
+        this.solids.push({ kind: 'rect', tag, x, z, hw: hw * scale, hd: hd * scale, rot, y0: g + min.y * scale - 1, y1: g + max.y * scale });
+      }
+    }
   }
 
   dispose(): void {

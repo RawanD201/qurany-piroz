@@ -4,8 +4,9 @@ import type { FrameContext, QualityProfile } from '../../core/types';
 import { campCamelCount } from '../../controls/Collision';
 import { CAMEL_COATS, CAMEL_HIP, HORSE_COATS, HORSE_HIP, animalGeometry, animalMaterial, createFlames } from '../characters/figures';
 import { colorize, merge, place } from '../geo';
-import { type Placement, campAnimals, campFires, campTents, medinaHouses, memorialStones } from '../layout';
+import { type Placement, campAnimals, campFires, campHorses, campTents, memorialStones } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { Town } from './Town';
 import { perPoint } from '../../gfx/whole';
 
 /** A low, black goat-hair tent (reconstruction): a sagging ridge on poles, open at the front. */
@@ -63,21 +64,6 @@ function stoneGeometry(): THREE.BufferGeometry {
   return colorize(g, 0x9a8676);
 }
 
-/** Houses: plastered mud brick with flat roofs and parapets; a few tower-houses (reconstruction). */
-function houseGeometry(list: ReturnType<typeof medinaHouses>, ground: (x: number, z: number) => number): THREE.BufferGeometry {
-  const rng = createRng(77);
-  const parts: THREE.BufferGeometry[] = [];
-  for (const h of list) {
-    const y = ground(h.x, h.z);
-    const tone = new THREE.Color(0xb59a76).multiplyScalar(0.85 + rng() * 0.25);
-    const body = place(new THREE.BoxGeometry(h.w, h.h, h.d), [h.x, y + h.h / 2 - 0.3, h.z], [0, h.rot, 0]);
-    parts.push(colorize(body, tone));
-    const parapet = place(new THREE.BoxGeometry(h.w + 0.2, 0.35, h.d + 0.2), [h.x, y + h.h - 0.1, h.z], [0, h.rot, 0]);
-    parts.push(colorize(parapet, tone.clone().multiplyScalar(0.9)));
-  }
-  return merge(parts);
-}
-
 export interface SettlementsOptions {
   shared: SharedUniforms;
   quality: QualityProfile;
@@ -86,14 +72,15 @@ export interface SettlementsOptions {
 
 /**
  * The Quraysh camp (tents, camels and tethered horses, fires at night), the
- * hamlets and groves of Medina in the distance, and the simple stones that
- * mark where the fallen were buried at Uhud. All reconstruction: the sources
- * do not describe the camp, the houses or the graves' appearance.
+ * quarters of Medina, and the simple stones that mark where the fallen were
+ * buried at Uhud. All reconstruction: the sources do not describe the camp,
+ * the houses or the graves' appearance.
  */
 export class Settlements {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
   private readonly camp = new THREE.Group();
+  private readonly town: Town;
   private readonly memorial: THREE.InstancedMesh;
   private readonly flames: THREE.InstancedMesh;
   private readonly fireLight: THREE.PointLight;
@@ -142,7 +129,7 @@ export class Settlements {
     camels.userData.hotspot = 'qurayshCamp';
     this.camp.add(camels);
     this.pickables.push(camels);
-    const horseList = campAnimals(opts.quality.level === 'low' ? 10 : 18, 1712).map((p) => ({ ...p, x: p.x + 30, z: p.z - 40 }));
+    const horseList = campHorses(opts.quality.level === 'low' ? 10 : 18);
     const horseGeo = animalGeometry('horse');
     zeroWalk(horseGeo, horseList.length);
     const horseMat = animalMaterial(opts.shared, 'CampHorses', HORSE_HIP);
@@ -165,16 +152,9 @@ export class Settlements {
     this.camp.add(this.flames, this.fireLight);
     this.object.add(this.camp);
 
-    // --- Medina in the distance
-    const houses = medinaHouses();
-    const houseGeo = houseGeometry(houses, ground);
-    this.geometries.push(houseGeo);
-    const town = new THREE.Mesh(houseGeo, standard);
-    town.name = 'Medina';
-    town.userData.hotspot = 'medina';
-    town.receiveShadow = true;
-    this.object.add(town);
-    this.pickables.push(town);
+    // --- Medina (it is picked by its houses in Collision and by the ground of its quarters)
+    this.town = new Town({ quality: opts.quality, ground });
+    this.object.add(this.town.object);
 
     // --- The resting place of the fallen
     const stones = memorialStones();
@@ -228,6 +208,7 @@ export class Settlements {
   }
 
   dispose(): void {
+    this.town.dispose();
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials) m.dispose();
     (this.flames.material as THREE.Material).dispose();

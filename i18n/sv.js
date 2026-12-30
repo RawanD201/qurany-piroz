@@ -21,7 +21,7 @@ QPI18n.register('sv', {
   "index.makkah": "Mecka (500-talet)",
   "index.makkahNote": "Staden omkring år 600 i 3D, dag och natt",
   "index.madinah": "Medina (Yathrib)",
-  "index.madinahNote": "Oasen omkring år 622 i 3D, dag och natt",
+  "index.madinahNote": "Oasen omkring år 622 och 630 i 3D, dag och natt",
   "index.explore3d": "Utforska i 3D",
   "index.explore3dNote": "Haram och Koranens berättelser i 3D, i din webbläsare",
   "index.explore3dShort": "3D",

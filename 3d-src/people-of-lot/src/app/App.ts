@@ -3,6 +3,8 @@ import { AudioManager } from '../audio/AudioManager';
 import { getLocale, t } from '../content/i18n';
 import { registerLocales } from '../content/locales';
 import { Collision } from '../controls/Collision';
+import { CameraGuard } from '../controls/solid/guard';
+import { Throng } from '../controls/solid/throng';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
@@ -61,6 +63,9 @@ export interface AppOptions {
   websiteUrl: string;
 }
 
+/** Room kept around the story's camera, more than its near plane reaches (m). */
+const CAMERA_ROOM = 0.5;
+
 type Mode = 'loading' | 'intro' | 'guided' | 'free' | 'complete' | 'error';
 
 /** Yields to the browser so loading progress can paint; falls back to a timer in background tabs. */
@@ -95,6 +100,8 @@ export class App {
   private env!: Environment;
   private settlement!: Settlement;
   private plate!: Plate;
+  /** The room everybody takes up who is about. */
+  private readonly throng = new Throng();
   private towns!: Townspeople;
   private household!: Household;
   private messengers!: Messengers;
@@ -216,10 +223,21 @@ export class App {
     const models = personModels(level === 'high' ? 1.3 : level === 'medium' ? 1.6 : 2.1);
     const materials = createFigureMaterials(this.shared);
     this.prints = new Footprints(level === 'high' ? 4096 : level === 'medium' ? 2048 : 700, this.shared, (x, z) => sampleGrid(grid, x, z), (x, z) => (squareDistance(x, z) < 0 ? 0 : 1));
-    const figures = { shared: this.shared, quality: this.quality, grid, materials, prints: this.prints };
-    this.towns = new Townspeople({ ...figures, models });
+    const isAfter = () => this.destruction.isAftermath;
+    const { throng, settlement, plate } = this;
+    const plants = this.env.vegetation;
+    this.collision = new Collision(
+      grid,
+      isAfter,
+      { standing: [...settlement.solids, ...plants.solids], after: [...settlement.solidsAfter, ...plate.solidsAfter, ...plants.solidsAfter] },
+      throng,
+      () => this.destruction.state.ruin,
+    );
+    this.collision.visitor = throng.add([[0, 0.3]]);
+    const figures = { shared: this.shared, quality: this.quality, grid, materials, prints: this.prints, throng };
+    this.towns = new Townspeople({ ...figures, models, walls: this.collision.hit });
     this.household = new Household({ ...figures, models });
-    this.herd = new Herd(figures);
+    this.herd = new Herd({ ...figures, walls: this.collision.hit });
     this.d.add(() => {
       for (const m of materials.all) m.dispose();
       for (const m of models) for (const g of m.tiers) g.dispose();
@@ -236,7 +254,6 @@ export class App {
     this.effects.smokeSources = this.settlement.smokeSources;
     this.effects.onImpact = (x, z, size) => this.onImpact(x, z, size);
     this.effects.onIncoming = (x, z, size, seconds) => this.onIncoming(x, z, size, seconds);
-    const isAfter = () => this.destruction.isAftermath;
     this.markers = new HotspotMarkers({
       shared: this.shared,
       defs: HOTSPOTS,
@@ -246,7 +263,6 @@ export class App {
     });
     this.scene.add(this.effects.object, this.markers.object);
 
-    this.collision = new Collision(grid, isAfter);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -268,7 +284,7 @@ export class App {
       groundHeight: (x, z) => this.groundAt(x, z),
       isAftermath: isAfter,
     });
-    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: (x, z) => this.groundAt(x, z), getFocus: (s, out) => this.world.getFocus(s, out), guard: new CameraGuard(this.collision, { room: CAMERA_ROOM, low: 0.8 }) });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -347,6 +363,7 @@ export class App {
     applySnapshot: (s: WorldSnapshot) => {
       this.env.timeOfDay.set(s.timeOfDay, 0);
       this.setSettlement(s.settlement);
+      this.herd.setPresent(s.settlement === 'intact' && (s.townspeople === 'daily' || s.townspeople === 'assembly'));
       this.towns.setFormation(s.townspeople, true);
       this.household.setFormation(s.household, true);
       this.household.setWife(s.wife);
@@ -792,6 +809,7 @@ export class App {
       this.camera.lookAt(...this.debugCam.target);
     }
 
+    this.updateNearPlane();
     this.advance(dt, realDt);
     const camDist = Math.hypot(this.camera.position.x, this.camera.position.z);
     const night = this.shared.uNight.value;
@@ -865,11 +883,15 @@ export class App {
     this.env.update(ctx);
     this.env.vegetation.setRuin(ds.ruin);
     this.settlement.update(ctx, ds, ds.phase === 'none' ? 1 : 0, night);
+    // Those who walk about go round the visitor, and the household waits for them.
+    const visitor = this.mode === 'free' ? this.player.position : null;
+    if (visitor) this.throng.put(this.collision.visitor, visitor.x, visitor.z);
+    else this.throng.take(this.collision.visitor);
     // The animals are out only while the township lives its ordinary day.
     const { formation } = this.towns;
     this.herd.update(ctx, ds.phase === 'none' && !this.isAftermath && (formation === 'daily' || formation === 'assembly'));
     this.towns.update(ctx);
-    this.household.update(ctx);
+    this.household.update(ctx, visitor);
     this.messengers.update(ctx);
     this.prints.mesh.visible = ds.phase === 'none' && !this.isAftermath;
     this.prints.update();
@@ -886,6 +908,15 @@ export class App {
     } else {
       this.renderer.render(this.scene, this.camera);
     }
+  }
+
+  /** The near plane comes closer beside a wall or a person, or one would look into them. */
+  private updateNearPlane(): void {
+    const { x, y, z } = this.camera.position;
+    const near = this.collision.blockedAt(x, y, z, 0.7) ? 0.1 : 0.3;
+    if (near === this.camera.near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   /** Small, decaying tremor of the camera during the Cry and the overturning (off with reduced motion). */

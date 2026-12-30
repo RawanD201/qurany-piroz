@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { type Blocked, cleared } from '../../controls/solid/detour';
+import { type Body, type Shape, Throng, apart, body, thinned } from '../../controls/solid/throng';
 import type {
   ArchersFormation,
   BelieversFormation,
@@ -62,10 +64,22 @@ const MARCH_SPEED = 1.45;
 /** Where the head of the column is when the march is shown (just beyond al-Shawt). */
 const MARCH_HEAD_U = U_SHAWT + 150;
 
+/** A horse and its rider, from the tail to the nose; people make room for them rather than they for people. */
+const HORSE: Shape = [[-0.62, 0.38], [0.05, 0.4], [0.7, 0.34], [1.3, 0.28]];
+/** Those who ride or walk away have faded from sight before they have come this far (m). */
+const LEAVING = 420;
+/** Room around the places of people and of horsemen (m). */
+const ROOM = 0.36;
+const HORSE_ROOM = 1.3;
+/** The middle of a horse with its neck lies this far ahead of its rider. */
+const HORSE_AHEAD = 0.3;
+
 export interface ForcesOptions {
   shared: SharedUniforms;
   quality: QualityProfile;
   ground: (x: number, z: number) => number;
+  /** Whether somebody of that radius would stand in a tent, a tree, a rock or an animal. */
+  walls?: Blocked;
 }
 
 /**
@@ -91,12 +105,21 @@ export class Forces {
   private qurayshF: QurayshFormation = 'hidden';
   private cavalryF: CavalryFormation = 'hidden';
   private withdrawersF: WithdrawFormation = 'hidden';
+  /** Everyone on the field: nobody walks through anybody, nor through what stands there. */
+  readonly throng: Throng;
+  private readonly walls: Blocked;
+  private readonly ways = new Map<string, XZ[]>();
+  /** The visitor, or a camera of the story near the ground: people go round it. */
+  private readonly visitor: Body = body([[0, 0.35]], 0);
+  private visitorHere = false;
   /** Number of believers walking in the Hamraʾ al-Asad column. */
   readonly hamraCount: number;
 
   constructor(opts: ForcesOptions) {
     this.object.name = 'Forces';
     this.ground = opts.ground;
+    this.walls = opts.walls ?? (() => false);
+    this.throng = new Throng(this.walls);
     const n = opts.quality.menPerFigure;
     const count = (men: number) => Math.max(1, Math.round(men / n));
     const lowDetail = opts.quality.level === 'low' ? 'low' : 'high';
@@ -116,6 +139,7 @@ export class Forces {
         spearGeometry: spearRatio > 0 ? spearGeometry() : undefined,
         seed,
         castShadow: opts.quality.level !== 'low',
+        throng: this.throng,
       });
     this.believers = foot('Believers', REPORTED.believers - REPORTED.archers, BELIEVER_ROBES, 'believers', 11, 0.3);
     this.withdrawers = foot('Withdrawers', REPORTED.withdrawers, BELIEVER_ROBES, 'withdrawers', 12, 0.2);
@@ -133,6 +157,9 @@ export class Forces {
       turnRate: 2.5,
       seed: 15,
       castShadow: opts.quality.level !== 'low',
+      throng: this.throng,
+      shape: HORSE,
+      yields: 0.2,
     });
     this.hamraCount = Math.min(this.believers.count, count(REPORTED.hamra));
     for (const c of [this.believers, this.withdrawers, this.archers, this.quraysh, this.cavalry]) {
@@ -165,6 +192,64 @@ export class Forces {
     return out;
   }
 
+  private get crowds(): Crowd[] {
+    return [this.believers, this.withdrawers, this.archers, this.quraysh, this.cavalry];
+  }
+
+  /** The same places, only that nobody of the group would stand in anything, or in anybody else of it. */
+  private roomy(slots: XZ[], c: Crowd): XZ[] {
+    const room = c === this.cavalry ? HORSE_ROOM + HORSE_AHEAD : ROOM;
+    return apart(slots.map(([x, z]) => ({ x, z })), room, this.walls).map(({ x, z }): XZ => [x, z]);
+  }
+
+  /** A long way, led around whatever stands there; several walk each of them side by side. */
+  private way(key: string, plain: () => XZ[], room = ROOM + 0.15): XZ[] {
+    let way = this.ways.get(key);
+    if (!way) {
+      const line = plain();
+      const round = cleared(line, this.walls, room, { cell: 0.7, pad: 10 }) ?? line;
+      way = thinned(round, this.walls, room, 9).map(([x, z]): XZ => [x, z]);
+      this.ways.set(key, way);
+    }
+    return way;
+  }
+
+  /** Those who have just been set down find a free place, beside everyone who is there already. */
+  private settle(): void {
+    if (!this.crowds.some((c) => c.agents.some((a) => a.fresh && a.visible))) return;
+    const all = this.crowds.flatMap((c) => {
+      const ahead = c === this.cavalry ? HORSE_AHEAD : 0;
+      return c.agents.filter((a) => a.visible).map((a) => ({ a, ahead, x: a.x - Math.sin(a.heading) * ahead, z: a.z - Math.cos(a.heading) * ahead, r: ahead ? HORSE_ROOM : ROOM }));
+    });
+    const order = (p: (typeof all)[number]): number => (p.a.fresh ? 2 : 0) + (p.ahead ? 0 : 1);
+    all.sort((p, q) => order(p) - order(q));
+    for (const { a, ahead, x, z } of apart(all, ROOM, this.walls)) {
+      if (!a.fresh) continue;
+      a.fresh = false;
+      a.x = x + Math.sin(a.heading) * ahead;
+      a.z = z + Math.cos(a.heading) * ahead;
+      if (!a.path.length) {
+        a.homeX = a.x;
+        a.homeZ = a.z;
+      }
+    }
+    for (const c of this.crowds) c.locate();
+  }
+
+  /** Whom everyone goes round: the visitor, or a camera near the ground; null for nobody. */
+  avoid(p: { x: number; z: number } | null, r = 0.35): void {
+    this.visitorHere = p !== null;
+    if (!p) return;
+    this.visitor.x = p.x;
+    this.visitor.z = p.z;
+    this.visitor.shape = [[0, r]];
+  }
+
+  /** How deep a body there would reach into one of them (m). */
+  depth(x: number, z: number, r: number): number {
+    return this.throng.depth(x, z, r, this.visitor);
+  }
+
   /** Column position along the march route for agent `index` of the whole column. */
   private columnPath(index: number): { start: XZ; path: XZ[] } {
     const { back, lateral } = columnSlot(index);
@@ -191,7 +276,8 @@ export class Forces {
   }
 
   /** Moves every visible agent to its slot (or places it there if hidden or `instant`). */
-  private toSlots(c: Crowd, slots: XZ[], face: number | ((i: number) => number), instant: boolean, speed: [number, number], stagger: number): void {
+  private toSlots(c: Crowd, places: XZ[], face: number | ((i: number) => number), instant: boolean, speed: [number, number], stagger: number): void {
+    const slots = this.roomy(places, c);
     c.agents.forEach((a, i) => {
       const slot = slots[i % slots.length];
       const f = typeof face === 'number' ? face : face(i);
@@ -299,7 +385,7 @@ export class Forces {
     this.archersF = f;
     const c = this.archers;
     const n = c.count;
-    const onHill = hillSlots(n);
+    const onHill = this.roomy(hillSlots(n), c);
     const remain = Math.max(1, Math.round(n * 0.2));
     switch (f) {
       case 'hidden':
@@ -318,7 +404,7 @@ export class Forces {
         break;
       case 'descend': {
         // Most leave the hill; a few stay at their posts (Sahih al-Bukhari 3039).
-        const away = scatterSlots(n - remain, -420, 70, 95, 60, 202, 1.4);
+        const away = this.roomy(scatterSlots(n - remain, -420, 70, 95, 60, 202, 1.4), c);
         c.agents.forEach((a, i) => {
           const keep = i % Math.ceil(n / remain) === 0;
           if (keep) {
@@ -330,13 +416,13 @@ export class Forces {
           a.face = FACE_BELIEVERS;
           a.wander = 0;
           if (instant || !a.visible) c.place(a, t[0], t[1], FACE_BELIEVERS);
-          else c.send(a, [[a.x - 10 + c.rng() * 6, a.z + 28 + c.rng() * 10], t], 2.2 + c.rng() * 0.8, 1 + c.rng() * 6);
+          else c.send(a, [...this.roomy([[a.x - 10 + c.rng() * 6, a.z + 28 + c.rng() * 10]], c), t], 2.2 + c.rng() * 0.8, 1 + c.rng() * 6);
         });
         break;
       }
       case 'scattered': {
         // The hill is left empty; those who had gone down are caught up in the confusion.
-        const slots = scatterSlots(n, -230, -60, 150, 90, 203, 1.6);
+        const slots = this.roomy(scatterSlots(n, -230, -60, 150, 90, 203, 1.6), c);
         c.agents.forEach((a, i) => {
           const keep = i % Math.ceil(n / remain) === 0;
           if (keep) {
@@ -388,9 +474,9 @@ export class Forces {
       case 'depart':
         c.agents.forEach((a) => {
           if (!a.visible) return;
-          const lateral = (c.rng() - 0.5) * 8;
+          const lateral = Math.round((c.rng() - 0.5) * 8 * 1.4) / 1.4;
           const start = DEPART_ROUTE.pts[0];
-          const path: XZ[] = [[start[0] + lateral, start[1] + c.rng() * 20], ...subPath(DEPART_ROUTE, 0, DEPART_ROUTE.length, lateral, 20)];
+          const path: XZ[] = [[start[0] + lateral, start[1] + c.rng() * 20], ...this.way(`depart ${lateral}`, () => subPath(DEPART_ROUTE, 0, LEAVING, lateral, 20))];
           c.send(a, path, 1.3 + c.rng() * 0.3, c.rng() * 12);
           a.face = null;
           a.life = 80 + c.rng() * 40;
@@ -422,7 +508,7 @@ export class Forces {
       case 'sweep':
         c.agents.forEach((a, i) => {
           const lateral = ((i % 4) - 1.5) * 3.2;
-          const path = subPath(CAVALRY_ROUTE, 0, CAVALRY_ROUTE.length, lateral, 10);
+          const path = this.way(`sweep ${lateral}`, () => subPath(CAVALRY_ROUTE, 0, CAVALRY_ROUTE.length, lateral, 10), 0.8);
           if (!a.visible || instant) c.place(a, path[0][0], path[0][1], FACE_BELIEVERS);
           c.send(a, path, 7.5 + c.rng() * 1.5, Math.floor(i / 4) * 0.6 + c.rng() * 0.4);
           a.face = null;
@@ -437,8 +523,8 @@ export class Forces {
       case 'depart':
         c.agents.forEach((a) => {
           if (!a.visible) return;
-          const lateral = (c.rng() - 0.5) * 6;
-          const path: XZ[] = [[-600, 220], ...subPath(DEPART_ROUTE, 0, DEPART_ROUTE.length, lateral, 20)];
+          const lateral = Math.round((c.rng() - 0.5) * 6);
+          const path: XZ[] = [[-600 + lateral, 220], ...this.way(`ride ${lateral}`, () => subPath(DEPART_ROUTE, 0, LEAVING, lateral, 20), 0.8)];
           c.send(a, path, 2.8 + c.rng() * 0.8, c.rng() * 6);
           a.face = null;
           a.wander = 0;
@@ -461,7 +547,17 @@ export class Forces {
   // ------------------------------------------------------------------ frame
 
   update(ctx: FrameContext): void {
-    for (const c of [this.believers, this.withdrawers, this.archers, this.quraysh, this.cavalry]) c.update(ctx.dt);
+    this.settle();
+    const { throng } = this;
+    throng.begin();
+    if (this.visitorHere) {
+      this.visitor.awake = true;
+      throng.add(this.visitor);
+    }
+    for (const c of this.crowds) c.enter();
+    if (ctx.dt > 0) for (const c of this.crowds) c.steps(ctx.dt);
+    throng.part();
+    for (const c of this.crowds) c.finish();
     for (const { banner, crowd } of this.banners) {
       const a: Agent = crowd.agents[0];
       banner.set(a.visible, a.x, this.ground(a.x, a.z), a.z, a.heading, a.fade * a.size);
@@ -470,6 +566,8 @@ export class Forces {
 
   /** Centre of a group (for the camera); falls back to a fixed place when the group is hidden. */
   focus(c: Crowd, out: THREE.Vector3, fallback: { x: number; z: number }): THREE.Vector3 {
+    // A camera may ask right after everyone has been set down elsewhere.
+    this.settle();
     if (c.visibleCount > 0) return out.copy(c.centroid);
     return out.set(fallback.x, this.ground(fallback.x, fallback.z), fallback.z);
   }

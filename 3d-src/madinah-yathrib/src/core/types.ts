@@ -68,6 +68,11 @@ export type Obstacle = (
 ) & {
   /** Something that moves, such as a door: whether it stands in the way now. */
   when?: () => boolean;
+  /** Height of its lower and its upper edge in the world; without them it reaches from the ground to well over a head. */
+  from?: number;
+  top?: number;
+  /** Something flat that a visitor may step over, but nobody of the town treads on: dates spread to dry, a grave. */
+  flat?: true;
 };
 
 /** Where a visitor is set down. */
@@ -87,6 +92,10 @@ export interface WalkWorld {
   roof(x: number, z: number): number | null;
   /** True if a body of radius `r` at (x, z) would overlap a building, wall or other obstacle. */
   blocked(x: number, z: number, r: number): boolean;
+  /** The same for a body in the air whose middle is at height `y`. */
+  blockedAt(x: number, y: number, z: number, r: number): boolean;
+  /** Height of whatever stands highest within `r` of (x, z); -Infinity where nothing does. */
+  top(x: number, z: number, r: number): number;
   /** True if (x, z) lies inside the explorable area. */
   inBounds(x: number, z: number): boolean;
   /** True if one may fly over (x, z). */

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Obstacle } from '../controls/Collision';
+import type { Obstacle, ObstacleTag } from '../controls/obstacles';
 import type { IPicker } from '../core/modules';
 import type { HotspotId, PickResult } from '../core/types';
 import { LOCATIONS, groundKind, townDistance } from '../world/layout';
@@ -34,6 +34,9 @@ const VALID: ReadonlySet<string> = new Set<HotspotId>([
   'landscape',
   'identification',
 ]);
+
+/** What is built onto houses, plants and rocks only stand in the way of feet and cameras. */
+const ONLY_IN_THE_WAY: ReadonlySet<ObstacleTag> = new Set<ObstacleTag>(['part', 'cloth', 'plant', 'rock']);
 
 /**
  * Semantic picking. Small objects (markers, figures, the light) are raycast;
@@ -79,6 +82,7 @@ export class Picker implements IPicker {
     const o = ray.origin;
     const d = ray.direction;
     for (const ob of this.opts.getObstacles()) {
+      if (ONLY_IN_THE_WAY.has(ob.tag)) continue;
       let t: number | null;
       if (ob.kind === 'rect') {
         // Into the box's local frame (rotation about y).
@@ -91,6 +95,13 @@ export class Picker implements IPicker {
         const ldx = d.x * c - d.z * s;
         const ldz = d.x * s + d.z * c;
         t = slab3(lox, o.y, loz, ldx, d.y, ldz, -ob.hw, ob.y0, -ob.hd, ob.hw, ob.y1, ob.hd);
+      } else if (ob.kind === 'tilted') {
+        // Into its own axes.
+        const [hx, hy, hz] = ob.half;
+        const a = ob.axes;
+        const own = (i: number, x: number, y: number, z: number): number => a[i] * x + a[i + 1] * y + a[i + 2] * z;
+        const [px, py, pz] = [o.x - ob.x, o.y - ob.y, o.z - ob.z];
+        t = slab3(own(0, px, py, pz), own(3, px, py, pz), own(6, px, py, pz), own(0, d.x, d.y, d.z), own(3, d.x, d.y, d.z), own(6, d.x, d.y, d.z), -hx, -hy, -hz, hx, hy, hz);
       } else {
         t = slab3(o.x - ob.x, o.y, o.z - ob.z, d.x, d.y, d.z, -ob.r, ob.y0, -ob.r, ob.r, ob.y1, ob.r);
       }

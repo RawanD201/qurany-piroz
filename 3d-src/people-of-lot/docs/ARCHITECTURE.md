@@ -38,6 +38,16 @@ is overturned), then geometric growth to ±7 km. The terrain mesh is built from
 it, and collision samples it with the **same triangle split**, so the walker
 follows what is drawn.
 
+## What is solid (`src/controls/`)
+
+`Collision.ts` is the one list of what stands there, in both states of the
+world. `TownBuilder` notes down every piece it builds, `Vegetation`, `Settlement`
+and `Plate` do the same for plants, rocks and ruins (shapes: `obstacles.ts`).
+`solid/throng.ts` holds the room that every person and animal takes up. The
+visitor, the townspeople, the flock and `solid/guard.ts` (which keeps the story's
+camera out of things) ask both. The household keeps its order, and waits when a
+visitor stands in its way.
+
 ## Destruction (`src/world/destruction.ts`)
 
 * `destructionAt(t)` — pure timeline: gathering → the Cry → overturning →
@@ -110,7 +120,7 @@ in coarse, silent steps. Any moment can therefore be reached in about 0.1 s.
 | Settlement | `world/settlement/*` |
 | Characters | `world/characters/*` |
 | Effects | `world/effects/*` |
-| Controls | `controls/InputManager.ts`, `Collision.ts`, `PlayerController.ts` |
+| Controls | `controls/InputManager.ts`, `Collision.ts`, `obstacles.ts`, `PlayerController.ts`, `solid/*` |
 | Interaction | `interaction/Picker.ts` (analytic boxes + ground march + raycast of small objects), `HotspotMarkers.ts` |
 | Narrative | `narrative/chapters.ts`, `hotspots.ts`, `Director.ts`, `CameraRig.ts` |
 | Audio | `audio/AudioManager.ts`; `audio/blast.ts` (crack, blow, roar, rubble; the falling stones), `audio/crash.ts` (the land striking the ground), both computed once in `audio/render.worker.ts` |

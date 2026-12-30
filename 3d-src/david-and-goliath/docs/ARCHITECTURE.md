@@ -57,6 +57,15 @@ mesh and collision with the same triangle split.
   and Jalut. `talutRoles` decides deterministically who are “the few”, who
   takes a handful, who carries a banner, and which agent is Dawud.
 * `SymbolicLight.ts`, `Ark.ts` — the lights and the ark.
+* `Cast.ts` — everybody together, and what a snapshot or an event makes them do.
+
+## What is solid
+
+`controls/Collision.ts` is the one list of what stands there (houses, tents, fires,
+trees, rocks, the ark's platform); `controls/solid/throng.ts` holds the room that
+everybody takes up who is about. Both are asked by the visitor, by everybody who
+walks, and by `controls/solid/guard.ts`, which keeps the story's camera out of
+things: between two chapters it goes by a way that touches nothing, or cuts.
 
 ## Story state and the Director
 
@@ -91,8 +100,8 @@ battlefield, aftermath). Markers are filtered by moment.
 
 1. `input.consume()`; guided: `director.update()`; free: `player.update()`.
 2. Scheduled moments; shared uniforms; shadow focus.
-3. Environment, settlement, camps, crowds, lights (Dawud's light follows his
-   ghost agent), ark, effects, markers, caption.
+3. Environment, settlement, camps, the cast (Dawud's light follows his ghost
+   agent), effects, markers, caption.
 4. Hover picking (desktop, throttled), audio, adaptive resolution, render.
 
 ## DOM and layering

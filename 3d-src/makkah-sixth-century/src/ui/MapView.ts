@@ -23,7 +23,7 @@ export interface MapViewOptions {
   north: string;
 }
 
-export const KIND_COLORS: Record<PlaceKind, string> = { mountain: '#a8641c', pass: '#7d4bb0', valley: '#2f7a45', house: '#3c3a36', market: '#2f55b8', sacred: '#9a7412' };
+export const KIND_COLORS: Record<PlaceKind, string> = { mountain: '#a8641c', pass: '#7d4bb0', valley: '#2f7a45', house: '#3c3a36', market: '#2f55b8', sacred: '#9a7412', idol: '#a03a3a' };
 /** Metres of land for one point of the shaded picture. */
 const CELL = 2.6;
 const TREES = TREE_ROWS.split('|').map((r) => r.split(',').map(Number));

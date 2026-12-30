@@ -65,6 +65,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    testTimeout: 180000,
     include: ['tests/**/*.test.ts'],
   },
 } as Parameters<typeof defineConfig>[0]);

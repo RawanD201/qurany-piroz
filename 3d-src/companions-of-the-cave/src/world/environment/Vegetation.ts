@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createRng } from '../../core/noise';
+import type { PlantPart, Solid } from '../../controls/solid/solids';
 import type { QualityProfile } from '../../core/types';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
 import { type PlantLife, type TreeKind, rockPlacements, shrubPlacements, treePlacements } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
+import { turnedSolid } from '../turnedSolid';
 import { perPoint } from '../../gfx/whole';
 import { addRelief } from '../../gfx/relief';
 
@@ -21,7 +23,24 @@ type Part = { geo: THREE.BufferGeometry; color: number; crown: number; sway: num
 /** Chunk size (m): instances are grouped so whole chunks can be culled by the camera and the shadow map. */
 const CHUNK = 420;
 
+/** An egg around everything a geometry draws. */
+function enclosed(g: THREE.BufferGeometry): Extract<PlantPart, { kind: 'lump' }> {
+  g.computeBoundingBox();
+  const box = g.boundingBox as THREE.Box3;
+  const at = box.getCenter(new THREE.Vector3());
+  const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  const v = new THREE.Vector3();
+  let k = 1;
+  for (let i = 0; i < g.attributes.position.count; i++) k = Math.max(k, v.fromBufferAttribute(g.attributes.position, i).sub(at).divide(half).length());
+  half.multiplyScalar(k);
+  return { kind: 'lump', at: [at.x, at.y, at.z], half: [half.x, half.y, half.z] };
+}
+
+/** What of a plant, or of a rock, is solid. */
+const solidParts = (g: THREE.BufferGeometry): PlantPart[] => g.userData.parts as PlantPart[];
+
 function prepare(parts: Part[]): THREE.BufferGeometry {
+  const solid = parts.flatMap((p) => (p.geo.userData.rods as PlantPart[] | undefined) ?? [enclosed(p.geo)]);
   const prepared = parts.map((p) => {
     // Indexed parts get smooth normals before being split for merging.
     if (p.geo.index) p.geo.computeVertexNormals();
@@ -58,6 +77,7 @@ function prepare(parts: Part[]): THREE.BufferGeometry {
   const merged = mergeGeometries(prepared, false) as THREE.BufferGeometry;
   for (const g of prepared) g.dispose();
   merged.computeBoundingSphere();
+  merged.userData.parts = solid;
   return merged;
 }
 
@@ -82,6 +102,8 @@ function trunk(r0: number, r1: number, h: number, lean: number, segs = 5): THREE
     const t = p.getY(i) / h;
     p.setX(i, p.getX(i) + lean * t * t);
   }
+  const mid: [number, number, number] = [lean / 4, h / 2, 0];
+  g.userData.rods = [{ kind: 'rod', a: [0, 0, 0], b: mid, r: r0 }, { kind: 'rod', a: mid, b: [lean, h, 0], r: (r0 + r1) / 2 }] satisfies PlantPart[];
   return g;
 }
 
@@ -91,6 +113,7 @@ function branch(r: number, from: THREE.Vector3, to: THREE.Vector3): THREE.Buffer
   g.translate(0, len / 2, 0);
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize()));
   g.translate(from.x, from.y, from.z);
+  g.userData.rods = [{ kind: 'rod', a: [from.x, from.y, from.z], b: [to.x, to.y, to.z], r }] satisfies PlantPart[];
   return g;
 }
 
@@ -224,6 +247,8 @@ const GROWTH_VERTEX = /* glsl */ `
 
 export class Vegetation {
   readonly object = new THREE.Group();
+  /** Trunks, crowns, bushes and rocks: nobody walks through them, and no camera flies through them. */
+  readonly solids: Solid[] = [];
   private readonly geometries: THREE.BufferGeometry[] = [];
   private readonly materials: THREE.Material[] = [];
 
@@ -288,7 +313,7 @@ export class Vegetation {
       return { mat, depth };
     };
 
-    const build = (name: string, geo: THREE.BufferGeometry, mats: { mat: THREE.Material; depth: THREE.Material }, list: PlantLife[], sink: number, shadows: boolean) => {
+    const build = (name: string, geo: THREE.BufferGeometry, mats: { mat: THREE.Material; depth: THREE.Material }, list: PlantLife[], sink: number, shadows: boolean, maturity: number) => {
       // Group the plants into chunks so the camera and the shadow map can skip whole chunks.
       const chunks = new Map<string, PlantLife[]>();
       for (const p of list) {
@@ -325,6 +350,14 @@ export class Vegetation {
           life[i * 4 + 1] = p.died;
           life[i * 4 + 2] = p.scale;
           life[i * 4 + 3] = rng();
+          this.solids.push({
+            kind: 'plant',
+            at: [pos.x, pos.y, pos.z],
+            rot: p.rot,
+            scale: p.scale,
+            life: { born: p.born, died: p.died, maturity, falls: life[i * 4 + 3] * 6.2831 },
+            parts: solidParts(geo),
+          });
         });
         cg.setAttribute('aLife', new THREE.InstancedBufferAttribute(life, 4));
         im.instanceMatrix.needsUpdate = true;
@@ -348,15 +381,16 @@ export class Vegetation {
       // Separate geometry per instanced mesh (aLife is per mesh).
       const mats = growthMaterial(`Tree:${kind}`, { maturity: k.maturity, deciduous: k.deciduous, crownGreen: k.crownGreen, crownAutumn: k.crownAutumn, seasonal: false });
       this.geometries.push(k.geo);
-      build(`Trees:${kind}`, k.geo, mats, trees.filter((t) => t.kind === kind), 0.15, k.castShadow && q.shadows);
+      build(`Trees:${kind}`, k.geo, mats, trees.filter((t) => t.kind === kind), 0.15, k.castShadow && q.shadows, k.maturity);
     }
     const shrubGeo = shrubGeometry();
     const overGeo = shrubGeo.clone();
     this.geometries.push(shrubGeo, overGeo);
-    const shrubMats = growthMaterial('Shrubs', { maturity: 8, deciduous: false, crownGreen: 0x5a6a3a, crownAutumn: 0x5a6a3a, seasonal: true });
+    const shrubMaturity = 8;
+    const shrubMats = growthMaterial('Shrubs', { maturity: shrubMaturity, deciduous: false, crownGreen: 0x5a6a3a, crownAutumn: 0x5a6a3a, seasonal: true });
     const shrubs = shrubPlacements(q.vegetationScale);
-    build('Shrubs', shrubGeo, shrubMats, shrubs.filter((s) => !s.overgrowth), 0.12, false);
-    build('Shrubs:overgrowth', overGeo, shrubMats, shrubs.filter((s) => s.overgrowth), 0.1, q.shadows);
+    build('Shrubs', shrubGeo, shrubMats, shrubs.filter((s) => !s.overgrowth), 0.12, false, shrubMaturity);
+    build('Shrubs:overgrowth', overGeo, shrubMats, shrubs.filter((s) => s.overgrowth), 0.1, q.shadows, shrubMaturity);
 
     // Boulders do not change.
     const rockGeo = rockGeometry();
@@ -379,6 +413,8 @@ export class Vegetation {
     const qn = new THREE.Quaternion();
     const s = new THREE.Vector3();
     const pos = new THREE.Vector3();
+    const middle = new THREE.Vector3();
+    const [stone] = solidParts(rockGeo) as Array<Extract<PlantPart, { kind: 'lump' }>>;
     for (const items of chunks.values()) {
       addRelief(rockMat, { kind: 'ground', level: opts.quality.level });
       const rim = new THREE.InstancedMesh(rockGeo, rockMat, items.length);
@@ -390,6 +426,7 @@ export class Vegetation {
         pos.set(r.x, ground(r.x, r.z) - r.scale * 0.32, r.z);
         m.compose(pos, qn, s);
         rim.setMatrixAt(i, m);
+        this.solids.push(turnedSolid(m.setPosition(middle.set(...stone.at).applyMatrix4(m)), stone.half));
         rim.setColorAt(i, tints[Math.floor(rng() * tints.length)]);
       });
       rim.instanceMatrix.needsUpdate = true;

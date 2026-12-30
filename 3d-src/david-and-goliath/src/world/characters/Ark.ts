@@ -116,6 +116,7 @@ export class Ark {
     const colGeo = new THREE.CylinderGeometry(1.5, 1.9, 5, 24, 1, true);
     colGeo.translate(0, 2.3, 0);
     this.column = new THREE.Mesh(colGeo, colMat);
+    this.column.name = 'ArkLight';
     this.column.renderOrder = 34;
     this.column.frustumCulled = false;
 
@@ -129,6 +130,11 @@ export class Ark {
 
   get state(): ArkState {
     return this._state;
+  }
+
+  /** The way its poles point: (sin, cos). */
+  get yaw(): number {
+    return this.heading + Math.PI / 2;
   }
 
   setState(s: ArkState, _instant = true): void {

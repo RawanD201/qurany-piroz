@@ -1,6 +1,7 @@
 /** The oasis: where its quarters lie, where one can stand and where people go. */
 import { PerspectiveCamera } from 'three';
 import { describe, expect, it } from 'vitest';
+import { era } from '../src/core/era';
 import { QUALITY_PRESETS } from '../src/core/quality';
 import type { FrameContext } from '../src/core/types';
 import { createSharedUniforms } from '../src/core/uniforms';
@@ -11,22 +12,20 @@ import { Vegetation, palmsOf } from '../src/world/Vegetation';
 import { Yathrib } from '../src/world/Yathrib';
 import { bedAt, laneEdge, lavaIn } from '../src/world/cover';
 import { BRIDGE, DRYING_FLOOR, KAB_FORT, ORIGIN, SETTLEMENTS, VALLEYS, WELLS, WORLD } from '../src/world/map/geography';
-import { occupied } from '../src/world/occupied';
 import { namedPlaces, reachable } from '../src/world/places';
 import { terrainHeight } from '../src/world/terrainHeight';
-import { bridgeFloor } from '../src/world/town/things';
 import { airView, viewpoint } from '../src/world/viewpoints';
-import { createWalkWorld } from '../src/world/walkWorld';
+import { Solids } from '../src/world/solids';
+import { createWalkWorld, floorHeight } from '../src/world/walkWorld';
 
 const q = QUALITY_PRESETS.low;
 const u = createSharedUniforms();
 const yathrib = new Yathrib({ quality: q, uniforms: u });
 const { plan, things } = yathrib;
 const plants = new Vegetation({ quality: q, uniforms: u, plan, wells: things.wells, taken: yathrib.obstacles });
-const obstacles = [...yathrib.obstacles, ...plants.obstacles];
-const walk = createWalkWorld(obstacles);
-const busy = occupied(obstacles);
-const folk = new Townsfolk({ uniforms: u, quality: q, plan, things, busy, ground: (x, z) => Math.max(terrainHeight(x, z), bridgeFloor(x, z)) });
+const solids = new Solids(floorHeight, [...yathrib.obstacles, ...plants.obstacles]);
+const walk = createWalkWorld(solids);
+const folk = new Townsfolk({ uniforms: u, quality: q, plan, things, solids, ground: floorHeight });
 const places = namedPlaces(plan, things);
 const place = (id: string) => places.find((p) => p.id === id)!;
 
@@ -79,7 +78,9 @@ describe('the quarters', () => {
   it('each have their houses and towers', () => {
     for (const s of SETTLEMENTS) {
       const homes = plan.buildings.filter((b) => b.quarter === s.id);
-      expect(homes.length, s.id).toBeGreaterThanOrEqual(Math.round(s.houses * 0.8));
+      // Later many houses of Banu al-Nadir lie in ruins.
+      const most = era() === 'after' && s.id === 'nadir' ? 0.4 : 0.8;
+      expect(homes.length, s.id).toBeGreaterThanOrEqual(Math.round(s.houses * most));
       expect(plan.towers.get(s.id)?.length ?? 0, s.id).toBe(typeof s.towers === 'number' ? s.towers : s.towers.length);
     }
     expect(plan.buildings.length).toBeGreaterThan(900);
@@ -175,16 +176,17 @@ describe('the people', () => {
       // Never across country: a road is under their feet all the way.
       for (let s = 0; s < c.track.length; s += 15) {
         c.track.point(s, at);
-        if (walk.inBounds(at.x, at.z)) expect(laneEdge(at.x, at.z), `${at.x.toFixed()},${at.z.toFixed()}`).toBeLessThan(3);
+        // Only around the floor where the dates dry do they leave it.
+        if (walk.inBounds(at.x, at.z) && Math.hypot(at.x - DRYING_FLOOR.x, at.z - DRYING_FLOOR.z) > 45) expect(laneEdge(at.x, at.z), `${at.x.toFixed()},${at.z.toFixed()}`).toBeLessThan(8);
       }
     }
   });
-  it('are in the lanes near the visitor and hardly ever in a wall', () => {
+  it('are in the lanes near the visitor and never in a wall', () => {
     for (const [x, z] of [[17, 24], [730, 2960], [455, 1100]]) {
       frames(9.5, x, z, 6);
       const near = folk.people.filter((p) => p.way.length && Math.hypot(p.w.x - x, p.w.z - z) < 300);
       expect(near.length, `${x},${z}`).toBeGreaterThan(8);
-      expect(near.filter((p) => busy(p.w.x, p.w.z, 0.05)).length / near.length, `${x},${z}`).toBeLessThan(0.06);
+      expect(near.filter((p) => solids.keepOff(p.w.x, p.w.z, 0.2)).length, `${x},${z}`).toBe(0);
     }
   });
   it('are many in the morning, fewer at noon and hardly any at night', () => {

@@ -30,7 +30,7 @@ npm run dev        # http://localhost:5241/house-of-the-spider/
 | `npm run preview` | Serve the production build (http://localhost:4241/house-of-the-spider/) |
 | `npm run typecheck` | TypeScript (app + Vite config) |
 | `npm run lint` | ESLint (also bans `innerHTML` and similar unsafe DOM APIs) |
-| `npm test` | Vitest: Quran data and verse phrases, narration and panels, the Hevi note, the web and the cameras, director, settings |
+| `npm test` | Vitest: Quran data and verse phrases, narration and panels, the Hevi note, the web and the cameras, that nothing passes through anything, director, settings |
 | `npm run validate:content` | Content integrity only (verbatim quotations, references, classifications) |
 | `npm run check` | typecheck + lint + tests + content validation |
 | `npm run quran:fetch` | Re-extract the cited verses from the Tanzil files (writes `src/content/quran/data/`) |

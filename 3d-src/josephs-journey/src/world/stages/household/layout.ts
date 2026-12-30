@@ -59,6 +59,8 @@ const marks: Record<string, Mark> = {
   gate: { x: 0, z: 17.2, yaw: Math.PI },
   enter: { x: 0, z: 13.6, yaw: Math.PI },
   josephBefore: { x: 0, z: 2.6, yaw: Math.PI },
+  // Beside the pool, on the way to the gate.
+  poolside: { x: -4.7, z: 12.2, yaw: 0 },
   receive: { x: 0, z: -1.6, yaw: 0 },
   wife: { x: -1.9, z: -2.3, yaw: 0.15 },
   servants: { x: 6.5, z: 1.5, yaw: -Math.PI / 2 },
@@ -73,13 +75,14 @@ const marks: Record<string, Mark> = {
   josephJudged: { x: 11.4, z: -3.6, yaw: Math.PI / 2 },
   masterJudge: { x: 14.6, z: -4.6, yaw: -Math.PI / 2 },
   wifeJudged: { x: 16.6, z: -3.2, yaw: -Math.PI / 2 },
-  witness: { x: 13.2, z: -1.4, yaw: Math.PI },
+  // In front of the banquet hall's wall.
+  witness: { x: 13.2, z: -2.4, yaw: Math.PI },
   hallDoor: { x: 9.6, z: H.hall.doorZ, yaw: Math.PI / 2 },
   hallIn: { x: 13, z: H.hall.doorZ, yaw: Math.PI / 2 },
   hallCenter: { x: 16.6, z: H.hall.doorZ, yaw: Math.PI / 2 },
-  womenN: { x: 17.6, z: 1.9, yaw: 0 },
-  womenS: { x: 17.6, z: 10.1, yaw: Math.PI },
-  hostess: { x: 22.3, z: H.hall.doorZ, yaw: -Math.PI / 2 },
+  womenN: { x: 17.6, z: 1.9, yaw: 0, seat: true },
+  womenS: { x: 17.6, z: 10.1, yaw: Math.PI, seat: true },
+  hostess: { x: 22.3, z: H.hall.doorZ, yaw: -Math.PI / 2, seat: true },
 };
 
 const obstacles: Obstacle[] = [

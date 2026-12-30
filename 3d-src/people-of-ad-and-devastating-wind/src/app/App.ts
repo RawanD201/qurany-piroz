@@ -6,6 +6,7 @@ import { Collision } from '../controls/Collision';
 import { InputManager } from '../controls/InputManager';
 import { StoryLook, fieldOfView } from '../controls/haram';
 import { PlayerController } from '../controls/PlayerController';
+import { CameraGuard } from '../controls/solid/guard';
 import { Disposer } from '../core/events';
 import { clamp, clamp01, damp, degToRad, smoothstep } from '../core/math';
 import type { GuidedView, ShortcutAction, UIActions } from '../core/modules';
@@ -25,20 +26,22 @@ import type {
 } from '../core/types';
 import { HotspotMarkers } from '../interaction/HotspotMarkers';
 import { Picker } from '../interaction/Picker';
-import { CameraRig } from '../narrative/CameraRig';
+import { CAMERA_ROOM, CameraRig } from '../narrative/CameraRig';
 import { CHAPTERS, SKY_CHAPTER } from '../narrative/chapters';
 import { Director } from '../narrative/Director';
 import { HOTSPOTS, VIEWPOINTS, VIEWPOINT_IDS } from '../narrative/hotspots';
 import { UI } from '../ui/UI';
 import { Herd } from '../world/characters/Herd';
 import { Townspeople } from '../world/characters/Townspeople';
+import { Traffic } from '../world/characters/traffic';
 import { WALL_HEIGHT } from '../world/effects/DustWall';
 import { StormEffects } from '../world/effects/StormEffects';
 import { Environment } from '../world/environment/Environment';
+import { createGround } from '../world/ground';
 import { sampleGrid } from '../world/heightGrid';
-import { HALL, WALL_RADIUS, WIND_DIR, windAcross, windAlong } from '../world/layout';
+import { WALL_RADIUS, WIND_DIR, windAcross, windAlong } from '../world/layout';
 import { Settlement } from '../world/settlement/Settlement';
-import { STORM, StormController, driftHeight, stormFactor, windAt } from '../world/storm';
+import { STORM, StormController, stormFactor, windAt } from '../world/storm';
 import { createDriftTexture, createSharedUniforms, type SharedUniforms } from '../world/sharedUniforms';
 import { createGroundDetailTexture, createGroundMapTexture, createWallTextures } from '../world/textures';
 import type { WebGLSupport } from './capabilities';
@@ -96,6 +99,9 @@ export class App {
   private markers!: HotspotMarkers;
   private input!: InputManager;
   private collision!: Collision;
+  private traffic!: Traffic;
+  /** Keeps the story's camera out of everything. */
+  private guard!: CameraGuard;
   private player!: PlayerController;
   private picker!: Picker;
   private rig!: CameraRig;
@@ -117,7 +123,8 @@ export class App {
   private failed = false;
   private shake = 0;
   private viewportH = 800;
-  private hallTop = 0;
+  /** Ground under (x, z) as it is now (world/ground.ts). */
+  private groundAt: (x: number, z: number) => number = () => 0;
   private worldState: WorldState = 'before';
   private readonly tmpV = new THREE.Vector3();
   private readonly tmpV2 = new THREE.Vector3();
@@ -189,7 +196,6 @@ export class App {
     this.env = new Environment({ shared: this.shared, quality: this.quality, renderer: this.renderer, scene: this.scene, detail, groundMap });
     this.env.setShadowsEnabled(this.settings.shadows);
     this.scene.add(this.env.object);
-    this.hallTop = sampleGrid(this.env.grid, HALL.x, HALL.z) + HALL.height;
 
     this.ui.setLoading(0.38, t('loading.settlement'));
     await nextFrame();
@@ -200,9 +206,16 @@ export class App {
 
     this.ui.setLoading(0.6, t('loading.people'));
     await nextFrame();
-    const ground = (x: number, z: number) => this.groundAt(x, z);
-    this.towns = new Townspeople({ shared: this.shared, quality: this.quality, ground });
-    this.herd = new Herd(this.quality.level === 'low' ? 14 : 24, ground);
+    const isAfter = () => this.storm.isAftermath;
+    const ground = createGround(this.env.grid, this.storm.state, this.settlement.heaps);
+    this.groundAt = ground;
+    this.collision = new Collision(ground, this.settlement.fallenPieces, isAfter, () => this.storm.state.sand);
+    this.collision.add([...this.settlement.solids, ...this.env.vegetation.solids]);
+    this.traffic = new Traffic(this.collision.hit);
+    this.collision.bodies = this.traffic.bodies;
+    this.guard = new CameraGuard(this.collision, CAMERA_ROOM);
+    this.towns = new Townspeople({ shared: this.shared, quality: this.quality, ground, traffic: this.traffic });
+    this.herd = new Herd(this.quality.level === 'low' ? 14 : 24, ground, this.traffic);
     this.scene.add(this.towns.object, this.herd.object);
 
     this.ui.setLoading(0.75, t('loading.effects'));
@@ -212,8 +225,7 @@ export class App {
     this.markers = new HotspotMarkers({ shared: this.shared, defs: HOTSPOTS, ground, worldState: () => this.worldState });
     this.scene.add(this.effects.object, this.markers.object);
 
-    const isAfter = () => this.storm.isAftermath;
-    this.collision = new Collision(ground, this.settlement.fallenPieces, isAfter, () => this.storm.state.sand);
+    this.collision.add(this.effects.loose.solids);
     const locale = getLocale();
     this.input = new InputManager({
       view: this.opts.viewport,
@@ -236,7 +248,7 @@ export class App {
       isAftermath: isAfter,
       stormPick: (ray, maxDist) => this.stormPick(ray, maxDist),
     });
-    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out) });
+    this.rig = new CameraRig({ groundHeight: ground, getFocus: (s, out) => this.world.getFocus(s, out), guard: this.guard });
     this.rig.reducedMotion = this.settings.reducedMotion;
     this.director = new Director({ chapters: CHAPTERS, world: this.world, rig: this.rig });
     this.director.autoAdvance = this.settings.autoAdvance;
@@ -284,14 +296,6 @@ export class App {
       this.renderer.setPixelRatio(pr);
       this.resize();
     }
-  }
-
-  /** Ground under (x, z): terrain, sand drifts as they stand now, and the hall's platform. */
-  private groundAt(x: number, z: number): number {
-    if (Math.abs(x - HALL.x) < HALL.hw && Math.abs(z - HALL.z) < HALL.hd) return this.hallTop;
-    const g = sampleGrid(this.env.grid, x, z);
-    const sand = this.storm.state.sand;
-    return sand > 0 ? g + driftHeight(x, z, sand) : g;
   }
 
   // ======================================================================== storm
@@ -765,6 +769,7 @@ export class App {
       this.head.look(snap.lookYaw, snap.lookPitch);
       this.head.before();
       this.director.update(modalPaused ? 0 : Math.min(realDt * speed, 0.1), this.camera);
+      this.guard.keep(this.camera.position, realDt * speed);
       this.head.after(this.director.state.paused ? 0 : realDt);
       this.input.controls.storyPaused = this.director.state.paused;
       const st = this.director.state;
@@ -830,6 +835,7 @@ export class App {
     const ctx: FrameContext = { dt, time: this.time, realDt, camera: this.camera, reducedMotion: this.settings.reducedMotion };
     this.env.update(ctx);
     this.settlement.update(ctx, s);
+    this.traffic.begin(cam.x, cam.z, cam.y - this.groundAt(cam.x, cam.z));
     this.towns.update(ctx);
     this.herd.update(ctx);
     const scale = this.viewportH / (2 * Math.tan((this.camera.fov * Math.PI) / 360));
@@ -868,6 +874,12 @@ export class App {
       if (this.adaptive.update(realDt)) this.applyPixelRatio();
     }
     if (render) {
+      // Beside a wall one must not see into it; farther off, depths are told apart better.
+      const near = this.collision.blockedAt(cam.x, cam.y, cam.z, 0.8) ? 0.15 : 0.3;
+      if (this.camera.near !== near) {
+        this.camera.near = near;
+        this.camera.updateProjectionMatrix();
+      }
       this.picture?.render(this.scene, this.camera, this.adaptive.exhausted ? 'low' : this.quality.level);
       this.effects.renderOverlay(this.renderer);
     }

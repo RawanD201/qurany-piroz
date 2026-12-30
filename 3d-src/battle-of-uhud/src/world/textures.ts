@@ -1,12 +1,12 @@
 /**
  * Procedural textures generated at run time (no image files): ground detail
- * noise and the ground map that paints tracks, the sandy wadi bed and
- * trampled earth onto the terrain. All original, made in code.
+ * noise and the ground map that paints the tracks of the event and trampled
+ * earth onto the terrain. All original, made in code.
  */
 import * as THREE from 'three';
 import { clamp01 } from '../core/math';
 import { hash2 } from '../core/noise';
-import { DEPART_ROUTE, GROUND_MAP, HAMRA_ROAD, LOCATIONS, MARCH_ROUTE, type Polyline, WADI, campTents } from './layout';
+import { DEPART_ROUTE, GROUND_MAP, LOCATIONS, MARCH_ROUTE, type Polyline, campTents, polyline } from './layout';
 
 /** Tileable value noise (lattice wraps every `period` cells). */
 function pnoise(x: number, y: number, period: number, seed: number): number {
@@ -82,8 +82,8 @@ export function createGroundDetailTexture(size = 256): THREE.DataTexture {
 }
 
 /**
- * Ground map over GROUND_MAP: R tracks, G sandy wadi bed, B trampled earth
- * (the camp and the ground before the mountain), A unused.
+ * Ground map over GROUND_MAP: R the tracks of the event where there is no road, B trampled earth
+ * (the camp and the ground before the mountain), G and A unused.
  */
 export function createGroundMapTexture(px = 1024): THREE.DataTexture {
   const scale = px / GROUND_MAP.size;
@@ -106,30 +106,11 @@ export function createGroundMapTexture(px = 1024): THREE.DataTexture {
   tc.strokeStyle = '#fff';
   tc.lineCap = 'round';
   tc.lineJoin = 'round';
-  stroke(tc, MARCH_ROUTE, 4.5);
-  tc.globalAlpha = 0.7;
+  // Beyond the road of the map, which the terrain draws itself.
+  tc.globalAlpha = 0.6;
+  stroke(tc, polyline(MARCH_ROUTE.pts.slice(-9)), 4);
   stroke(tc, DEPART_ROUTE, 5);
-  stroke(tc, HAMRA_ROAD, 5);
   tc.globalAlpha = 1;
-
-  const sand = makeCanvas(px, px);
-  const sc = sand.ctx;
-  sc.fillStyle = '#000';
-  sc.fillRect(0, 0, px, px);
-  sc.strokeStyle = '#fff';
-  sc.lineCap = 'round';
-  sc.lineJoin = 'round';
-  // Soft edges from layered strokes (canvas filters are not available in every Safari).
-  for (const [w, a] of [
-    [40, 0.18],
-    [34, 0.3],
-    [28, 0.5],
-    [22, 1],
-  ] as const) {
-    sc.globalAlpha = a;
-    stroke(sc, WADI, w);
-  }
-  sc.globalAlpha = 1;
 
   const trod = makeCanvas(px, px);
   const rc = trod.ctx;
@@ -150,13 +131,11 @@ export function createGroundMapTexture(px = 1024): THREE.DataTexture {
   blob(LOCATIONS.believers.x, LOCATIONS.believers.z, 120, 0.35);
 
   const t = tracks.ctx.getImageData(0, 0, px, px).data;
-  const s = sand.ctx.getImageData(0, 0, px, px).data;
   const r = trod.ctx.getImageData(0, 0, px, px).data;
   const data = new Uint8Array(px * px * 4);
   for (let i = 0; i < px * px; i++) {
     const k = i * 4;
     data[k] = t[k];
-    data[k + 1] = s[k];
     data[k + 2] = r[k];
     data[k + 3] = 255;
   }

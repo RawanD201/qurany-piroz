@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { clamp01, damp, lerp, smoothstep } from '../../core/math';
+import { PERSON, inTheWay, type Body, type Embodied, type Visitor } from '../../controls/solid/bodies';
 import type { FrameContext, QueenState, WorldSystem } from '../../core/types';
 import { PLACES, PROCESSION_PATH, SHEBA, alongPath, facingYaw, pathLength, sx } from '../layout';
 import type { SharedUniforms } from '../sharedUniforms';
@@ -44,6 +45,7 @@ const SEAT_FEET = { y: 0.64, z: 0.72 };
 const HIPS_STAND = new THREE.Vector3(0, 0.95, 0);
 const HIPS_SEAT = new THREE.Vector3(0, 0.54, -0.5);
 const WALK_SPEED = 1.15;
+const NONE: readonly Body[] = [];
 
 interface WalkPlan {
   path: Array<[number, number]>;
@@ -58,8 +60,9 @@ interface WalkPlan {
  * Her clothing, colours, diadem and bearing are artistic reconstruction — the
  * Quran describes neither her appearance nor her name.
  */
-export class Queen implements WorldSystem {
+export class Queen implements WorldSystem, Embodied {
   readonly object = new THREE.Group();
+  private readonly body: Body[] = [{ x: 0, z: 0, r: PERSON.r + 0.06, y0: 0, y1: 0 }];
   readonly pickables: THREE.Object3D[] = [];
   state: QueenState = 'hidden';
   private readonly upper = new THREE.Group();
@@ -81,6 +84,9 @@ export class Queen implements WorldSystem {
   private stepDist = 0;
   /** Distance along the procession route (for the attendants). */
   processionU = -1;
+  /** Supplied by the App: the visitor on foot. She stops before them, and when her attendants have to. */
+  visitor: Visitor | null = null;
+  attendantsHeld: () => boolean = () => false;
   onPickUp: () => void = () => undefined;
   onStep: () => void = () => undefined;
 
@@ -287,8 +293,29 @@ export class Queen implements WorldSystem {
     return out.copy(this.object.position).setY(this.object.position.y + 1.3);
   }
 
+  get bodies(): readonly Body[] {
+    if (!this.object.visible) return NONE;
+    const [b] = this.body;
+    const p = this.object.position;
+    b.x = p.x;
+    b.z = p.z;
+    b.y0 = p.y;
+    b.y1 = p.y + PERSON.h;
+    return this.body;
+  }
+
   get walking(): boolean {
-    return this.walk !== null;
+    return this.walk !== null && !this.held;
+  }
+
+  /** Whether the visitor stands before her or her attendants. */
+  private held = false;
+
+  private mustWait(): boolean {
+    const { walk } = this;
+    if (!walk || !this.visitor) return false;
+    const p = alongPath(walk.path, walk.u);
+    return inTheWay(this.visitor, this.object.position.x, this.object.position.z, p.dx, p.dz) || this.attendantsHeld();
   }
 
   // ---------------------------------------------------------------- states
@@ -431,12 +458,13 @@ export class Queen implements WorldSystem {
   update(ctx: FrameContext): void {
     if (!this.object.visible) return;
     const dt = ctx.dt;
-    if (this.script) {
+    this.held = this.mustWait();
+    if (this.script && !this.held) {
       this.script.t += dt;
       if (!this.script.run(this.script.t, dt)) this.script = null;
     }
     let moving = false;
-    if (this.walk) {
+    if (this.walk && !this.held) {
       const w = this.walk;
       w.u = Math.min(w.len, w.u + w.speed * dt);
       const p = alongPath(w.path, w.u);

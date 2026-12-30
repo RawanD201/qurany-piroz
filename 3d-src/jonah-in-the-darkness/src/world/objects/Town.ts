@@ -4,6 +4,7 @@ import type { FrameContext, QualityProfile, WorldSystem } from '../../core/types
 import { JETTY, TOWN, coastX, inland, terrainHeight } from '../layout';
 import { createWallTexture } from './textures';
 import { addRelief } from '../../gfx/relief';
+import { type Body, box as block, rod } from '../solids';
 
 /**
  * The town of Yunus's people, seen only from a distance. The Quran does not
@@ -14,6 +15,8 @@ import { addRelief } from '../../gfx/relief';
 export class Town implements WorldSystem {
   readonly object = new THREE.Group();
   readonly pickables: THREE.Object3D[] = [];
+  /** The houses and the jetty, which nobody can pass through. */
+  readonly solids: Body[] = [];
   private readonly uLights = { value: 1 };
   private readonly lampMat: THREE.ShaderMaterial;
   private readonly textures: THREE.Texture[] = [];
@@ -49,6 +52,7 @@ export class Town implements WorldSystem {
       dummy.scale.set(w, h + 0.6, d);
       dummy.updateMatrix();
       houses.setMatrixAt(n, dummy.matrix);
+      this.solids.push(block(x, y + (h + 0.6) / 2, z, w / 2, (h + 0.6) / 2, d / 2, dummy.rotation.y, true));
       lit[n] = rng() < 0.55 ? 0.6 + rng() * 0.4 : 0;
       n++;
     }
@@ -86,6 +90,7 @@ export class Town implements WorldSystem {
     const deck = new THREE.Mesh(new THREE.BoxGeometry(len, 0.25, JETTY.width), wood);
     deck.position.set((JETTY.x0 + JETTY.x1) / 2, JETTY.deck - 0.12, JETTY.z);
     deck.name = 'JettyDeck';
+    this.solids.push(block(deck.position.x, deck.position.y, deck.position.z, len / 2, 0.125, JETTY.width / 2, 0, true));
     const postGeo = new THREE.CylinderGeometry(0.16, 0.18, 1, 6);
     postGeo.translate(0, 0.5, 0);
     const posts = new THREE.InstancedMesh(postGeo, wood, Math.ceil(len / 4) * 2 + 2);
@@ -99,6 +104,7 @@ export class Town implements WorldSystem {
         dummy.scale.set(1, JETTY.deck + 0.5 - gy, 1);
         dummy.updateMatrix();
         posts.setMatrixAt(pc++, dummy.matrix);
+        this.solids.push(rod([x, gy, z], [x, JETTY.deck + 0.36, z], 0.18));
       }
     }
     posts.count = pc;

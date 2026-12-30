@@ -338,7 +338,13 @@ export const STREETS: readonly Polyline[] = [
  * in his pomp" (28:79).
  */
 export const PROCESSION_ROUTE = polyline('procession', 'road', 6, [
-  [ESTATE.x - 20, 0],
+  // Out of the forecourt on the north side of the pool, between it and the palms by the gate.
+  [ESTATE.x - 15, -24],
+  [ESTATE.x - 15, -13],
+  [ESTATE.x - 18, -8],
+  [ESTATE.x - 31, -7.2],
+  [ESTATE.x - 36.1, -5.2],
+  [ESTATE.x - 39, -0.6],
   [GATE_X, 0],
   [GATE_X - 12, 0],
   [44, -1.5],
@@ -353,8 +359,10 @@ export const PROCESSION_ROUTE = polyline('procession', 'road', 6, [
 ]);
 
 /** Arc length on PROCESSION_ROUTE of the dwelling's gateway and of the square's east side. */
-export const ROUTE_GATE_U = PROCESSION_ROUTE.cum[1];
-export const ROUTE_SQUARE_U = PROCESSION_ROUTE.cum[4];
+export const ROUTE_GATE_U = PROCESSION_ROUTE.cum[6];
+export const ROUTE_SQUARE_U = PROCESSION_ROUTE.cum[9];
+/** Where the way is narrowest, between the pool and the planter of the palm. */
+export const ROUTE_NARROW_U = PROCESSION_ROUTE.cum[4];
 
 /** The road to the west, towards the open horizon (travellers' road; reconstruction). */
 export const WEST_ROAD = polyline('west-road', 'road', 5.5, [
@@ -832,6 +840,16 @@ export interface Placement {
   z: number;
   scale: number;
   rot: number;
+}
+
+/** The outline of a date palm: its leaning trunk and its crown, as circles from one height to another. */
+export function palmOutline(scale: number): Array<{ r: number; from: number; to: number }> {
+  return [
+    { r: 0.42, from: -1, to: 4.5 },
+    { r: 1.2, from: 4.5, to: 7 },
+    { r: 3.9, from: 6.4, to: 7.4 },
+    { r: 5.9, from: 7.2, to: 11.4 },
+  ].map((c) => ({ r: c.r * scale, from: c.from * scale, to: c.to * scale }));
 }
 
 /** Date palms: a grove south-west of the town, a few by the gates and in courtyards (not in the dwelling). */

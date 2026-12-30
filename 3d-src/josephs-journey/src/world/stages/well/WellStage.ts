@@ -6,10 +6,11 @@
  * received (12:15) — a symbol, not a depiction of light.
  */
 import { BackSide, CylinderGeometry, Group, Mesh, MeshStandardMaterial, RingGeometry, Vector3 } from 'three';
-import type { FrameContext, StageLighting } from '../../../core/types';
+import type { EnvState, FrameContext, StageLighting } from '../../../core/types';
 import { clamp01, mulberry32, smoothstep } from '../../../core/math';
 import { worldNoise } from '../../../core/noise';
 import { BaseStage, type StageContext } from '../BaseStage';
+import { moving } from '../standing';
 import { ACACIA, APPROACH, BOULDERS, TRACK, WELL, WELL_LAYOUT, wellGround } from './layout';
 import { buildHorizon, buildTerrain, mixHex, terrainCell } from '../../kit/terrain';
 import { createSurfaceMaterial } from '../../kit/surface';
@@ -102,7 +103,8 @@ export class WellStage extends BaseStage {
     for (let i = 0; i < pp.count; i++) {
       const r = Math.hypot(pp.getX(i), pp.getZ(i));
       // Flat near the well head, following the ground (slightly above it) further out.
-      pp.setY(i, Math.max(g0 + 0.08, g(pp.getX(i), pp.getZ(i)) + 0.12) - (r > apron - 0.3 ? 0.06 : 0));
+      const h = g(pp.getX(i), pp.getZ(i)) + 0.12;
+      pp.setY(i, Math.max(g0 + 0.08 + (h - g0 - 0.08) * smoothstep(1.8, 2.8, r), h) - (r > apron - 0.3 ? 0.06 : 0));
     }
     paving.computeVertexNormals();
     const pav = new GeoBuilder().add(paving, tint(0xa59a86)).build()!;
@@ -126,7 +128,7 @@ export class WellStage extends BaseStage {
     const shaftMat = createSurfaceMaterial({ uniforms: U, kind: 'stone', octaves: 2, variant: 'shaft' });
     shaftMat.side = BackSide;
     this.owned.push(shaftMat);
-    this.mesh(new GeoBuilder().add(shaft, tint(0x6a6256)).build()!, shaftMat);
+    this.mesh(new GeoBuilder().add(shaft, tint(0x6a6256), false).build()!, shaftMat);
     const waterMat = createWaterMaterial(U, { deep: [0.02, 0.03, 0.03], scale: 3 });
     this.owned.push(waterMat);
     const water = new Mesh(new CylinderGeometry(WELL.innerR * 0.93, WELL.innerR * 0.93, 0.02, 20), waterMat);
@@ -150,7 +152,7 @@ export class WellStage extends BaseStage {
     this.owned.push(ropeMat);
     this.rope = new Mesh(new CylinderGeometry(0.012, 0.012, 1, 5), ropeMat);
     this.object.add(this.rope);
-    this.pail = new Group();
+    this.pail = moving(new Group());
     const pailGeo = new GeoBuilder();
     pailGeo.lathe(0, 0, 0, [[0.001, 0], [0.13, 0], [0.16, 0.26], [0.17, 0.28], [0.15, 0.28], [0.13, 0.03], [0.001, 0.03]], 12, 0x6b4a2e);
     pailGeo.cylinder(0, 0.34, 0, 0.01, 0.01, 0.34, 4, 0x4a3a28, 0, 0, Math.PI / 2);
@@ -199,6 +201,7 @@ export class WellStage extends BaseStage {
     this.camels = new Herd({ species: 'camelLoaded', count: CAMELS, cell: q.creatureCell, uniforms: U, shadows: q.shadows });
     this.owned.push(this.camels);
     this.object.add(this.camels.mesh);
+    this.standing.herds.push(this.camels);
 
     // Inspectables.
     this.inspectable('the-well', [this.proxy(0, g0 + 0.6, 0, 1.6)], new Vector3(0, g0 + 3.2, 0), 40);
@@ -233,19 +236,22 @@ export class WellStage extends BaseStage {
     this.glow.level = env.wellLight * (0.75 + 0.15 * Math.sin(ctx.time * 1.3));
     this.lights[0].intensity = env.wellLight * 3.5;
 
-    // Camels arrive along the track and stand near the well.
-    const t = ctx.time;
-    for (let i = 0; i < CAMELS; i++) {
-      const lead = 0.12 + 0.3 * smoothstep(0, 1, env.wellCaravan);
-      const f = Math.max(0, lead - i * 0.018);
-      pointOnPath(TRACK, f, this.tmp);
-      const moving = env.wellCaravan > 0.02 && env.wellCaravan < 0.98;
-      this.camels.set(i, this.tmp[0], wellGround(this.tmp[0], this.tmp[1]), this.tmp[1] + (i % 2) * 1.2, this.tmp[2], 1, t * 3.2 + i * 0.7, moving ? 0.8 : 0, env.wellCaravan > 0.01 ? 1 : 0, moving ? 0 : 0.2 + 0.25 * Math.sin(t * 0.4 + i));
-    }
-    this.camels.mesh.visible = env.wellCaravan > 0.01;
+    this.placeHerds(env, ctx.time);
     this.camels.commit();
     pointOnPath(TRACK, Math.max(0, 0.12 + 0.3 * smoothstep(0, 1, env.wellCaravan) - 0.045), this.tmp);
     this.camelProxy.position.set(this.tmp[0], wellGround(this.tmp[0], this.tmp[1]) + 1.5, this.tmp[1] + 0.6);
     this.camelProxy.rotation.y = this.tmp[2];
+  }
+
+  /** Camels arrive along the track and stand near the well. */
+  protected override placeHerds(env: Readonly<EnvState>, t: number): void {
+    for (let i = 0; i < CAMELS; i++) {
+      const lead = 0.12 + 0.3 * smoothstep(0, 1, env.wellCaravan);
+      const f = Math.max(0, lead - i * 0.018);
+      pointOnPath(TRACK, f, this.tmp);
+      const under = env.wellCaravan > 0.02 && env.wellCaravan < 0.98;
+      this.camels.set(i, this.tmp[0], wellGround(this.tmp[0], this.tmp[1]), this.tmp[1] + (i % 2) * 1.2, this.tmp[2], 1, t * 3.2 + i * 0.7, under ? 0.8 : 0, env.wellCaravan > 0.01 ? 1 : 0, under ? 0 : 0.2 + 0.25 * Math.sin(t * 0.4 + i));
+    }
+    this.camels.mesh.visible = env.wellCaravan > 0.01;
   }
 }

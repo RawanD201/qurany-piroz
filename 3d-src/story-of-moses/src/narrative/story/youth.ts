@@ -4,6 +4,7 @@ import { type Chapter, g, world } from './common';
 
 const X = YOUTH.street;
 const B = YOUTH.bank;
+/** Both on the paving of the palace, which lies a metre and a half above the ground that `g` counts from. */
 const { garden: G, court: C } = YOUTH;
 /** Where the water begins at that place on the bank. */
 const S = 2913.4;
@@ -39,9 +40,9 @@ export const YOUTH_CHAPTERS: readonly Chapter[] = [
     initial: world('egypt', 'the-palace', 'morning'),
     shots: [
       { kind: 'path', duration: 12, points: [[AXIS_X + 5.6, 6.7, 2918.5], [AXIS_X + 4.6, 6.4, 2917.4]], targets: [[AXIS_X - 1.4, 6.9, 2911], [AXIS_X + 0.4, 6.3, 2912.6]], fov: 50 },
-      { kind: 'path', duration: 13, points: [g(G.x + 3.6, 1.95, G.z + 5.6), g(G.x + 1.9, 1.8, G.z + 5.3)], targets: [g(G.x - 1, 2.4, G.z), g(G.x - 1.1, 2.3, G.z - 0.4)], fov: 52 },
+      { kind: 'path', duration: 13, points: [g(G.x + 3.6, 2.15, G.z + 5.6), g(G.x + 1.9, 2.1, G.z + 5.3)], targets: [g(G.x - 1, 2.4, G.z), g(G.x - 1.1, 2.3, G.z - 0.4)], fov: 52 },
       { kind: 'path', duration: 11, points: [g(B - 2.9, 1.5, S - 5.0), g(B - 2.3, 1.4, S - 4.6)], targets: [[B + 1.0, 6.7, S - 0.6], [B + 1.6, 6.5, S + 0.4]], fov: 46 },
-      { kind: 'path', duration: 12, points: [g(C.x - 6.6, 1.75, C.z + 0.4), g(C.x - 5.0, 1.65, C.z + 0.2)], targets: [g(C.x + 1, 2.1, C.z - 0.7), g(C.x + 1.4, 1.8, C.z - 0.1)], fov: 48 },
+      { kind: 'path', duration: 12, points: [g(C.x - 6.6, 2.12, C.z + 0.4), g(C.x - 5.0, 2.08, C.z + 0.2)], targets: [g(C.x + 1, 2.1, C.z - 0.7), g(C.x + 1.4, 1.8, C.z - 0.1)], fov: 48 },
       { kind: 'path', duration: 14, points: [g(X - 2.0, 1.2, 2849.2), g(X - 1.2, 0.95, 2849.6)], targets: [g(X + 1.0, 0.8, 2851.2), g(X + 1.1, 0.62, 2851.1)], fov: 46 },
     ],
     events: [

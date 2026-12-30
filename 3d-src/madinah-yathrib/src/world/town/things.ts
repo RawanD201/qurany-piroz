@@ -1,18 +1,21 @@
 /**
  * What stands between the houses of Yathrib: walls around the palm gardens, wells with
  * their timber frames, market stalls, the drying floor of dates with its old graves and
- * ruins, the roofed place of Banu Sa'ida and the bridge over Buthan. Each is a `Thing`
+ * ruins, the roofed place of Banu Sa'ida and the bridge over Buthan; and after the
+ * Prophet's arrival the graves of al-Baqi', the ruins at Banu al-Nadir and the stones on
+ * the bank of the trench. The mosque is not drawn: its ground lies open. Each is a `Thing`
  * that can be made coarsely or finely. ARTISTIC RECONSTRUCTION in the places of the map.
  */
 import { BufferGeometry, Color, Float32BufferAttribute, LatheGeometry, Vector2 } from 'three';
-import { awning, basket, blockRings, box, heap, jar, logs, mud, paint, pole, rot, sack } from '../../build/kit';
-import { mulberry32 } from '../../core/math';
+import { awning, basket, blockRings, box, cobble, heap, jar, logs, mud, paint, pole, rot, sack } from '../../build/kit';
+import { era } from '../../core/era';
+import { TAU, mulberry32 } from '../../core/math';
 import type { Obstacle, QualityLevel } from '../../core/types';
-import { bedAt } from '../cover';
-import { BRIDGE, DRYING_FLOOR, MARKETS, SAQIFA, SETTLEMENTS, WELLS } from '../map/geography';
+import { bedAt, curve, dugAt, laneEdge } from '../cover';
+import { BAQI, BRIDGE, DRYING_FLOOR, SAQIFA, SETTLEMENTS, TRENCH, WELLS, markets } from '../map/geography';
 import type { Plan } from '../map/plan';
-import { terrainHeight } from '../terrainHeight';
-import { toWorld } from './building';
+import { BANK, terrainHeight } from '../terrainHeight';
+import { type Building, toWorld } from './building';
 import type { PieceCollector } from './pieces';
 
 export interface Thing {
@@ -188,7 +191,16 @@ function thatch(out: PieceCollector, c: ReadonlyArray<[number, number, number]>,
   out.add('cloth', paint(g, FROND.clone().multiplyScalar(0.72 + rng() * 0.2)));
 }
 
-function mirbad(): Thing[] {
+/** What is left of an old house on the drying floor: walls from point to point, and their height. */
+const RUIN = [[7, 5.5, 14, 5.5, 1.3], [14, 5.5, 14, 11.5, 0.9], [7, 5.5, 7, 8.2, 0.55], [10.2, 11.5, 14, 11.5, 0.45]] as const;
+
+/** A strip of wall as something that stands in the way. */
+export function solidWall(a: readonly [number, number], b: readonly [number, number], thick: number, h: number): Obstacle {
+  const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  return { kind: 'box', x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, halfX: Math.hypot(dx, dz) / 2 + 0.15, halfZ: thick / 2 + 0.04, yaw: Math.atan2(-dz, dx), top: Math.max(terrainHeight(...a), terrainHeight(...b)) + h + 0.1 };
+}
+
+function mirbad(solids: Obstacle[]): Thing[] {
   const { x, z, yaw, half } = DRYING_FLOOR;
   const at = (lx: number, lz: number): [number, number] => toWorld({ x, z, rot: yaw }, lx, lz);
   const [hx, hz] = half;
@@ -200,6 +212,22 @@ function mirbad(): Thing[] {
   for (const [ax, az, bx, bz, h] of parts) {
     const [a, b] = [at(ax, az), at(bx, bz)];
     things.push({ x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, make: (out, level) => wall(out, a, b, h, 0.42, EARTH[1], level) });
+    solids.push(solidWall(a, b, 0.42, h));
+  }
+  // The same places as below: the ruin, the mats and the graves, and the trunks that have been cut.
+  for (const [ax, az, bx, bz, h] of RUIN) solids.push(solidWall(at(ax, az), at(bx, bz), 0.5, h));
+  const put = (lx: number, lz: number, halfX: number, halfZ: number, up: number, more: { flat?: true; turn?: number } = {}): void => {
+    const [px, pz] = at(lx, lz);
+    solids.push({ kind: 'box', x: px, z: pz, halfX, halfZ, yaw: yaw + (more.turn ?? 0), top: terrainHeight(px, pz) + up, ...(more.flat ? { flat: true } : {}) });
+  };
+  for (let i = 0; i < 9; i++) {
+    put(1.8 + (i % 3) * 4.2, -9.25 + Math.floor(i / 3) * 3.6, 2, 1.55, 0.3, { flat: true });
+    put(-14.25 + (i % 3) * 2.3, 4.2 + Math.floor(i / 3) * 3.3, 0.72, 1.4, 0.7);
+  }
+  put(-13, -10, 1.95, 0.36, 0.4, { turn: 0.3 });
+  for (const i of [1, 3, 5, 7]) {
+    const [bx, bz] = at(3 + (i % 3) * 4.2, -8.2 + Math.floor(i / 3) * 3.6);
+    solids.push({ kind: 'circle', x: bx, z: bz, r: 0.36, top: terrainHeight(bx, bz) + 0.4 });
   }
   things.push({
     x,
@@ -229,7 +257,7 @@ function mirbad(): Thing[] {
         out.add('stone', box(0.34, 0.42 + rng() * 0.2, 0.13, px - Math.sin(yaw) * 0.95, py - 0.1, pz - Math.cos(yaw) * 0.95, yaw + (rng() - 0.5) * 0.3, pick(STONE)));
       }
       // What is left of an old house.
-      for (const [ax, az, bx, bz, h] of [[7, 5.5, 14, 5.5, 1.3], [14, 5.5, 14, 11.5, 0.9], [7, 5.5, 7, 8.2, 0.55], [10.2, 11.5, 14, 11.5, 0.45]]) wall(out, at(ax, az), at(bx, bz), h, 0.5, EARTH[0], level);
+      for (const [ax, az, bx, bz, h] of RUIN) wall(out, at(ax, az), at(bx, bz), h, 0.5, EARTH[0], level);
       for (let i = 0; i < (level === 'low' ? 6 : 26); i++) {
         const [px, py, pz] = put(7 + rng() * 7.5, 5 + rng() * 7.5);
         out.add('adobe', box(0.2 + rng() * 0.5, 0.12 + rng() * 0.25, 0.2 + rng() * 0.3, px, py - 0.03, pz, rng() * 6, pick(EARTH)), i > 8 ? 'fine' : 'main');
@@ -244,7 +272,7 @@ function mirbad(): Thing[] {
   return things;
 }
 
-function saqifa(): Thing[] {
+function saqifa(solids: Obstacle[]): Thing[] {
   const [x, z] = SAQIFA;
   const [w, d, yaw] = [13, 7, 0.35];
   const at = (lx: number, lz: number, h: number): [number, number, number] => {
@@ -255,6 +283,21 @@ function saqifa(): Thing[] {
     const p = at(lx, lz, 0);
     return [p[0], p[2]];
   };
+  const g = terrainHeight(x, z);
+  solids.push(solidWall(two(-w / 2, -d / 2), two(w / 2, -d / 2), 0.5, 3.3));
+  for (const s of [-1, 1]) {
+    solids.push(solidWall(two((s * w) / 2, -d / 2), two((s * w) / 2, d * 0.18), 0.5, 3.3));
+    const [bx, bz] = two(s * 3, -d / 2 + 0.6);
+    solids.push({ kind: 'box', x: bx, z: bz, halfX: 2.5, halfZ: 0.32, yaw, top: g + 0.55 });
+  }
+  for (let i = 0; i <= 4; i++) {
+    for (const k of [0, d / 2]) {
+      const [px, pz] = two(-w / 2 + 0.4 + (i * (w - 0.8)) / 4, k);
+      solids.push({ kind: 'circle', x: px, z: pz, r: 0.17, top: g + 3.2 });
+    }
+  }
+  const [rx, rz] = two(0, 0.2);
+  solids.push({ kind: 'box', x: rx, z: rz, halfX: w / 2 + 0.35, halfZ: d / 2 + 0.6, yaw, from: g + 2.6, top: g + 3.25 });
   return [
     { x, z, make: (out, level) => {
       const rng = mulberry32(90);
@@ -302,8 +345,11 @@ export function bridgeFloor(x: number, z: number): number {
   return past > 6 ? -1e4 : top + 0.32 - past * 0.12;
 }
 
-function bridge(): Thing[] {
+function bridge(solids: Obstacle[]): Thing[] {
   const { x, z } = BRIDGE;
+  // Nobody of the town steps over its edge.
+  const { n: north, s: south, top: deck } = bridgeSpan();
+  for (const k of [-1, 1]) solids.push({ kind: 'box', x: x + k * 1.75, z: (north + south) / 2, halfX: 0.15, halfZ: (south - north) / 2 + 5, yaw: 0, top: deck + 0.5, flat: true });
   return [
     { x, z, make: (out, level) => {
       out.at(x, z, terrainHeight(x, z));
@@ -321,6 +367,113 @@ function bridge(): Thing[] {
   ];
 }
 
+/** What is left of a house that was torn down: stumps of its walls, some corners higher, and rubble. */
+function ruin(b: Building, solids: Obstacle[]): Thing {
+  const rng = mulberry32(Math.floor(b.seed * 1e9) + 59);
+  const at = (lx: number, lz: number): [number, number] => toWorld(b, lx, lz);
+  const [w, d] = [b.w / 2 - 0.2, b.d / 2 - 0.2];
+  const corners = [[-w, -d], [w, -d], [w, d], [-w, d]] as const;
+  const parts: Array<{ a: [number, number]; b: [number, number]; h: number }> = [];
+  for (let s = 0; s < 4; s++) {
+    const [p, q] = [corners[s], corners[(s + 1) % 4]];
+    const n = Math.max(2, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2.6));
+    for (let i = 0; i < n; i++) {
+      // Fallen in places, and open where the door was.
+      if (rng() < 0.24 || (s === b.doorSide && i === n >> 1)) continue;
+      const on = (t: number): [number, number] => at(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t);
+      parts.push({ a: on(i / n), b: on((i + 1) / n), h: i === 0 || i === n - 1 ? 0.9 + rng() * 1.1 : 0.3 + rng() * 0.8 });
+    }
+  }
+  for (const p of parts) solids.push(solidWall(p.a, p.b, 0.46, p.h));
+  const tint = EARTH[Math.floor(b.seed * 3) % 3];
+  return { x: b.x, z: b.z, make: (out, level) => {
+    const r = mulberry32(Math.floor(b.seed * 1e9) + 61);
+    for (const p of parts) wall(out, p.a, p.b, p.h, 0.46, tint, level);
+    out.at(b.x, b.z, terrainHeight(b.x, b.z));
+    // Heaps of fallen mud brick within.
+    for (let i = 0; i < (level === 'low' ? 5 : 22); i++) {
+      const [x, z] = at((r() * 2 - 1) * (w - 0.3), (r() * 2 - 1) * (d - 0.3));
+      out.add('adobe', box(0.2 + r() * 0.5, 0.1 + r() * 0.2, 0.18 + r() * 0.3, x, terrainHeight(x, z) - 0.03, z, r() * 6, EARTH[i % 3]), i > 6 ? 'fine' : 'main');
+    }
+  } };
+}
+
+/**
+ * The graves of al-Baqi': low mounds without any name, each with a rough stone at the
+ * head, as the Prophet set one for Uthman ibn Maz'un (Sunan Abi Dawud 3206). They lie from
+ * west to east, for the dead are laid on their right side, facing Makkah in the south.
+ */
+export function gravesOf(): Array<{ x: number; z: number; yaw: number }> {
+  const rng = mulberry32(3206);
+  const out: Array<{ x: number; z: number; yaw: number }> = [];
+  for (let row = 0; row < 15; row++) {
+    for (let i = 0; i < 19; i++) {
+      const [x, z] = [BAQI.x - 74 + i * 4 + (row % 2) * 1.7 + rng() * 0.8, BAQI.z - 24 + row * 3.2 + rng() * 0.7];
+      // They began in one place and spread from it.
+      const far = Math.hypot((x - BAQI.x + 40) / 36, (z - BAQI.z) / 23);
+      if (rng() < 0.12 + 0.75 * far * far || laneEdge(x, z) < 2.6) continue;
+      out.push({ x, z, yaw: (rng() - 0.5) * 0.14 });
+    }
+  }
+  return out;
+}
+
+function baqi(solids: Obstacle[]): Thing[] {
+  const by = new Map<string, Array<{ x: number; z: number; yaw: number }>>();
+  for (const g of gravesOf()) {
+    solids.push({ kind: 'box', x: g.x, z: g.z, halfX: 1.3, halfZ: 0.45, yaw: g.yaw, top: terrainHeight(g.x, g.z) + 0.55 });
+    const key = `${Math.floor(g.x / 24)}:${Math.floor(g.z / 24)}`;
+    const at = by.get(key);
+    if (at) at.push(g);
+    else by.set(key, [g]);
+  }
+  return [...by.values()].map((list) => {
+    const mid = (k: 'x' | 'z'): number => list.reduce((s, g) => s + g[k], 0) / list.length;
+    const [x, z] = [mid('x'), mid('z')];
+    return { x, z, make: (out, level) => {
+      const rng = mulberry32(Math.floor(x * 31 + z * 17) + 5000);
+      out.at(x, z, terrainHeight(x, z));
+      list.forEach((g, i) => {
+        const y = terrainHeight(g.x, g.z);
+        out.add('adobe', mud({ w: 1.95, d: 0.8, step: level === 'low' ? 9 : 0.6, radius: 0.3, wobble: 0.06, rings: [[0, 0], [0.12, 0.2], [0.3, 0.27]] }, g.x + 0.12, y - 0.07, g.z, g.yaw, EARTH[i % 3]));
+        const [hx, hz] = [g.x - Math.cos(g.yaw) * 1.12, g.z + Math.sin(g.yaw) * 1.12];
+        out.add('stone', box(0.15 + rng() * 0.06, 0.5 + rng() * 0.16, 0.3 + rng() * 0.12, hx, terrainHeight(hx, hz) - 0.12, hz, g.yaw + (rng() - 0.5) * 0.3, STONE[Math.floor(rng() * 3)]));
+      });
+    } };
+  });
+}
+
+/** Rows of stones that lay ready on the bank of the trench, on the side of the defenders. */
+function trenchStones(solids: Obstacle[]): Thing[] {
+  const rng = mulberry32(627);
+  const things: Thing[] = [];
+  for (const line of TRENCH) {
+    const p = curve(line, 14, 5);
+    for (let i = 1; i < p.length - 1; i++) {
+      const [dx, dz] = [p[i + 1][0] - p[i - 1][0], p[i + 1][1] - p[i - 1][1]];
+      const l = Math.hypot(dx, dz) || 1;
+      // To the left of the line, as the bank.
+      const off = BANK.mid + 0.4 + rng() * 1.1;
+      const [x, z] = [p[i][0] + (dz / l) * off, p[i][1] - (dx / l) * off];
+      if (rng() < 0.3 || dugAt(x, z) < 0.8 || laneEdge(x, z) < 3) continue;
+      const [yaw, w, h, seed] = [Math.atan2(-dz, dx), 1.3 + rng() * 1.6, 0.34 + rng() * 0.24, Math.floor(rng() * 1e6)];
+      solids.push({ kind: 'box', x, z, halfX: w / 2 + 0.1, halfZ: 0.42, yaw, top: terrainHeight(x, z) + h + 0.1 });
+      things.push({ x, z, make: (out, level) => {
+        const r = mulberry32(seed);
+        out.at(x, z, terrainHeight(x, z));
+        const n = level === 'low' ? 4 : 13;
+        for (let k = 0; k < n; k++) {
+          const [lx, lz, up] = [(r() - 0.5) * (w - 0.3), (r() - 0.5) * 0.5, k < n * 0.6 ? 0 : h * 0.45];
+          const [ox, oz] = rot(lx * (up ? 0.7 : 1), lz * (up ? 0.5 : 1), yaw);
+          const s = 0.24 + r() * 0.24;
+          out.add('stone', cobble(s, x + ox, terrainHeight(x + ox, z + oz) - 0.05 + up, z + oz, r() * TAU, BASALT[k % 3]), k > 5 ? 'fine' : 'main');
+        }
+      } });
+    }
+  }
+  return things;
+}
+
 /** Everything of the plan that is not a building. */
 export function thingsOf(plan: Plan): Things {
   const things: Thing[] = [];
@@ -328,10 +481,6 @@ export function thingsOf(plan: Plan): Things {
   const wells: WellSite[] = [];
   const stalls: Things['stalls'] = [];
   const rng = mulberry32(6002);
-  const solid = (a: readonly [number, number], b: readonly [number, number], thick: number): void => {
-    obstacles.push({ kind: 'box', x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, halfX: Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + 0.1, halfZ: thick / 2, yaw: Math.atan2(-(b[1] - a[1]), b[0] - a[0]) });
-  };
-
   for (const g of plan.gardens) {
     const at = (lx: number, lz: number): [number, number] => toWorld({ x: g.x, z: g.z, rot: g.yaw }, lx, lz);
     const [w, d] = [g.w / 2, g.d / 2];
@@ -350,7 +499,7 @@ export function thingsOf(plan: Plan): Things {
         for (let i = 0; i < n; i++) {
           const [e, f] = [on(p + ((q - p) * i) / n), on(p + ((q - p) * (i + 1)) / n)];
           things.push({ x: (e[0] + f[0]) / 2, z: (e[1] + f[1]) / 2, make: (out, level) => wall(out, e, f, h, 0.46, tint, level) });
-          solid(e, f, 0.46);
+          obstacles.push(solidWall(e, f, 0.46, h));
         }
       }
     }
@@ -380,10 +529,19 @@ export function thingsOf(plan: Plan): Things {
   for (const s of SETTLEMENTS) if (s.id !== 'malik') wells.push({ x: s.x + 4.5, z: s.z - 3.5, y: terrainHeight(s.x + 4.5, s.z - 3.5), yaw: s.x % 6, r: 1.1, drawn: false });
   wells.forEach((w, i) => {
     things.push(wellThing(w, 700 + i));
-    obstacles.push({ kind: 'circle', x: w.x, z: w.z, r: w.r + 0.45 });
+    const at = (lx: number, lz: number): { x: number; z: number } => {
+      const [ox, oz] = rot(lx, lz, w.yaw);
+      return { x: w.x + ox, z: w.z + oz };
+    };
+    obstacles.push({ kind: 'circle', x: w.x, z: w.z, r: w.r + 0.45, top: w.y + 0.65 });
+    if (w.drawn) {
+      for (const s of [-1, 1]) obstacles.push({ kind: 'circle', ...at(s * (w.r + 0.45), 0), r: 0.2, top: w.y + FRAME + 0.2 });
+      obstacles.push({ kind: 'box', ...at(0, 0), halfX: w.r + 0.75, halfZ: 0.25, yaw: w.yaw, from: w.y + FRAME - 0.25, top: w.y + FRAME + 0.3 });
+      obstacles.push({ kind: 'box', ...at(w.r + 1.7, 0.2), halfX: 0.68, halfZ: 1.06, yaw: w.yaw, top: w.y + 0.6 });
+    } else obstacles.push({ kind: 'box', ...at(-w.r - 0.72, -0.15), halfX: 0.26, halfZ: 0.62, yaw: w.yaw, top: w.y + 0.75 });
   });
 
-  MARKETS.forEach((m, k) => {
+  markets().forEach((m, k) => {
     const n = Math.ceil(Math.sqrt(m.stalls * 1.4));
     const turn = 0.4 + k * 0.7;
     for (let i = 0; i < m.stalls; i++) {
@@ -395,10 +553,16 @@ export function thingsOf(plan: Plan): Things {
       const [w, d] = [2.9 + rng() * 1.1, 2.1 + rng() * 0.6];
       things.push(stall(x, z, yaw, w, d, 40 + k * 100 + i));
       stalls.push({ x, z, yaw, d });
-      obstacles.push({ kind: 'box', x, z, halfX: w / 2, halfZ: d / 2, yaw });
+      const g = terrainHeight(x, z);
+      obstacles.push({ kind: 'box', x, z, halfX: w / 2 + 0.1, halfZ: d / 2 + 0.1, yaw, top: g + 2.6 });
+      // The fronds of its roof reach out over whoever stands before it.
+      obstacles.push({ kind: 'box', x, z, halfX: w / 2 + 0.2, halfZ: d * 0.95, yaw, from: g + 1.96, top: g + 3 });
     }
   });
 
-  things.push(...mirbad(), ...saqifa(), ...bridge());
+  // Where the mosque stood nothing is drawn: its ground lies open.
+  if (era() === 'before') things.push(...mirbad(obstacles));
+  else things.push(...plan.ruins.map((b) => ruin(b, obstacles)), ...baqi(obstacles), ...trenchStones(obstacles));
+  things.push(...saqifa(obstacles), ...bridge(obstacles));
   return { things, obstacles, wells, stalls };
 }

@@ -46,7 +46,7 @@ gap under the roof; a side door at second-storey level; rooms along both sides.
 `world/Ark.ts` builds it from slabs (`world/ark/hull.ts`), reveals it with
 `env.arkBuild` (keel → frames → walls → floors → pitch → roof), and exposes walk
 surfaces (roof, stair, three floors, interior ramps, doorway, landing, ramp),
-obstacles (rooms, posts; the hull exterior for walkers on the ground) and
+every part as a solid thing for as long as it is shown (`parts`) and
 interactables. `world/arkPose.ts` places it every frame: along `ARK_PATH` by
 `env.arkPath`, at `max(ground under keel, water − draft + swell)`, with pitch and
 roll from the shared wave model.
@@ -59,7 +59,9 @@ roll from the shared wave model.
 2. `ArkPoseSolver.update()` → `ArkPose`
 3. Camera: `PlayerController` (free), `CameraDirector` (guided/complete; keys may be
    in world or ark space; views are interpolated as compass bearing and height, so a
-   shot pans along the horizon and can travel through the ark's interior) or the intro orbit
+   shot pans along the horizon and can travel through the ark's interior) or the intro orbit.
+   The guided camera glides to another moment only where a way there is open
+   (`CameraDirector.open`, `app/scout.ts`), and fades over otherwise
 4. App writes shared uniforms (`uTime`, `uWaterLevel`, `uWaves`, `uArk*`, and
    `uMudLine`, which darkens ground the receding flood has uncovered)
 5. Modules update (atmosphere first: it writes sun/sky/fog/wind/wetness uniforms)
@@ -98,8 +100,16 @@ The player is either in **world space** (terrain) or **ark space** (riding the
 ark: the ark-local position is stored and transformed by `ArkPose.matrix` every
 frame; the view turns with the ark but never rolls). On each sub-step the
 highest enabled ark surface within +0.65 / −1.25 m of the feet is chosen, which
-handles stairs, ramps over floors and stepping off edges. Obstacles are pushed
-out (circles and rotated boxes, with vertical extents). Deep water (> 1.1 m),
+handles stairs, ramps over floors and stepping off edges.
+
+`world/SolidWorld.ts` knows everything one could run into: the town or its ruins,
+plants and rocks, the building site, the ark's parts (in the ark's own space) and
+the people and animals (`world/figures/crowd.ts`). The lists are taken from the
+geometry as it is built (`controls/solid/outline.ts`), so what is drawn is what is
+solid; grass and reeds give way. The visitor slides along it and can always step
+out of somebody's way; `CameraGuard` keeps the guided camera out of it; the
+townspeople and the procession go round it, round each other, and wait for the
+visitor. Deep water (> 1.1 m),
 slopes steeper than ~46° and the play radius block movement; if the flood
 overtakes a player on the ground the app fades them onto the ark.
 
@@ -124,5 +134,9 @@ overtakes a player on the ground the app fades them onto the ark.
   the water drains back toward the river; ground spawns stay dry.
 - `tests/jumps.test.ts` — after a jump in the story the townspeople are in their
   places on the next frame; otherwise they walk there.
+- `tests/solid.test.ts` — plays the whole story: the camera, its glides, the people,
+  animals and birds, the visitor and the floating ark pass through nothing.
+- `tests/shapes.test.ts` — compares that with the triangles that are really drawn.
+  Both run at the low level; `LEVEL=high npx vitest run …` checks the high one.
 - `tests/world.test.ts` — builds the real settlement and vegetation and checks
   every ground spawn point is clear of obstacles (low and high quality).

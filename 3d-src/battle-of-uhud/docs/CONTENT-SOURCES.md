@@ -139,11 +139,13 @@ representative (each stands for 4–8 people), keeping the reported proportions.
 
 ## What is reconstruction
 
-The shape of the land, the hill and the gorge; distances and positions; the
-formations and paths of the forces; the number of silhouettes; clothing and
+The land itself is measured (heights from SRTM; mountains and the bed of Qanāh from
+OpenStreetMap; the quarters where scholars' maps have them: see the README of
+`../madinah-yathrib`). Reconstructed are the hill's shape and the finer rocks; the
+line of the roads; the positions, formations and paths of the forces; the number of silhouettes; clothing and
 colours (lighter for the believers, darker for the Quraysh, only to tell them
-apart); the standards' cloth; the camp, its tents and animals; Medina's houses
-and groves; the stones at the resting place of the fallen; all times of day
+apart); the standards' cloth; the camp, its tents and animals; Medina's houses,
+lanes and groves; the stones at the resting place of the fallen; all times of day
 other than "daybreak" (3:121); the dust; all sounds.
 
 ## Reviewing content

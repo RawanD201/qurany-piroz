@@ -46,7 +46,7 @@ const DUST_BODY = /* glsl */ `
  */
 export class Pursuers implements IPursuers {
   readonly object = new THREE.Group();
-  private readonly t: Travellers;
+  readonly t: Travellers;
   private _formation: PursuerFormation = 'hidden';
   private readonly specs: Record<Exclude<PursuerFormation, 'hidden'>, FormationSpec>;
   private readonly dust: THREE.Points;

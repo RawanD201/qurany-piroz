@@ -71,6 +71,8 @@ export interface ICollision {
   /** Height of the walkable surface (terrain, podiums, stairs, floors). */
   groundHeight(x: number, z: number): number;
   isWalkable(x: number, z: number): boolean;
+  /** Whether there is room to stand for somebody of radius `r`, also from people. */
+  isFree(x: number, z: number, r?: number): boolean;
   /** Moves from (x, z) by (dx, dz), sliding along blocked areas. Writes and returns `out`. */
   move(x: number, z: number, dx: number, dz: number, out: { x: number; z: number }): { x: number; z: number };
   /** Nearest walkable point (searching outward). Writes and returns `out`. */
