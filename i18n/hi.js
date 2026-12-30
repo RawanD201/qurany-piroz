@@ -5,7 +5,7 @@ QPI18n.register('hi', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Qurany Piroz ऐप का लोगो",
   "common.download": "डाउनलोड करें",
-  "common.unsupported": "यह ऐप केवल Android और iOS के लिए उपलब्ध है।",
+  "common.unsupported": "यह ऐप केवल Android, iOS और Windows के लिए उपलब्ध है।",
   "common.footer": "© {year} Qurany Piroz — अल्लाह की किताब। सर्वाधिकार सुरक्षित।",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — अल्लाह की किताब</a>",
   "index.pageTitle": "Qurany Piroz — अल्लाह की किताब",

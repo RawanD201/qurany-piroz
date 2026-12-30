@@ -5,7 +5,7 @@ QPI18n.register('sv', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Logotyp för appen Qurany Piroz",
   "common.download": "Ladda ner",
-  "common.unsupported": "Appen finns bara för Android och iOS.",
+  "common.unsupported": "Appen finns bara för Android, iOS och Windows.",
   "common.footer": "© {year} Qurany Piroz — Guds bok. Alla rättigheter förbehållna.",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — Guds bok</a>",
   "index.pageTitle": "Qurany Piroz — Guds bok",

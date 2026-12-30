@@ -5,7 +5,7 @@ QPI18n.register('zh-Hans', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Qurany Piroz 应用图标",
   "common.download": "下载",
-  "common.unsupported": "此应用仅适用于 Android 和 iOS。",
+  "common.unsupported": "此应用仅适用于 Android、iOS 和 Windows。",
   "common.footer": "© {year} Qurany Piroz — 真主的经典。保留所有权利。",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — 真主的经典</a>",
   "index.pageTitle": "Qurany Piroz — 真主的经典",

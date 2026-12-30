@@ -5,7 +5,7 @@ QPI18n.register('ja', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Qurany Piroz アプリのロゴ",
   "common.download": "ダウンロード",
-  "common.unsupported": "このアプリは Android と iOS でのみ利用できます。",
+  "common.unsupported": "このアプリは Android、iOS、Windows でのみ利用できます。",
   "common.footer": "© {year} Qurany Piroz — アッラーの書。無断転載を禁じます。",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — アッラーの書</a>",
   "index.pageTitle": "Qurany Piroz — アッラーの書",

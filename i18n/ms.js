@@ -5,7 +5,7 @@ QPI18n.register('ms', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Logo aplikasi Qurany Piroz",
   "common.download": "Muat turun",
-  "common.unsupported": "Aplikasi ini hanya tersedia untuk Android dan iOS.",
+  "common.unsupported": "Aplikasi ini hanya tersedia untuk Android, iOS dan Windows.",
   "common.footer": "© {year} Qurany Piroz — Kitab Allah. Hak cipta terpelihara.",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — Kitab Allah</a>",
   "index.pageTitle": "Qurany Piroz — Kitab Allah",

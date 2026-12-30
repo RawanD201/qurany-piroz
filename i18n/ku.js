@@ -5,7 +5,7 @@ QPI18n.register('ku', {
   "common.appShort": "Quranê Pîroz",
   "common.logoAlt": "Logoya sepana Quranê Pîroz",
   "common.download": "Daxîne",
-  "common.unsupported": "Ev sepan tenê ji bo Android û iOS berdest e.",
+  "common.unsupported": "Ev sepan tenê ji bo Android, iOS û Windowsê berdest e.",
   "common.footer": "© {year} Quranê Pîroz — Pirtûka Xwedê. Hemû maf parastî ne.",
   "common.footerLinked": "© {year} <a href=\"/\">Quranê Pîroz — Pirtûka Xwedê</a>",
   "index.pageTitle": "Quranê Pîroz — Pirtûka Xwedê",
