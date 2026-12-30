@@ -10,6 +10,8 @@ site, with a cursor to match. Everything is drawn in code, so there are no pictu
   ten nights (`qadr`), Eid al-Fitr's three days, Friday, then the season by the Kurdish year (spring
   from 21 March, summer from 22 June, autumn from 23 September, winter from 22 December). Friday
   keeps the season's particles and adds eight-pointed stars.
+- **An open tab** asks for the row again when it is looked at, once a minute at most (`askAgain` in
+  `app-icon.js`), so a change in Hevi Edit reaches it without a reload.
 - **Hijri dates** use the apps' tabular calendar, so they can be a day away from the announced one.
 - **Previewing:** add `?theme=` to any page: `winter`, `spring`, `summer`, `autumn`, `rain`, `flood`,
   `ramadan`, `qadr`, `eid-fitr`, `eid-adha`, `hajj`, `friday`, `isra`, `kurdistan`, `kurdistan-sun`,

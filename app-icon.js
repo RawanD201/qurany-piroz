@@ -58,17 +58,33 @@
   try { cached = localStorage.getItem(STORE); } catch (e) {}
   if (cached) apply(cached);
 
-  fetch(URL, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON } })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rows) {
-      var key = rows && rows[0] && rows[0].icon_key;
-      if (typeof key !== 'string') return;
-      try { localStorage.setItem(STORE, key); } catch (e) {}
-      if (key !== cached) apply(key);
-      window.QPAppIcon = key;
-      document.dispatchEvent(new CustomEvent('qp:appicon'));
-    })
-    .catch(function () {});
+  var asked = 0;
+
+  function ask() {
+    asked = Date.now();
+    fetch(URL, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        var key = rows && rows[0] && rows[0].icon_key;
+        if (typeof key !== 'string') return;
+        try { localStorage.setItem(STORE, key); } catch (e) {}
+        if (key !== cached) apply(key);
+        cached = key;
+        window.QPAppIcon = key;
+        document.dispatchEvent(new CustomEvent('qp:appicon'));
+      })
+      .catch(function () {});
+  }
+
+  ask();
+
+  // A tab left open, or brought back with the Back button, asks again when it is looked at, so a
+  // change in Hevi Edit reaches it without a reload. Once a minute at most.
+  function askAgain() {
+    if (!document.hidden && Date.now() - asked > 60000) ask();
+  }
+  document.addEventListener('visibilitychange', askAgain);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) askAgain(); });
 
   // A page whose <html> says data-effects="off" goes without them.
   if (document.documentElement.getAttribute('data-effects') === 'off') return;
