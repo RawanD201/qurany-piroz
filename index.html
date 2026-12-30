@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261229c"></script>
+    <script src="/i18n.js?v=20261230"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -492,7 +492,7 @@
         transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
       }
 
-      /* The two places to walk about in, side by side where there is room. */
+      /* The three places to walk about in, side by side where there is room. */
       .sims-heroes {
         display: grid;
         gap: 10px;
@@ -652,6 +652,7 @@
 
       @media (min-width: 760px) {
         .sims-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .sims-hero:first-child { grid-column: 1 / -1; }
         .sims-group__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
       }
 
@@ -667,7 +668,9 @@
         .sims-group__grid--eleven > .sims-item:nth-child(-n + 6) { grid-column: span 5; }
         .sims-item { padding: 14px; }
         .sims-item__icon { width: 64px; height: 64px; border-radius: 16px; }
-        .sims-hero { padding: 16px 20px; }
+        .sims-heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .sims-hero { padding: 16px; gap: 14px; }
+        .sims-hero:first-child { grid-column: auto; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1209,6 +1212,16 @@
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
+            <a class="sims-hero" id="sims-madinah" href="/3d/madinah-yathrib/">
+              <img class="sims-hero__icon" src="/3d/madinah-yathrib/favicon.svg?v=20261230" alt="" width="60" height="60" loading="lazy">
+              <span class="sims-item__text">
+                <span class="sims-item__title" data-i18n="index.madinah">مەدینە (یەسریب)</span>
+                <span class="sims-item__note" data-i18n="index.madinahNote">یەسریب و باخە خورماکانی لە نزیکەی ساڵی ٦٢٢ی زایینیدا، بە ڕۆژ و بە شەو</span>
+              </span>
+              <svg class="sims-hero__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </div>
           <div class="sims-sheet__accounts">
             <h3 class="sims-sheet__section" data-i18n="sims.accounts">گێڕانەوەکانی قورئان</h3>
@@ -1225,7 +1238,7 @@
 
     <script src="/surats.js"></script>
     <!-- ?v= is bumped whenever simulations.js changes, as for i18n.js. -->
-    <script src="/simulations.js?v=20261227e"></script>
+    <script src="/simulations.js?v=20261230"></script>
     <!-- ?v= is bumped whenever platform.js changes, as for i18n.js. -->
     <script src="/platform.js?v=20261229"></script>
     <script src="/play-badge.js"></script>
@@ -1268,6 +1281,7 @@
         var lang = simLang();
         document.getElementById('sims-haram').href = '/haram/?lang=' + encodeURIComponent(QPI18n.lang);
         document.getElementById('sims-makkah').href = '/3d/makkah-sixth-century/?lang=' + lang;
+        document.getElementById('sims-madinah').href = '/3d/madinah-yathrib/?lang=' + lang;
         simsList.textContent = '';
         simsList.lang = lang;
         simsList.dir = lang === 'en' ? 'ltr' : 'rtl';

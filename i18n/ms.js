@@ -20,6 +20,8 @@ QPI18n.register('ms', {
   "index.haramNote": "Masjidil Haram dalam 3D, terus dalam pelayar web anda",
   "index.makkah": "Makkah (abad ke-6)",
   "index.makkahNote": "Kota itu sekitar tahun 600 M dalam 3D, siang dan malam",
+  "index.madinah": "Madinah (Yathrib)",
+  "index.madinahNote": "Oasis itu sekitar tahun 622 M dalam 3D, siang dan malam",
   "index.explore3d": "Terokai dalam 3D",
   "index.explore3dNote": "Haram dan kisah-kisah al-Quran dalam 3D, terus dalam pelayar web anda",
   "index.explore3dShort": "3D",

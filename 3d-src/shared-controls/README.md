@@ -25,7 +25,7 @@ buttons in the same places, the same speeds, sensitivities, words and settings.
 - **Jonah in the Darkness:** one swims. Space or Q rises and Z sinks (two buttons on phones), and a
   double-click swims to what one sees.
 - **House of the Spider:** the visitor circles the web, and a double-click goes closer to what one sees.
-- **Makkah (6th century):** one can fly as well. Space rises and C sinks (two buttons on phones), and a
+- **Makkah (6th century) and Madinah (Yathrib):** one can fly as well. Space rises and C sinks (two buttons on phones), and a
   double-click in the air glides towards the point.
 - **Noah's Flood:** the ground can be the deck of the ark, which moves.
 

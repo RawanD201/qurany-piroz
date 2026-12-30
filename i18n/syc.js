@@ -18,6 +18,8 @@ QPI18n.register('syc', {
   "index.haramNote": "ܒܕܡܘܬܐ ܕ 3D، ܒܡܦܠܚܢܘܬܐ ܕܐܢܛܪܢܝܛ ܕܝܠܟ",
   "index.makkah": "ܡܟܗ (ܕܪܐ ܫܬܝܬܝܐ)",
   "index.makkahNote": "ܡܕܝܢܬܐ ܒܕܡܘܬܐ ܕ 3D، ܒܐܝܡܡܐ ܘܒܠܠܝܐ",
+  "index.madinah": "ܡܕܝܢܬܐ (ܝܬܪܒ)",
+  "index.madinahNote": "ܝܬܪܒ ܒܕܡܘܬܐ ܕ 3D، ܒܐܝܡܡܐ ܘܒܠܠܝܐ",
   "index.explore3d": "ܣܥܘܪ ܒ 3D",
   "index.explore3dNote": "ܡܣܓܕ ܐܠܚܪܐܡ ܘܫܪ̈ܥܐ ܕܩܘܪܐܢ ܒ 3D، ܒܡܦܠܚܢܘܬܐ ܕܐܢܛܪܢܝܛ ܕܝܠܟ",
   "index.explore3dShort": "3D",

@@ -111,6 +111,10 @@ const PROJECTS = {
     title: 'Makkah (6th century)',
     subtitle: 'A free walk through the town of about 600 CE, by day and by night',
   },
+  'madinah-yathrib': {
+    title: 'Madinah (Yathrib)',
+    subtitle: 'A free walk through the oasis of about 622 CE, by day and by night',
+  },
 };
 
 const MIME = {

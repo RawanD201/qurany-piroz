@@ -20,6 +20,8 @@ QPI18n.register('zh-Hans', {
   "index.haramNote": "在网页浏览器中以 3D 游览禁寺",
   "index.makkah": "麦加（6世纪）",
   "index.makkahNote": "以 3D 重现公元 600 年前后的麦加城，可看白昼与夜晚",
+  "index.madinah": "麦地那（叶斯里布）",
+  "index.madinahNote": "以 3D 重现公元 622 年前后的绿洲，可看白昼与夜晚",
   "index.explore3d": "探索 3D 体验",
   "index.explore3dNote": "以 3D 游览禁寺与《古兰经》中的故事，直接在网页浏览器中",
   "index.explore3dShort": "3D",

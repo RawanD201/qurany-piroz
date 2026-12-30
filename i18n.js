@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261229c';
+  var VERSION = '20261230';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -334,6 +334,8 @@
     'index.haramNote': 'سوجدەگای حەرام بە سێڕەهەندی، لە وێبگەڕەکەتدا',
     'index.makkah': 'مەککە (سەدەی ٦)',
     'index.makkahNote': 'شارەکە لە نزیکەی ساڵی ٦٠٠ی زایینیدا، بە ڕۆژ و بە شەو',
+    'index.madinah': 'مەدینە (یەسریب)',
+    'index.madinahNote': 'یەسریب و باخە خورماکانی لە نزیکەی ساڵی ٦٢٢ی زایینیدا، بە ڕۆژ و بە شەو',
     'index.explore3d': 'بگەڕە سێ-ڕەهەندییەکان',
     'index.explore3dNote': 'حەرەم و گێڕانەوەکانی قورئان بە سێڕەهەندی، لە وێبگەڕەکەتدا',
     'index.explore3dShort': 'سێ-ڕەهەندی',
@@ -464,6 +466,8 @@
     'index.haramNote': 'Masjid al-Haram in 3D, in your web browser',
     'index.makkah': 'Makkah (6th century)',
     'index.makkahNote': 'The town about 600 CE in 3D, by day and by night',
+    'index.madinah': 'Madinah (Yathrib)',
+    'index.madinahNote': 'The oasis about 622 CE in 3D, by day and by night',
     'index.explore3d': 'Explore in 3D',
     'index.explore3dNote': 'The Haram and the Quran’s accounts in 3D, in your web browser',
     'index.explore3dShort': '3D',
@@ -595,6 +599,8 @@
     'index.haramNote': 'مسجد الحرام 3D میں، آپ کے ویب براؤزر میں',
     'index.makkah': 'مکہ (چھٹی صدی)',
     'index.makkahNote': 'تقریباً 600ء کا شہر 3D میں، دن اور رات میں',
+    'index.madinah': 'مدینہ (یثرب)',
+    'index.madinahNote': 'تقریباً 622ء کا نخلستان 3D میں، دن اور رات میں',
     'index.explore3d': '3D میں سیر کریں',
     'index.explore3dNote': 'حرم اور قرآن کے واقعات 3D میں، آپ کے ویب براؤزر میں',
     'index.explore3dShort': '3D',
@@ -725,6 +731,8 @@
     'index.haramNote': 'المسجد الحرام ثلاثي الأبعاد، في متصفحك',
     'index.makkah': 'مكة (القرن السادس)',
     'index.makkahNote': 'المدينة نحو سنة 600م ثلاثية الأبعاد، نهارًا وليلًا',
+    'index.madinah': 'المدينة (يثرب)',
+    'index.madinahNote': 'يثرب وبساتين نخلها نحو سنة 622م ثلاثية الأبعاد، نهارًا وليلًا',
     'index.explore3d': 'استكشف بالأبعاد الثلاثية',
     'index.explore3dNote': 'الحرم وقصص القرآن ثلاثية الأبعاد، في متصفحك',
     'index.explore3dShort': 'ثلاثي الأبعاد',
@@ -855,6 +863,8 @@
     'index.haramNote': 'مسجدالحرام به‌صورت سه‌بعدی، در مرورگر شما',
     'index.makkah': 'مکه (سدهٔ ششم)',
     'index.makkahNote': 'شهر در حدود سال ۶۰۰ میلادی به‌صورت سه‌بعدی، در روز و شب',
+    'index.madinah': 'مدینه (یثرب)',
+    'index.madinahNote': 'یثرب و نخلستان‌هایش در حدود سال ۶۲۲ میلادی به‌صورت سه‌بعدی، در روز و شب',
     'index.explore3d': 'کاوش سه‌بعدی',
     'index.explore3dNote': 'حرم و داستان‌های قرآن به‌صورت سه‌بعدی، در مرورگر شما',
     'index.explore3dShort': 'سه‌بعدی',
@@ -985,6 +995,8 @@
     'index.haramNote': 'Mescid-i Haram 3D olarak, web tarayıcınızda',
     'index.makkah': 'Mekke (6. yüzyıl)',
     'index.makkahNote': 'Yaklaşık 600 yılındaki şehir 3D olarak, gündüz ve gece',
+    'index.madinah': 'Medine (Yesrib)',
+    'index.madinahNote': 'Yaklaşık 622 yılındaki vaha 3D olarak, gündüz ve gece',
     'index.explore3d': '3D olarak keşfedin',
     'index.explore3dNote': 'Harem ve Kur’an kıssaları 3D olarak, web tarayıcınızda',
     'index.explore3dShort': '3D',

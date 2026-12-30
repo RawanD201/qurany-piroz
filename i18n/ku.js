@@ -20,6 +20,8 @@ QPI18n.register('ku', {
   "index.haramNote": "Mizgefta Heram bi 3D, di geroka xwe ya webê de",
   "index.makkah": "Mekke (sedsala 6an)",
   "index.makkahNote": "Bajar li dora sala 600 ya zayînî bi 3D, bi roj û bi şev",
+  "index.madinah": "Medîne (Yesrîb)",
+  "index.madinahNote": "Yesrîb li dora sala 622 ya zayînî bi 3D, bi roj û bi şev",
   "index.explore3d": "Bi 3D bigere",
   "index.explore3dNote": "Herem û çîrokên Quranê bi 3D, di geroka xwe ya webê de",
   "index.explore3dShort": "3D",

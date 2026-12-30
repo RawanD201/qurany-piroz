@@ -1,7 +1,7 @@
 # The Quranic 3D simulations (/3d/)
 
 The home page's "بگەڕە سێ-ڕەهەندییەکان" button opens a sheet with the Haram explorer (`/haram/`),
-Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/<id>/`.
+Makkah in the 6th century, Madinah (Yathrib) and the Quranic 3D simulations, each served from `/3d/<id>/`.
 
 - **Source:** the simulations are separate Vite + three.js projects, worked on in
   `~/Documents/3D Simulations/`. Their build output is in `3d/`, and a copy of their source is in
@@ -15,7 +15,13 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
 - **Makkah (6th century):** `/3d/makkah-sixth-century/` is a free walk through the town of about
   600 CE, not an account from the Quran, so it has a button of its own beside the Haram. Its id is
   in `QPPlaces`, and its words are `index.makkah` and `index.makkahNote` in `i18n.js` and `i18n/`.
-- **Layout:** the Haram and Makkah are two banners at the top, and the accounts follow in three groups
+- **Madinah (Yathrib):** `/3d/madinah-yathrib/` is the same kind of walk through the oasis on the eve of
+  the Hijrah, about 622 CE: its clans, tower-houses, palm gardens, lava fields and valleys. No map of that
+  century is known, so where the clans lived is put together from scholars' maps and the old descriptions,
+  and each place says how sure it is; houses, gardens and lanes are invented. The Prophet's Mosque is not
+  there yet, only the ground it was built on. `README.md` in the project names the sources. Its id is in
+  `QPPlaces` too, and its words are `index.madinah` and `index.madinahNote`.
+- **Layout:** the Haram, Makkah and Madinah are three banners at the top, and the accounts follow in three groups
   (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill
   their rows, and a group of eleven has six and five (`sims-group__grid--eleven`); on phones and
   small tablets the first card of a group widens to fill what is left over. Every story has a card
@@ -49,10 +55,10 @@ Makkah in the 6th century and the Quranic 3D simulations, each served from `/3d/
   `/3d/crossing-of-the-sea/` stays (`QPUnlisted` in `simulations.js`), because articles in
   `/disputes/` link to it.
 - **Picture quality:** every project chooses its level in `device.ts` (in `src/core/` or `src/app/`; one
-  file, the same in all 23, so change them together). A phone gets "medium", not "low", and draws up to two
+  file, the same in all 24, so change them together). A phone gets "medium", not "low", and draws up to two
   pixels for each point of its screen; the resolution then goes down only if the frames are too slow. "Low"
   is for chips known to be weak, and for a phone whose browser closed the page while it was drawing.
-- **Shared drawing code:** seven simulations (Makkah, Moses, Noah, Lot, the crossing, Abraham, the night
+- **Shared drawing code:** eight simulations (Makkah, Madinah, Moses, Noah, Lot, the crossing, Abraham, the night
   journey) have light effects of their own. The other 16 use `src/gfx/PostFX.ts`. Where they are used,
   these files are the same in every project, too:
   - `src/gfx/relief.ts`: grain, stones and bark on ground, walls and plants, without picture files. Call

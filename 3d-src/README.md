@@ -29,6 +29,7 @@ independently:
 | [`jonah-in-the-darkness/`](jonah-in-the-darkness/README.md) | Jonah in the Darkness — Yunus, the great fish and the supplication (Al-Anbiya' 21:87–88, As-Saffat 37:139–148) | `/jonah-in-the-darkness/` |
 | [`josephs-journey/`](josephs-journey/README.md) | Joseph’s Journey — from the well to the reunion (Surah Yusuf 12:4–101) | `/josephs-journey/` |
 | [`makkah-sixth-century/`](makkah-sixth-century/README.md) | Makkah (6th century) — a free walk through the town of about 600 CE, by day and by night | `/makkah-sixth-century/` |
+| [`madinah-yathrib/`](madinah-yathrib/README.md) | Madinah (Yathrib) — a free walk through the oasis of about 622 CE, by day and by night | `/madinah-yathrib/` |
 
 Every simulation is available in English, Central Kurdish (کوردی, with the Hevi
 translation of the verses) and Arabic (العربية, with al-Tafsir al-Muyassar; the stories

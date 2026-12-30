@@ -17,10 +17,10 @@
     { key: 'muhammad', title: { en: 'The life of the Prophet Muhammad', ckb: 'ژیانی پێغەمبەر موحەممەد (د.خ)', ar: 'من السيرة النبوية' } },
   ];
 
-  // Makkah about 600 CE is a place to walk about in, not one of the accounts. It has a button of
-  // its own beside the Haram at the top of the sheet (its words are in i18n.js), and is listed
-  // here for the sync script.
-  window.QPPlaces = [{ id: 'makkah-sixth-century' }];
+  // Makkah about 600 CE and Madinah about 622 CE are places to walk about in, not accounts. Each has
+  // a button of its own beside the Haram at the top of the sheet (their words are in i18n.js), and
+  // they are listed here for the sync script.
+  window.QPPlaces = [{ id: 'makkah-sixth-century' }, { id: 'madinah-yathrib' }];
 
   // The older Crossing of the Sea has no card, since the story of Moses tells it anew. Its page
   // stays, because articles in /disputes/ link to it; it is listed here for the sync script.

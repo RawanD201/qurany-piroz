@@ -20,6 +20,8 @@ QPI18n.register('kmr', {
   "index.haramNote": "مەسجیدولحەرام ب سێڕەهەندی، د وێبگەڕا خۆ دا",
   "index.makkah": "مەککە (سەدێ ٦)",
   "index.makkahNote": "باژێڕ ل دۆر سالا ٦٠٠ێ زایینی ب سێڕەهەندی، ب ڕۆژ و ب شەڤ",
+  "index.madinah": "مەدینە (یەسریب)",
+  "index.madinahNote": "یەسریب ل دۆر سالا ٦٢٢ێ زایینی ب سێڕەهەندی، ب ڕۆژ و ب شەڤ",
   "index.explore3d": "سێ-ڕەهەندییان بگەڕە",
   "index.explore3dNote": "حەرەم و چیرۆکێن قورئانێ ب سێڕەهەندی، د وێبگەڕا خۆ دا",
   "index.explore3dShort": "سێ-ڕەهەندی",

@@ -20,6 +20,8 @@ QPI18n.register('fr', {
   "index.haramNote": "Masjid al-Haram en 3D, dans votre navigateur",
   "index.makkah": "La Mecque (VIe siècle)",
   "index.makkahNote": "La ville vers l’an 600 en 3D, de jour comme de nuit",
+  "index.madinah": "Médine (Yathrib)",
+  "index.madinahNote": "L’oasis vers l’an 622 en 3D, de jour comme de nuit",
   "index.explore3d": "Explorer en 3D",
   "index.explore3dNote": "Le Haram et les récits du Coran en 3D, dans votre navigateur",
   "index.explore3dShort": "3D",

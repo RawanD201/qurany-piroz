@@ -48,15 +48,31 @@ page (and to the licence for the CC BY-SA image). Keep these credits if the file
 A fifth image, "Door of the Kaaba, Makkah" (CC BY-SA 3.0), was downloaded for evaluation but
 **not used**: the CC0 photograph shows the whole curtain and made it unnecessary.
 
-## The night sky of six simulations (Makkah, Moses, Lot, the crossing of the sea, Abraham, the Night Journey)
+## The night sky of seven simulations (Makkah, Madinah, Moses, Lot, the crossing of the sea, Abraham, the Night Journey)
 
-Built by `3d-src/makkah-sixth-century/scripts/stars/build.mjs`. The two files are the same in all six: in `src/sky/` (Makkah), `src/env/` (the Night Journey) and `src/gfx/stars/` (the other four). Each page credits the sources in its "About" panel.
+Built by `3d-src/makkah-sixth-century/scripts/stars/build.mjs`. The two files are the same in all seven: in `src/sky/` (Makkah and Madinah), `src/env/` (the Night Journey) and `src/gfx/stars/` (the other four). Each page credits the sources in its "About" panel.
 
 | File | Source | Licence | Changes made |
 | --- | --- | --- | --- |
 | `starData.ts`, stars to magnitude 6.5 | Yale Bright Star Catalogue, 5th revised edition (Hoffleit & Warren 1991, ADC V/50); colours from SIMBAD (Wenger et al. 2000, CDS, Strasbourg) | Freely distributed; credit asked for | Place, magnitude and colour only, rounded |
 | `starData.ts`, stars from 6.5 to 7.4 | Gaia DR3 (ESA/Gaia/DPAC) | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/); credit ESA/Gaia/DPAC | Turned into visual magnitudes, rounded |
 | `milky-way.jpg` | Gaia DR3 flux maps (ESA/Gaia/DPAC; maps by T. Boch, CDS, Strasbourg) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) | The light of the stars fainter than G 8.5, drawn as a picture in galactic coordinates |
+
+## Madinah (Yathrib) (`/3d/madinah-yathrib/`)
+
+| What | Source | Licence | Changes made |
+| --- | --- | --- | --- |
+| The land's heights, `src/world/reliefData.ts` (made by `scripts/relief/`) | SRTM, NASA, through [Open Topo Data](https://www.opentopodata.org) | Public domain | Smoothed where the modern city has changed the ground |
+| Where mountains, valleys and still-known places stand, in `src/world/map/geography.ts` | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/); credited in the page's "About" panel | A few points each, simplified, in metres |
+
+**Read for facts only, none of their drawing copied or traced:** "The Community of Yathrib", an exhibition map
+([photograph](https://www.flickr.com/photos/noushadali/5913303905/)); [maps of the Madinah Research and Studies
+Center](https://eoic.org/posts/wvncwcj); the atlases of M. S. Makki (1985) and H. Mu'nis (1987), as shown in
+[M. Esmaeili's study](https://jhr.ui.ac.ir/article_29106.html);
+[M. Lecker](https://www.degruyterbrill.com/document/doi/10.31826/9781463237387-001/html);
+[Sirah Atlas](https://sirah-atlas.com/en/ancient-madinah); the CC0
+[map of Medina in 627 CE](https://commons.wikimedia.org/wiki/File:Battle_of_the_Trench_(al-Khandaq)_map,_Medina_627_CE.svg);
+[al-Samhudi](https://ablibrary.net/book_content/b/8794/131).
 
 ## The preservation of the Qur'an (`/preservation`)
 

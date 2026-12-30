@@ -23,6 +23,7 @@ simulations, or open a simulation directly:
 * `josephs-journey/index.html` — Joseph’s Journey (Surah Yusuf)
 * `house-of-the-spider/index.html` — The Spider’s House (Surah Al-ʿAnkabut 29:41)
 * `makkah-sixth-century/index.html` — Makkah (6th century): a free walk by day and by night
+* `madinah-yathrib/index.html` — Madinah (Yathrib): a free walk by day and by night
 
 Each simulation is a single self-contained HTML file (scripts, styles, fonts and
 Quran data are inlined), so it works from `file://` without a web server or an
