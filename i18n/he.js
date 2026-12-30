@@ -5,7 +5,7 @@ QPI18n.register('he', {
   "common.appShort": "קוראני פירוז",
   "common.logoAlt": "הלוגו של אפליקציית קוראני פירוז",
   "common.download": "הורדה",
-  "common.unsupported": "האפליקציה זמינה ל־Android ול־iOS בלבד.",
+  "common.unsupported": "האפליקציה זמינה ל־Android, ל־iOS ול־Windows בלבד.",
   "common.footer": "© {year} קוראני פירוז — ספרו של אללה. כל הזכויות שמורות.",
   "common.footerLinked": "© {year} <a href=\"/\">קוראני פירוז — ספרו של אללה</a>",
   "index.pageTitle": "קוראני פירוז — ספרו של אללה",

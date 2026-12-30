@@ -50,14 +50,15 @@
       ';end';
   }
 
-  // Only the platform's own store button is worth showing: an iPhone reader has no use for a
-  // Play Store page, and an Android reader has none for an App Store page. On anything else neither
-  // button is offered — the app is built for these two platforms and no others — and the note
-  // saying so takes their place. Same rule as the front page, through the same helper.
+  // Only the platform's own download is worth showing: an iPhone reader has no use for a Play Store
+  // page, and an Android reader has none for an App Store page. On anything but the platforms the
+  // app is built for no button is offered, and the note saying so takes their place. Same rule as
+  // the front page, through the same helper.
   function showRelevantDownload() {
     QPPlatform.applyDownloadVisibility({
       iosButtonId: 'ios-btn',
       androidButtonId: 'android-btn',
+      windowsButtonId: 'windows-btn',
       unsupportedNoteId: 'unsupported-note'
     });
   }

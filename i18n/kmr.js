@@ -5,7 +5,7 @@ QPI18n.register('kmr', {
   "common.appShort": "قورئانی پیرۆز",
   "common.logoAlt": "لۆگۆیا ئەپا قورئانی پیرۆز",
   "common.download": "داگرتن (Download)",
-  "common.unsupported": "ئەڤ ئەپە بتنێ بۆ ئەندرۆید و ئایئۆئێسێ بەردەستە.",
+  "common.unsupported": "ئەڤ ئەپە بتنێ بۆ ئەندرۆید و ئایئۆئێس و ویندۆزێ بەردەستە.",
   "common.footer": "© {year} قورئانی پیرۆز — پەڕتووکی خودا. هەمی ماف پاراستینە.",
   "common.footerLinked": "© {year} <a href=\"/\">قورئانی پیرۆز — پەڕتووکی خودا</a>",
   "index.pageTitle": "قورئانی پیرۆز — پەڕتووکی خودا",

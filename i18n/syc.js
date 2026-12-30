@@ -5,7 +5,7 @@ QPI18n.register('syc', {
   "common.appShort": "ܩܘܪܐܢܝ ܦܝܪܘܙ",
   "common.logoAlt": "ܐܬܐ ܕܡܦܠܚܢܘܬܐ ܩܘܪܐܢܝ ܦܝܪܘܙ",
   "common.download": "ܐܚܬ",
-  "common.unsupported": "ܡܦܠܚܢܘܬܐ ܗܕܐ ܥܠ Android ܘ iOS ܒܠܚܘܕ ܡܫܬܟܚܐ.",
+  "common.unsupported": "ܡܦܠܚܢܘܬܐ ܗܕܐ ܥܠ Android ܘ iOS ܘ Windows ܒܠܚܘܕ ܡܫܬܟܚܐ.",
   "common.footer": "© {year} ܩܘܪܐܢܝ ܦܝܪܘܙ — ܟܬܒܐ ܕܐܠܗܐ. ܟܠܗܘܢ ܙܕ̈ܩܐ ܢܛܝܪܝܢ.",
   "common.footerLinked": "© {year} <a href=\"/\">ܩܘܪܐܢܝ ܦܝܪܘܙ — ܟܬܒܐ ܕܐܠܗܐ</a>",
   "index.pageTitle": "ܩܘܪܐܢܝ ܦܝܪܘܙ — ܟܬܒܐ ܕܐܠܗܐ",

@@ -5,7 +5,7 @@ QPI18n.register('ru', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Логотип приложения Qurany Piroz",
   "common.download": "Скачать",
-  "common.unsupported": "Это приложение доступно только для Android и iOS.",
+  "common.unsupported": "Это приложение доступно только для Android, iOS и Windows.",
   "common.footer": "© {year} Qurany Piroz — Книга Аллаха. Все права защищены.",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — Книга Аллаха</a>",
   "index.pageTitle": "Qurany Piroz — Книга Аллаха",

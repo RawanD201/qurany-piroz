@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261230';
+  var VERSION = '20261230b';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -318,7 +318,7 @@
     'common.appShort': 'قورئانی پیرۆز',
     'common.logoAlt': 'لۆگۆی ئەپی قورئانی پیرۆز',
     'common.download': 'دابارکردن (Download)',
-    'common.unsupported': 'ئەم بەرنامەیە تەنیا بۆ ئەندرۆید و ئایئۆئێس بەردەستە.',
+    'common.unsupported': 'ئەم بەرنامەیە تەنیا بۆ ئەندرۆید و ئایئۆئێس و ویندۆز بەردەستە.',
     'common.footer': '© {year} قورئانی پیرۆز — پەڕتووکی خودا. هەموو مافەکان پارێزراوە.',
     'common.footerLinked': '© {year} <a href="/">قورئانی پیرۆز — پەڕتووکی خودا</a>',
 
@@ -450,7 +450,7 @@
     'common.appShort': 'Qurany Piroz',
     'common.logoAlt': 'Qurany Piroz app logo',
     'common.download': 'Download',
-    'common.unsupported': 'This app is available for Android and iOS only.',
+    'common.unsupported': 'This app is available for Android, iOS and Windows only.',
     'common.footer': '© {year} Qurany Piroz — The Book of God. All rights reserved.',
     'common.footerLinked': '© {year} <a href="/">Qurany Piroz — The Book of God</a>',
 
@@ -583,7 +583,7 @@
     'common.appShort': 'قرآنِ پیروز',
     'common.logoAlt': 'قرآنِ پیروز ایپ کا لوگو',
     'common.download': 'ڈاؤن لوڈ',
-    'common.unsupported': 'یہ ایپ صرف اینڈرائیڈ اور iOS کے لیے دستیاب ہے۔',
+    'common.unsupported': 'یہ ایپ صرف اینڈرائیڈ، iOS اور ونڈوز کے لیے دستیاب ہے۔',
     'common.footer': '© {year} قرآنِ پیروز — اللہ کی کتاب۔ جملہ حقوق محفوظ ہیں۔',
     'common.footerLinked': '© {year} <a href="/">قرآنِ پیروز — اللہ کی کتاب</a>',
 
@@ -715,7 +715,7 @@
     'common.appShort': 'قرآني بيروز',
     'common.logoAlt': 'شعار تطبيق قرآني بيروز',
     'common.download': 'تنزيل',
-    'common.unsupported': 'هذا التطبيق متاح لنظامَي أندرويد و iOS فقط.',
+    'common.unsupported': 'هذا التطبيق متاح لأنظمة أندرويد و iOS وويندوز فقط.',
     'common.footer': '© {year} قرآني بيروز — كتاب الله. جميع الحقوق محفوظة.',
     'common.footerLinked': '© {year} <a href="/">قرآني بيروز — كتاب الله</a>',
 
@@ -847,7 +847,7 @@
     'common.appShort': 'قرآنی پیروز',
     'common.logoAlt': 'نشان برنامهٔ قرآنی پیروز',
     'common.download': 'دانلود',
-    'common.unsupported': 'این برنامه تنها برای اندروید و iOS در دسترس است.',
+    'common.unsupported': 'این برنامه تنها برای اندروید، iOS و ویندوز در دسترس است.',
     'common.footer': '© {year} قرآنی پیروز — کتاب خدا. همهٔ حقوق محفوظ است.',
     'common.footerLinked': '© {year} <a href="/">قرآنی پیروز — کتاب خدا</a>',
 
@@ -979,7 +979,7 @@
     'common.appShort': 'Qurany Piroz',
     'common.logoAlt': 'Qurany Piroz uygulama logosu',
     'common.download': 'İndir',
-    'common.unsupported': 'Bu uygulama yalnızca Android ve iOS için mevcuttur.',
+    'common.unsupported': 'Bu uygulama yalnızca Android, iOS ve Windows için mevcuttur.',
     'common.footer': '© {year} Qurany Piroz — Allah\'ın Kitabı. Tüm hakları saklıdır.',
     'common.footerLinked': '© {year} <a href="/">Qurany Piroz — Allah\'ın Kitabı</a>',
 

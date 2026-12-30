@@ -5,7 +5,7 @@ QPI18n.register('fr', {
   "common.appShort": "Qurany Piroz",
   "common.logoAlt": "Logo de l'application Qurany Piroz",
   "common.download": "Télécharger",
-  "common.unsupported": "Cette application est disponible uniquement pour Android et iOS.",
+  "common.unsupported": "Cette application est disponible uniquement pour Android, iOS et Windows.",
   "common.footer": "© {year} Qurany Piroz — Le Livre de Dieu. Tous droits réservés.",
   "common.footerLinked": "© {year} <a href=\"/\">Qurany Piroz — Le Livre de Dieu</a>",
   "index.pageTitle": "Qurany Piroz — Le Livre de Dieu",

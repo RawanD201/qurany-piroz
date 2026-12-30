@@ -5,7 +5,7 @@ QPI18n.register('sdh', {
   "common.appShort": "قورئانی پیرۆز",
   "common.logoAlt": "لۆگۆو ئەپو قورئانی پیرۆز",
   "common.download": "ئەرەوەزنای (Download)",
-  "common.unsupported": "ئی بەرنامەیە تەنیا پەی ئەندرۆید و ئایئۆئێسی دەس مگنۆ.",
+  "common.unsupported": "ئی بەرنامەیە تەنیا پەی ئەندرۆید و ئایئۆئێس و ویندۆزی دەس مگنۆ.",
   "common.footer": "© {year} قورئانی پیرۆز — پەڕتووکی خودا. گرد مافەکێ پارێزیێنێ.",
   "common.footerLinked": "© {year} <a href=\"/\">قورئانی پیرۆز — پەڕتووکی خودا</a>",
   "index.pageTitle": "قورئانی پیرۆز — پەڕتووکی خودا",
