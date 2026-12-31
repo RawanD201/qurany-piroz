@@ -1,6 +1,8 @@
 """Shared pieces of the app's posters: the QR code, text boxes, the app's name, and the PDF export.
 
-Every poster is one page of absolutely placed text over one SVG drawing, in millimetres.
+Every poster is one page of absolutely placed text over one SVG drawing, in millimetres. Words stay
+well off the edge (about 10 mm at the top of a small poster, 12 on A4): closer looks cramped, and home printers
+cannot reach the last few millimetres.
 The QR code opens the front page, which shows each phone its own store's button (/platform.js), so
 the printed code outlives any change of store links.
 """
@@ -17,7 +19,10 @@ MM = 72 / 25.4
 
 MATRIX = [list(r) for r in segno.make(URL, error='h', micro=False, boost_error=False).matrix]
 N = len(MATRIX)
-V, R, S = 'Vazirmatn', 'Rabar_008', 'SakkalKitabKurdish'
+# The families' own names, spaces and all: a name that is not installed is silently drawn in Geeza Pro.
+V, R = 'Vazirmatn', 'Rabar_008'
+# What a finished PDF may contain (never Sakkal Kitab: that font is Ranew's alone); the last four write the other languages' names on one poster.
+FONTS = ('Vazirmatn', 'Rabar_008', 'HelveticaNeue', 'KohinoorBangla', 'KohinoorDevanagari', 'PingFangSC')
 
 
 class Poster:
@@ -100,6 +105,8 @@ const s=k.clientHeight/L.reduce((a,e)=>a+e.offsetHeight,0);k.style.transformOrig
                     break
             assert (d / 'o.pdf').exists(), f'{out}: Chrome made no PDF'
             r = PdfReader(d / 'o.pdf')
+            used = {l.split()[0].split('+')[-1] for l in subprocess.run(['pdffonts', d / 'o.pdf'], check=True, capture_output=True, text=True).stdout.splitlines()[2:]}
+            assert all(u.startswith(FONTS) for u in used), f'{out}: a font is missing, drawn in {used}'
             assert len(r.pages) == 1, f'{out}: {len(r.pages)} pages'
             # The page is printed 1 mm too tall, as rounding to pixels can spill onto a second page; cut it back here.
             w = PdfWriter(); w.append(r); p = w.pages[0]; top = float(p.mediabox.top)

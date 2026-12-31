@@ -1,7 +1,7 @@
 """The posters that bring all twenty of the app's pictures together: four ideas, each upright and wide, A4 (and, being
 drawn in lines, just as sharp on A3). Each has one large QR code."""
 import math
-from kit import Poster, V, R, S
+from kit import Poster, V, R
 from art import TILES, tile, badge, pt, moon, bee, flower, ark, wave, compass, pin, books, rosary, bubble, mushaf
 
 P, L = (210, 297), (297, 210)
@@ -19,21 +19,21 @@ def poster(title):
 @poster('هەمووی لە یەک ئەپدا')
 def tiles_upright():
     p = Poster(*P, '#ffcf3f', '#1b1b20'); w, h = 42, 297 / 7
-    p.text(8, 5, 194, 'هەمووی لە یەک ئەپدا', 25, 900, lh=1.3, fit=True)
+    p.text(12, 6.5, 186, 'هەمووی لە یەک ئەپدا', 25, 900, lh=1.3, fit=True)
     cells = [(c, 1) for c in range(5)] + [(c, r) for r in (2, 3, 4) for c in (0, 4)] + [(c, r) for r in (5, 6) for c in range(5)]
     cells.remove((2, 6))
-    for i, (c, r) in enumerate(cells): tile(p, c * w, r * h, w + .1, h + .1, i)
+    for i, (c, r) in enumerate(cells): tile(p, c * w, r * h, w + .1, h + .1, i, 3.5 * (r == 6))
     p.draw(f'<rect x="{w}" y="{2 * h}" width="{3 * w}" height="{3 * h}" fill="#fff"/>')
     p.qr(105 - 41 * 1.22, 2 * h + .5, 2.44, card=None)
     p.cta(w + 6, 2 * h + 99, 3 * w - 12, 11, small=6.2)
-    p.html.append(logo(2 * w + 11, 6 * h + 5, 20)); p.text(2 * w, 6 * h + 28.5, w, 'قورئانی پیرۆز', 5.6, 900, fit=True)
+    p.html.append(logo(2 * w + 11, 6 * h + 4, 20)); p.text(2 * w, 6 * h + 26.5, w, 'قورئانی پیرۆز', 5.6, 900, fit=True)
     return p
 
 
 @poster('هەمووی لە یەک ئەپدا')
 def tiles_wide():
     p = Poster(*L, '#ffcf3f', '#1b1b20'); w, h = 297 / 7, 42
-    for i, (c, r) in enumerate((c, r) for r in range(5) for c in (6, 5, 1, 0)): tile(p, c * w, r * h, w + .1, h + .1, i)
+    for i, (c, r) in enumerate((c, r) for r in range(5) for c in (6, 5, 1, 0)): tile(p, c * w, r * h, w + .1, h + .1, i, 3.5 * (r == 4))
     x = 2 * w; p.text(x + 5, 12, 3 * w - 10, 'هەمووی لە یەک ئەپدا', 20, 900, lh=1.3, fit=True)
     p.draw(f'<rect x="{x}" y="{h}" width="{3 * w}" height="{3 * h}" fill="#fff"/>')
     p.qr(148.5 - 41 * 1.22, h + .5, 2.44, card=None); p.cta(x + 6, h + 99, 3 * w - 12, 11, small=6.2)
@@ -65,7 +65,7 @@ def scene(p, cx, top, ground, radii):
 def scene_upright():
     p = Poster(*P, '#1b2250', '#fff')
     scene(p, 105, 104, 216, (106, 89, 79, 70, 62))
-    p.text(8, 5, 194, 'جیهانی قورئان', 26, 900, lh=1.25, fit=True); p.text(8, 38, 194, 'لە مۆبایلەکەتدا', 12, 800, '#ffd98a', lh=1.4)
+    p.text(12, 11.5, 186, 'جیهانی قورئان', 23.5, 900, lh=1.25, fit=True); p.text(12, 42, 186, 'لە مۆبایلەکەتدا', 11, 800, '#ffd98a', lh=1.4)
     p.draw('<path d="M150 236Q168 208 196 206T240 214V300H150Z" fill="#f3c776"/>' + ''.join(f'<path d="M{154 + i * 6} {240 + i * 1.5}Q{172 + i * 5} {214 + i * 6} {196 + i * 3} {212 + i * 6}T240 {220 + i * 6}" fill="none" stroke="#c98a35" stroke-width=".700"/>' for i in range(6)))
     p.draw(pin(178, 217, 1.1) + pin(198, 209, 1.5)); p.draw(ark(30, 220, .82)); p.draw(bee(187, 160, .74, 8)); p.draw(bubble(23, 172, .95))
     p.draw(wave(233, 4, 36, '#17707a', -12) + wave(251, 4, 30, '#0d525c', -24))
@@ -81,8 +81,8 @@ def scene_wide():
     p.draw('<path d="M196 170Q222 136 262 134T330 144V230H196Z" fill="#f3c776"/>' + ''.join(f'<path d="M{202 + i * 7} {172 + i * 1.5}Q{226 + i * 6} {142 + i * 6} {262 + i * 3} {140 + i * 6}T330 {150 + i * 6}" fill="none" stroke="#c98a35" stroke-width=".800"/>' for i in range(6)))
     p.draw(pin(236, 146, 1.2) + pin(262, 135, 1.6) + ark(176, 158, .8) + bee(214, 112, .85, 8) + bubble(16, 124, .84))
     p.draw(wave(172, 4, 40, '#17707a', -12) + wave(189, 4, 34, '#0d525c', -24)); p.draw(compass(24, 182, 20)); p.draw(mushaf(268, 182, 1.35))
-    p.text(160, 6, 130, 'جیهانی قورئان', 24, 900, lh=1.3, fit=True, align='right'); p.text(160, 37, 130, 'لە مۆبایلەکەتدا', 14, 800, '#ffd98a', lh=1.4, align='right')
-    p.text(196, 62, 94, '٤٧ تەفسیر، ١٦ زمان<br>نوێژ، قیبلە، تەجوید و زۆری دیکە', 5.9, 700, align='right', lh=1.6); p.brand(150, 194, 90, 6.4)
+    p.text(160, 11, 126, 'جیهانی قورئان', 20.5, 900, lh=1.3, fit=True, align='right'); p.text(160, 40.5, 126, 'لە مۆبایلەکەتدا', 13, 800, '#ffd98a', lh=1.4, align='right')
+    p.text(192, 64, 94, '٤٧ تەفسیر، ١٦ زمان<br>نوێژ، قیبلە، تەجوید و زۆری دیکە', 5.9, 700, align='right', lh=1.6); p.brand(150, 194, 90, 6.4)
     return p
 
 
@@ -98,9 +98,9 @@ def ring(p, cx, cy, r, b, m):
 @poster('لە قورئان تێبگە، لە یەک ئەپدا')
 def ring_upright():
     p = Poster(*P, '#ffe3c2', '#2a1433')
-    p.text(8, 3, 194, 'لە قورئان تێبگە', 27, 900, lh=1.3, fit=True)
-    ring(p, 105, 143, 88.5, 12.6, 2.44)
-    p.cta(20, 247, 170, 15, small=8); p.brand(0, 281, 210, 6)
+    p.text(12, 10, 186, 'لە قورئان تێبگە', 24.5, 900, lh=1.3, fit=True)
+    ring(p, 105, 147, 88.5, 12.6, 2.44)
+    p.cta(20, 249, 170, 13.5, small=7.4); p.brand(0, 280, 210, 6)
     return p
 
 
@@ -129,16 +129,16 @@ def words(p, x, y, w, h):
 @poster('تەفسیر، تەجوید، قیبلە، نوێژ و زۆری دیکە')
 def words_upright():
     p = Poster(*P, '#15151a', '#fff')
-    words(p, 9, 6, 192, 190); m = 2.06; p.qr(9, 203.500, m, rx=1.6)
-    p.text(98, 203, 103, 'هەمووی لە<br>یەک ئەپدا', 17, 900, lh=1.3, align='right'); p.cta(98, 251, 103, 11, small=6.4); p.brand(98, 276, 103, 7, align='right')
+    words(p, 12, 11, 186, 184); m = 2.06; p.qr(12, 201, m, rx=1.6)
+    p.text(100, 200, 98, 'هەمووی لە<br>یەک ئەپدا', 16.5, 900, lh=1.3, align='right'); p.cta(100, 247, 98, 10.6, small=6.2); p.brand(100, 272, 98, 7, align='right')
     return p
 
 
 @poster('تەفسیر، تەجوید، قیبلە، نوێژ و زۆری دیکە')
 def words_wide():
     p = Poster(*L, '#15151a', '#fff')
-    words(p, 112, 5, 177, 200); m = 2.24; p.qr(9, 9, m, rx=1.6)
-    p.cta(9, 104, 91.8, 10.6, small=6); p.text(9, 134, 91.8, 'هەمووی لە<br>یەک ئەپدا', 17, 900, '#ffc94d', lh=1.3); p.brand(9, 186, 91.8, 7)
+    words(p, 112, 10, 174, 190); m = 2.24; p.qr(11, 12, m, rx=1.6)
+    p.cta(11, 107, 91.8, 10.6, small=6); p.text(11, 135, 91.8, 'هەمووی لە<br>یەک ئەپدا', 17, 900, '#ffc94d', lh=1.3); p.brand(11, 185, 91.8, 7)
     return p
 
 

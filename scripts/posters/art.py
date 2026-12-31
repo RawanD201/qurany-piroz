@@ -4,9 +4,7 @@ Each is drawn around (20, 20) in a 40 x 40 box, its middle inside a circle of ra
 background runs past the box on every side, so it can be cropped to a tile or to a round badge.
 """
 import math, random
-from kit import V, R, S
-
-ARABIC = 'SakkalKitab'
+from kit import V, R
 _ids = iter(range(10 ** 6))
 
 
@@ -130,7 +128,7 @@ def t_tafsir(): return bg('#143d2e') + txt(20, 20, '٤٧', 17.5, '#ffc94d') + bo
 
 def t_words():
     return bg('#c4dcff') + ('<rect x="5" y="19.6" width="30" height="13" rx="2.400" fill="#fff"/><path d="M7.4 6H32.6A2.400 2.400 0 0 1 35 8.4V19.6H23a3 3 0 1 1 -6 0H5V8.4A2.400 2.400 0 0 1 7.4 6Z" fill="#ef5b5b"/>'
-                            + txt(20, 16.4, 'نور', 10.5, '#fff', ARABIC, 700) + txt(20, 30.4, 'ڕووناکی', 6.2, '#0d2350'))
+                            + txt(20, 16.4, 'نور', 10, '#fff', V, 800) + txt(20, 30.4, 'ڕووناکی', 6.2, '#0d2350'))
 
 
 def t_hana():
@@ -227,13 +225,12 @@ TILES = [
 ]
 
 
-def tile(p, x, y, w, h, i, label=True, band=8.8, size=4.8):
-    """Tile i with its name in a strip at the bottom."""
-    name, f, c, ink = TILES[i]; k = 40 / w
-    p.draw(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 {4 if label else 0} 40 {h * k:.3f}">{f()}</svg>')
-    if label:
-        p.draw(f'<rect x="{x}" y="{y + h - band}" width="{w}" height="{band}" fill="{c}"/>')
-        p.text(x + 1.5, y + h - band + .5, w - 3, name, size, 800, ink, lh=1.5, fit=True)
+def tile(p, x, y, w, h, i, foot=0, size=4.8):
+    """Tile i with its name in a strip at the bottom; foot lifts the name off the edge of the page."""
+    name, f, c, ink = TILES[i]; k = 40 / w; band = 8.8 + foot
+    p.draw(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 {4 + foot / 2} 40 {h * k:.3f}">{f()}</svg>')
+    p.draw(f'<rect x="{x}" y="{y + h - band}" width="{w}" height="{band}" fill="{c}"/>')
+    p.text(x + 3, y + h - band + .5, w - 6, name, size, 800, ink, lh=1.5, fit=True)
 
 
 def badge(p, x, y, r, i):
