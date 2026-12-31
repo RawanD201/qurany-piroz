@@ -8,6 +8,11 @@
       "permanent": false
     },
     {
+      "source": "/dengejin-setup.exe",
+      "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-windows-v1.0.5/dengejin-setup.exe",
+      "permanent": false
+    },
+    {
       "source": "/qurany-piroz-setup.exe",
       "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/windows-v2.0.18/qurany-piroz-setup.exe",
       "permanent": false
@@ -269,6 +274,10 @@
     },
     {
       "source": "/dengejin.apk",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
+      "source": "/dengejin-setup.exe",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     },
     {
