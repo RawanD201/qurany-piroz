@@ -114,6 +114,12 @@ QPI18n.register('zh-Hans', {
   "donations.status.ended": "已结束",
   "donations.status.upcoming": "即将开始",
   "donations.copied": "号码已复制。",
+  "posters.name": "海报 {n}",
+  "posters.download": "下载",
+  "donations.posters": "捐款海报",
+  "donations.postersBody": "下载一张海报，用 A3 或 A4 纸打印，张贴在您的工作场所。海报上的二维码会打开本页面。海报为库尔德语。",
+  "index.posters": "应用海报",
+  "index.postersBody": "下载一张海报，打印后张贴在公共场所。海报上的二维码会打开本页面，人们可以在这里下载应用。海报为库尔德语。",
   "donations.months": [
     "1月",
     "2月",

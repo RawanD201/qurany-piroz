@@ -114,6 +114,12 @@ QPI18n.register('ja', {
   "donations.status.ended": "終了",
   "donations.status.upcoming": "近日開始",
   "donations.copied": "番号をコピーしました。",
+  "posters.name": "ポスター {n}",
+  "posters.download": "ダウンロード",
+  "donations.posters": "寄付のポスター",
+  "donations.postersBody": "ポスターをダウンロードし、A3またはA4で印刷して、職場に掲示してください。ポスターのQRコードからこのページが開きます。ポスターはクルド語です。",
+  "index.posters": "アプリのポスター",
+  "index.postersBody": "ポスターをダウンロードして印刷し、公共の場所に掲示してください。ポスターのQRコードからこのページが開き、アプリをダウンロードできます。ポスターはクルド語です。",
   "donations.months": [
     "1月",
     "2月",

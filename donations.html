@@ -19,7 +19,7 @@
     <!-- ?v= is bumped whenever i18n.js changes. Cloudflare hands the file to browsers with a
          4-hour cache while the HTML itself is never cached, so without it a freshly deployed page
          can run against a stale copy and print raw keys ("donations.campaigns") until it expires. -->
-    <script src="/i18n.js?v=20261230d"></script>
+    <script src="/i18n.js?v=20261231a"></script>
 
     <style media="screen">
       :root {
@@ -126,6 +126,57 @@
       }
 
       .muted { color: var(--muted); }
+
+      /* The posters that can be downloaded and hung up: three side by side, each one a link to its PDF. */
+      .posters-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .poster {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: var(--text);
+        text-align: center;
+        text-decoration: none;
+        font-size: 13px;
+        border-radius: 10px;
+      }
+
+      .poster img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px var(--border);
+      }
+
+      .poster__get {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        max-width: 100%;
+        padding: 6px 9px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--brand) 16%, transparent);
+        color: var(--brand-dark);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .poster__get svg { flex: none; width: 14px; height: 14px; }
+      .poster:hover .poster__get { background: color-mix(in srgb, var(--brand) 28%, transparent); }
+      .poster:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+      @media (prefers-color-scheme: dark) {
+        .poster__get { color: var(--brand); }
+      }
       .small { font-size: 13px; }
 
       .treasury-card {
@@ -623,6 +674,7 @@
       © قورئانی پیرۆز — پەڕتووکی خودا.
     </footer>
 
+    <script src="/posters.js?v=20261231a"></script>
     <script type="module">
       import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -1219,6 +1271,16 @@
         return `<div class="card" id="expenses-card">${header}${rows}</div>`;
       }
 
+      // Posters to print and hang up at work; their QR code leads back to this page.
+      function postersCard() {
+        return `
+          <section class="card" id="posters-card">
+            <h2>${QPI18n.t('donations.posters')}</h2>
+            <div class="muted small">${QPI18n.t('donations.postersBody')}</div>
+            <div class="posters-grid">${QPPosters.html('donate')}</div>
+          </section>`;
+      }
+
       // Replaces this one card instead of re-rendering #content, where the treasury card's logos
       // would be torn down and flash (see the note on the two containers below).
       window.__toggleExpenses = function () {
@@ -1268,6 +1330,7 @@
         content.innerHTML = [
           treasuryCard(lastTreasury),
           expensesCard(lastExpenses),
+          postersCard(),
         ].join('');
       }
 

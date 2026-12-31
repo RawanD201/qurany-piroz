@@ -114,6 +114,12 @@ QPI18n.register('hi', {
   "donations.status.ended": "समाप्त",
   "donations.status.upcoming": "आगामी",
   "donations.copied": "नंबर कॉपी हो गया।",
+  "posters.name": "पोस्टर {n}",
+  "posters.download": "डाउनलोड",
+  "donations.posters": "दान के पोस्टर",
+  "donations.postersBody": "कोई पोस्टर डाउनलोड करें, उसे A3 या A4 में प्रिंट करें और अपने कार्यस्थल पर लगाएँ। उस पर बना QR कोड यही पेज खोलता है। पोस्टर कुर्दी भाषा में हैं।",
+  "index.posters": "ऐप के पोस्टर",
+  "index.postersBody": "कोई पोस्टर डाउनलोड करें, उसे प्रिंट करें और किसी सार्वजनिक जगह पर लगाएँ। उस पर बना QR कोड यही पेज खोलता है, जहाँ से लोग ऐप डाउनलोड कर सकते हैं। पोस्टर कुर्दी भाषा में हैं।",
   "donations.months": [
     "जनवरी",
     "फ़रवरी",

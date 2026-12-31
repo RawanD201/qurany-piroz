@@ -114,6 +114,12 @@ QPI18n.register('de', {
   "donations.status.ended": "Beendet",
   "donations.status.upcoming": "Bevorstehend",
   "donations.copied": "Die Nummer wurde kopiert.",
+  "posters.name": "Plakat {n}",
+  "posters.download": "Download",
+  "donations.posters": "Spendenplakate",
+  "donations.postersBody": "Laden Sie ein Plakat herunter, drucken Sie es in A3 oder A4 und hängen Sie es an Ihrem Arbeitsplatz auf. Der QR-Code darauf öffnet diese Seite. Die Plakate sind auf Kurdisch.",
+  "index.posters": "Plakate der App",
+  "index.postersBody": "Laden Sie ein Plakat herunter, drucken Sie es und hängen Sie es an einem öffentlichen Ort auf. Der QR-Code darauf öffnet diese Seite, auf der man die App herunterladen kann. Die Plakate sind auf Kurdisch.",
   "donations.months": [
     "Januar",
     "Februar",

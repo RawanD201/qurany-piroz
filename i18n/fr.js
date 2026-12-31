@@ -114,6 +114,12 @@ QPI18n.register('fr', {
   "donations.status.ended": "Terminée",
   "donations.status.upcoming": "À venir",
   "donations.copied": "Le numéro a été copié.",
+  "posters.name": "Affiche {n}",
+  "posters.download": "Télécharger",
+  "donations.posters": "Affiches pour les dons",
+  "donations.postersBody": "Téléchargez une affiche, imprimez-la en A3 ou A4 et accrochez-la sur votre lieu de travail. Son code QR ouvre cette page. Les affiches sont en kurde.",
+  "index.posters": "Affiches de l’application",
+  "index.postersBody": "Téléchargez une affiche, imprimez-la et accrochez-la dans un lieu public. Son code QR ouvre cette page, d’où l’on peut télécharger l’application. Les affiches sont en kurde.",
   "donations.months": [
     "Janvier",
     "Février",

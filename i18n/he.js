@@ -114,6 +114,12 @@ QPI18n.register('he', {
   "donations.status.ended": "הסתיים",
   "donations.status.upcoming": "בקרוב",
   "donations.copied": "המספר הועתק.",
+  "posters.name": "פוסטר {n}",
+  "posters.download": "הורדה",
+  "donations.posters": "פוסטרים לתרומה",
+  "donations.postersBody": "הורידו פוסטר, הדפיסו אותו בגודל A3 או A4 ותלו אותו במקום העבודה שלכם. קוד ה־QR שעליו פותח את הדף הזה. הפוסטרים בכורדית.",
+  "index.posters": "הפוסטרים של האפליקציה",
+  "index.postersBody": "הורידו פוסטר, הדפיסו אותו ותלו אותו במקום ציבורי. קוד ה־QR שעליו פותח את הדף הזה, וממנו אפשר להוריד את האפליקציה. הפוסטרים בכורדית.",
   "donations.months": [
     "ינואר",
     "פברואר",

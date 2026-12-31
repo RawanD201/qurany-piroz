@@ -114,6 +114,12 @@ QPI18n.register('ms', {
   "donations.status.ended": "Tamat",
   "donations.status.upcoming": "Akan datang",
   "donations.copied": "Nombor telah disalin.",
+  "posters.name": "Poster {n}",
+  "posters.download": "Muat turun",
+  "donations.posters": "Poster derma",
+  "donations.postersBody": "Muat turun sebuah poster, cetak dalam saiz A3 atau A4 dan tampalkan di tempat kerja anda. Kod QR padanya membuka halaman ini. Poster ini dalam bahasa Kurdi.",
+  "index.posters": "Poster aplikasi",
+  "index.postersBody": "Muat turun sebuah poster, cetak dan tampalkan di tempat awam. Kod QR padanya membuka halaman ini, tempat orang boleh memuat turun aplikasi. Poster ini dalam bahasa Kurdi.",
   "donations.months": [
     "Januari",
     "Februari",

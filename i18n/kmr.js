@@ -114,6 +114,12 @@ QPI18n.register('kmr', {
   "donations.status.ended": "ب دوماهی هاتییە",
   "donations.status.upcoming": "داهاتی",
   "donations.copied": "ژمارە هاتە کۆپیکرن.",
+  "posters.name": "پۆستەرا {n}",
+  "posters.download": "داگرتن",
+  "donations.posters": "پۆستەرێن بەخشینێ",
+  "donations.postersBody": "پۆستەرەکێ داگرە، ب A3 یان A4 چاپ بکە و ل جهێ کارێ خۆ دابنە. کیوئاڕکۆدا وێ ڤی بەرپەڕی ڤەدکەت.",
+  "index.posters": "پۆستەرێن ئەپێ",
+  "index.postersBody": "پۆستەرەکێ داگرە، چاپ بکە و ل جهەکێ گشتی دابنە. کیوئاڕکۆدا وێ ڤی بەرپەڕی ڤەدکەت دا خەلک ئەپێ ژ ڤێرە داگرن.",
   "donations.months": [
     "کانوونا دووێ",
     "شوبات",

@@ -114,6 +114,12 @@ QPI18n.register('sv', {
   "donations.status.ended": "Avslutad",
   "donations.status.upcoming": "Kommande",
   "donations.copied": "Numret har kopierats.",
+  "posters.name": "Affisch {n}",
+  "posters.download": "Ladda ner",
+  "donations.posters": "Affischer för gåvor",
+  "donations.postersBody": "Ladda ner en affisch, skriv ut den i A3 eller A4 och sätt upp den på din arbetsplats. QR-koden på den öppnar den här sidan. Affischerna är på kurdiska.",
+  "index.posters": "Appens affischer",
+  "index.postersBody": "Ladda ner en affisch, skriv ut den och sätt upp den på en offentlig plats. QR-koden på den öppnar den här sidan, där man kan ladda ner appen. Affischerna är på kurdiska.",
   "donations.months": [
     "Januari",
     "Februari",

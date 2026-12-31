@@ -114,6 +114,12 @@ QPI18n.register('ku', {
   "donations.status.ended": "Bi dawî bû",
   "donations.status.upcoming": "Dê dest pê bike",
   "donations.copied": "Hejmar hat kopîkirin.",
+  "posters.name": "Postera {n}",
+  "posters.download": "Daxîne",
+  "donations.posters": "Posterên bexşînê",
+  "donations.postersBody": "Posterekê daxîne, bi A3 an A4 çap bike û li cihê karê xwe daliqîne. Koda QR ya li ser wê vê rûpelê vedike. Poster bi soranî ne.",
+  "index.posters": "Posterên sepanê",
+  "index.postersBody": "Posterekê daxîne, çap bike û li cihekî giştî daliqîne. Koda QR ya li ser wê vê rûpelê vedike, da ku xelk sepanê ji vir daxînin. Poster bi soranî ne.",
   "donations.months": [
     "Çile",
     "Sibat",

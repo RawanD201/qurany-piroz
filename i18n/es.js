@@ -114,6 +114,12 @@ QPI18n.register('es', {
   "donations.status.ended": "Finalizada",
   "donations.status.upcoming": "Próximamente",
   "donations.copied": "Se ha copiado el número.",
+  "posters.name": "Cartel {n}",
+  "posters.download": "Descargar",
+  "donations.posters": "Carteles de donación",
+  "donations.postersBody": "Descargue un cartel, imprímalo en A3 o A4 y colóquelo en su lugar de trabajo. Su código QR abre esta página. Los carteles están en kurdo.",
+  "index.posters": "Carteles de la aplicación",
+  "index.postersBody": "Descargue un cartel, imprímalo y colóquelo en un lugar público. Su código QR abre esta página, desde donde se puede descargar la aplicación. Los carteles están en kurdo.",
   "donations.months": [
     "Enero",
     "Febrero",

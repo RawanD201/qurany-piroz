@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261230d"></script>
+    <script src="/i18n.js?v=20261231a"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -716,6 +716,102 @@
         transform: translateY(-2px);
       }
 
+      /* The app's posters: one strip, two rows high. An upright poster takes both rows; the wide
+         ones sit one above the other. */
+      .posters {
+        margin-top: 36px;
+        text-align: start;
+      }
+
+      .posters__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .posters__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
+      .posters__body { margin: 6px 0 0; max-width: 640px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+      .posters__arrows { display: none; gap: 8px; }
+      .posters__arrow {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .posters__arrow:disabled { opacity: 0.35; cursor: default; }
+      .posters__arrow svg { width: 18px; height: 18px; }
+      [dir="rtl"] .posters__arrow svg { transform: scaleX(-1); }
+
+      .posters__strip {
+        display: grid;
+        grid-auto-flow: column dense;
+        grid-template-rows: repeat(2, auto);
+        justify-content: start;
+        align-items: start;
+        gap: 12px 14px;
+        /* Runs to the edges of the screen on a phone, so a cut-off poster shows there is more. */
+        margin: 16px -24px 0;
+        padding: 3px 24px 12px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 24px;
+      }
+
+      .poster {
+        /* Holds the visually hidden word below, which would otherwise widen the whole page. */
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-row: span 2;
+        gap: 7px 6px;
+        align-items: center;
+        width: calc(302px * var(--ratio));
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13px;
+        line-height: 1.5;
+        border-radius: 10px;
+        scroll-snap-align: start;
+      }
+
+      .poster--wide { grid-row: span 1; width: calc(130px * var(--ratio)); }
+
+      .poster img {
+        grid-column: 1 / -1;
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px var(--border);
+        transition: transform 0.15s ease;
+      }
+
+      .poster:hover img { transform: translateY(-2px); }
+      .poster__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .poster__get { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand-dark); }
+      .poster__get svg { width: 15px; height: 15px; }
+      .poster__verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .poster:focus-visible,
+      .posters__arrow:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+      @media (prefers-color-scheme: dark) {
+        .poster__get { color: var(--brand); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .poster img { transition: none; }
+        .poster:hover img { transform: none; }
+      }
+
       footer {
         color: var(--muted);
         font-size: 13px;
@@ -758,6 +854,11 @@
         .site-tile__icon { width: 64px; height: 64px; border-radius: 17px; }
         .site-tile__label { font-size: 13px; }
         .donations-link { align-self: center; margin-top: 18px; }
+
+        .posters { margin-top: 48px; }
+        .posters__title { font-size: 20px; }
+        .posters__arrows { display: flex; }
+        .posters__strip { margin-inline: 0; padding-inline: 3px; scroll-padding-inline: 3px; }
       }
 
       @media (min-width: 1080px) {
@@ -802,6 +903,8 @@
         .site-parts { padding-inline: 16px; }
         .site-parts__title { margin-inline: 8px; }
         .donations-link { align-self: center; margin-top: 8px; }
+
+        .posters { grid-column: 1 / -1; min-width: 0; margin-top: 64px; }
       }
     </style>
   </head>
@@ -1194,6 +1297,20 @@
         </a>
       </div>
 
+      <!-- The app's posters, as PDFs to print and hang up (posters.js). Their QR code opens this page. -->
+      <section class="posters" aria-labelledby="posters-title">
+        <div class="posters__head">
+          <h2 class="posters__title" id="posters-title" data-i18n="index.posters">پۆستەرەکانی بەرنامەکە</h2>
+          <!-- For a mouse, which cannot swipe the strip; the keyboard already moves through the posters. -->
+          <div class="posters__arrows" aria-hidden="true">
+            <button class="posters__arrow" type="button" data-step="-1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="posters__arrow" type="button" data-step="1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <p class="posters__body" data-i18n="index.postersBody">پۆستەرێک دابەزێنە، چاپی بکە و لە شوێنێکی گشتی دایبنێ. کیوئاڕکۆدەکەی ئەم پەڕەیە دەکاتەوە، تا خەڵک لێرەوە بەرنامەکە دابەزێنن.</p>
+        <div class="posters__strip" id="posters-strip"></div>
+      </section>
+
       <dialog class="sims-sheet" id="sims-sheet" aria-labelledby="sims-sheet-title">
         <div class="sims-sheet__grip" aria-hidden="true"></div>
         <header class="sims-sheet__head">
@@ -1266,7 +1383,31 @@
     <script src="/simulations.js?v=20261230"></script>
     <!-- ?v= is bumped whenever platform.js changes, as for i18n.js. -->
     <script src="/platform.js?v=20261229a"></script>
+    <script src="/posters.js?v=20261231a"></script>
     <script src="/play-badge.js"></script>
+    <script>
+      // The app's posters. The strip runs from right to left in half of the languages, where
+      // scrollLeft counts down from 0, hence the sign.
+      (function () {
+        const strip = document.getElementById('posters-strip');
+        const arrows = document.querySelectorAll('.posters__arrow');
+        const update = () => {
+          const at = Math.abs(strip.scrollLeft), end = strip.scrollWidth - strip.clientWidth;
+          arrows[0].disabled = at < 4;
+          arrows[1].disabled = at > end - 4;
+        };
+        const build = () => { strip.innerHTML = QPPosters.html('app'); update(); };
+        arrows.forEach((arrow) => arrow.addEventListener('click', () => {
+          const sign = document.documentElement.dir === 'rtl' ? -1 : 1;
+          const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          strip.scrollBy({ left: sign * arrow.dataset.step * strip.clientWidth * 0.8, behavior: smooth ? 'smooth' : 'auto' });
+        }));
+        strip.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        document.addEventListener('qp:langchange', build);
+        build();
+      })();
+    </script>
     <script>
       // Only the store this reader can actually install from — a Play Store link on an iPhone
       // and an App Store link on an Android phone are both dead ends. Neither platform gets both.
