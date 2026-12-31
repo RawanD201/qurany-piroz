@@ -7,8 +7,9 @@
 
 import { writeFont } from './ttf.js';
 import { zip } from './zip.js';
-import { band, frame, BAND } from './art.js';
-import { wanted, parts, preface, covering, rights, sayings, weight, inDigits, READ, MARK } from './book.js';
+import { band, frame, BAND, PRINTED } from './art.js';
+import { SPACE } from './layout.js';
+import { wanted, parts, preface, covering, rights, sayings, weight, inDigits, MARK } from './book.js';
 
 const SLOTS = [];
 for (let c = 0xe000; c < 0xf8c0; c++) if (c < 0xf000 || c > 0xf0ff) SLOTS.push(c);
@@ -77,10 +78,16 @@ function styles(look, count) {
   const para = (id, name, ppr, rpr = '') => `<w:style w:type="paragraph" w:customStyle="1" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
   // How far apart the lines of an ayah are: against what its fonts want by themselves.
   const own = look.reading ? look.up + look.down : 3600 / 2048;
-  const lines = Math.round((240 * ((look.up + look.down) * look.ayah + (look.kind === 'text' ? look.lines : look.near))) / (own * look.ayah));
+  const lines = Math.round((240 * ((look.up + look.down) * look.ayah + look.between)) / (own * look.ayah));
   const exact = (pt) => `w:line="${tw(pt)}" w:lineRule="exact"`;
   const bold = '<w:b/><w:bCs/>';
-  const inner = look.near * 1.1;
+  // A cell has no margins of its own, so that a title's rule meets the one between the columns: its text is indented.
+  const { inner } = look, under = Math.min(look.after, look.row) * 0.35;
+  const ind = (start, end) => (look.kind === 'opposite' ? `<w:ind w:left="${tw(start)}" w:right="${tw(end)}"/>` : '');
+  // Word puts what a line of Hevi's is higher than usual above its letters, so the first has it already and the last has
+  // none under it. That of an ayah goes under its letters, the last line's too.
+  const over = look.pitch - look.hevi * 1.62;
+  const edge = look.titleRule === 'over' ? 'top' : 'bottom';
   // In a line that runs from right to left Word calls its right side the start.
   const stand = (a) => `<w:jc w:val="${{ right: 'start', center: 'center', left: 'end', justify: 'both' }[a]}"/>`;
   const out = [
@@ -88,16 +95,22 @@ function styles(look, count) {
     '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:bidi/><w:spacing w:before="0" w:after="0"/></w:pPr></w:style>',
     '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont"><w:name w:val="Default Paragraph Font"/><w:uiPriority w:val="1"/><w:semiHidden/></w:style>',
     '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:uiPriority w:val="99"/><w:semiHidden/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>',
-    `<w:style w:type="table" w:customStyle="1" w:styleId="Facing"><w:name w:val="Facing"/><w:basedOn w:val="TableNormal"/><w:tblPr><w:tblBorders><w:insideV w:val="single" w:sz="${Math.round(6.4 * look.k)}" w:space="0" w:color="${c6(look.rule)}"/></w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="${tw(inner)}" w:type="dxa"/><w:bottom w:w="${tw(look.row * 0.35)}" w:type="dxa"/><w:right w:w="${tw(inner)}" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>`,
+    `<w:style w:type="table" w:customStyle="1" w:styleId="Facing"><w:name w:val="Facing"/><w:basedOn w:val="TableNormal"/><w:tblPr><w:tblBorders><w:insideV w:val="single" w:sz="${Math.round(6.4 * look.k)}" w:space="0" w:color="${c6(look.rule)}"/></w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="${tw(look.spine === 'whole' ? look.after : under)}" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>`,
     para('Above', 'Above', `<w:keepNext/><w:spacing ${exact(look.over)}/>`, sz(2)),
-    para('Surah', 'Surah', `<w:keepNext/><w:spacing w:after="${tw(look.text / 8.2484 / 2 - look.size * 0.05)}" ${exact(look.size * 1.7)}/><w:jc w:val="center"/><w:outlineLvl w:val="0"/>`, `${bold}${col(look.ink)}${sz(look.size)}`),
+    para('Surah', 'Surah', `<w:keepNext/><w:spacing w:after="${tw(look.text / 8.2484 / 2 - look.size * 0.05)}" ${exact(look.size * 1.7)}/><w:jc w:val="center"/><w:outlineLvl w:val="0"/>`, `${bold}${col(look.named)}${sz(look.size)}`),
     para('SurahNote', 'Surah note', `<w:keepNext/><w:spacing w:after="${tw(look.near)}"/><w:jc w:val="center"/>`, `${col(look.soft)}${sz(look.info)}`),
-    para('Ayah', 'Ayah', `<w:spacing${look.kind === 'beneath' ? ` w:before="${tw(look.gap * 0.8)}"` : ''} w:line="${lines}" w:lineRule="auto"/>${stand(look.alignQuran)}`, `${col(look.ink)}${sz(look.ayah)}`),
+    para('Ayah', 'Ayah', `<w:spacing${look.kind === 'beneath' ? ` w:before="${tw(Math.max(0, look.after + look.near * 0.25 + over))}"` : ''} w:line="${lines}" w:lineRule="auto"/>${ind(inner, look.pair)}${stand(look.alignQuran)}`, `${col(look.ink)}${sz(look.ayah)}`),
     para('Basmala', 'Basmala', `<w:keepNext/><w:spacing w:after="${tw(look.near)}"/><w:jc w:val="center"/>`, `${col(look.ink)}${sz(look.ayah)}`),
-    para('Section', 'Section', `<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="3" w:color="${c6(look.rule)}"/></w:pBdr><w:spacing w:before="${tw(look.gap * 0.7)}" w:after="${tw(look.near * 0.8)}"/><w:outlineLvl w:val="1"/>`, `${bold}${col(look.accent)}${sz(look.part)}`),
-    para('Hevi', 'Hevi', `<w:spacing w:before="${tw(look.kind === 'opposite' ? Math.max(0, look.up * look.ayah - look.hevi * 1.1) : look.near * 0.3)}" ${exact(look.hevi * 1.62)}/>${stand(look.alignHevi)}`, `${col(look.ink)}${sz(look.hevi)}`),
+    para('Section', 'Section', `<w:keepNext/><w:pBdr><w:${edge} w:val="single" w:sz="4" w:space="3" w:color="${c6(look.rule)}"/></w:pBdr><w:spacing w:before="${tw(look.gap * 0.7)}" w:after="${tw(look.near * 0.8)}"/><w:outlineLvl w:val="1"/>`, `${bold}${col(look.accent)}${sz(look.part)}`),
+    para('Hevi', 'Hevi', `<w:spacing w:before="${tw(Math.max(0, (look.kind === 'opposite' ? look.up * look.ayah - look.hevi * 1.1 : look.pair - look.near * 0.2 - Math.max(0, look.between - look.near)) - over))}" ${exact(look.pitch)}/>${ind(look.pair, inner)}${stand(look.alignHevi)}`, `${col(look.ink)}${sz(look.hevi)}`),
     para('Gap', 'Gap', '<w:spacing w:line="20" w:lineRule="exact"/>', sz(1)),
-    para('Between', 'Between', `<w:spacing ${exact(look.row * 0.65)}/>`, sz(1)),
+    // The same title in the row of its ayah, its rule as wide as the cell, and what is between them; and the names that
+    // the head of each page is made of.
+    para('SectionRow', 'Section row', `<w:keepNext/><w:pBdr><w:${edge} w:val="single" w:sz="4" w:space="3" w:color="${c6(look.rule)}"/></w:pBdr><w:spacing w:before="${tw(look.gap * 0.35)}" w:after="0"/><w:outlineLvl w:val="1"/>`, `${bold}${col(look.accent)}${sz(look.part)}`),
+    para('Air', 'Air', `<w:keepNext/><w:spacing ${exact(look.near * (edge === 'top' ? 0.5 : 1))}/>`, sz(1)),
+    ...['SurahName', 'SurahNumber'].map((id) => `<w:style w:type="character" w:customStyle="1" w:styleId="${id}"><w:name w:val="${id}"/></w:style>`),
+    para('Seam', 'Seam', '<w:spacing w:line="1" w:lineRule="exact"/>', sz(1)),
+    para('Between', 'Between', `<w:spacing ${exact(look.spine === 'whole' ? look.row * 0.65 : Math.max(1, look.after - under))}/>`, sz(1)),
     para('Cover', 'Cover', `<w:spacing w:before="${tw(look.height * 0.36 - look.top - look.cover)}" w:after="${tw(look.over * 0.5)}"/><w:jc w:val="center"/>`, `${bold}${col(look.ink)}${sz(look.cover)}`),
     para('CoverNote', 'Cover note', '<w:spacing w:after="120"/><w:jc w:val="center"/>', `${col(look.soft)}${sz(look.head)}`),
     para('Small', 'Small', `<w:spacing w:after="80" ${exact(look.body * 1.72)}/>`, `${col(look.ink)}${sz(look.body)}`),
@@ -115,7 +128,7 @@ function styles(look, count) {
     `<w:style w:type="character" w:customStyle="1" w:styleId="Q"><w:name w:val="Quran"/><w:rPr>${each(QURAN)}</w:rPr></w:style>`,
   ];
   if (count) out.push(`<w:style w:type="character" w:customStyle="1" w:styleId="Room"><w:name w:val="Room for a reading"/><w:rPr>${each('Piroz Quran Readings 1')}</w:rPr></w:style>`);
-  for (let k = 1; k <= count; k++) out.push(`<w:style w:type="character" w:customStyle="1" w:styleId="K${k}"><w:name w:val="Reading ${k}"/><w:rPr>${each(`Piroz Quran Readings ${k}`)}${col(READ)}</w:rPr></w:style>`);
+  for (let k = 1; k <= count; k++) out.push(`<w:style w:type="character" w:customStyle="1" w:styleId="K${k}"><w:name w:val="Reading ${k}"/><w:rPr>${each(`Piroz Quran Readings ${k}`)}${col(look.readColor)}</w:rPr></w:style>`);
   return `<w:styles ${NS}>${out.join('')}</w:styles>`;
 }
 
@@ -171,32 +184,35 @@ export async function word(source, look, { pick = null, step = null, picture, ti
     at += weight(source, s, v);
     return out + piece(from, words.length);
   };
-  const section = (s, v) => {
-    const t = look.sections && source.sections.get(s * 1000 + v);
-    if (!t) return '';
-    tally.sections++;
-    return p('Section', plain(text(t)));
-  };
-  const high = look.text / BAND.ratio, cell = tw(look.text / 2);
+  // One table to an ayah: LibreOffice leaves half a page empty where a longer one has notes, and never ends with tables
+  // that touch. So a paragraph is between them, too low to be seen (`Seam`), and the rule runs on.
+  const cell = tw(look.text / 2), whole = look.kind === 'opposite' && look.spine === 'whole';
+  const side = (x) => `<w:tc><w:tcPr><w:tcW w:w="${cell}" w:type="dxa"/></w:tcPr>${x}</w:tc>`;
+  const facing = (row) => `<w:tbl><w:tblPr><w:tblStyle w:val="Facing"/><w:bidiVisual/><w:tblW w:w="${cell * 2}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${cell}"/><w:gridCol w:w="${cell}"/></w:tblGrid><w:tr>${row}</w:tr></w:tbl>`;
+  const titled = (s, v) => { const t = look.sections && source.sections.get(s * 1000 + v); if (t) tally.sections++; return t; };
+  const section = (t) => (t ? p('Section', plain(text(t))) : '');
+  /** Whether a title leaves the middle of the page free, and the rule between the columns goes on beside it. */
+  const narrow = (t) => (t.reduce((n, w) => n + source.kurdish.width(w) + SPACE.hevi, 0) * look.part * 1.05) / 1000 < look.text / 2;
+  const high = look.text / BAND.ratio;
   for (const [i, [s, verses]] of want.entries()) {
     const [, , , count, [name, meaning, ayat, city]] = source.surats[s - 1], out = [];
     tally.surahs++; told = new Map(); at = 0;
     const art = behind(i + 10, 'Band', 'rId7', look.text, high, '<wp:positionH relativeFrom="margin"><wp:align>center</wp:align></wp:positionH>', `<wp:positionV relativeFrom="paragraph"><wp:posOffset>${emu(-(high - look.size * 1.7) / 2)}</wp:posOffset></wp:positionV>`);
-    out.push(p('Above', ''), p('Surah', `${art}<w:bookmarkStart w:id="${s}" w:name="s${s}"/>${plain(text(name))}<w:bookmarkEnd w:id="${s}"/>`));
-    out.push(p('SurahNote', plain(`${inDigits(s)}  ·  ${text(meaning)}  ·  ${text(ayat)} ${inDigits(count)}  ·  ${text(city)}`)));
+    out.push(p('Above', ''), p('Surah', `${art}<w:bookmarkStart w:id="${s}" w:name="s${s}"/>${plain(`${text(name.slice(0, 1))} `)}${run('SurahName', text(name.slice(1)))}<w:bookmarkEnd w:id="${s}"/>`));
+    out.push(p('SurahNote', run('SurahNumber', inDigits(s)) + plain(`  ·  ${text(meaning)}  ·  ${text(ayat)} ${inDigits(count)}  ·  ${text(city)}`)));
     if (verses[0] === 1 && s !== 1 && s !== 9) out.push(p('Basmala', ayah(1, 1, false)));
-    if (look.kind === 'text') for (const part of parts(source, look, s, verses)) { out.push(section(s, part[0]), p('Ayah', part.map((v) => ayah(s, v)).join(run('Q', ' ')))); tally.ayat += part.length; }
+    if (look.kind === 'text') for (const part of parts(source, look, s, verses)) { out.push(section(titled(s, part[0])), p('Ayah', part.map((v) => ayah(s, v)).join(run('Q', ' ')))); tally.ayat += part.length; }
     else for (const v of verses) {
       tally.ayat++;
-      const short = source.ayat[s - 1][v - 1].reduce((n, w) => n + source.quran.words[w].length + 1, 0) < 160;
-      out.push(section(s, v));
-      if (look.kind === 'beneath') out.push(p('Ayah', ayah(s, v), short ? '<w:keepNext/>' : ''), p('Hevi', translation(s, v)));
-      // One table to an ayah: LibreOffice leaves half a page empty where a longer one has notes.
-      else {
-        const side = (x) => `<w:tc><w:tcPr><w:tcW w:w="${cell}" w:type="dxa"/></w:tcPr>${x}</w:tc>`;
-        out.push(`<w:tbl><w:tblPr><w:tblStyle w:val="Facing"/><w:bidiVisual/><w:tblW w:w="${cell * 2}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${cell}"/><w:gridCol w:w="${cell}"/></w:tblGrid><w:tr>${short ? '<w:trPr><w:cantSplit/></w:trPr>' : ''}${side(p('Ayah', ayah(s, v)))}${side(p('Hevi', translation(s, v)))}</w:tr></w:tbl>${p('Between', '')}`);
-      }
+      const long = source.ayat[s - 1][v - 1].reduce((n, w) => n + source.quran.words[w].length + 1, 0), named = titled(s, v);
+      // A title that the rule goes beside is in the row of its ayah, and both columns begin under it.
+      const beside = named && whole && narrow(named), short = long < (beside ? 300 : 160);
+      const over = beside ? [plain(text(named)), ''].map((x) => p('SectionRow', x) + p('Air', '')) : ['', ''];
+      if (!beside) out.push(section(named));
+      if (look.kind === 'beneath') out.push(p('Ayah', ayah(s, v), `${short ? '<w:keepNext/>' : ''}${named || v === verses[0] ? `<w:spacing w:before="${tw(look.near * 0.5)}"/>` : ''}`), p('Hevi', translation(s, v)));
+      else out.push(facing(`${short ? '<w:trPr><w:cantSplit/></w:trPr>' : ''}${side(over[0] + p('Ayah', ayah(s, v)))}${side(over[1] + p('Hevi', translation(s, v)))}`), p(whole ? 'Seam' : 'Between', ''));
     }
+    if (whole) out.push(p('Between', ''));
     body.push(out.join(''));
     if (step) await step(((i + 1) / want.length) * 0.4);
   }
@@ -232,7 +248,10 @@ export async function word(source, look, { pick = null, step = null, picture, ti
   put('word/_rels/document.xml.rels', `<Relationships xmlns="${P}/relationships">${list.map(([t, f], i) => `<Relationship Id="rId${i + 1}" Type="${R}/${t}" Target="${f}"/>`).join('')}</Relationships>`);
   put('word/styles.xml', styles(look, fonts.length - 3));
   put('word/footnotes.xml', [`${HEAD}<w:footnotes ${NS}>${lone(-1, 'separator', 'separator')}${lone(0, 'continuationSeparator', 'continuationSeparator')}`, ...foot, '</w:footnotes>']);
-  put('word/header1.xml', `<w:hdr ${NS}>${p('Header', `${art}${field('STYLEREF Surah', text(source.surats[want[0][0] - 1][4][0]))}`)}</w:hdr>`);
+  // «سوورەتی "…" (سوورەتی ژمارە …)», of the surah that begins on the page or goes on there.
+  const [ofName, ofNumber] = [text(source.surats[want[0][0] - 1][5]), inDigits(want[0][0])];
+  const over = text(source.surats[want[0][0] - 1][6]).split(new RegExp(`(${ofName}|${ofNumber})`)).map((x) => (x === ofName ? field('STYLEREF SurahName', x) : x === ofNumber ? field('STYLEREF SurahNumber', x) : plain(x))).join('');
+  put('word/header1.xml', `<w:hdr ${NS}>${p('Header', `${art}${over}`)}</w:hdr>`);
   put('word/header2.xml', `<w:hdr ${NS}>${p('Header', art)}</w:hdr>`);
   put('word/footer1.xml', `<w:ftr ${NS}>${p('Footer', field('PAGE', '1', 'Num'))}</w:ftr>`);
   put('word/footer2.xml', `<w:ftr ${NS}>${p('Footer', '')}</w:ftr>`);
@@ -248,7 +267,7 @@ export async function word(source, look, { pick = null, step = null, picture, ti
   put('word/_rels/fontTable.xml.rels', `<Relationships xmlns="${P}/relationships">${rels}</Relationships>`);
   // 220 dots to an inch, which is what Word itself keeps of a picture.
   const dots = 220 / 72;
-  files.push(['word/media/band.png', await picture(band(look.band, look.text), look.text, high, dots)]);
+  files.push(['word/media/band.png', PRINTED[look.band] ? await source.get(`data/${PRINTED[look.band]}.png`) : await picture(band(look.band, look.text), look.text, high, dots)]);
   if (look.frame) {
     files.push(['word/media/frame.png', await picture(frame(look.frame, look.width, look.height, look.edge, look.unit), look.width, look.height, dots)]);
     for (const h of ['header1', 'header2']) put(`word/_rels/${h}.xml.rels`, `<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/image" Target="media/frame.png"/></Relationships>`);

@@ -6,11 +6,11 @@
 //   ['a', x, y, width]                                    the band of a surah's name
 // and what is drawn on every page, the frame, is not among them.
 
-import { Look, wanted, parts, preface, covering, rights, sayings, READ, MARK } from './book.js';
+import { Look, wanted, parts, preface, covering, rights, sayings, MARK } from './book.js';
 
 const EM = 1000;
 // The space of each face, in thousandths of its size.
-const SPACE = { quran: (450 / 2048) * EM, hevi: (400 / 2048) * EM };
+export const SPACE = { quran: (450 / 2048) * EM, hevi: (400 / 2048) * EM };
 
 export async function lay(source, chosen, { pick = null, step = null, front = true } = {}) {
   const look = chosen instanceof Look ? chosen : new Look(chosen);
@@ -67,7 +67,7 @@ class Setter {
     const { look, source } = this;
     if (page.bare) return;
     const size = look.info;
-    if (page.surah) { const words = source.surats[(page.starts[0] || page.surah) - 1][4][0]; this.centred(page, words.map((w) => ({ w })), look.headAt, size, look.soft); }
+    if (page.surah) { const words = source.surats[(page.starts[0] || page.surah) - 1][6]; this.centred(page, words.map((w) => ({ w })), look.headAt, size, look.soft); }
     this.centred(page, [{ n }], look.footAt, size, look.soft);
   }
   /** Goes on to a new page of the same surah. */
@@ -167,7 +167,7 @@ class Setter {
       page.ops.push(['w', 'quran', look.ayah, look.ink, end - w, y, item.w, 0, 1]);
       this.tally.words++;
       if (item.place) {
-        page.ops.push(['w', 'readings', look.ayah * look.reading, READ, end + item.place.x * k, y - item.place.y * k, item.r, 0, item.place.across]);
+        page.ops.push(['w', 'readings', look.ayah * look.reading, look.readColor, end + item.place.x * k, y - item.place.y * k, item.r, 0, item.place.across]);
         this.tally.readings++;
       }
       x -= item.wide * k;
@@ -195,7 +195,7 @@ class Setter {
         const lines = this.quranLines(part.flatMap((v) => this.ayah(s, v)), look.text);
         this.tally.ayat += part.length;
         this.flow(lines.map((line, i) => ({
-          height: this.line + (i ? look.lines : 0),
+          height: this.line + (i ? look.between : 0),
           draw: (y) => this.quranLine(line, y - this.line + this.rise, look.width - look.side, look.text, i === lines.length - 1),
         })), section, s, 2);
         this.y += look.lines;
@@ -228,7 +228,7 @@ class Setter {
         page.starts.push(s);
         page.ops.push(['a', look.side, y, look.text]);
         // The name in the middle of the band: its letters stand from 0.78 over the baseline to 0.22 under it.
-        this.centred(page, name.map((w) => ({ w })), y + high / 2 + look.size * 0.28, look.size, look.ink, true);
+        this.centred(page, name.map((w) => ({ w })), y + high / 2 + look.size * 0.28, look.size, look.named, true);
         y += high + look.near;
         for (const line of info) { y += look.info * 1.6; this.kurdishLine(line, y - look.info * 0.5, look.info, look.soft, look.width / 2 + (line.wide * look.info) / EM / 2); }
         if (!basmala.length) return;
@@ -244,15 +244,19 @@ class Setter {
     if (!title) return null;
     const size = look.part, pitch = size * 1.6;
     const lines = this.lines(title.map((w) => ({ w, bold: true })), size, look.text * 0.86, pitch);
+    const wide = (Math.max(...lines.map((line) => line.wide)) * size) / EM, high = lines.length * pitch;
+    const over = look.titleRule === 'over', before = look.gap * 0.35, air = over ? look.near * 0.5 : 0, after = look.near * (over ? 0.6 : 1.2);
     return {
-      height: look.gap * 0.35 + lines.length * pitch + look.near * 1.2,
+      narrow: wide + size * 0.8 < look.text / 2, // it leaves the middle of the page free
+      over,
+      below: over ? air + high + after : after, // from its rule to what comes after it
+      height: before + air + high + after,
       draw: (y) => {
         this.tally.sections++;
-        y += look.gap * 0.35;
-        let end = look.width;
-        for (const line of lines) { y += pitch; end = Math.min(end, this.kurdishLine(line, y - size * 0.5, size, look.accent)); }
-        const x = end - size * 0.8;
-        if (x > look.side) this.page.ops.push(['r', look.rule, look.side, y - (lines.length * pitch) / 2 - 0.25 * look.k, x - look.side, 0.5 * look.k]);
+        y += before;
+        this.page.ops.push(['r', look.rule, look.side, y + (over ? 0 : high) - 0.25 * look.k, look.text, 0.5 * look.k]);
+        y += air;
+        for (const line of lines) { y += pitch; this.kurdishLine(line, y - size * 0.5, size, look.accent); }
       },
     };
   }
@@ -275,7 +279,7 @@ class Setter {
     this.heads(section);
     lines.forEach((l, i) => {
       if (l.height > this.left() + 0.01 && this.y > this.look.top + 0.01) this.turn();
-      const height = i && this.y === this.look.top ? l.height - this.look.lines : l.height;
+      const height = i && this.y === this.look.top ? l.height - this.look.between : l.height;
       this.y += height;
       l.draw(this.y);
     });
@@ -289,7 +293,7 @@ class Setter {
    */
   translation(s, v, width, from = 0) {
     const { source, look } = this;
-    const text = source.text[s - 1][v - 1], pitch = look.hevi * 1.62;
+    const text = source.text[s - 1][v - 1], pitch = look.pitch;
     const at = new Map();
     if (look.notes) for (const [n, kind] of source.notes[s - 1][v - 1]) at.set(n, [...(at.get(n) || []), kind]);
     const told = new Set(this.page.told);
@@ -335,24 +339,24 @@ class Setter {
 
   /** The ayah, and what it says under it. */
   beneath(s, v, section) {
-    const { look } = this, right = look.width - look.side, pitch = look.hevi * 1.62;
+    const { look } = this, right = look.width - look.side, pitch = look.pitch;
     const ayah = this.quranLines(this.ayah(s, v), look.text);
-    const high = ayah.length * this.line + (ayah.length - 1) * look.near + look.near * 0.5;
+    const high = ayah.length * this.line + (ayah.length - 1) * look.between + look.pair;
     const fits = (lines) => this.before_(section) + high + lines.length * pitch <= this.left(this.footing(lines.flatMap((l) => l.notes))) + 0.01;
     let lines = this.translation(s, v, look.text);
     if (!fits(lines) && this.y > look.top + 0.01) {
       // On a page of its own it may be whole; where it is not even there, it goes on from here.
       const long = high + lines.length * pitch > (look.foot - look.top) * 0.72;
-      if (!long || this.before_(section) + this.line * 2 + look.near > this.left()) { this.end(); this.open(s); lines = this.translation(s, v, look.text); }
+      if (!long || this.before_(section) + this.line * 2 + look.between > this.left()) { this.end(); this.open(s); lines = this.translation(s, v, look.text); }
     }
     this.heads(section);
     for (const [i, line] of ayah.entries()) {
       if (this.line > this.left() + 0.01 && this.y > look.top + 0.01) this.turn();
       this.quranLine(line, this.y + this.rise, right, look.text, i === ayah.length - 1);
-      this.y += this.line + (i < ayah.length - 1 ? look.near : look.near * 0.5);
+      this.y += this.line + (i < ayah.length - 1 ? look.between : look.pair);
     }
     this.hevi(s, v, right, look.text);
-    this.y += look.gap;
+    this.y += look.after;
   }
   /** A line of Hevi's, as his lines are to stand. A single word wider than its column (a few with «/») is drawn smaller. */
   heviLine(line, y, right, width, last) {
@@ -362,7 +366,7 @@ class Setter {
   }
   /** Hevi's lines from here on, page after page. */
   hevi(s, v, right, width) {
-    const { look } = this, pitch = look.hevi * 1.62;
+    const { look } = this, pitch = look.pitch;
     for (let from = 0; ; ) {
       const lines = this.translation(s, v, width, from);
       let turned = false;
@@ -379,20 +383,25 @@ class Setter {
 
   /** The ayah on the right, what it says on the left, and a rule between. */
   opposite(s, v, section) {
-    const { look } = this, pitch = look.hevi * 1.62;
-    const inner = look.near * 1.1, width = look.text / 2 - inner * 2, middle = look.width / 2;
+    const { look } = this, pitch = look.pitch;
+    const width = look.text / 2 - look.inner - look.pair, middle = look.width / 2;
     const ayah = this.quranLines(this.ayah(s, v), width);
     const drop = Math.max(0, this.rise - look.hevi * 1.1);
-    const highA = (n) => (n ? n * this.line + (n - 1) * look.near : 0);
+    const highA = (n) => (n ? n * this.line + (n - 1) * look.between : 0);
     const total = (lines) => Math.max(highA(ayah.length), drop + lines.length * pitch);
     let lines = this.translation(s, v, width);
     const foot = () => this.footing(lines.flatMap((l) => l.notes));
     if (this.before_(section) + total(lines) > this.left(foot()) + 0.01 && this.y > look.top + 0.01) {
       const long = total(lines) > (look.foot - look.top) * 0.72;
-      if (!long || this.before_(section) + this.line * 2 + look.near > this.left()) { this.end(); this.open(s); }
+      if (!long || this.before_(section) + this.line * 2 + look.between > this.left()) { this.end(); this.open(s); }
     }
+    // The rule between the columns goes on from the ayah above, beside a title that leaves it room. A longer title parts
+    // it: then it goes on from the title's own rule where that is under the title, and down to it where it is over it.
+    const above = look.spine === 'whole' && !this.head && this.spine && this.spine.page === this.page ? this.spine.op : null;
+    const on = !section || section.narrow ? above : null;
+    if (above && !on && section.over) above[5] = this.y + section.height - section.below - above[3];
     this.heads(section);
-    let a = 0, from = 0, ended = false;
+    let a = 0, from = 0, ended = false, begun = false;
     while (a < ayah.length || !ended) {
       const top = this.y, lead = a < ayah.length ? drop : 0;
       let ya = 0, yh = lead, stuckA = false, stuckH = ended;
@@ -401,25 +410,35 @@ class Setter {
       while ((a < ayah.length && !stuckA) || (h < lines.length && !stuckH)) {
         const isA = a < ayah.length && !stuckA && (stuckH || h >= lines.length || ya + this.line <= yh + pitch);
         if (isA) {
-          const more = (ya ? look.near : 0) + this.line;
+          const more = (ya ? look.between : 0) + this.line;
           if (Math.max(ya + more, yh) > this.left() + 0.01 && top > look.top + 0.01 || (Math.max(ya + more, yh) > this.left() + 0.01 && ya > 0)) { stuckA = true; continue; }
-          this.quranLine(ayah[a], top + ya + more - this.line + this.rise, look.width - look.side - inner, width, a === ayah.length - 1);
+          this.quranLine(ayah[a], top + ya + more - this.line + this.rise, look.width - look.side - look.inner, width, a === ayah.length - 1);
           ya += more; a++;
         } else {
           const line = lines[h];
           if (Math.max(ya, yh + pitch) > this.left(this.footing(line.notes)) + 0.01 && (yh > lead || top > look.top + 0.01)) { stuckH = true; continue; }
           this.keep(line.notes);
-          this.heviLine(line, top + yh + look.hevi * 1.1, middle - inner, width, h === lines.length - 1);
+          this.heviLine(line, top + yh + look.hevi * 1.1, middle - look.pair, width, h === lines.length - 1);
           yh += pitch; h++; from = line.next;
         }
       }
       if (h >= lines.length) ended = true;
       const deep = Math.max(ya, yh > lead ? yh : 0);
-      if (deep) this.page.ops.push(['r', look.rule, middle - 0.4 * look.k, top, 0.8 * look.k, deep + (a >= ayah.length && ended ? look.row * 0.35 : 0)]);
+      if (deep) {
+        const end = top + deep + (a >= ayah.length && ended ? Math.min(look.after, look.row) * 0.35 : 0);
+        if (on && this.spine.page === this.page) on[5] = end - on[3]; // the rule of the ayah above goes on
+        else {
+          const start = top - (look.spine === 'whole' && section && (section.narrow || !section.over) && !begun ? section.below : 0); // it hangs from the title's rule
+          const op = ['r', look.rule, middle - 0.4 * look.k, start, 0.8 * look.k, end - start];
+          this.page.ops.push(op);
+          this.spine = { page: this.page, op };
+        }
+        begun = true;
+      }
       this.y = top + deep;
       if (a < ayah.length || !ended) this.turn();
     }
-    this.y += look.row;
+    this.y += look.after;
   }
 
   // ── Before the surahs ──

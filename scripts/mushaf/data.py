@@ -66,9 +66,11 @@ T=Shaper(HEVI_FONT,'ckb'); from front import FRONT
 # What Hevi's writer says of himself and of his work, in his own words
 ABOUT_TITLES=('پێشەکی','سپاسنامە','ژیاننامەی نووسەر'); ABOUT=dict(ro(HEVI).execute('select title,detail from AboutHevi'))
 surats=[[ar,city,meaning.replace('/',' / '),int(count)] for city,meaning,ar,_,count in (SURATS[s] for s in range(1,115))]
+# Over the pages of a surah
+over=lambda s:f'سوورەتی "{surats[s][0]}" (سوورەتی ژمارە {str(s+1).translate(str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩"))})'
 info=lambda s:(f'سوورەتی {surats[s][0]}',f'واتا: {surats[s][2]}',f'ژمارەی ئایەت:',f'جێدابەزین: {surats[s][1]}')
 for d in '٠١٢٣٤٥٦٧٨٩': T.id(d)
-quran=dict(surats=[[ar,city,mean,count,[T.ids_of(x) for x in info(n)],T.ids_of(ar)] for n,(ar,city,mean,count) in enumerate(surats)],
+quran=dict(surats=[[ar,city,mean,count,[T.ids_of(x) for x in info(n)],T.ids_of(ar),T.ids_of(over(n))] for n,(ar,city,mean,count) in enumerate(surats)],
     sections=[[s,v,T.ids_of(t)] for (s,v),t in sorted(SECTIONS.items())],
     front={k:([T.ids_of(x) for x in t] if isinstance(t,(list,tuple)) else T.ids_of(t)) for k,t in FRONT.items()},
     about=[[T.ids_of(t),[[T.ids_of(l) for l in p.split('\n')] for p in ABOUT[t].strip().split('\n\n')]] for t in ABOUT_TITLES],

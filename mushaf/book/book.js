@@ -7,20 +7,27 @@ import { depth } from './art.js';
 export const KINDS = ['text', 'beneath', 'opposite'];
 export const READINGS = ['wasl', 'waqf', 'none'];
 export const LETTERS = ['arabic', 'kurdish'];
-export const BANDS = ['ink', 'ecru', 'crimson'];
+export const BANDS = ['ink', 'ecru', 'crimson', 'madinah', 'madinahCream', 'night', 'green', 'sepia', 'teal'];
 /** How the lines of a text stand: at the right, in the middle, at the left, or as wide as the page. */
 export const ALIGNS = ['right', 'center', 'left', 'justify'];
+/** The rule between an ayah and what it says, where they stand side by side: one down the page, or one to an ayah. */
+export const SPINES = ['whole', 'broken'];
+/** The rule of a section's title, as wide as the page: under the title or over it. */
+export const TITLE_RULES = ['under', 'over'];
 export const PAPERS = { a3: [841.89, 1190.55], a4: [595.28, 841.89], b5: [498.9, 708.66], a5: [419.53, 595.28] };
 
 /** What is given to someone who has chosen nothing. */
-export const PLAIN = { kind: 'text', notes: true, sections: false, readings: 'wasl', letters: 'arabic', band: 'ink', frame: 'jamanaInk', paper: 'a4', sizes: null, alignQuran: null, alignHevi: null, volumes: 1, volume: 0 };
+export const PLAIN = { kind: 'text', notes: true, sections: false, readings: 'wasl', letters: 'arabic', band: 'ink', frame: 'jamanaInk', paper: 'a4', sizes: null, spaces: null, alignQuran: null, alignHevi: null, spine: 'whole', titleRule: 'under', readColor: null, volumes: 1, volume: 0 };
 /** The three volumes: whole surahs, and as near to a third of the text each as those allow (34, 33 and 33 in a hundred). */
 export const VOLUMES = [[1, 9], [10, 29], [30, 114]];
 /** The ayat run on in the first kind, and are as wide as the page; in the other two each stands by itself. */
 export const usualAlign = (kind) => ({ quran: kind === 'text' ? 'justify' : 'right', hevi: 'right' });
 
-// ink, a softer ink, the rules, the titles of the sections
-const INKS = { ink: ['#1c1b19', '#5f5b55', '#8a857d', '#1c1b19'], ecru: ['#1c1b19', '#5f5b55', '#8a857d', '#1c1b19'], crimson: ['#211b19', '#6b5e5b', '#b70d32', '#a50c2d'] };
+// ink, a softer ink, the rules, the titles of the sections, and the name in the band where the app has another ink for it
+const INKS = { ink: ['#1c1b19', '#5f5b55', '#8a857d', '#1c1b19'], ecru: ['#1c1b19', '#5f5b55', '#8a857d', '#1c1b19'], crimson: ['#211b19', '#6b5e5b', '#b70d32', '#a50c2d'],
+  madinah: ['#1c1b19', '#5f5b55', '#7fa9bd', '#0e6a96', '#010000'], madinahCream: ['#1c1b19', '#5f5b55', '#7fa9bd', '#0e6a96', '#010000'], night: ['#1c1b19', '#5f5b55', '#7f87a3', '#24305f', '#1c223c'],
+  green: ['#1c1b19', '#5f5b55', '#7d9a8e', '#17533f', '#10342a'], sepia: ['#1c1b19', '#5f5b55', '#a58c76', '#7a4a24', '#3e2618'], teal: ['#1c1b19', '#5f5b55', '#7fa3a8', '#1f616b', '#122c34'] };
+/** The readings over the words, until their colour is changed, and the numbers of the notes. */
 export const READ = '#0b6e63', MARK = '#0b7a6f';
 
 const A4 = { side: 56.7, top: 65, bottom: 56.7, lines: 15, near: 8, gap: 25, row: 21, size: 17, info: 10, over: 30, part: 12.5, index: 11, body: 11.5, cover: 42, head: 16, edge: 24 };
@@ -29,6 +36,8 @@ const SIZES = {
   a4: { text: [22], beneath: [20, 12, 9], opposite: [17, 11, 9] },
   a5: { text: [16.5], beneath: [15.5, 10.5, 8], opposite: [13, 9.5, 8] },
 };
+/** The widest word of the Quran with the number of its ayah, against the size of its letters (15:24 and 19:1 are 4.9). */
+const WIDEST = 5;
 const between = (a, b, t) => a + (b - a) * t;
 const half = (x) => Math.round(x * 2) / 2;
 const spread = (paper) => (PAPERS[paper][0] - PAPERS.a5[0]) / (PAPERS.a4[0] - PAPERS.a5[0]);
@@ -49,10 +58,11 @@ export class Look {
     Object.assign(this, { ayah: usual(this.kind, this.paper).quran });
     const sizes = { ...usual(this.kind, this.paper), ...this.sizes };
     this.ayah = sizes.quran; this.hevi = sizes.hevi; this.note = sizes.note; this.reading = this.readings === 'none' ? 0 : sizes.reading / 100;
-    [this.ink, this.soft, this.rule, this.accent] = INKS[this.band];
+    [this.ink, this.soft, this.rule, this.accent, this.named = this.ink] = INKS[this.band];
     this.notes = this.notes && this.kind !== 'text';
     this.alignQuran ||= usualAlign(this.kind).quran; this.alignHevi ||= usualAlign(this.kind).hevi;
     this.k = this.info / 10;
+    this.readColor = /^#[0-9a-f]{6}$/i.test(this.readColor || '') ? this.readColor : READ;
     // What a line of the Quran is, above its baseline and below: with the reading's own height, where there is one.
     this.up = this.reading ? 1.16 + this.reading * 0.62 : 1.08;
     this.down = 0.62;
@@ -72,6 +82,17 @@ export class Look {
       this.footAt = this.height - this.bottom * 0.48;
     }
     this.text = this.width - 2 * this.side;
+    // The spaces, each in hundredths of what it is until it is changed: between two lines of the Quran, from one line of
+    // Hevi to the next, between an ayah and what it says (on each side of the rule, where they stand side by side), and
+    // from one ayah to the next.
+    const { quran, hevi, pair, ayat } = { quran: 100, hevi: 100, pair: 100, ayat: 100, ...this.spaces };
+    this.between = ((this.kind === 'text' ? this.lines : this.near) * quran) / 100;
+    this.pitch = this.hevi * (1 + (0.62 * hevi) / 100);
+    this.after = ((this.kind === 'opposite' ? this.row : this.gap) * ayat) / 100;
+    this.inner = this.near * 1.1;
+    this.pair = ((this.kind === 'opposite' ? this.inner : this.near * 0.5) * pair) / 100;
+    // The two columns part no further than leaves room for the widest word.
+    if (this.kind === 'opposite') this.pair = Math.min(this.pair, Math.max(this.inner, this.text / 2 - this.inner - WIDEST * this.ayah));
     this.foot = this.height - this.bottom;
   }
 }

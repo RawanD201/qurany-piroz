@@ -128,6 +128,15 @@ OpenStreetMap copyright page and the licence. Keep both if the plan is kept.
 | `mushaf/fonts/hevi.ttf` | Rabar_009 | Rabar | The app's `Rabar_009.ttf` | None is stated in the file | — | None: the whole file, renamed | The Kurdish in the books of `/mushaf/` |
 | `mushaf/fonts/readings.ttf` | Vazirmatn, regular | Saber Rastikerdar — "The Vazirmatn Project Authors" | <https://github.com/rastikerdar/vazirmatn> | [SIL Open Font License 1.1](https://openfontlicense.org) | Keep the copyright notice and licence with every copy | Only the letters the readings use, by `scripts/mushaf/data.py` | The readings over the words in the books of `/mushaf/` |
 
+## The bands of the reader's own mushaf (`/mushaf/`)
+
+| File | Source | Creator | Licence | Changes made | Where used |
+| --- | --- | --- | --- | --- | --- |
+| `mushaf/data/arabesque.png` | The app's `surah_frame.png`, the band over a surah in the printed Madinah mushaf | King Fahd Glorious Quran Printing Complex | The Complex's own terms | Laid on white | The blue band, and the two arabesque page frames |
+| `mushaf/data/band-{cream,night,green,sepia,teal}.png` | The app's `surah_frame_*.png` | The same engraving, recoloured for the app | As above | Laid on white | The other five bands of that pattern |
+
+The three جامانە bands are the app's own drawings (`mushaf/book/art.js`).
+
 ## Music
 
 | File | Creator | Source | Licence | Changes made | Where used |

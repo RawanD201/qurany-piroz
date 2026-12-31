@@ -1,9 +1,10 @@
 // What is drawn round the words: the band a surah's name stands in, and the frame of a page. Both are the ones of
-// the app — mushaf_jamana_frame.dart, mushaf_page_frame.dart and the three جامانە bands — from the same numbers.
+// the app — mushaf_jamana_frame.dart, mushaf_page_frame.dart and the three جامانە bands — from the same numbers. Its
+// other six bands are an engraver's work in six colours, and stay the pictures they are there.
 //
 // A drawing is a list of shapes: {d: a path's words, m: [a b c d e f], fill, stroke, width, round}, with {clip: d,
-// m, shapes} where a part is cut to a path, and {picture: [x y w h], to: [x y w h], m} for a piece of the
-// arabesque. pdf.js, draw.js and `svg` below each draw it in their own way.
+// m, shapes} where a part is cut to a path, and {picture: [x y w h], to: [x y w h], m, of} for a piece of
+// a picture of data/, the arabesque where `of` names no other. pdf.js, draw.js and `svg` below each draw it in their own way.
 
 const mul = (p, q) => [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], p[0] * q[4] + p[2] * q[5] + p[4], p[1] * q[4] + p[3] * q[5] + p[5]];
 export const times = mul;
@@ -71,8 +72,13 @@ const BANDS = {
     ];
   },
 };
+/** The bands that are pictures, and the file of each in data/. That of the print itself is the arabesque. */
+export const PRINTED = { madinah: 'arabesque', madinahCream: 'band-cream', night: 'band-night', green: 'band-green', sepia: 'band-sepia', teal: 'band-teal' };
+/** The files of data/ that a book of this look is drawn with. */
+export const picturesOf = (look) => [...new Set([...(/arabesque/i.test(look.frame || '') ? ['arabesque'] : []), ...(PRINTED[look.band] ? [PRINTED[look.band]] : [])])];
 /** The band, `width` across, from 0 0. */
 export function band(name, width) {
+  if (PRINTED[name]) return [{ picture: [0, 0, ARABESQUE.width, ARABESQUE.height], to: [0, 0, width, width / BAND.ratio], of: PRINTED[name] }];
   const k = width / BAND.width;
   return [{ m: mul(scale(k), move(-BAND.x, -BAND.y)), clip: box(BAND.x, BAND.y, BAND.width, BAND.height), shapes: BANDS[name]() }];
 }
@@ -218,8 +224,8 @@ export function frame(name, width, height, edge, unit) {
   return [{ m: [unit, 0, 0, unit, edge - from * unit, edge - from * unit], shapes }];
 }
 
-/** A drawing as an SVG's words. `picture` is the address of the arabesque, for the frames that are cut from it. */
-export function svg(shapes, width, height, picture = '', size = [width, height]) {
+/** A drawing as an SVG's words. `pictures` has the address of each file of data/ it is drawn with. */
+export function svg(shapes, width, height, pictures = {}, size = [width, height]) {
   let n = 0;
   const at = (m) => (m ? ` transform="matrix(${m.map((x) => +x.toFixed(5)).join(' ')})"` : '');
   const draw = (s) => {
@@ -229,7 +235,7 @@ export function svg(shapes, width, height, picture = '', size = [width, height])
     }
     if (s.picture) {
       const [x, y, w, h] = s.picture, t = s.to, k = `c${n++}`;
-      return `<g${at(s.m)}><clipPath id="${k}"><path d="${box(...t)}"/></clipPath><g clip-path="url(#${k})"><image href="${picture}" x="${t[0] - (x * t[2]) / w}" y="${t[1] - (y * t[3]) / h}" width="${(ARABESQUE.width * t[2]) / w}" height="${(ARABESQUE.height * t[3]) / h}" preserveAspectRatio="none"/></g></g>`;
+      return `<g${at(s.m)}><clipPath id="${k}"><path d="${box(...t)}"/></clipPath><g clip-path="url(#${k})"><image href="${pictures[s.of || 'arabesque']}" x="${t[0] - (x * t[2]) / w}" y="${t[1] - (y * t[3]) / h}" width="${(ARABESQUE.width * t[2]) / w}" height="${(ARABESQUE.height * t[3]) / h}" preserveAspectRatio="none"/></g></g>`;
     }
     return `<path d="${s.d}"${at(s.m)} fill="${s.fill || 'none'}"${s.hole ? ' fill-rule="evenodd"' : ''}${s.stroke ? ` stroke="${s.stroke}" stroke-width="${s.width}"` : ''}${s.round ? ' stroke-linejoin="round"' : ''}/>`;
   };

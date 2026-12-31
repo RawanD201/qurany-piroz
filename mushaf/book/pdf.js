@@ -1,7 +1,7 @@
 // The laid book as a PDF. Nothing is drawn that is not text or a line: the letters are the fonts' own, and the
 // frame and the bands are written once and shown on every page they are on.
 
-import { band, frame, ARABESQUE, BAND } from './art.js';
+import { band, frame, ARABESQUE, BAND, PRINTED, picturesOf } from './art.js';
 import { deflated } from './zip.js';
 import { inDigits } from './book.js';
 
@@ -42,7 +42,7 @@ export function drawing(shapes) {
     if (s.picture) {
       const [x, y, w, h] = s.picture, [a, b, c, d] = s.to;
       // A picture is one unit high with y up; here y goes down.
-      return `${o}${fine(a)} ${fine(b)} ${fine(c)} ${fine(d)} re W n\n${fine((ARABESQUE.width * c) / w)} 0 0 ${fine((-ARABESQUE.height * d) / h)} ${fine(a - (x * c) / w)} ${fine(b - (y * d) / h + (ARABESQUE.height * d) / h)} cm\n/Art Do\nQ\n`;
+      return `${o}${fine(a)} ${fine(b)} ${fine(c)} ${fine(d)} re W n\n${fine((ARABESQUE.width * c) / w)} 0 0 ${fine((-ARABESQUE.height * d) / h)} ${fine(a - (x * c) / w)} ${fine(b - (y * d) / h + (ARABESQUE.height * d) / h)} cm\n/${s.of || 'arabesque'} Do\nQ\n`;
     }
     if (s.fill) o += `${rgb(s.fill)} rg\n`;
     if (s.stroke) o += `${rgb(s.stroke)} RG ${fine(s.width)} w ${s.round ? '1 j\n' : ''}`;
@@ -117,17 +117,17 @@ export async function pdf(book, { step = null, title = '' } = {}) {
   for (const face of Object.keys(NAMES)) { fonts[face] = file.later(); source.fonts[face].used = new Set(); }
   const marks = (w) => { if (!shown.has(w)) shown.set(w, utf16(`${w} `)); return shown.get(w); };
 
-  // the arabesque, where a frame is cut from it, as the PNG has it
-  let art = '';
-  if (look.frame && /arabesque/i.test(look.frame)) {
-    const png = await source.get('data/arabesque.png'), v = new DataView(png.buffer, png.byteOffset, png.byteLength), data = [];
+  // the pictures the frame and the band are made of, as their PNGs have them
+  const art = {};
+  for (const name of picturesOf(look)) {
+    const png = await source.get(`data/${name}.png`), v = new DataView(png.buffer, png.byteOffset, png.byteLength), data = [];
     for (let at = 8; at < png.length; at += 12 + v.getUint32(at)) if (String.fromCharCode(...png.subarray(at + 4, at + 8)) === 'IDAT') data.push(png.subarray(at + 8, at + 8 + v.getUint32(at)));
     const all = new Uint8Array(await new Blob(data).arrayBuffer());
-    art = `/XObject <</Art ${file.raw(`/Type /XObject /Subtype /Image /Width ${ARABESQUE.width} /Height ${ARABESQUE.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /DecodeParms <</Predictor 15 /Colors 3 /Columns ${ARABESQUE.width}>>`, all)} 0 R>>`;
+    art[name] = `/XObject <</${name} ${file.raw(`/Type /XObject /Subtype /Image /Width ${ARABESQUE.width} /Height ${ARABESQUE.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /DecodeParms <</Predictor 15 /Colors 3 /Columns ${ARABESQUE.width}>>`, all)} 0 R>>`;
   }
   const form = (box, m, shapes, extra = '') => file.stream(`/Type /XObject /Subtype /Form /BBox [${box.map(n).join(' ')}] /Matrix [${m.map(n).join(' ')}] /Resources <<${extra}>>`, drawing(shapes));
-  const bandAt = await form([0, 0, look.text, look.text / BAND.ratio], [1, 0, 0, -1, 0, 0], band(look.band, look.text));
-  const frameAt = look.frame ? await form([0, 0, look.width, look.height], [1, 0, 0, -1, 0, look.height], frame(look.frame, look.width, look.height, look.edge, look.unit), art) : 0;
+  const bandAt = await form([0, 0, look.text, look.text / BAND.ratio], [1, 0, 0, -1, 0, 0], band(look.band, look.text), art[PRINTED[look.band]]);
+  const frameAt = look.frame ? await form([0, 0, look.width, look.height], [1, 0, 0, -1, 0, look.height], frame(look.frame, look.width, look.height, look.edge, look.unit), art.arabesque) : 0;
   const resources = file.object(`<</Font <<${Object.keys(NAMES).map((f) => `${NAMES[f][0]} ${fonts[f]} 0 R`).join(' ')}>> /XObject <</Band ${bandAt} 0 R${frameAt ? ` /Frame ${frameAt} 0 R` : ''}>>>>`);
 
   const ids = pages.map(() => file.later());

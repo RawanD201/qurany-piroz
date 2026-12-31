@@ -1,8 +1,8 @@
 // The page of /mushaf/: reads what is chosen, has the worker show it, and saves the book it makes.
 
-import { usual, usualAlign, inDigits } from './book/book.js';
+import { Look, usual, usualAlign, inDigits } from './book/book.js';
 import { drawFrame, drawBand } from './book/draw.js';
-import { FRAMES, BAND } from './book/art.js';
+import { FRAMES, BAND, PRINTED } from './book/art.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('choices'), root = new URL('./', import.meta.url);
@@ -10,7 +10,10 @@ const form = $('choices'), root = new URL('./', import.meta.url);
 // ── What the page's own lists hold ──
 
 const ALIGN = { right: ['ڕاست', 'M3 5h18M9 10h12M3 15h18M12 20h9'], center: ['ناوەڕاست', 'M3 5h18M6 10h12M3 15h18M8 20h8'], left: ['چەپ', 'M3 5h18M3 10h12M3 15h18M3 20h9'], justify: ['جەستیفای', 'M3 5h18M3 10h18M3 15h18M3 20h18'] };
-const BANDS = { ink: 'ڕەش و سپی', ecru: 'کرێمی', crimson: 'سوور' };
+const BANDS = {
+  jamanas: { ink: 'ڕەش و سپی', ecru: 'کرێمی', crimson: 'سوور' },
+  prints: { madinah: 'شین، ناوەڕاستی سپی', madinahCream: 'شین، ناوەڕاستی کرێمی', night: 'سورمەیی', green: 'سەوز', sepia: 'قاوەیی', teal: 'فیرۆزەیی' },
+};
 const NAMES = {
   none: 'بێ چوارچێوە', jamanaInk: 'جامانەیی ڕەش', jamanaInkSlim: 'جامانەیی ڕەش، باریک', jamanaEcru: 'جامانەیی کرێمی', jamanaEcruSlim: 'جامانەیی کرێمی، باریک',
   jamanaCrimson: 'جامانەیی سوور', jamanaCrimsonSlim: 'جامانەیی سوور، باریک', gold: 'زێڕین', navy: 'سورمەیی', cyanGround: 'شینی گوڵدار', arabesque: 'ئەرەبێسک',
@@ -27,15 +30,15 @@ function drawn(width, height, draw) {
   c.scale(dots, dots); draw(c);
   return canvas;
 }
-for (const [value, name] of Object.entries(BANDS)) {
+for (const [list, bands] of Object.entries(BANDS)) for (const [value, name] of Object.entries(bands)) {
   const label = make(`<label class="band"><input type="radio" name="band" value="${value}"${value === 'ink' ? ' checked' : ''}><span>${name}</span></label>`);
-  label.append(drawn(250, 250 / BAND.ratio, (c) => drawBand(c, value, 250)));
-  $('bands').append(label);
+  label.append(PRINTED[value] ? make(`<img src="${new URL(`data/${PRINTED[value]}.png`, root)}" width="250" height="30" alt="" loading="lazy">`) : drawn(250, 250 / BAND.ratio, (c) => drawBand(c, value, 250)));
+  $(list).append(label);
 }
 const arabesque = new Image();
 for (const value of ['none', ...FRAMES]) {
   const label = make(`<label class="frame"><input type="radio" name="frame" value="${value}"${value === 'jamanaInk' ? ' checked' : ''}><span>${NAMES[value]}</span></label>`);
-  const paint = () => drawn(60, 84, (c) => drawFrame(c, value, 60, 84, 2.5, 0.27, arabesque));
+  const paint = () => drawn(60, 84, (c) => drawFrame(c, value, 60, 84, 2.5, 0.27, { arabesque }));
   if (/arabesque/i.test(value)) arabesque.addEventListener('load', () => label.prepend(paint()));
   else label.prepend(paint());
   $('frames').append(label);
@@ -52,9 +55,10 @@ function chosen() {
   const f = new FormData(form), get = (n) => f.get(n) ?? field(n).value;
   const kind = get('kind'), paper = get('paper'), u = usual(kind, paper), part = (name) => half((u[name] * field(name).value) / 100);
   return {
-    kind, paper, notes: field('notes').checked, sections: field('sections').checked, readings: get('readings'), letters: get('letters'), band: get('band'), frame: get('frame'),
+    kind, paper, notes: field('notes').checked, sections: field('sections').checked, readings: get('readings'), letters: get('letters'), readColor: field('readColor').value, band: get('band'), frame: get('frame'), spine: get('spine'), titleRule: get('titleRule'),
     alignQuran: get('alignQuran'), alignHevi: get('alignHevi'), as: get('as'), volumes: +get('volumes'),
     sizes: { quran: part('quran'), reading: +field('reading').value, hevi: part('hevi'), note: part('note') },
+    spaces: { quran: +field('gapQuran').value, hevi: +field('gapHevi').value, pair: +field('gapPair').value, ayat: +field('gapAyat').value },
   };
 }
 const said = (x) => inDigits(String(x).replace('.', ','));
@@ -63,17 +67,19 @@ function follow() {
   const kind = form.elements.kind.value;
   for (const [name, value] of Object.entries({ alignQuran: usualAlign(kind).quran, alignHevi: usualAlign(kind).hevi })) if (!aligned.has(name)) field(name).value = value;
   const c = chosen();
-  const off = { 'needs-hevi': kind === 'text', 'needs-notes': kind === 'text' || !c.notes, 'needs-readings': c.readings === 'none', 'needs-volumes': c.volumes === 1 };
+  const off = { 'needs-sections': !c.sections, 'needs-opposite': kind !== 'opposite', 'needs-hevi': kind === 'text', 'needs-notes': kind === 'text' || !c.notes, 'needs-readings': c.readings === 'none', 'needs-volumes': c.volumes === 1 };
   for (const [name, is] of Object.entries(off)) for (const e of document.querySelectorAll(`.${name}`)) { e.classList.toggle('is-off', is); for (const i of e.querySelectorAll('input')) i.disabled = is; }
   $('of-quran').value = `${said(c.sizes.quran)} پۆینت`;
   $('of-reading').value = `${said(half((c.sizes.quran * c.sizes.reading) / 100))} پۆینت`;
   $('of-hevi').value = `${said(c.sizes.hevi)} پۆینت`;
   $('of-note').value = `${said(c.sizes.note)} پۆینت`;
+  const look = new Look(c);
+  for (const [name, points] of Object.entries({ gapQuran: look.between, gapHevi: look.pitch - look.hevi, gapPair: look.pair, gapAyat: look.after })) $(`of-${name}`).value = `${said(half(points))} پۆینت`;
   return c;
 }
 function keep() {
   const all = {};
-  for (const e of form.elements) if (e.name && (e.type === 'range' || e.type === 'checkbox' || e.checked)) all[e.name] = e.type === 'checkbox' ? e.checked : e.value;
+  for (const e of form.elements) if (e.name && (e.type === 'range' || e.type === 'color' || e.type === 'checkbox' || e.checked)) all[e.name] = e.type === 'checkbox' ? e.checked : e.value;
   try { localStorage.setItem(KEEP, JSON.stringify({ all, aligned: [...aligned] })); } catch { /* a browser that keeps nothing */ }
 }
 function remember() {
@@ -84,7 +90,7 @@ function remember() {
       const e = field(n);
       if (!e) continue;
       if (typeof v === 'boolean') e.checked = v;
-      else if (e.type === 'range' || [...e].some((x) => x.value === v)) e.value = v;
+      else if (e.type === 'range' || e.type === 'color' || [...e].some((x) => x.value === v)) e.value = v;
     }
   } catch { /* nothing kept, or nothing of use */ }
 }
@@ -145,8 +151,8 @@ document.addEventListener('input', (e) => {
   if (!making) $('told').textContent = '';
   file(); show();
 });
-$('usual').onclick = () => {
-  for (const [n, v] of Object.entries({ quran: 100, reading: 42, hevi: 100, note: 100 })) field(n).value = v;
+for (const button of document.querySelectorAll('[data-usual]')) button.onclick = () => {
+  for (const n of button.dataset.usual.split(' ')) field(n).value = field(n).defaultValue;
   follow(); keep(); show();
 };
 
