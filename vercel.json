@@ -4,12 +4,12 @@
   "redirects": [
     {
       "source": "/dengejin.apk",
-      "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-v1.0.6/dengejin.apk",
+      "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-v1.0.7/dengejin.apk",
       "permanent": false
     },
     {
       "source": "/dengejin-setup.exe",
-      "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-windows-v1.0.6/dengejin-setup.exe",
+      "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-windows-v1.0.7/dengejin-setup.exe",
       "permanent": false
     },
     {
