@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261231a';
+  var VERSION = '20261231n';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -352,6 +352,8 @@
     'index.hevi': 'فەرهەنگی ڕیشەناسیی هێڤی',
     'index.heviNote': 'ڕیشەکانی قورئان بە کوردی: هەموو بەرگەکان و گەڕانێکی تەواو',
     'index.heviShort': 'فەرهەنگ',
+    'index.mushaf': 'موسحەفەکەی خۆت دروست بکە',
+    'index.mushafNote': 'پیدیئێف یان وۆرد، بە خوێندنەوە و وەرگێڕانی کوردییەوە',
     'index.disputes': 'پرسیارە باوەکان لەبارەی ئایەتەکانەوە',
     'index.disputesNote': 'پرسیاری قورس لەبارەی قورئانەوە، بە بێلایەنی و لەگەڵ سەرچاوەی هەر بانگەشەیەک',
     'index.disputesShort': 'پرسیارەکان',
@@ -491,6 +493,8 @@
     'index.hevi': 'Hevi Etymological Dictionary',
     'index.heviNote': 'The Qur’an’s Arabic roots, explained in Kurdish: every volume, fully searchable',
     'index.heviShort': 'Dictionary',
+    'index.mushaf': 'Make your own mushaf',
+    'index.mushafNote': 'PDF or Word, with Kurdish readings and translation',
     'index.disputes': 'Common Questions About the Verses',
     'index.disputesNote': 'Hard questions about the Qur’an, weighed impartially in Kurdish, with the source of every claim',
     'index.disputesShort': 'Questions',
@@ -631,6 +635,8 @@
     'index.hevi': 'ہیوی اشتقاقی لغت',
     'index.heviNote': 'قرآن کے عربی مادّے کردی زبان میں: تمام جلدیں، مکمل تلاش کے ساتھ',
     'index.heviShort': 'لغت',
+    'index.mushaf': 'اپنا مصحف خود تیار کریں',
+    'index.mushafNote': 'پی ڈی ایف یا ورڈ، کردی تلفظ اور ترجمے کے ساتھ',
     'index.disputes': 'آیات کے بارے میں عام سوالات',
     'index.disputesNote': 'قرآن کے بارے میں مشکل سوالات، کردی زبان میں غیر جانبداری سے، ہر دعوے کے ماخذ کے ساتھ',
     'index.disputesShort': 'سوالات',
@@ -770,6 +776,8 @@
     'index.hevi': 'معجم هيڤي الاشتقاقي',
     'index.heviNote': 'جذور القرآن العربية مشروحةً بالكردية: جميع المجلدات مع بحث شامل',
     'index.heviShort': 'المعجم',
+    'index.mushaf': 'اصنع مصحفك الخاص',
+    'index.mushafNote': 'PDF أو Word، مع القراءة والترجمة بالكردية',
     'index.disputes': 'أسئلة شائعة عن الآيات',
     'index.disputesNote': 'أسئلة صعبة عن القرآن، تُوزن بحياد وبالكردية، مع مصدر كل دعوى',
     'index.disputesShort': 'الأسئلة',
@@ -909,6 +917,8 @@
     'index.hevi': 'فرهنگ ریشه‌شناسی هیوی',
     'index.heviNote': 'ریشه‌های عربی قرآن به زبان کردی: همهٔ جلدها با جست‌وجوی کامل',
     'index.heviShort': 'فرهنگ',
+    'index.mushaf': 'مصحف خودت را بساز',
+    'index.mushafNote': 'پی‌دی‌اف یا ورد، با خوانش و ترجمهٔ کردی',
     'index.disputes': 'پرسش‌های رایج دربارهٔ آیات',
     'index.disputesNote': 'پرسش‌های دشوار دربارهٔ قرآن، بی‌طرفانه و به زبان کردی، با منبع هر ادعا',
     'index.disputesShort': 'پرسش‌ها',
@@ -1048,6 +1058,8 @@
     'index.hevi': 'Hevi Köken Sözlüğü',
     'index.heviNote': 'Kur’an’ın Arapça kökleri Kürtçe açıklamalarıyla: tüm ciltler, tam arama ile',
     'index.heviShort': 'Sözlük',
+    'index.mushaf': 'Kendi mushafını hazırla',
+    'index.mushafNote': 'PDF veya Word, Kürtçe okunuşu ve çevirisiyle',
     'index.disputes': 'Ayetler Hakkında Sık Sorulan Sorular',
     'index.disputesNote': 'Kur’an hakkında zor sorular, Kürtçe ve tarafsızca, her iddianın kaynağıyla',
     'index.disputesShort': 'Sorular',

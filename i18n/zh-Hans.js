@@ -38,6 +38,8 @@ QPI18n.register('zh-Hans', {
   "index.hevi": "Hevi 词源词典",
   "index.heviNote": "以库尔德语解释《古兰经》的阿拉伯语词根：全部卷册，可全文搜索",
   "index.heviShort": "词典",
+  "index.mushaf": "制作您自己的《古兰经》",
+  "index.mushafNote": "PDF 或 Word，附库尔德语读音与译文",
   "index.disputes": "关于经文的常见问题",
   "index.disputesNote": "关于《古兰经》的难题，以库尔德语公正权衡，每项论断均附出处",
   "index.disputesShort": "问答",

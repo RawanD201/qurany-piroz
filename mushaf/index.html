@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-effects="off">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>موسحەفەکەی خۆت دروست بکە — قورئانی پیرۆز</title>
+    <meta name="description" content="قورئانی پیرۆز بە پیدیئێف یان وۆرد دابەزێنە: بە خوێندنەوەی کوردیی سەر وشەکان، بە وەرگێڕانی هێڤی یان بەبێ ئەو، بەو کاغەز و قەبارە و چوارچێوەیەی خۆت هەڵیدەبژێریت.">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/app-icon.js?v=20261126a"></script>
+    <link rel="canonical" href="https://qurany-piroz.com/mushaf/">
+    <meta property="og:title" content="موسحەفەکەی خۆت دروست بکە">
+    <meta property="og:description" content="قورئانی پیرۆز بە پیدیئێف یان وۆرد، بەو شێوەیەی خۆت دەتەوێت.">
+    <meta property="og:image" content="https://qurany-piroz.com/logo.png">
+    <meta property="og:url" content="https://qurany-piroz.com/mushaf/">
+    <!-- See MUSHAF.md. Everything of this page is kept by browsers for a year under its number: a change to any file of
+         /mushaf/ but this one wants the next number (v2, v3, …) in the two addresses below. -->
+    <link rel="stylesheet" href="/mushaf/v1/mushaf.css">
+    <script type="module" src="/mushaf/v1/mushaf.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="/">قورئانی پیرۆز</a>
+      <h1>موسحەفەکەی خۆت دروست بکە</h1>
+      <p>ئەوەی دەتەوێت هەڵیبژێرە، لە پێشبینینەکەدا بیبینە و دابیبەزێنە. کتێبەکە لەناو وێبگەڕەکەی خۆتدا دروست دەبێت.</p>
+    </header>
+
+    <main>
+      <div class="side">
+        <section class="preview" aria-label="پێشبینین">
+          <div class="stage">
+            <button type="button" class="turn" id="back" aria-label="لاپەڕەی پێشوو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button type="button" class="sheet" id="sheet" aria-label="گەورەکردنی لاپەڕەکە"><canvas id="page" width="210" height="297"></canvas><span class="wait" id="wait"></span></button>
+            <button type="button" class="turn" id="next" aria-label="لاپەڕەی دواتر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          </div>
+          <div class="where">
+            <label class="jump"><span class="unseen">بڕۆ بۆ سوورەتی</span><select id="surah" disabled><option value="0">پێشەکی و پێڕست</option></select></label>
+            <span id="count" role="status">ئامادە دەکرێت …</span>
+          </div>
+        </section>
+
+        <section class="get" aria-label="دابەزاندن">
+          <div class="bar" role="radiogroup" aria-label="جۆری فایل">
+            <label><input type="radio" name="as" value="pdf" form="choices" checked><span>PDF</span></label>
+            <label><input type="radio" name="as" value="docx" form="choices"><span>Word</span></label>
+          </div>
+          <button type="button" class="go" id="go" disabled><span id="go-text">دابەزاندنی کتێبەکە</span></button>
+          <p class="told" id="told" role="status"></p>
+        </section>
+      </div>
+
+      <form id="choices" autocomplete="off">
+        <fieldset>
+          <legend>چ ڤێرژنێکت دەوێت؟</legend>
+          <div class="cards">
+            <label class="card"><input type="radio" name="kind" value="text"><svg viewBox="0 0 48 60" aria-hidden="true"><path class="q" d="M8 12h32M8 21h32M8 30h32M8 39h32M20 48h20"/></svg><span>تەنیا دەقی قورئان</span></label>
+            <label class="card"><input type="radio" name="kind" value="beneath" checked><svg viewBox="0 0 48 60" aria-hidden="true"><path class="q" d="M8 12h32M8 30h32M8 48h32"/><path class="h" d="M14 19h26M14 37h26"/></svg><span>وەرگێڕانی هێڤی لەژێر ئایەتەکان</span></label>
+            <label class="card"><input type="radio" name="kind" value="opposite"><svg viewBox="0 0 48 60" aria-hidden="true"><path class="q" d="M28 12h13M28 21h13M28 30h13M28 39h13M28 48h13"/><path class="h" d="M7 12h13M7 19h13M7 30h13M7 37h13M7 48h13"/><path class="l" d="M24 7v46"/></svg><span>وەرگێڕانی هێڤی لەبەرانبەر ئایەتەکان</span></label>
+          </div>
+          <label class="check needs-hevi"><input type="checkbox" name="notes" checked><span>واتای وشە قورسەکانی هێڤی لە فووتنۆتدا</span></label>
+          <label class="check"><input type="checkbox" name="sections"><span>ناونیشانی بەشەکانی نێو سوورەتەکان</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>چەند بەرگ؟</legend>
+          <div class="bar" role="group" aria-label="ژمارەی بەرگەکان">
+            <label><input type="radio" name="volumes" value="1" checked><span>یەک بەرگ</span></label>
+            <label><input type="radio" name="volumes" value="3"><span>سێ بەرگ</span></label>
+          </div>
+          <div class="needs-volumes">
+            <ol class="volumes"><li><b>بەرگی یەکەم</b> لە الفاتحة تاوەکوو التوبة</li><li><b>بەرگی دووەم</b> لە یونس تاوەکوو العنكبوت</li><li><b>بەرگی سێیەم</b> لە الروم تاوەکوو الناس</li></ol>
+            <p class="hint">هەر بەرگێک فایلێکی جیایە و ڕووبەرگ و پێڕست و ژمارەی لاپەڕەی خۆی هەیە. هیچ سوورەتێک لە نێوان دوو بەرگدا دابەش نەکراوە.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>خوێندنەوەی کوردیی سەر وشەکان</legend>
+          <div class="rows">
+            <label class="pick"><input type="radio" name="readings" value="wasl" checked><span><b>وەسڵ</b> وشەکان بەو شێوەیەی بە یەکەوە دەخوێنرێنەوە</span></label>
+            <label class="pick"><input type="radio" name="readings" value="waqf"><span><b>وەقف</b> هەر وشەیەک بەو شێوەیەی لەسەری بوەستیت</span></label>
+            <label class="pick"><input type="radio" name="readings" value="none"><span><b>بێ خوێندنەوە</b> تەنیا وشە عەرەبییەکان</span></label>
+          </div>
+          <div class="needs-readings">
+            <h3 id="letters">بە چ پیتێک بنووسرێن؟</h3>
+            <div class="bar" role="group" aria-labelledby="letters">
+              <label><input type="radio" name="letters" value="arabic" checked><span>کوردی و عەرەبی</span></label>
+              <label><input type="radio" name="letters" value="kurdish"><span>کوردیی پەتی</span></label>
+            </div>
+            <p class="hint">بە «کوردی و عەرەبی»، پیتەکانی ث، ص، ذ، ض، ظ و ط وەک خۆیان دەمێننەوە؛ بە «کوردیی پەتی» دەبنە س، ز و ت.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>قەبارەی کاغەز</legend>
+          <div class="papers">
+            <label class="card"><input type="radio" name="paper" value="a5"><i style="--w:21px;--h:30px"></i><span><b>A5</b> ١٤٨ × ٢١٠ مم</span></label>
+            <label class="card"><input type="radio" name="paper" value="b5"><i style="--w:25px;--h:35px"></i><span><b>B5</b> ١٧٦ × ٢٥٠ مم</span></label>
+            <label class="card"><input type="radio" name="paper" value="a4" checked><i style="--w:30px;--h:42px"></i><span><b>A4</b> ٢١٠ × ٢٩٧ مم</span></label>
+            <label class="card"><input type="radio" name="paper" value="a3"><i style="--w:42px;--h:59px"></i><span><b>A3</b> ٢٩٧ × ٤٢٠ مم</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>قەبارەی فۆنتەکان</legend>
+          <div class="slides">
+            <label>دەقی قورئان <output id="of-quran"></output><input type="range" name="quran" min="70" max="160" step="2" value="100"></label>
+            <label class="needs-readings">خوێندنەوەی سەر وشەکان <output id="of-reading"></output><input type="range" name="reading" min="28" max="58" step="1" value="42"></label>
+            <label class="needs-hevi">وەرگێڕانەکەی هێڤی <output id="of-hevi"></output><input type="range" name="hevi" min="70" max="180" step="2" value="100"></label>
+            <label class="needs-notes">فووتنۆتەکان <output id="of-note"></output><input type="range" name="note" min="75" max="170" step="5" value="100"></label>
+          </div>
+          <button type="button" class="plain" id="usual">گەڕانەوە بۆ قەبارە ئاساییەکان</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>ڕیزبوونی نووسین (ئەڵاینمێنت)</legend>
+          <h3 id="align-quran">دەقی قورئان</h3>
+          <div class="bar" role="group" aria-labelledby="align-quran" data-align="alignQuran"></div>
+          <div class="needs-hevi">
+            <h3 id="align-hevi">وەرگێڕانەکەی هێڤی</h3>
+            <div class="bar" role="group" aria-labelledby="align-hevi" data-align="alignHevi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>ئۆرنامێنتی ناونیشانی سوورەتەکان</legend>
+          <div class="bands" id="bands"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>چوارچێوەی لاپەڕەکان</legend>
+          <div class="frames" id="frames"></div>
+        </fieldset>
+      </form>
+    </main>
+
+    <footer>ئەم کتێبانە هی وێبسایتی قورئانی پیرۆزن. هیچ کەسێک بۆی نییە بەبێ مۆڵەتی خاوەنەکەی، ئەلەند کاوە عەلی، بیانفرۆشێت یان بازرگانییان پێوە بکات.</footer>
+
+    <dialog class="big" id="big" aria-label="لاپەڕەکە بە گەورەیی"><button type="button" id="shut" aria-label="داخستن">×</button><canvas id="large" width="1" height="1"></canvas></dialog>
+    <noscript><p class="none">بۆ دروستکردنی کتێبەکە، جاڤاسکریپت پێویستە.</p></noscript>
+  </body>
+</html>

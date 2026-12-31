@@ -38,6 +38,8 @@ QPI18n.register('ms', {
   "index.hevi": "Kamus Etimologi Hevi",
   "index.heviNote": "Akar kata Arab al-Quran dihuraikan dalam bahasa Kurdi: semua jilid, boleh dicari sepenuhnya",
   "index.heviShort": "Kamus",
+  "index.mushaf": "Buat mushaf anda sendiri",
+  "index.mushafNote": "PDF atau Word, dengan bacaan dan terjemahan Kurdi",
   "index.disputes": "Soalan lazim tentang ayat-ayat",
   "index.disputesNote": "Soalan-soalan sukar tentang al-Quran, ditimbang secara saksama dalam bahasa Kurdi, dengan sumber setiap dakwaan",
   "index.disputesShort": "Soalan",

@@ -38,6 +38,8 @@ QPI18n.register('ku', {
   "index.hevi": "Ferhenga Rehnasiyê ya Hêvî",
   "index.heviNote": "Rehên erebî yên Quranê bi kurdî: hemû cild, bi lêgerîneke temam",
   "index.heviShort": "Ferheng",
+  "index.mushaf": "Mushefa xwe çêke",
+  "index.mushafNote": "PDF an Word, bi xwendin û wergera kurdî",
   "index.disputes": "Pirsên berbelav li ser ayetan",
   "index.disputesNote": "Pirsên dijwar li ser Quranê, bi bêalî û bi çavkaniya her îdîayê",
   "index.disputesShort": "Pirs",

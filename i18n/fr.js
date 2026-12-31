@@ -38,6 +38,8 @@ QPI18n.register('fr', {
   "index.hevi": "Dictionnaire étymologique Hevi",
   "index.heviNote": "Les racines arabes du Coran expliquées en kurde : tous les volumes, entièrement consultables",
   "index.heviShort": "Dictionnaire",
+  "index.mushaf": "Créez votre propre moushaf",
+  "index.mushafNote": "PDF ou Word, avec lecture et traduction en kurde",
   "index.disputes": "Questions fréquentes sur les versets",
   "index.disputesNote": "Questions difficiles sur le Coran, pesées avec impartialité en kurde, avec la source de chaque affirmation",
   "index.disputesShort": "Questions",

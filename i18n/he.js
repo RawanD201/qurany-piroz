@@ -38,6 +38,8 @@ QPI18n.register('he', {
   "index.hevi": "המילון האטימולוגי «הבי»",
   "index.heviNote": "שורשי הקוראן בערבית, מבוארים בכורדית: כל הכרכים, עם חיפוש מלא",
   "index.heviShort": "מילון",
+  "index.mushaf": "הכינו מצחף משלכם",
+  "index.mushafNote": "PDF או Word, עם תעתיק ותרגום לכורדית",
   "index.disputes": "שאלות נפוצות על הפסוקים",
   "index.disputesNote": "שאלות קשות על הקוראן, נבחנות בניטרליות בכורדית, עם המקור לכל טענה",
   "index.disputesShort": "שאלות",

@@ -38,6 +38,8 @@ QPI18n.register('ja', {
   "index.hevi": "ヘヴィ語源辞典",
   "index.heviNote": "クルアーンのアラビア語語根をクルド語で解説：全巻を全文検索",
   "index.heviShort": "辞典",
+  "index.mushaf": "自分だけのムスハフを作る",
+  "index.mushafNote": "PDF または Word、クルド語の読みと翻訳つき",
   "index.disputes": "節についてよくある質問",
   "index.disputesNote": "クルアーンをめぐる難問をクルド語で公平に検証：すべての主張に出典付き",
   "index.disputesShort": "質問",

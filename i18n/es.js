@@ -38,6 +38,8 @@ QPI18n.register('es', {
   "index.hevi": "Diccionario etimológico Hevi",
   "index.heviNote": "Las raíces árabes del Corán explicadas en kurdo: todos los volúmenes, con búsqueda completa",
   "index.heviShort": "Diccionario",
+  "index.mushaf": "Crea tu propio mushaf",
+  "index.mushafNote": "PDF o Word, con lectura y traducción en kurdo",
   "index.disputes": "Preguntas frecuentes sobre los versículos",
   "index.disputesNote": "Preguntas difíciles sobre el Corán, sopesadas con imparcialidad en kurdo, con la fuente de cada afirmación",
   "index.disputesShort": "Preguntas",

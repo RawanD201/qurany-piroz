@@ -38,6 +38,8 @@ QPI18n.register('de', {
   "index.hevi": "Hevi – Etymologisches Wörterbuch",
   "index.heviNote": "Die arabischen Wurzeln des Korans, auf Kurdisch erklärt: alle Bände, vollständig durchsuchbar",
   "index.heviShort": "Wörterbuch",
+  "index.mushaf": "Eigenen Mushaf erstellen",
+  "index.mushafNote": "PDF oder Word, mit kurdischer Umschrift und Übersetzung",
   "index.disputes": "Häufige Fragen zu den Versen",
   "index.disputesNote": "Schwierige Fragen zum Koran, unparteiisch auf Kurdisch abgewogen, mit der Quelle jeder Behauptung",
   "index.disputesShort": "Fragen",

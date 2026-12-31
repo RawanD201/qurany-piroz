@@ -38,6 +38,8 @@ QPI18n.register('sv', {
   "index.hevi": "Hevis etymologiska ordbok",
   "index.heviNote": "Koranens arabiska rötter förklarade på kurdiska: alla band, helt sökbara",
   "index.heviShort": "Ordbok",
+  "index.mushaf": "Gör din egen mushaf",
+  "index.mushafNote": "PDF eller Word, med kurdisk uttal och översättning",
   "index.disputes": "Vanliga frågor om verserna",
   "index.disputesNote": "Svåra frågor om Koranen, opartiskt prövade på kurdiska, med källan till varje påstående",
   "index.disputesShort": "Frågor",

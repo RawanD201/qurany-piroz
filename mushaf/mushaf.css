@@ -1,0 +1,135 @@
+/* /mushaf/: the page that makes the book. The colours are the site's own; the stitched strip is the جامانە's. */
+@font-face { font-family: Vazirmatn; src: url("/fonts/vazirmatn/Vazirmatn-v33.003-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --brand: #A97D19; --on-brand: #FFFFFF; --brand-soft: rgba(169, 125, 25, 0.1);
+  --bg: #F7F7FA; --surface: #FFFFFF; --text: #1D2231; --muted: #5B6272; --border: rgba(29, 34, 49, 0.14);
+  --desk: #E7E7EC; --shadow: 0 1px 2px rgba(29, 34, 49, 0.14), 0 10px 28px rgba(29, 34, 49, 0.16);
+  --go: #1c1b19; --on-go: #fffdf7;
+  --stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='%231c1b19'%3E%3Cpath id='s' transform='translate(12 1)' d='M-10 0h5v2H5V0h5v4H8v2H6v2H4v2H2v2h-4v-2h-2V8h-2V6h-2V4h-2Z'/%3E%3Cpath transform='translate(0 13)' d='M-10 0h5v2H5V0h5v4H8v2H6v2H4v2H2v2h-4v-2h-2V8h-2V6h-2V4h-2Z'/%3E%3Cpath transform='translate(24 13)' d='M-10 0h5v2H5V0h5v4H8v2H6v2H4v2H2v2h-4v-2h-2V8h-2V6h-2V4h-2Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #E2BD37; --on-brand: #1A1405; --brand-soft: rgba(226, 189, 55, 0.14);
+    --bg: #12141C; --surface: #1D2231; --text: #F4F4F5; --muted: #A9AEBD; --border: rgba(226, 189, 55, 0.2);
+    --desk: #0B0D13; --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    --go: #fffdf7; --on-go: #1c1b19;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 Vazirmatn, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+button, select, input { font: inherit; color: inherit; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.top { max-width: 1180px; margin: 0 auto; padding: 18px 20px 14px; }
+.top::after { content: ""; display: block; height: 24px; margin-top: 16px; background: #fffdf7 var(--stitch) center / 24px; border: 1px solid #1c1b19; border-radius: 3px; }
+.back { color: var(--brand); font-weight: 600; text-underline-offset: 5px; }
+h1 { margin: 6px 0 4px; font-size: clamp(24px, 5.4vw, 36px); line-height: 1.4; }
+.top p { margin: 0; max-width: 60ch; color: var(--muted); }
+
+/* On a phone the preview stays at the top and the button at the foot, with the choices going by between them. */
+main { display: flex; flex-direction: column; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.side { display: contents; }
+#choices { order: 1; }
+.get { order: 2; }
+
+/* ── The page, as it will be ── */
+.preview { position: sticky; top: 0; z-index: 3; margin: 0 -20px; padding: 10px 12px 8px; background: var(--desk); border-block: 1px solid var(--border); }
+.stage { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.sheet { position: relative; display: block; flex: none; padding: 0; border: 0; background: #fff; box-shadow: var(--shadow); cursor: zoom-in; line-height: 0; }
+.sheet canvas { display: block; height: 38vh; height: 38svh; min-height: 210px; width: auto; }
+.wait { position: absolute; inset: 0 0 auto; height: 3px; overflow: hidden; opacity: 0; transition: opacity 0.2s 0.15s; }
+.wait::after { content: ""; position: absolute; inset: 0; width: 40%; background: var(--brand); animation: go 1s linear infinite; }
+.is-busy .wait { opacity: 1; }
+@keyframes go { from { left: 100%; } to { left: -40%; } }
+.turn { flex: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); cursor: pointer; }
+.turn svg { width: 22px; height: 22px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.turn:disabled { opacity: 0.35; cursor: default; }
+.where { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.jump select { max-width: 190px; min-height: 36px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); }
+
+/* ── What can be chosen ── */
+fieldset { margin: 18px 0 0; padding: 16px 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); min-width: 0; }
+legend { float: inline-start; width: 100%; margin-bottom: 12px; padding: 0; font-size: 18px; font-weight: 700; }
+legend + * { clear: both; }
+h3 { margin: 14px 0 8px; font-size: 15px; font-weight: 600; }
+legend + h3 { margin-top: 0; }
+.hint { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.is-off { opacity: 0.42; }
+label { cursor: pointer; }
+.is-off label { cursor: default; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--brand); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.card, .band, .frame { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border: 1.5px solid var(--border); border-radius: 12px; text-align: center; font-size: 14px; line-height: 1.55; }
+.card input, .band input, .frame input, .bar input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.card:has(:checked), .band:has(:checked), .frame:has(:checked) { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand); }
+.card:has(:focus-visible), .band:has(:focus-visible), .frame:has(:focus-visible), .bar label:has(:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+.card svg { width: 48px; height: 60px; fill: none; stroke-width: 2.6; stroke-linecap: round; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
+.q { stroke: var(--text); } .h { stroke: var(--brand); } .l { stroke: var(--muted); stroke-width: 1; }
+
+.volumes { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); }
+.volumes b { margin-inline-end: 6px; color: var(--text); }
+
+.check, .pick { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; }
+.check input, .pick input { flex: none; width: 20px; height: 20px; margin: 4px 0 0; }
+.pick b { margin-inline-end: 6px; }
+.pick span { color: var(--muted); } .pick b { color: var(--text); }
+
+.papers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.papers .card { justify-content: flex-end; font-size: 13px; color: var(--muted); }
+.papers b { display: block; font-size: 16px; color: var(--text); }
+.papers i { width: var(--w); height: var(--h); border: 1.5px solid var(--text); border-radius: 2px; background: var(--bg); }
+
+.slides { display: grid; gap: 14px; }
+.slides label { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.slides output { color: var(--brand); font-weight: 600; }
+.slides input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--brand); }
+.plain { margin-top: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+.bar { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.bar label { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 4px 8px; border-radius: 9px; font-size: 15px; text-align: center; line-height: 1.4; }
+.bar label:has(:checked) { background: var(--brand); color: var(--on-brand); font-weight: 600; }
+.bar svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.bands { display: grid; gap: 10px; }
+.band { flex-direction: row; justify-content: space-between; padding: 10px 12px; }
+.band canvas { width: min(56%, 250px); height: auto; }
+.frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+.frame { font-size: 12.5px; padding: 10px 4px 8px; }
+.frame canvas { width: 60px; height: 84px; background: #fff; }
+
+/* ── The file ── */
+.get { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; margin: 18px -20px 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); }
+.get .bar label { min-width: 58px; }
+.go { position: relative; overflow: hidden; min-height: 50px; padding: 6px 14px; border: 1px solid var(--go); border-radius: 12px; background: var(--go); color: var(--on-go); font-weight: 700; cursor: pointer; }
+.go::before { content: ""; position: absolute; inset: 0; width: calc(var(--done, 0) * 100%); background: var(--brand); opacity: 0.75; }
+.go span { position: relative; }
+.go:disabled { cursor: progress; }
+.told { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
+.told:empty { display: none; }
+.told a { color: var(--brand); font-weight: 600; }
+
+.big { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 16px; border: 0; background: rgba(10, 11, 16, 0.86); overflow: auto; }
+.big canvas { display: block; width: min(100%, 900px); height: auto; margin: 0 auto; background: #fff; cursor: zoom-out; }
+.big button { position: sticky; top: 0; float: inline-start; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 26px; line-height: 1; cursor: pointer; }
+footer { max-width: 1180px; margin: 0 auto; padding: 16px 20px 28px; color: var(--muted); font-size: 14px; }
+.none { padding: 20px; text-align: center; }
+
+@media (max-width: 480px) {
+  .papers { grid-template-columns: repeat(2, 1fr); }
+  .bar[data-align] label { flex-direction: column; gap: 2px; font-size: 13px; padding: 6px 2px; }
+}
+@media (min-width: 920px) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); column-gap: 28px; align-items: start; padding-bottom: 28px; }
+  #choices { order: 0; }
+  .side { display: block; order: 1; position: sticky; top: 0; padding-top: 18px; }
+  .preview { position: static; margin: 0; padding: 16px 14px 10px; border: 1px solid var(--border); border-radius: 16px; }
+  .sheet canvas { height: clamp(300px, calc(100vh - 412px), 640px); }
+  .get { position: static; margin: 12px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 16px; }
+  fieldset { padding: 20px 22px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .wait::after { animation-duration: 4s; } }
