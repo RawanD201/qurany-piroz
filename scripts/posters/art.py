@@ -22,11 +22,27 @@ def txt(x, y, s, size, fill, font=V, weight=900):
     return f'<text x="{x}" y="{y}" text-anchor="middle" direction="rtl" font-family="{font}" font-weight="{weight}" font-size="{size}" fill="{fill}">{s}</text>'
 
 
-def moon(x, y, r, part, dark='#222b5a', light='#fdf3d0'):
-    """part: 0 new, .5 full, 1 new again; the growing moon is lit on the right."""
-    ph = part * 2 * math.pi; k = math.cos(ph); up = ph < math.pi
-    return (f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{dark}"/><path d="M{x:.2f} {y - r:.2f}A{r} {r} 0 0 {int(up)} {x:.2f} {y + r:.2f}'
-            f'A{abs(k) * r:.3f} {r} 0 0 {int(k <= 0) if up else int(k > 0)} {x:.2f} {y - r:.2f}Z" fill="{light}"/>')
+# The near side of the moon as the eye sees it, north up, on a circle of radius 1: its seas (x, y, rx, ry, turn), where
+# they are by latitude and longitude, and the bright craters (Tycho, Copernicus, Kepler, Aristarchus).
+SEAS = ((-.74, -.24, .15, .47, 6), (-.23, -.55, .33, .28, -8), (.26, -.47, .19, .17, 0), (.50, -.15, .24, .22, 20), (.82, -.29, .08, .13, 6),
+        (.76, .14, .12, .22, 8), (.55, .27, .11, .11, 0), (-.50, -.10, .19, .17, 0), (-.38, .17, .17, .13, 0), (-.27, .37, .20, .17, 0),
+        (-.58, .41, .11, .12, 0), (.06, -.22, .11, .08, 0), (0, -.84, .40, .05, 0))
+CRATERS = ((-.14, .68, .055), (-.335, -.165, .045), (-.61, -.14, .032), (-.68, -.40, .03))
+
+
+def moon(x, y, r, part, dark='#2a3363', light='#fdf3d0', sea='#cbb98c', glow=True):
+    """The real moon's face. part: 0 new, .5 full, 1 new again; the growing moon is lit on the right."""
+    ph = part * 2 * math.pi; k = math.cos(ph); up = ph < math.pi; i = next(_ids)
+    lit = (f'M0 -1A1 1 0 0 {int(up)} 0 1A{abs(k):.4f} 1 0 0 {int(k <= 0) if up else int(k > 0)} 0 -1Z')
+    seas = ''.join(f'<ellipse cx="{a}" cy="{b}" rx="{c}" ry="{d}" transform="rotate({e} {a} {b})"/>' for a, b, c, d, e in SEAS)
+    # Tycho's rays are what a full moon is known by; they stop short of the edge.
+    rays = ''.join('M{:.3f} {:.3f}L{:.3f} {:.3f}'.format(*pt(-.14, .68, .08, d), *pt(-.14, .68, n, d)) for d, n in ((-62, .42), (-24, .5), (8, .62), (38, .46), (74, .4), (120, .2), (215, .2)))
+    spots = ''.join(f'<circle cx="{a}" cy="{b}" r="{c}"/>' for a, b, c in CRATERS)
+    halo = ''.join(f'<path d="{lit}" fill="none" stroke="{light}" stroke-width="{w}" stroke-linejoin="round" opacity="{o}"/>' for w, o in ((.34, .10), (.18, .16))) if glow and .04 < part < .96 else ''
+    return (f'<g transform="translate({x:.2f} {y:.2f}) scale({r})">{halo}<clipPath id="m{i}"><circle r="1"/></clipPath><clipPath id="l{i}"><path d="{lit}"/></clipPath>'
+            f'<circle r="1" fill="{dark}"/><g clip-path="url(#m{i})" fill="#0b1130" opacity=".28">{seas}</g>'
+            f'<g clip-path="url(#l{i})"><circle r="1.02" fill="{light}"/><g fill="{sea}">{seas}</g>'
+            f'<path d="{rays}" stroke="#fffdf2" stroke-width=".035" stroke-linecap="round" fill="none"/><g fill="#fffdf2">{spots}</g></g></g>')
 
 
 def bee(x, y, s, rot=-10):
@@ -217,7 +233,7 @@ TILES = [
     ('کاتی نوێژ', t_prayer, '#141a3a', '#fff'), ('تەجوید بە ڕەنگ', t_tajweed, '#fff', '#1b1b20'),
     ('شێوەزاری خۆت', t_dialects, '#18864a', '#fff'), ('کامێرای هانا', t_hana, '#4da446', '#0c2a10'),
     ('مانگ', t_moon, '#0b1130', '#fdf3d0'), ('تاقیکردنەوە', t_quiz, '#ff7aa8', '#34093f'),
-    ('چیرۆکی سێڕەهەندی', t_noah, '#17707a', '#fff'), ('نزاکانی قورئان', t_duas, '#3c1a5e', '#fbeeff'),
+    ('چیڕۆکی سێڕەهەندی', t_noah, '#17707a', '#fff'), ('نزاکانی قورئان', t_duas, '#3c1a5e', '#fbeeff'),
     ('بە زمانی خۆت', t_languages, '#d3ee45', '#1a240a'), ('لە قورئان بپرسە', t_ask, '#4a2fd0', '#fff'), ('شوێنەکانی قورئان', t_places, '#f3c776', '#3b1d0a'),
     ('ڤیدیۆساز', t_video, '#15151a', '#fff'), ('پشکنینی خوێندنەوە', t_recite, '#cdf3de', '#0c3a29'),
     ('گوێ لێ بگرە', t_listen, '#ff7d5c', '#33100a'), ('موسحەف', t_mushaf, '#12306e', '#ffe3a1'),

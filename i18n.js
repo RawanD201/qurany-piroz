@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261231o';
+  var VERSION = '20261231p';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.

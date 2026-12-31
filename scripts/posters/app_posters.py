@@ -4,6 +4,7 @@ The ones that bring them all together are in all_posters.py. Upright ones are 99
 printed on any of them: they hang on lamp posts, where paper tears and falls.
 """
 import math, random
+import art
 from kit import Poster, HERE, V, R
 
 P, L = (99, 210), (210, 99)
@@ -196,7 +197,7 @@ def quiz():
     return p
 
 
-@poster('چیرۆکەکانی قورئان بە سێ ڕەهەندی')
+@poster('چیڕۆکەکانی قورئان بە سێ ڕەهەندی')
 def noah():
     p = Poster(*L, '#ffd08a', '#0b3038')
     wave = lambda y, a, w, c, o=0: f'<path d="M-10 {y}' + ''.join(f'q{w / 4} {-a} {w / 2} 0t{w / 2} 0' for _ in range(int(240 / w) + 1)) + f'V110H-10Z" transform="translate({o} 0)" fill="{c}"/>'
@@ -204,7 +205,7 @@ def noah():
     p.draw('<g transform="translate(166 62.500) rotate(-4) scale(.92)"><path d="M-33 -6H33Q30 14 18 16H-18Q-30 14 -33 -6Z" fill="#7a3e1d"/><path d="M-32 -1H32M-29.5 5H29.5M-25 11H25" stroke="#5b2b12" stroke-width=".9"/><rect x="-19" y="-17" width="38" height="11" fill="#a65a2c"/><path d="M-23 -16.5L-15 -24H15L23 -16.5Z" fill="#5b2b12"/>'
            + ''.join(f'<rect x="{x}" y="-13.6" width="4.4" height="4.4" rx=".6" fill="#ffd08a"/>' for x in (-14.5, -6, 2, 10)) + '</g>')
     p.draw(wave(72, 5, 36, '#17707a', 6) + wave(84, 4.5, 30, '#0d525c', -8))
-    p.text(80, 6.5, 123, 'چیرۆکەکانی قورئان<br>بە سێ ڕەهەندی', 11, 900, lh=1.25, align='right')
+    p.text(80, 6.5, 123, 'چیڕۆکەکانی قورئان<br>بە سێ ڕەهەندی', 11, 900, lh=1.25, align='right')
     p.text(80, 77.5, 123, 'تۆفانەکەی نوح، هاوەڵانی ئەشکەوت، جەنگی بەدر و زیاتر', 4.8, 700, '#fff', align='right', fit=True); p.brand(80, 86, 123, 4.2, '#fff', 'right')
     p.qr(7, 6, 1.55); p.cta(7, 75, 63.5, 6.4, '#fff')
     return p
@@ -249,9 +250,7 @@ def moon():
     r = 5.4
     for d in range(30):
         x, y = 88 - (d % 6) * 15.4, 45.5 + (d // 6) * 14
-        ph = (d + .5) / 29.53 * 2 * math.pi; k = math.cos(ph)   # k: 1 new, -1 full; waxing lights the right side
-        s = 1 if ph < math.pi else -1
-        p.draw(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#222b5a"/><path d="M{x} {y - r}A{r} {r} 0 0 {1 if s > 0 else 0} {x} {y + r}A{abs(k) * r:.3f} {r} 0 0 {(0 if k > 0 else 1) if s > 0 else (1 if k > 0 else 0)} {x} {y - r}Z" fill="#fdf3d0"/>')
+        p.draw(art.moon(x, y, r, (d + .5) / 29.53))
     p.qr(18.75, 114, 1.5); p.cta(8, 178.5, 83, 7.2, sub='#aeb8ea'); p.brand(0, 197, 99, 3.9)
     return p
 

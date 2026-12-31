@@ -81,6 +81,7 @@ KURDISH = re.compile('[ڕڵۆێەڤ]')
 
 
 def waw(s):
+    s = s.replace('چیر' 'ۆک', 'چیڕۆک')   # with ڕ, as on the whole site; the books may not have it
     for old, new in WAW:
         s = s.replace(old, new)
 

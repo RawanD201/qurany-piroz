@@ -27,7 +27,8 @@ The dictionary is written letter by letter, so this section grows with it. The b
   carry its `generator` mark).
 - **No mark before «و»:** `waw()` in the script takes out a comma before the conjunction «و» in the Kurdish text, and
   after a mark that must stay (؛ … ؟ !) goes on with «هەروەها»; `WAW` holds the places worded by hand. Arabic
-  quotations keep theirs. The books may still have these marks, so here an article can differ from the book.
+  quotations keep theirs. The books may still have these marks, so here an article can differ from the book. It also writes
+  «چیڕۆک» with ڕ, as the whole site does.
 - **Search page:** `hevi/index.html` is written by hand and only reads `data/`. The root list loads
   at once (about 0.5 MB); the article texts (about 8 MB, much less compressed) are fetched the first
   time a search needs them. The search ignores vowel marks, kashida, hamza seats, Hebrew and Syriac

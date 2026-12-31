@@ -68,7 +68,10 @@ def middle(p, r=33, ink='#1b1b20'):
 @sticker('مانگ')
 def moons():
     p = disc('#0b1130', '#fdf3d0')
-    for i in range(22): p.draw(moon(*pt(C, C, RING, -i * 360 / 22), 3.8, ((i + 11) % 22 + .01) / 22))
+    # Full at the top, and the thin crescents on both sides of the new moon at the bottom.
+    for i in range(16): p.draw(moon(*pt(C, C, RING, -i * 22.5), 4, (i / 16 + .5) % 1))
+    for i in range(16):   # stars between them
+        for d, r, s in ((9, 2.9, .3), (13.2, -2.6, .22)): x, y = pt(C, C, RING + r, i * 22.5 + d); p.draw(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{s}" fill="#fdf3d0"/>')
     middle(p); return p
 
 
@@ -114,11 +117,11 @@ def hana():
     p.foot(54.6, 42.4, 32.8, 4, '#fff'); return p
 
 
-@sticker('چیرۆکەکانی قورئان')
+@sticker('چیڕۆکەکانی قورئان')
 def noah():
     p = wide('#ffd08a', '#0b3038')
     p.draw('<circle cx="58" cy="25" r="5.500" fill="#ff8f5a"/>' + wave(33, 2, 20, '#2b8c93', -8, 100, 60) + ark(73, 31, .43) + wave(37, 2, 17, '#17707a', -4, 100, 60) + wave(41.5, 1.8, 15, '#0d525c', -9, 100, 60)); left(p)
-    p.text(54.6, 6.4, 32.8, 'چیرۆکەکانی قورئان', 5.6, 900, lh=1.3, fit=True); p.text(54.6, 11.8, 32.8, 'بە سێ ڕەهەندی', 4.6, 900, lh=1.3, fit=True)
+    p.text(54.6, 6.4, 32.8, 'چیڕۆکەکانی قورئان', 5.6, 900, lh=1.3, fit=True); p.text(54.6, 11.8, 32.8, 'بە سێ ڕەهەندی', 4.6, 900, lh=1.3, fit=True)
     p.foot(54.6, 42.8, 32.8, 4, '#fff'); return p
 
 
