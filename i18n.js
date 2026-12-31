@@ -36,7 +36,7 @@
 
   // Bumped with every change to this file or to the tables in /i18n/ (the pages load this file
   // as /i18n.js?v=… with the same value, and it loads the tables with it).
-  var VERSION = '20261231n';
+  var VERSION = '20261231o';
 
   // Menu order: the app's own — Kurdish and its dialects first, then the other languages the
   // app is available in.
@@ -440,6 +440,9 @@
     'donations.postersBody': 'پۆستەرێک دابەزێنە، بە A3 یان A4 چاپی بکە و لە شوێنکارەکەت دایبنێ. کیوئاڕکۆدەکەی ئەم پەڕەیە دەکاتەوە.',
     'index.posters': 'پۆستەرەکانی بەرنامەکە',
     'index.postersBody': 'پۆستەرێک دابەزێنە، چاپی بکە و لە شوێنێکی گشتی دایبنێ. کیوئاڕکۆدەکەی ئەم پەڕەیە دەکاتەوە، تا خەڵک لێرەوە بەرنامەکە دابەزێنن.',
+    'stickers.name': 'ستیکەری {n}',
+    'index.stickers': 'ستیکەرەکانی بەرنامەکە',
+    'index.stickersBody': 'هەر فایلێک پەڕەیەکی A4ـە و پڕە لە یەک ستیکەر. لەسەر کاغەزی ستیکەر چاپی بکە، بەسەر هێڵەکاندا بیبڕە و بیلکێنە.',
     'donations.months': [
       'کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران',
       'تەمووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'
@@ -581,6 +584,9 @@
     'donations.postersBody': 'Download a poster, print it in A3 or A4 and put it up where you work. Its QR code opens this page. The posters are in Kurdish.',
     'index.posters': 'Posters of the app',
     'index.postersBody': 'Download a poster, print it and put it up in a public place. Its QR code opens this page, where people can download the app. The posters are in Kurdish.',
+    'stickers.name': 'Sticker {n}',
+    'index.stickers': 'Stickers of the app',
+    'index.stickersBody': 'Each file is an A4 sheet filled with one sticker. Print it on sticker paper, cut along the lines and stick them up. The stickers are in Kurdish.',
     'donations.months': [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
@@ -723,6 +729,9 @@
     'donations.postersBody': 'کوئی پوسٹر ڈاؤن لوڈ کریں، اسے A3 یا A4 پر پرنٹ کریں اور اپنے کام کی جگہ پر لگائیں۔ اس کا QR کوڈ یہی صفحہ کھولتا ہے۔ پوسٹر کردی زبان میں ہیں۔',
     'index.posters': 'ایپ کے پوسٹر',
     'index.postersBody': 'کوئی پوسٹر ڈاؤن لوڈ کریں، اسے پرنٹ کریں اور کسی عوامی جگہ پر لگائیں۔ اس کا QR کوڈ یہی صفحہ کھولتا ہے، جہاں سے لوگ ایپ ڈاؤن لوڈ کر سکتے ہیں۔ پوسٹر کردی زبان میں ہیں۔',
+    'stickers.name': 'اسٹیکر {n}',
+    'index.stickers': 'ایپ کے اسٹیکر',
+    'index.stickersBody': 'ہر فائل A4 کا ایک صفحہ ہے جو ایک ہی اسٹیکر سے بھرا ہے۔ اسے اسٹیکر پیپر پر پرنٹ کریں، لکیروں پر کاٹیں اور چپکا دیں۔ اسٹیکر کردی زبان میں ہیں۔',
     'donations.months': [
       'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
       'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
@@ -864,6 +873,9 @@
     'donations.postersBody': 'حمّل ملصقًا واطبعه بمقاس A3 أو A4 وعلّقه في مكان عملك. رمز QR الموجود عليه يفتح هذه الصفحة. الملصقات باللغة الكردية.',
     'index.posters': 'ملصقات التطبيق',
     'index.postersBody': 'حمّل ملصقًا واطبعه وعلّقه في مكان عام. رمز QR الموجود عليه يفتح هذه الصفحة ليحمّل الناس التطبيق منها. الملصقات باللغة الكردية.',
+    'stickers.name': 'الملصق الصغير {n}',
+    'index.stickers': 'ملصقات صغيرة للتطبيق',
+    'index.stickersBody': 'كل ملف صفحة A4 مليئة بنسخ من ملصق صغير واحد. اطبعها على ورق لاصق وقصّها على الخطوط ثم ألصقها. الملصقات باللغة الكردية.',
     'donations.months': [
       'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
       'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
@@ -1005,6 +1017,9 @@
     'donations.postersBody': 'یک پوستر را دانلود کنید، در اندازهٔ A3 یا A4 چاپ کنید و در محل کارتان نصب کنید. کد QR آن همین صفحه را باز می‌کند. پوسترها به زبان کردی هستند.',
     'index.posters': 'پوسترهای برنامه',
     'index.postersBody': 'یک پوستر را دانلود کنید، چاپ کنید و در مکانی عمومی نصب کنید. کد QR آن همین صفحه را باز می‌کند تا مردم برنامه را از اینجا دانلود کنند. پوسترها به زبان کردی هستند.',
+    'stickers.name': 'برچسب {n}',
+    'index.stickers': 'برچسب‌های برنامه',
+    'index.stickersBody': 'هر فایل یک صفحهٔ A4 پر از یک برچسب است. آن را روی کاغذ برچسبی چاپ کنید، از روی خط‌ها ببرید و بچسبانید. برچسب‌ها به زبان کردی هستند.',
     'donations.months': [
       'ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن',
       'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'
@@ -1146,6 +1161,9 @@
     'donations.postersBody': 'Bir afiş indirin, A3 veya A4 olarak yazdırın ve iş yerinize asın. Üzerindeki QR kod bu sayfayı açar. Afişler Kürtçedir.',
     'index.posters': 'Uygulamanın afişleri',
     'index.postersBody': 'Bir afiş indirin, yazdırın ve herkese açık bir yere asın. Üzerindeki QR kod bu sayfayı açar; insanlar uygulamayı buradan indirebilir. Afişler Kürtçedir.',
+    'stickers.name': 'Çıkartma {n}',
+    'index.stickers': 'Uygulamanın çıkartmaları',
+    'index.stickersBody': 'Her dosya, tek bir çıkartmayla dolu bir A4 sayfasıdır. Yapışkanlı kâğıda yazdırın, çizgilerden kesin ve yapıştırın. Çıkartmalar Kürtçedir.',
     'donations.months': [
       'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
       'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'

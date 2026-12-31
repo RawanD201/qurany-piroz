@@ -122,6 +122,9 @@ QPI18n.register('es', {
   "donations.postersBody": "Descargue un cartel, imprímalo en A3 o A4 y colóquelo en su lugar de trabajo. Su código QR abre esta página. Los carteles están en kurdo.",
   "index.posters": "Carteles de la aplicación",
   "index.postersBody": "Descargue un cartel, imprímalo y colóquelo en un lugar público. Su código QR abre esta página, desde donde se puede descargar la aplicación. Los carteles están en kurdo.",
+  "stickers.name": "Pegatina {n}",
+  "index.stickers": "Pegatinas de la aplicación",
+  "index.stickersBody": "Cada archivo es una hoja A4 llena de una misma pegatina. Imprímala en papel adhesivo, recorte por las líneas y péguelas. Las pegatinas están en kurdo.",
   "donations.months": [
     "Enero",
     "Febrero",

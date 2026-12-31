@@ -122,6 +122,9 @@ QPI18n.register('fr', {
   "donations.postersBody": "Téléchargez une affiche, imprimez-la en A3 ou A4 et accrochez-la sur votre lieu de travail. Son code QR ouvre cette page. Les affiches sont en kurde.",
   "index.posters": "Affiches de l’application",
   "index.postersBody": "Téléchargez une affiche, imprimez-la et accrochez-la dans un lieu public. Son code QR ouvre cette page, d’où l’on peut télécharger l’application. Les affiches sont en kurde.",
+  "stickers.name": "Autocollant {n}",
+  "index.stickers": "Autocollants de l’application",
+  "index.stickersBody": "Chaque fichier est une feuille A4 remplie d’un même autocollant. Imprimez-la sur du papier autocollant, découpez le long des lignes et collez. Les autocollants sont en kurde.",
   "donations.months": [
     "Janvier",
     "Février",

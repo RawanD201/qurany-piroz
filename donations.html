@@ -19,8 +19,9 @@
     <!-- ?v= is bumped whenever i18n.js changes. Cloudflare hands the file to browsers with a
          4-hour cache while the HTML itself is never cached, so without it a freshly deployed page
          can run against a stale copy and print raw keys ("donations.campaigns") until it expires. -->
-    <script src="/i18n.js?v=20261231n"></script>
+    <script src="/i18n.js?v=20261231o"></script>
 
+    <link rel="stylesheet" href="/posters.css?v=20261231c">
     <style media="screen">
       :root {
         --brand: #A97D19;
@@ -127,7 +128,7 @@
 
       .muted { color: var(--muted); }
 
-      /* The posters that can be downloaded and hung up: three side by side, each one a link to its PDF. */
+      /* The posters that can be downloaded and hung up: three side by side. A click shows one large (posters.js). */
       .posters-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -155,27 +156,22 @@
         box-shadow: 0 0 0 1px var(--border);
       }
 
-      .poster__get {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        max-width: 100%;
-        padding: 6px 9px;
-        border-radius: 999px;
+      .poster__open {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
         background: color-mix(in srgb, var(--brand) 16%, transparent);
         color: var(--brand-dark);
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.4;
       }
 
-      .poster__get svg { flex: none; width: 14px; height: 14px; }
-      .poster:hover .poster__get { background: color-mix(in srgb, var(--brand) 28%, transparent); }
+      .poster__open svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+      .poster:hover .poster__open { background: color-mix(in srgb, var(--brand) 28%, transparent); }
       .poster:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
       @media (prefers-color-scheme: dark) {
-        .poster__get { color: var(--brand); }
+        .poster__open { color: var(--brand); }
       }
       .small { font-size: 13px; }
 
@@ -674,7 +670,7 @@
       © قورئانی پیرۆز — پەڕتووکی خودا.
     </footer>
 
-    <script src="/posters.js?v=20261231b"></script>
+    <script src="/posters.js?v=20261231c"></script>
     <script type="module">
       import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 

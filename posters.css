@@ -1,0 +1,100 @@
+/* A poster, large, before it is downloaded (posters.js opens it; the front page and /donations load it).
+   It fills the screen; its colours are the page's own. */
+.poster-view {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.poster-view[open] {
+  display: grid;
+  grid-template: 60px minmax(0, 1fr) 84px / minmax(64px, 1fr) auto minmax(64px, 1fr);
+  grid-template-areas: ". name close" "back picture on" ". get .";
+  align-items: center;
+  justify-items: center;
+}
+
+.poster-view::backdrop { background: var(--bg); }
+html:has(.poster-view[open]) { overflow: hidden; }
+
+.poster-view__name { grid-area: name; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; outline: 0; }
+
+/* As tall as the room between the two bars, or as wide as the room between the arrows. The small
+   picture from the page lies behind the large one until that has arrived. */
+.poster-view__picture {
+  grid-area: picture;
+  display: block;
+  width: min(100vw - 144px, (100vh - 144px) * var(--ratio));
+  width: min(100vw - 144px, (100dvh - 144px) * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+  background-size: 100% 100%;
+  color: transparent;
+  touch-action: pan-y;
+}
+
+/* Already cut out, with its own white edge. */
+.poster-view__picture--sticker { border-radius: 0; box-shadow: none; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.3)); }
+
+.poster-view button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.poster-view button:hover { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
+.poster-view button:disabled { visibility: hidden; }
+.poster-view svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.poster-view__close { grid-area: close; justify-self: end; margin-inline-end: 8px; }
+.poster-view__step[data-by="-1"] { grid-area: back; }
+.poster-view__step[data-by="1"] { grid-area: on; }
+[dir="rtl"] .poster-view__step svg { transform: scaleX(-1); }
+
+.poster-view__get {
+  grid-area: get;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.poster-view__get:hover { background: var(--brand-dark); }
+.poster-view__get svg { width: 20px; height: 20px; stroke-width: 2.4; }
+
+.poster-view button:focus-visible,
+.poster-view__get:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+/* On a phone the picture takes the whole width, and the arrows stand on either side of the button. */
+@media (max-width: 640px) {
+  .poster-view[open] {
+    grid-template: 56px minmax(0, 1fr) calc(80px + env(safe-area-inset-bottom)) / 64px minmax(0, 1fr) 64px;
+    grid-template-areas: ". name close" "picture picture picture" "back get on";
+  }
+  .poster-view__picture {
+    width: min(100vw - 32px, (100vh - 144px - env(safe-area-inset-bottom)) * var(--ratio));
+    width: min(100vw - 32px, (100dvh - 144px - env(safe-area-inset-bottom)) * var(--ratio));
+  }
+}

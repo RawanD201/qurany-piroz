@@ -26,6 +26,8 @@ FONTS = ('Vazirmatn', 'Rabar_008', 'HelveticaNeue', 'KohinoorBangla', 'KohinoorD
 
 
 class Poster:
+    MIN = 1.4   # the smallest square of the code, mm
+
     def __init__(self, w, h, bg, ink):
         self.w, self.h, self.bg, self.ink = w, h, bg, ink
         self.svg, self.html, self.qrs = [], [], []
@@ -43,7 +45,7 @@ class Poster:
     def qr(self, x, y, m, dark='#000', card='#fff', rx=1.1, pad=4, outline=None):
         """x, y is the corner of the white card; the code sits inside it with `pad` (4 or more) clear modules.
         Corners rounder than this, or an outline drawn inward, would eat into that clear margin."""
-        assert pad >= 4 and m >= 1.4
+        assert pad >= 4 and m >= self.MIN
         side = (N + 2 * pad) * m
         if outline:
             o = 1.6

@@ -122,6 +122,9 @@ QPI18n.register('de', {
   "donations.postersBody": "Laden Sie ein Plakat herunter, drucken Sie es in A3 oder A4 und hängen Sie es an Ihrem Arbeitsplatz auf. Der QR-Code darauf öffnet diese Seite. Die Plakate sind auf Kurdisch.",
   "index.posters": "Plakate der App",
   "index.postersBody": "Laden Sie ein Plakat herunter, drucken Sie es und hängen Sie es an einem öffentlichen Ort auf. Der QR-Code darauf öffnet diese Seite, auf der man die App herunterladen kann. Die Plakate sind auf Kurdisch.",
+  "stickers.name": "Sticker {n}",
+  "index.stickers": "Sticker der App",
+  "index.stickersBody": "Jede Datei ist ein A4-Bogen mit lauter gleichen Stickern. Drucken Sie ihn auf Klebepapier, schneiden Sie die Sticker an den Linien aus und kleben Sie sie auf. Die Sticker sind auf Kurdisch.",
   "donations.months": [
     "Januar",
     "Februar",

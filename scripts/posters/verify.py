@@ -25,9 +25,12 @@ def check(item):
                 v = im[int(cy - h):int(cy + h), int(cx - h):int(cx + h)].mean(); inside = 0 <= r < N and 0 <= c < N
                 if inside: bad += (v < 128) != bool(MATRIX[r][c])
                 else: quiet += v < 235
-    small = cv2.resize(im, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
-    read = cv2.QRCodeDetector().detectAndDecode(small)[0]
-    return name, len(info['qr']) == 1 and fits and not bad and not quiet and read == URL, bad, quiet, read, '%.1fx%.1f' % size
+    reads = []
+    for x, y, m in info['qr']:   # one on a poster; as many as there are stickers on a sheet
+        a, b, e = int((x - 4 * m) * s), int((y - 4 * m) * s), int((N + 8) * m * s)
+        reads.append(cv2.QRCodeDetector().detectAndDecode(cv2.resize(im[b:b + e, a:a + e], (480, 480), interpolation=cv2.INTER_AREA))[0])
+    read = f'{reads.count(URL)}/{len(reads)} read'; many = 'sticker' in info
+    return name, (len(reads) > 1 if many else len(reads) == 1) and reads.count(URL) == len(reads) and fits and not bad and not quiet, bad, quiet, read, '%.1fx%.1f' % size
 
 
 if __name__ == '__main__':

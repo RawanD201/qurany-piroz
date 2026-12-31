@@ -122,6 +122,9 @@ QPI18n.register('sv', {
   "donations.postersBody": "Ladda ner en affisch, skriv ut den i A3 eller A4 och sätt upp den på din arbetsplats. QR-koden på den öppnar den här sidan. Affischerna är på kurdiska.",
   "index.posters": "Appens affischer",
   "index.postersBody": "Ladda ner en affisch, skriv ut den och sätt upp den på en offentlig plats. QR-koden på den öppnar den här sidan, där man kan ladda ner appen. Affischerna är på kurdiska.",
+  "stickers.name": "Klistermärke {n}",
+  "index.stickers": "Appens klistermärken",
+  "index.stickersBody": "Varje fil är ett A4-ark fyllt med ett och samma klistermärke. Skriv ut det på klisterpapper, klipp längs linjerna och sätt upp dem. Klistermärkena är på kurdiska.",
   "donations.months": [
     "Januari",
     "Februari",
