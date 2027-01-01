@@ -299,6 +299,8 @@ export class App {
     if (!renderer || !stages || !atmo) return;
     const frameMs = now - this.lastNow;
     this.lastNow = now;
+    // Before anything is drawn: changing the resolution wipes the picture.
+    this.dynRes?.update(frameMs);
     // The guided journey can play faster; the step keeps its cap so the world stays stable.
     const speed = this.mode === 'guided' && this.timeline.playing && !this.dreamOpen ? this.settings.playbackSpeed : 1;
     const dt = Math.min(Math.max(frameMs / 1000, 0) * speed, 0.1);
@@ -339,10 +341,21 @@ export class App {
     const cut = this.mode === 'guided' && !this.dreamOpen ? this.timeline.cut : 0;
     const fade = Math.max(cut, this.transitionFade);
     this.fadeEl.style.opacity = fade > 0.001 ? fade.toFixed(3) : '0';
+    this.draw();
+  }
 
-    renderer.toneMappingExposure = atmo.exposure;
+  private draw(): void {
+    const { renderer, atmosphere } = this;
+    if (!renderer || !atmosphere) return;
+    renderer.toneMappingExposure = atmosphere.exposure;
     this.picture?.render(this.scene, this.camera, this.dynRes?.exhausted ? 'low' : this.quality.level);
-    this.dynRes?.update(frameMs);
+  }
+
+  /** Draws the picture as it stands: a new size or resolution has wiped it, and while paused no frame follows. */
+  private redraw(): void {
+    if (!this.renderer || !this.stages || this.mode === 'loading' || this.disposed) return;
+    this.syncFrame(0);
+    this.draw();
   }
 
   private fillCtx(dt: number): FrameContext {
@@ -709,6 +722,7 @@ export class App {
         }
       });
     }
+    if (!this.running) this.redraw();
     if (structural) this.toast(strings().ui.app.toasts.qualityReload, true);
   }
 
@@ -843,6 +857,7 @@ export class App {
     renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.redraw();
   }
 
   // ---------------------------------------------------------------------------

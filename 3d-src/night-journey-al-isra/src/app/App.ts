@@ -389,6 +389,8 @@ export class App {
     if (!renderer || !m) return;
     const frameMs = now - this.lastNow;
     this.lastNow = now;
+    // Before anything is drawn: changing the resolution wipes the picture.
+    this.dynRes?.update(frameMs);
     // The guided journey can play faster; the step keeps its cap so the world stays stable.
     const speed = this.mode === 'guided' && this.timeline.playing ? this.settings.playbackSpeed : 1;
     const dt = Math.min(Math.max(frameMs / 1000, 0) * speed, 0.1);
@@ -441,17 +443,28 @@ export class App {
       this.shadowEye.copy(this.camera.position);
       this.shadowAge = 0;
     }
-
-    const guided = this.mode === 'guided' && !this.debugView;
-    this.renderScene(renderer, m.atmosphere.exposure * (guided ? this.director.shade : 1));
-    this.dynRes?.update(frameMs);
+    this.draw();
   }
 
-  private renderScene(renderer: WebGLRenderer, exposure: number): void {
+  private draw(): void {
+    const { renderer, m } = this;
+    if (!renderer || !m) return;
+    const guided = this.mode === 'guided' && !this.debugView;
+    const exposure = m.atmosphere.exposure * (guided ? this.director.shade : 1);
     const U = this.uniforms;
     renderer.toneMappingExposure = exposure;
     if (this.post && !this.dynRes?.exhausted) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: 1, sunDir: U.uMoonDir.value, sunColor: U.uMoonColor.value });
     else renderer.render(this.scene, this.camera);
+  }
+
+  /** Draws the picture as it stands: a new size or resolution has wiped it, and while paused no frame follows. */
+  private redraw(): void {
+    if (!this.renderer || !this.m || this.mode === 'loading' || this.disposed) return;
+    this.updateNearPlane();
+    this.updateModules(0);
+    this.updateNames(0);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.draw();
   }
 
   /** Where the shadows were last drawn from, and how many frames ago. */
@@ -920,6 +933,7 @@ export class App {
         }
       });
     }
+    if (!this.running) this.redraw();
     if (structural) this.toast(strings().ui.app.toasts.qualityReload, true);
   }
 
@@ -1071,6 +1085,7 @@ export class App {
     renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.redraw();
   }
 
   // ---------------------------------------------------------------------------

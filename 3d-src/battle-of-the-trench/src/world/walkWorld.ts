@@ -19,6 +19,8 @@ import { beyondPlay } from './layout';
 export const SLOPE_PROBE = 0.4;
 export const SLOPE_MAX = 1.05;
 export const SMALL_STEP = 0.12;
+/** The most the ground may rise or fall within SLOPE_PROBE (m). */
+export const STEEP = SLOPE_PROBE * SLOPE_MAX + SMALL_STEP;
 
 /** Can a walker standing at (x, z) with feet at `feet` step to (nx, nz)? */
 export function canStep(w: Pick<WalkWorld, 'groundHeight'>, x: number, z: number, feet: number, nx: number, nz: number): boolean {
@@ -26,19 +28,25 @@ export function canStep(w: Pick<WalkWorld, 'groundHeight'>, x: number, z: number
   if (h < 1e-6) return true;
   const px = x + ((nx - x) / h) * SLOPE_PROBE;
   const pz = z + ((nz - z) / h) * SLOPE_PROBE;
-  if (Math.abs(w.groundHeight(px, pz) - feet) > SLOPE_PROBE * SLOPE_MAX + SMALL_STEP) return false;
+  if (Math.abs(w.groundHeight(px, pz) - feet) > STEEP) return false;
   return Math.abs(w.groundHeight(nx, nz) - feet) <= Math.max(h, SLOPE_PROBE) * SLOPE_MAX + SMALL_STEP;
+}
+
+/** How much the ground rises or falls within SLOPE_PROBE of (x, z), whichever way one goes (m). */
+export function steepness(w: Pick<WalkWorld, 'groundHeight'>, x: number, z: number): number {
+  const g = w.groundHeight(x, z);
+  let most = 0;
+  for (let a = 0; a < 8; a++) {
+    const nx = x + Math.cos((a * Math.PI) / 4) * SLOPE_PROBE;
+    const nz = z + Math.sin((a * Math.PI) / 4) * SLOPE_PROBE;
+    most = Math.max(most, Math.abs(w.groundHeight(nx, nz) - g));
+  }
+  return most;
 }
 
 /** True if (x, z) is on a slope a walker could not leave in any direction it might need (e.g. a trench wall). */
 export function tooSteep(w: Pick<WalkWorld, 'groundHeight'>, x: number, z: number): boolean {
-  const g = w.groundHeight(x, z);
-  for (let a = 0; a < 8; a++) {
-    const nx = x + Math.cos((a * Math.PI) / 4) * SLOPE_PROBE;
-    const nz = z + Math.sin((a * Math.PI) / 4) * SLOPE_PROBE;
-    if (Math.abs(w.groundHeight(nx, nz) - g) > SLOPE_PROBE * SLOPE_MAX + SMALL_STEP) return true;
-  }
-  return false;
+  return steepness(w, x, z) > STEEP;
 }
 
 /** Something that blocks walking depending on the story (tents, a gate). */

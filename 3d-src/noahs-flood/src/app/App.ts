@@ -359,6 +359,8 @@ export class App {
     if (!renderer || !m) return;
     const frameMs = now - this.lastNow;
     this.lastNow = now;
+    // Before anything is drawn: changing the resolution wipes the picture.
+    this.dynRes?.update(frameMs);
     // The guided journey can play faster; the step keeps its cap so the world stays stable.
     const speed = this.mode === 'guided' && this.timeline.playing ? this.settings.playbackSpeed : 1;
     const dt = Math.min(Math.max(frameMs / 1000, 0) * speed, 0.1);
@@ -431,17 +433,29 @@ export class App {
 
     // Eye adaptation between the storm outside and the lamplight in the ark.
     this.interiorDim = damp(this.interiorDim, this.viewer.inHold ? 1 : 0, 2.5, dt);
+    this.draw();
+  }
+
+  private draw(): void {
+    const { renderer, m } = this;
+    if (!renderer || !m) return;
     const exposure = lerp(m.atmosphere.exposure, 1.05, this.interiorDim);
     if (this.post && !this.dynRes?.exhausted) {
       this.postFrame.exposure = exposure;
-      this.postFrame.storm = env.storm;
+      this.postFrame.storm = this.timeline.env.storm;
       this.postFrame.interior = this.interiorDim;
       this.post.render(this.scene, this.camera, this.postFrame);
     } else {
       renderer.toneMappingExposure = exposure;
       renderer.render(this.scene, this.camera);
     }
-    this.dynRes?.update(frameMs);
+  }
+
+  /** Draws the picture as it stands: a new size or resolution has wiped it, and while paused no frame follows. */
+  private redraw(): void {
+    if (!this.renderer || !this.m || this.mode === 'loading' || this.disposed) return;
+    this.updateModules(0);
+    this.draw();
   }
 
   /** The timeline's jump count when the world last took up its positions. */
@@ -848,6 +862,7 @@ export class App {
     }
     m.atmosphere.setQuality?.(q);
     m.water.setQuality?.(q);
+    if (!this.running) this.redraw();
     if (structural) this.toast(strings().ui.app.toasts.qualityReload, true);
   }
 
@@ -1003,6 +1018,7 @@ export class App {
     renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.redraw();
   }
 
   // ---------------------------------------------------------------------------

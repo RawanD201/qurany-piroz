@@ -103,6 +103,7 @@ node scripts/fetch-locale-quran.mjs   # reads ~/Downloads/E_Hevi.db (or --db / H
 Walking, looking and zooming are the Haram explorer’s own (`/haram/`), the same in every
 simulation: `src/controls/haram/` is a copy of `../shared-controls/haram/`, whose README lists the
 keys and gestures and says how to change them everywhere at once.
+Whoever walks against something goes on along it, at whatever angle it stands (`src/controls/slide.ts`).
 
 Nothing goes through anything (`src/controls/solid/`, a copy of `../shared-controls/solid/` with
 `crowd.ts` added): the visitor, every camera, the people, the flocks and the she-camel keep out of
