@@ -282,7 +282,8 @@ export const WADI = polyline('wadi', 'road', 9, [
 /** 0 away from the wadi .. 1 on its floor. */
 export function wadiDepth(x: number, z: number): number {
   if (x < -1200 || x > 380 || z > 30 || z < -480) return 0;
-  const hit = closestOnPolyline(WADI, x, z);
+  // Floods have carried its bed from side to side.
+  const hit = closestOnPolyline(WADI, x + (fbm2(x / 64 + 9, z / 64, 2, 713) - 0.5) * 34, z + (fbm2(x / 64, z / 64 + 9, 2, 714) - 0.5) * 34);
   // It winds within its banks, and the banks are cut back unevenly.
   const half = 6 + 5 * fbm2(x / 30 + 3, z / 30, 2, 711);
   const cut = 1 - smoothstep(half, half + 17 + 9 * fbm2(x / 47, z / 47 + 5, 2, 712), hit.d);

@@ -4,7 +4,7 @@
  * files) and deterministic.
  *
  *   noise  — R, G: soft fractal noise · B: cell distance · A: fine grain
- *   ground — RG: surface normal · B: height · A: pebble mask
+ *   ground — RG: surface normal · B: shade of the soil · A: stones, 0 between them, else their tone (0.35..1)
  *   rock   — RG: surface normal · B: height · A: 1 = open face, 0 = crack
  *   water  — RG: ripple normal · B: lacy foam pattern · A: ripple height
  */
@@ -156,6 +156,65 @@ class TileCells {
   }
 }
 
+/**
+ * Broken stones strewn over a tile: angular, each turned its own way, with its own size
+ * and tone. `at` returns how high one stands at a place (0 between them); `tone` and
+ * `rank` (0..1) belong to the stone found there.
+ */
+class TileStones {
+  private readonly s: Float32Array;
+  tone = 0;
+  rank = 1;
+  /** 0..1: how close a place beside a stone lies to it, where its shade falls and dirt gathers. */
+  foot = 0;
+
+  constructor(private readonly n: number, seed: number, private readonly small: number, private readonly large: number) {
+    const rand = createRng(seed);
+    this.s = new Float32Array(n * n * 8);
+    for (let i = 0; i < n * n; i++) {
+      const a = rand() * TAU;
+      // Many small ones to every large one.
+      const r = small + (large - small) * Math.pow(rand(), 2.4);
+      this.s.set([0.3 + rand() * 0.4, 0.3 + rand() * 0.4, Math.cos(a), Math.sin(a), 1 / r, 1 / (r * (0.6 + rand() * 0.4)), rand(), rand()], i * 8);
+    }
+  }
+
+  at(u: number, v: number, rough: number): number {
+    const { n, s } = this;
+    const x = u * n;
+    const y = v * n;
+    const xi = Math.floor(x);
+    const yi = Math.floor(y);
+    let top = 0;
+    this.foot = 0;
+    for (let j = -1; j <= 1; j++) {
+      for (let i = -1; i <= 1; i++) {
+        const k = ((((yi + j) % n) + n) % n) * n * 8 + ((((xi + i) % n) + n) % n) * 8;
+        const dx = x - xi - i - s[k];
+        const dy = y - yi - j - s[k + 1];
+        const p = Math.abs(dx * s[k + 2] + dy * s[k + 3]) * s[k + 4];
+        const q = Math.abs(dy * s[k + 2] - dx * s[k + 3]) * s[k + 5];
+        // An octagon with two long sides: broken, not rolled.
+        const d = Math.max(p, q, (p + q) * (0.66 + s[k + 6] * 0.12)) + rough;
+        if (d >= 1) {
+          const foot = 1 - (d - 1) / 0.45;
+          if (foot > this.foot && top <= 0) {
+            this.foot = foot;
+            this.rank = s[k + 7];
+          }
+          continue;
+        }
+        const h = Math.min(1, (1 - d) * 2.6) * (0.55 + 0.45 * (1 - d)) * (this.small / this.large + 0.5 / (s[k + 4] * this.large));
+        if (h <= top) continue;
+        top = h;
+        this.tone = s[k + 6];
+        this.rank = s[k + 7];
+      }
+    }
+    return top;
+  }
+}
+
 function toTexture(data: Uint8Array, size: number, anisotropy: number): DataTexture {
   const t = new DataTexture(data, size, size, RGBAFormat, UnsignedByteType);
   t.wrapS = RepeatWrapping;
@@ -170,8 +229,9 @@ function toTexture(data: Uint8Array, size: number, anisotropy: number): DataText
 
 const byte = (v: number): number => Math.round(clamp01(v) * 255);
 
-/** Packs a height field's normal (RG), the height (B) and an extra channel (A). */
-function packHeight(size: number, height: Float32Array, blue: Float32Array, alpha: Float32Array, strength: number): Uint8Array {
+/** Packs a height field's normal (RG), the height (B) and an extra channel (A). `steep`: how strong the relief is, whatever the size. */
+function packHeight(size: number, height: Float32Array, blue: Float32Array, alpha: Float32Array, steep: number): Uint8Array {
+  const strength = (steep * size) / 256;
   const data = new Uint8Array(size * size * 4);
   for (let y = 0; y < size; y++) {
     const yu = ((y + 1) % size) * size;
@@ -197,7 +257,6 @@ export function createDetailTextures(size = 256): DetailTextures {
   const na = new TileNoise(101);
   const nb = new TileNoise(202);
   const cells8 = new TileCells(8, 303);
-  const cells18 = new TileCells(18, 404);
 
   // --- noise
   const noise = new Uint8Array(N * 4);
@@ -212,7 +271,10 @@ export function createDetailTextures(size = 256): DetailTextures {
     }
   }
 
-  // --- ground: clods, grit and small stones
+  // --- ground: clods, grit, and broken stones from the size of a hand to that of a lentil
+  const sizes = [new TileStones(9, 404, 0.1, 0.34), new TileStones(21, 405, 0.14, 0.38), new TileStones(46, 406, 0.18, 0.42)];
+  const common = [0.3, 0.42, 0.62];
+  const weight = [0.5, 0.26, 0.13];
   const lumpy = new TileCells(15, 505);
   const h = new Float32Array(N);
   const b = new Float32Array(N);
@@ -222,16 +284,25 @@ export function createDetailTextures(size = 256): DetailTextures {
     for (let x = 0; x < size; x++, k++) {
       const u = x / size;
       const soft = na.fbm(u, v, 6, 5, 0.62);
-      const [f1] = cells18.at(u + soft * 0.01, v);
-      const stone = 1 - smoothstep(0.1, 0.27, f1 + nb.at(u * 24, v * 24, 24) * 0.12);
-      const keep = nb.at(u * 9 + 3.3, v * 9, 9) > 0.12 ? 1 : 0;
-      const s = stone * keep;
       const grit = nb.fbm(u + 0.4, v, 40, 3, 0.7);
+      // They lie thicker here and thinner there; the largest on top.
+      const drift = nb.at(u * 5 + 3.3, v * 5, 5) * 0.34;
+      let stone = 0;
+      let tone = 0;
+      let foot = 0;
+      for (let q = 0; q < 3; q++) {
+        const s = sizes[q].at(u, v, grit * 0.1);
+        if (sizes[q].rank > common[q] + drift) continue;
+        if (s <= 0) foot = Math.max(foot, sizes[q].foot * (q === 2 ? 0.6 : 1));
+        if (s * weight[q] <= stone) continue;
+        stone = s * weight[q];
+        tone = (0.35 + 0.65 * sizes[q].tone) * smoothstep(0.02, 0.16, s);
+      }
       const clod = lumpy.face(u + soft * 0.02, v + soft * 0.02);
       const gap = smoothstep(0.0, 0.16, lumpy.out[1] - lumpy.out[0]);
-      h[k] = soft * 0.42 + s * 0.4 + grit * 0.2 + clod * 0.1 + gap * 0.06;
-      b[k] = clamp01(0.5 + soft * 0.42 + grit * 0.42 + clod * 0.1 - (1 - gap) * 0.14);
-      a[k] = s;
+      h[k] = soft * 0.34 + stone * 0.62 + grit * 0.13 * (1 - Math.min(1, stone * 3)) + clod * 0.05 + gap * 0.03;
+      b[k] = clamp01(0.54 + soft * 0.24 + grit * 0.5 + clod * 0.05 - (1 - gap) * 0.05 - (stone > 0 ? 0 : foot * foot * 0.3));
+      a[k] = tone;
     }
   }
   const ground = packHeight(size, h, b, a, 5.5);
@@ -255,8 +326,8 @@ export function createDetailTextures(size = 256): DetailTextures {
       // Not every joint has opened.
       const opened = smoothstep(-0.25, 0.2, nb.at(u * 4 + 0.6, v * 4, 4));
       const crack = Math.min(1 - (1 - ca) * (0.35 + 0.65 * opened), 1 - (1 - cb) * 0.6 * opened);
-      h[k] = fa * 0.42 + fb * 0.24 + fc * 0.07 + rough * 0.3 + crack * 0.14;
-      b[k] = clamp01(0.5 + fa * 0.16 + fb * 0.13 + fc * 0.08 + rough * 0.42 - (1 - crack) * 0.12);
+      h[k] = fa * 0.5 + fb * 0.33 + fc * 0.15 + rough * 0.17 + crack * 0.16;
+      b[k] = clamp01(0.5 + fa * 0.2 + fb * 0.18 + fc * 0.14 + rough * 0.3 - (1 - crack) * 0.16);
       a[k] = crack;
     }
   }

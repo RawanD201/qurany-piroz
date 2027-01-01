@@ -15,11 +15,13 @@ vec3 throughAir(float up) { return pow(vec3(10.0), vec3(-0.056, -0.088, -0.14) *
 float cloudVeil(vec3 d) {
   vec2 p = d.xz / (d.y + 0.16);
   vec2 q = vec2(p.x * 0.8 - p.y * 0.6, p.x * 0.6 + p.y * 0.8);
-  vec2 warp = texture2D(uNoiseTex, q * 0.05).rg - 0.5;
-  float w = texture2D(uNoiseTex, q * vec2(0.055, 0.19) + warp * 0.14 + uTime * vec2(0.00035, 0.0002)).r;
-  w = w * 0.6 + texture2D(uNoiseTex, q * vec2(0.17, 0.62) + warp * 0.22).g * 0.4;
-  float where = texture2D(uNoiseTex, q * 0.021 + 0.37).g;
-  return smoothstep(0.47, 0.9, w + (where - 0.5) * 0.5) * smoothstep(0.015, 0.16, d.y);
+  // Curled filaments in scattered patches, not long straight rays.
+  vec2 warp = texture2D(uNoiseTex, q * 0.043).rg - 0.5;
+  warp += (texture2D(uNoiseTex, q * 0.13 + warp * 0.4).gr - 0.5) * 0.35;
+  float w = texture2D(uNoiseTex, q * vec2(0.075, 0.17) + warp * 0.34 + uTime * vec2(0.00035, 0.0002)).r;
+  w = w * 0.56 + texture2D(uNoiseTex, q * vec2(0.21, 0.52) + warp * 0.8).g * 0.3 + texture2D(uNoiseTex, q * vec2(0.5, 1.15) + warp * 1.7).r * 0.14;
+  float where = texture2D(uNoiseTex, q * 0.027 + 0.37).g;
+  return smoothstep(0.46, 0.84, w + (where - 0.53) * 0.95) * smoothstep(0.015, 0.16, d.y);
 }
 `;
 

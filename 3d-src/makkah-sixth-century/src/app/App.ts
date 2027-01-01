@@ -227,7 +227,7 @@ export class App {
     this.scene.add(makkah.object);
 
     await step(0.58, s.plants);
-    const vegetation = new Vegetation({ quality: q, uniforms: u, taken: makkah.obstacles });
+    const vegetation = new Vegetation({ quality: q, uniforms: u, taken: makkah.obstacles, surface: terrain.surface });
     this.scene.add(vegetation.object);
 
     await step(0.68, s.people);

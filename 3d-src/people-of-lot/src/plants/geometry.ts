@@ -135,48 +135,67 @@ function stripped(g: BufferGeometry): BufferGeometry {
   return g;
 }
 
-export function buildPalm(fronds = 19): BufferGeometry {
+/**
+ * A date palm: a trunk armoured with the stumps of old leaves, and a crown of stiff, grey-green
+ * fronds that rise, arch and droop. `simple`: for the far side of a garden.
+ */
+export function buildPalm(fronds = 30, simple = false): BufferGeometry {
   const m = new PlantMesh();
   const rand = createRng(88);
   const H = 9;
-  const bark = srgb(0x7d6a55);
+  const bark = srgb(0x8a7965);
   const pts: V3[] = [];
-  const rows = 22;
+  const rows = simple ? 5 : 20;
   const bend = (t: number): number => Math.pow(t, 2) * 1.1;
   for (let i = 0; i <= rows; i++) pts.push([bend(i / rows), (i / rows) * H, 0]);
-  m.limb(pts, 0.33, 0.2, bark, 8, 0.32);
+  m.limb(pts, 0.3, 0.2, bark, simple ? 5 : 13);
   const top = new Vector3(bend(1), H, 0);
+  // Under the crown the stumps of leaves cut in the last years still stand out.
+  for (let i = 0; i < (simple ? 0 : 26); i++) {
+    const a = i * 2.39996;
+    const y = H - 0.1 - i * 0.045;
+    const x = bend(y / H);
+    const r = 0.17;
+    const out = 0.17 + rand() * 0.1;
+    m.limb([[x + Math.cos(a) * r, y, Math.sin(a) * r], [x + Math.cos(a) * (r + out), y + 0.16 + rand() * 0.1, Math.sin(a) * (r + out)]], 0.07, 0.035, bark, 4);
+  }
 
   const [u0, v0, u1, v1] = LEAF_UV.frond;
-  const green = srgb(0x6d8a3c);
-  const old = srgb(0xa08b52);
-  const frond = (yaw: number, lift: number, len: number, droop: number, color: Color, shade: number): void => {
-    const seg = 7;
+  const green = srgb(0x6a745c);
+  const young = srgb(0x7f8768);
+  const old = srgb(0x8f7d5c);
+  const color = new Color();
+  const frond = (yaw: number, lift: number, len: number, droop: number, c: Color, shade: number): void => {
+    const seg = simple ? 4 : 7;
     const dir = new Vector3(Math.cos(yaw), 0, Math.sin(yaw));
     const side = new Vector3(-dir.z, 0, dir.x);
     const p = new Vector3();
     const n = new Vector3();
+    const up = new Vector3();
     const spine: Vector3[] = [];
-    // Follow the rachis: starts at `lift`, bends down along its length.
+    const turns: number[] = [];
+    // Follow the rib: stiff where it starts, bending more and more toward its tip.
     let ang = lift;
     p.copy(top).addScaledVector(dir, 0.12);
     for (let i = 0; i <= seg; i++) {
       spine.push(p.clone());
+      turns.push(ang);
       p.addScaledVector(dir, (Math.cos(ang) * len) / seg);
       p.y += (Math.sin(ang) * len) / seg;
-      ang -= droop / seg;
+      ang -= (droop / seg) * (0.35 + (1.3 * i) / seg);
     }
-    const half = 0.62;
+    const half = simple ? 0.6 : 0.47;
     let prev: number[] = [];
     for (let i = 0; i <= seg; i++) {
       const t = i / seg;
       const row: number[] = [];
+      // Square to the rib, so that the two rows of leaflets make a V along all of it.
+      up.set(-dir.x * Math.sin(turns[i]), Math.cos(turns[i]), -dir.z * Math.sin(turns[i]));
       for (const s of [-1, 0, 1]) {
-        // The leaflets rise from the rachis in a shallow V.
-        const q = spine[i].clone().addScaledVector(side, s * half);
-        q.y += Math.abs(s) * 0.16 * (1 - t * 1.4);
-        n.set(dir.x * 0.25 * t + side.x * s * -0.35, 1, dir.z * 0.25 * t + side.z * s * -0.35).normalize();
-        row.push(m.vertex(q, n, color, shade * (0.62 + 0.42 * t), u0 + t * (u1 - u0), v0 + (s * 0.5 + 0.5) * (v1 - v0), 1));
+        const q = spine[i].clone().addScaledVector(side, s * half).addScaledVector(up, Math.abs(s) * 0.26 * (1 - t * 0.9));
+        n.copy(up).addScaledVector(side, s * -0.45).addScaledVector(dir, 0.15 * t);
+        n.y += 0.5;
+        row.push(m.vertex(q, n.normalize(), c, shade * (0.56 + 0.48 * t), u0 + t * (u1 - u0), v0 + (s * 0.5 + 0.5) * (v1 - v0), 1));
       }
       if (i > 0) {
         for (let k = 0; k < 2; k++) {
@@ -189,15 +208,18 @@ export function buildPalm(fronds = 19): BufferGeometry {
   };
   for (let i = 0; i < fronds; i++) {
     const tier = i / fronds;
-    frond(i * 2.39996 + rand() * 0.2, 1.25 - tier * 1.35, 3.6 + rand() * 0.9, 1.5 + rand() * 0.5, green, 0.85 + rand() * 0.3);
+    color.copy(young).lerp(green, Math.min(1, tier * 1.8 + rand() * 0.3));
+    frond(i * 2.39996 + rand() * 0.3, 1.36 - tier * 1.55 + (rand() - 0.5) * 0.16, 3.2 + rand() * 1.0 - (tier < 0.12 ? 0.9 : 0), 0.9 + tier * 0.7 + rand() * 0.5, color, 0.8 + rand() * 0.3);
   }
-  // Last year's fronds hang against the trunk.
-  for (let i = 0; i < Math.round(fronds * 0.35); i++) frond(i * 2.39996 + 1, -0.75 - rand() * 0.35, 2.5 + rand() * 0.6, 0.7, old, 0.7 + rand() * 0.2);
-  // Date clusters under the crown.
-  const dates = srgb(0x9a5a24);
-  for (let i = 0; i < 4; i++) {
-    const a = i * 1.7 + 0.4;
-    m.core(new Vector3(top.x + Math.cos(a) * 0.5, H - 0.55, Math.sin(a) * 0.5), new Vector3(0.15, 0.32, 0.15), dates, 1);
+  // A few dead ones hang close against the trunk.
+  for (let i = 0; i < Math.round(fronds * 0.14); i++) frond(i * 2.39996 + 1, -1.05 - rand() * 0.25, 1.9 + rand() * 0.7, 0.35, old, 0.55 + rand() * 0.2);
+  // Date clusters under the crown, each on a bowed stalk.
+  const dates = srgb(0x7c4a24);
+  for (let i = 0; i < (simple ? 0 : 5); i++) {
+    const a = i * 1.35 + 0.4;
+    const [dx, dz] = [Math.cos(a), Math.sin(a)];
+    m.limb([[top.x + dx * 0.15, H, dz * 0.15], [top.x + dx * 0.5, H + 0.12, dz * 0.5], [top.x + dx * 0.66, H - 0.3, dz * 0.66]], 0.022, 0.014, srgb(0xb08a46), 4);
+    for (let k = 0; k < 3; k++) m.core(new Vector3(top.x + dx * 0.66 + (rand() - 0.5) * 0.16, H - 0.45 - k * 0.16, dz * 0.66 + (rand() - 0.5) * 0.16), new Vector3(0.13 - k * 0.02, 0.15, 0.13 - k * 0.02), dates, 0.8 + rand() * 0.3);
   }
   return m.build();
 }
@@ -233,35 +255,57 @@ function leafCrown(m: PlantMesh, crowns: Crown[], cards: number, size: number, r
   }
 }
 
+/** A broad-leaved tree: a forked trunk, and clumps of leaves at the ends of its boughs, with gaps between them. */
 export function buildTree(cards = 150, variant = 0): BufferGeometry {
   const m = new PlantMesh();
-  const bark = srgb(0x6b5846);
-  const lean = variant ? -0.5 : 0.35;
-  m.limb([[0, -0.3, 0], [0.05, 0.8, 0.03], [lean * 0.4, 2.0, 0.1], [lean, 3.4, 0]], 0.4, 0.22, bark, 8);
-  const crowns: Crown[] = variant
-    ? [
-        { c: [-0.6, 5.0, 0.1], r: [2.5, 1.5, 2.3] },
-        { c: [1.1, 4.5, 0.9], r: [1.8, 1.15, 1.6] },
-        { c: [0.3, 5.9, -0.8], r: [1.7, 1.15, 1.7] },
-        { c: [-2.1, 4.2, -0.9], r: [1.4, 0.9, 1.4] },
-      ]
-    : [
-        { c: [0.2, 5.4, 0], r: [2.2, 1.8, 2.2] },
-        { c: [1.7, 4.6, 0.8], r: [1.6, 1.2, 1.6] },
-        { c: [-1.4, 4.7, -0.8], r: [1.75, 1.3, 1.7] },
-        { c: [0.4, 6.7, -0.4], r: [1.4, 1.05, 1.4] },
-      ];
-  for (const { c } of crowns) m.limb([[lean * 0.7, 2.7, 0.05], [(lean + c[0]) * 0.5, (3.2 + c[1]) * 0.5, c[2] * 0.4], [c[0] * 0.92, c[1], c[2] * 0.9]], 0.15, 0.05, bark, 5);
-  leafCrown(m, crowns, cards, 1.75, LEAF_UV.broad, srgb(0x4a5a2a), srgb(variant ? 0x8c9150 : 0x7f9043), 17 + variant * 5, 0.66);
+  const rand = createRng(311 + variant * 17);
+  const bark = srgb(0x6b5c4d);
+  const lean = variant ? -0.45 : 0.3;
+  const fork = variant ? 1.7 : 2.1;
+  m.limb([[0, -0.3, 0], [0.06, 0.5, 0.03], [lean * 0.45, 1.3, 0.1], [lean, fork, 0]], 0.42, 0.25, bark, 9);
+  const crowns: Crown[] = [];
+  const boughs = variant ? 6 : 5;
+  const few = cards < 100;
+  for (let i = 0; i < boughs; i++) {
+    const a = i * 2.39996 + rand() * 0.7;
+    // The lowest boughs reach out farthest; the last one goes up.
+    const up = i / (boughs - 1);
+    const reach = (variant ? 2.5 : 2.1) * (1 - 0.72 * up) * (0.8 + rand() * 0.4);
+    const top = (variant ? 3.6 : 4.1) + up * 2.1 + rand() * 0.4;
+    const end: V3 = [lean + Math.cos(a) * reach, top, Math.sin(a) * reach];
+    const knee: V3 = [lean + Math.cos(a) * reach * 0.42, fork + (top - fork) * 0.5, Math.sin(a) * reach * 0.42];
+    m.limb([[lean, fork - 0.15, 0], knee, end], 0.15 - up * 0.03, 0.045, bark, 5);
+    const r = 1.05 + rand() * 0.45;
+    crowns.push({ c: end, r: [r * 1.12, r * 0.74, r] });
+    for (let k = 0; k < (few ? 1 : 2); k++) {
+      const b = a + (k ? -1 : 1) * (0.6 + rand() * 0.5);
+      const d = 0.75 + rand() * 0.45;
+      const q = 0.62 + rand() * 0.3;
+      const at: V3 = [end[0] + Math.cos(b) * d, end[1] - 0.5 + rand() * 0.75, end[2] + Math.sin(b) * d];
+      m.limb([knee, at], 0.06, 0.03, bark, 4);
+      crowns.push({ c: at, r: [q * 1.15, q * 0.72, q] });
+    }
+  }
+  leafCrown(m, crowns, Math.round(cards * 1.7), few ? 1.35 : 0.98, LEAF_UV.broad, srgb(0x566043), srgb(variant ? 0x93976b : 0x868e63), 17 + variant * 5, 0.52);
   return m.build();
 }
 
-export function buildShrub(cards = 34): BufferGeometry {
+/** A low bush of dry land: wiry stems from one root, and many small sprigs with light between them. */
+export function buildShrub(cards = 140, size = 0.44): BufferGeometry {
   const m = new PlantMesh();
+  const rand = createRng(97);
+  const wood = srgb(0x6e6250);
+  for (let i = 0; i < 9 && cards > 60; i++) {
+    const a = i * 2.39996 + rand() * 0.5;
+    const d = 0.3 + rand() * 0.55;
+    const [x, z] = [Math.cos(a) * d, Math.sin(a) * d];
+    m.limb([[0, -0.1, 0], [x * 0.45, 0.2, z * 0.45], [x, 0.42 + rand() * 0.3, z]], 0.022, 0.008, wood, 4);
+  }
   leafCrown(
     m,
-    [{ c: [-0.4, 0.42, 0.1], r: [0.75, 0.52, 0.7] }, { c: [0.45, 0.36, -0.15], r: [0.65, 0.44, 0.65] }, { c: [0.05, 0.62, -0.1], r: [0.5, 0.42, 0.5] }],
-    cards, 0.78, LEAF_UV.small, srgb(0x55603a), srgb(0x94945c), 41, 0.6,
+    [{ c: [-0.4, 0.42, 0.1], r: [0.72, 0.5, 0.66] }, { c: [0.45, 0.36, -0.15], r: [0.62, 0.42, 0.62] }, { c: [0.05, 0.62, -0.1], r: [0.5, 0.42, 0.5] }, { c: [0.1, 0.34, 0.5], r: [0.44, 0.34, 0.4] }, { c: [0, 0.34, 0.05], r: [0.62, 0.34, 0.5] }],
+    // No solid inside: it showed as a dark ball between the sprigs.
+    cards, size, LEAF_UV.small, srgb(0x7f8362), srgb(0xb9b490), 41, 0,
   );
   return m.build();
 }
@@ -270,8 +314,8 @@ export function buildShrub(cards = 34): BufferGeometry {
 export function buildTuft(blades = 11): BufferGeometry {
   const m = new PlantMesh();
   const rand = createRng(64);
-  const lo = srgb(0x55602c);
-  const hi = srgb(0xb3a765);
+  const lo = srgb(0x5f6639);
+  const hi = srgb(0xada37f);
   const mu = 0.5;
   const mv = (LEAF_UV.bark[1] + LEAF_UV.bark[3]) / 2;
   const c = new Color();

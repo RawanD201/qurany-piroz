@@ -142,8 +142,8 @@ ${o.hook?.pars ?? ''}`,
   grassSize = aSeed.z * cover * edge * (aSeed.w < 0.5 ? 0.75 : aSeed.w < 1.5 ? 1.5 : 2.1);
   grassSize *= step(aSeed.z * 0.7, cover + 0.1);
   grassYaw = aSeed.x * 91.0 + aSeed.y * 57.0;
-  vec3 lush = vec3(0.115, 0.165, 0.045);
-  vec3 dry = vec3(0.37, 0.3, 0.135);
+  vec3 lush = vec3(0.135, 0.165, 0.068);
+  vec3 dry = vec3(0.39, 0.335, 0.195);
   vGrass = mix(lush, dry, clamp(grassGround.b + (n.r - 0.5) * 0.7 + (aSeed.z - 1.0) * 0.4, 0.0, 1.0));
   // Flowers in drifts of one colour: poppies, yellow daisies, white camomile.
   float drift = texture2D(uNoiseTex, xz * 0.019 + 0.6).r;

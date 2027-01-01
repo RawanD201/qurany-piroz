@@ -79,22 +79,29 @@ void main() {
   vec3 dy = abs(t.z) < abs(b.z) ? t : b;
   vec3 N = normalize(cross(dy, dx));
   if (N.z > 0.0) N = -N;
-  float R = 1.7 + P.z * 0.012;
-  float rad = min(R / (P.z * uTan.y) * 0.5, 0.22);
+  // Two reaches by turns: a hand's breadth, where things touch, and a stride, for corners and eaves.
   float ang = ign(gl_FragCoord.xy) * 6.2831853;
   float aspect = uTan.x / uTan.y;
-  float sum = 0.0;
+  vec2 sum = vec2(0.0), seen = vec2(0.001);
   for (int i = 0; i < AO_SAMPLES; i++) {
     float a = (float(i) + 0.5) / float(AO_SAMPLES);
+    float far = mod(float(i), 2.0);
+    float R = far > 0.5 ? 1.5 + P.z * 0.012 : 0.38 + P.z * 0.007;
+    float rad = min(R / (P.z * uTan.y) * 0.5, far > 0.5 ? 0.2 : 0.12);
     float th = ang + a * 6.2831853 * 3.0;
-    vec2 o = vec2(cos(th) / aspect, sin(th)) * a * rad;
-    vec3 v = viewPos(vUv + o) - P;
+    vec2 at = vUv + vec2(cos(th) / aspect, sin(th)) * (0.12 + 0.88 * a) * rad;
+    // What lies outside the picture is not known: it is left out, not guessed.
+    if (at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0) continue;
+    vec3 v = viewPos(at) - P;
     float vv = dot(v, v);
-    float vn = dot(v, N) - P.z * 0.0016 - 0.01;
+    float vn = dot(v, N) - P.z * 0.0014 - 0.006;
     float w = max(R * R - vv, 0.0) / (R * R);
-    sum += w * w * max(vn / sqrt(vv + 0.02), 0.0);
+    float shut = w * w * max(vn / sqrt(vv + 0.004 + 0.016 * far), 0.0);
+    sum += shut * vec2(1.0 - far, far);
+    seen += vec2(1.0 - far, far);
   }
-  float ao = 1.0 - sum * 2.6 / float(AO_SAMPLES);
+  sum /= seen;
+  float ao = (1.0 - min(sum.x * 1.5, 0.75)) * (1.0 - min(sum.y * 2.2, 0.85));
   gl_FragColor = vec4(mix(1.0, clamp(ao, 0.0, 1.0), fade));
 }
 `;
@@ -207,7 +214,9 @@ void main() {
   }
 #ifdef USE_AO
   float ao = texture2D(tAo, vUv).r;
-  c *= mix(vec3(1.0), mix(vec3(0.16, 0.13, 0.12), vec3(1.0), ao), 0.92);
+  // Corners keep the sky's light out, not the sun's: bright places hardly darken. Light that comes off the ground is warm.
+  float sunlit = smoothstep(0.35, 1.1, dot(c, vec3(0.2126, 0.7152, 0.0722)) * uExposure);
+  c *= mix(vec3(1.0), mix(vec3(0.17, 0.135, 0.11), vec3(1.0), ao), mix(0.94, 0.5, sunlit));
 #endif
   c += texture2D(tBloom, vUv).rgb * uBloom;
 #ifdef USE_SHAFTS
@@ -218,11 +227,12 @@ void main() {
     float w = 1.0;
     for (int i = 0; i < 14; i++) {
       vec3 b = texture2D(tBloom, p).rgb;
-      s += min(max(b.r, b.g), 2.0) * w;
+      // Only what outshines the open sky, or the whole picture would drown in a white veil.
+      s += min(max(max(b.r, b.g) - 0.6, 0.0), 1.6) * w;
       p += d;
       w *= 0.9;
     }
-    c += uShaft * s * 0.011;
+    c += uShaft * s * 0.007;
   }
 #endif
   c = aces(c * uExposure);
@@ -297,7 +307,7 @@ export class PostFX {
     const tan = { value: new Vector2(1, 1) };
     const depth = { value: this.scene.depthTexture };
     const halfTexel = { value: new Vector2() };
-    this.aoMat = make(AO_FRAG, { tDepth: depth, uNearFar: nearFar, uTan: tan, uTexel: halfTexel }, { AO_SAMPLES: full ? 11 : 7 });
+    this.aoMat = make(AO_FRAG, { tDepth: depth, uNearFar: nearFar, uTan: tan, uTexel: halfTexel }, { AO_SAMPLES: full ? 14 : 8 });
     this.aoBlurMat = make(AO_BLUR_FRAG, { tDepth: depth, uNearFar: nearFar, uTan: tan, uTexel: halfTexel, tAo: { value: this.ao.texture } });
     this.brightMat = make(BRIGHT_FRAG, { tMap: { value: this.scene.texture }, uTexel: { value: new Vector2() }, uThreshold: { value: 0.95 } });
     this.downMat = make(DOWN_FRAG, { tMap: { value: null }, uTexel: { value: new Vector2() } });

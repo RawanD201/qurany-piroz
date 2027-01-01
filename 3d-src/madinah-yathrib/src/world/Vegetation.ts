@@ -9,7 +9,8 @@ import { Group, InstancedMesh, Matrix4, Quaternion, Vector3, Color, Euler } from
 import type { FrameContext, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
 import { era } from '../core/era';
-import { mulberry32, smoothstep } from '../core/math';
+import { clamp01, mulberry32, smoothstep } from '../core/math';
+import { Pebbles } from '../gfx/Pebbles';
 import { SimplexNoise2D } from '../core/noise';
 import { Flora, SHRUB_WIDE, plantSolids, type Plant, type PlantKind } from '../plants/Flora';
 import { bedAt, ditchAt, dugAt, gardenAt, laneEdge, lavaAt, lavaIn } from './cover';
@@ -32,6 +33,8 @@ export interface VegetationOptions {
   wells: readonly WellSite[];
   /** Buildings already standing: nothing grows through them. */
   taken: readonly Obstacle[];
+  /** The ground as it is drawn: what is small must lie on it exactly. */
+  surface?: (x: number, z: number) => number;
 }
 
 /** Whether the trench or its bank lies there. */
@@ -65,6 +68,7 @@ export class Vegetation implements SceneModule {
   readonly loose: Solids;
   private readonly flora: Flora;
   private readonly strewn: Strewn;
+  private readonly pebbles: Pebbles;
 
   constructor(opts: VegetationOptions) {
     this.object.name = 'vegetation';
@@ -160,7 +164,22 @@ export class Vegetation implements SceneModule {
     });
     this.strewn = new Strewn(opts, busy);
     this.loose = this.strewn.solids;
-    this.object.add(this.flora.object, this.strewn.flora.object);
+    this.pebbles = new Pebbles({
+      uniforms: u,
+      level,
+      ground: opts.surface ?? terrainHeight,
+      // Chips of lava and quartz on open ground; few in silt and on the ways, none among the crops.
+      much: (x, z) => {
+        const lane = laneEdge(x, z);
+        const here = clamp01(0.4 + 0.5 * grove.fbm(x / 7, z / 7, 2) + 0.45 * lavaAt(x, z) - (lane < 0.5 ? 0.18 : 0) + (bedAt(x, z) < 1 ? 0.2 : 0));
+        // The drying floor, later the court of the mosque, is swept.
+        if (Math.hypot(x, z) < 36) return busy(x, z, 0.06) ? 0 : here * 0.3;
+        return here > 0.02 && gardenAt(x, z) < 0.3 && !busy(x, z, 0.06) ? here : 0;
+      },
+      dark: new Color().setHex(0x4a4340),
+      pale: new Color().setHex(0xa99880),
+    });
+    this.object.add(this.flora.object, this.strewn.flora.object, this.pebbles.object);
 
     for (const kind of ['palm', 'acacia', 'shrub'] as const) for (const p of plants[kind]) this.obstacles.push(...plantSolids(kind, p, terrainHeight(p.x, p.z)));
   }
@@ -168,11 +187,13 @@ export class Vegetation implements SceneModule {
   update(ctx: FrameContext): void {
     this.flora.update(ctx.camera.position);
     this.strewn.update(ctx.camera.position);
+    this.pebbles.update(ctx.camera.position);
   }
 
   dispose(): void {
     this.flora.dispose();
     this.strewn.flora.dispose();
+    this.pebbles.dispose();
     this.object.clear();
   }
 }

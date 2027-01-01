@@ -54,8 +54,8 @@ const PLACE = /* glsl */ `
   grassSize *= step(aSeed.z * 0.7, cover + 0.1);
   grassYaw = aSeed.x * 91.0 + aSeed.y * 57.0;
   grassAt = vec3(xz.x, grassGround.r - 0.03, xz.y);
-  vec3 lush = vec3(0.115, 0.175, 0.045);
-  vec3 dry = vec3(0.36, 0.3, 0.125);
+  vec3 lush = vec3(0.13, 0.17, 0.062);
+  vec3 dry = vec3(0.38, 0.33, 0.18);
   vGrass = mix(lush, dry, clamp(grassGround.b + (n.r - 0.5) * 0.7 + (aSeed.z - 1.0) * 0.4, 0.0, 1.0));
   vGrass = mix(vGrass, vec3(0.2, 0.155, 0.09), drowned * 0.6 * n.a * 1.6);
   // Spring flowers, in drifts of one colour: poppies, yellow daisies, white camomile.

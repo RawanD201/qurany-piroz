@@ -1,13 +1,15 @@
 /**
  * What grows on the land and lies on it: the few trees the map shows, thorny shrubs and
  * dry grass in the valleys, acacias in the country beyond, and the boulders that have
- * come down from the mountains. Drawn by plants/Flora.ts.
+ * come down from the mountains. Drawn by plants/Flora.ts; the gravel around the viewer
+ * by gfx/Pebbles.ts.
  */
-import { Group } from 'three';
+import { Color, Group } from 'three';
 import type { FrameContext, Obstacle, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
-import { mulberry32, smoothstep } from '../core/math';
+import { clamp01, mulberry32, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
+import { Pebbles } from '../gfx/Pebbles';
 import { Flora, plantSolids, type Plant, type PlantKind } from '../plants/Flora';
 import { SANCTUARY_RADIUS } from './layout';
 import { MAKKAH_MAP, makkahLane, makkahOutside } from './makkahGround';
@@ -23,12 +25,15 @@ export interface VegetationOptions {
   uniforms: SharedUniforms;
   /** Buildings already standing: nothing grows through them. */
   taken: readonly Obstacle[];
+  /** The ground as it is drawn: what is small must lie on it exactly. */
+  surface?: (x: number, z: number) => number;
 }
 
 export class Vegetation implements SceneModule {
   readonly object = new Group();
   readonly obstacles: Obstacle[] = [];
   private readonly flora: Flora;
+  private readonly pebbles: Pebbles;
 
   constructor(opts: VegetationOptions) {
     this.object.name = 'vegetation';
@@ -86,6 +91,30 @@ export class Vegetation implements SceneModule {
       else if (what > 0.86 && slope > 0.18) put('rock', x, z, 0.7 + size * size * 2.8);
     }
 
+    // Granite splits along its joints: great blocks stand on the slopes, with what broke from them below.
+    const fall = mulberry32(6113);
+    for (let i = 0; i < 2600 * much; i++) {
+      const r = 90 + Math.pow(fall(), 0.8) * 1250;
+      const a = fall() * TAU;
+      const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+      const size = 0.9 + Math.pow(fall(), 2.4) * 3.1;
+      const pieces = 2 + Math.floor(fall() * 4);
+      const slope = terrainSlope(x, z, 5);
+      const clear = slope > 0.24 && slope < 1.05 && grove.fbm(x / 90 + 7, z / 90, 2) > -0.18 && makkahLane(x, z) < 0.05 && !busy(x, z, size + 1.5);
+      // Down the slope from the block.
+      const [dx, dz] = [terrainHeight(x - 3, z) - terrainHeight(x + 3, z), terrainHeight(x, z - 3) - terrainHeight(x, z + 3)];
+      const l = Math.hypot(dx, dz) || 1;
+      if (clear) plants.rock.push({ x, z, scale: size, rot: fall() * TAU });
+      for (let k = 0; k < pieces; k++) {
+        const far = size * (0.7 + fall() * 3.2);
+        const off = (fall() - 0.5) * size * 2.6;
+        const [px, pz] = [x + (dx / l) * far - (dz / l) * off, z + (dz / l) * far + (dx / l) * off];
+        const s = size * (0.16 + fall() * 0.34);
+        const rot = fall() * TAU;
+        if (clear && makkahLane(px, pz) < 0.05 && !busy(px, pz, s + 1)) plants.rock.push({ x: px, z: pz, scale: s, rot });
+      }
+    }
+
     this.flora = new Flora({
       uniforms: { ...u, uSunDir: u.uKeyDir, uSunColor: u.uKeyColor },
       level,
@@ -97,6 +126,21 @@ export class Vegetation implements SceneModule {
     });
     this.object.add(this.flora.object);
 
+    this.pebbles = new Pebbles({
+      uniforms: u,
+      level,
+      ground: opts.surface ?? terrainHeight,
+      // Swept around the Kaaba, kicked aside in the lanes, thick where nobody walks.
+      much: (x, z) => {
+        const swept = 1 - smoothstep(13, 26, Math.hypot(x, z));
+        const here = clamp01(0.5 + 0.55 * grove.fbm(x / 7, z / 7, 2) - 0.2 * makkahLane(x, z)) * (1 - 0.8 * swept);
+        return here > 0.02 && !busy(x, z, 0.06) ? here : 0;
+      },
+      dark: new Color().setHex(0x665a4e),
+      pale: new Color().setHex(0xb9a68d),
+    });
+    this.object.add(this.pebbles.object);
+
     for (const kind of ['palm', 'acacia', 'shrub', 'rock'] as const) {
       // Small stones are stepped over.
       for (const p of plants[kind]) if (kind !== 'rock' || p.scale > 0.45) this.obstacles.push(...plantSolids(kind, p, terrainHeight(p.x, p.z)));
@@ -105,10 +149,12 @@ export class Vegetation implements SceneModule {
 
   update(ctx: FrameContext): void {
     this.flora.update(ctx.camera.position);
+    this.pebbles.update(ctx.camera.position);
   }
 
   dispose(): void {
     this.flora.dispose();
+    this.pebbles.dispose();
     this.object.clear();
   }
 }

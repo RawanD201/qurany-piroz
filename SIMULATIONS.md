@@ -80,6 +80,22 @@ Makkah in the 6th century, Madinah (Yathrib) and the Quranic 3D simulations, eac
     offset to the size of its pixels, so shadows touch the feet that cast them. `fitCasters` makes shadows
     follow what a material does to its points (walking legs, swaying trees, tents being pitched). Call it
     once the whole scene is built, just before `renderer.compile`.
+- **Ground, plants and sky of Makkah, Madinah, Noah and Lot** (January 2027; the other projects still have the
+  older versions of these files):
+  - `src/gfx/detailTextures.ts` (`textures.ts` in Noah) draws real broken stones into the ground texture: its
+    alpha is 0 between stones and a stone's own tone (0.35 to 1) on it. Relief is scaled by the size of the
+    texture, so 256 and 512 look equally deep.
+  - `src/gfx/ground.ts` (Makkah, Madinah, Lot): before `gdSoil`, set `gdGravel` (how stony), `gdRipple` (wind
+    ripples in sand) and `gdStoneD`/`gdStoneP` (darkest and palest stone).
+  - `src/gfx/Pebbles.ts` lays loose stones around the viewer. Give it the height of the ground **as it is drawn**
+    (`terrain.surface`), not `terrainHeight`, or they float. None are laid on "low".
+  - `plants/palmBark.ts` belongs to the bent trunk of `buildPalm`: change the bend in both.
+  - `sky/SkyLight.ts` (Makkah, Madinah) adds the light that is scattered many times after sunset; without it
+    the evening sky is black above a glaring rim.
+  - In Noah, `env/waves.ts` gives the waves their sharp crests (`steepness`), and `env/Splashes.ts` the drops
+    that the rain throws up.
+  - A noise texture stretched along a wall, or used as its relief at less than 0.1 tiles a metre, shows single
+    texels as ruled lines. Read it with a blur (third argument of `texture2D`) or use a wave instead.
 - **Wells and other round walls:** `LatheGeometry` faces outward only where its outline goes up, so the
   outline runs from the outer foot, over the rim and down inside. The other way round, the near wall is
   invisible and the far one shows through, which is how the well of Zamzam once looked broken. The ground

@@ -25,6 +25,8 @@ import { buildAcacia, buildCypress, buildOlive, buildOliveSpeck, buildPalm, buil
 import { createLeafTexture } from './leafTexture';
 import { castAsSheet } from '../gfx/shadowOffset';
 import type { Obstacle } from '../core/types';
+import { PALM_BARK } from './palmBark';
+import { BUMP_GLSL } from '../gfx/glsl';
 
 export interface PlantUniforms extends SurfaceUniforms {
   /** Toward the sun or the moon, and its light. */
@@ -83,15 +85,16 @@ const SPECK_AT = 480;
 /** Distances (metres) at which each kind is smaller than a pixel. */
 const GONE_AT: Record<PlantKind, number> = { olive: 6500, palm: 8000, cypress: 8000, acacia: 4200, shrub: 1400, tuft: 420, rock: 1400 };
 
-function plantShader(u: PlantUniforms, strength: number, height: number) {
+function plantShader(u: PlantUniforms, strength: number, height: number, palm = false) {
   return (shader: WebGLProgramParametersWithUniforms): void => {
     Object.assign(shader.uniforms, { uTime: u.uTime, uWindV: u.uWindV, uNoiseTex: u.uNoiseTex, uSunDir: u.uSunDir, uSunColor: u.uSunColor });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aLeaf;\nuniform float uTime;\nuniform vec2 uWindV;\nvarying float vLeaf;\nvarying vec3 vPlant;')
+      .replace('#include <common>', '#include <common>\nattribute float aLeaf;\nuniform float uTime;\nuniform vec2 uWindV;\nvarying float vLeaf;\nvarying vec3 vPlant;\nvarying vec3 vTrunk;')
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
 vLeaf = aLeaf;
+vTrunk = position;
 vec3 vegOrigin = instanceMatrix[3].xyz;
 float vegH = clamp(position.y / ${height.toFixed(2)}, 0.0, 1.5);
 float vegPhase = vegOrigin.x * 0.13 + vegOrigin.z * 0.17;
@@ -105,7 +108,7 @@ transformed += flutter * vec3(sin(uTime * 5.1 + position.x * 7.0 + vegPhase), si
 vPlant = (instanceMatrix * vec4(transformed, 1.0)).xyz;`,
       );
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D uNoiseTex;\nuniform vec3 uSunDir;\nuniform vec3 uSunColor;\nvarying float vLeaf;\nvarying vec3 vPlant;')
+      .replace('#include <common>', `#include <common>\nuniform sampler2D uNoiseTex;\nuniform vec3 uSunDir;\nuniform vec3 uSunColor;\nvarying float vLeaf;\nvarying vec3 vPlant;\nvarying vec3 vTrunk;\n${palm ? BUMP_GLSL : ''}`)
       .replace(
         '#include <map_fragment>',
         `#include <map_fragment>
@@ -114,7 +117,8 @@ vPlant = (instanceMatrix * vec4(transformed, 1.0)).xyz;`,
 diffuseColor.a = vLeaf > 0.75 ? min(1.0, diffuseColor.a * (1.0 + 0.55 * smoothstep(40.0, 260.0, length(vViewPosition)))) : 1.0;
 #endif`,
       )
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= 0.72 + texture2D(uNoiseTex, vPlant.xz * 0.06 + vPlant.y * 0.05).r * 0.56;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= 0.72 + texture2D(uNoiseTex, vPlant.xz * 0.06 + vPlant.y * 0.05).r * 0.56;' + (palm ? PALM_BARK : ''))
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (palm ? 'if (vLeaf < 0.2) normal = bumped(normal, -vViewPosition, palmBump);' : ''))
       // Cards are lit as part of the crown, whichever side faces the viewer.
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (vLeaf > 0.25) normal = normalize(vNormal);')
       .replace(
@@ -128,6 +132,10 @@ if (vLeaf > 0.75) {
   // Moonlight coming through the leaves when looking toward the moon.
   vec3 toEye = transpose(mat3(viewMatrix)) * normalize(vViewPosition);
   totalEmissiveRadiance += diffuseColor.rgb * vec3(0.95, 1.05, 0.75) * uSunColor * pow(max(dot(-toEye, uSunDir), 0.0), 3.0) * 0.55;
+  // Lit from behind, a leaf glows with what comes through it.
+  vec3 blade = normalize(cross(dFdx(vPlant), dFdy(vPlant)));
+  blade *= sign(dot(blade, toEye));
+  totalEmissiveRadiance += diffuseColor.rgb * vec3(1.05, 1.12, 0.5) * uSunColor * max(-dot(blade, uSunDir), 0.0) * 0.15;
 }`,
       );
   };
@@ -215,10 +223,10 @@ export class Flora {
     const fine = o.level === 'high';
     const u = o.uniforms;
     this.leaves = createLeafTexture(low ? 256 : 512);
-    const plant = (strength: number, height: number, leafy: boolean): MeshStandardMaterial => {
+    const plant = (strength: number, height: number, leafy: boolean, palm = false): MeshStandardMaterial => {
       const m = new MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: DoubleSide, ...(leafy ? { map: this.leaves, alphaTest: 0.42, alphaToCoverage: !low } : {}) });
-      m.onBeforeCompile = plantShader(u, strength, height);
-      m.customProgramCacheKey = () => `plant:${strength}:${height}`;
+      m.onBeforeCompile = plantShader(u, strength, height, palm && !low);
+      m.customProgramCacheKey = () => `plant:${strength}:${height}:${palm && !low}`;
       this.materials.push(m);
       return m;
     };
@@ -232,10 +240,10 @@ export class Flora {
     }
     const looks: Record<PlantKind, Look> = {
       olive: { near: () => (low ? [buildOlive(42, 0)] : [buildOlive(fine ? 210 : 130, 0), buildOlive(fine ? 210 : 130, 1)]), far: () => [buildOlive(30, 0), buildOlive(30, 1)], speck: () => [buildOliveSpeck(0), buildOliveSpeck(1)], mat: () => plant(0.2, 3.6, true), cast: true, sink: 0.1 },
-      palm: { near: () => [buildPalm(low ? 11 : 19)], far: () => [buildPalm(11, true)], speck: () => [buildPalmSpeck()], mat: () => plant(1.1, 9, true), cast: true, sink: 0.15 },
+      palm: { near: () => [buildPalm(low ? 13 : fine ? 34 : 26)], far: () => [buildPalm(14, true)], speck: () => [buildPalmSpeck()], mat: () => plant(1.1, 9, true, true), cast: true, sink: 0.15 },
       cypress: { near: () => [buildCypress(low ? 50 : 130)], far: () => [buildCypress(40)], mat: () => plant(0.35, 8, true), cast: true, sink: 0.1 },
       acacia: { near: () => [buildAcacia(low ? 36 : 90)], far: () => [buildAcacia(30)], mat: () => plant(0.16, 3, true), cast: true, sink: 0.1 },
-      shrub: { near: () => [buildShrub(low ? 18 : 34)], far: () => [buildShrub(15)], speck: () => [buildShrub(6, 1.05)], mat: () => plant(0.16, 1.3, true), cast: fine, sink: 0.12 },
+      shrub: { near: () => [low ? buildShrub(44, 0.64) : buildShrub()], far: () => [buildShrub(40, 0.68)], speck: () => [buildShrub(6, 1.05)], mat: () => plant(0.16, 1.3, true), cast: fine, sink: 0.12 },
       tuft: { near: () => [buildTuft(low ? 7 : 11)], far: null, mat: () => plant(0.3, 0.8, false), cast: false, sink: 0.12 },
       rock: {
         near: () => [buildRock(low ? 1 : 3)],

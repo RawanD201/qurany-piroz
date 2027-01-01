@@ -211,7 +211,7 @@ export class App {
     this.scene.add(yathrib.object);
 
     await step(0.58, s.plants);
-    const vegetation = new Vegetation({ quality: q, uniforms: u, plan, wells: yathrib.things.wells, taken: yathrib.obstacles });
+    const vegetation = new Vegetation({ quality: q, uniforms: u, plan, wells: yathrib.things.wells, taken: yathrib.obstacles, surface: (x, z) => terrain.surface(x, z) });
     this.scene.add(vegetation.object);
 
     await step(0.68, s.people);

@@ -23,7 +23,7 @@ export interface WaveComponent {
   readonly wavelength: number;
   /** Amplitude in metres at waves = 1. */
   readonly amplitude: number;
-  /** Gerstner steepness used by the shader for horizontal displacement (0..1). */
+  /** How far the shader draws the water toward the crests, in amplitudes: 1 is a true trochoidal wave, sharp above and broad below. */
   readonly steepness: number;
   readonly phase: number;
 }
@@ -34,12 +34,12 @@ function comp(dx: number, dz: number, wavelength: number, amplitude: number, ste
 }
 
 export const WAVE_SET: readonly WaveComponent[] = [
-  comp(0.8, -0.6, 150, 2.4, 0.35, 0.0),
-  comp(0.95, 0.3, 96, 1.5, 0.4, 1.3),
-  comp(0.4, -0.92, 61, 0.9, 0.45, 2.1),
-  comp(-0.3, -0.95, 35, 0.45, 0.5, 0.7),
-  comp(0.99, -0.1, 21, 0.24, 0.5, 4.0),
-  comp(-0.7, 0.7, 13, 0.11, 0.5, 2.6),
+  comp(0.8, -0.6, 150, 2.4, 1.25, 0.0),
+  comp(0.95, 0.3, 96, 1.5, 1.25, 1.3),
+  comp(0.4, -0.92, 61, 0.9, 1.15, 2.1),
+  comp(-0.3, -0.95, 35, 0.45, 1.0, 0.7),
+  comp(0.99, -0.1, 21, 0.24, 0.9, 4.0),
+  comp(-0.7, 0.7, 13, 0.11, 0.8, 2.6),
 ];
 
 export const WAVE_COUNT = WAVE_SET.length;

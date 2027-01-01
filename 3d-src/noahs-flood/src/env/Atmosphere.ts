@@ -31,6 +31,7 @@ import { DEG, clamp01, damp, lerp, mulberry32, smoothstep } from '../core/math';
 import { SKY_GLSL, skyUniforms } from '../gfx/glsl';
 import { fitShadowOffset } from '../gfx/shadowOffset';
 import { seenHeight } from '../world/terrainHeight';
+import { Splashes } from './Splashes';
 
 export interface AtmosphereOptions {
   scene: Scene;
@@ -182,7 +183,7 @@ varying float vBelow;
 uniform float uWaterLevel;
 #include <fog_pars_vertex>
 void main() {
-  vec3 vel = vec3(uWind.x * 9.0, -uFall, uWind.y * 9.0);
+  vec3 vel = vec3(uWind.x * 5.0, -uFall, uWind.y * 5.0);
   vec3 p = aOffset * uBox + vel * uTime * (0.85 + fract(aOffset.x * 91.7) * 0.3);
   // Wrap into a box centred on the camera (stationary in the world).
   vec3 rel = mod(p - cameraPosition + uBox * 0.5, uBox) - uBox * 0.5;
@@ -193,10 +194,10 @@ void main() {
   float d = length(rel);
   float vary = fract(aOffset.z * 57.3);
   // Streaks never get wider than a hair on screen, however close they fall.
-  float wide = min(0.0065 + d * 0.00042, 0.02) * smoothstep(0.0, 5.0, d);
+  float wide = (0.0024 + d * 0.0008) * smoothstep(0.0, 2.5, d);
   vec3 pos = center + dir * aCorner.y * uLen * (0.6 + vary * 0.8) + side * aCorner.x * wide;
   vBelow = pos.y - uWaterLevel;
-  vAlpha = smoothstep(uBox * 0.5, uBox * 0.28, d) * smoothstep(1.2, 5.0, d) * (1.0 - abs(aCorner.y) * 0.9) * (0.45 + vary * 0.55);
+  vAlpha = smoothstep(uBox * 0.5, uBox * 0.3, d) * smoothstep(0.7, 3.0, d) * (1.0 - abs(aCorner.y) * 0.9) * (0.4 + vary * 0.6);
   vec4 mvPosition = viewMatrix * vec4(pos, 1.0);
   gl_Position = projectionMatrix * mvPosition;
   #include <fog_vertex>
@@ -259,6 +260,7 @@ export class Atmosphere implements SceneModule {
   private boltLife = 0;
   private wetness = 0;
   private maxRain: number;
+  private readonly splashes: Splashes | null;
 
   constructor(opts: AtmosphereOptions) {
     this.scene = opts.scene;
@@ -315,7 +317,7 @@ export class Atmosphere implements SceneModule {
       uniforms: UniformsUtils.merge([
         UniformsLib.fog,
         {
-          uBox: { value: 60 },
+          uBox: { value: 34 },
           uFall: { value: 16 },
           uLen: { value: 0.7 },
           uOpacity: { value: 0.35 },
@@ -338,6 +340,8 @@ export class Atmosphere implements SceneModule {
     this.rain.renderOrder = 5;
     this.rain.visible = false;
     this.object.add(this.rain);
+    this.splashes = opts.quality.level === 'low' ? null : new Splashes(opts.quality.level === 'high' ? 1500 : 700, this.u);
+    if (this.splashes) this.object.add(this.splashes.mesh);
 
     // --- Lightning bolt (a jagged ribbon far away)
     this.boltGeo = new BufferGeometry();
@@ -471,13 +475,15 @@ export class Atmosphere implements SceneModule {
     // --- Rain
     const rainOn = env.rain > 0.01 && !ctx.viewer.sheltered;
     this.rain.visible = rainOn;
+    if (this.splashes) this.splashes.mesh.visible = rainOn;
     if (rainOn) {
       const n = Math.floor(this.maxRain * clamp01(env.rain));
       this.rainGeo.setDrawRange(0, n * 6);
       const m = this.rainMat.uniforms;
-      m.uOpacity.value = lerp(0.25, 0.6, env.rain);
-      m.uFall.value = lerp(11, 19, storm);
-      m.uLen.value = lerp(0.5, 1.15, env.rain);
+      m.uOpacity.value = lerp(0.3, 0.55, env.rain);
+      m.uFall.value = lerp(8, 11, storm);
+      // As far as a drop falls while the eye, or a camera, takes its picture.
+      m.uLen.value = lerp(0.12, 0.27, env.rain);
     }
   }
 
@@ -637,6 +643,7 @@ export class Atmosphere implements SceneModule {
     this.skyMat.dispose();
     this.rainGeo.dispose();
     this.rainMat.dispose();
+    this.splashes?.dispose();
     this.boltGeo.dispose();
     this.boltMat.dispose();
     this.sun.shadow.map?.dispose();

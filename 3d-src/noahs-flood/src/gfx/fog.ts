@@ -25,7 +25,13 @@ ShaderChunk.fog_vertex = /* glsl */ `
 
 ShaderChunk.fog_pars_fragment = /* glsl */ `
 #ifdef USE_FOG
-  uniform vec3 fogColor;
+  #ifdef FOG_OWN_COLOR
+    uniform vec3 uFogLinear;
+    #define FOG_COLOR uFogLinear
+  #else
+    uniform vec3 fogColor;
+    #define FOG_COLOR fogColor
+  #endif
   varying vec3 vFogRay;
   #ifdef FOG_EXP2
     uniform float fogDensity;
@@ -47,9 +53,9 @@ ShaderChunk.fog_pars_fragment = /* glsl */ `
       float start = exp(-max(cameraPosition.y - uFogBase, 0.0) * FALL);
       float amount = 1.0 - exp(-fogDensity * fd * start * thin);
       float toSun = max(dot(dir, uFogSun), 0.0);
-      return vec4(fogColor + uFogSunColor * (pow(toSun, 6.0) * 0.55 + pow(toSun, 2.0) * 0.12), amount);
+      return vec4(FOG_COLOR + uFogSunColor * (pow(toSun, 6.0) * 0.55 + pow(toSun, 2.0) * 0.12), amount);
     #else
-      return vec4(fogColor, smoothstep(fogNear, fogFar, length(vFogRay)));
+      return vec4(FOG_COLOR, smoothstep(fogNear, fogFar, length(vFogRay)));
     #endif
   }
 #endif
@@ -91,7 +97,10 @@ export function connectFog(root: Object3D, u: SharedUniforms): void {
       if (seen.has(m)) continue;
       seen.add(m);
       if (m instanceof ShaderMaterial) {
-        Object.assign(m.uniforms, extra);
+        // These mix the fog in before the picture is encoded. Without post-processing three hands over
+        // a fog colour that is encoded already, and the far sea would end in a white line.
+        Object.assign(m.uniforms, extra, { uFogLinear: u.uFogColor });
+        m.defines = { ...m.defines, FOG_OWN_COLOR: '' };
         continue;
       }
       const original = m.onBeforeCompile.bind(m);

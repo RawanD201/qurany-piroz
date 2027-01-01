@@ -59,6 +59,7 @@ vec3 waterSurface(vec2 xz, float dist) {
   float foot = max(length(fwidth(xz)), 1e-4);
   vec2 g = vec2(0.0);
   float fold = 0.0;
+  float pinch = 0.0;
   for (int i = 0; i < WAVE_COUNT; i++) {
     vec4 a = uWaveA[i];
     vec4 b = uWaveB[i];
@@ -68,11 +69,21 @@ vec3 waterSurface(vec2 xz, float dist) {
     float slope = b.x * uWaves * fade * a.z;
     g += slope * a.xy * cos(theta);
     fold += slope * sin(theta);
+    pinch += b.y * slope * sin(theta);
   }
+  // Water drawn together into a crest stands steeper there, and lies flatter in the trough.
+  g /= max(1.0 - pinch, 0.42);
   // Wind ripples: three scales of the tileable normal map sliding over each other.
-  float rough = 0.26 + uStorm * 0.3 + uRain * 0.08;
+  float rough = 0.26 + uStorm * 0.42 + uRain * 0.08;
   vec2 r1 = texture2D(uWaterTex, xz * 0.043 + vec2(0.0062, 0.0041) * uTime).rg - 0.5;
   vec2 r2 = texture2D(uWaterTex, vec2(xz.x * 0.8 - xz.y * 0.6, xz.x * 0.6 + xz.y * 0.8) * 0.131 - vec2(0.013, -0.019) * uTime).rg - 0.5;
+  // In a storm the wind heaps short, long-crested seas on the swell.
+  vec2 along = vec2(dot(xz, vec2(0.8, -0.6)), dot(xz, vec2(0.6, 0.8)));
+  vec4 chop = texture2D(uWaterTex, vec2(along.x * 0.019 - uTime * 0.021, along.y * 0.0085 + 0.37));
+  float blown = smoothstep(0.15, 0.7, uStorm) * smoothstep(0.08, 0.5, uWaves) * (1.0 - smoothstep(2.5, 9.0, foot));
+  vec2 cg = chop.rg - 0.5;
+  g -= (cg.x * vec2(0.8, -0.6) + cg.y * 0.45 * vec2(0.6, 0.8)) * 1.5 * blown;
+  fold += smoothstep(0.55, 0.9, chop.a) * 0.085 * blown;
   // The two larger scales are smoothed away with distance so they never band.
   g -= (r1 * 0.75 * (1.0 - smoothstep(0.9, 5.0, foot)) + r2 * 0.4 * (1.0 - smoothstep(0.3, 1.6, foot))) * rough;
 #ifdef FINE_RIPPLES
@@ -80,7 +91,7 @@ vec3 waterSurface(vec2 xz, float dist) {
   g -= r3 * 0.3 * rough * (1.0 - smoothstep(20.0, 90.0, dist));
   if (uRain > 0.01 && dist < 42.0) {
     float nearR = 1.0 - smoothstep(16.0, 42.0, dist);
-    g += (rainRings(xz, 1.35, 0.0) + rainRings(xz, 2.1, 17.3)) * 0.5 * nearR;
+    g += (rainRings(xz, 1.35, 0.0) + rainRings(xz, 2.1, 17.3) + rainRings(xz.yx, 2.9, 41.7)) * 0.62 * nearR;
   }
 #endif
   return vec3(g, fold * 3.4);
@@ -186,8 +197,10 @@ vec4 shadeWater(vec3 worldPos, vec3 N, float depth, float fold, float crest, flo
   float lace = foamLace(foamPos, dist);
   float gusts = texture2D(uNoiseTex, foamPos * 0.013 + uTime * 0.004).r - 0.5;
   float sea = smoothstep(0.18, 0.75, uWaves);
-  float breaking = smoothstep(0.3, 0.85, fold + gusts * 1.2) * sea;
-  float amount = breaking * 0.95;
+  float breaking = smoothstep(0.42, 0.86, fold + gusts * 0.9) * sea;
+  // Young foam lies thick and white on the crest; what it leaves behind spreads thin down the back of the wave.
+  float spent = smoothstep(0.12, 0.62, fold + gusts * 1.5) * sea * 0.42;
+  float amount = max(breaking, spent);
   float streak = texture2D(uNoiseTex, vec2(dot(worldPos.xz, vec2(0.8, -0.6)) * 0.006, dot(worldPos.xz, vec2(0.6, 0.8)) * 0.05) + uTime * 0.003).g;
   amount = max(amount, smoothstep(0.56, 0.78, streak) * sea * uStorm * 0.4);
   if (known > 0.5) {
@@ -205,8 +218,10 @@ vec4 shadeWater(vec3 worldPos, vec3 N, float depth, float fold, float crest, flo
   }
   amount = max(amount, extraFoam);
   float foam = foamCover(amount, lace) * (1.0 - smoothstep(500.0, 1500.0, dist) * 0.8);
-  vec3 foamCol = vec3(0.74, 0.76, 0.74) * light * (0.55 + 0.45 * lace) * (0.75 + 0.25 * N.y);
-  col = mix(col, foamCol, foam * 0.88);
+  // Churned air just under the surface lightens the water around the foam.
+  col = mix(col, mix(vec3(0.2, 0.3, 0.28), vec3(0.4, 0.44, 0.41), breaking) * light, clamp(amount * 0.42 * sea, 0.0, 0.4) * (1.0 - smoothstep(250.0, 1200.0, dist)));
+  vec3 foamCol = vec3(0.8, 0.82, 0.8) * light * (0.5 + 0.5 * lace) * (0.72 + 0.28 * N.y);
+  col = mix(col, foamCol, foam * mix(0.72, 0.94, breaking));
 
   float opaque = 1.0 - exp(-max(depth, 0.0) * mix(1.5, 3.4, max(silt, smoothstep(0.1, 0.5, uStorm))));
   float alpha = known > 0.5 ? max(mix(opaque, 1.0, fresnel), foam) * smoothstep(0.0, 0.09, depth) : 1.0;

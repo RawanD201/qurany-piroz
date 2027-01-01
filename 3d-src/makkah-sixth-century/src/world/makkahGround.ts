@@ -152,7 +152,9 @@ export function makkahHeight(x: number, z: number): number {
     h += 0.9 * smoothstep(1, 14, m) * worldNoise.erosion(x, z, (makkahMountains(x + e, z) - m) / e, (makkahMountains(x, z + e) - m) / e, 150, 4);
     // Spurs and boulders of bare rock.
     const bare = smoothstep(3, 26, m);
-    h += bare * (5.4 * noise.ridged(x / 46, z / 46, 2) + 1.5 * detail.noise(x / 13, z / 13) - 1.4);
+    // Two readings a few steps apart: granite weathers round, and a single one would leave needles on the summits.
+    const spurs = (noise.ridged((x + 3) / 46, (z + 2) / 46, 2) + noise.ridged((x - 3) / 46, (z - 2) / 46, 2)) / 2;
+    h += bare * (5.2 * spurs + 1.9 * detail.noise(x / 13, z / 13) - 1.4);
   }
   return floor + Math.max(h, 0.4 * m);
 }

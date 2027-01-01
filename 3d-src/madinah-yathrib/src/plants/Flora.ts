@@ -26,6 +26,7 @@ import { createLeafTexture } from './leafTexture';
 import { castAsSheet } from '../gfx/shadowOffset';
 import type { Obstacle } from '../core/types';
 import { BUMP_GLSL } from '../gfx/glsl';
+import { PALM_BARK } from './palmBark';
 
 export interface PlantUniforms extends SurfaceUniforms {
   /** Toward the sun or the moon, and its light. */
@@ -88,29 +89,6 @@ const PALM_SPECK_AT = 190;
 /** Distances (metres) at which each kind is smaller than a pixel. */
 const GONE_AT: Record<PlantKind, number> = { olive: 6500, palm: 8000, cypress: 8000, acacia: 4200, shrub: 1400, tuft: 420, rock: 1400 };
 
-/** The bark of a palm: rows of cut leaf bases, each standing out over the next, on the bent trunk of buildPalm. */
-const PALM_BARK = /* glsl */ `
-float palmBump = 0.0;
-if (vLeaf < 0.2) {
-  float bent = vTrunk.y / 9.0;
-  float round = atan(vTrunk.z, vTrunk.x - 1.1 * bent * bent) / 6.2831853;
-  vec2 b = vec2(round * 9.0, vTrunk.y / 0.17);
-  float row = floor(b.y);
-  b.x += 0.5 * mod(row, 2.0);
-  vec2 f = vec2(fract(b.x) - 0.5, fract(b.y));
-  float clear = 1.0 - smoothstep(0.12, 0.5, fwidth(b.y));
-  // Each base is broad below and narrow at the cut above.
-  float half_ = mix(0.5, 0.3, f.y);
-  float body = smoothstep(half_, half_ - 0.14, abs(f.x)) * smoothstep(1.0, 0.86, f.y) * smoothstep(0.0, 0.1, f.y);
-  float cut = body * smoothstep(0.72, 0.8, f.y);
-  float fibre = texture2D(uNoiseTex, vec2(round * 7.0, vTrunk.y * 0.35)).a;
-  float each = fract(sin(dot(vec2(floor(b.x), row), vec2(12.99, 78.23))) * 43758.5);
-  vec3 bark = diffuseColor.rgb * mix(0.42, 1.0, body) * (0.72 + each * 0.4) * (0.7 + fibre * 0.6);
-  bark = mix(bark, diffuseColor.rgb * vec3(1.55, 1.42, 1.25) * (0.8 + each * 0.3), cut * 0.7);
-  diffuseColor.rgb = mix(diffuseColor.rgb * 0.82, bark, clear);
-  palmBump = (body * (0.35 + 0.65 * f.y) * 0.035 + fibre * 0.006) * clear;
-}`;
-
 function plantShader(u: PlantUniforms, strength: number, height: number, palm = false) {
   return (shader: WebGLProgramParametersWithUniforms): void => {
     Object.assign(shader.uniforms, { uTime: u.uTime, uWindV: u.uWindV, uNoiseTex: u.uNoiseTex, uSunDir: u.uSunDir, uSunColor: u.uSunColor });
@@ -158,6 +136,10 @@ if (vLeaf > 0.75) {
   // Moonlight coming through the leaves when looking toward the moon.
   vec3 toEye = transpose(mat3(viewMatrix)) * normalize(vViewPosition);
   totalEmissiveRadiance += diffuseColor.rgb * vec3(0.95, 1.05, 0.75) * uSunColor * pow(max(dot(-toEye, uSunDir), 0.0), 3.0) * 0.55;
+  // Lit from behind, a leaf glows with what comes through it.
+  vec3 blade = normalize(cross(dFdx(vPlant), dFdy(vPlant)));
+  blade *= sign(dot(blade, toEye));
+  totalEmissiveRadiance += diffuseColor.rgb * vec3(1.05, 1.12, 0.5) * uSunColor * max(-dot(blade, uSunDir), 0.0) * 0.15;
 }`,
       );
   };
@@ -264,10 +246,10 @@ export class Flora {
     }
     const looks: Record<PlantKind, Look> = {
       olive: { near: () => (low ? [buildOlive(42, 0)] : [buildOlive(fine ? 210 : 130, 0), buildOlive(fine ? 210 : 130, 1)]), far: () => [buildOlive(30, 0), buildOlive(30, 1)], speck: () => [buildOliveSpeck(0), buildOliveSpeck(1)], mat: () => plant(0.2, 3.6, true), cast: true, sink: 0.1 },
-      palm: { near: () => [buildPalm(low ? 11 : 19)], far: () => [low ? buildPalmMid() : buildPalm(11, true)], speck: () => [buildPalmMid()], crowd: () => [buildPalmSpeck()], mat: () => plant(1.1, 9, true, !low), cast: true, sink: 0.15 },
+      palm: { near: () => [buildPalm(low ? 13 : fine ? 34 : 26)], far: () => [low ? buildPalmMid() : buildPalm(14, true)], speck: () => [buildPalmMid()], crowd: () => [buildPalmSpeck()], mat: () => plant(1.1, 9, true, !low), cast: true, sink: 0.15 },
       cypress: { near: () => [buildCypress(low ? 50 : 130)], far: () => [buildCypress(40)], mat: () => plant(0.35, 8, true), cast: true, sink: 0.1 },
       acacia: { near: () => [buildAcacia(low ? 36 : 90)], far: () => [buildAcacia(30)], speck: () => [buildAcacia(16)], mat: () => plant(0.16, 3, true), cast: true, sink: 0.1 },
-      shrub: { near: () => [buildShrub(low ? 18 : 74, low ? 0.78 : 0.62)], far: () => [buildShrub(15)], speck: () => [buildShrub(6, 1.05)], mat: () => plant(0.16, 1.3, true), cast: fine, sink: 0.12 },
+      shrub: { near: () => [low ? buildShrub(44, 0.64) : buildShrub()], far: () => [buildShrub(40, 0.68)], speck: () => [buildShrub(6, 1.05)], mat: () => plant(0.16, 1.3, true), cast: fine, sink: 0.12 },
       tuft: { near: () => [buildTuft(low ? 9 : 17)], far: null, mat: () => plant(0.3, 0.8, false), cast: false, sink: 0.12 },
       rock: {
         near: () => [buildRock(low ? 1 : 3)],

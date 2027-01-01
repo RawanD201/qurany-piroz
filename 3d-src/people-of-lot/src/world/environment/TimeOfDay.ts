@@ -52,14 +52,14 @@ export const PRESETS: Record<TimeOfDayName, Preset> = {
     stars: 0, moon: 0, exposure: 0.88, wind: 0.35, daylight: 1,
   },
   golden: {
-    sunElev: 11, sunAzim: 202, key: 0xffb066, keyIntensity: 3.6,
+    sunElev: 11, sunAzim: 202, key: 0xffc08c, keyIntensity: 3.6,
     hemiSky: 0xa3b0cf, hemiGround: 0x84654a, hemiIntensity: 0.88,
     zenith: 0x39619c, horizon: 0xeac193, fog: 0xdcb78c, fogDensity: 0.00023,
-    glow: 0xffa85e, glowAmount: 1.05, cloudCover: 0.36, cloudLit: 0xffd2a2, cloudShadow: 0x7f7286,
+    glow: 0xffb67a, glowAmount: 1.05, cloudCover: 0.36, cloudLit: 0xffd2a2, cloudShadow: 0x7f7286,
     stars: 0, moon: 0, exposure: 0.95, wind: 0.3, daylight: 0.85,
   },
   dusk: {
-    sunElev: -2.5, sunAzim: 192, keyElev: 12, keyAzim: 196, key: 0xffb083, keyIntensity: 1.0,
+    sunElev: -2.5, sunAzim: 192, keyElev: 12, keyAzim: 196, key: 0xffbc98, keyIntensity: 1.0,
     hemiSky: 0x8093b4, hemiGround: 0x594d40, hemiIntensity: 1.15,
     zenith: 0x24426c, horizon: 0xd6a06c, fog: 0x83807c, fogDensity: 0.00026,
     glow: 0xffa25c, glowAmount: 0.7, cloudCover: 0.36, cloudLit: 0xd2a47c, cloudShadow: 0x454a63,
@@ -80,10 +80,10 @@ export const PRESETS: Record<TimeOfDayName, Preset> = {
     stars: 0.62, moon: 0.75, exposure: 1.2, wind: 0.25, daylight: 0.12,
   },
   sunrise: {
-    sunElev: 4.5, sunAzim: 352, key: 0xffb478, keyIntensity: 3.0,
+    sunElev: 4.5, sunAzim: 352, key: 0xffc294, keyIntensity: 3.0,
     hemiSky: 0x9caccb, hemiGround: 0x6c5b48, hemiIntensity: 0.95,
     zenith: 0x33598f, horizon: 0xf0bd86, fog: 0xc7ab8a, fogDensity: 0.00025,
-    glow: 0xffb066, glowAmount: 1.05, cloudCover: 0.4, cloudLit: 0xffcb9c, cloudShadow: 0x6f6678,
+    glow: 0xffbb80, glowAmount: 1.05, cloudCover: 0.4, cloudLit: 0xffcb9c, cloudShadow: 0x6f6678,
     stars: 0, moon: 0, exposure: 1.0, wind: 0.35, daylight: 0.6,
   },
   wrath: {

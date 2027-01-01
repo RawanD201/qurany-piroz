@@ -26,13 +26,13 @@ const SQUARES = 7;
 
 const C = (hex: number) => new THREE.Color(hex);
 // Linear-space palette (from sRGB hex).
-const SAND = C(0xbfa47c);
-const SAND_PALE = C(0xd0ba95);
-const STEPPE = C(0xa0965f);
-const GREEN = C(0x77803f);
-const SOIL = C(0xa48762);
+const SAND = C(0xb6a184);
+const SAND_PALE = C(0xc9b89b);
+const STEPPE = C(0x9a916a);
+const GREEN = C(0x737a4c);
+const SOIL = C(0xa08a6d);
 const MOUNTAIN = C(0x9a8471);
-const ROAD = C(0xb59a78);
+const ROAD = C(0xb39f83);
 const SHINGLE = C(0xb3a48e);
 
 /** Written by groundColor(): how rocky and how grown over a point is (0..1), and how dry. */
@@ -118,10 +118,19 @@ vec3 flags(vec2 p) {
   p.x /= wide;
   vec2 i = floor(p);
   vec2 f = fract(p);
-  vec2 e = min(f, 1.0 - f) * vec2(wide, 0.72);
-  float edge = min(e.x, e.y);
+  // Some are broken across, and the wider ones were laid as two.
   float r = th21(i);
-  return vec3(0.74 + 0.5 * r, smoothstep(0.015, 0.09, edge) * (0.75 + 0.25 * th21(i + 5.0)), 1.0 - smoothstep(0.012, 0.05, edge));
+  float cut = 0.34 + 0.32 * th21(i + 17.0);
+  float two = step(0.55, r);
+  float across = two > 0.5 && th21(i + 31.0) > 0.5 ? 1.0 : 0.0;
+  vec2 e = min(f, 1.0 - f) * vec2(wide, 0.72);
+  float seam = mix(abs(f.x - cut + (f.y - 0.5) * 0.1) * wide, abs(f.y - cut) * 0.72, across);
+  float edge = min(min(e.x, e.y), mix(1.0, seam, two));
+  // No corner has stayed sharp.
+  edge -= 0.035 * smoothstep(0.1, 0.0, max(e.x, e.y));
+  float part = two * step(cut, mix(f.x, f.y, across));
+  r = th21(i + part * 7.0);
+  return vec3(0.74 + 0.46 * r, smoothstep(0.005, 0.07, edge) * (0.72 + 0.28 * th21(i + 5.0 + part)), 1.0 - smoothstep(0.006, 0.034, edge));
 }
 `;
 
@@ -136,11 +145,19 @@ const FRAG_COLOR = /* glsl */ `
   float camD = length(vViewPosition);
   gdInit(vPos, camD);
   float grass = smoothstep(0.32, 0.62, vSurf.z * 0.95 + (gdPatchy.g - 0.5) * 1.1 + (gd2.b - 0.5) * 0.5);
-  vec3 soilA = vec3(0.34, 0.245, 0.155);
-  vec3 soilB = vec3(0.52, 0.4, 0.27);
+  vec3 soilA = vec3(0.315, 0.24, 0.168);
+  vec3 soilB = vec3(0.48, 0.39, 0.285);
+  // Broken limestone and flint: thick on the slopes and in the wadi, thin where the earth is deep.
+  float steep = 1.0 - N.y;
+  gdGravel = clamp(0.3 + 0.55 * smoothstep(0.008, 0.1, steep) + (gdBroad.a - 0.5) * 0.7 - 0.25 * grass, 0.0, 1.0);
+  gdStoneD = vec3(0.2, 0.165, 0.13);
+  gdStoneP = vec3(0.6, 0.53, 0.42);
   vec3 ground = gdSoil(diffuseColor.rgb, soilA, soilB, grass, vSurf.z);
-  float rock = smoothstep(0.36, 0.62, vSurf.y + (gdPatchy.r - 0.5) * 0.7 + (gd2.b - 0.5) * 0.45);
-  gdRock(vPos, N, rock, vec3(0.27, 0.205, 0.15), vec3(0.52, 0.42, 0.31), ground);
+  // The hills are built of beds of limestone: the hard ones come out of the slopes as broken ledges.
+  float bedsAt = texture2D(uNoiseTex, vec2(0.31 + gdBroad.g * 0.02, vPos.y * 0.047 + gdBroad.r * 0.12)).r;
+  float ledge = smoothstep(0.5, 0.62, bedsAt + (gdPatchy.b - 0.5) * 0.14) * smoothstep(0.02, 0.09, steep);
+  float rock = smoothstep(0.36, 0.62, vSurf.y + ledge * 0.5 + (gdPatchy.r - 0.5) * 0.7 + (gd2.b - 0.5) * 0.45);
+  gdRock(vPos, N, rock, vec3(0.26, 0.21, 0.165), vec3(0.54, 0.46, 0.355), ground);
   gRough = 0.96;
 
   float frayed = (gdPatchy.a - 0.5) * 1.6 + (gd1.b - 0.5) * 0.9;
@@ -160,18 +177,21 @@ const FRAG_COLOR = /* glsl */ `
     float floorAt = abs(w.x) + abs(w.y) < 60.0 ? 1.0 - smoothstep(-1.6, 0.6, squareDistance(w) + frayed * 1.4) : 0.0;
     ${FLOORS}
     if (floorAt > 0.0) {
-      vec3 fl = flags(w / vec2(1.05, 0.72));
+      // Hewn by hand: no joint runs quite straight.
+      vec3 fl = flags((w + (gd1.rg - 0.5) * 0.05 + (gdPatchy.rg - 0.5) * 0.5) / vec2(0.94, 0.66));
       float dust = smoothstep(0.42, 0.72, gdPatchy.g * 0.7 + gd2.b * 0.3);
-      vec3 stone = mix(vec3(0.33, 0.275, 0.21), vec3(0.45, 0.385, 0.3), gdPatchy.r) * fl.x * (0.8 + gd1.b * 0.4);
+      vec3 stone = mix(vec3(0.31, 0.265, 0.21), vec3(0.44, 0.385, 0.31), gdPatchy.r) * fl.x * (0.74 + gd1.b * 0.34 + gd0.b * 0.2 * gdClose);
       float joint = fl.z * (1.0 - smoothstep(30.0, 160.0, camD));
       stone = mix(stone, vec3(0.27, 0.205, 0.14), joint * 0.75);
       stone = mix(stone, soilB * 0.9 * (0.8 + gd1.b * 0.4), dust * 0.6);
       ground = mix(ground, stone, floorAt);
-      gdBump = mix(gdBump, vec3(gd0.r - 0.5, 0.0, gd0.g - 0.5) * gdClose * 0.25, floorAt);
+      // Each stone has settled its own way.
+      float sunk = fl.x * 19.0;
+      gdBump = mix(gdBump, vec3(gd0.r - 0.5, 0.0, gd0.g - 0.5) * gdClose * 0.34 + vec3(gd2.r - 0.5, 0.0, gd2.g - 0.5) * 0.2 + vec3(fract(sunk) - 0.5, 0.0, fract(sunk * 1.7) - 0.5) * 0.075 * (1.0 - dust), floorAt);
       gRough = mix(gRough, 0.86, floorAt * (1.0 - dust));
     }
     // Fields: rows of green barley, ripe wheat or turned earth, each plot a little different.
-    float field = smoothstep(0.42, 0.62, gm.g + (gd2.b - 0.5) * 0.3);
+    float field = smoothstep(0.34, 0.66, gm.g + (gd2.b - 0.5) * 0.4 + (gdPatchy.a - 0.5) * 0.9);
     if (field > 0.0) {
       float ang = gm.b * 3.14159265;
       float rowAt = dot(w, vec2(sin(ang), cos(ang))) / 0.92;
@@ -180,16 +200,17 @@ const FRAG_COLOR = /* glsl */ `
       float plot = fract(gm.b * 37.0);
       float ripe = smoothstep(0.25, 0.4, gm.a) * (1.0 - smoothstep(0.75, 0.9, gm.a));
       float bare = smoothstep(0.75, 0.9, gm.a);
-      vec3 green = mix(vec3(0.105, 0.135, 0.035), vec3(0.17, 0.19, 0.055), plot);
-      vec3 grain = mix(vec3(0.44, 0.31, 0.11), vec3(0.56, 0.43, 0.19), plot);
-      vec3 turned = mix(vec3(0.21, 0.135, 0.08), vec3(0.31, 0.215, 0.135), plot);
+      vec3 green = mix(vec3(0.115, 0.135, 0.05), vec3(0.17, 0.185, 0.072), plot);
+      vec3 grain = mix(vec3(0.42, 0.32, 0.15), vec3(0.53, 0.43, 0.235), plot);
+      vec3 turned = mix(vec3(0.2, 0.142, 0.095), vec3(0.3, 0.222, 0.15), plot);
       vec3 crop = mix(mix(green, grain, ripe), turned, bare);
-      crop *= mix(0.86, 0.56 + 0.66 * ridge, seen) * (0.72 + 0.56 * gdPatchy.g) * (0.8 + gd2.b * 0.4);
+      // Only the plough leaves lines: the seed was thrown by hand.
+      crop *= mix(0.86, 0.56 + 0.66 * ridge, seen * mix(0.22, 1.0, bare)) * mix(1.0, 0.7 + 0.6 * gdTussock, gdMid * (1.0 - bare)) * (0.72 + 0.56 * gdPatchy.g) * (0.8 + gd2.b * 0.4);
       // Thin places where the soil shows, more of them along the edges.
       float thin = smoothstep(0.58, 0.8, gdPatchy.r * 0.6 + gdBroad.a * 0.25 + (1.0 - gm.g) * 0.5);
       crop = mix(crop, soilA * (0.8 + gd1.b * 0.4), thin * 0.6);
       ground = mix(ground, crop, field);
-      gdBump.xz += vec2(sin(ang), cos(ang)) * sin(rowAt * 6.2831853) * seen * field * mix(0.16, 0.42, bare);
+      gdBump.xz += vec2(sin(ang), cos(ang)) * sin(rowAt * 6.2831853) * seen * field * mix(0.05, 0.42, bare);
     }
   }
 

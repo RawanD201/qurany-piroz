@@ -16,6 +16,11 @@ const MIE = 0.0066;
 const MIE_LOST = 0.0076;
 const OZONE = [0.00065, 0.001881, 0.000085] as const;
 const G = 0.79;
+/** Light scattered a second time has passed through more blue air. */
+const TWICE = [0.66, 0.94, 1.22] as const;
+/** Colour of what has been scattered so often that it comes from everywhere. */
+const DEEP = [0.4, 0.66, 1.5] as const;
+const WARM = [0.3, -0.22, -0.62] as const;
 
 /** Optical paths from height h in a direction with cosine mu, as light that gets through. */
 const TH = 28;
@@ -127,6 +132,7 @@ export class SkyLight {
   /** Light of the whole sky on open ground. */
   readonly sky = new Color();
   private readonly data = new Uint16Array(LUT.width * LUT.height * 4);
+  private readonly column = new Float32Array(LUT.height * 3);
   private readonly raw = new Float32Array(LUT.width * LUT.height * 3);
   private last = Infinity;
 
@@ -188,7 +194,7 @@ export class SkyLight {
           const once = lightAt(h, mu);
           for (let q = 0; q < 3; q++) {
             const lost = RAY[q] * (a + dr * step * 0.5) + MIE_LOST * (b + dm * step * 0.5) + OZONE[q] * (o + dz * step * 0.5);
-            const more = 0.024 * twice[q] * clamp01(0.5 + mu * 3);
+            const more = 0.024 * TWICE[q] * twice[q] * clamp01(0.5 + mu * 3);
             c[q] += Math.exp(-lost) * step * (RAY[q] * dr * (once[q] * pr + more) + MIE * dm * (once[q] * pm + more));
           }
           a += dr * step;
@@ -203,11 +209,44 @@ export class SkyLight {
         for (let q = 0; q < 3; q++) sum[q] += c[q] * w;
       }
     }
+    // Once the sun is well below the horizon no direct light reaches the air overhead; what is
+    // left there has been scattered many times. Without it the sky would be black above a glaring rim.
+    const mean = whole / weight;
+    const late = clamp01((-deg - 1) / 8);
+    if (late > 0 && mean > 0) {
+      whole = sum[0] = sum[1] = sum[2] = 0;
+      for (let j = 0; j < H; j++) {
+        const el = rowAlt(j);
+        const rim = Math.exp(-Math.max(0, el) * 2.4);
+        const part = Math.max(0, Math.sin(el)) * Math.cos(el) * (Math.abs(rowAlt(Math.min(H - 1, j + 1)) - rowAlt(Math.max(0, j - 1))) / 2);
+        for (let i = 0; i < W; i++) {
+          const k = (j * W + i) * 3;
+          const toward = 0.5 + 0.5 * Math.cos((i / (W - 1)) * Math.PI);
+          const ease = 1 / (1 + (luma(this.raw[k], this.raw[k + 1], this.raw[k + 2]) / (4.5 * mean)) * late);
+          const deep = mean * late * (0.42 + rim * (0.35 + 0.5 * toward));
+          const w = i === 0 || i === W - 1 ? part * 0.5 : part;
+          // The last light comes through the whole depth of the air and is warm at its foot.
+          const warm = late * rim * rim * toward;
+          for (let q = 0; q < 3; q++) {
+            this.raw[k + q] = this.raw[k + q] * ease * (1 + warm * WARM[q]) + deep * DEEP[q];
+            sum[q] += this.raw[k + q] * w;
+          }
+          whole += luma(this.raw[k], this.raw[k + 1], this.raw[k + 2]) * w;
+        }
+      }
+    }
+    if (late > 0) this.blurShadow(late);
     const scale = seen(deg) / Math.max(1e-9, whole / weight);
     const green = 1 - 0.09 * clamp01(1 - Math.abs(deg - 1) / 13);
     for (let k = 0; k < W * H; k++) {
-      // Yellow light under blue air must not turn green at evening.
-      for (let q = 0; q < 3; q++) this.data[k * 4 + q] = DataUtils.toHalfFloat(soften(this.raw[k * 3 + q] * scale * (q === 1 ? green : 1)));
+      // Where yellow light meets blue air it must not turn green at evening.
+      const [r, b] = [this.raw[k * 3], this.raw[k * 3 + 2]];
+      // Nor violet: red light from below and blue from above pass through green between them.
+      const g = Math.max(this.raw[k * 3 + 1], lerp(0.9, 0.97, late) * Math.sqrt(r * b));
+      const cut = 1 - (1 - green) * clamp01((r / Math.max(b, 1e-9) - 0.45) * 2);
+      this.data[k * 4] = DataUtils.toHalfFloat(soften(r * scale));
+      this.data[k * 4 + 1] = DataUtils.toHalfFloat(soften(g * scale * cut));
+      this.data[k * 4 + 2] = DataUtils.toHalfFloat(soften(b * scale));
       this.data[k * 4 + 3] = 15360;
     }
     this.texture.needsUpdate = true;
@@ -220,6 +259,30 @@ export class SkyLight {
     this.sun.setRGB(near[0], near[1], near[2]).multiplyScalar((4.3 * open) / Math.pow(Math.max(lum, 0.02), 0.42));
     const high = lightAt(9, sy);
     this.clouds.setRGB(high[0], high[1], high[2]).multiplyScalar(1.5 * clamp01((deg + 5.5) / 5));
+  }
+
+  /** The shadow of the Earth has no edge in the sky: the air lit beyond it shines into it. */
+  private blurShadow(late: number): void {
+    const { width: W, height: H } = LUT;
+    for (let i = 0; i < W; i++) {
+      for (let j = 0; j < H; j++) for (let q = 0; q < 3; q++) this.column[j * 3 + q] = this.raw[(j * W + i) * 3 + q];
+      for (let j = 0; j < H; j++) {
+        const el = rowAlt(j);
+        // Nothing of the band along the horizon is lost.
+        const soft = late * 0.2 * clamp01(el / 0.3);
+        if (soft < 0.01) continue;
+        let all = 0;
+        const c = [0, 0, 0];
+        for (let m = 0; m < H; m++) {
+          const off = (rowAlt(m) - el) / soft;
+          if (off < -3 || off > 3 || rowAlt(m) < 0) continue;
+          const w = Math.exp(-off * off) * Math.abs(rowAlt(Math.min(H - 1, m + 1)) - rowAlt(Math.max(0, m - 1)));
+          all += w;
+          for (let q = 0; q < 3; q++) c[q] += this.column[m * 3 + q] * w;
+        }
+        for (let q = 0; q < 3; q++) this.raw[(j * W + i) * 3 + q] = c[q] / all;
+      }
+    }
   }
 
   dispose(): void {

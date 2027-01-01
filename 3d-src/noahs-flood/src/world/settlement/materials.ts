@@ -9,6 +9,7 @@ import { BUMP_GLSL } from '../../gfx/glsl';
 
 const FRAGMENT_PARS = /* glsl */ `
 uniform sampler2D uNoiseTex;
+uniform sampler2D uRockTex;
 uniform sampler2D uTerrainTex;
 uniform vec2 uTerrainUv;
 uniform float uWetness;
@@ -25,6 +26,8 @@ float aboveGround() { return vSetPos.y - texture2D(uTerrainTex, vSetPos.xz * uTe
 const ADOBE = /* glsl */ `
 #include <color_fragment>
 {
+  // River clay: buff, not orange.
+  diffuseColor.rgb = mix(diffuseColor.rgb, dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)) * vec3(1.16, 0.99, 0.76), 0.62);
   vec3 n = normalize(vSetNor);
   vec2 w = vSetUv;
   float wall = 1.0 - smoothstep(0.5, 0.8, abs(n.y));
@@ -32,27 +35,43 @@ const ADOBE = /* glsl */ `
   float mid = texture2D(uNoiseTex, w * 0.21).g;
   float trowel = texture2D(uNoiseTex, w * vec2(0.42, 0.85)).r;
   float grain = texture2D(uNoiseTex, w * 1.15).a;
-  float straw = smoothstep(0.7, 0.86, texture2D(uNoiseTex, w * vec2(0.55, 2.3) + broad).a);
-  // Courses of brick where the plaster has fallen.
-  float gone = smoothstep(0.605, 0.63, texture2D(uNoiseTex, w * 0.083 + 0.71).r + (mid - 0.5) * 0.3) * wall;
-  vec2 b = vec2(w.x / 0.38, w.y / 0.135);
-  b.x += mod(floor(b.y), 2.0) * 0.5;
+  // Chopped straw in the mud: short, thin and pointing every way.
+  float straw = smoothstep(0.74, 0.86, texture2D(uNoiseTex, vec2(w.x + w.y * 0.6, w.y - w.x * 0.5) * vec2(1.1, 5.2) + broad).a) + smoothstep(0.76, 0.88, texture2D(uNoiseTex, vec2(w.x - w.y * 0.8, w.y + w.x * 0.7) * vec2(5.6, 1.2) + mid).a);
+  // Where the plaster has fallen: a crumbling edge, two fingers thick, and the bricks behind it.
+  float field = texture2D(uNoiseTex, w * 0.083 + 0.71).r + (mid - 0.5) * 0.3 + (grain - 0.5) * 0.035;
+  float gone = smoothstep(0.63, 0.63 + 0.014, field) * wall;
+  float over = smoothstep(0.63, 0.63 + 0.03, texture2D(uNoiseTex, (w + vec2(0.012, 0.055)) * 0.083 + 0.71).r + (mid - 0.5) * 0.3);
+  // Bricks laid by eye, and worn by the rain since the plaster fell.
+  vec2 b = vec2(w.x + (mid - 0.5) * 0.03, w.y + (trowel - 0.5) * 0.028) / vec2(0.38, 0.135);
+  float row = floor(b.y);
+  b.x += mod(row, 2.0) * 0.5 + setHash(vec2(row, 5.0)) * 0.16;
   vec2 f = fract(b);
-  vec2 edge = smoothstep(vec2(0.0), vec2(0.05, 0.12), f) * smoothstep(vec2(0.0), vec2(0.05, 0.12), 1.0 - f);
-  float near = 1.0 - smoothstep(0.25, 0.7, fwidth(b.y));
-  float brick = mix(0.85, edge.x * edge.y, near);
   float each = setHash(floor(b));
-  vec3 plaster = diffuseColor.rgb * (0.8 + broad * 0.36) * (0.9 + trowel * 0.2) * (0.92 + grain * 0.16) * (1.0 + straw * 0.14);
-  vec3 bricks = diffuseColor.rgb * vec3(0.86, 0.8, 0.74) * mix(1.0, 0.8 + each * 0.34, near) * (0.62 + 0.38 * brick) * (0.9 + grain * 0.2);
+  vec2 e = min(f, 1.0 - f) * vec2(0.38, 0.135);
+  float near = 1.0 - smoothstep(0.25, 0.7, fwidth(b.y));
+  float edge = min(e.x, e.y) - 0.01 * smoothstep(0.03, 0.0, max(e.x, e.y)) + (grain - 0.5) * 0.012 * (0.6 + each);
+  float brick = mix(0.85, smoothstep(0.001, 0.02, edge), near);
+  // Hairline cracks where the mud shrank as it dried.
+  float crack = (1.0 - smoothstep(0.06, 0.4, texture2D(uRockTex, w * 0.29 + 0.13).a)) * smoothstep(0.5, 0.66, mid * 0.5 + broad * 0.5) * (1.0 - smoothstep(0.004, 0.02, fwidth(w.y)));
+  vec3 plaster = diffuseColor.rgb * vec3(1.03, 1.0, 0.95) * (0.78 + broad * 0.4) * (0.84 + trowel * 0.32) * (0.94 + grain * 0.12) * (1.0 + straw * 0.1) * (1.0 - crack * 0.38);
+  // The lowest coat still clings around the gap.
+  plaster = mix(plaster, diffuseColor.rgb * vec3(0.9, 0.84, 0.77) * (0.78 + mid * 0.34), 0.7 * smoothstep(0.63 - 0.045, 0.63 - 0.03, field) * wall);
+  vec3 bricks = diffuseColor.rgb * vec3(0.86, 0.79, 0.71) * mix(1.0, 0.78 + each * 0.36, near) * (0.58 + 0.42 * brick) * (0.84 + grain * 0.24) * (0.86 + trowel * 0.24);
+  // The thickness of the plaster above shades the topmost bricks.
+  bricks *= mix(1.0, 0.56, (1.0 - over) * near);
   diffuseColor.rgb = mix(plaster, bricks, gone);
-  // Rain has run down from the roof beams; earth has splashed up from the street.
-  float run = texture2D(uNoiseTex, vec2(w.x * 0.72, w.y * 0.045)).a;
-  diffuseColor.rgb *= 1.0 - wall * 0.2 * smoothstep(0.52, 0.8, run);
-  float up = aboveGround();
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.2, 0.142, 0.086), 0.5 * (1.0 - smoothstep(0.0, 0.85, up + mid * 0.6 - 0.2)));
-  diffuseColor.rgb *= mix(1.0, 0.62, uWetness);
-  gHeight = mix(trowel * 0.02 + grain * 0.004 + straw * 0.002, brick * 0.012 * near + grain * 0.004 - 0.012, gone);
-  gRough = 0.96 - uWetness * 0.28;
+  // Here and there rain has run down from the roof, broad and faint.
+  float run = texture2D(uNoiseTex, vec2(w.x * 0.19, w.y * 0.021), 3.5).r * 0.72 + mid * 0.28;
+  diffuseColor.rgb *= 1.0 - wall * 0.2 * smoothstep(0.55, 0.78, run);
+  // Earth has splashed up from the street, and salts bloom above the damp.
+  float up = aboveGround() + (mid - 0.5) * 0.5 + (broad - 0.5) * 0.5;
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.45 + vec3(0.105, 0.078, 0.05), wall * 0.72 * (1.0 - smoothstep(0.0, 0.7, up)));
+  diffuseColor.rgb *= 1.0 + 0.1 * wall * smoothstep(0.35, 0.65, up) * (1.0 - smoothstep(0.65, 1.1, up));
+  // The wall swells and hollows by a finger; a wave, for the texels of the noise would show as ruled lines.
+  float swell = sin(w.x * 1.9 + w.y * 0.6 + mid * 1.2) + sin(w.y * 2.3 - w.x * 0.7 + 1.0);
+  gHeight = mix(trowel * 0.017 + swell * 0.004 + grain * 0.0026 + straw * 0.0011 - crack * 0.004, brick * 0.012 * near + grain * 0.005 + trowel * 0.006 - 0.02, gone);
+  diffuseColor.rgb *= mix(1.0, 0.58, uWetness);
+  gRough = 0.96 - uWetness * 0.4;
 }
 `;
 
@@ -119,6 +138,7 @@ function surface(u: SharedUniforms, color: string, side?: typeof DoubleSide): Me
   const mat = new MeshStandardMaterial({ vertexColors: true, roughness: 1, ...(side === undefined ? {} : { side }) });
   mat.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     shader.uniforms.uNoiseTex = u.uNoiseTex;
+    shader.uniforms.uRockTex = u.uRockTex;
     shader.uniforms.uTerrainTex = u.uTerrainTex;
     shader.uniforms.uTerrainUv = u.uTerrainUv;
     shader.uniforms.uWetness = u.uWetness;

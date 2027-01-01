@@ -83,6 +83,8 @@ export function createWoodTexture(width = 512, seed = 7, base: [number, number, 
     }
   }
   const tex = new DataTexture(data, width, height, RGBAFormat, UnsignedByteType);
+  // Where along the tile each plank ends: the shader gives every board between two ends its own tone.
+  tex.userData.joints = planks.map((p) => p.joint);
   tex.colorSpace = SRGBColorSpace;
   tex.wrapS = RepeatWrapping;
   tex.wrapT = RepeatWrapping;
@@ -109,10 +111,23 @@ const COLOR = /* glsl */ `
 {
   // No two planks alike, and no plank even along its length.
   float row = floor(vMapUv.y * ${PLANKS}.0);
-  float tone = fract(sin(row * 91.73 + 4.1) * 4375.85);
-  float drift = texture2D(uNoiseTex, vec2(vMapUv.x * 0.055 + tone * 7.0, row * 0.137)).r;
-  diffuseColor.rgb *= 0.74 + tone * 0.2 + drift * 0.42;
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.33))) * vec3(1.05, 1.0, 0.94), smoothstep(0.45, 0.75, drift) * 0.32);
+  float board = floor(vMapUv.x - JOINT[int(mod(row, ${PLANKS}.0))]);
+  float tone = fract(sin(row * 91.73 + board * 37.11 + 4.1) * 4375.85);
+  // Every board reads its own piece of the noise: without the true gradients a pale line shows where two meet.
+  vec2 gx = dFdx(vMapUv), gy = dFdy(vMapUv);
+  float drift = textureGrad(uNoiseTex, vec2(vMapUv.x * 0.055 + tone * 7.0, row * 0.137 + board * 0.311), gx * vec2(0.055, 0.0), gy * vec2(0.055, 0.0)).r;
+  diffuseColor.rgb *= 0.72 + tone * 0.26 + drift * 0.38;
+  // Weather turns bare wood grey, some boards sooner than others.
+  float aged = smoothstep(0.35, 0.8, drift * 0.6 + tone * 0.5);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.33))) * vec3(1.07, 1.0, 0.92), aged * 0.5);
+  // Close by, the grain itself: fine lines along the board, split here and there.
+  float closeBy = 1.0 - smoothstep(0.0025, 0.012, fwidth(vMapUv.y));
+  if (closeBy > 0.0) {
+    vec4 fine = textureGrad(uNoiseTex, vec2(vMapUv.x * 0.9 + tone * 3.0, vMapUv.y * 9.7), gx * vec2(0.9, 9.7), gy * vec2(0.9, 9.7));
+    float lines = textureGrad(uNoiseTex, vec2(vMapUv.x * 0.37 + tone, vMapUv.y * 23.0 + fine.r * 0.25), gx * vec2(0.37, 23.0), gy * vec2(0.37, 23.0)).a;
+    float split = smoothstep(0.74, 0.82, textureGrad(uNoiseTex, vec2(vMapUv.x * 0.21 + tone * 5.0, vMapUv.y * 11.0), gx * vec2(0.21, 11.0), gy * vec2(0.21, 11.0)).a);
+    diffuseColor.rgb *= mix(1.0, (0.78 + lines * 0.32 + fine.a * 0.14) * (1.0 - split * 0.45), closeBy);
+  }
 #ifdef WOOD_PITCH
   // Pitch: a dark coat, thicker in some places, through which the planks still show.
   float brush = texture2D(uNoiseTex, vArkP.zy * vec2(0.05, 0.21) + vArkP.x * 0.05).g;
@@ -121,8 +136,11 @@ const COLOR = /* glsl */ `
 #endif
   // Rain has run down the sides and settled dirt along the foot of the walls.
   float side = 1.0 - smoothstep(0.35, 0.75, abs(vArkN.y));
-  float run = texture2D(uNoiseTex, vec2((vArkP.z + vArkP.x) * 0.19, vArkP.y * 0.013)).r;
-  diffuseColor.rgb *= 1.0 - side * smoothstep(0.5, 0.78, run) * 0.34;
+  float across = vArkP.z + vArkP.x;
+  float patches = texture2D(uNoiseTex, vec2(across * 0.041, vArkP.y * 0.06 + 0.4)).r;
+  float run = texture2D(uNoiseTex, vec2(across * 0.83, vArkP.y * 0.031)).a * 0.6 + texture2D(uNoiseTex, vec2(across * 0.31, vArkP.y * 0.024)).r * 0.4;
+  diffuseColor.rgb *= 1.0 - side * smoothstep(0.46, 0.7, run) * smoothstep(0.34, 0.62, patches) * 0.36;
+  diffuseColor.rgb *= 0.88 + 0.24 * patches;
   woodWet = uWetness * (1.0 - uLampOn * arkInside(vArkP));
   diffuseColor.rgb *= mix(1.0, 0.62, woodWet);
 }
@@ -150,7 +168,8 @@ export function createWoodMaterial(map: DataTexture, o: WoodOptions): MeshStanda
   const u = o.uniforms;
   mat.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, skyUniforms(u), { uWetness: u.uWetness, uNoiseTex: u.uNoiseTex });
-    const defs = [o.pitch ? '#define WOOD_PITCH' : '', o.buildY ? '#define WOOD_BUILD' : '', o.bump ? '#define WOOD_BUMP' : ''].join('\n');
+    const joints = (map.userData.joints as number[]).map((j) => j.toFixed(4)).join(', ');
+    const defs = [`const float JOINT[${PLANKS}] = float[${PLANKS}](${joints});`, o.pitch ? '#define WOOD_PITCH' : '', o.buildY ? '#define WOOD_BUILD' : '', o.bump ? '#define WOOD_BUMP' : ''].join('\n');
     if (o.pitch) shader.uniforms.uPitch = o.pitch;
     if (o.buildY) shader.uniforms.uBuildY = o.buildY;
     shader.vertexShader = shader.vertexShader

@@ -40,13 +40,13 @@ export interface TerrainOptions {
 const srgb = (hex: number): Color => new Color().setHex(hex);
 
 const C = {
-  grass: srgb(0x79803f),
-  lush: srgb(0x5c7430),
-  dry: srgb(0xb29a68),
-  steppe: srgb(0x9d9058),
+  grass: srgb(0x767a4c),
+  lush: srgb(0x5f6e3f),
+  dry: srgb(0xae9a72),
+  steppe: srgb(0x988d62),
   mud: srgb(0x75634a),
-  sand: srgb(0xb29c74),
-  earth: srgb(0xa98d66),
+  sand: srgb(0xb09d7c),
+  earth: srgb(0xa68e6e),
   rock: srgb(0x8f8474),
   darkRock: srgb(0x6b6257),
 };
@@ -124,7 +124,7 @@ function groundColor(x: number, z: number, h: number, ny: number, out: Color): C
 
   // Rock on steep slopes and high on the mountain.
   const slope = 1 - ny;
-  let rock = smoothstep(0.17, 0.36, slope + n2 * 0.06);
+  let rock = smoothstep(0.12, 0.3, slope + n2 * 0.06);
   rock = Math.max(rock, smoothstep(150, 230, h + n1 * 30) * 0.85);
   const dj = Math.hypot(x - JUDI.ledge.center[0], z - JUDI.ledge.center[1]);
   rock = Math.max(rock, (1 - smoothstep(60, 110, dj)) * 0.4);
@@ -186,16 +186,19 @@ const FRAG_COLOR = /* glsl */ `
   terrainRock = smoothstep(0.36, 0.62, vSurf.y + (patchy.r - 0.5) * 0.7 + (g2.b - 0.5) * 0.45);
 
   // Soil shows between the grass; both vary from one patch to the next.
-  vec3 soil = mix(vec3(0.30, 0.215, 0.135), vec3(0.42, 0.325, 0.215), patchy.r);
+  vec3 soil = mix(vec3(0.275, 0.208, 0.143), vec3(0.4, 0.322, 0.232), patchy.r);
   vec3 cover = diffuseColor.rgb * mix(vec3(0.78, 0.86, 0.7), vec3(1.22, 1.12, 1.0), smoothstep(0.25, 0.75, broad.g));
   float lawn = vSurf.z * (1.0 - vSurf.y);
   vec3 ground = mix(mix(cover, soil, lawn * 0.75), cover, grass);
   ground *= mix(1.0, 0.68 + g1.b * 0.64, near) * mix(1.0, 0.8 + g2.b * 0.4, mid) * mix(1.0, 0.72 + g0.b * 0.56, close);
   // Tussocks catch the light and shade the gaps between them.
   ground *= mix(1.0, 0.74 + tussock * 0.52, mid * grass * lawn);
-  vec3 pebble = mix(vec3(0.3, 0.27, 0.235), vec3(0.47, 0.42, 0.355), patchy.a) * (0.7 + g1.b * 0.6);
-  ground = mix(ground, pebble, g1.a * near * (1.0 - grass) * 0.55);
-  ground = mix(ground, pebble * 0.95, g0.a * close * (1.0 - grass) * 0.4);
+  // Broken stones, each with a tone of its own (0 between them): thick on slopes and banks, sparse in the grass.
+  float stony = clamp(0.34 + 0.8 * smoothstep(0.01, 0.12, 1.0 - N.y) + (broad.a - 0.5) * 0.7 - grass * 0.6, 0.0, 1.0);
+  float some1 = smoothstep(0.1, 0.3, g1.a) * step(0.35 + 0.65 * fract(g1.a * 7.31), stony + 0.2) * near;
+  float some0 = smoothstep(0.1, 0.3, g0.a) * step(0.35 + 0.65 * fract(g0.a * 7.31), stony + 0.25) * close;
+  ground = mix(ground, mix(vec3(0.15, 0.13, 0.11), vec3(0.47, 0.42, 0.35), g1.a) * (0.8 + g1.b * 0.3), some1 * 0.85);
+  ground = mix(ground, mix(vec3(0.16, 0.14, 0.118), vec3(0.48, 0.43, 0.36), g0.a) * (0.8 + g0.b * 0.3), some0 * 0.75);
   terrainBump = vec3(g1.r - 0.5, 0.0, g1.g - 0.5) * near * mix(0.62, 0.5, grass);
   terrainBump += vec3(g2.r - 0.5, 0.0, g2.g - 0.5) * mid * 0.6 + vec3(g0.r - 0.5, 0.0, g0.g - 0.5) * close * 0.55;
 
@@ -240,12 +243,13 @@ const FRAG_COLOR = /* glsl */ `
   vec3 silt = mix(vec3(0.205, 0.148, 0.092), vec3(0.34, 0.262, 0.172), patchy.r) * (0.75 + g2.b * 0.5);
   ground = mix(ground, silt, terrainMud);
 
-  float wet = max(uWetness, terrainMud * 0.55);
-  float level = smoothstep(0.985, 0.9985, N.y);
-  float hollow = smoothstep(0.46, 0.38, broad.g * 0.45 + texture2D(uNoiseTex, P2 * 0.021 + 0.3).r * 0.35 + patchy.r * 0.2);
+  // Water gathers first in the hollows.
+  float wet = max(uWetness, terrainMud * 0.55) * (0.86 + 0.28 * (1.0 - g2.b));
+  float level = smoothstep(0.978, 0.9975, N.y);
+  float hollow = smoothstep(0.475, 0.43, (g2.b - 0.5) * 0.1 + (g1.b - 0.5) * 0.05 + broad.g * 0.45 + texture2D(uNoiseTex, P2 * 0.021 + 0.3).r * 0.35 + patchy.r * 0.2);
   terrainPuddle = level * hollow * smoothstep(0.45, 0.95, wet) * (1.0 - terrainRock) * (1.0 - grass * 0.6);
-  ground *= mix(1.0, 0.66, wet * (1.0 - terrainRock * 0.4));
-  ground = mix(ground, ground * 0.6, terrainPuddle);
+  ground *= mix(vec3(1.0), vec3(0.47, 0.49, 0.53), wet * (1.0 - terrainRock * 0.35));
+  ground = mix(ground, ground * 0.5, terrainPuddle);
   // Damp edge where the ground meets the water.
   ground *= mix(0.55, 1.0, smoothstep(0.0, 1.3, vTerrainPos.y - landSunk(vTerrainPos.xz) - uWaterLevel));
 
@@ -276,7 +280,7 @@ const FRAG_ROUGH = /* glsl */ `
 #include <roughnessmap_fragment>
 {
   float wet = max(uWetness, terrainMud * 0.7);
-  roughnessFactor = mix(roughnessFactor, 0.68, wet);
+  roughnessFactor = mix(roughnessFactor, 0.55, wet);
   roughnessFactor = mix(roughnessFactor, 0.36, terrainPuddle);
 }
 `;
@@ -285,7 +289,7 @@ const FRAG_ROUGH = /* glsl */ `
 const FRAG_SHEEN = /* glsl */ `
 #include <emissivemap_fragment>
 {
-  float wet = max(uWetness * 0.3, terrainMud * 0.1);
+  float wet = max(uWetness * 0.5, terrainMud * 0.15);
   float shine = max(wet, terrainPuddle);
   if (shine > 0.01) {
     vec3 wn = transpose(mat3(viewMatrix)) * normal;
@@ -293,7 +297,7 @@ const FRAG_SHEEN = /* glsl */ `
     float fres = 0.02 + 0.98 * pow(1.0 - clamp(dot(wn, V), 0.0, 1.0), 5.0);
     vec3 R = reflect(-V, wn);
     R.y = abs(R.y);
-    totalEmissiveRadiance += skyLight(R) * fres * shine * mix(0.35, 0.9, terrainPuddle) * vSurf.x;
+    totalEmissiveRadiance += skyLight(R) * fres * shine * mix(0.45, 1.0, terrainPuddle) * vSurf.x;
   }
 }
 `;
@@ -303,6 +307,8 @@ export class Terrain implements SceneModule {
   private readonly material: MeshStandardMaterial;
   private readonly geometries: BufferGeometry[] = [];
   private map: DataTexture | null = null;
+  /** The drawn grid: metres between its points, and for each of them its height and how stony it is. */
+  private grid = { side: 0, step: 1, h: new Float32Array(0), stony: new Float32Array(0) };
 
   constructor(opts: TerrainOptions) {
     this.object.name = 'terrain';
@@ -343,6 +349,29 @@ export class Terrain implements SceneModule {
     ring.matrixAutoUpdate = false;
   }
 
+  /** Height of the ground exactly as it is drawn: the flat triangles between the points of the grid. */
+  surface(x: number, z: number): number {
+    const { side, step, h } = this.grid;
+    const gx = (x + WORLD.terrainRadius) / step;
+    const gz = (z + WORLD.terrainRadius) / step;
+    const i = Math.floor(gx);
+    const j = Math.floor(gz);
+    if (i < 0 || j < 0 || i >= side - 1 || j >= side - 1) return terrainHeight(x, z);
+    const fx = gx - i;
+    const fz = gz - j;
+    const k = j * side + i;
+    const [a, b, c, d] = [h[k], h[k + 1], h[k + side], h[k + side + 1]];
+    return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
+  }
+
+  /** How thickly loose stones lie here, 0..1. */
+  stonyAt(x: number, z: number): number {
+    const { side, step, stony } = this.grid;
+    const i = Math.round((x + WORLD.terrainRadius) / step);
+    const j = Math.round((z + WORLD.terrainRadius) / step);
+    return i < 0 || j < 0 || i >= side || j >= side ? 0 : stony[j * side + i];
+  }
+
   /** Square grid with every quad outside the disc radius removed. */
   private buildDisc(segments: number, u: SharedUniforms): BufferGeometry {
     const R = WORLD.terrainRadius;
@@ -367,6 +396,8 @@ export class Terrain implements SceneModule {
     const colors = new Float32Array(V * V * 3);
     const surf = new Float32Array(V * V * 3);
     const map = new Uint16Array(V * V * 4);
+    const stony = new Float32Array(V * V);
+    const drawn = new Float32Array(V * V);
     const col = new Color();
     // How much of the sky each point sees, from the horizon in eight directions.
     const dirs: Array<[number, number]> = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
@@ -408,6 +439,8 @@ export class Terrain implements SceneModule {
         surf[k] = 0.34 + 0.66 * smoothstep(0.3, 0.98, open);
         surf[k + 1] = surface.rock;
         surf[k + 2] = surface.grass;
+        drawn[n] = h;
+        stony[n] = clamp01((0.42 + surface.rock * 0.4) * (1 - surface.grass));
         map[n * 4] = DataUtils.toHalfFloat(h);
         map[n * 4 + 1] = DataUtils.toHalfFloat(surface.grass * (1 - surface.rock));
         map[n * 4 + 2] = DataUtils.toHalfFloat(surface.dry);
@@ -438,6 +471,7 @@ export class Terrain implements SceneModule {
     tex.generateMipmaps = false;
     tex.needsUpdate = true;
     this.map = tex;
+    this.grid = { side: V, step, h: drawn, stony };
     u.uTerrainTex.value = tex;
     u.uTerrainUv.value.set(1 / (step * V), (R / step + 0.5) / V);
 

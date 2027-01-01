@@ -13,6 +13,7 @@ export type SurfaceKind = 'adobe' | 'masonry' | 'wood' | 'cloth' | 'stone' | 'cl
 
 const FRAGMENT_PARS = /* glsl */ `
 uniform sampler2D uNoiseTex;
+uniform sampler2D uRockTex;
 varying vec3 vSetPos;
 varying vec3 vSetNor;
 varying vec2 vSetUv;
@@ -33,25 +34,41 @@ const ADOBE = /* glsl */ `
   float mid = texture2D(uNoiseTex, w * 0.21).g;
   float trowel = texture2D(uNoiseTex, w * vec2(0.42, 0.85)).r;
   float grain = texture2D(uNoiseTex, w * 1.15).a;
-  float straw = smoothstep(0.7, 0.86, texture2D(uNoiseTex, w * vec2(0.55, 2.3) + broad).a);
-  // Courses of brick where the plaster has fallen.
-  float gone = smoothstep(0.63, 0.66, texture2D(uNoiseTex, w * 0.083 + 0.71).r + (mid - 0.5) * 0.3) * wall;
-  vec2 b = vec2(w.x / 0.38, w.y / 0.135);
-  b.x += mod(floor(b.y), 2.0) * 0.5;
+  // Chopped straw in the mud: short, thin and pointing every way.
+  float straw = smoothstep(0.74, 0.86, texture2D(uNoiseTex, vec2(w.x + w.y * 0.6, w.y - w.x * 0.5) * vec2(1.1, 5.2) + broad).a) + smoothstep(0.76, 0.88, texture2D(uNoiseTex, vec2(w.x - w.y * 0.8, w.y + w.x * 0.7) * vec2(5.6, 1.2) + mid).a);
+  // Where the plaster has fallen: a crumbling edge, two fingers thick, and the bricks behind it.
+  float field = texture2D(uNoiseTex, w * 0.083 + 0.71).r + (mid - 0.5) * 0.3 + (grain - 0.5) * 0.035;
+  float gone = smoothstep(0.63, 0.63 + 0.014, field) * wall;
+  float over = smoothstep(0.63, 0.63 + 0.03, texture2D(uNoiseTex, (w + vec2(0.012, 0.055)) * 0.083 + 0.71).r + (mid - 0.5) * 0.3);
+  // Bricks laid by eye, and worn by the rain since the plaster fell.
+  vec2 b = vec2(w.x + (mid - 0.5) * 0.03, w.y + (trowel - 0.5) * 0.028) / vec2(0.38, 0.135);
+  float row = floor(b.y);
+  b.x += mod(row, 2.0) * 0.5 + setHash(vec2(row, 5.0)) * 0.16;
   vec2 f = fract(b);
-  vec2 edge = smoothstep(vec2(0.0), vec2(0.05, 0.12), f) * smoothstep(vec2(0.0), vec2(0.05, 0.12), 1.0 - f);
-  float near = 1.0 - smoothstep(0.25, 0.7, fwidth(b.y));
-  float brick = mix(0.85, edge.x * edge.y, near);
   float each = setHash(floor(b));
-  vec3 plaster = diffuseColor.rgb * (0.8 + broad * 0.36) * (0.9 + trowel * 0.2) * (0.92 + grain * 0.16) * (1.0 + straw * 0.14);
-  vec3 bricks = diffuseColor.rgb * vec3(0.86, 0.8, 0.74) * mix(1.0, 0.8 + each * 0.34, near) * (0.74 + 0.26 * brick) * (0.9 + grain * 0.2);
+  vec2 e = min(f, 1.0 - f) * vec2(0.38, 0.135);
+  float near = 1.0 - smoothstep(0.25, 0.7, fwidth(b.y));
+  float edge = min(e.x, e.y) - 0.01 * smoothstep(0.03, 0.0, max(e.x, e.y)) + (grain - 0.5) * 0.012 * (0.6 + each);
+  float brick = mix(0.85, smoothstep(0.001, 0.02, edge), near);
+  // Hairline cracks where the mud shrank as it dried.
+  float crack = (1.0 - smoothstep(0.06, 0.4, texture2D(uRockTex, w * 0.29 + 0.13).a)) * smoothstep(0.5, 0.66, mid * 0.5 + broad * 0.5) * (1.0 - smoothstep(0.004, 0.02, fwidth(w.y)));
+  vec3 plaster = diffuseColor.rgb * vec3(1.03, 1.0, 0.95) * (0.78 + broad * 0.4) * (0.84 + trowel * 0.32) * (0.94 + grain * 0.12) * (1.0 + straw * 0.1) * (1.0 - crack * 0.38);
+  // The lowest coat still clings around the gap.
+  plaster = mix(plaster, diffuseColor.rgb * vec3(0.9, 0.84, 0.77) * (0.78 + mid * 0.34), 0.7 * smoothstep(0.63 - 0.045, 0.63 - 0.03, field) * wall);
+  vec3 bricks = diffuseColor.rgb * vec3(0.86, 0.79, 0.71) * mix(1.0, 0.78 + each * 0.36, near) * (0.58 + 0.42 * brick) * (0.84 + grain * 0.24) * (0.86 + trowel * 0.24);
+  // The thickness of the plaster above shades the topmost bricks.
+  bricks *= mix(1.0, 0.56, (1.0 - over) * near);
   diffuseColor.rgb = mix(plaster, bricks, gone);
-  // Rain has run down from the roof beams; earth has splashed up from the street.
-  float run = texture2D(uNoiseTex, vec2(w.x * 0.31, w.y * 0.05)).g;
-  diffuseColor.rgb *= 1.0 - wall * 0.15 * smoothstep(0.5, 0.78, run);
-  float up = vAbove;
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.2, 0.142, 0.086), 0.5 * (1.0 - smoothstep(0.0, 0.85, up + mid * 0.6 - 0.2)));
-  gHeight = mix(trowel * 0.013 + grain * 0.003 + straw * 0.0012, brick * 0.008 * near + grain * 0.004 - 0.008, gone);
+  // Here and there rain has run down from the roof, broad and faint.
+  float run = texture2D(uNoiseTex, vec2(w.x * 0.19, w.y * 0.021), 3.5).r * 0.72 + mid * 0.28;
+  diffuseColor.rgb *= 1.0 - wall * 0.2 * smoothstep(0.55, 0.78, run);
+  // Earth has splashed up from the street, and salts bloom above the damp.
+  float up = vAbove + (mid - 0.5) * 0.5 + (broad - 0.5) * 0.5;
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.45 + vec3(0.105, 0.078, 0.05), wall * 0.72 * (1.0 - smoothstep(0.0, 0.7, up)));
+  diffuseColor.rgb *= 1.0 + 0.1 * wall * smoothstep(0.35, 0.65, up) * (1.0 - smoothstep(0.65, 1.1, up));
+  // The wall swells and hollows by a finger; a wave, for the texels of the noise would show as ruled lines.
+  float swell = sin(w.x * 1.9 + w.y * 0.6 + mid * 1.2) + sin(w.y * 2.3 - w.x * 0.7 + 1.0);
+  gHeight = mix(trowel * 0.017 + swell * 0.004 + grain * 0.0026 + straw * 0.0011 - crack * 0.004, brick * 0.012 * near + grain * 0.005 + trowel * 0.006 - 0.02, gone);
   gRough = 0.96;
 }
 `;
@@ -156,17 +173,18 @@ const MASONRY = /* glsl */ `
     if (d < d1) { d2 = d1; d1 = d; which = ip + c; } else if (d < d2) d2 = d;
   }
   float near = 1.0 - smoothstep(0.1, 0.55, fwidth(g.y));
-  float edge = d2 - d1 + (fine - 0.5) * 0.035;
+  float hewn = texture2D(uRockTex, w * 0.41 + 0.2).b;
+  float edge = d2 - d1 + (fine - 0.5) * 0.02 + (hewn - 0.5) * 0.04;
   float stone = mix(0.86, smoothstep(0.012, 0.075, edge), near);
   float each = setHash(which + 9.3);
   vec3 face = diffuseColor.rgb * mix(1.0, 0.62 + each * 0.78, near) * mix(vec3(1.0), vec3(1.14, 0.98, 0.86), step(0.72, each) * near);
-  face *= (0.8 + broad * 0.36) * (0.8 + fine * 0.4) * (0.82 + grain * 0.34);
+  face *= (0.8 + broad * 0.36) * (0.84 + fine * 0.3) * (0.82 + grain * 0.34) * (0.72 + hewn * 0.56);
   vec3 mud = vec3(0.2, 0.145, 0.095) * (0.75 + mid * 0.5);
   diffuseColor.rgb = mix(mud * mix(0.62, 1.0, broad), face, stone);
-  float run = texture2D(uNoiseTex, vec2(w.x * 0.5, w.y * 0.035)).a;
-  diffuseColor.rgb *= 1.0 - wall * 0.16 * smoothstep(0.5, 0.8, run);
+  float run = texture2D(uNoiseTex, vec2(w.x * 0.19, w.y * 0.021), 3.5).r * 0.72 + mid * 0.28;
+  diffuseColor.rgb *= 1.0 - wall * 0.2 * smoothstep(0.55, 0.78, run);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.25, 0.19, 0.125), 0.4 * wall * (1.0 - smoothstep(0.0, 0.8, vAbove + mid * 0.5 - 0.2)));
-  gHeight = (smoothstep(0.0, 0.13, edge) * 0.04 + each * 0.012) * near + fine * 0.008 + grain * 0.004;
+  gHeight = (smoothstep(0.0, 0.13, edge) * 0.042 + each * 0.014) * near + hewn * 0.02 * stone + fine * 0.005 + grain * 0.004;
   gRough = 0.94;
 }
 `;
@@ -206,8 +224,8 @@ const BRICK = /* glsl */ `
   face *= (0.8 + broad * 0.36) * (0.84 + fine * 0.3) * (0.88 + grain * 0.24) * (1.0 + straw * 0.13);
   vec3 joint = diffuseColor.rgb * vec3(0.76, 0.72, 0.67) * (0.75 + mid * 0.4);
   diffuseColor.rgb = mix(joint, face, mix(1.0, mix(0.9, brick, near), 1.0 - 0.7 * smear));
-  float run = texture2D(uNoiseTex, vec2(w.x * 0.31, w.y * 0.05)).g;
-  diffuseColor.rgb *= 1.0 - wall * 0.17 * smoothstep(0.5, 0.78, run);
+  float run = texture2D(uNoiseTex, vec2(w.x * 0.19, w.y * 0.021), 3.5).r * 0.72 + mid * 0.28;
+  diffuseColor.rgb *= 1.0 - wall * 0.18 * smoothstep(0.55, 0.78, run);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.2, 0.142, 0.086), 0.45 * wall * (1.0 - smoothstep(0.1, 1.1, vAbove + mid * 0.6 - 0.2)));
   gHeight = (brick * 0.016 + each * 0.007) * relief + smear * 0.006 + fine * 0.007 + grain * 0.0025;
   gRough = 0.96;
@@ -300,8 +318,8 @@ const WATTLE = /* glsl */ `
   ribs = mix(ribs, vec3(0.3, 0.22, 0.13) * (0.7 + grain * 0.6), tie * near);
   vec3 mudCoat = diffuseColor.rgb * (0.78 + broad * 0.4) * (0.86 + mid * 0.24) * (0.88 + fine * 0.24) * (0.94 + 0.08 * round * near);
   diffuseColor.rgb = mix(ribs, mudCoat, max(coat, 1.0 - wall));
-  float run = texture2D(uNoiseTex, vec2(w.x * 0.35, w.y * 0.05)).g;
-  diffuseColor.rgb *= 1.0 - wall * 0.14 * smoothstep(0.5, 0.78, run);
+  float run = texture2D(uNoiseTex, vec2(w.x * 0.19, w.y * 0.021), 3.5).r * 0.72 + mid * 0.28;
+  diffuseColor.rgb *= 1.0 - wall * 0.18 * smoothstep(0.55, 0.78, run);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.2, 0.142, 0.086), 0.45 * wall * (1.0 - smoothstep(0.0, 0.8, vAbove + mid * 0.5 - 0.2)));
   gHeight = mix((round * 0.014 + tie * 0.012) * near, 0.02 + fine * 0.006 + round * 0.002 * near, coat);
   gRough = 0.95;
@@ -335,7 +353,7 @@ export function createSurface(u: SurfaceUniforms, kind: SurfaceKind, o: SurfaceO
   const mat = new MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, side: TWO_SIDED.has(kind) ? DoubleSide : FrontSide });
   mat.name = `surface-${kind}`;
   mat.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
-    Object.assign(shader.uniforms, { uNoiseTex: u.uNoiseTex, ...o.uniforms });
+    Object.assign(shader.uniforms, { uNoiseTex: u.uNoiseTex, uRockTex: u.uRockTex, ...o.uniforms });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\nvarying vec3 vSetPos;\nvarying vec3 vSetNor;\nvarying vec2 vSetUv;\nvarying float vAbove;\n${o.vertexPars ?? ''}`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${o.vertexNormal ?? ''}`)

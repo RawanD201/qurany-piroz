@@ -66,6 +66,32 @@ function brokenBlock(b: RuinBlock, around: number): THREE.BufferGeometry {
   return geo;
 }
 
+/** A mud brick broken in its fall: a box about one and a half long, its corners knocked off. */
+function brokenBrick(): THREE.BufferGeometry {
+  const rng = createRng(53);
+  const box = new THREE.BoxGeometry(1.5, 0.8, 1, 2, 1, 2);
+  const p = box.getAttribute('position');
+  const moved = new Map<string, [number, number, number]>();
+  for (let i = 0; i < p.count; i++) {
+    const at = [p.getX(i), p.getY(i), p.getZ(i)];
+    const key = at.map((v) => v.toFixed(2)).join();
+    // One end is broken off askew, the rest only worn.
+    const wear = at[0] > 0.1 ? 0.34 : 0.13;
+    const to = moved.get(key) ?? [at[0] * (1 - rng() * wear), at[1] * (1 - rng() * wear * 0.8), at[2] * (1 - rng() * wear)];
+    moved.set(key, to as [number, number, number]);
+    p.setXYZ(i, to[0], to[1], to[2]);
+  }
+  const g = box.toNonIndexed();
+  box.dispose();
+  g.deleteAttribute('uv');
+  g.computeVertexNormals();
+  const n = g.getAttribute('position').count;
+  const col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i += 3) col.fill(0.8 + rng() * 0.3, i * 3, i * 3 + 9);
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return g;
+}
+
 /**
  * The township and what is left of it: the standing buildings, then broken
  * walls, rubble and the fallen stones. Architecture and
@@ -215,6 +241,7 @@ export class Settlement {
     const rng = createRng(4099);
     const adobe: THREE.BufferGeometry[] = [];
     const wood: THREE.BufferGeometry[] = [];
+    const earth: THREE.BufferGeometry[] = [];
     const tones = [0x9c8568, 0x86694c, 0x6f5b48].map((h) => new THREE.Color(h));
     const beam = new THREE.Color(0x4e3b2b);
     const bricks: Array<[x: number, z: number, spread: number]> = [];
@@ -224,8 +251,9 @@ export class Settlement {
     const fine = quality.level !== 'low';
     for (const f of ruinFragments()) {
       if (f.kind === 'mound') {
-        adobe.push(heap(f.x, f.y, f.z, f.r, f.h * f.r, tones[1].clone().multiplyScalar(0.8 + rng() * 0.3)));
-        bricks.push([f.x, f.z, f.r * 1.25], [f.x, f.z, f.r]);
+        // Crumbled mud brick lies as earth; only the pieces on it still have edges.
+        earth.push(heap(f.x, f.y, f.z, f.r, f.h * f.r * 0.8, tones[1].clone().multiplyScalar(0.8 + rng() * 0.3)));
+        bricks.push([f.x, f.z, f.r * 1.25], [f.x, f.z, f.r], [f.x, f.z, f.r * 0.7]);
         continue;
       }
       const tone = tones[f.tone].clone().multiplyScalar(0.82 + rng() * 0.32);
@@ -274,6 +302,7 @@ export class Settlement {
       this.disposables.push(geo, mat);
     };
     add(adobe, 'adobe');
+    if (earth.length) add(earth, 'stone');
     if (wood.length) add(wood, 'wood');
 
     // Great blocks of the land itself, their underside up and the soil beneath.
@@ -295,7 +324,7 @@ export class Settlement {
 
     // Loose bricks and lumps of plaster around every broken piece.
     const each = quality.level === 'high' ? 9 : quality.level === 'medium' ? 5 : 2;
-    const lump = buildRock(1);
+    const lump = brokenBrick();
     const n = bricks.length * each;
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.97, metalness: 0, vertexColors: true });
     mat.name = 'Rubble';
@@ -315,7 +344,7 @@ export class Settlement {
         q.setFromEuler(e.set(rng() * 0.9 - 0.45, rng() * 6.28, rng() * 0.9 - 0.45));
         m.compose(at.set(px, aftermathGround(px, pz) + size * 0.2, pz), q, s.set(size * 1.5, size * 0.9, size));
         inst.setMatrixAt(i, m);
-        inst.setColorAt(i++, col.set(rng() < 0.5 ? 0xd9b48a : 0xe9d3ae).multiplyScalar(0.8 + rng() * 0.4));
+        inst.setColorAt(i++, col.set(rng() < 0.5 ? 0xb39c7d : 0xcbb999).multiplyScalar(0.8 + rng() * 0.4));
       }
     }
     inst.name = 'Rubble';

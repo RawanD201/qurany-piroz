@@ -1,16 +1,27 @@
 import * as THREE from 'three';
 import { type Obstacle, boulder } from '../../controls/obstacles';
+import { clamp01 } from '../../core/math';
 import type { FrameContext, QualityProfile } from '../../core/types';
 import { Flora, type Plant, type PlantKind, standing } from '../../plants/Flora';
 import { Grass } from '../../plants/Grass';
 import { GLSL_RUIN } from '../destruction';
+import { Pebbles } from '../../gfx/Pebbles';
 import { type HeightGrid, sampleGrid } from '../heightGrid';
-import { GROUND_MAP, palmPlacements, reedPlacements, rockPlacements, shrubPlacements, townDistance, treePlacements, tuftPlacements } from '../layout';
+import { GROUND_MAP, buildings, groundKind, palmPlacements, reedPlacements, rockPlacements, shrubPlacements, toLocal, townDistance, treePlacements, tuftPlacements } from '../layout';
 import { GLSL_PLATE, plateDistance } from '../plate';
 import type { SharedUniforms } from '../sharedUniforms';
 
 /** How far beyond the wall scenery is torn up when the ground is overturned (metres). */
 export const RUIN_SCENERY_REACH = 85;
+
+/** Inside a house, its walls included. */
+function inBuilding(x: number, z: number): boolean {
+  return buildings().some((b) => {
+    if (Math.abs(b.x - x) > 14 || Math.abs(b.z - z) > 14) return false;
+    const [lx, lz] = toLocal(b, x, z);
+    return Math.abs(lx) < b.w / 2 + 0.1 && Math.abs(lz) < b.d / 2 + 0.1;
+  });
+}
 
 /** Trunks and crowns as circles one over another, boulders as they lie. */
 function solidPlants(flora: Flora, all: Record<PlantKind, Plant[]>, here: (p: Plant) => boolean, ground: (x: number, z: number) => number): Obstacle[] {
@@ -52,6 +63,9 @@ export class Vegetation {
   private readonly near: Flora;
   private readonly rest: Flora;
   private readonly grass: Grass | null;
+  private readonly pebbles: Pebbles;
+  /** 1 once the ground has been turned over. */
+  private ruin = 0;
   private readonly ground: (x: number, z: number) => number;
 
   constructor(opts: { shared: SharedUniforms; quality: QualityProfile; grid: HeightGrid; info: THREE.Texture; groundMap: THREE.Texture }) {
@@ -105,12 +119,12 @@ export class Vegetation {
   if (grassCrop > 0.5) {
     vec2 across = vec2(sin(plot.b * 3.14159265), cos(plot.b * 3.14159265));
     float row = dot(xz, across) / 0.92;
-    xz += across * (floor(row + 0.5) - row) * 0.92 * 0.72;
+    xz += across * (floor(row + 0.5) - row) * 0.92 * 0.3;
   }`,
             ground: /* glsl */ `
   if (grassCrop > 0.5) {
     float ripe = smoothstep(0.25, 0.4, cropKind);
-    vGrass = mix(vec3(0.12, 0.165, 0.04), vec3(0.56, 0.41, 0.16), ripe) * (0.8 + aSeed.z * 0.25);
+    vGrass = mix(vec3(0.13, 0.16, 0.06), vec3(0.54, 0.42, 0.21), ripe) * (0.8 + aSeed.z * 0.25);
     grassSize = aSeed.z * edge * (aSeed.w < 0.5 ? 0.85 : 1.15) * step(cropKind, 0.75);
   } else {
     grassSize *= 1.0 - smoothstep(0.1, 0.35, plot.r);
@@ -125,6 +139,22 @@ export class Vegetation {
         })
       : null;
     if (this.grass) this.object.add(this.grass.mesh);
+    this.pebbles = new Pebbles({
+      uniforms: shared,
+      level: q.level,
+      ground,
+      much: (x, z) => {
+        const kind = groundKind(x, z);
+        const off = townDistance(x, z);
+        // None indoors or on the paving; fewer where many feet go and where the land is ploughed.
+        if (kind === 'square' || inBuilding(x, z)) return 0;
+        const rise = Math.hypot(ground(x + 1, z) - ground(x - 1, z), ground(x, z + 1) - ground(x, z - 1)) / 2;
+        return clamp01((kind === 'fields' ? 0.12 : off < 0 ? 0.3 : 0.4) + rise * 1.6);
+      },
+      dark: new THREE.Color(0x6b5f50),
+      pale: new THREE.Color(0xc2b49a),
+    });
+    this.object.add(this.pebbles.object);
   }
 
   update(ctx: FrameContext): void {
@@ -132,6 +162,9 @@ export class Vegetation {
     if (this.within.visible) this.town.update(eye);
     if (this.near.object.visible) this.near.update(eye);
     this.rest.update(eye);
+    // They lie where the ground was: once it is torn up they are gone.
+    if (this.ruin < 0.02) this.pebbles.update(eye);
+    else this.pebbles.object.visible = false;
     if (this.grass) {
       // From high up single blades cannot be made out; the ground's own colour stands for them.
       this.grass.mesh.visible = eye.y - this.ground(eye.x, eye.z) < 48;
@@ -141,6 +174,7 @@ export class Vegetation {
 
   /** Scenery near the township is gone once the ground has been overturned. */
   setRuin(ruin: number): void {
+    this.ruin = ruin;
     this.within.visible = ruin < 0.95;
     this.near.object.visible = ruin < 0.55;
   }
@@ -150,6 +184,7 @@ export class Vegetation {
     this.near.dispose();
     this.rest.dispose();
     this.grass?.dispose();
+    this.pebbles.dispose();
     this.object.removeFromParent();
   }
 }

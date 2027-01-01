@@ -54,22 +54,25 @@ const SURFACE = /* glsl */ `
   gdInit(wp, length(cameraPosition - wp));
   float wash = vZone.x, trod = vZone.y;
   // The mountains of Makkah: brown-grey granite, almost black where it has weathered longest.
-  vec3 soilA = mix(${rock(0xb8946c)}, ${rock(0xc7a47c)}, wash);
-  vec3 soilB = mix(${rock(0xa3825b)}, ${rock(0xb59068)}, wash);
+  vec3 soilA = mix(${rock(0xb39577)}, ${rock(0xc4a686)}, wash);
+  vec3 soilB = mix(${rock(0x9a7f62)}, ${rock(0xb09374)}, wash);
   vec3 cover = ${rock(0x7c7350)};
-  vec3 dark = ${rock(0x3a332c)};
-  vec3 pale = ${rock(0x877a69)};
+  vec3 dark = ${rock(0x42392f)};
+  vec3 pale = ${rock(0x94846f)};
   float grow = vAoGreen.y * smoothstep(0.34, 0.66, gdPatchy.g * 0.6 + gdBroad.r * 0.4 + (vAoGreen.y - 0.4) * 0.5);
-  vec3 c = gdSoil(cover, soilA, soilB, grow, 0.75);
   float slope = 1.0 - N0.y + (gdPatchy.r - 0.5) * 0.07 + (gdBroad.g - 0.5) * 0.04;
+  // A ring around the Kaaba that feet have swept and polished.
+  float ring = length(wp.xz);
+  ring = smoothstep(7.5, 10.0, ring) * (1.0 - smoothstep(13.0, 21.0, ring));
+  // Stones thicken toward the mountains; where people walk they have been kicked aside.
+  gdGravel = clamp(0.5 + 0.5 * smoothstep(0.004, 0.09, slope) - 0.16 * wash - 0.16 * trod - 0.4 * ring, 0.0, 1.0);
+  gdRipple = wash * (1.0 - trod * 0.8) * (1.0 - smoothstep(0.02, 0.07, slope));
+  vec3 c = gdSoil(cover, soilA, soilB, grow, 0.75);
   float bare = smoothstep(0.045, 0.17, slope);
   gdBedding = 0.1;
   gdRock(wp, N0, clamp(bare, 0.0, 1.0), dark, pale, c);
-  c = mix(c, mix(soilA, soilB, 0.4) * (0.82 + 0.3 * gd1.b) * (0.9 + 0.2 * gdBroad.r), trod * (1.0 - gdRockiness) * 0.7);
+  c = mix(c, mix(soilA, soilB, 0.4) * (0.82 + 0.3 * gd1.b) * (0.9 + 0.2 * gdBroad.r), trod * (1.0 - gdRockiness) * 0.4);
   gdBump *= 1.0 - 0.25 * trod;
-  // Feet have polished a ring around the Kaaba.
-  float ring = length(wp.xz);
-  ring = smoothstep(7.5, 10.0, ring) * (1.0 - smoothstep(13.0, 21.0, ring));
   if (ring > 0.0) {
     c *= 1.0 + 0.16 * ring * (0.6 + 0.8 * gdPatchy.g);
     gdBump *= 1.0 - 0.5 * ring;
@@ -154,7 +157,7 @@ function gridTiles(g: Grid): BufferGeometry[] {
       const near = (Y(i + 1, j) + Y(i - 1, j) + Y(i, j + 1) + Y(i, j - 1)) / 4 - h;
       const wide = (Y(i + 3, j + 1) + Y(i - 3, j - 1) + Y(i - 1, j + 3) + Y(i + 1, j - 3)) / 4 - h;
       const hollow = (near / span) * 1.1 + (wide / (span * 3)) * 1.5;
-      const ao = Math.max(0.42, Math.min(1.16, 1 - hollow * 1.15));
+      const ao = Math.max(0.6, Math.min(1.14, 1 - hollow * 0.8));
       groundAt(pos[o], pos[o + 2], h, what);
       const k = j * vx + i;
       zone[k * 2] = 255 * what.wash;

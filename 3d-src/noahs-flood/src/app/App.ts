@@ -239,7 +239,7 @@ export class App {
     await step(0.08, s.terrain);
     const q = this.quality;
     const u = this.uniforms;
-    this.textures = createDetailTextures(256);
+    this.textures = createDetailTextures(q.level === 'high' ? 512 : 256);
     u.uNoiseTex.value = this.textures.noise;
     u.uGroundTex.value = this.textures.ground;
     u.uRockTex.value = this.textures.rock;
@@ -252,7 +252,7 @@ export class App {
     this.scene.add(settlement.object);
 
     await step(0.34, s.vegetation);
-    const vegetation = new Vegetation({ quality: q, uniforms: u, palms: settlement.palms });
+    const vegetation = new Vegetation({ quality: q, uniforms: u, palms: settlement.palms, ground: terrain });
     this.scene.add(vegetation.object);
 
     await step(0.46, s.ark);

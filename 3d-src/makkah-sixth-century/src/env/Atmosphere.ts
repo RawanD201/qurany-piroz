@@ -225,7 +225,9 @@ export class Atmosphere implements SceneModule {
     const bounce = Math.max(0, sky.sunDir.y);
     // An eye in the shade sees it paler than it is; lit walls and dust add warmth.
     const pale = L.sky.r * 0.3 + L.sky.g * 0.55 + L.sky.b * 0.15;
-    const open = 1.32;
+    // At dusk the eye opens, and the land does not sink into black under a bright sky.
+    const dusk = smoothstep(4, -2, alt) * smoothstep(-15, -6, alt);
+    const open = 1.32 * (1 + 0.55 * dusk);
     this.hemi.color
       .setRGB(0.15, 0.25, 0.56)
       .multiplyScalar((1.12 + 0.1 * moon) * night)

@@ -26,12 +26,15 @@ import { distToSegment, mulberry32 } from '../core/math';
 import { worldNoise } from '../core/noise';
 import { inClearing } from './clearings';
 import { landSink, sinkShare, terrainHeight, terrainNormal } from './terrainHeight';
-import { ARK_SITE, BOARDING_STAGING, JUDI, RIVER, SETTLEMENT, SON_HILL, WORLD } from './layout';
+import { ARK, ARK_SITE, BOARDING_STAGING, JUDI, RIVER, SETTLEMENT, SON_HILL, WORLD } from './layout';
 import { Grass } from './plants/Grass';
 import { buildPalm, buildReeds, buildRock, buildShrub, buildTree, buildTuft } from './plants/geometry';
 import { createLeafTexture } from './plants/leafTexture';
 import { castAsSheet } from '../gfx/shadowOffset';
 import { layers } from '../controls/solid/outline';
+import { PALM_BARK } from './plants/palmBark';
+import { BUMP_GLSL } from '../gfx/glsl';
+import { Pebbles } from '../gfx/Pebbles';
 
 /** A palm planted by another module (the settlement's courtyards). */
 export interface PalmSpot {
@@ -46,6 +49,8 @@ export interface VegetationOptions {
   quality: QualityProfile;
   uniforms: SharedUniforms;
   palms?: readonly PalmSpot[];
+  /** The ground as it is drawn: loose stones must lie on it exactly. */
+  ground?: { surface(x: number, z: number): number; stonyAt(x: number, z: number): number };
 }
 
 type Kind = 'palm' | 'tree' | 'shrub' | 'tuft' | 'rock' | 'reed';
@@ -86,7 +91,7 @@ function riverDistance(x: number, z: number): number {
 }
 
 /** Shader patch shared by all plants. */
-function plantShader(u: SharedUniforms, strength: number, height: number, leaves: boolean) {
+function plantShader(u: SharedUniforms, strength: number, height: number, leaves: boolean, palm = false) {
   return (shader: WebGLProgramParametersWithUniforms): void => {
     Object.assign(shader.uniforms, {
       uTime: u.uTime,
@@ -108,6 +113,7 @@ uniform vec2 uWind;
 uniform float uMudLine;
 varying float vLeaf;
 varying vec3 vPlant;
+varying vec3 vTrunk;
 varying float vDrowned;`,
       )
       .replace(
@@ -127,7 +133,8 @@ float flutter = step(0.75, aLeaf) * (0.02 + vegW * 0.075) * ${(height / 6).toFix
 transformed += flutter * vec3(sin(uTime * 5.1 + position.x * 7.0 + vegPhase), sin(uTime * 6.3 + position.z * 6.0), cos(uTime * 4.7 + position.y * 6.0));
 vDrowned = step(0.5, uMudLine) * smoothstep(uMudLine + 2.0, uMudLine - 4.0, vegOrigin.y);
 transformed.y -= vDrowned * step(0.75, aLeaf) * length(position.xz) * 0.12;
-vPlant = (instanceMatrix * vec4(transformed, 1.0)).xyz;`,
+vPlant = (instanceMatrix * vec4(transformed, 1.0)).xyz;
+vTrunk = position;`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -140,7 +147,9 @@ uniform vec3 uSunDir;
 uniform vec3 uSunColor;
 varying float vLeaf;
 varying vec3 vPlant;
-varying float vDrowned;`,
+varying vec3 vTrunk;
+varying float vDrowned;
+${palm ? BUMP_GLSL : ''}`,
       )
       .replace(
         '#include <map_fragment>',
@@ -160,8 +169,9 @@ diffuseColor.a = vLeaf > 0.75 ? diffuseColor.a * mix(1.0, 0.72 + 0.5 * texture2D
   vec3 silted = mix(vec3(0.17, 0.125, 0.075), diffuseColor.rgb * vec3(1.1, 0.85, 0.6), 0.35 + n * 0.5);
   diffuseColor.rgb = mix(diffuseColor.rgb, silted, vDrowned * 0.8);
   diffuseColor.rgb *= mix(1.0, 0.72, uWetness);
-}`,
-      );
+}` + (palm ? PALM_BARK : ''),
+      )
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (palm ? 'if (vLeaf < 0.2) normal = bumped(normal, -vViewPosition, palmBump);' : ''));
     if (leaves) {
       shader.fragmentShader = shader.fragmentShader
         // Cards are lit as part of the crown, whichever side faces the viewer.
@@ -179,6 +189,10 @@ if (vLeaf > 0.75) {
   vec3 toEye = transpose(mat3(viewMatrix)) * normalize(vViewPosition);
   float through = pow(max(dot(-toEye, uSunDir), 0.0), 3.0) * (1.0 - smoothstep(0.1, 0.6, uStorm));
   totalEmissiveRadiance += diffuseColor.rgb * vec3(1.1, 1.15, 0.5) * uSunColor * through * 0.55;
+  // Lit from behind, a leaf glows with what comes through it.
+  vec3 blade = normalize(cross(dFdx(vPlant), dFdy(vPlant)));
+  blade *= sign(dot(blade, toEye));
+  totalEmissiveRadiance += diffuseColor.rgb * vec3(1.05, 1.12, 0.5) * uSunColor * max(-dot(blade, uSunDir), 0.0) * 0.15 * (1.0 - smoothstep(0.1, 0.6, uStorm));
 }`,
         );
     }
@@ -197,6 +211,7 @@ export class Vegetation implements SceneModule {
   private readonly materials: Material[] = [];
   private readonly leafTexture: DataTexture;
   private readonly grass: Grass | null;
+  private readonly pebbles: Pebbles | null;
 
   constructor(opts: VegetationOptions) {
     this.object.name = 'vegetation';
@@ -353,13 +368,13 @@ export class Vegetation implements SceneModule {
     // Materials. Leaves are cut out of the atlas; alpha-to-coverage smooths their edges.
     const low = q.level === 'low';
     this.leafTexture = createLeafTexture(low ? 256 : 512);
-    const leafy = (strength: number, height: number): MeshStandardMaterial => {
+    const leafy = (strength: number, height: number, palm = false): MeshStandardMaterial => {
       const m = new MeshStandardMaterial({ vertexColors: true, map: this.leafTexture, roughness: 0.82, side: DoubleSide, alphaTest: 0.42, alphaToCoverage: !low });
-      m.onBeforeCompile = plantShader(u, strength, height, true);
+      m.onBeforeCompile = plantShader(u, strength, height, true, palm && !low);
       this.materials.push(m);
       return m;
     };
-    const palmMat = leafy(1.1, 9);
+    const palmMat = leafy(1.1, 9, true);
     const treeMat = leafy(0.4, 7);
     const shrubMat = leafy(0.16, 1.3);
     const tuftMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: DoubleSide });
@@ -402,9 +417,9 @@ export class Vegetation implements SceneModule {
       cast: boolean;
     }
     const looks: Look[] = [
-      { kind: 'palm', geos: [buildPalm(low ? 13 : 19)], ...(low ? {} : { far: [buildPalm(12)] }), mat: palmMat, cast: q.shadows },
+      { kind: 'palm', geos: [buildPalm(low ? 13 : q.level === 'high' ? 34 : 26)], ...(low ? {} : { far: [buildPalm(14, true)] }), mat: palmMat, cast: q.shadows },
       { kind: 'tree', geos: low ? [buildTree(70, 0)] : [buildTree(150, 0), buildTree(150, 1)], ...(low ? {} : { far: [buildTree(64, 0), buildTree(64, 1)] }), mat: treeMat, cast: q.shadows },
-      { kind: 'shrub', geos: [buildShrub(low ? 18 : 34)], ...(low ? {} : { far: [buildShrub(15)] }), mat: shrubMat, cast: q.shadows && q.level === 'high' },
+      { kind: 'shrub', geos: [low ? buildShrub(44, 0.64) : buildShrub()], ...(low ? {} : { far: [buildShrub(40, 0.68)] }), mat: shrubMat, cast: q.shadows && q.level === 'high' },
       { kind: 'tuft', geos: [buildTuft(low ? 7 : 11)], mat: tuftMat, cast: false },
       { kind: 'reed', geos: [buildReeds(low ? 9 : 18)], ...(low ? {} : { far: [buildReeds(8)] }), mat: reedMat, cast: q.shadows && q.level === 'high' },
       { kind: 'rock', geos: [buildRock(low ? 1 : 3)], ...(low ? {} : { far: [buildRock(1)] }), mat: rockMat, cast: q.shadows },
@@ -482,11 +497,39 @@ export class Vegetation implements SceneModule {
 
     this.grass = q.grassCount > 0 ? new Grass(q.grassCount, u) : null;
     if (this.grass) this.object.add(this.grass.mesh);
+
+    const ground = opts.ground;
+    this.pebbles = ground
+      ? new Pebbles({
+          uniforms: u,
+          level: q.level,
+          ground: (x, z) => ground.surface(x, z),
+          much: (x, z) => {
+            const dx = x - ARK_SITE.center[0];
+            const dz = z - ARK_SITE.center[1];
+            const hull = Math.abs(dx * SITE_COS - dz * SITE_SIN) < ARK.beam / 2 + 0.5 && Math.abs(dx * SITE_SIN + dz * SITE_COS) < ARK.length / 2 + 0.5;
+            // The far hills sink as the flood rises: loose stones would be left hanging.
+            return hull || inClearing(x, z) || Math.hypot(x, z) > 600 || Math.hypot(x - SON_HILL.center[0], z - SON_HILL.center[1]) < 160 ? 0 : ground.stonyAt(x, z);
+          },
+          dark: new Color().setHex(0x5b5148),
+          pale: new Color().setHex(0xb0a18c),
+          finish: (m) => {
+            const before = m.onBeforeCompile;
+            m.onBeforeCompile = (shader, renderer) => {
+              before.call(m, shader, renderer);
+              shader.uniforms.uWetness = u.uWetness;
+              shader.fragmentShader = shader.fragmentShader.replace('uniform sampler2D uNoiseTex;', 'uniform sampler2D uNoiseTex;\nuniform float uWetness;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\ndiffuseColor.rgb *= mix(1.0, 0.55, uWetness);\nroughnessFactor = mix(roughnessFactor, 0.4, uWetness);');
+            };
+          },
+        })
+      : null;
+    if (this.pebbles) this.object.add(this.pebbles.object);
   }
 
   update(ctx: FrameContext): void {
     // Animation is entirely in the vertex shaders.
     this.grass?.update(ctx);
+    this.pebbles?.update(ctx.camera.position);
     const cam = ctx.camera.position;
     const sink = landSink(ctx.env);
     for (const p of this.patches) {
@@ -507,6 +550,7 @@ export class Vegetation implements SceneModule {
     for (const m of this.materials) m.dispose();
     this.leafTexture.dispose();
     this.grass?.dispose();
+    this.pebbles?.dispose();
     this.geometries.length = 0;
     this.materials.length = 0;
     this.patches.length = 0;

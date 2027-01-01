@@ -59,19 +59,24 @@ const SURFACE = /* glsl */ `
   float bed = smoothstep(0.36, 0.62, k.b + ragged * 0.8);
   float plot = smoothstep(0.35, 0.65, k.a);
   // Silt that the floods have laid down: pale brown, greyer in the beds.
-  vec3 soilA = mix(${rock(0xb7946b)}, ${rock(0xc4ad8b)}, bed);
-  vec3 soilB = mix(${rock(0x9d7c57)}, ${rock(0x9c8b72)}, bed);
+  vec3 soilA = mix(${rock(0xb39a7d)}, ${rock(0xc0af93)}, bed);
+  vec3 soilB = mix(${rock(0x988067)}, ${rock(0x988a76)}, bed);
   // Over hundreds of metres the open ground changes: grey crusts where salt comes up, and
   // dark gravel washed down from the lava.
   vec4 wide = texture2D(uNoiseTex, wp.xz * 0.00093 + 0.37);
   float salt = smoothstep(0.52, 0.68, wide.r * 0.62 + gdBroad.b * 0.26 + gdPatchy.g * 0.12) * (1.0 - bed);
   float gravel = smoothstep(0.5, 0.7, wide.g * 0.6 + gdBroad.r * 0.24 + gdPatchy.b * 0.16) * (1.0 - bed);
-  soilA = mix(mix(soilA, ${rock(0xc9b896)}, salt * 0.8), ${rock(0x8c7059)}, gravel * 0.7);
-  soilB = mix(mix(soilB, ${rock(0xb3a283)}, salt * 0.7), ${rock(0x6b5446)}, gravel * 0.7);
+  soilA = mix(mix(soilA, ${rock(0xc9b896)}, salt * 0.8), ${rock(0x86725f)}, gravel * 0.7);
+  soilB = mix(mix(soilB, ${rock(0xb3a283)}, salt * 0.7), ${rock(0x68584c)}, gravel * 0.7);
   vec3 cover = ${rock(0x767047)};
   float grow = (1.0 - 0.75 * salt) * (1.0 - 0.45 * gravel) * vAoGreen.y * smoothstep(0.34, 0.66, gdPatchy.g * 0.6 + gdBroad.r * 0.4 + (vAoGreen.y - 0.4) * 0.5) * (1.0 - bed * 0.85) * (1.0 - plot);
-  vec3 c = gdSoil(cover, soilA, soilB, grow, 0.75);
   float slope = 1.0 - N0.y + (gdPatchy.r - 0.5) * 0.07 + (gdBroad.g - 0.5) * 0.04;
+  // Chips of lava lie thick near it and on the slopes, hardly any in silt, on the ways or in gardens.
+  gdGravel = clamp(0.3 + 0.4 * smoothstep(0.004, 0.09, slope) + 0.34 * gravel + 0.5 * lava - 0.3 * salt + 0.22 * bed - 0.12 * trod - plot, 0.0, 1.0);
+  gdRipple = bed * (1.0 - trod) * (1.0 - lava) * 0.8;
+  gdStoneD = mix(${rock(0x4d4238)}, ${rock(0x262322)}, max(lava, gravel * 0.7));
+  gdStoneP = mix(${rock(0xb5a58e)}, ${rock(0x7d7268)}, max(lava, gravel * 0.7));
+  vec3 c = gdSoil(cover, soilA, soilB, grow, 0.75);
   float height = wp.y;
   // Mountains of old volcanic rock, reddish brown; the lava is young and nearly black.
   float bare = smoothstep(0.03, 0.13, slope + 0.05 * smoothstep(20.0, 120.0, height)) * smoothstep(5.0, 22.0, height) * (1.0 - bed);
@@ -194,7 +199,7 @@ function gridTiles(g: Grid): BufferGeometry[] {
       const near = (Y(i + 1, j) + Y(i - 1, j) + Y(i, j + 1) + Y(i, j - 1)) / 4 - h;
       const wide = (Y(i + 3, j + 1) + Y(i - 3, j - 1) + Y(i - 1, j + 3) + Y(i + 1, j - 3)) / 4 - h;
       const hollow = (near / span) * 1.1 + (wide / (span * 3)) * 1.5;
-      const ao = Math.max(0.42, Math.min(1.16, 1 - hollow * 1.15));
+      const ao = Math.max(0.6, Math.min(1.14, 1 - hollow * 0.8));
       const k = j * vx + i;
       ag[k * 2] = (255 * ao) / 1.2;
       ag[k * 2 + 1] = 255 * greenAt(pos[o], pos[o + 2], h);
