@@ -3,6 +3,62 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path((?!\\.well-known|privacy$|robots)(?:[^.]*|.*\\.(?:html|json|dat)))",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(HTTrack|SiteSucker|SiteSnagger|WebCopier|WebCopy|WebZIP|WebReaper|WebStripper|WebWhacker|Teleport|Offline Explorer|[Ww]get|curl/|aria2|lwp-|libwww-perl|python-requests|Python-urllib|python-httpx|aiohttp|Scrapy|colly).*" }],
+      "destination": "/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/mushaf/data/:file(.*\\.dat)",
+      "missing": [
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" },
+        { "type": "header", "key": "referer", "value": "https://([a-z0-9-]+\\.)?qurany-piroz\\.com/.*" },
+        { "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|YandexBot).*" }
+      ],
+      "destination": "/mushaf",
+      "permanent": false
+    },
+    {
+      "source": "/mushaf/v:number(\\d+)/data/:file(.*\\.dat)",
+      "missing": [
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" },
+        { "type": "header", "key": "referer", "value": "https://([a-z0-9-]+\\.)?qurany-piroz\\.com/.*" },
+        { "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|YandexBot).*" }
+      ],
+      "destination": "/mushaf",
+      "permanent": false
+    },
+    {
+      "source": "/hevi/data/:file*",
+      "missing": [
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" },
+        { "type": "header", "key": "referer", "value": "https://([a-z0-9-]+\\.)?qurany-piroz\\.com/.*" },
+        { "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|YandexBot).*" }
+      ],
+      "destination": "/hevi",
+      "permanent": false
+    },
+    {
+      "source": "/mosques/data/:file*",
+      "missing": [
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" },
+        { "type": "header", "key": "referer", "value": "https://([a-z0-9-]+\\.)?qurany-piroz\\.com/.*" },
+        { "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|YandexBot).*" }
+      ],
+      "destination": "/mosques",
+      "permanent": false
+    },
+    {
+      "source": "/catalogue/i18n/:file*",
+      "missing": [
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" },
+        { "type": "header", "key": "referer", "value": "https://([a-z0-9-]+\\.)?qurany-piroz\\.com/.*" },
+        { "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|YandexBot).*" }
+      ],
+      "destination": "/catalogue",
+      "permanent": false
+    },
+    {
       "source": "/dengejin.apk",
       "destination": "https://github.com/RawanD201/qurany-piroz/releases/download/dengejin-v1.0.7/dengejin.apk",
       "permanent": false

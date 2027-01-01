@@ -82,9 +82,15 @@ function pattern(source) {
   return new RegExp(`^${re}$`);
 }
 
-/** A redirect's destination with the source's parameters filled in. */
+/** A redirect's or a rewrite's destination with the source's parameters filled in. */
 function fill(destination, match) {
-  return destination.replace(/:([A-Za-z_]\w*)/g, (whole, name) => match.groups?.[name] ?? whole);
+  return destination.replace(/:([A-Za-z_]\w*)\*?/g, (whole, name) => match.groups?.[name] ?? whole);
+}
+
+/** A rule's `has` (all of them there) and `missing` (none of them there), for request headers. */
+function asked({ has = [], missing = [] }, req) {
+  const there = ({ key, value }) => key in req.headers && (value === undefined || new RegExp(`^${value}$`).test(req.headers[key]));
+  return has.every(there) && !missing.some(there);
 }
 
 const redirects = (config.redirects || []).map((r) => ({ ...r, re: pattern(r.source) }));
@@ -119,7 +125,9 @@ createServer((req, res) => {
 
   for (const r of redirects) {
     const match = r.re.exec(pathname);
-    if (match) {
+    if (match && asked(r, req)) {
+      // A redirect of Vercel's is never kept under the headers of its path.
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       res.writeHead(r.permanent ? 308 : 307, { Location: fill(r.destination, match) });
       res.end();
       return;
@@ -135,8 +143,9 @@ createServer((req, res) => {
   let file = lookup(pathname);
   if (!file) {
     for (const r of rewrites) {
-      if (r.re.test(pathname)) {
-        pathname = r.destination;
+      const match = r.re.exec(pathname);
+      if (match) {
+        pathname = fill(r.destination, match);
         file = lookup(pathname);
         break;
       }

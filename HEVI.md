@@ -76,3 +76,10 @@ The dictionary is written letter by letter, so this section grows with it. The b
   into both apps: the iOS app's `Files/Database and Related/Main DB/HeviArticles.db` and the Flutter
   app's `assets/db/HeviArticles.db`, then rebuild the apps. The pictures stay online-only; an article
   drops a picture that cannot load.
+- **The data is for the site's own pages:** the first redirects of `vercel.json` give `hevi/data/`, `mosques/data/`,
+  `catalogue/i18n/` and the `.dat` files of `mushaf/data/` only to a request that a page of this site makes
+  (`Sec-Fetch-Site: same-origin`, or this site as the referrer in older browsers) or a search engine; anyone else is sent
+  to the page itself. Programs that copy whole websites, known by the name they give (HTTrack, SiteSucker, wget, curl …),
+  are sent to `/privacy`, so a check with curl needs another `-A`. That rule leaves out the files that Cloudflare keeps
+  (pictures, scripts, styles): a redirect must never be kept in their place. `node haram-src/scripts/serve-site.mjs`
+  follows the same rules. They stop the easy ways only: what a browser can show, a person who knows how can copy.
