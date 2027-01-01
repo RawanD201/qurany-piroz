@@ -46,7 +46,7 @@ class Setter {
   open(surah) {
     const { look } = this;
     this.page = { surah, ops: [], links: [], starts: [], notes: [], told: new Set(), foot: 0, first: null };
-    this.y = look.top;
+    this.y = this.head ? look.crown : look.top;
     this.pages.push(this.page);
   }
   /** What is left of the page above its notes, if `more` of them were added. */
@@ -62,12 +62,12 @@ class Setter {
     }
     this.page = null;
   }
-  /** The name of the surah over the page, and its number under it. */
+  /** The name of the surah over each page but the one it begins on, where the band says it, and the page's number under it. */
   finish(page, n) {
     const { look, source } = this;
     if (page.bare) return;
     const size = look.info;
-    if (page.surah) { const words = source.surats[(page.starts[0] || page.surah) - 1][6]; this.centred(page, words.map((w) => ({ w })), look.headAt, size, look.soft); }
+    if (page.surah && !page.starts.length) { const words = source.surats[page.surah - 1][6]; this.centred(page, words.map((w) => ({ w })), look.headAt, size, look.soft); }
     this.centred(page, [{ n }], look.footAt, size, look.soft);
   }
   /** Goes on to a new page of the same surah. */
@@ -215,9 +215,9 @@ class Setter {
   title(s, begins) {
     const { look, source } = this;
     const [, , , count, [name, meaning, ayat, city]] = source.surats[s - 1];
-    const [dot] = source.dot.map((w) => ({ w }));
+    const all = (words) => words.map((w) => ({ w })), dash = { w: source.dash };
     const high = look.text / 8.2484;
-    const items = [{ n: s }, dot, ...meaning.map((w) => ({ w })), dot, ...ayat.map((w) => ({ w })), { n: count }, dot, ...city.map((w) => ({ w }))];
+    const items = [...all(source.front.number), { n: s }, dash, ...all(meaning), dash, ...all(ayat), { n: count }, dash, ...all(city)];
     const info = this.lines(items, look.info, look.text, look.info * 1.6);
     const basmala = begins && s !== 1 && s !== 9 ? this.quranLines(this.ayah(1, 1, false), look.text) : [];
     const height = high + look.near + info.length * look.info * 1.6 + (basmala.length ? look.lines * 0.45 + this.line + look.near : look.lines);
@@ -245,7 +245,7 @@ class Setter {
     const size = look.part, pitch = size * 1.6;
     const lines = this.lines(title.map((w) => ({ w, bold: true })), size, look.text * 0.86, pitch);
     const wide = (Math.max(...lines.map((line) => line.wide)) * size) / EM, high = lines.length * pitch;
-    const over = look.titleRule === 'over', before = look.gap * 0.35, air = over ? look.near * 0.5 : 0, after = look.near * (over ? 0.6 : 1.2);
+    const over = look.titleRule === 'over', before = look.gap * 0.35, air = over ? look.near * 0.5 : 0, after = look.titled;
     return {
       narrow: wide + size * 0.8 < look.text / 2, // it leaves the middle of the page free
       over,
@@ -319,7 +319,7 @@ class Setter {
     for (const k of kinds) {
       const [word, meaning] = source.hard[k];
       word.forEach((w) => items.push({ w, bold: true }));
-      items.push({ w: source.dot[2], tight: true }, ...meaning.map((w) => (w < 0 ? { w: -1 - w, tight: true } : { w })));
+      items.push({ w: source.dot[1], tight: true }, ...meaning.map((w) => (w < 0 ? { w: -1 - w, tight: true } : { w })));
     }
     const lines = this.lines(items, size, look.text, pitch);
     return { lines, kinds, height: lines.length * pitch };
@@ -495,7 +495,7 @@ class Setter {
     }
     this.heading(source.front.index);
     const size = look.index, pitch = size * 1.72, gutter = look.over, width = (look.text - gutter) / 2;
-    const dot = source.dot[1], dotWide = (source.kurdish.width(dot) * size) / EM + 2.2 * look.k;
+    const dot = source.dot[0], dotWide = (source.kurdish.width(dot) * size) / EM + 2.2 * look.k;
     for (let at = 0; at < want.length; ) {
       const fit = Math.max(1, Math.floor(this.left() / pitch)), left = want.length - at;
       const rows = Math.min(fit, Math.ceil(left / 2)), first = rows, both = Math.min(left, rows * 2);

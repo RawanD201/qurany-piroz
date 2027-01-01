@@ -82,13 +82,16 @@ export class Look {
       this.footAt = this.height - this.bottom * 0.48;
     }
     this.text = this.width - 2 * this.side;
+    // A surah that begins at the head of a page has its band there, as far from the frame as at its sides.
+    this.crown = Math.min(this.top, this.side);
     // The spaces, each in hundredths of what it is until it is changed: between two lines of the Quran, from one line of
     // Hevi to the next, between an ayah and what it says (on each side of the rule, where they stand side by side), and
-    // from one ayah to the next.
-    const { quran, hevi, pair, ayat } = { quran: 100, hevi: 100, pair: 100, ayat: 100, ...this.spaces };
+    // from one ayah to the next; and from a section's title to its ayah.
+    const { quran, hevi, pair, ayat, title } = { quran: 100, hevi: 100, pair: 100, ayat: 100, title: 100, ...this.spaces };
     this.between = ((this.kind === 'text' ? this.lines : this.near) * quran) / 100;
     this.pitch = this.hevi * (1 + (0.62 * hevi) / 100);
     this.after = ((this.kind === 'opposite' ? this.row : this.gap) * ayat) / 100;
+    this.titled = (this.near * 1.8 * title) / 100;
     this.inner = this.near * 1.1;
     this.pair = ((this.kind === 'opposite' ? this.inner : this.near * 0.5) * pair) / 100;
     // The two columns part no further than leaves room for the widest word.
@@ -129,18 +132,24 @@ class Words {
   }
 }
 
+/** The texts are kept packed and mixed, so that their files are of no use away from the page (`pack` in data.py does it). */
+async function unpack(bytes) {
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0, x = 0x9e3779b9 ^ bytes.length; i < bytes.length; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; out[i] = bytes[i] ^ (x & 255); }
+  return JSON.parse(await new Response(new Blob([out]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+}
+
 /** Everything the book is made of, once it is here. `get(name)` gives a file of /mushaf/ as bytes. */
 export class Source {
   static async load(get) {
     const s = new Source();
-    const json = async (name) => JSON.parse(new TextDecoder().decode(await get(name)));
-    const [q, a, b, c] = await Promise.all([json('data/quran.json'), get('fonts/quran.ttf'), get('fonts/hevi.ttf'), get('fonts/readings.ttf')]);
+    const [q, a, b, c] = await Promise.all([get('data/quran.dat').then(unpack), get('fonts/quran.ttf'), get('fonts/hevi.ttf'), get('fonts/readings.ttf')]);
     s.get = get;
     s.fonts = { quran: new Font(a), hevi: new Font(b), readings: new Font(c) };
     s.quran = new Words(s.fonts.quran, q.words, q.runs);
     s.said = new Words(s.fonts.readings, q.said, q.saidRuns);
     s.kurdish = new Words(s.fonts.hevi, q.kurdish, q.kurdishRuns);
-    Object.assign(s, { ayat: q.ayat, wasl: q.wasl, waqf: q.waqf, same: q.same, surats: q.surats, front: q.front, about: q.about, dot: q.dot, digits: q.digits, letters: q.letters });
+    Object.assign(s, { ayat: q.ayat, wasl: q.wasl, waqf: q.waqf, same: q.same, surats: q.surats, front: q.front, about: q.about, dot: q.dot, dash: q.dash, digits: q.digits, letters: q.letters });
     s.sections = new Map(q.sections.map(([su, v, t]) => [su * 1000 + v, t]));
     s.places = new Map();
     return s;
@@ -148,8 +157,7 @@ export class Source {
   /** Hevi's text, which only two of the three kinds need. */
   async translation() {
     if (!this.text) {
-      this.coming ??= this.get('data/hevi.json').then((bytes) => {
-        const h = JSON.parse(new TextDecoder().decode(bytes));
+      this.coming ??= this.get('data/hevi.dat').then(unpack).then((h) => {
         this.kurdish.add(h.words, h.runs);
         Object.assign(this, { text: h.text, notes: h.notes, hard: h.hard });
       });

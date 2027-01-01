@@ -101,13 +101,13 @@ function styles(look, count) {
     para('SurahNote', 'Surah note', `<w:keepNext/><w:spacing w:after="${tw(look.near)}"/><w:jc w:val="center"/>`, `${col(look.soft)}${sz(look.info)}`),
     para('Ayah', 'Ayah', `<w:spacing${look.kind === 'beneath' ? ` w:before="${tw(Math.max(0, look.after + look.near * 0.25 + over))}"` : ''} w:line="${lines}" w:lineRule="auto"/>${ind(inner, look.pair)}${stand(look.alignQuran)}`, `${col(look.ink)}${sz(look.ayah)}`),
     para('Basmala', 'Basmala', `<w:keepNext/><w:spacing w:after="${tw(look.near)}"/><w:jc w:val="center"/>`, `${col(look.ink)}${sz(look.ayah)}`),
-    para('Section', 'Section', `<w:keepNext/><w:pBdr><w:${edge} w:val="single" w:sz="4" w:space="3" w:color="${c6(look.rule)}"/></w:pBdr><w:spacing w:before="${tw(look.gap * 0.7)}" w:after="${tw(look.near * 0.8)}"/><w:outlineLvl w:val="1"/>`, `${bold}${col(look.accent)}${sz(look.part)}`),
+    para('Section', 'Section', `<w:keepNext/><w:pBdr><w:${edge} w:val="single" w:sz="4" w:space="3" w:color="${c6(look.rule)}"/></w:pBdr><w:spacing w:before="${tw(look.gap * 0.7)}" w:after="${tw(look.titled)}"/><w:outlineLvl w:val="1"/>`, `${bold}${col(look.accent)}${sz(look.part)}`),
     para('Hevi', 'Hevi', `<w:spacing w:before="${tw(Math.max(0, (look.kind === 'opposite' ? look.up * look.ayah - look.hevi * 1.1 : look.pair - look.near * 0.2 - Math.max(0, look.between - look.near)) - over))}" ${exact(look.pitch)}/>${ind(look.pair, inner)}${stand(look.alignHevi)}`, `${col(look.ink)}${sz(look.hevi)}`),
     para('Gap', 'Gap', '<w:spacing w:line="20" w:lineRule="exact"/>', sz(1)),
     // The same title in the row of its ayah, its rule as wide as the cell, and what is between them; and the names that
     // the head of each page is made of.
     para('SectionRow', 'Section row', `<w:keepNext/><w:pBdr><w:${edge} w:val="single" w:sz="4" w:space="3" w:color="${c6(look.rule)}"/></w:pBdr><w:spacing w:before="${tw(look.gap * 0.35)}" w:after="0"/><w:outlineLvl w:val="1"/>`, `${bold}${col(look.accent)}${sz(look.part)}`),
-    para('Air', 'Air', `<w:keepNext/><w:spacing ${exact(look.near * (edge === 'top' ? 0.5 : 1))}/>`, sz(1)),
+    para('Air', 'Air', `<w:keepNext/><w:spacing ${exact(Math.max(1, look.titled))}/>`, sz(1)),
     ...['SurahName', 'SurahNumber'].map((id) => `<w:style w:type="character" w:customStyle="1" w:styleId="${id}"><w:name w:val="${id}"/></w:style>`),
     para('Seam', 'Seam', '<w:spacing w:line="1" w:lineRule="exact"/>', sz(1)),
     para('Between', 'Between', `<w:spacing ${exact(look.spine === 'whole' ? look.row * 0.65 : Math.max(1, look.after - under))}/>`, sz(1)),
@@ -135,6 +135,11 @@ function styles(look, count) {
 /** A picture that lies behind the words. */
 const behind = (id, name, rel, w, h, across, down) => `<w:r><w:rPr><w:noProof/></w:rPr><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${id}" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>${across}${down}<wp:extent cx="${emu(w)}" cy="${emu(h)}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="${id}" name="${name} ${id}" descr="جامانە"/><wp:cNvGraphicFramePr/>`
   + `<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="${name}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rel}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu(w)}" cy="${emu(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>`;
+
+/** A white point. The head of a page is the same in all of a section, so on a page where a surah begins a white box, set
+ *  with the surah's name, lies over it. */
+const WHITE = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGP4DwABAQEAsTj2FAAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0));
+const veil = (look, id) => behind(id, 'White', 'rId10', look.text, look.info * 2.6, '<wp:positionH relativeFrom="page"><wp:align>center</wp:align></wp:positionH>', `<wp:positionV relativeFrom="page"><wp:posOffset>${emu(look.headAt - look.info * 1.5)}</wp:posOffset></wp:positionV>`).replace('behindDoc="1"', 'behindDoc="0"').replace(' descr="جامانە"', '');
 
 /** A font as Word wants it inside a file: its first 32 bytes mixed with a key that is written beside it. */
 function hidden(bytes) {
@@ -198,8 +203,9 @@ export async function word(source, look, { pick = null, step = null, picture, ti
     const [, , , count, [name, meaning, ayat, city]] = source.surats[s - 1], out = [];
     tally.surahs++; told = new Map(); at = 0;
     const art = behind(i + 10, 'Band', 'rId7', look.text, high, '<wp:positionH relativeFrom="margin"><wp:align>center</wp:align></wp:positionH>', `<wp:positionV relativeFrom="paragraph"><wp:posOffset>${emu(-(high - look.size * 1.7) / 2)}</wp:posOffset></wp:positionV>`);
-    out.push(p('Above', ''), p('Surah', `${art}<w:bookmarkStart w:id="${s}" w:name="s${s}"/>${plain(`${text(name.slice(0, 1))} `)}${run('SurahName', text(name.slice(1)))}<w:bookmarkEnd w:id="${s}"/>`));
-    out.push(p('SurahNote', run('SurahNumber', inDigits(s)) + plain(`  ·  ${text(meaning)}  ·  ${text(ayat)} ${inDigits(count)}  ·  ${text(city)}`)));
+    // The first is at the head of its page: its band is as near to the frame there as at its sides.
+    out.push(p('Above', '', i ? '' : `<w:spacing w:line="${tw((high - look.size * 1.7) / 2)}" w:lineRule="exact"/>`), p('Surah', `${art}<w:bookmarkStart w:id="${s}" w:name="s${s}"/>${plain(`${text(name.slice(0, 1))} "`)}${run('SurahName', text(source.surats[s - 1][5]))}${plain('"')}<w:bookmarkEnd w:id="${s}"/>${i ? veil(look, i + 200) : ''}`));
+    out.push(p('SurahNote', plain(`${said('number')} `) + run('SurahNumber', inDigits(s)) + plain(` — ${text(meaning)} — ${text(ayat)} ${inDigits(count)} — ${text(city)}`)));
     if (verses[0] === 1 && s !== 1 && s !== 9) out.push(p('Basmala', ayah(1, 1, false)));
     if (look.kind === 'text') for (const part of parts(source, look, s, verses)) { out.push(section(titled(s, part[0])), p('Ayah', part.map((v) => ayah(s, v)).join(run('Q', ' ')))); tally.ayat += part.length; }
     else for (const v of verses) {
@@ -219,8 +225,10 @@ export async function word(source, look, { pick = null, step = null, picture, ti
 
   // Before the surahs: the cover, how the book is read, and the index in two columns.
   const page = `<w:pgSz w:w="${tw(look.width)}" w:h="${tw(look.height)}"/><w:pgMar w:top="${tw(look.top)}" w:right="${tw(look.side)}" w:bottom="${tw(look.bottom)}" w:left="${tw(look.side)}" w:header="${tw(look.headAt - look.info * 1.35)}" w:footer="${tw(look.height - look.footAt - look.info * 0.75)}" w:gutter="0"/>`;
-  const sect = (kind, columns, refs) => `<w:sectPr>${refs}<w:footnotePr><w:numFmt w:val="decimal"/><w:numRestart w:val="eachPage"/></w:footnotePr><w:type w:val="${kind}"/>${page}<w:pgNumType w:fmt="decimal"/><w:cols w:num="${columns}" w:space="${tw(look.over)}"/><w:bidi/></w:sectPr>`;
-  const bare = '<w:headerReference w:type="default" r:id="rId8"/><w:footerReference w:type="default" r:id="rId9"/>', full = '<w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>';
+  // The surahs' own pages begin where the first of them does; on the others the head, which is as high as that, holds the text down.
+  const nearer = page.replace(/w:top="\d+"/, `w:top="${tw(look.crown)}"`);
+  const sect = (kind, columns, refs, first = false) => `<w:sectPr>${refs}<w:footnotePr><w:numFmt w:val="decimal"/><w:numRestart w:val="eachPage"/></w:footnotePr><w:type w:val="${kind}"/>${first ? nearer : page}<w:pgNumType w:fmt="decimal"/><w:cols w:num="${columns}" w:space="${tw(look.over)}"/>${first ? '<w:titlePg/>' : ''}<w:bidi/></w:sectPr>`;
+  const bare = '<w:headerReference w:type="default" r:id="rId8"/><w:footerReference w:type="default" r:id="rId9"/>', full = '<w:headerReference w:type="default" r:id="rId4"/><w:headerReference w:type="first" r:id="rId8"/><w:footerReference w:type="default" r:id="rId5"/><w:footerReference w:type="first" r:id="rId5"/>';
   const front = [p('Cover', plain(said('name'))), ...covering(source, look).map((ids) => p('CoverNote', plain(text(ids))))];
   front.push(`<w:p><w:pPr><w:pStyle w:val="Gap"/>${sect('nextPage', 1, bare)}</w:pPr></w:p>`);
   // Whose the book is, and what its writer says, each on a page of its own.
@@ -240,19 +248,20 @@ export async function word(source, look, { pick = null, step = null, picture, ti
   const fonts = [[QURAN, source.fonts.quran.bytes], [HEVI, source.fonts.hevi.bytes], digits(source), ...(look.reading ? readings.fonts() : [])];
   const files = [];
   const put = (name, xml) => files.push([name, Array.isArray(xml) ? xml : HEAD + xml]);
-  const list = [['styles', 'styles.xml'], ['settings', 'settings.xml'], ['fontTable', 'fontTable.xml'], ['header', 'header1.xml'], ['footer', 'footer1.xml'], ['footnotes', 'footnotes.xml'], ['image', 'media/band.png'], ['header', 'header2.xml'], ['footer', 'footer2.xml']];
+  const list = [['styles', 'styles.xml'], ['settings', 'settings.xml'], ['fontTable', 'fontTable.xml'], ['header', 'header1.xml'], ['footer', 'footer1.xml'], ['footnotes', 'footnotes.xml'], ['image', 'media/band.png'], ['header', 'header2.xml'], ['footer', 'footer2.xml'], ['image', 'media/white.png']];
   put('[Content_Types].xml', `<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="odttf" ContentType="application/vnd.openxmlformats-officedocument.obfuscatedFont"/><Override PartName="/word/document.xml" ContentType="${CT}document.main+xml"/>${list.filter(([t]) => t !== 'image').map(([t, f]) => `<Override PartName="/word/${f}" ContentType="${CT}${t}+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
   put('_rels/.rels', `<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="${P}/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
   put('docProps/core.xml', `<cp:coreProperties xmlns:cp="${P}/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${safe(title)}</dc:title><dc:creator>qurany-piroz.com</dc:creator><dc:language>ku-Arab-IQ</dc:language></cp:coreProperties>`);
-  put('word/document.xml', [`${HEAD}<w:document ${NS}><w:body>`, ...front, ...body, `${sect('nextPage', 1, full)}</w:body></w:document>`]);
+  put('word/document.xml', [`${HEAD}<w:document ${NS}><w:body>`, ...front, ...body, `${sect('nextPage', 1, full, true)}</w:body></w:document>`]);
   put('word/_rels/document.xml.rels', `<Relationships xmlns="${P}/relationships">${list.map(([t, f], i) => `<Relationship Id="rId${i + 1}" Type="${R}/${t}" Target="${f}"/>`).join('')}</Relationships>`);
   put('word/styles.xml', styles(look, fonts.length - 3));
   put('word/footnotes.xml', [`${HEAD}<w:footnotes ${NS}>${lone(-1, 'separator', 'separator')}${lone(0, 'continuationSeparator', 'continuationSeparator')}`, ...foot, '</w:footnotes>']);
   // «سوورەتی "…" (سوورەتی ژمارە …)», of the surah that begins on the page or goes on there.
   const [ofName, ofNumber] = [text(source.surats[want[0][0] - 1][5]), inDigits(want[0][0])];
   const over = text(source.surats[want[0][0] - 1][6]).split(new RegExp(`(${ofName}|${ofNumber})`)).map((x) => (x === ofName ? field('STYLEREF SurahName', x) : x === ofNumber ? field('STYLEREF SurahNumber', x) : plain(x))).join('');
-  put('word/header1.xml', `<w:hdr ${NS}>${p('Header', `${art}${over}`)}</w:hdr>`);
-  put('word/header2.xml', `<w:hdr ${NS}>${p('Header', art)}</w:hdr>`);
+  const tall = look.top - (look.headAt - look.info * 1.35), lines = look.info * 1.7;
+  put('word/header1.xml', `<w:hdr ${NS}>${p('Header', `${art}${over}`, `<w:spacing w:line="${tw(lines)}" w:lineRule="exact"/>`)}${p('Gap', '', `<w:spacing w:line="${tw(Math.max(1, tall - lines))}" w:lineRule="exact"/>`)}</w:hdr>`);
+  put('word/header2.xml', `<w:hdr ${NS}>${p('Gap', art)}</w:hdr>`);
   put('word/footer1.xml', `<w:ftr ${NS}>${p('Footer', field('PAGE', '1', 'Num'))}</w:ftr>`);
   put('word/footer2.xml', `<w:ftr ${NS}>${p('Footer', '')}</w:ftr>`);
   put('word/settings.xml', `<w:settings ${NS}><w:zoom w:percent="100"/><w:embedTrueTypeFonts/><w:saveSubsetFonts/><w:defaultTabStop w:val="720"/><w:characterSpacingControl w:val="doNotCompress"/><w:updateFields w:val="true"/><w:footnotePr><w:numFmt w:val="decimal"/><w:numRestart w:val="eachPage"/><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat><w:themeFontLang w:val="en-US" w:bidi="ku-Arab-IQ"/></w:settings>`);
@@ -267,6 +276,7 @@ export async function word(source, look, { pick = null, step = null, picture, ti
   put('word/_rels/fontTable.xml.rels', `<Relationships xmlns="${P}/relationships">${rels}</Relationships>`);
   // 220 dots to an inch, which is what Word itself keeps of a picture.
   const dots = 220 / 72;
+  files.push(['word/media/white.png', WHITE]);
   files.push(['word/media/band.png', PRINTED[look.band] ? await source.get(`data/${PRINTED[look.band]}.png`) : await picture(band(look.band, look.text), look.text, high, dots)]);
   if (look.frame) {
     files.push(['word/media/frame.png', await picture(frame(look.frame, look.width, look.height, look.edge, look.unit), look.width, look.height, dots)]);

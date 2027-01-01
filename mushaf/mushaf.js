@@ -58,7 +58,7 @@ function chosen() {
     kind, paper, notes: field('notes').checked, sections: field('sections').checked, readings: get('readings'), letters: get('letters'), readColor: field('readColor').value, band: get('band'), frame: get('frame'), spine: get('spine'), titleRule: get('titleRule'),
     alignQuran: get('alignQuran'), alignHevi: get('alignHevi'), as: get('as'), volumes: +get('volumes'),
     sizes: { quran: part('quran'), reading: +field('reading').value, hevi: part('hevi'), note: part('note') },
-    spaces: { quran: +field('gapQuran').value, hevi: +field('gapHevi').value, pair: +field('gapPair').value, ayat: +field('gapAyat').value },
+    spaces: { quran: +field('gapQuran').value, hevi: +field('gapHevi').value, pair: +field('gapPair').value, ayat: +field('gapAyat').value, title: +field('gapTitle').value },
   };
 }
 const said = (x) => inDigits(String(x).replace('.', ','));
@@ -74,7 +74,7 @@ function follow() {
   $('of-hevi').value = `${said(c.sizes.hevi)} پۆینت`;
   $('of-note').value = `${said(c.sizes.note)} پۆینت`;
   const look = new Look(c);
-  for (const [name, points] of Object.entries({ gapQuran: look.between, gapHevi: look.pitch - look.hevi, gapPair: look.pair, gapAyat: look.after })) $(`of-${name}`).value = `${said(half(points))} پۆینت`;
+  for (const [name, points] of Object.entries({ gapQuran: look.between, gapHevi: look.pitch - look.hevi, gapPair: look.pair, gapAyat: look.after, gapTitle: look.titled })) $(`of-${name}`).value = `${said(half(points))} پۆینت`;
   return c;
 }
 function keep() {

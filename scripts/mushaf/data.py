@@ -1,10 +1,10 @@
-"""What /mushaf/ makes the book from, written once: mushaf/data/{quran,hevi}.json and mushaf/fonts/.
+"""What /mushaf/ makes the book from, written once: mushaf/data/{quran,hevi}.dat and mushaf/fonts/.
 
   data.py            needs fonttools and uharfbuzz
 
 The browser has no shaper of its own for a PDF, so every word is shaped here: a word is its letters and its
 glyphs, and an ayah is a list of words. See MUSHAF.md for the shapes of the two files."""
-import json,os,re,sys,shutil,subprocess,collections
+import gzip,json,os,re,sys,shutil,collections
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools import subset
@@ -68,13 +68,13 @@ ABOUT_TITLES=('پێشەکی','سپاسنامە','ژیاننامەی نووسەر
 surats=[[ar,city,meaning.replace('/',' / '),int(count)] for city,meaning,ar,_,count in (SURATS[s] for s in range(1,115))]
 # Over the pages of a surah
 over=lambda s:f'سوورەتی "{surats[s][0]}" (سوورەتی ژمارە {str(s+1).translate(str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩"))})'
-info=lambda s:(f'سوورەتی {surats[s][0]}',f'واتا: {surats[s][2]}',f'ژمارەی ئایەت:',f'جێدابەزین: {surats[s][1]}')
+info=lambda s:(f'سوورەتی "{surats[s][0]}"',f'واتا: {surats[s][2]}',f'ژمارەی ئایەت:',f'جێدابەزین: {surats[s][1]}')
 for d in '٠١٢٣٤٥٦٧٨٩': T.id(d)
 quran=dict(surats=[[ar,city,mean,count,[T.ids_of(x) for x in info(n)],T.ids_of(ar),T.ids_of(over(n))] for n,(ar,city,mean,count) in enumerate(surats)],
     sections=[[s,v,T.ids_of(t)] for (s,v),t in sorted(SECTIONS.items())],
     front={k:([T.ids_of(x) for x in t] if isinstance(t,(list,tuple)) else T.ids_of(t)) for k,t in FRONT.items()},
     about=[[T.ids_of(t),[[T.ids_of(l) for l in p.split('\n')] for p in ABOUT[t].strip().split('\n\n')]] for t in ABOUT_TITLES],
-    dot=[T.id('·'),T.id('.'),T.id(':')],
+    dot=[T.id('.'),T.id(':')],dash=T.id('—'),
     words=Q.words,runs=Q.runs,ayat=ayat,wasl=[[wasl[s,v] for v in range(1,surats[s-1][3]+1)] for s in range(1,115)],waqf=[waqf.get(w,-1) for w in Q.words])
 
 # ── Hevi: his text, and where each hard word ends in it ──
@@ -115,7 +115,12 @@ def renumber(r):
 quran|=dict(said=R.words,saidRuns=[renumber(r) for r in R.runs],same=[ku.get(i,i) for i in range(len(R.words))],digits=[now[old.index(TTFont(VAZIR).getBestCmap()[0x660+i])] for i in range(10)])
 quran|=dict(letters={k:{g:c.most_common(1)[0][0] for g,c in sorted(x.letters.items())} for k,x in (('quran',Q),('hevi',T))})
 shutil.copy(QURAN_FONT,SITE+'/fonts/quran.ttf'); shutil.copy(HEVI_FONT,SITE+'/fonts/hevi.ttf')
+def pack(d):
+    """Packed and mixed, as `unpack` in book.js reads it: the files are of no use away from the page."""
+    b=bytearray(gzip.compress(json.dumps(d,ensure_ascii=False,separators=(',',':')).encode(),9,mtime=0)); x=0x9E3779B9^len(b)
+    for i in range(len(b)): x^=x<<13&0xFFFFFFFF; x^=x>>17; x^=x<<5&0xFFFFFFFF; b[i]^=x&255
+    return b
 for name,d in (('quran',quran),('hevi',hevi)):
-    p=f'{SITE}/data/{name}.json'; json.dump(d,open(p,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':')); z=len(subprocess.run(['gzip','-9c',p],capture_output=True).stdout); print(name,os.path.getsize(p)//1024,'KB,',z//1024,'KB sent')
+    b=pack(d); open(f'{SITE}/data/{name}.dat','wb').write(b); print(name,len(b)//1024,'KB')
 print('words',len(Q.words),'readings',len(R.words),'Kurdish words',len(T.words),'notes',sum(len(x) for b in hevi['notes'] for x in b),'meanings',len(hard),'letters of the readings',len(keep),os.path.getsize(SITE+'/fonts/readings.ttf')//1024,'KB')
 print('lacking',{k:list(x.missing)[:20] for k,x in (('quran',Q),('readings',R),('kurdish',T))})
