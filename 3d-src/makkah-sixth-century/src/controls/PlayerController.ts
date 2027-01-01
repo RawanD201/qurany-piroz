@@ -12,6 +12,7 @@ import type { FrameContext, SpawnPoint, WalkWorld } from '../core/types';
 import type { Settings } from '../core/settings';
 import { clamp, clamp01, damp, dampAngle } from '../core/math';
 import { HaramControls, Walker, clampPitch, wrapAngle, type ControlInput, type ControlMode } from './haram';
+import { slide } from './slide';
 
 export interface PlayerControllerOptions {
   camera: PerspectiveCamera;
@@ -538,11 +539,9 @@ export class PlayerController {
     this.applyCamera(dt);
   }
 
-  /** One substep: try the full move, then slide along each axis. */
+  /** One substep: the full move, or along whatever stands in the way. */
   private move(dx: number, dz: number): void {
-    if (this.tryMove(this.x + dx, this.z + dz)) return;
-    if (Math.abs(dx) > 1e-6 && this.tryMove(this.x + dx, this.z)) return;
-    if (Math.abs(dz) > 1e-6) this.tryMove(this.x, this.z + dz);
+    slide(dx, dz, (x, z) => this.tryMove(this.x + x, this.z + z));
   }
 
   private tryMove(nx: number, nz: number): boolean {

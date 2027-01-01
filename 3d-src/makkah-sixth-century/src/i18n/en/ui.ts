@@ -16,15 +16,18 @@ export const ui = {
     toasts: {
       edge: 'The map ends here.',
       edgeAir: 'You cannot fly farther out than this.',
-      qualityReload: 'The detail of land and buildings changes when the page is reloaded.',
+      qualityReload: 'The detail of land and buildings changes when the page is reloaded. Your place is kept.',
       soundOn: 'Sound on',
       soundOff: 'Sound off',
       kaaba: 'The door of the Kaaba is open. You can walk in.',
+      arrived: 'You have arrived: {name}.',
     },
   },
 
   intro: {
     lead: 'Walk or fly through Makkah as it was about 600 CE, with every mountain, lane, house and market of a traced map in its place. The Kaaba is seen without idols, as it was once the Prophet had them removed in 630 CE. The sky above is real: sun, moon and stars stand where they stand over Makkah at this moment.',
+    back: 'Go on from where you were',
+    backHint: 'Near {name}',
     walk: 'Walk through the town',
     walkHint: 'Begin beside the Kaaba',
     fly: 'See it from the air',
@@ -78,6 +81,9 @@ export const ui = {
     fly: 'In the air',
     up: 'Rise',
     down: 'Sink',
+    guide: 'The way to {name}',
+    guideStop: 'Stop showing the way',
+    metres: '{n} m',
   },
 
   sky: {
@@ -132,6 +138,7 @@ export const ui = {
     byReport: 'It follows what al-Azraqi relates. Its exact shape, colours and place are a reconstruction.',
     byHistory: 'This is what is related of it. Its shape and its exact place are a reconstruction.',
     showOnMap: 'Show on the map',
+    guide: 'Show me the way',
     pauseTitle: 'Menu',
     resume: 'Continue',
     mainMenu: 'Opening screen',
@@ -141,7 +148,7 @@ export const ui = {
   settings: {
     title: 'Settings',
     language: 'Language',
-    languageNote: 'Changing the language reloads the page.',
+    languageNote: 'Changing the language reloads the page. You stay where you are.',
     graphics: 'Graphics',
     quality: 'Quality',
     qualityAuto: 'Automatic',
@@ -211,7 +218,7 @@ export const ui = {
     textsTitle: 'Notes on the places',
     texts: 'The short notes come from the early biographies and histories. Quran verses and hadiths are named with their numbers and told by their meaning.',
     assetsTitle: 'Made with',
-    assets: 'Every mountain, house, person, animal and sound is made by code. No outside models or recordings are used, and the only outside picture is the light of the Milky Way. The typeface is Vazirmatn (SIL Open Font License 1.1). No data is collected, and your settings stay in this browser.',
+    assets: 'Every mountain, house, person, animal and sound is made by code. No outside models or recordings are used, and the only outside picture is the light of the Milky Way. The typeface is Vazirmatn (SIL Open Font License 1.1). No data is collected, and your settings and the place where you last were stay in this browser.',
   },
 
   places: {

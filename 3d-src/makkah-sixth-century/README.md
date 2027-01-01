@@ -23,6 +23,11 @@ settings or in the menu, without loading the page again (`src/core/era.ts`, `?er
   just see, and the Milky Way is its light as Gaia measured it (`scripts/stars/`). "Now" follows the present moment; "Day" and "Night"
   set an hour of the same date; the slider goes through the 24 hours and the play button
   lets the day pass.
+- **Nobody gets lost.** "Show me the way" in a place's panel leads there by an arrow, along the
+  lanes and round the walls (`src/world/guide.ts`, `wayfinding.ts`; a test walks to the places by
+  the arrow alone). The search knows a name in all three languages and on any keyboard
+  (`src/i18n/search.ts`). The last place and hour are kept in the browser, and nowhere else, so that
+  one can go on from there after a reload or a change of language (`src/core/visit.ts`).
 - **What it is not:** nobody knows exactly what the houses looked like. Their shapes are an
   artistic reconstruction, and the simulation says so.
 
@@ -79,6 +84,7 @@ built by `scripts/sync-3d-simulations.mjs makkah-sixth-century` into `/3d/`, and
 | `src/life/` | Townspeople, animals, caravans and birds, and the ways they take |
 | `src/figures/`, `src/plants/` | People, animals and plants |
 | `src/ui/` | Interface, map and sky dial |
+| `scripts/random-visitor.js` | A visitor who presses anything, and every fault found so far, step by step |
 | `tests/` | The three languages, the sky, the world and its solid things; `*.before.test.ts` run the same tests with the idols |
 
 Axes: `+x` is east, `-z` is north, one unit is a metre, and the middle of the Kaaba is the
@@ -88,9 +94,15 @@ map's size.
 In development `window.__makkah` has helpers for looking around (`hour(h)`, `goTo(id, way)`,
 `view(from, to)`). Add `?debug` to the address to have them in a built page.
 
+What the tests cannot see (the picture, the panels, the keys) is attacked in the page itself: open it
+in development and follow the first lines of `scripts/random-visitor.js`. Its rules have to hold
+whatever is pressed. A fault that is found gets its steps in `known()`, and has to fail there before it
+is mended.
+
 ## Controls
 
 Walking, looking and zooming are the Haram explorer’s own (`/haram/`), the same in every
 simulation: `src/controls/haram/` is a copy of `../shared-controls/haram/`, whose README lists the
 keys and gestures and says how to change them everywhere at once.
+Whoever walks against something goes on along it, at whatever angle it stands (`src/controls/slide.ts`).
 

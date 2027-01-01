@@ -9,7 +9,8 @@ import type { Travel } from '../controls/PlayerController';
 import type { Door, NamedPlace, PlaceId, PlaceKind } from '../world/places';
 import { ERAS, era, idolsStand, type Era } from '../core/era';
 import { DEG } from '../core/math';
-import { LANGUAGES, chooseLanguage, format, num, strings, resolveLanguage } from '../i18n';
+import { LANGUAGES, format, namesOf, num, strings, resolveLanguage, type LanguageCode } from '../i18n';
+import { finder } from '../i18n/search';
 import { hourOf, moonTimes, sunTimes } from '../sky/astronomy';
 import { kaabaPlaces, reachable } from '../world/places';
 import { MapView, type MapChoice } from './MapView';
@@ -25,6 +26,10 @@ export interface UIHandlers {
   panelChanged(open: boolean): void;
   goTo(id: PlaceId, way: Travel): void;
   goToPoint(x: number, z: number): void;
+  /** Back to where the visitor was last. */
+  goBack(): void;
+  /** Shows the way to a place, or no longer. */
+  guide(id: PlaceId | null): void;
   /** Into the Kaaba. */
   enter(): void;
   setTravel(way: Travel): void;
@@ -38,6 +43,7 @@ export interface UIHandlers {
   inspect(): void;
   toggleSound(): void;
   chooseEra(e: Era): void;
+  chooseLanguage(code: LanguageCode): void;
 }
 
 export interface UIOptions {
@@ -99,6 +105,10 @@ export class UI {
   private readonly runBtn: HTMLButtonElement;
   private readonly soundBtn: HTMLButtonElement;
   private readonly inspectBtn: HTMLButtonElement;
+  private readonly guideName = h('strong');
+  private readonly guideLeft = h('span', { class: 'mk-guide-left' });
+  private readonly guideArrow = icon('needle', 26);
+  private readonly guideEl: HTMLElement;
   private readonly stack: DialogEntry[] = [];
   private settings: Settings;
   private mode: AppMode = 'loading';
@@ -109,6 +119,8 @@ export class UI {
   private me: { x: number; z: number; yaw: number } | null = null;
   private sky: SkyState | null = null;
   private skyLive: (() => void) | null = null;
+  /** What is said of the place to go back to; null where there is none. */
+  private back: string | null = null;
   private introLive: () => void = () => undefined;
   private dayKey = 0;
   private toastTimer = 0;
@@ -145,7 +157,13 @@ export class UI {
     this.slider.setAttribute('aria-label', t.hud.hour);
     this.slider.addEventListener('input', () => handlers.dragHour(Number(this.slider.value)));
     this.slider.addEventListener('pointerdown', () => (this.dragging = true));
-    for (const type of ['pointerup', 'pointercancel', 'change'] as const) this.slider.addEventListener(type, () => (this.dragging = false));
+    for (const type of ['pointerup', 'pointercancel', 'change'] as const) {
+      this.slider.addEventListener(type, () => {
+        // Let go of with the mouse or a finger, it gives the arrow keys back to walking.
+        if (this.dragging) this.slider.blur();
+        this.dragging = false;
+      });
+    }
     this.runBtn = h('button', { class: 'mk-run', type: 'button', on: { click: () => handlers.run(!this.running) } });
     this.setRunning(false);
     const bar = h('div', { class: 'mk-bar' }, [
@@ -154,14 +172,22 @@ export class UI {
     ]);
     this.inspectBtn = h('button', { class: 'mk-inspect', type: 'button', on: { click: () => handlers.inspect() } });
     this.inspectBtn.hidden = true;
+    this.guideEl = h('div', { class: 'mk-guide', role: 'group' }, [this.guideArrow, h('span', { class: 'mk-guide-text' }, [this.guideName, this.guideLeft]), this.iconButton('close', t.hud.guideStop, () => handlers.guide(null))]);
+    this.guideEl.hidden = true;
     const hud = h('div', { class: 'mk-hud' }, [
       h('div', { class: 'mk-top' }, [card, actions]),
+      this.guideEl,
       this.inspectBtn,
       h('div', { class: 'mk-bottom' }, [bar, segment(t.hud.travelGroup, [...this.travelButtons.values()], 'mk-segment-travel')]),
     ]);
     this.layer = h('div', { class: 'mk-ui' }, [this.namesHost, hud, this.screen, this.dialogs, this.toastEl]);
     root.appendChild(this.layer);
     window.addEventListener('keydown', this.onKeyDown);
+    // A button pressed with the mouse or a finger does not keep the keys: Space goes on rising, not pressing it again.
+    root.addEventListener('click', (e) => {
+      const button = e.detail > 0 && e.target instanceof Element ? e.target.closest('button') : null;
+      if (button && !this.screen.contains(button) && !this.dialogs.contains(button)) button.blur();
+    }, { capture: true });
     this.applySettingsToRoot();
     this.setTravel('walk');
   }
@@ -199,8 +225,8 @@ export class UI {
 
   private showIntro(): void {
     const t = strings().ui.intro;
-    const big = (name: string, title: string, hint: string, way: Travel, cls: string): HTMLElement =>
-      h('button', { class: `mk-btn mk-btn-big ${cls}`, type: 'button', on: { click: () => this.handlers.start(way) } }, [icon(name, 26), h('span', {}, [title, h('span', { class: 'mk-btn-hint' }, [hint])])]);
+    const big = (name: string, title: string, hint: string, fn: () => void, cls: string): HTMLElement =>
+      h('button', { class: `mk-btn mk-btn-big ${cls}`, type: 'button', on: { click: fn } }, [icon(name, 26), h('span', {}, [title, h('span', { class: 'mk-btn-hint' }, [hint])])]);
     const link = (label: string, fn: () => void): HTMLElement => h('button', { class: 'mk-text-btn', type: 'button', on: { click: fn } }, [label]);
     const [lead, note] = [h('p', { class: 'mk-lead' }), h('p', { class: 'mk-note' })];
     this.introLive = () => {
@@ -214,7 +240,11 @@ export class UI {
         h('h1', { class: 'mk-title' }, [strings().ui.app.title]),
         this.eraPicker(),
         lead,
-        h('div', { class: 'mk-intro-actions' }, [big('walk', t.walk, t.walkHint, 'walk', 'mk-btn-primary'), big('bird', t.fly, t.flyHint, 'fly', 'mk-btn-secondary')]),
+        h('div', { class: `mk-intro-actions ${this.back === null ? '' : 'mk-three'}` }, [
+          this.back === null ? null : big('replay', t.back, this.back, () => this.handlers.goBack(), 'mk-btn-primary'),
+          big('walk', t.walk, t.walkHint, () => this.handlers.start('walk'), this.back === null ? 'mk-btn-primary' : 'mk-btn-secondary'),
+          big('bird', t.fly, t.flyHint, () => this.handlers.start('fly'), 'mk-btn-secondary'),
+        ]),
         note,
         h('div', { class: 'mk-intro-links' }, [link(t.map, () => this.openMap()), link(t.places, () => this.openPlaces()), link(t.settings, () => this.openSettings()), link(t.controls, () => this.openHelp()), link(t.about, () => this.openAbout())]),
         this.languagePicker(),
@@ -262,6 +292,26 @@ export class UI {
 
   setPlaces(places: readonly NamedPlace[]): void {
     this.places = places;
+  }
+
+  /** Offers the way back on the opening screen; `hint` says where to. */
+  setBack(hint: string | null): void {
+    this.back = hint;
+  }
+
+  /** Shows the way to a place: which way to turn (radians, clockwise) and how many metres are left. */
+  setGuide(id: PlaceId | null): void {
+    this.guideEl.hidden = !id;
+    this.root.classList.toggle('mk-has-guide', !!id);
+    if (!id) return;
+    setText(this.guideName, this.placeName(id));
+    setText(this.guideLeft, '');
+    this.guideEl.setAttribute('aria-label', format(strings().ui.hud.guide, { name: this.placeName(id) }));
+  }
+
+  guideTo(turn: number, left: number): void {
+    this.guideArrow.style.transform = `rotate(${turn.toFixed(2)}rad)`;
+    setText(this.guideLeft, format(strings().ui.hud.metres, { n: left < 100 ? Math.max(5, Math.round(left / 5) * 5) : Math.round(left / 10) * 10 }));
   }
 
   setPosition(x: number, z: number, yaw: number): void {
@@ -366,7 +416,7 @@ export class UI {
     const groups = GROUPS.filter((g) => g !== 'idol' || idolsStand()).map((g) => {
       const own = this.places.filter((p) => (reachable(p) ? p.kind === g : g === 'beyond')).sort((a, b) => a.n - b.n);
       const items = own.map((p) => ({
-        text: `${this.placeName(p.id)} ${strings().places[p.id][1]}`.toLowerCase(),
+        p,
         el: h('li', {}, [h('button', { class: 'mk-place-item', type: 'button', on: { click: () => this.openPlace(p.id) } }, [h('span', { class: `mk-place-n mk-kind-${p.kind}` }, [p.n ? num(p.n) : '']), h('span', {}, [this.placeName(p.id)])])]),
       }));
       const count = h('span', { class: 'mk-place-count' }, [num(own.length)]);
@@ -374,15 +424,18 @@ export class UI {
       el.open = g === 'sacred';
       return { el, items, count, open: el.open };
     });
+    const find = finder(groups.flatMap((g) => g.items.map(({ p }) => ({ n: p.n, names: namesOf(p.id), text: strings().places[p.id][1] }))));
     const search = h('input', { type: 'search', class: 'mk-search', aria: { label: t.search } });
     search.placeholder = t.search;
     search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
+      const q = search.value.trim();
+      const fits = find(q);
+      let k = 0;
       let found = 0;
       for (const g of groups) {
         let here = 0;
         for (const i of g.items) {
-          const ok = !q || i.text.includes(q);
+          const ok = fits[k++];
           i.el.hidden = !ok;
           if (ok) here++;
         }
@@ -413,6 +466,7 @@ export class UI {
         id === 'kaaba' ? h('button', { class: 'mk-btn mk-btn-primary', type: 'button', on: { click: () => (this.closePanels(), this.handlers.enter()) } }, [icon('door', 18), h('span', {}, [t.enter])]) : null,
         far ? null : act(t.go, 'walk', 'walk', id === 'kaaba' ? 'mk-btn-secondary' : 'mk-btn-primary'),
         act(t.above, 'bird', 'fly', far ? 'mk-btn-primary' : 'mk-btn-secondary'),
+        far || this.mode !== 'explore' ? null : h('button', { class: 'mk-btn mk-btn-secondary', type: 'button', on: { click: () => (this.closePanels(), this.handlers.guide(id)) } }, [icon('needle', 18), h('span', {}, [t.guide])]),
         far ? null : h('button', { class: 'mk-btn mk-btn-secondary', type: 'button', on: { click: () => (this.remove('place', false), this.openMap(id)) } }, [icon('map', 18), h('span', {}, [t.showOnMap])]),
       ]),
     ], 'mk-dialog-place'));
@@ -612,7 +666,7 @@ export class UI {
   private languagePicker(): HTMLElement {
     const now = strings().lang;
     return h('div', { class: 'mk-lang', role: 'group', aria: { label: strings().ui.settings.language } }, LANGUAGES.map((l) =>
-      h('button', { class: 'mk-btn mk-lang-btn', type: 'button', lang: l.code, dir: l.code === 'en' ? 'ltr' : 'rtl', aria: { pressed: String(l.code === now) }, on: { click: () => (l.code === now ? undefined : chooseLanguage(l.code)) } }, [l.name])));
+      h('button', { class: 'mk-btn mk-lang-btn', type: 'button', lang: l.code, dir: l.code === 'en' ? 'ltr' : 'rtl', aria: { pressed: String(l.code === now) }, on: { click: () => (l.code === now ? undefined : this.handlers.chooseLanguage(l.code)) } }, [l.name])));
   }
 
   private iconButton(name: string, label: string, fn: () => void): HTMLButtonElement {
@@ -665,7 +719,11 @@ export class UI {
     entry.closed?.();
     this.stack[this.stack.length - 1]?.el.classList.remove('is-behind');
     const back = entry.returnFocus;
-    if (back instanceof HTMLElement && document.contains(back)) back.focus({ preventScroll: true });
+    const above = this.stack[i];
+    if (above) {
+      // The panel over it keeps the keys. It was opened from this one, and will go back to where this one would have.
+      if (!above.returnFocus || !document.contains(above.returnFocus)) above.returnFocus = back;
+    } else if (back instanceof HTMLElement && document.contains(back)) back.focus({ preventScroll: true });
     if (kind === 'menu' && byVisitor) this.handlers.pauseChanged(false);
     this.notify();
   }

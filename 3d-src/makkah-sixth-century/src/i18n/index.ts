@@ -127,6 +127,14 @@ export function chooseLanguage(code: LanguageCode): void {
   window.location.replace(url.toString());
 }
 
+/** Every name a place has, in all languages: a visitor may look for it by any of them. */
+export function namesOf(id: PlaceId): string[] {
+  return Object.values(BUNDLES).flatMap((b) => {
+    const name = ({ ...b.places, ...b.earlier.places } as PlaceTexts)[id]?.[0];
+    return name ? [name] : [];
+  });
+}
+
 /** Takes the texts of a language, for the time that is shown now. */
 export function setLocale(lang: string): void {
   current = inTime(BUNDLES[lang] ?? BUNDLES.en);

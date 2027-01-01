@@ -4,7 +4,7 @@
  * hide behind mountains and the Kaaba, and open the place's panel when chosen.
  */
 import { Vector3, type PerspectiveCamera } from 'three';
-import type { NamedPlace } from '../world/places';
+import type { NamedPlace, PlaceId } from '../world/places';
 import { behindKaaba } from '../world/layout';
 import { terrainHeight } from '../world/terrainHeight';
 import { h } from './dom';
@@ -12,6 +12,8 @@ import { h } from './dom';
 export interface NamesView {
   camera: PerspectiveCamera;
   places: readonly NamedPlace[];
+  /** The place one is shown the way to: named from any distance. */
+  goal: PlaceId | null;
   /** Most labels at once. */
   most: number;
   /** Pixels kept free at the top and bottom. */
@@ -130,11 +132,12 @@ export class Names {
     for (const place of view.places) {
       const dist = Math.hypot(place.x - cam.position.x, place.y - cam.position.y, place.z - cam.position.z);
       const on = this.labels.get(place)?.on ?? false;
-      if (dist < place.near * (on ? 0.85 : 1) || dist > place.far * (on ? 1.06 : 1)) continue;
+      const goal = place.id === view.goal;
+      if (!goal && (dist < place.near * (on ? 0.85 : 1) || dist > place.far * (on ? 1.06 : 1))) continue;
       if (!this.project(cam, place, W, H)) continue;
       const { x, y } = this.p;
       if (x < 40 || x > W - 40 || y < view.top + 24 || y > H - view.bottom) continue;
-      found.push({ place, x, y, score: (place.rank / (0.22 + dist / place.far)) * (on ? 1.3 : 1) });
+      found.push({ place, x, y, score: goal ? Infinity : (place.rank / (0.22 + dist / place.far)) * (on ? 1.3 : 1) });
     }
     found.sort((a, b) => b.score - a.score);
     const kept: Array<{ x: number; y: number; w: number }> = [];
@@ -159,6 +162,7 @@ export class Names {
         l = { el, place, w: el.offsetWidth, on: false, gone: FADE, x: 0, y: 0 };
         this.labels.set(place, l);
       }
+      l.el.classList.toggle('is-goal', place.id === view.goal);
       if (l.on) continue;
       l.on = true;
       l.el.hidden = false;

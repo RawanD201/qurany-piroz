@@ -10,18 +10,21 @@ import { DynamicResolution, QUALITY_PRESETS, detectAutoQuality, isTouchDevice, q
 import { loadSettings, resolveReducedMotion, saveSettings, type Settings } from '../core/settings';
 import { rememberEra, resolveEra, setEra, type Era } from '../core/era';
 import { ListenerBag } from '../core/events';
-import { clamp } from '../core/math';
-import { resolveLanguage, setLocale, strings } from '../i18n';
+import { clamp, dampAngle } from '../core/math';
+import { loadVisit, returnAfterReload, returning, saveVisit, type Visit } from '../core/visit';
+import { chooseLanguage, format, resolveLanguage, setLocale, strings } from '../i18n';
 import { Clock } from '../sky/Clock';
+import { hourOf } from '../sky/astronomy';
 import { createSkyState, skyAt } from '../sky/SkyState';
 import { terrainHeight } from '../world/terrainHeight';
 import { Terrain } from '../world/Terrain';
 import { Makkah } from '../world/Makkah';
 import { Vegetation } from '../world/Vegetation';
 import { Solids } from '../world/solids';
+import { Guide, arrived, turnToward, type Lead } from '../world/guide';
 import { airView, viewpoint } from '../world/viewpoints';
 import { createWalkWorld, floorHeight } from '../world/walkWorld';
-import { KAABA_DOOR, KAABA_ROOM, insideKaaba, kaabaToWorld } from '../world/layout';
+import { KAABA_DOOR, KAABA_ROOM, insideKaaba, kaabaFloor, kaabaToWorld } from '../world/layout';
 import { kaabaPlaces, namedPlaces, reachable, type Door, type NamedPlace, type PlaceId } from '../world/places';
 import { Birds } from '../life/Birds';
 import { Paths } from '../life/paths';
@@ -111,6 +114,13 @@ export class App {
   private insidePlaces: NamedPlace[] = [];
   /** The visitor has been told that the door of the Kaaba opens. */
   private toldOfDoor = false;
+  /** Where the visitor was last, in this visit or an earlier one. */
+  private visit: Visit | null = loadVisit();
+  /** Shows the way to a place, how it is now, and which way its arrow points. */
+  private guide: Guide | null = null;
+  private lead: Lead | null = null;
+  private leadTimer = 0;
+  private arrow = 0;
   private uiTimer = 0;
   private lastToast = 0;
   /** Where the shadows were last drawn from, how many frames ago, and for which hour. */
@@ -167,7 +177,12 @@ export class App {
     if (this.disposed) return;
     this.attachGlobalListeners();
     this.ui.setLoading(1, s.ready);
-    this.enterIntro();
+    const { visit } = this;
+    if (returning() && visit) {
+      // The page was loaded anew for the visitor, who has not left the town.
+      void this.unlockAudio();
+      this.enterExplore(() => this.placeAt(visit));
+    } else this.enterIntro();
     this.startLoop();
   }
 
@@ -292,6 +307,8 @@ export class App {
     if (!renderer || !m) return;
     const frameMs = now - this.lastNow;
     this.lastNow = now;
+    // Before anything is drawn: changing the resolution wipes the picture.
+    this.dynRes?.update(frameMs);
     const dt = Math.min(Math.max(frameMs / 1000, 0), 0.1);
     this.time += dt;
     this.clock.update(dt);
@@ -311,8 +328,14 @@ export class App {
     this.uniforms.uTime.value = this.time;
     this.updateModules(dt);
     this.audio.update(this.ctx);
+    this.updateGuide(dt);
     this.updateHud(dt);
+    this.draw();
+  }
 
+  private draw(): void {
+    const { renderer, m } = this;
+    if (!renderer || !m) return;
     // High in the air the shadows are far below, and with the hour they creep: every third frame will do.
     const eye = this.camera.position;
     const height = eye.y - terrainHeight(eye.x, eye.z);
@@ -327,7 +350,16 @@ export class App {
     renderer.toneMappingExposure = exposure;
     if (this.post && !this.dynRes?.exhausted) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: U.uNight.value, sunDir: U.uKeyDir.value, sunColor: U.uKeyColor.value });
     else renderer.render(this.scene, this.camera);
-    this.dynRes?.update(frameMs);
+  }
+
+  /** Draws the picture as it stands: a new size or resolution has wiped it, and behind a menu no frame follows. */
+  private redraw(): void {
+    if (!this.renderer || !this.m || this.mode === 'loading' || this.disposed) return;
+    this.updateNearPlane();
+    this.updateModules(0);
+    this.updateHud(0);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.draw();
   }
 
   /** A small near plane on the ground, a larger one high in the air (depth precision). */
@@ -367,7 +399,7 @@ export class App {
   private updateHud(dt: number): void {
     const on = this.mode === 'explore' && !this.transitioning;
     const small = this.camera.aspect < 1 || window.innerWidth < 760;
-    this.names?.update(dt, on && this.settings.names ? { camera: this.camera, places: insideKaaba(this.camera.position) ? this.insidePlaces : this.places, most: small ? 6 : 14, top: small ? 196 : 88, bottom: small ? 210 : window.innerHeight < 500 ? 84 : 156 } : null);
+    this.names?.update(dt, on && this.settings.names ? { camera: this.camera, places: insideKaaba(this.camera.position) ? this.insidePlaces : this.places, goal: this.guide?.place.id ?? null, most: small ? 6 : 14, top: small ? 196 : 88, bottom: small ? 210 : window.innerHeight < 500 ? 84 : 156 } : null);
     this.uiTimer -= dt;
     if (this.uiTimer > 0) return;
     this.uiTimer = this.clock.turning || this.clock.running ? 0.06 : 0.25;
@@ -392,9 +424,101 @@ export class App {
   // ---------------------------------------------------------------------------
 
   private enterIntro(): void {
+    this.remember();
+    this.stopGuide();
+    // A menu opened while the picture was fading does not follow onto the opening screen.
+    this.ui.closePanels();
+    this.resumeExperience();
     this.mode = 'intro';
+    const { visit } = this;
+    this.ui.setBack(visit && this.saysWhere(visit));
     this.ui.setMode('intro');
     this.refreshControls();
+  }
+
+  /** Keeps where the visitor is, and the hour they see. */
+  private remember(): void {
+    if (this.mode !== 'explore' || !this.player) return;
+    const { mode, target } = this.clock;
+    this.visit = { way: this.player.travel, ...this.player.view, clock: mode, hour: hourOf(target) };
+    saveVisit(this.visit);
+  }
+
+  /** Near what a visit ended. */
+  private saysWhere(v: Visit): string {
+    let near: NamedPlace | null = null;
+    let best = 160;
+    for (const p of this.places) {
+      const d = p.kind === 'idol' ? Infinity : Math.hypot(p.x - v.x, p.z - v.z);
+      if (d < best) [near, best] = [p, d];
+    }
+    const t = strings().ui;
+    return near ? format(t.intro.backHint, { name: this.ui.placeName(near.id) }) : v.way === 'fly' ? t.hud.fly : t.hud.walk;
+  }
+
+  /** Sets the visitor down where a visit ended, at the same hour. */
+  private placeAt(v: Visit): void {
+    const { player } = this;
+    if (!player) return;
+    if (v.clock !== 'now' || this.clock.mode !== 'now') this.clock.set(v.clock, v.hour, true);
+    if (v.way === 'fly') {
+      player.hover(v);
+      return;
+    }
+    if (kaabaFloor(v.x, v.z) > -Infinity) {
+      // Within the Kaaba or on its steps: nobody is shut in, or stands in a closed door.
+      this.toldOfDoor = true;
+      this.m?.makkah.door.setDoor(true, true);
+    }
+    player.spawn(v);
+  }
+
+  private goBack(): void {
+    const { visit } = this;
+    if (!visit) return;
+    void this.unlockAudio();
+    this.fadeTransition(() => this.enterExplore(() => this.placeAt(visit)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // The way to a place
+  // ---------------------------------------------------------------------------
+
+  private startGuide(id: PlaceId): void {
+    const { player, walk } = this;
+    const place = this.places.find((p) => p.id === id);
+    if (!place || !player || !walk || this.mode !== 'explore') return;
+    this.guide = new Guide(place, viewpoint(place, walk) ?? place, walk);
+    this.leadTimer = 0;
+    this.lead = null;
+    this.ui.setGuide(id);
+  }
+
+  private stopGuide(): void {
+    if (!this.guide) return;
+    this.guide = this.lead = null;
+    this.ui.setGuide(null);
+  }
+
+  private updateGuide(dt: number): void {
+    const { guide, player } = this;
+    if (!guide || !player || this.mode !== 'explore' || this.transitioning) return;
+    const { x, y, z, yaw } = player.view;
+    this.leadTimer -= dt;
+    const first = !this.lead;
+    if (first || guide.looking || this.leadTimer <= 0) {
+      this.leadTimer = 0.12;
+      this.lead = guide.update(x, z, player.travel === 'fly' ? y - terrainHeight(x, z) : null, 4);
+    }
+    const lead = this.lead!;
+    const turn = turnToward(x, z, yaw, lead);
+    if (arrived(lead, turn)) {
+      this.stopGuide();
+      this.toast(format(strings().ui.app.toasts.arrived, { name: this.ui.placeName(guide.place.id) }), true);
+      return;
+    }
+    this.arrow = first || this.reducedMotion ? turn : dampAngle(this.arrow, turn, 9, dt);
+    this.ui.guideTo(this.arrow, lead.left);
   }
 
   private start(way: Travel): void {
@@ -419,6 +543,8 @@ export class App {
     this.insidePlaces = kaabaPlaces();
     this.names?.clear();
     this.ui.setPlaces(this.places);
+    // The idols come and go with the time.
+    if (this.guide && !this.places.some((p) => p.id === this.guide?.place.id)) this.stopGuide();
   }
 
   /** The other time: the idols stand, or they are gone. All else stays, and so does the visitor. */
@@ -457,6 +583,7 @@ export class App {
     const { player, walk } = this;
     const place = this.places.find((p) => p.id === id);
     if (!place || !player || !walk) return;
+    this.stopGuide();
     this.resumeExperience();
     if (this.mode === 'intro') void this.unlockAudio();
     if (way === 'walk' && reachable(place)) {
@@ -478,6 +605,7 @@ export class App {
   private enter(): void {
     const { player } = this;
     if (!player) return;
+    this.stopGuide();
     this.resumeExperience();
     if (this.mode === 'intro') void this.unlockAudio();
     const [x, z] = kaabaToWorld(KAABA_ROOM.halfX - 0.55, KAABA_DOOR.z - 0.1);
@@ -521,6 +649,7 @@ export class App {
     window.setTimeout(() => {
       if (this.disposed) return;
       mid();
+      if (!this.running) this.redraw();
       requestAnimationFrame(() => {
         this.fadeEl.classList.remove('is-on');
         window.setTimeout(() => {
@@ -546,8 +675,11 @@ export class App {
   private resumeExperience(): void {
     if (!this.paused) return;
     this.paused = false;
-    this.audio.resume();
-    this.startLoop();
+    // In a page nobody sees it goes on only once they come back.
+    if (!document.hidden) {
+      this.audio.resume();
+      this.startLoop();
+    }
     this.refreshControls();
   }
 
@@ -666,6 +798,7 @@ export class App {
         if (o instanceof Mesh) for (const mat of (Array.isArray(o.material) ? o.material : [o.material]) as Material[]) mat.needsUpdate = true;
       });
     }
+    if (!this.running) this.redraw();
     this.toast(strings().ui.app.toasts.qualityReload, true);
   }
 
@@ -675,6 +808,11 @@ export class App {
       pauseChanged: (p) => (p ? this.pauseExperience(false) : this.resumeExperience()),
       goTo: (id, way) => this.goTo(id, way),
       goToPoint: (x, z) => this.goToPoint(x, z),
+      goBack: () => this.goBack(),
+      guide: (id) => {
+        this.stopGuide();
+        if (id) this.startGuide(id);
+      },
       enter: () => this.enter(),
       setTravel: (way) => this.setTravel(way),
       clock: (mode) => this.clock.set(mode, undefined, this.reducedMotion),
@@ -701,6 +839,13 @@ export class App {
       },
       toggleSound: () => this.toggleSound(),
       chooseEra: (e) => this.chooseEra(e),
+      chooseLanguage: (code) => {
+        if (this.mode === 'explore') {
+          this.remember();
+          returnAfterReload();
+        }
+        chooseLanguage(code);
+      },
     };
   }
 
@@ -730,6 +875,7 @@ export class App {
     this.listeners.add(window, 'orientationchange', () => window.setTimeout(() => this.resize(), 250));
     this.listeners.add(document, 'visibilitychange', () => {
       if (document.hidden) {
+        this.remember();
         if (this.mode === 'explore') this.pauseExperience(true);
         else {
           this.stopLoop();
@@ -738,7 +884,7 @@ export class App {
       } else if (!this.paused) {
         this.audio.resume();
         this.startLoop();
-      }
+      } else this.redraw();
     });
     this.listeners.add(window, 'pagehide', () => this.audio.suspend());
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -768,10 +914,12 @@ export class App {
     renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.redraw();
   }
 
   dispose(): void {
     if (this.disposed) return;
+    this.remember();
     this.disposed = true;
     this.stopLoop();
     this.listeners.removeAll();

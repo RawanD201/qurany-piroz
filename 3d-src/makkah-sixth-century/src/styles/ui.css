@@ -76,6 +76,7 @@ kbd {
 .mk-icon-btn,
 .mk-segment-travel,
 .mk-inspect,
+.mk-guide,
 .mk-toast {
   border: 1px solid var(--mk-line);
   background: var(--mk-glass);
@@ -326,6 +327,55 @@ kbd {
 }
 .mk-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
+/* Over a panel it stays readable and leaves its title and its close button free. */
+.mk-has-dialog .mk-toast {
+  top: auto;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  background: var(--mk-solid);
+  border-color: var(--mk-accent);
+}
+
+/* The way to a place -------------------------------------------------------- */
+
+.mk-guide {
+  position: absolute;
+  left: 50%;
+  top: calc(112px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 0 0 0 14px;
+  border-radius: 14px;
+}
+[dir='rtl'] .mk-guide { padding: 0 14px 0 0; }
+.mk-guide > svg { flex: none; color: var(--mk-accent); }
+.mk-guide > svg path { fill: currentColor; }
+.mk-guide-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.mk-guide strong { line-height: 1.35; text-wrap: balance; }
+.mk-guide-left {
+  flex: none;
+  color: var(--mk-dim);
+  font-variant-numeric: tabular-nums;
+}
+.mk-guide .mk-icon-btn { flex: none; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.mk-guide .mk-icon-btn:hover { background: var(--mk-raise-2); }
+.mk-ui .mk-name.is-goal { color: var(--mk-accent); }
+.mk-has-guide:not(.mk-has-dialog) .mk-toast { top: calc(166px + env(safe-area-inset-top, 0px)); }
+/* Where there is room, between the hour and the buttons. */
+@media (min-width: 1180px) and (min-height: 481px) {
+  .mk-guide { top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .mk-has-guide:not(.mk-has-dialog) .mk-toast { top: calc(112px + env(safe-area-inset-top, 0px)); }
+}
+
 /* Names over the places ----------------------------------------------------- */
 
 .mk-names,
@@ -409,6 +459,8 @@ kbd {
   text-align: start;
   font-size: 1.06em;
 }
+/* Three of them take no more than two lines. */
+.mk-three .mk-btn-big { gap: 10px; padding: 12px 14px; }
 .mk-btn-hint {
   display: block;
   font-size: 0.8em;
@@ -744,11 +796,17 @@ button.mk-map-name:hover { color: var(--mk-accent); }
   }
   .mk-touch .mk-segment-travel button { padding: 0 12px; }
   .mk-app:not(.mk-touch) .mk-segment-travel button span { display: inline; }
-  .mk-toast { top: calc(182px + env(safe-area-inset-top, 0px)); }
+  .mk-app:not(.mk-has-dialog) .mk-toast,
+  .mk-guide { top: calc(182px + env(safe-area-inset-top, 0px)); }
+  .mk-has-guide:not(.mk-has-dialog) .mk-toast { top: calc(238px + env(safe-area-inset-top, 0px)); }
   .mk-inspect { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
   .mk-touch .mk-inspect { bottom: calc(220px + env(safe-area-inset-bottom, 0px)); }
   .mk-app[data-mode='intro'] .mk-screen,
   [dir='rtl'] .mk-app[data-mode='intro'] .mk-screen { background: linear-gradient(rgba(22, 16, 10, 0.5), rgba(22, 16, 10, 0.86) 45%); }
+}
+
+@media (max-width: 360px) {
+  .mk-has-guide:not(.mk-has-dialog) .mk-toast { top: calc(260px + env(safe-area-inset-top, 0px)); }
 }
 
 @media (max-width: 620px) {
@@ -785,7 +843,9 @@ button.mk-map-name:hover { color: var(--mk-accent); }
   .mk-touch .mk-segment-travel button { padding: 0 10px; }
   .mk-segment-travel button span { display: none; }
   .mk-app .mk-inspect { bottom: 74px; min-height: 36px; }
-  .mk-toast { top: 100px; }
+  .mk-app:not(.mk-has-dialog) .mk-toast { top: 100px; }
+  .mk-app .mk-guide { top: 108px; }
+  .mk-has-guide:not(.mk-has-dialog) .mk-toast { top: 162px; }
 }
 
 .mk-app[data-reduced-motion='on'] :is(.mk-name, .mk-toast, .mk-loading-fill) { transition: none; }
