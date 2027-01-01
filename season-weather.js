@@ -1,9 +1,12 @@
 // «کەشوهەوای شوێنەکەم» — the weather where the visitor is, for the effects (seasons.js) and the icon
 // (app-icon.js). What the answer means is season-rules.js's.
 //
-// WHOSE WEATHER: only that of a visitor who pressed the cloud in the corner (seasons.js
-// draws it) and let the browser give their place. For everyone else there is no weather, and the
-// day and the season decide. Turned off again, the place is forgotten.
+// WHOSE WEATHER: that of the place the visitor is at now, and of no other. On the first visit the
+// browser asks them for it (seasons.js says why beside it), and where it lets a page look without
+// asking, it is looked at again on every page and every five minutes. Some browsers, Safari first,
+// ask at every look: there the day's first answer does for the day. Without a place there is no
+// weather, and the day and the season decide. A visitor who says no is asked no more, but for the
+// cloud in the corner, which also turns it off: then the place is forgotten.
 //
 // WHAT LEAVES THE BROWSER: the place to two decimals, about a kilometre, to MET Norway, from the
 // visitor's own browser. No name, no account, and nothing to us. At most every three hours, and only
@@ -11,14 +14,15 @@
 // forecast alone. MET Norway's data is CC BY 4.0; the button names it.
 //
 // WHERE IT WORKS: most folders of the site may not ask for the place (Permissions-Policy in
-// vercel.json). They use the one a page that may ask has kept, for a week.
+// vercel.json). They use the one a page that may ask has kept, as long as it is still good there.
 //
 // Kept in step with SkyWatch.swift and sky_watch.dart in the apps.
 (function () {
   'use strict';
 
-  var CHOICE = 'qp-weather', PLACE = 'qp-place', READING = 'qp-sky';
-  var DAY = 24 * 3600, KEPT_FOR = 7 * DAY;
+  // CHOICE is 'on', 'off', or nothing yet.
+  var CHOICE = 'qp-weather', PLACE = 'qp-place', ASKED = 'qp-place-asked', READING = 'qp-sky';
+  var LIVE = 300, HOUR = 3600, DAY = 24 * HOUR;
   var URL = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
   var rules = window.QPSeasonRules, asking = false;
   if (!rules) return;
@@ -39,31 +43,45 @@
     return !!navigator.geolocation && !(policy && policy.allowsFeature && !policy.allowsFeature('geolocation'));
   }
 
-  function place() {
-    var kept = read(PLACE), age = kept && seconds() - kept.at;
-    return kept && age >= 0 && age < KEPT_FOR ? kept : null;
+  // Whether the browser would give the place: 'granted' is without a question.
+  function permission() {
+    if (!mayAsk()) return Promise.resolve('denied');
+    if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve('prompt');
+    return navigator.permissions.query({ name: 'geolocation' })
+      .then(function (answer) { return answer.state; }, function () { return 'prompt'; });
   }
 
+  // The place last found, while it is still the visitor's: an hour where it can be looked at again
+  // without a question, and a day where it cannot.
+  function place(within) {
+    var kept = read(PLACE), age = kept && seconds() - kept.at;
+    return kept && age >= 0 && age < (within || (kept.silent ? HOUR : DAY)) ? kept : null;
+  }
+
+  // Resolves to the place, or to why there is none: 1 is a refusal.
   function locate() {
     return new Promise(function (resolve) {
-      navigator.geolocation.getCurrentPosition(function (found) {
+      navigator.geolocation.getCurrentPosition(resolve, function (error) { resolve(error.code); },
+        { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+    }).then(function (found) {
+      if (!found.coords) return found;
+      return permission().then(function (state) {
         var here = {
-          latitude: rules.rounded(found.coords.latitude), longitude: rules.rounded(found.coords.longitude), at: seconds()
+          latitude: rules.rounded(found.coords.latitude), longitude: rules.rounded(found.coords.longitude),
+          at: seconds(), silent: state === 'granted'
         };
         write(PLACE, here);
-        resolve(here);
-      }, function () { resolve(null); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 3600000 });
+        return here;
+      });
     });
   }
 
-  // Once a day the place is looked at again, where that takes no question.
-  function freshPlace() {
-    var kept = place();
-    if ((kept && seconds() - kept.at < DAY) || !mayAsk() || !navigator.permissions) return Promise.resolve(kept);
-    return navigator.permissions.query({ name: 'geolocation' })
-      .then(function (answer) { return answer.state === 'granted' ? locate() : null; })
-      .catch(function () { return null; })
-      .then(function (found) { return found || kept; });
+  // Where the visitor is now, as far as that can be known without asking them.
+  function here() {
+    if (place(LIVE)) return Promise.resolve(place());
+    return permission()
+      .then(function (state) { return state === 'granted' ? locate() : null; })
+      .then(function () { return place(); });
   }
 
   function ask(here) {
@@ -98,8 +116,8 @@
   function refresh() {
     if (!isOn() || asking || document.hidden) return Promise.resolve();
     asking = true;
-    return freshPlace()
-      .then(function (here) { if (here) return ask(here); drop(READING); })
+    return here()
+      .then(function (found) { if (found) return ask(found); drop(READING); })
       .then(function () { asking = false; tell(); });
   }
 
@@ -108,22 +126,36 @@
     mayAsk: mayAsk,
 
     // The weather at this moment, or null: dry, unknown, or switched off.
-    now: function () { return isOn() ? rules.now(read(READING), [], seconds()) : null; },
+    now: function () { return isOn() && place() ? rules.now(read(READING), [], seconds()) : null; },
 
     // This hour and the next two, for the icon.
-    ahead: function () { return isOn() ? rules.ahead(read(READING), [], seconds()) : null; },
+    ahead: function () { return isOn() && place() ? rules.ahead(read(READING), [], seconds()) : null; },
 
-    // The visitor's own press of the button. Resolves to whether the place is known.
+    // Whether it is time for the page to turn it on by itself, with the browser's question: on the
+    // first visit, and once a day where the browser forgets the answer. Not inside an app's own
+    // window, where the question would seem to be the app's.
+    isTime: function () {
+      var choice = read(CHOICE), agent = navigator.userAgent, asked = seconds() - (read(ASKED) || 0);
+      var inApp = /; wv\)/.test(agent) || (/AppleWebKit/.test(agent) && !/Safari\//.test(agent));
+      if (choice === 'off' || inApp || place() || (asked >= 0 && asked < DAY)) return Promise.resolve(false);
+      return permission().then(function (state) { return state === 'prompt' || (state === 'granted' && !choice); });
+    },
+
+    // Resolves to whether the place is known.
     turnOn: function () {
-      return locate().then(function (here) {
-        here = here || place();
-        if (!here) return false;
+      write(ASKED, seconds());
+      return locate().then(function (found) {
+        if (!found.at) {
+          if (found === 1) write(CHOICE, 'off');
+          return false;
+        }
         write(CHOICE, 'on');
         return refresh().then(function () { return true; });
       });
     },
     turnOff: function () {
-      [CHOICE, PLACE, READING].forEach(drop);
+      write(CHOICE, 'off');
+      [PLACE, READING].forEach(drop);
       tell();
     }
   };
@@ -134,7 +166,7 @@
     if (document.hidden) return;
     tell();
     refresh();
-  }, 600000);
+  }, 300000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tell(); refresh(); } });
   window.addEventListener('pageshow', function (e) { if (e.persisted) { tell(); refresh(); } });
 })();

@@ -2,8 +2,8 @@
 // the home-screen icon on iPhone, and the logo on the page.
 //
 // Which one is season-rules.js's answer: an occasion by its date, then the weather where the
-// visitor is, then Friday, then the season. The weather comes from season-weather.js, only for a
-// visitor who has asked for it, and the icon is slow to follow it: only weather that stays for
+// visitor is now, then Friday, then the season. The weather comes from season-weather.js, for a
+// visitor who lets the browser give their place, and the icon is slow to follow it: only weather that stays for
 // hours, and six hours between one change and the next.
 //
 // The last key is kept in localStorage so the next page opens with the right icon at once. Each
@@ -18,7 +18,7 @@
   var THEMES = ['spring', 'summer', 'autumn', 'winter', 'rain', 'snow', 'thunder', 'ramadan', 'qadr', 'eid-fitr',
     'eid-adha', 'hajj', 'friday', 'isra', 'hijri-new-year', 'kurdistan', 'kurdistan-sun'];
   var STORE = 'qp-app-icon', SKY = 'qp-icon-sky';
-  var SEASONS_V = '20270101a';
+  var SEASONS_V = '20270101b';
 
   function read(name) { try { return localStorage.getItem(name); } catch (e) { return null; } }
   function write(name, value) { try { localStorage.setItem(name, value); } catch (e) {} }
@@ -82,7 +82,7 @@
     if (key !== worn) apply(key);
   }
 
-  // season-weather.js says so once it is there, when the weather turns, and every ten minutes while
+  // season-weather.js says so once it is there, when the weather turns, and every five minutes while
   // the page is looked at, which also carries a tab left open into the next day.
   document.addEventListener('qp:sky', decide);
 

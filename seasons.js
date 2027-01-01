@@ -2,7 +2,7 @@
 // on every page that loads app-icon.js, which is what loads this file.
 //
 // WHICH THEME: season-rules.js's answer, the same as the apps': an occasion by its date, then the
-// weather where the visitor is (season-weather.js, for those who asked for it), then Friday, which
+// weather where the visitor is now (season-weather.js, for those who let it know), then Friday, which
 // keeps its season and adds eight-pointed stars, then the season by the Kurdish year.
 // ?theme=ramadan on any page previews a theme.
 //
@@ -1526,8 +1526,8 @@
     weather.title = weatherText(0) + ' (MET Norway)';
   }
 
-  // «کەشوهەوای شوێنەکەم», above the other: the browser is asked for the place only when it is
-  // pressed. Not on a page that may not ask, unless it is on, so that it can be turned off there.
+  // «کەشوهەوای شوێنەکەم», above the other: on and off. Not on a page that may not ask for the
+  // place, unless it is on, so that it can be turned off there.
   function showWeather() {
     if (!weather) return;
     weather.hidden = !(SKY.isOn() || (on && SKY.mayAsk()));
@@ -1556,13 +1556,25 @@
     weather.firstChild.src = stamp('cloud', '#3F86C9').toDataURL('image/png');
     weather.addEventListener('click', function () {
       if (SKY.isOn()) { SKY.turnOff(); say(''); showWeather(); return; }
-      say(weatherText(1));
-      SKY.turnOn().then(function (known) {
-        if (!known) say(weatherText(2));
-        showWeather();
-      });
+      findSky(true);
     });
     document.body.appendChild(weather);
+  }
+
+  // What the place is for, and with it the browser's own question. Only a visitor who pressed the
+  // button is told that it came to nothing.
+  function findSky(pressed) {
+    say(weatherText(1));
+    SKY.turnOn().then(function (known) {
+      if (!known) say(pressed ? weatherText(2) : '');
+      showWeather();
+    });
+  }
+
+  // On the first visit the page asks by itself, once it has been looked at for a moment.
+  function askForSky() {
+    if (!SKY || !on || document.hidden || /[?&]theme=/.test(location.search)) return;
+    SKY.isTime().then(function (yes) { if (yes && on && !document.hidden) findSky(false); });
   }
 
   function addButton() {
@@ -1663,6 +1675,7 @@
       if (document.hidden) { pause(); return; }
       refresh(); // a tab left open overnight may have come back to another season
       play();
+      setTimeout(askForSky, 3000);
     });
     // New words, or the font they are drawn in: the letters have new tops.
     document.addEventListener('qp:langchange', clearCaps);
@@ -1682,6 +1695,7 @@
     refresh();
     turn(wantedOn());
     listen();
+    setTimeout(askForSky, 3000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

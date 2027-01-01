@@ -12,16 +12,21 @@ Nobody sets either by hand. Everything on the page is drawn in code, so there ar
      the flag); Kurdistan's flag day, 17 December (`kurdistan`); the Hijri new year
      (`hijri-new-year`); Isra and Mi'raj, 27 Rajab (`isra`); the last ten nights of Ramadan (`qadr`);
      `ramadan`; the rest of `eid-fitr`; `hajj`, 8 and 9 Dhul Hijja; the rest of `eid-adha`;
-  2. the weather where the visitor is: `thunder`, `snow` or `rain`;
+  2. the weather where the visitor is now: `thunder`, `snow` or `rain`;
   3. `friday`, which keeps the season's particles and adds eight-pointed stars;
   4. the season by the Kurdish year: `spring` from 21 March, `summer` from 22 June, `autumn` from
      23 September, `winter` from 22 December. Winter is a few flakes; snow that lies on things is `snow`.
 - **Hijri dates** are Umm al-Qura's, from a table that runs to 2077, as in both apps. They can be a day
   away from the announced one.
-- **The weather** is asked of MET Norway by the visitor's own browser, once they press the cloud in the
-  corner and let the browser give their place (`season-weather.js`). It is rounded to two decimals,
-  asked about at most every three hours, and forgotten when the cloud is pressed again. Most folders may
-  not ask for the place (`Permissions-Policy` in `vercel.json`); they use what another page has kept.
+- **The weather** is that of the place the visitor is at now (`season-weather.js`). On the first visit,
+  after three seconds, the browser asks for the place, and a note beside it says what it is for. Where
+  that is allowed for good, the place is looked at again on every page and every five minutes, and is
+  good for an hour; in a browser that asks at every look (Safari), once a day. A visitor who says no is
+  not asked again; the cloud in the corner asks, and turns it off. Rounded to two decimals, it goes to
+  MET Norway from the visitor's own browser, at most every three hours for one place.
+  Which folders may ask is in `vercel.json` (`Permissions-Policy`): the front pages, `/album/`,
+  `/hevi/`, `/lineage/` and `/disputes/`. The others use the place one of those has kept. Nothing is
+  asked by itself inside an app's web view, with the effects off, or with `?theme=`.
 - **The icon** follows the weather more slowly than the page: only when it is to last three hours, and
   six hours apart.
 - **Previewing:** add `?theme=` to any page: `winter`, `snow`, `spring`, `summer`, `autumn`, `rain`,
