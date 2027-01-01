@@ -1,14 +1,14 @@
 // The season's effects (see SEASONS.md): snow, blossom, leaves, Ramadan's lanterns, and the rest,
 // on every page that loads app-icon.js, which is what loads this file.
 //
-// WHICH THEME: the same answer the apps give for their icon (app_icon_service.dart,
-// AppIconSwitcher.swift). A key Hevi Edit has set for everyone wins; "original" means it has set
-// nothing, and the reader's own date decides: Ramadan, its last ten nights, Eid al-Fitr, Friday,
-// then the season by the Kurdish year. ?theme=ramadan on any page previews a theme.
+// WHICH THEME: season-rules.js's answer, the same as the apps': an occasion by its date, then the
+// weather where the visitor is (season-weather.js, for those who asked for it), then Friday, which
+// keeps its season and adds eight-pointed stars, then the season by the Kurdish year.
+// ?theme=ramadan on any page previews a theme.
 //
 // WHERE IT IS DRAWN: on a canvas behind the page (z-index -1), so nothing ever falls over a verse
 // or a line of text, and what passes behind text fades until it is past it. Only the short burst
-// of a tap is drawn in front, and in winter the snow lying on the blocks and the letters; never on
+// of a tap is drawn in front, and when it snows the snow lying on the blocks and the letters; never on
 // a verse. No canvas takes clicks: links and buttons work as they did.
 //
 // WHEN IT STAYS STILL: the button in the corner turns it all off, and that is remembered. A reader
@@ -17,48 +17,8 @@
 (function () {
   'use strict';
 
-  // ---- The day --------------------------------------------------------------------------------
-
-  // The tabular Hijri calendar, as HijriDate.fromGregorian in the Flutter app, so the website and
-  // the phones start Ramadan on the same day.
-  function hijri(date) {
-    var f = Math.floor, z = Math.trunc;
-    var a = f((14 - (date.getMonth() + 1)) / 12);
-    var y = date.getFullYear() + 4800 - a;
-    var m = date.getMonth() + 1 + 12 * a - 3;
-    var jd = date.getDate() + f((153 * m + 2) / 5) + 365 * y + f(y / 4) - f(y / 100) + f(y / 400) - 32045;
-    var l = jd - 1948440 + 10632;
-    var n = f((l - 1) / 10631);
-    l = l - 10631 * n + 354;
-    var j = z((10985 - l) / 5316) * z((50 * l) / 17719) + z(l / 5670) * z((43 * l) / 15238);
-    l = l - z((30 - j) / 15) * z((17719 * j) / 50) - z(j / 16) * z((15238 * j) / 43) + 29;
-    var month = z((24 * l) / 709);
-    return { year: 30 * n + j - 30, month: month, day: l - z((709 * month) / 24) };
-  }
-
-  // Spring from Newroz (21 March), summer from 22 June, autumn from 23 September, winter from
-  // 22 December.
-  function season(date) {
-    var day = (date.getMonth() + 1) * 100 + date.getDate();
-    if (day >= 321 && day < 622) return 'spring';
-    if (day >= 622 && day < 923) return 'summer';
-    if (day >= 923 && day < 1222) return 'autumn';
-    return 'winter';
-  }
-
-  function dayKey(date) {
-    var h = hijri(date);
-    if (h.month === 10 && h.day <= 3) return 'eid-fitr';
-    if (h.month === 9) return h.day >= 21 ? 'qadr' : 'ramadan';
-    if (date.getDay() === 5) return 'friday';
-    return season(date);
-  }
-
-  // scripts/test-seasons.js runs the calendar in Node.
-  if (typeof document === 'undefined') {
-    module.exports = { hijri: hijri, season: season, dayKey: dayKey };
-    return;
-  }
+  var RULES = window.QPSeasonRules;
+  if (!RULES) return;
 
   // ---- The themes -----------------------------------------------------------------------------
   //
@@ -66,16 +26,24 @@
   // size:   radius in px, smallest and largest     speed: px a second, downwards (minus: upwards)
   // sway:   px a second from side to side          twinkle: fades in and out as it goes
   // many:   how crowded, 1 being the usual         tint: the wash at the top, light and dark
-  // hang:   what hangs from the top of the page    ground: snow settles along the bottom
+  // hang:   what hangs from the top of the page    ground: snow settles along the bottom and on things
+  // rings:  a tap leaves ripples, as on water      lightning: one soft flash now and then
   // motif:  the shape on the cursor and the button, with its colour
 
   var GOLD = ['#C2901C', '#D9A92E'], GOLD_D = ['#E9CF6E', '#F6E7A8'];
 
+  var ICE = [['puff', ['#A3C3E8'], ['#CFE2FA'], 3], ['fern', ['#7FA9DC', '#93B8E4'], ['#8FB8EC', '#A9CBF5'], 2],
+    ['plate', ['#7FA9DC'], ['#8FB8EC'], 1], ['needle', ['#93B8E4'], ['#A9CBF5'], 1]];
+
   var THEMES = {
+    // The season: a few flakes, slow and far between. Snow that falls and lies is `snow`, and means
+    // that it is snowing where the visitor is.
     winter: {
-      mix: [['puff', ['#A3C3E8'], ['#CFE2FA'], 3], ['fern', ['#7FA9DC', '#93B8E4'], ['#8FB8EC', '#A9CBF5'], 2],
-        ['plate', ['#7FA9DC'], ['#8FB8EC'], 1], ['needle', ['#93B8E4'], ['#A9CBF5'], 1]],
-      size: [1.6, 12], speed: [16, 66], sway: 15, many: 1.9, ground: true,
+      mix: ICE, size: [1.6, 10], speed: [10, 36], sway: 14, many: 0.7,
+      tint: ['rgba(160,198,236,.20)', 'rgba(90,130,200,.16)'], motif: ['flake', '#5B95D6']
+    },
+    snow: {
+      mix: ICE, size: [1.6, 12], speed: [16, 66], sway: 15, many: 1.9, ground: true,
       tint: ['rgba(150,190,235,.30)', 'rgba(90,130,200,.22)'], motif: ['flake', '#5B95D6']
     },
     spring: {
@@ -98,10 +66,10 @@
       size: [8, 15], speed: [420, 660], sway: 0, many: 1.3, rings: true,
       tint: ['rgba(120,145,175,.28)', 'rgba(85,110,145,.24)'], motif: ['drop', '#3F86C9']
     },
-    flood: {
+    thunder: {
       mix: [['streak', ['#5F83AD'], ['#8FB0D8'], 1]],
-      size: [10, 19], speed: [640, 900], sway: -90, many: 1.9, rings: true,
-      tint: ['rgba(80,105,140,.32)', 'rgba(55,85,130,.30)'], motif: ['drop', '#2C6FB3']
+      size: [10, 18], speed: [560, 820], sway: -60, many: 1.6, rings: true, lightning: true,
+      tint: ['rgba(80,105,140,.32)', 'rgba(55,85,130,.30)'], motif: ['bolt', '#E0A81C']
     },
     ramadan: {
       mix: [['spark', GOLD, GOLD_D, 3], ['dot', ['#D9B65A'], ['#F6E7A8'], 2]],
@@ -133,28 +101,29 @@
       size: [2.5, 7], speed: [-64, -20], sway: 4, many: 1.1, twinkle: true,
       tint: ['rgba(40,60,145,.22)', 'rgba(45,70,175,.34)'], motif: ['spark', '#E0A91F']
     },
+    // The flag day wears the flag: its sun, and its red, green and white.
     kurdistan: {
       mix: [['sun', ['#F0B01C'], ['#FFCB3D'], 2], ['dot', ['#D8353B', '#2F9A47'], ['#F0575C', '#4CC267', '#FFFFFF'], 3]],
       size: [3, 9], speed: [14, 34], sway: 16, many: 0.9,
       tint: ['rgba(255,200,60,.22)', 'rgba(215,160,40,.17)'], motif: ['sun', '#F0A81C']
     },
-    newroz: {
-      mix: [['dot', ['#F08A24', '#E8552B', '#F2B632'], ['#FFB347', '#FF7A45', '#FFD65A'], 4], ['blossom', ['#F2C14A'], ['#FFF3D0'], 1]],
-      size: [2.5, 7], speed: [-72, -26], sway: 22, many: 1.1, twinkle: true,
-      tint: ['rgba(255,170,75,.22)', 'rgba(215,105,40,.19)'], motif: ['flame', '#F0752B']
+    // Newroz: the flag's sun alone, rising, and its light.
+    'kurdistan-sun': {
+      mix: [['sun', ['#F0B01C', '#E9A010'], ['#FFCB3D', '#FFDA6B'], 3], ['dot', ['#F6CF62'], ['#FFE9A8'], 2]],
+      size: [4, 13], speed: [-30, -10], sway: 14, many: 0.8,
+      tint: ['rgba(255,205,80,.26)', 'rgba(225,165,40,.18)'], motif: ['sun', '#F0A81C']
     },
-    dark: {
-      mix: [['spark', ['#7A7F8E', '#C2901C'], ['#FFFFFF', '#E9CF6E'], 1]],
-      size: [2, 5], speed: [1, 5], sway: 3, many: 0.8, twinkle: true,
-      tint: ['rgba(20,24,36,.10)', 'rgba(0,0,0,.25)'], motif: ['spark', '#C2901C']
+    'hijri-new-year': {
+      mix: [['crescent', GOLD, GOLD_D, 2], ['spark', ['#C2901C', '#7D6AA8'], ['#F6E7A8', '#C9B8F2'], 3], ['dot', ['#F0B98A'], ['#FFE3B0'], 2]],
+      size: [2.5, 8], speed: [5, 20], sway: 9, many: 1, twinkle: true,
+      tint: ['rgba(240,185,138,.24)', 'rgba(105,85,150,.28)'], motif: ['crescent', '#C2901C']
     }
   };
-  THEMES['kurdistan-sun'] = THEMES.kurdistan;
 
   // Friday keeps the season it falls in, with green and gold eight-pointed stars among it.
   function themeFor(key) {
     if (key !== 'friday') return THEMES[key] || null;
-    var base = THEMES[season(new Date())], friday = {};
+    var today = new Date(), base = THEMES[RULES.season(today.getMonth() + 1, today.getDate())], friday = {};
     for (var k in base) friday[k] = base[k];
     friday.mix = base.mix.concat([['khatam', ['#2E9A5B', '#C2901C'], ['#5CCB8A', '#E9CF6E'], 2]]);
     friday.motif = ['khatam', '#2E9A5B'];
@@ -195,6 +164,8 @@
       });
     };
   }
+
+  var BOLT = [[0.05, -1], [-0.37, -0.05], [-0.03, -0.05], [-0.44, 1], [0.56, -0.29], [0.17, -0.29], [0.51, -1]];
 
   var SHAPES = {
     dot: function (g, c) {
@@ -303,16 +274,23 @@
       g.bezierCurveTo(-0.62, 0, -0.25, -0.4, 0, -0.95);
       g.fill();
     },
-    flame: function (g) {
+    // For the weather's button: a cloud and its rain.
+    cloud: function (g) {
       g.beginPath();
-      g.moveTo(0.05, -0.98);
-      g.bezierCurveTo(0.2, -0.45, 0.72, -0.2, 0.62, 0.38);
-      g.bezierCurveTo(0.55, 1.1, -0.55, 1.1, -0.62, 0.38);
-      g.bezierCurveTo(-0.68, 0, -0.35, -0.15, -0.3, -0.45);
-      g.bezierCurveTo(-0.1, -0.35, 0.05, -0.6, 0.05, -0.98);
+      g.arc(-0.45, 0.05, 0.38, 0, TAU);
+      g.arc(0.02, -0.27, 0.5, 0, TAU);
+      g.arc(0.52, 0.06, 0.37, 0, TAU);
+      g.rect(-0.45, 0, 0.97, 0.43);
       g.fill();
-      g.fillStyle = '#FFD65A';
-      g.beginPath(); g.ellipse(0, 0.5, 0.27, 0.36, 0, 0, TAU); g.fill();
+      g.lineWidth = 0.13;
+      [-0.42, 0.04, 0.5].forEach(function (x) { g.beginPath(); g.moveTo(x, 0.62); g.lineTo(x - 0.1, 0.9); g.stroke(); });
+    },
+    // The flash on the thunder icon.
+    bolt: function (g) {
+      g.beginPath();
+      BOLT.forEach(function (q) { g.lineTo(q[0], q[1]); });
+      g.closePath();
+      g.fill();
     },
     spark: function (g) {
       g.beginPath();
@@ -356,6 +334,7 @@
 
   var root = document.documentElement;
   var STORE = 'qp-effects';
+  var SKY = window.QPSeasonSky;
   var stillQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mouseQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -363,7 +342,8 @@
   var reading = /^\/(hevi|disputes|divorce|inheritance|ayat|privacy)(\/|\.|$)/.test(location.pathname);
 
   var key = null, theme = null, on = false, dark = false;
-  var back = null, bg = null, front = null, fg = null, button = null, css = null;
+  var back = null, bg = null, front = null, fg = null, button = null, weather = null, note = null, css = null;
+  var bolt = null, boltIn = 3;
   var W = 0, H = 0, ratio = 1;
   var drift = [], trail = [], burst = [], rings = [], hanging = [], snow = [];
   var raf = 0, last = 0, clock = 0;
@@ -378,9 +358,7 @@
   function wantedKey() {
     var preview = /[?&]theme=([a-z-]+)/.exec(location.search);
     if (preview && (THEMES[preview[1]] || preview[1] === 'friday')) return preview[1];
-    var set = window.QPAppIcon || read('qp-app-icon');
-    if (set && set !== 'original' && (THEMES[set] || set === 'friday')) return set;
-    return dayKey(new Date());
+    return RULES.key(new Date(), SKY ? SKY.now() : null);
   }
 
   // Off until asked for, where the device asks for less motion or less data. The reader's own
@@ -440,6 +418,8 @@
     drift = [];
     while (drift.length < n) drift.push(drifter({}, false));
     trail = []; burst = []; rings = [];
+    bolt = null;
+    boltIn = 3;
     hang();
     clearCaps();
     snow = [];
@@ -512,6 +492,55 @@
     } else {
       g.drawImage(p.image, p.x - size, p.y - size, size * 2, size * 2);
     }
+  }
+
+  // ---- Lightning ---------------------------------------------------------------------------------
+  //
+  // One bolt at a time, up in a tenth of a second and gone within one, and then none for nine
+  // seconds at least: it never flickers. Only where the page itself shows, clear of words and of
+  // cards it would be hidden behind, never on a page made for reading, and not at all where the
+  // device asks for less motion.
+
+  function isOpen(x, y) {
+    if (overText(x, y)) return false;
+    for (var el = document.elementFromPoint(x, y); el && el !== document.body && el !== root; el = el.parentElement) {
+      if (isSolid(el)) return false;
+    }
+    return true;
+  }
+
+  function moveLightning(dt) {
+    var life = 0.95, up = 0.1;
+    if (!bolt) {
+      boltIn -= dt;
+      if (boltIn > 0 || reading || stillQuery.matches) return;
+      boltIn = 1.5; // and another look, if there is no room for it now
+      var reach = rand(60, 110);
+      for (var tries = 0; tries < 8 && !bolt; tries++) {
+        var x = rand(reach, Math.max(reach, W - reach)), y = rand(0.14, 0.5) * H;
+        var free = [[0.4, -0.8], [-0.2, -0.1], [0.3, -0.1], [-0.3, 0.8]].every(function (q) {
+          return isOpen(x + q[0] * reach, y + q[1] * reach);
+        });
+        if (free) bolt = { x: x, y: y, reach: reach, age: 0 };
+      }
+      return;
+    }
+    bolt.age += dt;
+    if (bolt.age >= life) { bolt = null; boltIn = rand(9, 16); return; }
+    var left = 1 - (bolt.age - up) / (life - up), alpha = bolt.age < up ? bolt.age / up : left * left, glow = bolt.reach * 1.7;
+    bg.globalAlpha = alpha * (dark ? 0.3 : 0.45);
+    bg.drawImage(stamp('dot', dark ? '#FFF0B8' : '#FFE08A'), bolt.x - glow, bolt.y - glow, glow * 2, glow * 2);
+    bg.globalAlpha = alpha;
+    bg.beginPath();
+    BOLT.forEach(function (q) { bg.lineTo(bolt.x + q[0] * bolt.reach, bolt.y + q[1] * bolt.reach); });
+    bg.closePath();
+    bg.fillStyle = dark ? '#FFE38A' : '#F2B92E';
+    bg.fill();
+    bg.lineWidth = 1;
+    bg.lineJoin = 'round';
+    bg.strokeStyle = dark ? '#FFF7DC' : '#C98A12';
+    bg.stroke();
+    bg.globalAlpha = 1;
   }
 
   // ---- Snow along the bottom ---------------------------------------------------------------------
@@ -593,7 +622,7 @@
 
   // ---- Snow on the page's blocks ------------------------------------------------------------------
   //
-  // In winter snow also settles on the page itself: along the top of the logo, the buttons and the
+  // When it snows, it also settles on the page itself: along the top of the logo, the buttons and the
   // cards, and on the letters of the headings and the text (the first line of a paragraph, and
   // only headings on a page made for reading). Clicking a block shakes its snow off, the pointer
   // brushes it away, and it gathers again. Each block's snow is a small canvas of its own laid
@@ -1251,6 +1280,7 @@
     bg.clearRect(0, 0, W, H);
     moveDrift(dt);
     if (theme.ground) { drawSnow(); moveCaps(now, dt); }
+    if (theme.lightning) moveLightning(dt);
     for (var i = 0; i < drift.length; i++) {
       var p = drift[i];
       put(bg, p, p.alpha * p.veil * (theme.twinkle ? 0.45 + 0.55 * Math.abs(Math.sin(clock * p.beat + p.phase)) : 1), p.size);
@@ -1391,7 +1421,17 @@
       '.qp-fx-button:focus-visible { outline: 2px solid var(--brand, #A97D19); outline-offset: 2px; }',
       '.qp-fx-button img { display: block; width: 100%; height: 100%; }',
       '.qp-fx-button[aria-pressed="false"] img { filter: grayscale(1); opacity: .5; }',
-      '@media print { .qp-fx, .qp-fx-shelf, .qp-fx-button { display: none !important; } }'
+      '.qp-fx-button[hidden] { display: none; }',
+      '.qp-fx-weather { bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }',
+      '.qp-fx-note {',
+      '  position: fixed; z-index: 15; inset-inline-end: 14px; margin: 0;',
+      '  bottom: calc(108px + env(safe-area-inset-bottom, 0px)); max-width: min(300px, calc(100vw - 28px));',
+      '  padding: 10px 14px; box-sizing: border-box; border: 1px solid var(--border, rgba(128, 128, 128, .3)); border-radius: 12px;',
+      '  background: var(--surface, #FFFFFF); color: var(--text, CanvasText); box-shadow: 0 4px 14px rgba(0, 0, 0, .14);',
+      '  font-size: 13px; line-height: 1.6;',
+      '}',
+      '.qp-fx-note[hidden] { display: none; }',
+      '@media print { .qp-fx, .qp-fx-shelf, .qp-fx-button, .qp-fx-note { display: none !important; } }'
     ];
     if (mouseQuery.matches) {
       rules.push(
@@ -1414,10 +1454,115 @@
     hi: 'मौसमी प्रभाव', bn: 'মৌসুমি ইফেক্ট', ms: 'Kesan bermusim', 'zh-Hans': '季节特效', ja: '季節のエフェクト'
   };
 
+  // For the weather's button: what it is, what pressing it sends, and what to say without a place.
+  var WEATHER = {
+    ckb: ['کەشوهەوای شوێنەکەم',
+      'بۆ زانینی کەشوهەواکە، وێبگەڕەکەت تەنیا شوێنی نزیکەییت (بە وردیی نزیکەی کیلۆمەترێک) بۆ MET Norway دەنێرێت. پێشبینییەکە هی MET Norwayـە (CC BY 4.0).',
+      'وێبگەڕەکەت شوێنەکەتی نەدا، بۆیە تەنیا ڕۆژ و وەرز دیاری دەکەن چی دەردەکەوێت.'],
+    ku: ['Hewaya cihê min',
+      'Ji bo zanîna hewayê, geroka te tenê cihê te yê nêzîkî (bi qasî kîlometreyekê) ji MET Norway re dişîne. Pêşbînî: MET Norway (CC BY 4.0).',
+      'Geroka te cihê te neda, lewma tenê roj û demsal diyar dikin ka çi xuya dibe.'],
+    en: ['Weather where I am',
+      'To know the weather, your browser sends only your approximate location (to about a kilometre) to MET Norway. Forecast: MET Norway (CC BY 4.0).',
+      'Your browser did not give your location, so the day and the season decide what is shown.'],
+    ar: ['طقس مكاني',
+      'لمعرفة الطقس يرسل متصفحك موقعك التقريبي وحده (بدقة كيلومتر تقريبًا) إلى MET Norway. التوقعات من MET Norway ‏(CC BY 4.0).',
+      'لم يُعطِ متصفحك موقعك، لذلك يحدد اليوم والفصل ما يظهر.'],
+    fa: ['آب‌وهوای جایی که هستم',
+      'برای دانستن آب‌وهوا، مرورگر شما فقط مکان تقریبی‌تان (با دقت حدود یک کیلومتر) را به MET Norway می‌فرستد. پیش‌بینی: MET Norway ‏(CC BY 4.0).',
+      'مرورگر شما مکانتان را نداد، پس روز و فصل تعیین می‌کنند چه چیزی دیده شود.'],
+    ur: ['میری جگہ کا موسم',
+      'موسم جاننے کے لیے آپ کا براؤزر صرف آپ کا اندازاً مقام (تقریباً ایک کلومیٹر تک) MET Norway کو بھیجتا ہے۔ پیش گوئی: MET Norway ‏(CC BY 4.0)۔',
+      'آپ کے براؤزر نے آپ کا مقام نہیں دیا، اس لیے دن اور موسم طے کرتے ہیں کہ کیا نظر آئے۔'],
+    tr: ['Bulunduğum yerin havası',
+      'Havayı öğrenmek için tarayıcınız yalnızca yaklaşık konumunuzu (bir kilometre kadar hassasiyetle) MET Norway\'e gönderir. Tahmin: MET Norway (CC BY 4.0).',
+      'Tarayıcınız konumunuzu vermedi; bu yüzden ne görüneceğini gün ve mevsim belirler.'],
+    he: ['מזג האוויר במקום שלי',
+      'כדי לדעת מה מזג האוויר, הדפדפן שלכם שולח רק את מיקומכם המשוער (בדיוק של כקילומטר) אל MET Norway. תחזית: MET Norway ‏(CC BY 4.0).',
+      'הדפדפן לא מסר את מיקומכם, ולכן היום והעונה קובעים מה יוצג.'],
+    de: ['Wetter an meinem Ort',
+      'Für das Wetter sendet Ihr Browser nur Ihren ungefähren Standort (auf etwa einen Kilometer) an MET Norway. Vorhersage: MET Norway (CC BY 4.0).',
+      'Ihr Browser hat Ihren Standort nicht mitgeteilt, daher entscheiden Tag und Jahreszeit, was zu sehen ist.'],
+    fr: ['Météo de l\'endroit où je suis',
+      'Pour connaître la météo, votre navigateur envoie seulement votre position approximative (à un kilomètre près environ) à MET Norway. Prévisions : MET Norway (CC BY 4.0).',
+      'Votre navigateur n\'a pas donné votre position : le jour et la saison décident donc de ce qui s\'affiche.'],
+    es: ['El tiempo donde estoy',
+      'Para saber el tiempo, su navegador solo envía su ubicación aproximada (a un kilómetro más o menos) a MET Norway. Pronóstico: MET Norway (CC BY 4.0).',
+      'Su navegador no dio su ubicación, así que el día y la estación deciden lo que se muestra.'],
+    sv: ['Vädret där jag är',
+      'För att veta vädret skickar din webbläsare bara din ungefärliga plats (på ungefär en kilometer när) till MET Norway. Prognos: MET Norway (CC BY 4.0).',
+      'Din webbläsare gav inte din plats, så dagen och årstiden avgör vad som visas.'],
+    ru: ['Погода там, где я',
+      'Чтобы узнать погоду, браузер отправляет в MET Norway только ваше примерное местоположение (с точностью около километра). Прогноз: MET Norway (CC BY 4.0).',
+      'Браузер не сообщил ваше местоположение, поэтому вид страницы зависит от дня и времени года.'],
+    hi: ['मेरी जगह का मौसम',
+      'मौसम जानने के लिए आपका ब्राउज़र केवल आपका अनुमानित स्थान (लगभग एक किलोमीटर तक) MET Norway को भेजता है। पूर्वानुमान: MET Norway (CC BY 4.0)।',
+      'आपके ब्राउज़र ने आपका स्थान नहीं दिया, इसलिए दिन और ऋतु तय करते हैं कि क्या दिखे।'],
+    bn: ['আমার এলাকার আবহাওয়া',
+      'আবহাওয়া জানতে আপনার ব্রাউজার শুধু আপনার আনুমানিক অবস্থান (প্রায় এক কিলোমিটার পর্যন্ত) MET Norway-কে পাঠায়। পূর্বাভাস: MET Norway (CC BY 4.0)।',
+      'আপনার ব্রাউজার আপনার অবস্থান দেয়নি, তাই দিন ও ঋতু অনুযায়ীই সব দেখানো হবে।'],
+    ms: ['Cuaca di tempat saya',
+      'Untuk mengetahui cuaca, pelayar anda hanya menghantar lokasi anggaran anda (lebih kurang satu kilometer) kepada MET Norway. Ramalan: MET Norway (CC BY 4.0).',
+      'Pelayar anda tidak memberikan lokasi anda, jadi hari dan musim menentukan apa yang dipaparkan.'],
+    'zh-Hans': ['我所在地的天气',
+      '为了获知天气，您的浏览器只会把您的大致位置（精确到约一公里）发送给 MET Norway。天气预报：MET Norway（CC BY 4.0）。',
+      '浏览器没有提供您的位置，因此由日期和季节决定显示的内容。'],
+    ja: ['今いる場所の天気',
+      '天気を知るために、ブラウザがおおよその位置（約1キロメートルの精度）だけをMET Norwayに送信します。予報：MET Norway（CC BY 4.0）。',
+      'ブラウザから位置情報を得られなかったため、日付と季節に合わせて表示します。']
+  };
+  WEATHER.sdh = WEATHER.ckb;
+  WEATHER['kmr-Latn'] = WEATHER.ku;
+  WEATHER.kmr = WEATHER['kmr-Arab'] = ['کەشوهەوایێ جهێ من', WEATHER.ckb[1], WEATHER.ckb[2]];
+
+  function weatherText(i) { return (WEATHER[root.lang] || WEATHER.en)[i]; }
+
   function label() {
     var text = LABELS[root.lang] || LABELS.en;
     button.setAttribute('aria-label', text);
     button.title = text;
+    if (!weather) return;
+    weather.setAttribute('aria-label', weatherText(0));
+    weather.title = weatherText(0) + ' (MET Norway)';
+  }
+
+  // «کەشوهەوای شوێنەکەم», above the other: the browser is asked for the place only when it is
+  // pressed. Not on a page that may not ask, unless it is on, so that it can be turned off there.
+  function showWeather() {
+    if (!weather) return;
+    weather.hidden = !(SKY.isOn() || (on && SKY.mayAsk()));
+    weather.setAttribute('aria-pressed', String(SKY.isOn()));
+  }
+
+  function say(text) {
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'qp-fx-note';
+      note.setAttribute('role', 'status');
+      document.body.appendChild(note);
+    }
+    clearTimeout(say.timer);
+    note.textContent = text;
+    note.hidden = !text;
+    if (text) say.timer = setTimeout(function () { note.hidden = true; }, 12000);
+  }
+
+  function addWeather() {
+    if (!SKY) return;
+    weather = document.createElement('button');
+    weather.type = 'button';
+    weather.className = 'qp-fx-button qp-fx-weather';
+    weather.appendChild(document.createElement('img')).alt = '';
+    weather.firstChild.src = stamp('cloud', '#3F86C9').toDataURL('image/png');
+    weather.addEventListener('click', function () {
+      if (SKY.isOn()) { SKY.turnOff(); say(''); showWeather(); return; }
+      say(weatherText(1));
+      SKY.turnOn().then(function (known) {
+        if (!known) say(weatherText(2));
+        showWeather();
+      });
+    });
+    document.body.appendChild(weather);
   }
 
   function addButton() {
@@ -1430,6 +1575,7 @@
       turn(!on);
     });
     document.body.appendChild(button);
+    addWeather();
     label();
     document.addEventListener('qp:langchange', label);
   }
@@ -1457,6 +1603,7 @@
     button.setAttribute('aria-pressed', String(on));
     back.hidden = !on;
     if (front) front.hidden = true;
+    showWeather();
     if (on) { resize(); play(); } else { pause(); clearCaps(); burst = []; rings = []; }
   }
 
@@ -1520,8 +1667,8 @@
     // New words, or the font they are drawn in: the letters have new tops.
     document.addEventListener('qp:langchange', clearCaps);
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', clearCaps);
-    // Hevi Edit's choice has arrived (app-icon.js).
-    document.addEventListener('qp:appicon', refresh);
+    // The weather has turned, or the day has (season-weather.js).
+    document.addEventListener('qp:sky', refresh);
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
       requestAnimationFrame(refresh);
     });

@@ -1,25 +1,36 @@
-# The season's effects (seasons.js)
+# The site's icon and the season's effects
 
-Snow in winter, blossom in spring, lanterns in Ramadan: `seasons.js` draws them on every page of the
-site, with a cursor to match. Everything is drawn in code, so there are no pictures to load.
+Blossom in spring, lanterns in Ramadan, snow while it snows: `seasons.js` draws them on every page of
+the site, with a cursor to match, and `app-icon.js` gives the site the icon that goes with them.
+Nobody sets either by hand. Everything on the page is drawn in code, so there are no pictures to load.
 
-- **Loading:** `app-icon.js` loads it, and every page already loads `app-icon.js`. After changing
-  `seasons.js`, change `SEASONS_V` in `app-icon.js`; no page has to be rebuilt.
-- **Which theme:** the same answer the apps give for their icon. A key Hevi Edit has set in the
-  `app_icon` row wins. While the row says `original`, the reader's own date decides: Ramadan, its last
-  ten nights (`qadr`), Eid al-Fitr's three days, Friday, then the season by the Kurdish year (spring
-  from 21 March, summer from 22 June, autumn from 23 September, winter from 22 December). Friday
-  keeps the season's particles and adds eight-pointed stars.
-- **An open tab** asks for the row again when it is looked at, once a minute at most (`askAgain` in
-  `app-icon.js`), so a change in Hevi Edit reaches it without a reload.
-- **Hijri dates** use the apps' tabular calendar, so they can be a day away from the announced one.
-- **Previewing:** add `?theme=` to any page: `winter`, `spring`, `summer`, `autumn`, `rain`, `flood`,
-  `ramadan`, `qadr`, `eid-fitr`, `eid-adha`, `hajj`, `friday`, `isra`, `kurdistan`, `kurdistan-sun`,
-  `newroz`, `dark`.
+- **Loading:** every page loads `app-icon.js`, and it loads the other three, in order:
+  `season-rules.js` (which theme), `season-weather.js` (the weather) and `seasons.js` (the drawing).
+  After changing one of the three, change `SEASONS_V` in `app-icon.js`; no page has to be rebuilt.
+- **Which theme:** the first of these that holds, in `season-rules.js`, and the same in both apps:
+  1. an occasion by its date: the first day of an Eid; Newroz, 21 March (`kurdistan-sun`, the sun of
+     the flag); Kurdistan's flag day, 17 December (`kurdistan`); the Hijri new year
+     (`hijri-new-year`); Isra and Mi'raj, 27 Rajab (`isra`); the last ten nights of Ramadan (`qadr`);
+     `ramadan`; the rest of `eid-fitr`; `hajj`, 8 and 9 Dhul Hijja; the rest of `eid-adha`;
+  2. the weather where the visitor is: `thunder`, `snow` or `rain`;
+  3. `friday`, which keeps the season's particles and adds eight-pointed stars;
+  4. the season by the Kurdish year: `spring` from 21 March, `summer` from 22 June, `autumn` from
+     23 September, `winter` from 22 December. Winter is a few flakes; snow that lies on things is `snow`.
+- **Hijri dates** are Umm al-Qura's, from a table that runs to 2077, as in both apps. They can be a day
+  away from the announced one.
+- **The weather** is asked of MET Norway by the visitor's own browser, once they press the cloud in the
+  corner and let the browser give their place (`season-weather.js`). It is rounded to two decimals,
+  asked about at most every three hours, and forgotten when the cloud is pressed again. Most folders may
+  not ask for the place (`Permissions-Policy` in `vercel.json`); they use what another page has kept.
+- **The icon** follows the weather more slowly than the page: only when it is to last three hours, and
+  six hours apart.
+- **Previewing:** add `?theme=` to any page: `winter`, `snow`, `spring`, `summer`, `autumn`, `rain`,
+  `thunder`, `ramadan`, `qadr`, `eid-fitr`, `eid-adha`, `hajj`, `isra`, `hijri-new-year`, `friday`,
+  `kurdistan`, `kurdistan-sun`.
 - **What can be played with:** a tap or click bursts, and pushes what is near it away; the pointer is
   a breeze and leaves a trail; Ramadan's lanterns swing and light up, and lighting them all (or
   tapping the crescent) brings down a shower of stars.
-- **Snow on the page:** in winter, snow settles on the logo, buttons, cards and letters. Clicking a
+- **Snow on the page:** while it snows, snow settles on the logo, buttons, cards and letters. Clicking a
   block shakes it off, the pointer brushes it away, and it gathers again. It never lies on a verse
   or a quotation (`VERSE`), on ک and گ (a strip over ک reads as گ), or on the marks above letters.
 - **Reading comes first:** the particles are behind the page and fade behind text, and the pages made
@@ -29,5 +40,7 @@ site, with a cursor to match. Everything is drawn in code, so there are no pictu
 - **Not on:** the 3D pages (`/haram/`, `/3d/`, `/mosques/`). They are full-screen scenes with their own
   cursor, taps and weather, and their files are replaced by the sync scripts. Nor on any page whose `<html>`
   has `data-effects="off"`: `/divorce/`, `/inheritance/`, `/sects/`, `/common/`, `/preservation/` and `/scriptures/`, where nothing should move or cover the text.
-- **Tests:** `node scripts/test-seasons.js` checks the calendar against the days the Flutter app
-  expects (`test/app_icon_service_test.dart` there). Change both together.
+- **Lightning** in `thunder` is one soft flash at a time, nine seconds apart or more, where there are no
+  words; never on a page made for reading, nor where the device asks for reduced motion.
+- **Tests:** `node scripts/test-seasons.js` holds the rules to `scripts/season_cases.json`, the same file
+  the apps are held to. `scripts/season-cases.js` makes it; change all three together.

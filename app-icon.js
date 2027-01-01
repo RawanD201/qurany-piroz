@@ -1,22 +1,27 @@
-// «ئایکۆنی ئەپ» — the app icon Hevi Edit picks for the season or an occasion is the site's icon
-// too: the browser tab's favicon, the home-screen icon on iPhone, and the logo on the page.
+// «ئایکۆنی ئەپ» — the site's icon changes by itself, as the apps' do: the browser tab's favicon,
+// the home-screen icon on iPhone, and the logo on the page.
 //
-// Hevi Edit writes one row, app_icon (migration 0047_app_icon.sql in the Flutter repo). This reads
-// it with the same public anon key donations.html uses, which can only select. The last key is
-// kept in localStorage so the next page opens with the right icon before the request returns.
-// Each themed icon lives in /app-icons/<key>/; "original" is the files at the site's root. A key
-// with no folder here (an icon added to the apps later) leaves the original in place.
+// Which one is season-rules.js's answer: an occasion by its date, then the weather where the
+// visitor is, then Friday, then the season. The weather comes from season-weather.js, only for a
+// visitor who has asked for it, and the icon is slow to follow it: only weather that stays for
+// hours, and six hours between one change and the next.
 //
-// It also loads seasons.js, the effects that go with the season (see SEASONS.md): this file is on
-// every page already, and both follow the same row. Change SEASONS_V whenever seasons.js changes.
+// The last key is kept in localStorage so the next page opens with the right icon at once. Each
+// themed icon lives in /app-icons/<key>/; the files at the site's root are the original. The
+// folders flood, newroz and dark are never chosen any more.
+//
+// It also loads those two files and seasons.js, the effects that go with the season (see
+// SEASONS.md): this file is on every page already. Change SEASONS_V whenever one of the three
+// changes.
 (function () {
   'use strict';
-  var THEMES = ['spring', 'summer', 'autumn', 'winter', 'rain', 'flood', 'ramadan', 'qadr',
-    'eid-fitr', 'eid-adha', 'hajj', 'friday', 'isra', 'kurdistan', 'kurdistan-sun', 'newroz', 'dark'];
-  var URL = 'https://ugfipcwtkwmuukipmgst.supabase.co/rest/v1/app_icon?id=eq.1&select=icon_key';
-  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVnZmlwY3d0a3dtdXVraXBtZ3N0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE3MTIzODQsImV4cCI6MjA0NzI4ODM4NH0.oRKqjlM2mXTAsunBjSLRzcGjjWD12Wp8WZYony10en0';
-  var STORE = 'qp-app-icon';
-  var SEASONS_V = '20261222a';
+  var THEMES = ['spring', 'summer', 'autumn', 'winter', 'rain', 'snow', 'thunder', 'ramadan', 'qadr', 'eid-fitr',
+    'eid-adha', 'hajj', 'friday', 'isra', 'hijri-new-year', 'kurdistan', 'kurdistan-sun'];
+  var STORE = 'qp-app-icon', SKY = 'qp-icon-sky';
+  var SEASONS_V = '20270101a';
+
+  function read(name) { try { return localStorage.getItem(name); } catch (e) { return null; } }
+  function write(name, value) { try { localStorage.setItem(name, value); } catch (e) {} }
 
   function themed(key) { return THEMES.indexOf(key) !== -1; }
 
@@ -45,52 +50,51 @@
     });
   }
 
+  var worn = null;
+
   function apply(key) {
+    worn = key;
     applyHead(key);
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { applyLogos(key); }, { once: true });
+      document.addEventListener('DOMContentLoaded', function () { applyLogos(worn); }, { once: true });
     } else {
       applyLogos(key);
     }
   }
 
-  var cached = null;
-  try { cached = localStorage.getItem(STORE); } catch (e) {}
+  var cached = read(STORE);
   if (cached) apply(cached);
 
-  var asked = 0;
-
-  function ask() {
-    asked = Date.now();
-    fetch(URL, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON }, cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (rows) {
-        var key = rows && rows[0] && rows[0].icon_key;
-        if (typeof key !== 'string') return;
-        try { localStorage.setItem(STORE, key); } catch (e) {}
-        if (key !== cached) apply(key);
-        cached = key;
-        window.QPAppIcon = key;
-        document.dispatchEvent(new CustomEvent('qp:appicon'));
-      })
-      .catch(function () {});
+  // The weather the icon wears and since when, slowed down by the rules.
+  function iconSky(rules, now) {
+    var held = { sky: null, since: 0 };
+    try { held = JSON.parse(read(SKY)) || held; } catch (e) {}
+    var sky = window.QPSeasonSky, next = rules.icon(held, sky && sky.ahead(), now);
+    if (next !== held) write(SKY, JSON.stringify(next));
+    return next.sky;
   }
 
-  ask();
-
-  // A tab left open, or brought back with the Back button, asks again when it is looked at, so a
-  // change in Hevi Edit reaches it without a reload. Once a minute at most.
-  function askAgain() {
-    if (!document.hidden && Date.now() - asked > 60000) ask();
+  function decide() {
+    var rules = window.QPSeasonRules;
+    if (!rules) return;
+    var key = rules.key(new Date(), iconSky(rules, Math.floor(Date.now() / 1000)));
+    write(STORE, key);
+    if (key !== worn) apply(key);
   }
-  document.addEventListener('visibilitychange', askAgain);
-  window.addEventListener('pageshow', function (e) { if (e.persisted) askAgain(); });
 
+  // season-weather.js says so once it is there, when the weather turns, and every ten minutes while
+  // the page is looked at, which also carries a tab left open into the next day.
+  document.addEventListener('qp:sky', decide);
+
+  function load(file) {
+    var script = document.createElement('script');
+    script.src = '/' + file + '?v=' + SEASONS_V;
+    script.async = false; // in this order
+    document.head.appendChild(script);
+  }
+
+  load('season-rules.js');
+  load('season-weather.js');
   // A page whose <html> says data-effects="off" goes without them.
-  if (document.documentElement.getAttribute('data-effects') === 'off') return;
-
-  var seasons = document.createElement('script');
-  seasons.src = '/seasons.js?v=' + SEASONS_V;
-  seasons.async = true;
-  document.head.appendChild(seasons);
+  if (document.documentElement.getAttribute('data-effects') !== 'off') load('seasons.js');
 })();
