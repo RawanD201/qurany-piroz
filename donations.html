@@ -19,9 +19,9 @@
     <!-- ?v= is bumped whenever i18n.js changes. Cloudflare hands the file to browsers with a
          4-hour cache while the HTML itself is never cached, so without it a freshly deployed page
          can run against a stale copy and print raw keys ("donations.campaigns") until it expires. -->
-    <script src="/i18n.js?v=20261231p"></script>
+    <script src="/i18n.js?v=20270101a"></script>
 
-    <link rel="stylesheet" href="/posters.css?v=20261231c">
+    <link rel="stylesheet" href="/posters.css?v=20270101a">
     <style media="screen">
       :root {
         --brand: #A97D19;
@@ -129,6 +129,9 @@
       .muted { color: var(--muted); }
 
       /* The posters that can be downloaded and hung up: three side by side. A click shows one large (posters.js). */
+      .posters-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+      .posters-head h2 { margin: 0; }
+
       .posters-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -670,7 +673,7 @@
       © قورئانی پیرۆز — پەڕتووکی خودا.
     </footer>
 
-    <script src="/posters.js?v=20261231d"></script>
+    <script src="/posters.js?v=20270101a"></script>
     <script type="module">
       import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -1271,11 +1274,19 @@
       function postersCard() {
         return `
           <section class="card" id="posters-card">
-            <h2>${QPI18n.t('donations.posters')}</h2>
+            <div class="posters-head">
+              <h2>${QPI18n.t('donations.posters')}</h2>
+              ${QPPosters.picker(QPI18n.t('donations.posters'))}
+            </div>
             <div class="muted small">${QPI18n.t('donations.postersBody')}</div>
             <div class="posters-grid">${QPPosters.html('donate')}</div>
           </section>`;
       }
+
+      document.addEventListener('qp:posterlang', () => {
+        const grid = document.querySelector('.posters-grid');
+        if (grid) grid.innerHTML = QPPosters.html('donate');
+      });
 
       // Replaces this one card instead of re-rendering #content, where the treasury card's logos
       // would be torn down and flash (see the note on the two containers below).

@@ -1,3 +1,39 @@
+/* The menu for the posters' language, in the head of each list (posters.js). */
+.posters-lang { position: relative; display: inline-flex; flex: none; }
+.posters-lang select {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 190px;
+  min-height: 40px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 16px 34px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.posters-lang option { background: var(--surface); color: var(--text); }
+.posters-lang select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.posters-lang::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
 /* A poster, large, before it is downloaded (posters.js opens it; the front page and /donations load it).
    It fills the screen; its colours are the page's own. */
 .poster-view {

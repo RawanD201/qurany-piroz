@@ -27,7 +27,7 @@
          before the body is painted, so a reader outside Kurdistan never sees a frame of
          Kurdish first. -->
     <!-- ?v= is bumped whenever i18n.js changes — see donations.html for why. -->
-    <script src="/i18n.js?v=20261231p"></script>
+    <script src="/i18n.js?v=20270101a"></script>
 
     <meta property="og:title" data-i18n-attr="content:index.pageTitle" content="قورئانی پیرۆز — پەڕتووکی خودا">
     <meta property="og:description" data-i18n-attr="content:index.ogDescription" content="بەرنامەی مۆبایلیی بۆ گرتنەبەری گەشتێکی پڕ لە تێگەیشتنە بەنێو ئایەتەکانی قورئان بە زمانی شیرینی کوردی">
@@ -46,7 +46,7 @@
       }
     </script>
 
-    <link rel="stylesheet" href="/posters.css?v=20261231c">
+    <link rel="stylesheet" href="/posters.css?v=20270101a">
     <style media="screen">
       :root {
         --brand: #A97D19;
@@ -755,7 +755,7 @@
         gap: 16px;
       }
 
-      .posters__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
+      .posters__title { margin: 0; margin-inline-end: auto; font-size: 18px; font-weight: 700; line-height: 1.4; }
       .posters__body { margin: 6px 0 0; max-width: 640px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 
       .posters__arrows { display: none; gap: 8px; }
@@ -1338,6 +1338,7 @@
       <section class="posters" aria-labelledby="posters-title">
         <div class="posters__head">
           <h2 class="posters__title" id="posters-title" data-i18n="index.posters">پۆستەرەکانی بەرنامەکە</h2>
+          <div class="posters__lang"></div>
           <!-- For a mouse, which cannot swipe the strip; the keyboard already moves through the posters. -->
           <div class="posters__arrows" aria-hidden="true">
             <button class="posters__arrow" type="button" data-step="-1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1352,6 +1353,7 @@
       <section class="posters" aria-labelledby="stickers-title">
         <div class="posters__head">
           <h2 class="posters__title" id="stickers-title" data-i18n="index.stickers">ستیکەرەکانی بەرنامەکە</h2>
+          <div class="posters__lang"></div>
           <div class="posters__arrows" aria-hidden="true">
             <button class="posters__arrow" type="button" data-step="-1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button class="posters__arrow" type="button" data-step="1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1433,7 +1435,7 @@
     <script src="/simulations.js?v=20261230"></script>
     <!-- ?v= is bumped whenever platform.js changes, as for i18n.js. -->
     <script src="/platform.js?v=20261229a"></script>
-    <script src="/posters.js?v=20261231d"></script>
+    <script src="/posters.js?v=20270101a"></script>
     <script src="/play-badge.js"></script>
     <script>
       // The app's posters, and its stickers. A strip runs from right to left in half of the
@@ -1445,10 +1447,14 @@
           const at = Math.abs(strip.scrollLeft), end = strip.scrollWidth - strip.clientWidth;
           arrows[0].disabled = at < 4;
           arrows[1].disabled = at > end - 4;
-          // A wide screen shows all the stickers at once.
-          arrows.forEach((arrow) => { arrow.style.visibility = end < 4 ? 'hidden' : ''; });
+          // No arrows where a screen is wide enough for all of it.
+          arrows[0].parentElement.style.display = end < 4 ? 'none' : '';
         };
-        const build = () => { strip.innerHTML = QPPosters.html(strip.dataset.set); update(); };
+        const draw = () => { strip.innerHTML = QPPosters.html(strip.dataset.set); update(); };
+        const build = () => {
+          section.querySelector('.posters__lang').innerHTML = QPPosters.picker(section.querySelector('h2').textContent);
+          draw();
+        };
         arrows.forEach((arrow) => arrow.addEventListener('click', () => {
           const sign = document.documentElement.dir === 'rtl' ? -1 : 1;
           const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1457,6 +1463,7 @@
         strip.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
         document.addEventListener('qp:langchange', build);
+        document.addEventListener('qp:posterlang', draw);
         build();
       });
     </script>

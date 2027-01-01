@@ -1,12 +1,13 @@
 // The posters and stickers that can be downloaded: the app's own on the front page, and the donation
-// posters on /donations. The PDFs and their pictures are in /posters/. scripts/posters/build.py makes
-// the app's and writes their lists here. They are in Kurdish, so their titles are the same in every
-// language.
+// posters on /donations. scripts/posters/build.py makes them, in nineteen languages, and writes the lists
+// here. The PDFs and their pictures are in /posters/ for Central Kurdish and in /posters/<language>/ for
+// each of the others, with the same names. They are shown in the page's language, and a menu (picker)
+// offers the others, for who prints for other people than themselves.
 (function () {
   'use strict';
 
-  // Title, width and height in mm; the file's number is the place in the list. A sticker's file is an
-  // A4 sheet of it.
+  // Title in Central Kurdish, width and height in mm; the file's number is the place in the list. A
+  // sticker's file is an A4 sheet of it. The other languages' titles are in their own titles.json.
   var SETS = {
     app: [
       ['هەمووی لە یەک ئەپدا', 210, 297],
@@ -52,7 +53,19 @@
       ['لە قورئان تێبگە', 62, 88],
       ['گوێ لە قورئان بگرە', 62, 88],
       ['لە قورئان بپرسە', 62, 88],
-      ['موسحەف لە گیرفانتدا', 62, 88]
+      ['موسحەف لە گیرفانتدا', 62, 88],
+      ['کاتی نوێژ', 90, 90],
+      ['نەخشەی قورئان', 90, 90],
+      ['باران دەبارێت؟', 90, 90],
+      ['ڤیدیۆساز', 90, 90],
+      ['تەجوید بە ڕەنگ', 94, 58],
+      ['پشکنینی خوێندنەوە', 94, 58],
+      ['تاقیکردنەوە', 94, 58],
+      ['وشە بە وشە', 94, 58],
+      ['٤٧ تەفسیر لە یەک ئەپدا', 62, 88],
+      ['شوێنەکانی قورئان', 62, 88],
+      ['١٦ زمان', 62, 88],
+      ['جیهانی قورئان لە مۆبایلەکەتدا', 62, 88]
     ],
     donate: [
       ['پۆستەری بەخشین', 297, 420],
@@ -63,20 +76,75 @@
 
   // Change this, and the ?v= of this script in index.html and donations.html, whenever the files change:
   // they are cached for hours under the same address.
-  var VERSION = '?v=20261231d';
+  var VERSION = '?v=20270101a';
 
   function name(set, n) { return QPI18n.t(set === 'sticker' ? 'stickers.name' : 'posters.name', { n: QPI18n.digits(n) }); }
   function file(set, n) { return set + '-' + (set !== 'donate' && n < 10 ? '0' : '') + n; }
+
+  // ---- The language of the posters ----
+
+  // There are none in Hawrami or the two Syriacs; their readers get what the site's newest texts fall
+  // back to for them (i18n.js).
+  var INSTEAD = { sdh: 'ckb', syr: 'en', syc: 'en' };
+  var chosen = null, titles = {};
+
+  // What was chosen from the menu, until the page itself changes its language.
+  function language() {
+    var page = QPI18n.lang;
+    return chosen && chosen.page === page ? chosen.lang : INSTEAD[page] || page;
+  }
+
+  function path(folder, set, n, type) {
+    var lang = language();
+    return '/posters/' + (lang === 'ckb' ? '' : lang + '/') + folder + file(set, n) + '.' + type + VERSION;
+  }
+
+  // What a poster says, for who cannot see it: its number, until the titles have arrived.
+  function words(set, n) {
+    var lang = language(), list = titles[lang];
+    return lang === 'ckb' ? SETS[set][n - 1][0] : list && list[set] ? list[set][n - 1] : name(set, n);
+  }
+
+  function getTitles() {
+    var lang = language();
+    if (lang === 'ckb' || titles[lang]) return;
+    titles[lang] = {};
+    fetch('/posters/' + lang + '/titles.json' + VERSION).then(function (answer) { return answer.json(); }).then(function (list) {
+      titles[lang] = list;
+      if (lang !== language()) return;
+      document.querySelectorAll('.poster').forEach(function (link) {
+        link.querySelector('img').alt = words(link.dataset.set, Number(link.dataset.n));
+      });
+      if (view && view.open) picture.alt = words(set, at);
+    }).catch(function () { delete titles[lang]; });
+  }
+
+  // The menu, as markup for the head of a list; `of` is what it belongs to, which its name ends with.
+  function picker(of) {
+    return '<span class="posters-lang"><select aria-label="' + QPI18n.t('common.langGroup') + ': ' + of + '">' +
+      QPI18n.languages.filter(function (lang) { return !INSTEAD[lang]; }).map(function (lang) {
+        return '<option value="' + lang + '" lang="' + QPI18n.tag(lang) + '"' + (lang === language() ? ' selected' : '') + '>' + QPI18n.label(lang) + '</option>';
+      }).join('') + '</select></span>';
+  }
+
+  // The page redraws its lists on qp:posterlang; every menu on it follows the one that was used.
+  document.addEventListener('change', function (event) {
+    if (!event.target.matches || !event.target.matches('.posters-lang select')) return;
+    chosen = { page: QPI18n.lang, lang: event.target.value };
+    document.querySelectorAll('.posters-lang select').forEach(function (select) { select.value = chosen.lang; });
+    document.dispatchEvent(new CustomEvent('qp:posterlang'));
+  });
   function icon(path) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; }
 
   // One link per poster: its picture and its number. A click shows the poster large, with the
   // download there; the address is the PDF's, for a new tab. --ratio is width over height.
   function html(set) {
+    getTitles();
     return SETS[set].map(function (poster, i) {
       var n = i + 1, w = poster[1], h = poster[2];
-      return '<a class="poster' + (set === 'sticker' ? ' poster--sticker' : w > h ? ' poster--wide' : '') + '" style="--ratio:' + (w / h).toFixed(4) + '" href="/posters/' + file(set, n) + '.pdf' + VERSION + '"' +
+      return '<a class="poster' + (set === 'sticker' ? ' poster--sticker' : w > h ? ' poster--wide' : '') + '" style="--ratio:' + (w / h).toFixed(4) + '" href="' + path('', set, n, 'pdf') + '"' +
         ' data-set="' + set + '" data-n="' + n + '" aria-haspopup="dialog">' +
-        '<img src="/posters/' + file(set, n) + '.webp' + VERSION + '" alt="' + poster[0] + '" lang="ckb" width="' + w * 2 + '" height="' + h * 2 + '" loading="lazy" decoding="async">' +
+        '<img src="' + path('', set, n, 'webp') + '" alt="' + words(set, n) + '" lang="' + QPI18n.tag(language()) + '" width="' + w * 2 + '" height="' + h * 2 + '" loading="lazy" decoding="async">' +
         '<span class="poster__name">' + name(set, n) + '</span> ' +
         '<span class="poster__open">' + icon('M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.300 15.300 20 20M10.500 7.800v5.400M7.800 10.500h5.400') + '</span></a>';
     }).join('');
@@ -146,16 +214,16 @@
     // A new element each time: the old poster would otherwise stay until the new one has arrived.
     var next = document.createElement('img');
     next.className = 'poster-view__picture' + (set === 'sticker' ? ' poster-view__picture--sticker' : '');
-    next.alt = poster[0];
-    next.lang = 'ckb';
+    next.alt = words(set, n);
+    next.lang = QPI18n.tag(language());
     next.style.setProperty('--ratio', (poster[1] / poster[2]).toFixed(4));
-    next.style.backgroundImage = 'url("/posters/' + file(set, n) + '.webp' + VERSION + '")';
-    next.src = '/posters/large/' + file(set, n) + '.webp' + VERSION;
+    next.style.backgroundImage = 'url("' + path('', set, n, 'webp') + '")';
+    next.src = path('large/', set, n, 'webp');
     picture.replaceWith(next);
     picture = next;
 
-    get.href = '/posters/' + file(set, n) + '.pdf' + VERSION;
-    get.download = 'qurany-piroz-' + file(set, n) + '.pdf';
+    get.href = path('', set, n, 'pdf');
+    get.download = 'qurany-piroz-' + (language() === 'ckb' ? '' : language() + '-') + file(set, n) + '.pdf';
     get.querySelector('span').textContent = QPI18n.t('posters.download');
   }
 
@@ -169,5 +237,5 @@
     show(Number(link.dataset.n));
   });
 
-  window.QPPosters = { html: html };
+  window.QPPosters = { html: html, picker: picker };
 })();
