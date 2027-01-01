@@ -304,6 +304,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  width: max-content;
   max-width: calc(100vw - 32px);
   min-height: 42px;
   padding: 4px 16px;
@@ -758,10 +759,32 @@ button.mk-map-name:hover { color: var(--mk-accent); }
 .mk-sky-times dt { font-size: 0.8em; color: var(--mk-dim); }
 .mk-sky-times dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* The buttons over the view keep to their corners in Kurdish and Arabic too. */
+[dir='rtl'] .mk-app .hc-bottom-right { align-items: flex-start; }
+[dir='rtl'] .mk-app .hc-bottom-left { align-items: flex-end; }
+
 /* Narrow windows ------------------------------------------------------------ */
 
 @media (max-width: 1360px) {
   .mk-segment-travel button span { display: none; }
+}
+
+/* The hours keep their length: as wide as the buttons in the corners allow. */
+@media (max-width: 1100px) {
+  .mk-bottom { left: 76px; right: 76px; }
+  .mk-touch .mk-bottom { left: 164px; right: 132px; }
+}
+
+/* A mouse and a joystick at once: the button for looking with the mouse goes without its words. */
+@media (max-width: 860px), (max-height: 480px) {
+  .mk-touch .hc-button--small { width: var(--hc-tap); padding: 0; gap: 0; }
+  .mk-touch .hc-button--small .hc-button__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 @media (max-width: 860px) {
@@ -801,6 +824,14 @@ button.mk-map-name:hover { color: var(--mk-accent); }
   .mk-has-guide:not(.mk-has-dialog) .mk-toast { top: calc(238px + env(safe-area-inset-top, 0px)); }
   .mk-inspect { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
   .mk-touch .mk-inspect { bottom: calc(220px + env(safe-area-inset-bottom, 0px)); }
+  /* The hint beside the button for looking with the mouse, not under it. */
+  .mk-app .hc-hint { left: calc(16px + env(safe-area-inset-left, 0px)); transform: none; }
+  /* With a joystick as well there is no room for the hint below. */
+  .mk-touch .hc-hint {
+    left: 50%;
+    bottom: calc(316px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+  }
   .mk-app[data-mode='intro'] .mk-screen,
   [dir='rtl'] .mk-app[data-mode='intro'] .mk-screen { background: linear-gradient(rgba(22, 16, 10, 0.5), rgba(22, 16, 10, 0.86) 45%); }
 }
@@ -827,25 +858,94 @@ button.mk-map-name:hover { color: var(--mk-accent); }
   .mk-intro-actions { width: 100%; }
   .mk-btn-big { width: 100%; }
   .mk-era-btn { width: 100%; }
+  .mk-app .hc-hint {
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    border-radius: 20px;
+    text-align: center;
+    white-space: normal;
+    transform: translateX(-50%);
+  }
+  .mk-app:not(.mk-touch) .hc-hint { bottom: calc(244px + env(safe-area-inset-bottom, 0px)); }
+  .mk-app:not(.mk-touch) .mk-inspect { max-width: calc(100vw - 152px); }
 }
 
-@media (max-height: 480px) and (min-width: 621px) {
+/* The sun and the moon in full beside the buttons, on small phones with a smaller dial or none. */
+@media (max-width: 400px) {
+  .mk-card .mk-dial { width: 46px; height: 46px; }
+  .mk-card { padding: 8px 10px 8px 8px; }
+  [dir='rtl'] .mk-card { padding: 8px 8px 8px 10px; }
+}
+@media (max-width: 359px) {
+  .mk-card .mk-dial { display: none; }
+  .mk-segment-time button { padding: 0 6px; }
+}
+
+@media (max-width: 420px) {
+  /* Walking or flying: between the left edge, or the joystick, and the zoom buttons. */
+  .mk-app:not(.mk-touch) .mk-segment-travel {
+    left: 16px;
+    right: 68px;
+    width: fit-content;
+    margin: 0 auto;
+    transform: none;
+  }
+  .mk-touch .mk-segment-travel { left: 140px; right: 116px; }
+  .mk-touch .mk-segment-travel button { padding: 0 10px; }
+}
+
+@media (max-width: 350px) {
+  .mk-app:not(.mk-touch) .mk-segment-travel button span { display: none; }
+  .mk-touch .mk-segment-travel { flex-direction: column; }
+}
+
+/* Phones lying down. */
+@media (max-height: 480px) and (min-width: 560px) {
   .mk-bottom { display: flex; }
   .mk-bar { position: static; padding: 4px; }
   .mk-ticks { display: none; }
   .mk-touch .mk-bottom {
-    left: calc(268px + env(safe-area-inset-left, 0px));
+    left: calc(160px + env(safe-area-inset-left, 0px));
     right: calc(128px + env(safe-area-inset-right, 0px));
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     gap: 6px;
   }
   .mk-app .mk-segment-travel { position: static; margin: 0; padding: 4px; transform: none; }
   .mk-touch .mk-segment-travel button { padding: 0 10px; }
-  .mk-segment-travel button span { display: none; }
-  .mk-app .mk-inspect { bottom: 74px; min-height: 36px; }
+  .mk-app:not(.mk-touch) .mk-segment-travel button span { display: none; }
+  .mk-touch .hc-joystick { width: 112px; height: 112px; }
+  .mk-touch .hc-bottom-left { flex-direction: column; align-items: flex-start; }
+  [dir='rtl'] .mk-touch .hc-bottom-left { align-items: flex-end; }
+  .mk-app .mk-inspect { bottom: 129px; min-height: 36px; }
+  .mk-touch .mk-inspect { bottom: 74px; }
+  .mk-touch .hc-hint {
+    bottom: 113px;
+    width: max-content;
+    max-width: calc(100vw - 360px);
+    border-radius: 20px;
+    text-align: center;
+    white-space: normal;
+  }
+  .mk-app:not(.mk-touch) .hc-hint {
+    left: calc(16px + env(safe-area-inset-left, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+  }
   .mk-app:not(.mk-has-dialog) .mk-toast { top: 100px; }
   .mk-app .mk-guide { top: 108px; }
   .mk-has-guide:not(.mk-has-dialog) .mk-toast { top: 162px; }
+}
+
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 720px) {
+  .mk-touch .mk-run { display: none; }
+  .mk-app .mk-segment-time button { padding: 0 6px; }
+}
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 620px) {
+  .mk-touch .mk-hours { display: none; }
+  .mk-app .hc-hint { padding: 6px 14px; font-size: 12px; }
+  .mk-app .hc-bottom-right { gap: 6px; }
+  .mk-touch .mk-inspect { max-width: calc(100vw - 264px); font-size: 0.84em; }
 }
 
 .mk-app[data-reduced-motion='on'] :is(.mk-name, .mk-toast, .mk-loading-fill) { transition: none; }
