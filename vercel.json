@@ -70,7 +70,7 @@
     },
     {
       "source": "/qurany-piroz-setup.exe",
-      "destination": "https://github.com/XAlandK/qurany-piroz-releases/releases/download/windows-v2.0.19/qurany-piroz-setup.exe",
+      "destination": "https://github.com/XAlandK/qurany-piroz-releases/releases/download/windows-v2.0.20/qurany-piroz-setup.exe",
       "permanent": false
     },
     { "source": "/haram-src", "destination": "/haram", "permanent": false },
