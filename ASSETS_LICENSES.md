@@ -72,7 +72,8 @@ Center](https://eoic.org/posts/wvncwcj); the atlases of M. S. Makki (1985) and H
 [M. Lecker](https://www.degruyterbrill.com/document/doi/10.31826/9781463237387-001/html);
 [Sirah Atlas](https://sirah-atlas.com/en/ancient-madinah); the CC0
 [map of Medina in 627 CE](https://commons.wikimedia.org/wiki/File:Battle_of_the_Trench_(al-Khandaq)_map,_Medina_627_CE.svg);
-[al-Samhudi](https://ablibrary.net/book_content/b/8794/131).
+[al-Samhudi](https://ablibrary.net/book_content/b/8794/131), and for the measures of the Prophet's Mosque
+his *Khulasat al-Wafa*, chapter 4, in the text of [OpenITI](https://github.com/OpenITI).
 
 ## The preservation of the Qur'an (`/preservation`)
 

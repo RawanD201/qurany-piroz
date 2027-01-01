@@ -21,7 +21,7 @@ import { oasis } from '../world/map/plan';
 import { Yathrib } from '../world/Yathrib';
 import { Vegetation } from '../world/Vegetation';
 import { Solids } from '../world/solids';
-import { airView, viewpoint } from '../world/viewpoints';
+import { airView, startPoint, viewpoint } from '../world/viewpoints';
 import { createWalkWorld, floorHeight } from '../world/walkWorld';
 import { namedPlaces, reachable, type NamedPlace, type PlaceId } from '../world/places';
 import { Birds } from '../life/Birds';
@@ -47,8 +47,6 @@ interface Modules {
   atmosphere: Atmosphere;
 }
 
-/** Where a walk begins: beside the drying floor of dates (open ground after the Prophet came), looking across it toward Uhud. */
-const START = { x: 17, z: 24, yaw: 0.72, pitch: 0.03 };
 /** Above the southern gardens, looking north over the quarters to Uhud. */
 const START_AIR: AirView = { x: -170, y: 172, z: 560, yaw: -0.26, pitch: -0.3 };
 
@@ -299,6 +297,8 @@ export class App {
     if (!renderer || !m) return;
     const frameMs = now - this.lastNow;
     this.lastNow = now;
+    // Before anything is drawn: changing the resolution wipes the picture.
+    this.dynRes?.update(frameMs);
     const dt = Math.min(Math.max(frameMs / 1000, 0), 0.1);
     this.time += dt;
     this.clock.update(dt);
@@ -319,7 +319,12 @@ export class App {
     this.updateModules(dt);
     this.audio.update(this.ctx);
     this.updateHud(dt);
+    this.draw();
+  }
 
+  private draw(): void {
+    const { renderer, m } = this;
+    if (!renderer || !m) return;
     // High in the air the shadows are far below, and with the hour they creep: every third frame will do.
     const eye = this.camera.position;
     const height = eye.y - terrainHeight(eye.x, eye.z);
@@ -334,7 +339,16 @@ export class App {
     renderer.toneMappingExposure = exposure;
     if (this.post && !this.dynRes?.exhausted) this.post.render(this.scene, this.camera, { exposure, cool: U.uNight.value, veil: U.uNight.value, sunDir: U.uKeyDir.value, sunColor: U.uKeyColor.value });
     else renderer.render(this.scene, this.camera);
-    this.dynRes?.update(frameMs);
+  }
+
+  /** Draws the picture as it stands: a new size or resolution has wiped it, and while paused no frame follows. */
+  private redraw(): void {
+    if (!this.renderer || !this.m || this.mode === 'loading' || this.disposed) return;
+    this.updateNearPlane();
+    this.updateModules(0);
+    this.updateHud(0);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.draw();
   }
 
   /** A small near plane on the ground, a larger one high in the air (depth precision). */
@@ -402,7 +416,7 @@ export class App {
 
   private start(way: Travel): void {
     void this.unlockAudio();
-    this.fadeTransition(() => this.enterExplore(() => (way === 'walk' ? this.player?.spawn(START) : this.player?.hover(START_AIR))));
+    this.fadeTransition(() => this.enterExplore(() => (way === 'walk' ? this.player?.spawn(startPoint()) : this.player?.hover(START_AIR))));
   }
 
   /** The time was changed: one goes on where one was. */
@@ -628,6 +642,7 @@ export class App {
         if (o instanceof Mesh) for (const mat of (Array.isArray(o.material) ? o.material : [o.material]) as Material[]) mat.needsUpdate = true;
       });
     }
+    if (!this.running) this.redraw();
     this.toast(strings().ui.app.toasts.qualityReload, true);
   }
 
@@ -727,6 +742,7 @@ export class App {
     renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.redraw();
   }
 
   dispose(): void {
@@ -787,7 +803,7 @@ export class App {
       mode: () => this.mode,
       ground: terrainHeight,
       goTo: (id: PlaceId, way: Travel) => this.goTo(id, way),
-      explore: () => this.enterExplore(() => this.player?.spawn(START)),
+      explore: () => this.enterExplore(() => this.player?.spawn(startPoint())),
       hour: (h: number) => this.clock.drag(h),
       at: (ms: number) => {
         this.clock.drag(12);

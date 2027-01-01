@@ -1,8 +1,10 @@
 /** Where a visitor stands or hovers to look at a named place, with a clear view of it. */
 import type { AirView } from '../controls/PlayerController';
+import { era } from '../core/era';
 import type { SpawnPoint, WalkWorld } from '../core/types';
 import { lavaAt } from './cover';
-import { wooded, type NamedPlace, type PlaceKind } from './places';
+import { FLOOR, VIEWS, onSite } from './map/mosque';
+import { WITHIN, wooded, type NamedPlace, type PlaceKind } from './places';
 import { terrainHeight } from './terrainHeight';
 
 const AWAY: Record<PlaceKind, readonly number[]> = {
@@ -24,8 +26,22 @@ const ringsOf = (p: NamedPlace): readonly number[] =>
 /** Places that are open to one side only, and which way that is (`x`, `z`). */
 const OPEN: Partial<Record<string, readonly [number, number]>> = { saqifa: [0.343, 0.939] };
 
+/** In the later time the mosque and its parts are looked at from where they are seen best. */
+function ownView(id: string): SpawnPoint | null {
+  const v = era() === 'after' && id in VIEWS ? VIEWS[id as keyof typeof VIEWS] : null;
+  if (!v) return null;
+  const [x, z] = onSite(v.from[0], v.from[1]);
+  const [tx, tz] = onSite(v.to[0], v.to[2]);
+  return { x, z, yaw: Math.atan2(x - tx, z - tz), pitch: Math.atan2(FLOOR + v.to[1] - terrainHeight(x, z) - 1.7, Math.hypot(tx - x, tz - z)) };
+}
+
+/** Where a walk begins: beside the drying floor of dates, looking across it toward Uhud; in the later time in the court of the mosque, looking toward the pulpit. */
+export const startPoint = (): SpawnPoint => ownView('mirbad') ?? { x: 17, z: 24, yaw: 0.72, pitch: 0.03 };
+
 /** `crowd`: where people and animals stand; a market is seen from where most of them are in view. */
 export function viewpoint(p: NamedPlace, walk: WalkWorld, crowd: ReadonlyArray<{ x: number; z: number }> = []): SpawnPoint | null {
+  const own = ownView(p.id);
+  if (own && !walk.blocked(own.x, own.z, 0.35)) return own;
   const near = crowd.filter((c) => Math.hypot(c.x - p.x, c.z - p.z) < 160);
   const busy = p.kind === 'market' || p.kind === 'clan';
   const eyeAt = p.at;
@@ -90,7 +106,7 @@ const ABOVE: Record<PlaceKind, [away: number, up: number]> = { place: [64, 38], 
 
 /** Where one looks at a place from the air: on the side one comes from, unless a mountain stands there. */
 export function airView(p: NamedPlace, from: { x: number; z: number }, walk: WalkWorld): AirView {
-  const [away, up] = p.id === 'uhud' ? [1500, 330] : p.id === 'baqi' ? [170, 80] : isLow(p) ? [130, 60] : p.kind === 'clan' ? [60 + p.r * 1.1, 34 + p.r * 0.5] : ABOVE[p.kind];
+  const [away, up] = p.id === 'uhud' ? [1500, 330] : p.id === 'baqi' ? [170, 80] : isLow(p) ? [130, 60] : p.kind === 'clan' ? [60 + p.r * 1.1, 34 + p.r * 0.5] : WITHIN.includes(p.id) ? [30, 19] : ABOVE[p.kind];
   const target = p.at;
   const beyond = !walk.inAir(p.x, p.z);
   const turn = Math.atan2(from.z - p.z, from.x - p.x);

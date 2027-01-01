@@ -22,8 +22,8 @@ Makkah in the 6th century, Madinah (Yathrib) and the Quranic 3D simulations, eac
   century is known, so where the clans lived is put together from scholars' maps and the old descriptions,
   and each place says how sure it is; houses, gardens and lanes are invented. The Prophet's Mosque is not
   there yet, only the ground it was built on. `?era=after` shows the same oasis about 630 CE, with the
-  emigrants' houses, the new market, the cemetery of al-Baqiʿ and the trench; the mosque is not drawn
-  there either, on purpose, and the page says so. `README.md` in the project names the sources. Its id is in
+  Prophet's Mosque and the rooms of his family beside it, rebuilt after the old descriptions and shown
+  empty, the emigrants' houses, the new market, the cemetery of al-Baqiʿ and the trench. `README.md` in the project names the sources. Its id is in
   `QPPlaces` too, and its words are `index.madinah` and `index.madinahNote`.
 - **Layout:** the Haram, Makkah and Madinah are three banners at the top, and the accounts follow in three groups
   (`QPSimulationGroups`). A computer shows five cards to a row, so groups of five or ten fill

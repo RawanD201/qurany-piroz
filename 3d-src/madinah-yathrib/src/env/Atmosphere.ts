@@ -28,12 +28,14 @@ import {
 } from 'three';
 import type { FrameContext, QualityProfile, SceneModule } from '../core/types';
 import type { SharedUniforms } from '../core/uniforms';
+import { era } from '../core/era';
 import { DEG, clamp, clamp01, damp, lerp, smoothstep } from '../core/math';
 import { fitShadowOffset } from '../gfx/shadowOffset';
 import { SkyLight } from '../sky/SkyLight';
 import { PLACE } from '../sky/astronomy';
 import milkyWay from '../sky/milky-way.jpg';
 import { celestialDir, readStars, starTint } from '../sky/stars';
+import { toMosque } from '../world/map/mosque';
 import { baseLevel, terrainHeight } from '../world/terrainHeight';
 import { SKY_FRAG, SKY_VERT, STAR_FRAG, STAR_VERT } from './skyShader';
 
@@ -295,7 +297,9 @@ export class Atmosphere implements SceneModule {
   /** Shadows cover what lies in front of the viewer, more widely from higher up. */
   private aimShadow(forward: Vector3, eye: Vector3, groundY: number, dir: Vector3): void {
     const high = Math.max(0, eye.y - groundY);
-    const step = Math.round(Math.log(clamp(84 + high * 1.6, 80, 760) / 80) / Math.log(1.3));
+    // Within the mosque no more is in view than its court and roof: there light falls between fronds.
+    const within = era() === 'after' && high < 3 && toMosque(eye.x, eye.z) === 0;
+    const step = within ? -2 : Math.round(Math.log(clamp(84 + high * 1.6, 80, 760) / 80) / Math.log(1.3));
     const extent = 80 * Math.pow(1.3, step);
     const cam = this.keyLight.shadow.camera;
     if (extent !== this.extent) {

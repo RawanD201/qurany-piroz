@@ -1,8 +1,10 @@
 /** What the years after the Prophet's arrival changed in the oasis, and what they left as it was. */
 import './after';
 import { describe, expect, it } from 'vitest';
+import { slide } from '../src/controls/slide';
 import { bedAt, ditchAt, dugAt, laneEdge } from '../src/world/cover';
-import { BAQI, HILLS, MOSQUE_GROUND, NEW_MARKET, NEW_MARKET_HALF, SETTLEMENTS, TRENCH } from '../src/world/map/geography';
+import { BAQI, HILLS, NEW_MARKET, NEW_MARKET_HALF, SETTLEMENTS, TRENCH } from '../src/world/map/geography';
+import { COLUMNS, DOOR, DOORS, FLOOR, HALF, LINE, PULPIT, ROOMS, ROWS, SITE, SPAN, VIEWS, WALL, inSite, onSite, toMosque, walledOff, within } from '../src/world/map/mosque';
 import { oasis } from '../src/world/map/plan';
 import { Yathrib } from '../src/world/Yathrib';
 import { QUALITY_PRESETS } from '../src/core/quality';
@@ -10,30 +12,161 @@ import { createSharedUniforms } from '../src/core/uniforms';
 import { terrainHeight } from '../src/world/terrainHeight';
 import { gravesOf } from '../src/world/town/things';
 import { createWalkWorld, floorHeight } from '../src/world/walkWorld';
+import { namedPlaces, reachable } from '../src/world/places';
+import { startPoint, viewpoint } from '../src/world/viewpoints';
 import { Solids } from '../src/world/solids';
 
 const plan = oasis();
 const yathrib = new Yathrib({ quality: QUALITY_PRESETS.low, uniforms: createSharedUniforms() });
 const solids = new Solids(floorHeight, yathrib.obstacles);
 const walk = createWalkWorld(solids);
-const { x, z, half, yaw } = MOSQUE_GROUND;
-const onSite = (px: number, pz: number, more = 0): boolean => {
-  const [c, s] = [Math.cos(yaw), Math.sin(yaw)];
-  return Math.abs((px - x) * c - (pz - z) * s) < half[0] + more && Math.abs((px - x) * s + (pz - z) * c) < half[1] + more;
+/** Whether one can go straight from one place of the mosque to another, given on its own axes. */
+const goes = ([ax, az]: readonly [number, number], [bx, bz]: readonly [number, number]): string | null => {
+  const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.1);
+  for (let i = 0; i <= n; i++) {
+    const at: [number, number] = [ax + ((bx - ax) * i) / n, az + ((bz - az) * i) / n];
+    if (walk.blocked(...onSite(...at), 0.35)) return at.map((v) => v.toFixed(1)).join();
+  }
+  return null;
 };
 
-describe('the ground of the mosque', () => {
-  it('is left open: nothing at all stands on it', () => {
-    for (let i = -1; i <= 1; i += 0.05) {
-      for (let j = -1; j <= 1; j += 0.05) {
-        const [px, pz] = [x + i * half[0] * Math.cos(yaw) + j * half[1] * Math.sin(yaw), z - i * half[0] * Math.sin(yaw) + j * half[1] * Math.cos(yaw)];
-        expect(solids.hit(px, pz, 0.1), `${px.toFixed(1)},${pz.toFixed(1)}`).toBe(false);
+describe('the mosque', () => {
+  it('has the measures handed down, one cubit taken as half a metre', () => {
+    for (const h of HALF) expect(Math.abs((2 * h) / 0.5 - 98)).toBeLessThan(4);
+    expect(WALL.thick / 0.5).toBeCloseTo(1.5);
+    expect(WALL.high / 0.5).toBeCloseTo(7);
+    expect(SPAN / 0.5).toBeCloseTo(9.6);
+    expect(COLUMNS.length * ROWS.length).toBe(36);
+    // The pulpit: two cubits high, 43 cubits from the western wall, a column on its east side.
+    expect(PULPIT.h / 0.5).toBeCloseTo(2);
+    expect(Math.abs((PULPIT.x + HALF[0] - WALL.thick) / 0.5 - 43)).toBeLessThan(2);
+    // Between it and the wall of the qibla a sheep could hardly pass.
+    expect(LINE[1] - WALL.foot / 2 - PULPIT.back).toBeGreaterThan(0.1);
+    expect(LINE[1] - WALL.foot / 2 - PULPIT.back).toBeLessThan(0.45);
+  });
+  it('faces Makkah', () => {
+    const [x, z] = onSite(0, 1);
+    const [cx, cz] = onSite(0, 0);
+    // The Kaaba (21.4225° N, 39.8262° E) from there, on the great circle.
+    const rad = Math.PI / 180;
+    const [a, b, d] = [24.4672 * rad, 21.4225 * rad, (39.8262 - 39.6111) * rad];
+    const bearing = Math.atan2(Math.sin(d) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(d));
+    expect(Math.abs(Math.atan2(x - cx, -(z - cz)) - bearing)).toBeLessThan(0.01);
+  });
+  it('is walked into through each of its three doors, and nowhere else', () => {
+    expect(DOORS.map((d) => d.id).sort()).toEqual(['east', 'north', 'west']);
+    for (const d of DOORS) {
+      const [ox, oz] = d.id === 'north' ? [0, -1] : [d.id === 'west' ? -1 : 1, 0];
+      expect(goes([d.x + ox * 2.2, d.z + oz * 2.2], [d.x - ox * 2.2, d.z - oz * 2.2]), d.id).toBeNull();
+      expect(goes([d.x - ox * 2.2, d.z - oz * 2.2], [0, 0]), `${d.id} to the court`).toBeNull();
+    }
+    for (const [flat, line] of [[true, -LINE[1]], [true, LINE[1]], [false, -LINE[0]], [false, LINE[0]]] as const) {
+      const h = flat ? HALF[0] : HALF[1];
+      for (let k = -h; k <= h; k += 0.2) {
+        const [lx, lz] = flat ? [k, line] : [line, k];
+        if (DOORS.some((d) => Math.hypot(d.x - lx, d.z - lz) < DOOR.w / 2 + 0.4)) continue;
+        expect(walk.blocked(...onSite(lx, lz), 0.05), `${lx.toFixed(1)},${lz.toFixed(1)}`).toBe(true);
       }
     }
-    for (const t of yathrib.things.things) expect(onSite(t.x, t.z), `${t.x},${t.z}`).toBe(false);
   });
-  it('is walked around, not crossed', () => {
-    for (const l of plan.lanes) for (const [px, pz] of l.line) expect(onSite(px, pz, 1), `${px.toFixed(1)},${pz.toFixed(1)}`).toBe(false);
+  it('is open inside, from the court to the pulpit and along the aisles', () => {
+    expect(goes([0, -18], [PULPIT.x, 21.9])).toBeNull();
+    for (const z of [(ROWS[0] + ROWS[1]) / 2, (ROWS[1] + ROWS[2]) / 2, (ROWS[2] + ROWS[3]) / 2]) expect(goes([-21, z], [z > 21 ? -3 : 21, z]), `${z}`).toBeNull();
+    for (const x of COLUMNS) for (const z of ROWS) expect(walk.blocked(...onSite(x, z), 0.1), `column ${x.toFixed(1)},${z}`).toBe(true);
+  });
+  it('has a level floor', () => {
+    for (let x = -22; x <= 22; x += 2) for (let z = -23; z <= 23; z += 2) expect(terrainHeight(...onSite(x, z)), `${x},${z}`).toBeCloseTo(FLOOR, 2);
+  });
+  it('keeps the rooms of the Prophet\'s family closed', () => {
+    for (const r of ROOMS) {
+      for (let x = r.x0 + 0.4; x < r.x1; x += 0.4) for (let z = r.z0 + 0.4; z < r.z1; z += 0.4) expect(walk.blocked(...onSite(x, z), 0.05), `${x.toFixed(1)},${z.toFixed(1)}`).toBe(true);
+    }
+  });
+  it('has no way across it, and nothing on its ground but itself', () => {
+    for (const l of plan.lanes) for (const [px, pz] of l.line) expect(toMosque(px, pz), `${px.toFixed(1)},${pz.toFixed(1)}`).toBeGreaterThan(0.5);
+    for (const b of plan.buildings) expect(toMosque(b.x, b.z), `${b.x.toFixed(1)},${b.z.toFixed(1)}`).toBeGreaterThan(Math.min(b.w, b.d) / 2 + 2);
+    expect(yathrib.things.things.filter((t) => toMosque(t.x, t.z) === 0).length).toBe(4);
+  });
+  it('hides behind its walls what lies beyond them, but not what is seen through a door or over them', () => {
+    const p = (lx: number, h: number, lz: number): { x: number; y: number; z: number } => {
+      const [x, z] = onSite(lx, lz);
+      return { x, y: FLOOR + h, z };
+    };
+    const eye = p(3, 1.7, 0);
+    expect(within(eye)).toBe(true);
+    expect(within(p(3, 4, 0))).toBe(false);
+    expect(within(p(30, 1.7, 0))).toBe(false);
+    for (const [x, z] of [[-300, 0], [300, 40], [0, 500], [40, -500]] as const) expect(walledOff(eye, p(x, 6, z)), `${x},${z}`).toBe(true);
+    expect(walledOff(eye, p(0, 200, -900))).toBe(false);
+    expect(walledOff(p(0, 1.7, 4.4), p(-60, 1.9, 4.4)), 'through the western door').toBe(false);
+    expect(walledOff(eye, p(PULPIT.x, 2.2, 23.4))).toBe(false);
+    expect(walledOff(p(0, 60, 80), p(0, 1, 0)), 'from the air').toBe(false);
+  });
+  it('lets one slide along its walls and the pulpit, whichever way one looks', () => {
+    const { rot } = SITE;
+    for (const [name, lx, lz, way] of [['the wall of the qibla', 3.7, 23.2, 0], ['the northern wall', 3, -23.2, Math.PI], ['the pulpit', PULPIT.x, 22.1, 0]] as const) {
+      for (const lean of [-0.9, -0.5, -0.12, 0.12, 0.5, 0.9]) {
+        // Along the wall toward `aim`, leaning into it by a little or a lot.
+        for (const aim of [-1, 1]) {
+          const a = way + aim * (Math.PI / 2 - Math.abs(lean)) - rot;
+          let [px, pz] = onSite(lx, lz);
+          const from = px;
+          let least = Infinity;
+          for (let i = 0; i < 30; i++) {
+            const was = px;
+            slide(Math.sin(a) * 0.04, Math.cos(a) * 0.04, (dx, dz) => {
+              if (walk.blocked(px + dx, pz + dz, 0.35)) return false;
+              px += dx;
+              pz += dz;
+              return true;
+            });
+            least = Math.min(least, Math.abs(px - was));
+          }
+          expect(Math.abs(px - from), `${name}, ${lean}, ${aim}`).toBeGreaterThan(0.35);
+          expect(least, `${name}, ${lean}, ${aim}: never stuck`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+  it('has no corner beside its walls and rooms where someone who changes the time is shut in', () => {
+    // The walk goes on where one stood before, moved to the nearest free ground if something was built there.
+    const [half, step] = [34, 0.25];
+    const n = Math.round((2 * half) / step);
+    const free = new Uint8Array((n + 1) ** 2);
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) free[j * (n + 1) + i] = walk.blocked(...onSite(-half + i * step, -half + j * step), 0.35) ? 0 : 1;
+    const start = Math.round(half / step) * (n + 2);
+    expect(free[start]).toBe(1);
+    const queue = [start];
+    free[start] = 2;
+    while (queue.length) {
+      const k = queue.pop()!;
+      const i = k % (n + 1);
+      for (const [q, ok] of [[k - 1, i > 0], [k + 1, i < n], [k - n - 1, true], [k + n + 1, true]] as const) {
+        if (ok && free[q] === 1) {
+          free[q] = 2;
+          queue.push(q);
+        }
+      }
+    }
+    const shut: string[] = [];
+    free.forEach((v, k) => {
+      const [x, z] = [-half + (k % (n + 1)) * step, -half + Math.floor(k / (n + 1)) * step];
+      if (v === 1) shut.push(`${x},${z}`);
+    });
+    expect(shut).toEqual([]);
+  });
+  it('is looked at from free ground, and a walk begins in its court', () => {
+    for (const [id, v] of Object.entries(VIEWS)) expect(walk.blocked(...onSite(v.from[0], v.from[1]), 0.4), id).toBe(false);
+    const s = startPoint();
+    const [lx, lz] = inSite(s.x, s.z);
+    expect(Math.abs(lx) < HALF[0] - 3 && lz > -HALF[1] + 3 && lz < ROWS[3] - 3).toBe(true);
+    // Whoever goes to another place is not set down in the mosque.
+    for (const p of namedPlaces(plan, yathrib.things).filter(reachable)) {
+      const v = viewpoint(p, walk);
+      if (v) expect(toMosque(v.x, v.z) === 0, p.id).toBe(['mirbad', 'minbar', 'suffa'].includes(p.id));
+    }
+    // Looking south, toward the qibla.
+    expect(Math.cos(s.yaw)).toBeLessThan(-0.7);
   });
 });
 

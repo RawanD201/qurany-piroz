@@ -536,7 +536,7 @@ export class UI {
     const t = strings().ui.about;
     const part = (title: string, text: string): HTMLElement => h('section', {}, [h('h3', {}, [title]), h('p', {}, [text])]);
     this.push('about', this.dialog(t.title, [
-      part(t.purposeTitle, t.purpose), part(t.mapTitle, t.map), part(t.sureTitle, t.sure), part(t.landTitle, t.land), part(t.buildingTitle, t.building), part(t.peopleTitle, t.people), part(t.skyTitle, t.sky), part(t.textsTitle, t.texts), part(t.assetsTitle, t.assets),
+      part(t.purposeTitle, t.purpose), part(t.mapTitle, t.map), part(t.sureTitle, t.sure), part(t.landTitle, t.land), part(t.buildingTitle, t.building), part(t.mosqueTitle, t.mosque), part(t.peopleTitle, t.people), part(t.skyTitle, t.sky), part(t.textsTitle, t.texts), part(t.assetsTitle, t.assets),
     ], 'mk-dialog-about'));
   }
 

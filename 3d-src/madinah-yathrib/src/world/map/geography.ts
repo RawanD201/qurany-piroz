@@ -104,13 +104,8 @@ export const SETTLEMENTS: readonly Settlement[] = [
 
 /** The fort of Ka'b ibn al-Ashraf, whose ruins still stand on the lava south-east of the oasis. */
 export const KAB_FORT: XZ = [2698, 3529];
-/** The drying floor of dates that belonged to two orphans of Banu al-Najjar. */
+/** The drying floor of dates that belonged to two orphans of Banu al-Najjar. The Prophet's Mosque was built upon it (mosque.ts). */
 export const DRYING_FLOOR = { x: 0, z: 0, half: [19, 16], yaw: 0.12 } as const;
-/**
- * After the Hijrah the Prophet's Mosque stood there, with the rooms of his family beside
- * it. Neither is drawn: their ground is left open, and nothing stands on it.
- */
-export const MOSQUE_GROUND = { x: 0, z: 0, half: [20, 17], yaw: DRYING_FLOOR.yaw } as const;
 /** The field of boxthorn that became the cemetery. */
 export const BAQI = { x: 415, z: 5, rx: 165, rz: 105 } as const;
 /** The roofed place where Banu Sa'ida met. */

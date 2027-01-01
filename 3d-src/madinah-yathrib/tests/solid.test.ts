@@ -14,6 +14,7 @@ import { Vegetation } from '../src/world/Vegetation';
 import { Yathrib } from '../src/world/Yathrib';
 import { laneEdge } from '../src/world/cover';
 import { BAQI, BRIDGE, DRYING_FLOOR, NEW_MARKET, SAQIFA, SETTLEMENTS } from '../src/world/map/geography';
+import { toMosque } from '../src/world/map/mosque';
 import { Solids } from '../src/world/solids';
 import { toWorld } from '../src/world/town/building';
 import { createWalkWorld, floorHeight } from '../src/world/walkWorld';
@@ -48,10 +49,10 @@ const circles = (s: Seen): Array<[number, number, number]> => s.shape.map(([ahea
 const PLACES: ReadonlyArray<readonly [string, number, number]> = [['drying floor', 17, 24], ['bridge', BRIDGE.x + 8, BRIDGE.z - 40], ['Quba', 730, 2960], ['Banu Sa\'ida', SAQIFA[0], SAQIFA[1] + 14]];
 const nadir = SETTLEMENTS.find((s) => s.id === 'nadir')!;
 /** What came after the Prophet's arrival: the market, the graves, the trench where a road crosses it, and the ruins. */
-const LATER: typeof PLACES = [['the new market', NEW_MARKET.x + 8, NEW_MARKET.z + 34], ['the graves', BAQI.x - 40, BAQI.z + 40], ['the trench', -395, -1500], ['Banu al-Nadir', nadir.x, nadir.z]];
+const LATER: typeof PLACES = [['the way around the mosque', -32, 2], ['the new market', NEW_MARKET.x + 8, NEW_MARKET.z + 34], ['the graves', BAQI.x - 40, BAQI.z + 40], ['the trench', -395, -1500], ['Banu al-Nadir', nadir.x, nadir.z]];
 
 describe('people, animals and caravans', () => {
-  for (const [name, x, z] of era() === 'before' ? PLACES : [PLACES[0], ...LATER]) {
+  for (const [name, x, z] of era() === 'before' ? PLACES : LATER) {
     it(`walk around everything at ${name}`, () => {
       yathrib.settle(x, z);
       // Two caravans pass by and meet; the others are far away.
@@ -73,6 +74,7 @@ describe('people, animals and caravans', () => {
       skyAt(atHour(Date.UTC(2026, 11, 27), 9.5), sky);
       const walls = new Map<object, string>();
       const bodies = new Map<string, string>();
+      const inside = new Set<string>();
       let most = 0;
       let walked = 0;
       let was = new Map<Walker, [number, number]>();
@@ -83,6 +85,7 @@ describe('people, animals and caravans', () => {
         most = Math.max(most, all.length);
         const now = new Map<Walker, [number, number]>();
         for (const s of all) {
+          if (era() === 'after' && toMosque(s.w.x, s.w.z) === 0) inside.add(`${s.w.x.toFixed(1)},${s.w.z.toFixed(1)} at ${i}`);
           const before = was.get(s.w);
           if (before) walked += Math.min(1, Math.hypot(before[0] - s.w.x, before[1] - s.w.z));
           now.set(s.w, [s.w.x, s.w.z]);
@@ -103,6 +106,7 @@ describe('people, animals and caravans', () => {
       expect(walked, 'and they get on').toBeGreaterThan(400);
       expect([...walls.values()], 'in walls').toEqual([]);
       expect([...bodies.values()], 'in one another').toEqual([]);
+      expect([...inside], 'in the mosque').toEqual([]);
     });
   }
   it('go round the floor where the dates dry, and past one another', () => {

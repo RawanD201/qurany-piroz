@@ -3,7 +3,7 @@
  * their timber frames, market stalls, the drying floor of dates with its old graves and
  * ruins, the roofed place of Banu Sa'ida and the bridge over Buthan; and after the
  * Prophet's arrival the graves of al-Baqi', the ruins at Banu al-Nadir and the stones on
- * the bank of the trench. The mosque is not drawn: its ground lies open. Each is a `Thing`
+ * the bank of the trench. The Prophet's Mosque is built in mosque.ts. Each is a `Thing`
  * that can be made coarsely or finely. ARTISTIC RECONSTRUCTION in the places of the map.
  */
 import { BufferGeometry, Color, Float32BufferAttribute, LatheGeometry, Vector2 } from 'three';
@@ -16,6 +16,7 @@ import { BAQI, BRIDGE, DRYING_FLOOR, SAQIFA, SETTLEMENTS, TRENCH, WELLS, markets
 import type { Plan } from '../map/plan';
 import { BANK, terrainHeight } from '../terrainHeight';
 import { type Building, toWorld } from './building';
+import { mosque } from './mosque';
 import type { PieceCollector } from './pieces';
 
 export interface Thing {
@@ -560,9 +561,9 @@ export function thingsOf(plan: Plan): Things {
     }
   });
 
-  // Where the mosque stood nothing is drawn: its ground lies open.
+  // On the drying floor the mosque was built.
   if (era() === 'before') things.push(...mirbad(obstacles));
-  else things.push(...plan.ruins.map((b) => ruin(b, obstacles)), ...baqi(obstacles), ...trenchStones(obstacles));
+  else things.push(...mosque(obstacles), ...plan.ruins.map((b) => ruin(b, obstacles)), ...baqi(obstacles), ...trenchStones(obstacles));
   things.push(...saqifa(obstacles), ...bridge(obstacles));
   return { things, obstacles, wells, stalls };
 }

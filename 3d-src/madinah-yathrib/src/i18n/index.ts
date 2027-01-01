@@ -129,7 +129,7 @@ function inLaterTime(b: LocaleBundle): LocaleBundle {
       intro: { ...ui.intro, lead: t.lead, walkHint: t.walkHint, depiction: t.depiction },
       map: { ...ui.map, canvas: t.canvas },
       sky: { ...ui.sky, note: t.skyNote },
-      about: { ...ui.about, purpose: t.purpose, sure: t.sure, building: t.building, people: t.people, texts: t.texts },
+      about: { ...ui.about, purpose: t.purpose, sure: t.sure, building: t.building, mosque: t.mosque, people: t.people, texts: t.texts },
     },
   };
 }

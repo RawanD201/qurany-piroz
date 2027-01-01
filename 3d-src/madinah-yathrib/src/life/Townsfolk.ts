@@ -21,7 +21,8 @@ import { camelWithPack, donkeyWithPack } from '../figures/loads';
 import { Footprints } from '../figures/Footprints';
 import { PERSON, UNDYED } from '../figures/people';
 import { laneEdge } from '../world/cover';
-import { DRYING_FLOOR, LEAVES, MOSQUE_GROUND, NEW_MARKET, ROADS, SETTLEMENTS, markets } from '../world/map/geography';
+import { DRYING_FLOOR, LEAVES, NEW_MARKET, ROADS, SETTLEMENTS, markets } from '../world/map/geography';
+import { PARTS } from '../world/map/mosque';
 import type { Plan } from '../world/map/plan';
 import { Solids } from '../world/solids';
 import { FRAME, type Things, type WellSite } from '../world/town/things';
@@ -100,10 +101,9 @@ export function drawing(time: number, seed: number): { out: number; back: boolea
   return { out: 0, back: true, still: true };
 }
 
-/** The drying floor, or the ground of the mosque after it, and `more` metres around. */
-function siteOf(more: number): Obstacle {
-  const { x, z, half, yaw } = era() === 'before' ? DRYING_FLOOR : MOSQUE_GROUND;
-  return { kind: 'box', x, z, halfX: half[0] + more, halfZ: half[1] + more, yaw };
+/** The drying floor, or the mosque and the rooms after it, and `more` metres around. */
+function siteOf(more: number): Obstacle[] {
+  return (era() === 'before' ? [DRYING_FLOOR] : PARTS).map(({ x, z, half, yaw }) => ({ kind: 'box', x, z, halfX: half[0] + more, halfZ: half[1] + more, yaw }));
 }
 
 export interface TownsfolkOptions {
@@ -152,8 +152,8 @@ export class Townsfolk {
     const { solids, loose } = o;
     // Courtyards belong to those who live there.
     const yards = (this.yards = new Solids(ground, o.plan.buildings.filter((b) => b.kind === 'compound').map((b) => ({ kind: 'box', x: b.x, z: b.z, halfX: b.w / 2, halfZ: b.d / 2, yaw: b.rot }))));
-    // Nobody stands about or walks over the ground of the mosque, which is not drawn.
-    if (era() === 'after') yards.add([siteOf(1)]);
+    // Nobody is shown in the mosque or at the rooms: only the visitor goes in.
+    if (era() === 'after') yards.add(siteOf(1));
     const standing = (this.places = new Solids(ground));
     this.tracks = new Solids(ground);
     this.traffic = new Traffic((x, z, r) => solids.keepOff(x, z, r) || standing.hit(x, z, r) || yards.hit(x, z, r), (x, z, r) => loose?.hit(x, z, r) ?? false, rng);
@@ -408,7 +408,7 @@ export class Townsfolk {
     const stops = [LEAVES.syria, home('yathrib'), home('malik'), home('quba'), home('asaba'), LEAVES.makkah];
     const way = stops.slice(1).flatMap((to, i) => road(stops[i], to).slice(i ? 1 : 0));
     // Around the floor where the dates dry, not across it; and each on their own side of the road.
-    const kept = new Solids(this.o.ground, [siteOf(1.2)]);
+    const kept = new Solids(this.o.ground, siteOf(1.2));
     const blocked = (x: number, z: number, r: number): boolean => this.o.solids.hit(x, z, r) || kept.hit(x, z, r) || this.tracks.hit(x, z, r - 0.15);
     const tracks = [way, [...way].reverse()].map((w) => {
       const line = cleared(beside(w, LANE), blocked, CAMEL_ROOM, { cell: 0.7, pad: 12 }) ?? cleared(beside(w, LANE), blocked, 0.8, { cell: 0.55, pad: 24 });

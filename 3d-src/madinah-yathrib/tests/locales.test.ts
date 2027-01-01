@@ -48,9 +48,11 @@ describe.each([['before the Prophet came', all], ['after he came', later]])('tex
     }
   });
   it('name the same verses and hadiths in every language', () => {
+    // The account of the mosque names its measures and a hadith with numbers too.
     const western = (s: string): string => s.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
     const numbers = (s: string): string[] => [...western(s).matchAll(/\d+(?::\d+)?/g)].map((m) => m[0]).sort();
     for (const id of PLACE_IDS) for (const lang of ['ckb', 'ar']) expect(numbers(all[lang][`places.${id}.1`]), `${lang} ${id}`).toEqual(numbers(all.en[`places.${id}.1`]));
+    for (const lang of ['ckb', 'ar']) expect(numbers(all[lang]['ui.about.mosque']), lang).toEqual(numbers(all.en['ui.about.mosque']));
   });
   it('keep the respect due: nobody known is shown', () => {
     expect(all.en['ui.intro.depiction']).toMatch(/Prophet and his Companions are not shown/);
@@ -60,11 +62,14 @@ describe.each([['before the Prophet came', all], ['after he came', later]])('tex
 });
 
 describe('the texts of the later time', () => {
-  it('say that the mosque is not drawn', () => {
-    expect(later.en['ui.intro.depiction']).toMatch(/Mosque is not drawn/);
-    expect(later.en['ui.about.building']).toMatch(/No mosque is drawn/);
-    expect(later.ckb['ui.intro.depiction']).toContain('نەکێشراوە');
-    expect(later.ar['ui.intro.depiction']).toContain('ولا يُصوَّر المسجد النبوي');
+  it('say from what the mosque is rebuilt, and what is not known', () => {
+    expect(later.en['ui.intro.depiction']).toMatch(/shown empty/);
+    expect(later.en['ui.about.mosque']).toMatch(/al-Samhudi.*reconstructed.*only be seen from outside.*Quba.*not drawn/s);
+    expect(later.ckb['ui.about.mosque']).toMatch(/سەمهودی.*بونیادنانەوەن.*تەنیا لە دەرەوە.*قوبا.*نەکێشراون/s);
+    expect(later.ar['ui.about.mosque']).toMatch(/السمهودي.*إعادة بناء.*إلا من الخارج.*قباء/s);
+    // Before the Hijrah it is not there yet.
+    expect(all.en['ui.about.mosque']).toMatch(/not there yet/);
+    for (const lang of Object.keys(later)) expect(later[lang]['places.mirbad.0'], lang).not.toBe(all[lang]['places.mirbad.0']);
   });
   it('speak of 630 and not of 622', () => {
     const own = Object.keys(later.en).filter((k) => later.en[k] !== all.en[k]);

@@ -9,9 +9,10 @@ import { clamp, clamp01, smoothstep } from '../core/math';
 import { num } from '../i18n';
 import { palmsOf } from '../world/Vegetation';
 import { curve } from '../world/cover';
-import { BAQI, DRYING_FLOOR, LAVA, MOSQUE_GROUND, NEW_MARKET, NEW_MARKET_HALF, TRENCH, VALLEYS, WORLD, type XZ } from '../world/map/geography';
+import { BAQI, DRYING_FLOOR, LAVA, NEW_MARKET, NEW_MARKET_HALF, TRENCH, VALLEYS, WORLD, type XZ } from '../world/map/geography';
+import { COLUMNS, DOOR, DOORS, EAVES, HALF, ROOMS, ROWS, SITE, SUFFA, WALL } from '../world/map/mosque';
 import { oasis } from '../world/map/plan';
-import type { NamedPlace, PlaceId, PlaceKind } from '../world/places';
+import { WITHIN, type NamedPlace, type PlaceId, type PlaceKind } from '../world/places';
 import { baseLevel, terrainHeight } from '../world/terrainHeight';
 import { gravesOf } from '../world/town/things';
 
@@ -273,7 +274,7 @@ export class MapView {
   private marked(p: NamedPlace): boolean {
     if (this.chosen && 'id' in this.chosen && this.chosen.id === p.id) return true;
     if (p.id === 'mirbad' || p.kind === 'mountain' || p.kind === 'clan' || p.kind === 'lava' || p.kind === 'valley') return true;
-    return this.zoom > (p.kind === 'place' ? 0.11 : 0.16);
+    return this.zoom > (WITHIN.includes(p.id) ? 1.5 : p.kind === 'place' ? 0.11 : 0.16);
   }
 
   private pick(px: number, py: number): PlaceId | null {
@@ -375,18 +376,21 @@ export class MapView {
       g.lineWidth = Math.max(wide, least / s);
       g.stroke(path);
     }
-    const site = era() === 'before' ? DRYING_FLOOR : MOSQUE_GROUND;
-    g.save();
-    g.translate(site.x, site.z);
-    g.rotate(-site.yaw);
-    g.fillStyle = '#f2dfae';
-    g.strokeStyle = '#8a6a1c';
-    g.lineWidth = Math.max(1, 1 / s);
-    g.beginPath();
-    g.rect(-site.half[0], -site.half[1], site.half[0] * 2, site.half[1] * 2);
-    g.fill();
-    g.stroke();
-    g.restore();
+    if (era() === 'after') this.mosque(s);
+    else {
+      const { x, z, yaw, half } = DRYING_FLOOR;
+      g.save();
+      g.translate(x, z);
+      g.rotate(-yaw);
+      g.fillStyle = '#f2dfae';
+      g.strokeStyle = '#8a6a1c';
+      g.lineWidth = Math.max(1, 1 / s);
+      g.beginPath();
+      g.rect(-half[0], -half[1], half[0] * 2, half[1] * 2);
+      g.fill();
+      g.stroke();
+      g.restore();
+    }
     const least = 3 / s;
     g.strokeStyle = '#4a321c';
     g.lineWidth = Math.max(0.45, 0.5 / s);
@@ -413,6 +417,55 @@ export class MapView {
     g.restore();
     this.marks();
     this.legend();
+  }
+
+  /** The mosque from above: its walls and doors, the roofed part and the Suffa, the columns and the rooms. */
+  private mosque(s: number): void {
+    const { g } = this;
+    const [hx, hz] = HALF;
+    g.save();
+    g.translate(SITE.x, SITE.z);
+    g.rotate(-SITE.rot);
+    g.strokeStyle = '#4a321c';
+    g.lineWidth = Math.max(0.35, 0.4 / s);
+    for (const r of ROOMS) {
+      g.fillStyle = '#b98a58';
+      g.fillRect(r.x0, r.z0, r.x1 - r.x0, r.z1 - r.z0);
+      if (r.yard) {
+        g.fillStyle = '#dcc498';
+        g.fillRect(r.x0, r.z0, r.yard, r.z1 - r.z0);
+      }
+      if (s > 0.5) g.strokeRect(r.x0, r.z0, r.x1 - r.x0, r.z1 - r.z0);
+    }
+    g.fillStyle = '#f2dfae';
+    g.fillRect(-hx, -hz, 2 * hx, 2 * hz);
+    g.fillStyle = '#8f9a5c';
+    g.fillRect(-hx, EAVES, 2 * hx, hz - EAVES);
+    g.fillRect(SUFFA.x0, -hz, SUFFA.x1 - SUFFA.x0, SUFFA.front + hz);
+    if (s > 2) {
+      g.fillStyle = '#4f3a24';
+      for (const z of ROWS) for (const x of COLUMNS) {
+        g.beginPath();
+        g.arc(x, z, 0.3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    // The walls are drawn no thinner than one can see, and the doors are gaps in them.
+    const t = Math.max(WALL.thick, 1.6 / s);
+    const gap = Math.max(DOOR.w, 3 / s) / 2;
+    g.fillStyle = '#7a4a22';
+    g.fillRect(-hx, hz - t, 2 * hx, t);
+    for (const d of DOORS) {
+      if (d.id === 'north') {
+        g.fillRect(-hx, -hz, d.x - gap + hx, t);
+        g.fillRect(d.x + gap, -hz, hx - d.x - gap, t);
+        continue;
+      }
+      const x = d.id === 'west' ? -hx : hx - t;
+      g.fillRect(x, -hz, t, d.z - gap + hz);
+      g.fillRect(x, d.z + gap, t, hz - d.z - gap);
+    }
+    g.restore();
   }
 
   private marks(): void {

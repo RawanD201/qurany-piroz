@@ -4,10 +4,12 @@
  * boulders that so coarse a measurement leaves out. The valleys and the trench are cut
  * into it and the lava lies on it where cover.ts has them.
  */
+import { era } from '../core/era';
 import { clamp, smoothstep } from '../core/math';
 import { SimplexNoise2D } from '../core/noise';
 import { worldNoise } from '../core/simplex';
 import { bedAt, bedDepth, ditchAt, dugAt, lavaIn } from './cover';
+import { FLOOR, toMosque } from './map/mosque';
 import { FAR, NEAR, type ReliefGrid } from './reliefData';
 
 interface Grid {
@@ -112,6 +114,12 @@ function trench(x: number, z: number): number {
   return k * (BANK.up * bank * (0.86 + 0.24 * rough.noise(x / 11, z / 11)) - DITCH.deep * cut);
 }
 
+/** The ground of the mosque was levelled before it was built, and slopes away to the lanes around. */
+function levelled(x: number, z: number, y: number): number {
+  if (Math.abs(x) > 60 || Math.abs(z) > 60 || era() === 'before') return y;
+  return FLOOR + (y - FLOOR) * smoothstep(0.6, 9, toMosque(x, z));
+}
+
 /** Height of the ground at (x, z) in metres. */
 export function terrainHeight(x: number, z: number): number {
   const { h, floor } = measured(x, z);
@@ -145,7 +153,7 @@ export function terrainHeight(x: number, z: number): number {
     const cut = 1 - smoothstep(-2.5, 7 + 3 * rough.noise(x / 26, z / 26), bed);
     if (cut > 0) y -= cut * (bedDepth(x, z) - 0.35 * rough.noise(x / 19, z / 19));
   }
-  return y + trench(x, z);
+  return levelled(x, z, y + trench(x, z));
 }
 
 /** Broad level of the land, without its hills: where haze gathers. */

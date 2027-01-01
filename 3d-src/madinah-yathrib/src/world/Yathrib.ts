@@ -3,8 +3,8 @@
  * with its lanes, courtyards, tower-houses, wells and walled palm gardens, on true ground
  * between the lava fields. Built after the plan (map/plan.ts).
  *
- * Nothing here is the Prophet's Mosque: where it was soon to be built lies a drying floor
- * of dates, and in the later time only open ground. Idols and weapons are left out, and nobody stands for anyone known by name.
+ * Where the Prophet's Mosque was soon to be built lies a drying floor of dates; in the later
+ * time the mosque stands there with the rooms of his family (town/mosque.ts), empty. Idols and weapons are left out, and nobody stands for anyone known by name.
  */
 import { Group } from 'three';
 import type { FrameContext, Obstacle, QualityProfile, SceneModule } from '../core/types';

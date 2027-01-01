@@ -5,9 +5,9 @@
  * steps back. Fine squares that have been left far behind are given back. The coarse forms
  * of many squares are drawn as one (Block), so that the whole oasis takes few draw calls.
  */
-import { Group, Mesh, type BufferAttribute, type BufferGeometry, type Material } from 'three';
+import { Group, Mesh, type BufferAttribute, type BufferGeometry, type Material, type MeshDepthMaterial } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { createSurface, type SurfaceKind } from '../../build/surfaces';
+import { createSurface, frondShadow, type SurfaceKind } from '../../build/surfaces';
 import type { FrameContext, Obstacle, QualityLevel, QualityProfile } from '../../core/types';
 import type { SharedUniforms } from '../../core/uniforms';
 import { connectFogTo } from '../../gfx/fog';
@@ -90,6 +90,7 @@ export class Town {
   private readonly squares: Square[] = [];
   private readonly materials = new Map<SurfaceKind, Material>();
   private readonly lamps: Lamps;
+  private leaves: MeshDepthMaterial | null = null;
   private readonly level: QualityLevel;
   private readonly reach: number;
   private readonly keep: number;
@@ -156,10 +157,11 @@ export class Town {
   }
 
   private mesh(geometry: BufferGeometry, kind: SurfaceKind, tier: Tier, name: string): Mesh {
-    const { shadows } = this.o.quality;
+    const { shadows, level } = this.o.quality;
     const mesh = new Mesh(geometry, this.material(kind));
     mesh.name = `town-${name}-${kind}`;
-    mesh.castShadow = shadows && tier === 'main' && kind !== 'dark' && kind !== 'clay';
+    mesh.castShadow = shadows && tier === 'main' && kind !== 'dark' && (kind !== 'clay' || level === 'high');
+    if (kind === 'frond') mesh.customDepthMaterial = this.leaves ??= frondShadow();
     castAsSheet(mesh);
     mesh.receiveShadow = shadows;
     mesh.matrixAutoUpdate = false;
@@ -263,6 +265,7 @@ export class Town {
       if (q instanceof Mesh) q.geometry.dispose();
     });
     for (const m of this.materials.values()) m.dispose();
+    this.leaves?.dispose();
     this.object.removeFromParent();
   }
 }

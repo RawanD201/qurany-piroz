@@ -4,6 +4,8 @@
  * hide behind mountains, and open the place's panel when chosen.
  */
 import { Vector3, type PerspectiveCamera } from 'three';
+import { era } from '../core/era';
+import { walledOff, within } from '../world/map/mosque';
 import type { NamedPlace } from '../world/places';
 import { terrainHeight } from '../world/terrainHeight';
 import { h } from './dom';
@@ -111,9 +113,10 @@ export class Names {
     return true;
   }
 
-  /** True when a mountain stands between the camera and the place. */
+  /** True when a mountain stands between the camera and the place, or the wall of the mosque when either is within it. */
   private hidden(cam: PerspectiveCamera, at: NamedPlace): boolean {
     const c = cam.position;
+    if (era() === 'after' && (within(c) || within(at)) && walledOff(c, at)) return true;
     for (let i = 1; i < 22; i++) {
       const t = (i / 22) ** 1.4;
       if (terrainHeight(c.x + (at.x - c.x) * t, c.z + (at.z - c.z) * t) > c.y + (at.y - c.y) * t + 1) return true;

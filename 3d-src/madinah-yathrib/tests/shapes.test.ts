@@ -28,7 +28,7 @@ describe('one touches nothing', () => {
   const spots: ReadonlyArray<readonly [string, number, number]> =
     era() === 'before'
       ? [['the drying floor', 0, 0], ['Quba', 730, 2960], ['the gathering place', SAQIFA[0], SAQIFA[1] + 12]]
-      : [['the ground of the mosque', 0, 0], ['the new market', NEW_MARKET.x, NEW_MARKET.z], ['the graves', BAQI.x - 40, BAQI.z], ['the trench', ...TRENCH[0][4]], ['the ruins', ruin.x, ruin.z]];
+      : [['the mosque', 0, 0], ['the new market', NEW_MARKET.x, NEW_MARKET.z], ['the graves', BAQI.x - 40, BAQI.z], ['the trench', ...TRENCH[0][4]], ['the ruins', ruin.x, ruin.z]];
   for (const [name, x, z] of spots) {
     it(`at ${name}`, () => {
       town.settle(x, z);

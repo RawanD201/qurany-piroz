@@ -12,7 +12,8 @@ import { TAU, mulberry32 } from '../../core/math';
 import { FIELD_MARK, bedAt, curve, dig, laneEdge, lavaIn, till, tread, treadPlace } from '../cover';
 import { terrainHeight, terrainSlope } from '../terrainHeight';
 import { type Building, type Side, makeBuilding, makeTower, toWorld } from '../town/building';
-import { BAQI, BRIDGE, DRYING_FLOOR, HILLS, KAB_FORT, MARKETS, MOSQUE_GROUND, NEW_MARKET, NEW_MARKET_HALF, ROADS, SAQIFA, SETTLEMENTS, TRENCH, WELLS, type Settlement, type XZ } from './geography';
+import { BAQI, BRIDGE, DRYING_FLOOR, HILLS, KAB_FORT, MARKETS, NEW_MARKET, NEW_MARKET_HALF, ROADS, SAQIFA, SETTLEMENTS, TRENCH, WELLS, type Settlement, type XZ } from './geography';
+import { DOORS, PARTS, ROUND, SITE, onSite } from './mosque';
 
 /** A walled garden of date palms, as nearly every family had one. */
 export interface Garden {
@@ -352,27 +353,41 @@ function build(): Plan {
     // Ways to the market: from the road past the shelter of Banu Sa'ida, and on toward the north.
     lane([[-272, -318], [-345, -330], [-400, -326], [NEW_MARKET.x, NEW_MARKET.z]], 1.9, false, 2);
     lane([[NEW_MARKET.x, NEW_MARKET.z], [-431, -372], [-398, -430], [-389, -494]], 1.6, false, 2);
-    // A way around the ground of the mosque, where the roads used to meet upon it.
-    const { x, z, half, yaw } = MOSQUE_GROUND;
-    const round: XZ[] = [];
-    for (let i = 0; i <= 28; i++) {
-      const a = (i / 28) * TAU;
-      const [c, s] = [Math.cos(a), Math.sin(a)];
-      // A rectangle whose corners have been rounded by many feet.
-      const k = Math.min(half[0] + 7, 1 / Math.max(Math.abs(c) / (half[0] + 3), Math.abs(s) / (half[1] + 3)));
-      round.push(toWorld({ x, z, rot: yaw }, c * k, s * k));
-    }
-    const upon = ([px, pz]: XZ): boolean => {
-      const [c, s] = [Math.cos(yaw), Math.sin(yaw)];
-      return Math.abs((px - x) * c - (pz - z) * s) < half[0] + 2 && Math.abs((px - x) * s + (pz - z) * c) < half[1] + 2;
-    };
+    // A way around the mosque, where the roads used to meet upon its ground.
+    const mosque = PARTS.map(({ x, z, half, yaw }): Rect => ({ x, z, hw: half[0], hd: half[1], yaw }));
+    const upon = ([px, pz]: XZ, more: number): boolean => mosque.some((r) => overlap(r, { x: px, z: pz, hw: 0, hd: 0, yaw: 0 }, more));
+    const round = curve(ROUND, 5, 0, true);
+    round.push(round[0]);
     for (const l of lanes) {
-      while (l.line.length > 2 && upon(l.line[0])) l.line.shift();
-      while (l.line.length > 2 && upon(l.line[l.line.length - 1])) l.line.pop();
+      for (const end of ['first', 'last'] as const) {
+        const take = (): XZ | undefined => (end === 'first' ? l.line.shift() : l.line.pop());
+        let cut = false;
+        while (l.line.length > 2 && upon(l.line[end === 'first' ? 0 : l.line.length - 1], 4.2)) cut = take() !== undefined;
+        if (!cut) continue;
+        const [px, pz] = l.line[end === 'first' ? 0 : l.line.length - 1];
+        const near = round.reduce((a, b) => (Math.hypot(b[0] - px, b[1] - pz) < Math.hypot(a[0] - px, a[1] - pz) ? b : a));
+        tread([[px, pz], near], l.half);
+        if (end === 'first') l.line.unshift(near);
+        else l.line.push(near);
+      }
     }
     lanes.push({ line: round, half: 1.5, road: false });
     tread(round, 1.5);
-    treadPlace(x, z, half[0], half[1], yaw);
+    for (const r of mosque) treadPlace(r.x, r.z, r.hw, r.hd, r.yaw);
+    for (const d of DOORS) {
+      const [ox, oz] = d.id === 'north' ? [0, -4] : [d.id === 'west' ? -4 : 12, 0];
+      tread([onSite(d.x, d.z), onSite(d.x + ox, d.z + oz)], 1.3);
+    }
+    // Land beside the mosque was bought when it was enlarged (al-Tirmidhi 3703), and Anas saw
+    // no house between it and Sal' (Sahih al-Bukhari 1014).
+    const view: Rect[] = [];
+    for (let t = 0.02; t < 0.15; t += 0.03) view.push({ x: SITE.x - 1240 * t, z: SITE.z - 1000 * t, hw: 26, hd: 5, yaw: -0.679 });
+    for (const r of [...mosque.map((m) => ({ ...m, hw: m.hw + 3, hd: m.hd + 3 })), ...view]) taken.add(r);
+    const gave = (b: Building): boolean => {
+      const r: Rect = { x: b.x, z: b.z, hw: b.w / 2, hd: b.d / 2, yaw: b.rot };
+      return b.kind !== 'tower' && (mosque.some((m) => overlap(m, r, 4.4)) || view.some((v) => overlap(v, r, 0)));
+    };
+    const gone = new Set(buildings.filter(gave));
 
     // The emigrants from Makkah built around the mosque, and more people came to live near it.
     const centre: Settlement = { ...malik, r: 190 };
@@ -395,6 +410,7 @@ function build(): Plan {
     // Banu al-Nadir tore down some of their houses before they left, and took the timber along (al-Waqidi).
     const ruins: Building[] = [];
     for (let i = buildings.length - 1; i >= 0; i--) if (buildings[i].quarter === 'nadir' && buildings[i].kind !== 'tower' && rng() < 0.42) ruins.push(...buildings.splice(i, 1));
+    for (let i = buildings.length - 1; i >= 0; i--) if (gone.has(buildings[i])) buildings.splice(i, 1);
     for (const line of TRENCH) dig(curve(line, 14, 5));
     return ruins;
   };
